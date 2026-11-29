@@ -1,5 +1,5 @@
 // Hình vẽ cho 3 đề Ôn tập học kì I — Toán 12.
-import { bbt, graph, draw, projector, mapPts, text, line, arrow, dot, wrap, head } from './lib-hinh.mjs';
+import { bbt, graph, draw, projector, mapPts, text, line, arrow, dot, wrap, head } from '../../sinh-de-chung/lib-hinh.mjs';
 
 const cubeV = (a = 1, b = 1, c = 1) => ({
   A: [0, 0, 0], B: [a, 0, 0], C: [a, b, 0], D: [0, b, 0], "A'": [0, 0, c], "B'": [a, 0, c], "C'": [a, b, c], "D'": [0, b, c],
