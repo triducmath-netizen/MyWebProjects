@@ -188,6 +188,10 @@ body.portal { background: var(--tdm-paper); min-height: 100vh; display: flex; fl
 .tf-table th { background: var(--tdm-paper); color: var(--tdm-navy); font-size: .85rem; }
 .tf-table td:first-child { width: 36px; font-weight: 700; color: var(--tdm-navy); }
 .tf-table td:nth-child(n+3), .tf-table th:nth-child(n+3) { width: 64px; text-align: center; }
+/* Ô "a)", "Đúng", "Sai" không được bẻ chữ (main đặt overflow-wrap:anywhere làm "a" và ")" rơi xuống dòng). */
+.tf-table th:first-child, .tf-table td:first-child,
+.tf-table th:nth-child(n+3), .tf-table td:nth-child(n+3) { white-space: nowrap; overflow-wrap: normal; word-break: keep-all; }
+.tf-table td:nth-child(2) { overflow-wrap: break-word; }
 .tf-table input { width: 20px !important; height: 20px; accent-color: var(--tdm-navy); }
 .tf-table tr.correct td:nth-child(3) { color: var(--tdm-teal); font-weight: 700; }
 .tf-table tr.wrong td:nth-child(3) { color: #B3261E; font-weight: 700; }
@@ -227,7 +231,9 @@ body.portal { background: var(--tdm-paper); min-height: 100vh; display: flex; fl
   .quiz-title { flex-basis: 100%; font-size: .95rem; }
   .opt-edit { grid-template-columns: 24px 1fr; }
   .opt-edit > :last-child { grid-column: 2; }
-  .tf-table td:nth-child(n+3), .tf-table th:nth-child(n+3) { width: 48px; }
+  .tf-table th, .tf-table td { padding: 10px 6px; }
+  .tf-table td:first-child { width: 28px; }
+  .tf-table td:nth-child(n+3), .tf-table th:nth-child(n+3) { width: 44px; }
 }
 
 /* Ngân hàng đề theo chuyên đề */
