@@ -25,3 +25,4 @@ Ghi chú: đề không dùng hình vẽ (website chưa hỗ trợ ảnh khi nh�
 | Chương | Số đề | Trạng thái |
 |---|---|---|
 | I. Đa thức (`da-thuc`) | 10 (3 mức độ 1 · 4 mức độ 2 · 3 mức độ 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 2 và 3 soạn ngày 24/11/2026) |
+| Ôn tập học kì I (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), 90 phút, 12 trắc nghiệm – 4 Đúng/Sai – 6 trả lời ngắn, 12 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương cuối HK1 THCS Thành Công 2025–2026; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
