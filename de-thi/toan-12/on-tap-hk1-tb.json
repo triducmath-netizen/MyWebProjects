@@ -1,0 +1,320 @@
+{
+  "grade": 12,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-hk1-tb-01",
+      "title": "Ôn tập học kì I — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 1 (cơ bản), cấu trúc thi TN THPT, 90 phút: tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất, tiệm cận, đồ thị hàm số và bài toán thực tiễn; vectơ và tọa độ trong không gian; khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm (Chương I, II, III).",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+          "options": [
+            "$(-\\infty;-2)$",
+            "$(-2;1)$",
+            "$(1;+\\infty)$",
+            "$(-1;3)$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Trên khoảng $(-2;1)$ ta có $f'(x)<0$ (mũi tên đi xuống) nên hàm số nghịch biến trên $(-2;1)$. Trên $(-\\infty;-2)$ và $(1;+\\infty)$ thì $f'(x)>0$, hàm số đồng biến. Phương án $(-1;3)$ sai vì đã lấy các giá trị ở hàng $f(x)$ thay cho giá trị của biến $x$. Chọn B.",
+          "image": "hinh/on-tap-hk1/tb-cau-01.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x+3)$ với mọi $x\\in\\mathbb{R}$. Số điểm cực trị của hàm số $y=f(x)$ là",
+          "options": [
+            "$3$",
+            "$1$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$f'(x)=0 \\Leftrightarrow x=0,\\ x=1,\\ x=-3$. Vì $(x-1)^2\\ge 0$ nên $f'(x)$ không đổi dấu khi đi qua $x=1$; $f'(x)$ đổi dấu khi đi qua $x=-3$ (nghiệm đơn) và $x=0$ (nghiệm đơn). Vậy hàm số có $2$ điểm cực trị. Phương án $3$ là đếm cả nghiệm kép $x=1$ — sai vì tại đó đạo hàm không đổi dấu. Chọn C.",
+          "verify": "(()=>{const f=x=>x*(x-1)**2*(x+3);let c=0;const h=1e-3;for(let x=-10+0.00037;x<10;x+=h){if(f(x)*f(x+h)<0)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Đường tiệm cận ngang của đồ thị hàm số $y=\\dfrac{2x-1}{x+3}$ là",
+          "options": [
+            "$y=2$",
+            "$y=-3$",
+            "$x=-3$",
+            "$y=-\\dfrac{1}{3}$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{2x-1}{x+3}=\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{2-\\frac{1}{x}}{1+\\frac{3}{x}}=2$ nên tiệm cận ngang là $y=2$. Đường $x=-3$ là tiệm cận đứng (không phải tiệm cận ngang); $y=-\\dfrac13$ là tung độ giao điểm của đồ thị với trục $Oy$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị lớn nhất của hàm số $y=x^3-3x+2$ trên đoạn $[0;2]$ bằng",
+          "options": [
+            "$2$",
+            "$0$",
+            "$4$",
+            "$1$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$y'=3x^2-3=0\\Leftrightarrow x=\\pm1$; trên đoạn $[0;2]$ chỉ lấy $x=1$. Ta có $y(0)=2$, $y(1)=0$, $y(2)=8-6+2=4$. Vậy $\\max\\limits_{[0;2]}y=4$ (tại $x=2$). Phương án $0$ là giá trị nhỏ nhất; phương án $2$ là $y(0)$ — quên tính giá trị tại đầu mút $x=2$. Chọn C.",
+          "verify": "(()=>{const f=x=>x**3-3*x+2;let m=-Infinity;for(let i=Math.round(0*1000);i<=Math.round(2*1000);i++){m=Math.max(m,f(i/1000))}return m})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Đường cong trong hình bên là đồ thị của hàm số nào dưới đây?",
+          "options": [
+            "$y=-x^3+3x+1$",
+            "$y=x^3-3x+1$",
+            "$y=-x^4+2x^2+1$",
+            "$y=-x^3+3x-1$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Đồ thị có hai điểm cực trị và hai nhánh đi về hai phía ngược nhau nên là đồ thị hàm bậc ba, loại $y=-x^4+2x^2+1$. Khi $x\\to+\\infty$ thì $y\\to-\\infty$ nên hệ số của $x^3$ âm, loại $y=x^3-3x+1$. Đồ thị cắt $Oy$ tại điểm $(0;1)$ nên loại $y=-x^3+3x-1$ (cắt $Oy$ tại $(0;-1)$). Kiểm tra lại: với $y=-x^3+3x+1$ có $y'=-3x^2+3=0\\Leftrightarrow x=\\pm1$, $y(1)=3$, $y(-1)=-1$, khớp với hình. Chọn A.",
+          "image": "hinh/on-tap-hk1/tb-cau-05.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Thời gian tự học mỗi ngày (đơn vị: phút) của $40$ học sinh lớp 12A được thống kê như sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Thời gian (phút)} & [20;30) & [30;40) & [40;50) & [50;60) & [60;70) \\\\\\hline \\text{Số học sinh} & 5 & 9 & 14 & 8 & 4 \\\\\\hline\\end{array}$$Khoảng biến thiên của mẫu số liệu ghép nhóm trên là",
+          "options": [
+            "$40$",
+            "$10$",
+            "$70$",
+            "$50$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Nhóm đầu tiên có đầu mút trái $20$, nhóm cuối cùng có đầu mút phải $70$ (cả hai nhóm đều có tần số khác $0$). Khoảng biến thiên $R=70-20=50$ (phút). Phương án $40$ lấy nhầm đầu mút trái của nhóm cuối ($60-20$); phương án $10$ là độ dài mỗi nhóm. Chọn D.",
+          "verify": "70-20"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cân nặng (đơn vị: kg) của $40$ học sinh khối 12 được cho trong bảng sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Cân nặng (kg)} & [40;45) & [45;50) & [50;55) & [55;60) & [60;65) \\\\\\hline \\text{Số học sinh} & 4 & 6 & 16 & 10 & 4 \\\\\\hline\\end{array}$$Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm trên là",
+          "options": [
+            "$50$",
+            "$57$",
+            "$7$",
+            "$25$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Cỡ mẫu $n=40$. Tần số tích lũy: $4;\\ 10;\\ 26;\\ 36;\\ 40$. Tứ phân vị thứ nhất là giá trị thứ $\\frac{n}{4}=10$, thuộc nhóm $[45;50)$: $Q_1=45+\\dfrac{10-4}{6}\\cdot 5=50$. Tứ phân vị thứ ba là giá trị thứ $\\frac{3n}{4}=30$, thuộc nhóm $[55;60)$: $Q_3=55+\\dfrac{30-26}{10}\\cdot 5=57$. Vậy $\\Delta_Q=Q_3-Q_1=57-50=7$ (kg). Phương án $50$ và $57$ lần lượt là $Q_1$, $Q_3$; phương án $25$ là khoảng biến thiên. Chọn C.",
+          "verify": "((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([40,45,50,55,60,65],[4,6,16,10,4],0.75)-((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([40,45,50,55,60,65],[4,6,16,10,4],0.25)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Điểm thi cuối kì môn Toán của một lớp được ghép nhóm và tính được phương sai bằng $6{,}25$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng",
+          "options": [
+            "$39{,}0625$",
+            "$2{,}5$",
+            "$3{,}125$",
+            "$12{,}5$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\\sqrt{6{,}25}=2{,}5$. Phương án $39{,}0625$ là bình phương phương sai; $3{,}125$ là chia đôi phương sai; $12{,}5$ là nhân đôi — đều nhầm công thức. Chọn B.",
+          "verify": "Math.sqrt(6.25)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ (hình bên). Vectơ $\\overrightarrow{AB}+\\overrightarrow{B'C'}+\\overrightarrow{DD'}$ bằng vectơ nào dưới đây?",
+          "options": [
+            "$\\overrightarrow{AC'}$",
+            "$\\overrightarrow{AC}$",
+            "$\\overrightarrow{BD'}$",
+            "$\\overrightarrow{A'C}$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Trong hình hộp: $\\overrightarrow{B'C'}=\\overrightarrow{BC}$ và $\\overrightarrow{DD'}=\\overrightarrow{CC'}$. Do đó $\\overrightarrow{AB}+\\overrightarrow{B'C'}+\\overrightarrow{DD'}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CC'}=\\overrightarrow{AC'}$ (quy tắc ba điểm, hay quy tắc hình hộp). Phương án $\\overrightarrow{AC}$ là kết quả khi bỏ sót vectơ $\\overrightarrow{DD'}$. Chọn A.",
+          "image": "hinh/on-tap-hk1/tb-cau-09.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong không gian $Oxyz$, cho hai vectơ $\\vec a=(1;-2;3)$ và $\\vec b=(2;1;-1)$. Tọa độ của vectơ $\\vec a+2\\vec b$ là",
+          "options": [
+            "$(3;-1;2)$",
+            "$(-3;-4;5)$",
+            "$(5;0;5)$",
+            "$(5;0;1)$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$2\\vec b=(4;2;-2)$ nên $\\vec a+2\\vec b=(1+4;\\,-2+2;\\,3-2)=(5;0;1)$. Phương án $(3;-1;2)$ là $\\vec a+\\vec b$ (quên nhân $2$); $(-3;-4;5)$ là $\\vec a-2\\vec b$; $(5;0;5)$ sai dấu ở thành phần thứ ba — cao độ ($3+2$ thay cho $3-2$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong không gian $Oxyz$, tích vô hướng của hai vectơ $\\vec u=(3;-1;2)$ và $\\vec v=(1;2;-2)$ bằng",
+          "options": [
+            "$9$",
+            "$-3$",
+            "$3$",
+            "$-9$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\vec u\\cdot\\vec v=3\\cdot1+(-1)\\cdot2+2\\cdot(-2)=3-2-4=-3$. Phương án $9$ là bỏ hết dấu trừ ($3+2+4$); phương án $3$ là sai dấu kết quả. Chọn B.",
+          "verify": "3*1+(-1)*2+2*(-2)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3;-2;5)$ trên mặt phẳng $(Oxz)$ là điểm",
+          "options": [
+            "$(0;-2;0)$",
+            "$(3;-2;0)$",
+            "$(0;-2;5)$",
+            "$(3;0;5)$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Mặt phẳng $(Oxz)$ gồm các điểm có tung độ bằng $0$. Hình chiếu của $M(x;y;z)$ lên $(Oxz)$ giữ nguyên hoành độ và cao độ, cho tung độ bằng $0$: ta được $(3;0;5)$. Phương án $(3;-2;0)$ là hình chiếu lên $(Oxy)$; $(0;-2;5)$ là hình chiếu lên $(Oyz)$; $(0;-2;0)$ là hình chiếu lên trục $Oy$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $y=x^3-3x^2+2$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Đạo hàm của hàm số là $y'=3x^2-6x$.",
+            "Hàm số đồng biến trên khoảng $(0;2)$.",
+            "Giá trị cực tiểu của hàm số bằng $-2$.",
+            "Giá trị nhỏ nhất của hàm số trên đoạn $[-1;3]$ bằng $-4$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $y'=3x^2-6x$. b) Sai: $y'=3x(x-2)<0$ với $x\\in(0;2)$ nên hàm số nghịch biến trên $(0;2)$. c) Đúng: $y'$ đổi dấu từ âm sang dương tại $x=2$ nên hàm số đạt cực tiểu tại $x=2$, giá trị cực tiểu $y(2)=8-12+2=-2$. d) Sai: trên $[-1;3]$ các điểm tới hạn là $x=0$, $x=2$; $y(-1)=-2$, $y(0)=2$, $y(2)=-2$, $y(3)=2$. Giá trị nhỏ nhất là $-2$, không phải $-4$.",
+          "verify": "(()=>{const f=x=>x**3-3*x*x+2,d=x=>3*x*x-6*x;let inc=true;for(let x=0.01;x<2;x+=0.01)if(d(x)<=0)inc=false;return [Math.abs(d(1.7)-(3*1.7*1.7-6*1.7))<1e-12, inc, f(2)===-2, (()=>{const f=x=>x**3-3*x*x+2;let m=Infinity;for(let i=Math.round(-1*1000);i<=Math.round(3*1000);i++){m=Math.min(m,f(i/1000))}return m})()===-4]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Nồng độ (đơn vị: mg/L) của một loại thuốc trong máu bệnh nhân sau $t$ giờ kể từ khi tiêm được mô hình hóa bởi hàm số $C(t)=\\dfrac{30t}{t^2+9}$, $t\\ge 0$.",
+          "options": [
+            "Sau $1$ giờ, nồng độ thuốc trong máu là $3$ mg/L.",
+            "$C'(t)=\\dfrac{30(9-t^2)}{(t^2+9)^2}$.",
+            "Nồng độ thuốc trong máu tăng liên tục trong $4$ giờ đầu tiên.",
+            "Nồng độ thuốc trong máu lớn nhất bằng $5$ mg/L, đạt được sau $3$ giờ."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $C(1)=\\dfrac{30}{10}=3$ (mg/L). b) Đúng: $C'(t)=\\dfrac{30(t^2+9)-30t\\cdot 2t}{(t^2+9)^2}=\\dfrac{30(9-t^2)}{(t^2+9)^2}$. c) Sai: $C'(t)<0$ khi $t>3$, nên nồng độ chỉ tăng trong $3$ giờ đầu rồi giảm. d) Đúng: $C'(t)$ đổi dấu từ dương sang âm tại $t=3$ nên $C$ lớn nhất tại $t=3$: $C(3)=\\dfrac{90}{18}=5$ (mg/L).",
+          "verify": "(()=>{const C=t=>30*t/(t*t+9),d=t=>(C(t+1e-6)-C(t-1e-6))/2e-6;let up=true;for(let t=0.05;t<4;t+=0.05)if(d(t)<=0)up=false;return [C(1)===3, Math.abs(d(2)-30*(9-4)/169)<1e-6, up, (()=>{const f=C;let m=-Infinity;for(let i=Math.round(0*1000);i<=Math.round(20*1000);i++){m=Math.max(m,f(i/1000))}return m})()===5&&C(3)===5]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(1;2;-1)$, $B(3;0;1)$, $C(2;-1;3)$.",
+          "options": [
+            "$\\overrightarrow{AB}=(2;-2;2)$.",
+            "$AB=2\\sqrt{2}$.",
+            "Trọng tâm của tam giác $ABC$ là $G\\left(2;\\dfrac{1}{3};1\\right)$.",
+            "Tứ giác $ABCD$ là hình bình hành khi $D(0;1;1)$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $\\overrightarrow{AB}=(3-1;0-2;1-(-1))=(2;-2;2)$. b) Sai: $AB=\\sqrt{4+4+4}=\\sqrt{12}=2\\sqrt3$. c) Đúng: $G\\left(\\dfrac{1+3+2}{3};\\dfrac{2+0-1}{3};\\dfrac{-1+1+3}{3}\\right)=\\left(2;\\dfrac13;1\\right)$. d) Đúng: $ABCD$ là hình bình hành $\\Leftrightarrow\\overrightarrow{AD}=\\overrightarrow{BC}=(-1;-1;2)$ $\\Leftrightarrow D=(1-1;2-1;-1+2)=(0;1;1)$ (ba điểm $A,B,C$ không thẳng hàng vì $\\overrightarrow{AB}=(2;-2;2)$ và $\\overrightarrow{AC}=(1;-3;4)$ không cùng phương).",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9);const A=[1,2,-1],B=[3,0,1],C=[2,-1,3],G=[0,1,2].map(i=>(A[i]+B[i]+C[i])/3);return [eq(sub(B,A),[2,-2,2]), Math.abs(len(sub(B,A))-2*Math.SQRT2)<1e-9, eq(G,[2,1/3,1]), eq(sub([0,1,1],A),sub(C,B))]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $2$. Gắn hệ trục tọa độ $Oxyz$ sao cho $A$ trùng gốc $O$, các đỉnh $B$, $D$, $A'$ lần lượt thuộc các tia $Ox$, $Oy$, $Oz$ (hình bên).",
+          "options": [
+            "Đỉnh $C'$ có tọa độ $(2;2;2)$.",
+            "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC'}=4$.",
+            "Góc giữa hai vectơ $\\overrightarrow{AB'}$ và $\\overrightarrow{AD'}$ bằng $60^\\circ$.",
+            "Gọi $M$ là trung điểm của cạnh $C'D'$, khi đó $AM=\\sqrt5$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "Ta có $A(0;0;0)$, $B(2;0;0)$, $D(0;2;0)$, $A'(0;0;2)$, $B'(2;0;2)$, $C'(2;2;2)$, $D'(0;2;2)$. a) Đúng. b) Đúng: $\\overrightarrow{AB}=(2;0;0)$, $\\overrightarrow{AC'}=(2;2;2)$, tích vô hướng $=4+0+0=4$. c) Đúng: $\\overrightarrow{AB'}=(2;0;2)$, $\\overrightarrow{AD'}=(0;2;2)$; $\\cos=\\dfrac{0+0+4}{\\sqrt8\\cdot\\sqrt8}=\\dfrac12$ nên góc bằng $60^\\circ$ (tam giác $AB'D'$ đều vì ba cạnh là đường chéo của các mặt). d) Sai: $M(1;2;2)$, $AM=\\sqrt{1+4+4}=3$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9);const A=[0,0,0],B=[2,0,0],Bp=[2,0,2],Cp=[2,2,2],Dp=[0,2,2],M=[1,2,2];const c=dot(sub(Bp,A),sub(Dp,A))/len(sub(Bp,A))/len(sub(Dp,A));return [eq(Cp,[2,2,2]), dot(sub(B,A),sub(Cp,A))===4, Math.abs(Math.acos(c)*180/Math.PI-60)<1e-9, Math.abs(len(M)-Math.sqrt(5))<1e-9]})()",
+          "image": "hinh/on-tap-hk1/tb-cau-16.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tìm giá trị cực đại của hàm số $y=-x^3+3x^2+1$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "explanation": "$y'=-3x^2+6x=-3x(x-2)$; $y'=0\\Leftrightarrow x=0$ hoặc $x=2$. $y'$ đổi dấu từ dương sang âm khi qua $x=2$ nên hàm số đạt cực đại tại $x=2$, giá trị cực đại $y(2)=-8+12+1=5$. (Tại $x=0$ hàm số đạt cực tiểu, $y(0)=1$.)",
+          "verify": "(x=>-(x**3)+3*x*x+1)(2)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Từ một tấm bìa hình vuông cạnh $12$ cm, người ta cắt bỏ ở bốn góc bốn hình vuông bằng nhau cạnh $x$ cm rồi gấp phần còn lại thành một chiếc hộp không nắp (hình bên). Thể tích lớn nhất của chiếc hộp bằng bao nhiêu centimét khối?",
+          "answer": [
+            "128"
+          ],
+          "points": 0.5,
+          "explanation": "Hộp có đáy là hình vuông cạnh $12-2x$, chiều cao $x$, với $0<x<6$. Thể tích $V(x)=x(12-2x)^2$. $V'(x)=(12-2x)^2-4x(12-2x)=(12-2x)(12-6x)$; trên $(0;6)$, $V'(x)=0\\Leftrightarrow x=2$, $V'$ đổi dấu từ dương sang âm tại $x=2$. Vậy $V_{\\max}=V(2)=2\\cdot 8^2=128$ (cm³).",
+          "verify": "(()=>{const f=x=>x*(12-2*x)**2;let m=-Infinity;for(let i=Math.round(0*1000);i<=Math.round(6*1000);i++){m=Math.max(m,f(i/1000))}return m})()",
+          "image": "hinh/on-tap-hk1/tb-cau-18.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Đường tiệm cận xiên của đồ thị hàm số $y=\\dfrac{x^2+x-2}{x-2}$ có phương trình $y=ax+b$. Tính $a+b$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "explanation": "Chia đa thức: $x^2+x-2=(x-2)(x+3)+4$ nên $y=x+3+\\dfrac{4}{x-2}$. Vì $\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{4}{x-2}=0$ nên tiệm cận xiên là $y=x+3$, tức $a=1$, $b=3$, $a+b=4$.",
+          "verify": "(()=>{const f=x=>(x*x+x-2)/(x-2);const a=f(1e7)/1e7;const b=f(1e7)-1e7;return Math.round(a)+Math.round(b)})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Trong không gian $Oxyz$, cho hai vectơ $\\vec u=(1;2;-3)$ và $\\vec v=(2;m;4)$. Tìm số thực $m$ để $\\vec u$ vuông góc với $\\vec v$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "explanation": "$\\vec u\\perp\\vec v\\Leftrightarrow\\vec u\\cdot\\vec v=0\\Leftrightarrow 1\\cdot2+2m+(-3)\\cdot4=0\\Leftrightarrow 2m-10=0\\Leftrightarrow m=5$.",
+          "verify": "(()=>{for(let m=-50;m<=50;m++)if(2+2*m-12===0)return m})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Chọn hệ trục $Oxyz$ có gốc $O$ là vị trí người điều khiển flycam đứng trên mặt đất, tia $Ox$ hướng về phía đông, tia $Oy$ hướng về phía bắc, tia $Oz$ hướng thẳng lên trời, đơn vị trên mỗi trục là mét. Flycam đang ở vị trí cách người điều khiển $30$ m về phía đông, $40$ m về phía bắc và ở độ cao $120$ m. Khoảng cách từ flycam đến người điều khiển bằng bao nhiêu mét?",
+          "answer": [
+            "130"
+          ],
+          "points": 0.5,
+          "explanation": "Flycam ở điểm $F(30;40;120)$. Khoảng cách cần tìm là $OF=\\sqrt{30^2+40^2+120^2}=\\sqrt{900+1600+14400}=\\sqrt{16900}=130$ (m).",
+          "verify": "Math.sqrt(30**2+40**2+120**2)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Số giờ tự học môn Toán trong một tuần của $20$ học sinh được thống kê ở bảng sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Số giờ} & [0;2) & [2;4) & [4;6) & [6;8) & [8;10) \\\\\\hline \\text{Số học sinh} & 2 & 4 & 8 & 4 & 2 \\\\\\hline\\end{array}$$Tính phương sai của mẫu số liệu ghép nhóm trên.",
+          "answer": [
+            "4,8",
+            "4.8"
+          ],
+          "points": 0.5,
+          "explanation": "Giá trị đại diện các nhóm: $1;\\ 3;\\ 5;\\ 7;\\ 9$. Số trung bình $\\bar x=\\dfrac{2\\cdot1+4\\cdot3+8\\cdot5+4\\cdot7+2\\cdot9}{20}=\\dfrac{100}{20}=5$. Phương sai $s^2=\\dfrac{2\\cdot1^2+4\\cdot3^2+8\\cdot5^2+4\\cdot7^2+2\\cdot9^2}{20}-5^2=\\dfrac{596}{20}-25=29{,}8-25=4{,}8$.",
+          "verify": "((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([0,2,4,6,8,10],[2,4,8,4,2]).v"
+        }
+      ]
+    }
+  ]
+}

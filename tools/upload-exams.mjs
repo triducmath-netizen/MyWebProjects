@@ -6,10 +6,19 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { checkFiles, figureToPng } from './check-exams.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const envPath = resolve(root, '.env.local');
+// Trong một git worktree, .env.local nằm ở bản checkout chính: tìm thêm ở đó.
+let envPath = resolve(root, '.env.local');
+if (!existsSync(envPath)) {
+  try {
+    const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' }).trim();
+    const alt = resolve(dirname(common), '.env.local');
+    if (existsSync(alt)) envPath = alt;
+  } catch { /* không phải git: bỏ qua */ }
+}
 if (!existsSync(envPath)) { console.error('Thiếu file .env.local (SUPABASE_URL, EXAM_IMPORT_TOKEN).'); process.exit(2); }
 const env = Object.fromEntries(readFileSync(envPath, 'utf8').split(/\r?\n/)
   .filter((l) => /^\s*[A-Z_]+\s*=/.test(l)).map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));

@@ -17,3 +17,4 @@ Mỗi chương: 10 đề (3 mức độ 1 `-tb`, 4 mức độ 2 `-kha`, 3 mức
 | Chương | Số đề | Trạng thái |
 |---|---|---|
 | I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số (`ung-dung-dao-ham`) | 10 (3 · 4 · 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 2 và 3 soạn ngày 24/11/2026) |
+| Ôn tập học kì I — Chương I, II, III (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), cấu trúc thi TN THPT 12–4–6, 90 phút, 20 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương HK1 THPT Việt Đức 2026–2027; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
