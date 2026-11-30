@@ -220,19 +220,18 @@ async function renderChildAttempts(box, student) {
 async function childTodoSection(student) {
   const section = el('div', { class: 'section-gap' });
   const grade = student.classes?.grade ?? null;
-  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, grade, topic, level, sort_order';
-  const [assigned, practice, { data: attempts }] = await Promise.all([
-    student.class_id
-      ? sb.from('quizzes').select(cols).not('class_id', 'is', null).eq('published', true).order('created_at', { ascending: false })
-      : Promise.resolve({ data: [] }),
-    grade
-      ? sb.from('quizzes').select(cols).is('class_id', null).eq('usage', 'practice').eq('published', true).eq('grade', grade)
-        .order('topic').order('level').order('sort_order').order('id')
-      : Promise.resolve({ data: [] }),
+  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, grade, topic, level, sort_order, created_at';
+  // Phụ huynh liên kết bằng mã không đọc thẳng được đề chưa làm → lấy qua hàm child_quiz_list
+  // (chỉ thông tin đề: tên, số câu, hạn nộp; không có câu hỏi, lời giải).
+  const [{ data: list, error }, { data: attempts }] = await Promise.all([
+    sb.rpc('child_quiz_list', { p_student: student.id }).select(cols),
     sb.from('quiz_attempts').select('quiz_id, submitted_at').eq('student_id', student.id),
   ]);
-  const error = assigned.error || practice.error;
   if (error) { section.append(el('p', { class: 'error-text', text: errMsg(error) })); return section; }
+  const byCreated = (x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''));
+  const assigned = { data: (list || []).filter((z) => z.class_id != null).sort(byCreated) };
+  const practice = { data: (list || []).filter((z) => z.class_id == null)
+    .sort((x, y) => String(x.topic).localeCompare(String(y.topic), 'vi') || (x.sort_order ?? 0) - (y.sort_order ?? 0) || x.id - y.id) };
   const byQuiz = new Map((attempts || []).map((a) => [a.quiz_id, a]));
   const notDone = (z) => !byQuiz.get(z.id)?.submitted_at;
   const now = new Date();
