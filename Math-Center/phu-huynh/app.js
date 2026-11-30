@@ -4,7 +4,7 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261202a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261209b';
+import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261209c';
 
 const app = $('#app');
 let currentTab = 'weekly'; // mở sẵn "Bài giáo viên giao"
@@ -244,7 +244,9 @@ async function showStudent(students, s, tab = currentTab) {
       el('button', { class: 'btn btn-outline btn-sm', text: 'Đặt lại mật khẩu cho con', onclick: () => resetChildPassword(s) })));
   }
   const listBox = el('div', {}, el('p', { class: 'muted', text: 'Đang tải…' }));
-  app.replaceChildren(...[switcher, head, tabs, listBox].filter(Boolean));
+  const linksBox = parentMode ? el('div', { class: 'linked-accounts' }) : null;
+  app.replaceChildren(...[switcher, head, linksBox, tabs, listBox].filter(Boolean));
+  if (linksBox) renderLinkedAccounts(linksBox, s);
   if (tab === 'quiz') { renderQuizList(listBox, s); return; }
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
 
@@ -476,6 +478,22 @@ async function myWork(r, a, refresh) {
 }
 
 // Phụ huynh đặt lại mật khẩu cho con (khi con quên).
+// Phụ huynh: những tài khoản đang liên kết với con (để phát hiện người lạ).
+async function renderLinkedAccounts(box, s) {
+  const { data, error } = await sb.rpc('child_linked_accounts', { p_student: s.id });
+  if (error) { box.replaceChildren(el('p', { class: 'error-text small', text: errMsg(error) })); return; }
+  const rows = data || [];
+  box.replaceChildren(el('details', { class: 'todo-topic' },
+    el('summary', {},
+      el('b', { text: `Tài khoản phụ huynh đang liên kết với con: ${rows.length}` }),
+      el('span', { class: 'badge', text: 'Bấm để xem là những ai' })),
+    el('div', { class: 'list' }, rows.map((r) => el('div', { class: 'item' },
+      el('div', { class: 'meta' },
+        el('b', { text: `${r.full_name || '(chưa có tên)'}${r.is_me ? ' (bạn)' : ''}` }),
+        el('span', { class: 'muted small', text: `Đăng nhập: ${r.login || '—'} · Liên kết lúc ${fmtDateTime(r.linked_at)}` }))))),
+    el('p', { class: 'muted small', text: 'Nếu có tài khoản không phải bố mẹ hoặc người giám hộ của con, hãy báo ngay cho giáo viên Trí Đức Math để quản trị viên gỡ liên kết.' })));
+}
+
 async function resetChildPassword(s) {
   if (!await askConfirm(`Đặt lại mật khẩu cho em ${s.full_name}? Em sẽ nhận một mật khẩu tạm mới, đăng nhập rồi đặt mật khẩu mới.`)) return;
   try {
