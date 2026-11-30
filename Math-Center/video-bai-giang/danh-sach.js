@@ -1,0 +1,23 @@
+// DANH SÁCH VIDEO BÀI GIẢNG — hiện ở trang "Video bài giảng" (triducmath.vn/video-bai-giang/).
+// Mọi video trong danh sách này đều CÔNG KHAI: ai vào web cũng xem được, không cần đăng nhập.
+//
+// Muốn thêm video: chép một dòng mẫu bên dưới, đặt lên ĐẦU danh sách, rồi sửa chữ.
+// Mỗi video lấy từ MỘT trong hai nguồn:
+//   file:    video tự lưu trên web — chép file .mp4 vào thư mục video-bai-giang/video/ (tên không dấu,
+//            không cách), rồi ghi 'video/ten-file.mp4'; kèm ảnh bìa anh: 'video/ten-file.jpg'
+//   youtube: đường link video YouTube (ví dụ "https://youtu.be/abc123XYZ_0" — dán nguyên link là được)
+//   doc:     true nếu là video dọc 9:16 (web nên dùng bản ngang 16:9 → không ghi doc)
+//   tieuDe:  tên bài giảng (ngắn gọn)
+//   lop:     bài giảng theo lớp → ghi số lớp 6–12 (hiện ở mục "Bài giảng theo lớp", lọc theo lớp)
+//            video dùng chung (Câu chặn 10, phương pháp học…) → KHÔNG ghi lop (hiện ở "Kho video dùng chung")
+//   chuDe:   loạt video / chương (ví dụ "Câu chặn 10 · Xác suất", "Hàm số")
+//   moTa:    một câu giới thiệu (có thể bỏ trống "")
+//   ngay:    ngày đăng, dạng "ngày/tháng/năm"
+// Nhớ giữ dấu phẩy ở cuối mỗi dòng. Xoá dấu // ở đầu dòng mẫu để dòng đó có hiệu lực.
+window.VIDEO_BAI_GIANG = [
+  { file: 'video/cau-chan-10-cau-01.mp4', anh: 'video/cau-chan-10-cau-01.jpg', tieuDe: 'Câu chặn 10 — Xác suất tam giác cân trong đa giác đều 39 đỉnh', chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Đếm tam giác cân theo đỉnh cân, trừ tam giác đều — ra xác suất chỉ trong vài bước.', ngay: '30/11/2026' },
+  // { youtube: 'https://youtu.be/XXXXXXXXXXX', tieuDe: 'Tính đơn điệu của hàm số', lop: 12, chuDe: 'Ứng dụng đạo hàm', moTa: 'Cách lập bảng biến thiên và đọc khoảng đồng biến, nghịch biến.', ngay: '30/11/2026' },
+];
+
+// Link kênh YouTube của Trí Đức Math (để trống '' nếu chưa có) — hiện nút "Xem kênh YouTube".
+window.KENH_YOUTUBE = '';
