@@ -213,41 +213,81 @@ async function renderChildAttempts(box, student) {
     todo);
 }
 
-// Phụ huynh: bài trực tuyến giáo viên giao mà con chưa nộp (bài của lớp + bài tập về nhà riêng của con).
+// Phụ huynh: bài trực tuyến con chưa nộp —
+//   (1) bài thầy cô giao (bài của lớp + bài tập về nhà riêng của con);
+//   (2) đề luyện tập theo chuyên đề của khối lớp con, nhóm theo chuyên đề.
 // Chỉ hiện tên bài, số câu, hạn nộp — không có nút xem đề hay lời giải.
 async function childTodoSection(student) {
   const section = el('div', { class: 'section-gap' });
-  if (!student.class_id) return section;
-  const [{ data: quizzes, error }, { data: attempts }] = await Promise.all([
-    sb.from('quizzes').select('id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id')
-      .not('class_id', 'is', null).eq('published', true).order('created_at', { ascending: false }),
+  const grade = student.classes?.grade ?? null;
+  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, grade, topic, level, sort_order';
+  const [assigned, practice, { data: attempts }] = await Promise.all([
+    student.class_id
+      ? sb.from('quizzes').select(cols).not('class_id', 'is', null).eq('published', true).order('created_at', { ascending: false })
+      : Promise.resolve({ data: [] }),
+    grade
+      ? sb.from('quizzes').select(cols).is('class_id', null).eq('usage', 'practice').eq('published', true).eq('grade', grade)
+        .order('topic').order('level').order('sort_order').order('id')
+      : Promise.resolve({ data: [] }),
     sb.from('quiz_attempts').select('quiz_id, submitted_at').eq('student_id', student.id),
   ]);
+  const error = assigned.error || practice.error;
   if (error) { section.append(el('p', { class: 'error-text', text: errMsg(error) })); return section; }
   const byQuiz = new Map((attempts || []).map((a) => [a.quiz_id, a]));
-  // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem.
-  const mine = (z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
-  const todo = (quizzes || []).filter((z) => mine(z) && !byQuiz.get(z.id)?.submitted_at);
+  const notDone = (z) => !byQuiz.get(z.id)?.submitted_at;
   const now = new Date();
+  const badgeFor = (z) => {
+    if (byQuiz.get(z.id)) return el('span', { class: 'badge', text: 'Đang làm dở' });
+    if (z.opens_at && new Date(z.opens_at) > now) return el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
+    if (z.due_at && new Date(z.due_at) <= now) return el('span', { class: 'badge warn', text: 'Đã hết hạn' });
+    return el('span', { class: 'badge warn', text: 'Chưa làm' });
+  };
+  const row = (z, info) => el('div', { class: 'item' },
+    el('div', { class: 'meta' }, el('b', { text: z.title }), el('span', { class: 'muted small', text: info })),
+    badgeFor(z));
+
+  // (1) Bài thầy cô giao. Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem.
+  const mine = (z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
+  const todoAssigned = (assigned.data || []).filter((z) => mine(z) && notDone(z));
   section.append(
     el('h2', { text: 'Các bài tập trực tuyến chưa làm' }),
-    el('p', { class: 'muted small', text: 'Bài thầy cô giao mà con chưa nộp. Phụ huynh chỉ xem được tên bài và hạn nộp; đề và lời giải chỉ con xem được khi làm bài.' }),
-    todo.length
-      ? el('div', { class: 'list' }, todo.map((z) => {
-        const info = [z.homework_id ? 'Bài tập về nhà' : 'Bài trắc nghiệm của lớp',
-          z.question_count ? `${z.question_count} câu` : null,
-          z.time_limit_min ? `${z.time_limit_min} phút` : null,
-          z.due_at ? `Hạn nộp: ${fmtDeadline(z.due_at)}` : 'Không có hạn nộp'].filter(Boolean).join(' · ');
-        let badge;
-        if (byQuiz.get(z.id)) badge = el('span', { class: 'badge', text: 'Đang làm dở' });
-        else if (z.opens_at && new Date(z.opens_at) > now) badge = el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
-        else if (z.due_at && new Date(z.due_at) <= now) badge = el('span', { class: 'badge warn', text: 'Đã hết hạn' });
-        else badge = el('span', { class: 'badge warn', text: 'Chưa làm' });
-        return el('div', { class: 'item' },
-          el('div', { class: 'meta' }, el('b', { text: z.title }), el('span', { class: 'muted small', text: info })),
-          badge);
-      }))
+    el('p', { class: 'muted small', text: 'Phụ huynh chỉ xem được tên bài, số câu và hạn nộp; đề và lời giải chỉ con xem được khi làm bài.' }),
+    el('h3', { text: 'Bài thầy cô giao' }),
+    todoAssigned.length
+      ? el('div', { class: 'list' }, todoAssigned.map((z) => row(z, [z.homework_id ? 'Bài tập về nhà' : 'Bài trắc nghiệm của lớp',
+        z.question_count ? `${z.question_count} câu` : null,
+        z.time_limit_min ? `${z.time_limit_min} phút` : null,
+        z.due_at ? `Hạn nộp: ${fmtDeadline(z.due_at)}` : 'Không có hạn nộp'].filter(Boolean).join(' · '))))
       : el('p', { class: 'muted', text: 'Con đã làm hết các bài thầy cô giao.' }));
+
+  // (2) Đề luyện tập theo chuyên đề của khối lớp con.
+  if (grade) {
+    const topics = new Map();
+    for (const z of practice.data || []) {
+      if (!topics.has(z.topic)) topics.set(z.topic, []);
+      topics.get(z.topic).push(z);
+    }
+    const all = practice.data || [];
+    const left = all.filter(notDone).length;
+    section.append(
+      el('h3', { class: 'section-gap', text: `Luyện đề theo chuyên đề — Toán ${grade}` }),
+      el('p', { class: 'muted small', text: all.length
+        ? `Con đã làm ${all.length - left}/${all.length} đề luyện tập, còn ${left} đề chưa làm. Bấm vào từng chuyên đề để xem các đề chưa làm.`
+        : 'Chưa có đề luyện tập cho khối lớp này.' }),
+      el('div', { class: 'list' }, [...topics].map(([topic, qs]) => {
+        const lv = (z) => LEVELS.findIndex((l) => l[0] === z.level);
+        const todo = qs.filter(notDone).sort((a, b) => lv(a) - lv(b) || (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id);
+        return el('details', { class: 'todo-topic' },
+          el('summary', {},
+            el('b', { text: topic }),
+            el('span', { class: `badge${todo.length ? ' warn' : ''}`, text: todo.length ? `Còn ${todo.length}/${qs.length} đề chưa làm` : `Đã làm hết ${qs.length} đề` })),
+          todo.length
+            ? el('div', { class: 'list' }, todo.map((z) => row(z, [LEVEL_NAME[z.level] ?? null,
+              z.question_count ? `${z.question_count} câu` : null,
+              z.time_limit_min ? `${z.time_limit_min} phút` : null].filter(Boolean).join(' · '))))
+            : el('p', { class: 'muted small', text: 'Con đã làm hết các đề của chuyên đề này.' }));
+      })));
+  }
   return section;
 }
 
