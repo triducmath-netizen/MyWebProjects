@@ -4,7 +4,7 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261202a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261207a';
+import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261209a';
 
 const app = $('#app');
 let currentTab = 'weekly'; // mở sẵn "Bài giáo viên giao"
