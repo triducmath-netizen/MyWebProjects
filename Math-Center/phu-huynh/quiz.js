@@ -178,15 +178,19 @@ async function answerSheet(box, student, z) {
 const LEVEL_NAME = { tb: 'Mức độ 1', kha: 'Mức độ 2', gioi: 'Mức độ 3' };
 async function renderChildAttempts(box, student) {
   box.replaceChildren(el('p', { class: 'muted', text: 'Đang tải…' }));
-  const { data: attempts, error } = await sb.from('quiz_attempts')
-    .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, grade, topic, level, due_at, show_key_after)')
-    .eq('student_id', student.id).order('started_at', { ascending: false });
+  const [{ data: attempts, error }, todo] = await Promise.all([
+    sb.from('quiz_attempts')
+      .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, grade, topic, level, due_at, show_key_after)')
+      .eq('student_id', student.id).order('started_at', { ascending: false }),
+    childTodoSection(student),
+  ]);
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
   const done = (attempts || []).filter((a) => a.submitted_at && a.quizzes);
   if (!done.length) {
     box.replaceChildren(el('div', { class: 'panel empty' },
       el('h2', { text: 'Con chưa nộp bài trực tuyến nào' }),
-      el('p', { class: 'muted', text: 'Khi con làm và nộp bài luyện tập hoặc bài giáo viên giao, điểm và lời giải sẽ hiện ở đây.' })));
+      el('p', { class: 'muted', text: 'Khi con làm và nộp bài luyện tập hoặc bài giáo viên giao, điểm và lời giải sẽ hiện ở đây.' })),
+    todo);
     return;
   }
   const on10 = done.map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
@@ -205,7 +209,46 @@ async function renderChildAttempts(box, student) {
         el('div', { class: 'quiz-status' },
           el('div', { class: 'score' }, el('b', { text: fmtNum(a.score) }), el('span', { text: ` / ${fmtNum(a.max_score)}` })),
           el('button', { class: 'btn btn-outline btn-sm', text: 'Xem bài làm & lời giải', onclick: () => showResult(box, student, z, a.id) })));
-    })));
+    })),
+    todo);
+}
+
+// Phụ huynh: bài trực tuyến giáo viên giao mà con chưa nộp (bài của lớp + bài tập về nhà riêng của con).
+// Chỉ hiện tên bài, số câu, hạn nộp — không có nút xem đề hay lời giải.
+async function childTodoSection(student) {
+  const section = el('div', { class: 'section-gap' });
+  if (!student.class_id) return section;
+  const [{ data: quizzes, error }, { data: attempts }] = await Promise.all([
+    sb.from('quizzes').select('id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id')
+      .not('class_id', 'is', null).eq('published', true).order('created_at', { ascending: false }),
+    sb.from('quiz_attempts').select('quiz_id, submitted_at').eq('student_id', student.id),
+  ]);
+  if (error) { section.append(el('p', { class: 'error-text', text: errMsg(error) })); return section; }
+  const byQuiz = new Map((attempts || []).map((a) => [a.quiz_id, a]));
+  // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem.
+  const mine = (z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
+  const todo = (quizzes || []).filter((z) => mine(z) && !byQuiz.get(z.id)?.submitted_at);
+  const now = new Date();
+  section.append(
+    el('h2', { text: 'Các bài tập trực tuyến chưa làm' }),
+    el('p', { class: 'muted small', text: 'Bài thầy cô giao mà con chưa nộp. Phụ huynh chỉ xem được tên bài và hạn nộp; đề và lời giải chỉ con xem được khi làm bài.' }),
+    todo.length
+      ? el('div', { class: 'list' }, todo.map((z) => {
+        const info = [z.homework_id ? 'Bài tập về nhà' : 'Bài trắc nghiệm của lớp',
+          z.question_count ? `${z.question_count} câu` : null,
+          z.time_limit_min ? `${z.time_limit_min} phút` : null,
+          z.due_at ? `Hạn nộp: ${fmtDeadline(z.due_at)}` : 'Không có hạn nộp'].filter(Boolean).join(' · ');
+        let badge;
+        if (byQuiz.get(z.id)) badge = el('span', { class: 'badge', text: 'Đang làm dở' });
+        else if (z.opens_at && new Date(z.opens_at) > now) badge = el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
+        else if (z.due_at && new Date(z.due_at) <= now) badge = el('span', { class: 'badge warn', text: 'Đã hết hạn' });
+        else badge = el('span', { class: 'badge warn', text: 'Chưa làm' });
+        return el('div', { class: 'item' },
+          el('div', { class: 'meta' }, el('b', { text: z.title }), el('span', { class: 'muted small', text: info })),
+          badge);
+      }))
+      : el('p', { class: 'muted', text: 'Con đã làm hết các bài thầy cô giao.' }));
+  return section;
 }
 
 // Bài tập về nhà theo bài học (mỗi em một đề riêng), hiện ở thẻ "Bài giáo viên giao".
