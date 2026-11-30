@@ -106,7 +106,10 @@ function renderShell() {
   if (state.tab === 'grades') renderGrades(view);
   else if (state.tab === 'quiz') renderQuizTab(view, { state, classSelect, rerender: renderShell });
   else if (state.tab === 'online') renderOnlineTab(view, { state, isAdmin, rerender: renderShell });
-  else if (state.tab === 'bank') renderBankTab(view, { state, classSelect, rerender: renderShell, isAdmin });
+  else if (state.tab === 'bank') {
+    if (!state.bankQuizId) renderClassTests(view);
+    renderBankTab(view, { state, classSelect, rerender: renderShell, isAdmin });
+  }
   else if (state.tab === 'students') renderStudents(view);
   else if (state.tab === 'trials') renderTrials(view);
   else renderAdmin(view);
@@ -120,8 +123,13 @@ function classSelect(onchange, { includeInactive = false } = {}) {
 }
 
 // =====================================================================
-// Nhập kết quả
+// Nhập kết quả: chọn lớp + tuần → nhập điểm và nhận xét cho từng học sinh.
+// Điểm luôn gắn với một "bài" (bảng assessments). Nếu tuần đó chưa có bài nào để nhập,
+// máy tự tạo bài "Kết quả tuần" ở lần lưu đầu tiên. Bài kiểm tra có file đề thì tạo ở tab
+// Ngân hàng đề rồi chọn ở đây để chấm.
 // =====================================================================
+const WEEKLY_TITLE = 'Kết quả tuần';
+
 async function renderGrades(view) {
   const activeIds = state.classes.filter((c) => c.active).map((c) => c.id);
   if (!activeIds.length) {
@@ -129,30 +137,44 @@ async function renderGrades(view) {
     return;
   }
   if (!activeIds.includes(state.classId)) { state.classId = activeIds[0]; state.assessmentId = null; }
+  state.gradeWeek ??= toISODate(mondayOf());
   const body = el('div', { class: 'section-gap' });
+  const weekInput = el('input', { type: 'date', value: state.gradeWeek, onchange: (e) => {
+    if (!e.target.value) return;
+    state.gradeWeek = toISODate(mondayOf(new Date(e.target.value + 'T00:00:00')));
+    state.assessmentId = null; renderShell();
+  } });
+  const pickBox = el('div', { class: 'section-gap' });
   view.append(el('div', { class: 'panel' },
     el('div', { class: 'row' },
       classSelect(() => { state.assessmentId = null; renderShell(); }),
-      el('button', { class: 'btn btn-gold', onclick: () => newAssessment(), text: '+ Bài kiểm tra mới' }))),
-    body);
+      el('label', { class: 'field' }, 'Tuần (chọn một ngày bất kỳ trong tuần)', weekInput)),
+    el('p', { class: 'muted small', text: `Đang nhập: ${weekLabel(state.gradeWeek)}` }),
+    pickBox),
+  body);
 
   const { data: list, error } = await sb.from('assessments')
-    .select('id, title, week_start, max_score').eq('class_id', state.classId)
-    .order('week_start', { ascending: false }).order('id', { ascending: false });
+    .select('id, title, week_start, max_score').eq('class_id', state.classId).eq('week_start', state.gradeWeek)
+    .order('id');
   if (error) { body.append(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  if (!list.length) {
-    body.append(el('div', { class: 'panel empty' },
-      el('h3', { text: 'Lớp này chưa có bài kiểm tra nào' }),
-      el('p', { class: 'muted', text: 'Bấm "+ Bài kiểm tra mới" để bắt đầu nhập kết quả tuần này.' })));
-    return;
-  }
-  if (!list.some((a) => a.id === state.assessmentId)) state.assessmentId = list[0].id;
 
-  const pick = el('select', { onchange: (e) => { state.assessmentId = Number(e.target.value); renderShell(); } },
-    list.map((a) => el('option', { value: String(a.id), selected: a.id === state.assessmentId,
-      text: `${weekLabel(a.week_start)} — ${a.title}` })));
-  body.append(el('label', { class: 'field' }, 'Bài kiểm tra', pick));
-  renderAssessment(body, list.find((a) => a.id === state.assessmentId));
+  // Mục "Kết quả tuần": bài có sẵn hoặc bài ảo (id = null) sẽ tạo khi lưu lần đầu.
+  const weekly = list.find((a) => a.title === WEEKLY_TITLE)
+    || { id: null, title: WEEKLY_TITLE, week_start: state.gradeWeek, max_score: 10 };
+  const options = [weekly, ...list.filter((a) => a !== weekly)];
+  // Mặc định: bài đang chọn → "Kết quả tuần" đã có → bài kiểm tra của tuần → "Kết quả tuần" mới.
+  const target = options.find((a) => a.id != null && a.id === state.assessmentId)
+    || (weekly.id != null ? weekly : options[1]) || weekly;
+  if (options.length > 1) {
+    const label = (a) => a === weekly ? 'Điểm & nhận xét chung của tuần' : `Bài kiểm tra: ${a.title}`;
+    pickBox.append(el('label', { class: 'field' }, 'Nhập cho',
+      el('select', { onchange: (e) => { state.assessmentId = Number(e.target.value) || null; renderShell(); } },
+        options.map((a, i) => el('option', { value: String(a.id ?? ''), selected: a === target, text: label(a) })))));
+  } else {
+    pickBox.append(el('p', { class: 'muted small',
+      text: 'Muốn chấm theo một bài kiểm tra có file đề? Tạo bài ở tab "Ngân hàng đề" (mục Bài kiểm tra của lớp), rồi chọn bài đó ở đây.' }));
+  }
+  renderAssessment(body, target);
 }
 
 function newAssessment(existing) {
@@ -203,7 +225,7 @@ function newAssessment(existing) {
       state.assessmentId = id;
       createdId = null;
       dlg.close();
-      toast('Đã lưu bài kiểm tra.');
+      toast(existing ? 'Đã lưu bài kiểm tra.' : 'Đã tạo bài kiểm tra. Chấm điểm ở tab "Nhập kết quả" (nút "Nhập điểm").');
       renderShell();
     } catch (err) {
       toast(createdId
@@ -249,58 +271,84 @@ async function manageFiles(kind, id, title, onDone) {
 }
 
 async function renderAssessment(body, a) {
-  const testCount = el('span', { style: 'margin-left:6px' });
-  const head = el('div', { class: 'panel section-gap' },
-    el('div', { class: 'assess-head' },
-      el('div', {},
-        el('div', { class: 'eyebrow dark', text: weekLabel(a.week_start) }),
-        el('h2', { text: a.title }),
-        el('p', { class: 'muted', text: `Điểm tối đa: ${fmtNum(a.max_score)}` })),
-      el('div', { class: 'acts row' },
-        el('button', { class: 'btn btn-outline btn-sm', text: 'Sửa', onclick: () => newAssessment(a) }),
-        el('button', { class: 'btn btn-danger btn-sm', text: 'Xóa bài', onclick: () => deleteAssessment(a) }))),
-    el('div', { class: 'row section-gap' },
-      el('label', { class: 'field' }, 'Thêm file đề bài',
-        el('input', { type: 'file', accept: FILE_ACCEPT, multiple: true, onchange: async (e) => {
-          const input = e.target;
-          try { await attachFiles('assessment', a.id, input.files); toast('Đã tải đề bài lên.'); renderShell(); }
-          catch (err) { toast(errMsg(err), 'error'); input.value = ''; }
-        } })),
-      el('button', { class: 'btn btn-outline', onclick: () => manageFiles('assessment', a.id, `Đề bài — ${a.title}`, renderShell) }, 'Đề bài đã tải ', testCount)));
-  body.append(head);
+  // Bài ảo (chưa có trong máy chủ) chỉ được tạo một lần dù lưu nhiều em cùng lúc.
+  let creating = null;
+  const ensureId = () => {
+    if (a.id != null) return Promise.resolve(a.id);
+    creating ??= (async () => {
+      const { data, error } = await sb.from('assessments')
+        .insert({ class_id: state.classId, week_start: a.week_start, title: a.title, max_score: a.max_score })
+        .select('id').single();
+      if (error) { creating = null; throw error; }
+      a.id = data.id; state.assessmentId = data.id;
+      return data.id;
+    })();
+    return creating;
+  };
 
-  const [{ data: students, error: e1 }, { data: results, error: e2 }, { count }] = await Promise.all([
+  const [{ data: students, error: e1 }, { data: results, error: e2 }, { data: testFiles }] = await Promise.all([
     sb.from('students').select('id, code, full_name').eq('class_id', state.classId).order('full_name'),
-    sb.from('results').select('id, student_id, score, comment, result_files(id, path)').eq('assessment_id', a.id),
-    sb.from('assessment_files').select('id', { count: 'exact', head: true }).eq('assessment_id', a.id),
+    a.id != null
+      ? sb.from('results').select('id, student_id, score, comment, result_files(id, path)').eq('assessment_id', a.id)
+      : Promise.resolve({ data: [] }),
+    a.id != null
+      ? sb.from('assessment_files').select('path').eq('assessment_id', a.id).order('id')
+      : Promise.resolve({ data: [] }),
   ]);
-  testCount.textContent = `(${count ?? 0})`;
   if (e1 || e2) { body.append(el('p', { class: 'error-text', text: errMsg(e1 || e2) })); return; }
   if (!students.length) {
-    body.append(el('div', { class: 'panel empty section-gap' },
+    body.append(el('div', { class: 'panel empty' },
       el('p', { text: isAdmin()
         ? 'Lớp này chưa có học sinh. Thêm học sinh ở thẻ "Học sinh & tài khoản".'
         : 'Lớp này chưa có học sinh. Vui lòng nhờ quản trị viên thêm học sinh.' })));
     return;
   }
+  const paths = (testFiles || []).map((f) => f.path);
+  if (a.title !== WEEKLY_TITLE) {
+    body.append(el('div', { class: 'panel' },
+      el('div', { class: 'assess-head' },
+        el('div', {},
+          el('h2', { text: a.title }),
+          el('p', { class: 'muted', text: `Điểm tối đa: ${fmtNum(a.max_score)}` })),
+        el('button', { class: 'btn btn-outline btn-sm', disabled: !paths.length,
+          text: paths.length ? `Xem đề bài (${paths.length})` : 'Chưa có file đề',
+          onclick: () => showFiles(`Đề bài — ${a.title}`, paths) }))));
+  }
+
   const byStudent = new Map(results.map((r) => [r.student_id, r]));
   const done = results.filter((r) => r.score != null).length;
   const waiting = (r) => !!r && r.score == null && r.result_files.length > 0; // HS đã gửi bài, chưa chấm
   const nWait = results.filter(waiting).length;
   // Bài học sinh gửi đang chờ chấm lên đầu danh sách.
   const order = [...students].sort((x, y) => waiting(byStudent.get(y.id)) - waiting(byStudent.get(x.id)));
+  const cards = order.map((s) => gradeCard(a, s, byStudent.get(s.id), ensureId));
+
+  const saveAll = el('button', { class: 'btn btn-gold', type: 'button', text: 'Lưu tất cả' });
+  saveAll.addEventListener('click', async () => {
+    const todo = cards.filter((c) => c.dirty());
+    if (!todo.length) { toast('Chưa có thay đổi nào cần lưu.'); return; }
+    saveAll.disabled = true; saveAll.textContent = 'Đang lưu…';
+    let ok = 0;
+    for (const c of todo) if (await c.save(true)) ok++;
+    saveAll.disabled = false; saveAll.textContent = 'Lưu tất cả';
+    if (ok === todo.length) toast(`Đã lưu điểm và nhận xét cho ${ok} em. Học sinh và phụ huynh xem được ngay.`);
+    else toast(`Đã lưu ${ok}/${todo.length} em. Các em còn lại chưa lưu được — kiểm tra lại điểm rồi bấm lưu lần nữa.`, 'error');
+  });
+
   body.append(
-    el('h3', { class: 'section-gap', text: `Kết quả học sinh (${done}/${students.length} đã chấm${nWait ? ` · ${nWait} bài học sinh gửi đang chờ chấm` : ''})` }),
-    el('p', { class: 'muted small', text: 'Xem bài làm, nhập điểm và nhận xét rồi bấm "Gửi điểm & nhận xét": học sinh và phụ huynh sẽ thấy ngay trên trang của em.' }),
-    el('div', { class: 'list' }, order.map((s) => gradeCard(a, s, byStudent.get(s.id)))));
+    el('h3', { class: 'section-gap', text: `Học sinh (${done}/${students.length} đã có điểm${nWait ? ` · ${nWait} bài học sinh gửi đang chờ chấm` : ''})` }),
+    el('p', { class: 'muted small', text: 'Nhập điểm (có thể để trống) và nhận xét cho từng em, rồi bấm "Lưu tất cả" ở cuối danh sách (hoặc nút "Lưu" của từng em). Học sinh và phụ huynh thấy ngay trên trang của em.' }),
+    el('div', { class: 'list' }, cards.map((c) => c.card)),
+    el('div', { class: 'row section-gap' }, saveAll));
 }
 
-function gradeCard(a, s, r) {
+function gradeCard(a, s, r, ensureId) {
   let current = r;
+  let saved = { score: r?.score != null ? String(Number(r.score)) : '', comment: r?.comment || '' };
   const score = el('input', { type: 'number', min: '0', max: String(a.max_score), step: '0.25', inputmode: 'decimal',
-    value: r?.score != null ? String(r.score) : '', 'aria-label': `Điểm của ${s.full_name}` });
-  const comment = el('textarea', { rows: 2, placeholder: 'Nhận xét bài làm (học sinh và phụ huynh xem được)…', 'aria-label': `Nhận xét cho ${s.full_name}` });
-  comment.value = r?.comment || '';
+    value: saved.score, 'aria-label': `Điểm của ${s.full_name}` });
+  const comment = el('textarea', { rows: 2, placeholder: 'Nhận xét (học sinh và phụ huynh xem được)…', 'aria-label': `Nhận xét cho ${s.full_name}` });
+  comment.value = saved.comment;
   const files = el('input', { type: 'file', accept: FILE_ACCEPT, multiple: true, 'aria-label': `Bài làm của ${s.full_name}` });
   const fileInfo = el('button', { class: 'btn btn-outline btn-sm', type: 'button' });
   const viewWork = el('button', { type: 'button', onclick: async () => {
@@ -318,23 +366,32 @@ function gradeCard(a, s, r) {
   };
   setInfo(r?.result_files?.length ?? 0);
   fileInfo.addEventListener('click', () => manageFiles('result', current.id, `Bài làm — ${s.full_name}`, renderShell));
-  const save = el('button', { class: 'btn btn-gold btn-sm', type: 'button', text: 'Gửi điểm & nhận xét' });
+  const btn = el('button', { class: 'btn btn-gold btn-sm', type: 'button', text: 'Lưu' });
 
   const card = el('div', { class: `grade-card${r?.score != null ? ' saved' : ''}` },
     el('div', { class: 'who' }, el('b', { text: s.full_name }), el('span', { class: 'muted small', text: s.code })),
     el('label', { class: 'field' }, `Điểm /${fmtNum(a.max_score)}`, score),
     el('label', { class: 'field cmt' }, 'Nhận xét', comment),
-    el('div', { class: 'files' }, viewWork, files, fileInfo, save));
+    el('div', { class: 'files' }, viewWork, files, fileInfo, btn));
 
-  save.addEventListener('click', async () => {
+  const dirty = () => score.value.trim() !== saved.score || comment.value.trim() !== saved.comment.trim() || files.files.length > 0;
+  const markDirty = () => card.classList.toggle('dirty', dirty());
+  score.addEventListener('input', markDirty);
+  comment.addEventListener('input', markDirty);
+  files.addEventListener('change', markDirty);
+
+  // Lưu điểm + nhận xét của em này. quiet = không báo từng em (khi bấm "Lưu tất cả").
+  async function save(quiet = false) {
     const val = score.value.trim() === '' ? null : Number(score.value);
     if (val != null && (Number.isNaN(val) || val < 0 || val > Number(a.max_score))) {
-      toast(`Điểm phải từ 0 đến ${fmtNum(a.max_score)}.`, 'error'); score.focus(); return;
+      toast(`Điểm của em ${s.full_name} phải từ 0 đến ${fmtNum(a.max_score)}.`, 'error'); score.focus(); return false;
     }
-    save.disabled = true; save.textContent = 'Đang lưu…';
+    btn.disabled = true; btn.textContent = 'Đang lưu…';
     try {
+      const aid = await ensureId();
+      const text = comment.value.trim() || null;
       const { data, error } = await sb.from('results')
-        .upsert({ assessment_id: a.id, student_id: s.id, score: val, comment: comment.value.trim() || null },
+        .upsert({ assessment_id: aid, student_id: s.id, score: val, comment: text },
           { onConflict: 'assessment_id,student_id' })
         .select('id, result_files(id)').single();
       if (error) throw error;
@@ -342,15 +399,21 @@ function gradeCard(a, s, r) {
       if (files.files.length) { await attachFiles('result', data.id, files.files); files.value = ''; }
       const { count } = await sb.from('result_files').select('id', { count: 'exact', head: true }).eq('result_id', data.id);
       setInfo(count ?? 0);
+      saved = { score: val == null ? '' : String(val), comment: text || '' };
+      score.value = saved.score;
       card.classList.toggle('saved', val != null);
-      toast(val != null ? `Đã gửi điểm và nhận xét cho em ${s.full_name}.` : `Đã lưu nhận xét cho em ${s.full_name} (chưa có điểm).`);
+      markDirty();
+      if (!quiet) toast(val != null ? `Đã lưu điểm và nhận xét cho em ${s.full_name}.` : `Đã lưu nhận xét cho em ${s.full_name} (chưa có điểm).`);
+      return true;
     } catch (err) {
-      toast(errMsg(err), 'error');
+      toast(`${s.full_name}: ${errMsg(err)}`, 'error');
+      return false;
     } finally {
-      save.disabled = false; save.textContent = 'Gửi điểm & nhận xét';
+      btn.disabled = false; btn.textContent = 'Lưu';
     }
-  });
-  return card;
+  }
+  btn.addEventListener('click', () => save());
+  return { card, save, dirty };
 }
 
 async function deleteAssessment(a) {
@@ -366,6 +429,55 @@ async function deleteAssessment(a) {
     toast('Đã xóa bài kiểm tra.');
     renderShell();
   } catch (err) { toast(errMsg(err), 'error'); }
+}
+
+/// =====================================================================
+// Ngân hàng đề → Bài kiểm tra của lớp: giáo viên tạo bài (file đề) cho một lớp.
+// Chấm và nhập điểm ở tab "Nhập kết quả".
+// =====================================================================
+async function renderClassTests(view) {
+  const active = state.classes.filter((c) => c.active);
+  if (!active.length) return;
+  if (!active.some((c) => c.id === state.classId)) state.classId = active[0].id;
+  const list = el('div', { class: 'list section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
+  view.append(el('div', { class: 'panel' },
+    el('h2', { text: 'Bài kiểm tra của lớp' }),
+    el('p', { class: 'muted small', text: 'Tạo bài kiểm tra hoặc bài tập (tải file đề) giao cho một lớp. Học sinh xem đề và gửi bài làm trên trang của em. Chấm điểm, nhận xét ở tab "Nhập kết quả" (bấm "Nhập điểm").' }),
+    el('div', { class: 'row' },
+      classSelect(renderShell),
+      el('button', { class: 'btn btn-gold', onclick: () => newAssessment(), text: '+ Bài kiểm tra mới' })),
+    list));
+
+  const { data, error } = await sb.from('assessments')
+    .select('id, title, week_start, max_score, assessment_files(id)').eq('class_id', state.classId)
+    .neq('title', WEEKLY_TITLE)
+    .order('week_start', { ascending: false }).order('id', { ascending: false }).limit(50);
+  if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
+  if (!data.length) {
+    list.replaceChildren(el('p', { class: 'muted', text: 'Lớp này chưa có bài kiểm tra nào. Bấm "+ Bài kiểm tra mới" để tạo.' }));
+    return;
+  }
+  list.replaceChildren(...data.map((a) => {
+    const n = a.assessment_files.length;
+    const add = el('input', { type: 'file', accept: FILE_ACCEPT, multiple: true, style: 'display:none', onchange: async (e) => {
+      const input = e.target;
+      try { await attachFiles('assessment', a.id, input.files); toast('Đã tải đề bài lên.'); renderShell(); }
+      catch (err) { toast(errMsg(err), 'error'); input.value = ''; }
+    } });
+    return el('div', { class: 'item' },
+      el('div', { class: 'meta' },
+        el('b', { text: a.title }),
+        el('span', { class: 'muted small', text: `${weekLabel(a.week_start)} · Điểm tối đa ${fmtNum(a.max_score)} · ${n} file đề` })),
+      el('div', { class: 'acts' },
+        el('button', { class: 'btn btn-navy btn-sm', text: 'Nhập điểm', onclick: () => {
+          state.tab = 'grades'; state.gradeWeek = a.week_start; state.assessmentId = a.id; renderShell();
+        } }),
+        el('label', { class: 'btn btn-outline btn-sm' }, 'Thêm file đề', add),
+        el('button', { class: 'btn btn-outline btn-sm', text: `Đề đã tải (${n})`,
+          onclick: () => manageFiles('assessment', a.id, `Đề bài — ${a.title}`, renderShell) }),
+        el('button', { class: 'btn btn-outline btn-sm', text: 'Sửa', onclick: () => newAssessment(a) }),
+        el('button', { class: 'btn btn-danger btn-sm', text: 'Xóa', onclick: () => deleteAssessment(a) })));
+  }));
 }
 
 // Xóa lớp (chỉ quản trị viên). Lớp còn học sinh thì không xóa được.
