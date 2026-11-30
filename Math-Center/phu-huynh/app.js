@@ -263,10 +263,11 @@ async function showStudent(students, s, tab = currentTab) {
   ]);
   const error = res.error || cls.error;
   if (error) { listBox.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  const rows = res.data.filter((r) => r.assessments);
+  // "Kết quả tuần" (điểm + nhận xét chung giáo viên nhập) không phải bài kiểm tra: chỉ hiện ở tab Kết quả hằng tuần.
+  const rows = res.data.filter((r) => r.assessments && r.assessments.title !== WEEKLY_TITLE);
   const have = new Set(rows.map((r) => r.assessments.id));
   for (const a of cls.data || []) {
-    if (!have.has(a.id)) rows.push({ id: 0, score: null, comment: null, updated_at: null, result_files: [], assessments: a });
+    if (!have.has(a.id) && a.title !== WEEKLY_TITLE) rows.push({ id: 0, score: null, comment: null, updated_at: null, result_files: [], assessments: a });
   }
 
   rows.sort((a, b) => b.assessments.week_start.localeCompare(a.assessments.week_start) || b.assessments.id - a.assessments.id);
@@ -302,6 +303,7 @@ function weekRange(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return `Tuần từ ngày ${dmy(new Date(y, m - 1, d))} đến ngày ${dmy(new Date(y, m - 1, d + 6))}`;
 }
+const WEEKLY_TITLE = 'Kết quả tuần'; // bài giáo viên dùng để nhập điểm + nhận xét chung của tuần
 const scoreText = (score, max) => score == null ? 'Chưa chấm' : `${fmtNum(score)} / ${fmtNum(max)}`;
 
 async function renderWeeklySummary(box, s) {
@@ -324,10 +326,14 @@ async function renderWeeklySummary(box, s) {
   for (const r of res.data) {
     if (!r.assessments) continue;
     seen.add(r.assessments.id);
+    if (r.assessments.title === WEEKLY_TITLE) {
+      if (r.score != null || r.comment) week(r.assessments.week_start).overall = { score: r.score, max: r.assessments.max_score, comment: r.comment };
+      continue;
+    }
     week(r.assessments.week_start).teacher.push({ title: r.assessments.title, score: r.score, max: r.assessments.max_score, comment: r.comment, order: r.assessments.id });
   }
   for (const a of cls.data || []) {
-    if (!seen.has(a.id)) week(a.week_start).teacher.push({ title: a.title, score: null, max: a.max_score, comment: null, order: a.id });
+    if (!seen.has(a.id) && a.title !== WEEKLY_TITLE) week(a.week_start).teacher.push({ title: a.title, score: null, max: a.max_score, comment: null, order: a.id });
   }
   // Bài trắc nghiệm đã nộp: đề luyện tập (không thuộc lớp) → tự luyện; đề của lớp → giáo viên giao.
   for (const a of att.data) {
@@ -353,6 +359,13 @@ async function renderWeeklySummary(box, s) {
     const w = weeks.get(iso);
     return el('section', { class: 'week-summary' },
       el('h3', { text: weekRange(iso) }),
+      w.overall ? el('div', { class: 'week-overall' },
+        el('h4', { text: 'Điểm & nhận xét của giáo viên' }),
+        el('ul', { class: 'week-list' }, el('li', {},
+          el('span', { class: 'ws-title' }, el('b', { text: 'Điểm tuần' })),
+          el('span', { class: `ws-score${w.overall.score == null ? ' pending' : ''}`,
+            text: w.overall.score == null ? 'Chưa có điểm' : `${fmtNum(w.overall.score)} / ${fmtNum(w.overall.max)}` }),
+          w.overall.comment ? el('div', { class: 'ws-comment' }, el('span', { class: 'lbl', text: 'Nhận xét: ' }), w.overall.comment) : null))) : null,
       el('h4', { text: `Bài tập tự luyện (${w.practice.length})` }),
       rowsOf(w.practice, (x) => el('li', {},
         el('span', { class: 'ws-title' }, el('b', { text: x.title }), x.topic ? el('span', { class: 'muted small', text: ` · ${x.topic}` }) : null),

@@ -337,7 +337,7 @@ async function renderAssessment(body, a) {
 
   body.append(
     el('h3', { class: 'section-gap', text: `Học sinh (${done}/${students.length} đã có điểm${nWait ? ` · ${nWait} bài học sinh gửi đang chờ chấm` : ''})` }),
-    el('p', { class: 'muted small', text: 'Nhập điểm (có thể để trống) và nhận xét cho từng em, rồi bấm "Lưu tất cả" ở cuối danh sách (hoặc nút "Lưu" của từng em). Học sinh và phụ huynh thấy ngay trên trang của em.' }),
+    el('p', { class: 'muted small', text: 'Nhập điểm (có thể để trống) và nhận xét cho từng em, rồi bấm "Lưu tất cả" ở cuối danh sách (hoặc nút "Lưu" của từng em). Học sinh và phụ huynh thấy ngay ở tab "Kết quả hằng tuần" trên trang của em.' }),
     el('div', { class: 'list' }, cards.map((c) => c.card)),
     el('div', { class: 'row section-gap' }, saveAll));
 }
