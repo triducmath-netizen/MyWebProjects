@@ -1,8 +1,8 @@
 // Trang giáo viên — Giao bài tập về nhà theo bài học (Lớp → Chương → Bài, SGK Kết nối tri thức).
 // Mỗi bài có một bộ đề tương đương trong ngân hàng; khi giao, máy chủ chọn ngẫu nhiên
 // cho mỗi học sinh một đề riêng (lớp ≤ số đề thì không em nào trùng đề).
-import { sb, el, fmtNum, toast, errMsg, fmtDateTime, askConfirm, openDialog } from '../portal/common.js?v=20261202a';
-import { imageUrls, reviewQuestion, fmtDeadline } from '../portal/quiz-common.js?v=20261202a';
+import { sb, el, fmtNum, toast, errMsg, fmtDateTime, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
+import { imageUrls, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT } from '../portal/quiz-common.js?v=20261212a';
 
 const p2 = (n) => String(n).padStart(2, '0');
 const toLocalInput = (ts) => {
@@ -154,13 +154,16 @@ export async function renderHomeworkResults(view, homeworkId, ctx, back) {
   const copyOf = new Map((copies || []).map((z) => [z.student_id, z]));
   const attemptOf = new Map((attempts || []).map((a) => [a.quiz_id, a]));
   const done = (attempts || []).filter((a) => a.submitted_at);
+  // Quá hạn mà không làm → hiện 0 điểm, nhưng KHÔNG tính vào điểm trung bình.
+  const missedOf = (z) => !!z && isMissed({ class_id: h.class_id, published: h.published, due_at: h.due_at }, attemptOf.get(z.id));
   const on10 = done.map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
   const avg = on10.length ? on10.reduce((s, x) => s + x, 0) / on10.length : null;
 
   const rows = (students || []).map((s) => {
     const z = copyOf.get(s.id);
     const a = z && attemptOf.get(z.id);
-    const status = !a ? el('span', { class: 'badge warn', text: 'Chưa làm' })
+    const status = missedOf(z) ? el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })))
+      : !a ? el('span', { class: 'badge warn', text: 'Chưa làm' })
       : !a.submitted_at ? el('span', { class: 'badge', text: 'Đang làm' })
         : el('b', { text: `${fmtNum(a.score)} / ${fmtNum(a.max_score)}` });
     return el('tr', {},

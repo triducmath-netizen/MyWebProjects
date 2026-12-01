@@ -2,9 +2,9 @@ import {
   sb, logout, configured, $, el, loginToEmail, phoneToEmail, weekLabel, fmtNum, fmtDateTime, mondayOf, toISODate,
   toast, errMsg, openDialog, showFiles, notConfiguredNotice, uploadTo,
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
-} from '../portal/common.js?v=20261202a';
+} from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261209d';
+import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
 
 const app = $('#app');
 let currentTab = 'weekly'; // mở sẵn "Bài giáo viên giao"

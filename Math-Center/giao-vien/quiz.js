@@ -1,10 +1,10 @@
 // Trang giáo viên — Bài tập trực tuyến: soạn đề, giao bài, xem kết quả.
-import { sb, el, fmtNum, toast, errMsg, openDialog, uploadTo, BUCKET, fmtDateTime, askConfirm } from '../portal/common.js?v=20261202a';
+import { sb, el, fmtNum, toast, errMsg, openDialog, uploadTo, BUCKET, fmtDateTime, askConfirm } from '../portal/common.js?v=20261212a';
 import {
-  rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline,
-} from '../portal/quiz-common.js?v=20261202a';
-import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261202a';
-import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261207b';
+  rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
+} from '../portal/quiz-common.js?v=20261212a';
+import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261212a';
+import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261212a';
 
 let ctx; // { state, classSelect, rerender }
 let opts = {}; // { bank: true, back } khi mở từ Ngân hàng đề
@@ -438,7 +438,7 @@ export async function deleteQuiz(z, done = () => go({})) {
 async function renderResults(view, quizId) {
   await sb.rpc('finalize_expired_attempts', { p_quiz: quizId });
   const [{ data: z, error }, { data: attempts }, { data: questions }] = await Promise.all([
-    sb.from('quizzes').select('id, title, class_id, due_at').eq('id', quizId).single(),
+    sb.from('quizzes').select('id, title, class_id, due_at, published').eq('id', quizId).single(),
     sb.from('quiz_attempts').select('*').eq('quiz_id', quizId),
     sb.from('quiz_questions').select('*').eq('quiz_id', quizId).order('position').order('id'),
   ]);
@@ -446,6 +446,7 @@ async function renderResults(view, quizId) {
   const { data: students } = await sb.from('students').select('id, code, full_name').eq('class_id', z.class_id).order('full_name');
   const byStudent = new Map((attempts || []).map((a) => [a.student_id, a]));
   const done = (attempts || []).filter((a) => a.submitted_at);
+  // Quá hạn mà không làm → hiện 0 điểm, nhưng KHÔNG tính vào điểm trung bình.
   const on10 = done.map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
   const avg = on10.length ? on10.reduce((s, x) => s + x, 0) / on10.length : null;
   const maxPts = (questions || []).reduce((s, q) => s + Number(q.points), 0);
@@ -453,7 +454,8 @@ async function renderResults(view, quizId) {
   const rows = (students || []).map((s) => {
     const a = byStudent.get(s.id);
     let status;
-    if (!a) status = el('span', { class: 'badge warn', text: 'Chưa làm' });
+    if (isMissed(z, a)) status = el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })));
+    else if (!a) status = el('span', { class: 'badge warn', text: 'Chưa làm' });
     else if (!a.submitted_at) status = el('span', { class: 'badge', text: 'Đang làm' });
     else {
       status = el('div', {}, el('b', { text: `${fmtNum(a.score)} / ${fmtNum(a.max_score)}` }),
