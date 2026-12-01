@@ -8,6 +8,7 @@
 //   nhan:   chữ trên nút (ví dụ "Vào làm bài", "Xem")
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: Câu chặn 10 — Bài toán chia kẹo Euler', moTa: 'Đếm nghiệm nguyên bằng vạch ngăn, kèm cái bẫy hay mất điểm.', ngay: '01/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Tài khoản phụ huynh: tự đăng ký, theo dõi các con', moTa: 'Nhận mã liên kết từ giáo viên, đăng ký bằng số điện thoại hoặc email và xem kết quả của tất cả các con.', ngay: '24/11/2026', link: 'phu-huynh/', nhan: 'Đăng ký' },
   { tieuDe: 'Trang giáo viên có mục Ngân hàng đề', moTa: 'Thầy cô xem và sửa câu hỏi, đáp án, lời giải của các đề luyện tập.', ngay: '24/11/2026', link: 'giao-vien/', nhan: 'Trang giáo viên' },
   { tieuDe: 'Ngân hàng đề Toán 6 – Số nguyên: 10 đề luyện tập', moTa: 'Ba mức độ 1, 2, 3 — học sinh làm trực tuyến, nộp bài là có điểm và lời giải.', ngay: '23/11/2026', link: 'phu-huynh/', nhan: 'Vào luyện đề' },
