@@ -3,8 +3,8 @@
 //   * Quản trị viên: thấy mọi học sinh (cả em chưa xếp lớp) và được "Cho làm lại".
 //   * Giáo viên khác: chỉ xem bài của học sinh các lớp mình.
 //   * Không ai sửa được điểm.
-import { sb, el, fmtNum, errMsg, fmtDateTime, openDialog, toast, askConfirm } from '../portal/common.js?v=20261202a';
-import { imageUrls, reviewQuestion } from '../portal/quiz-common.js?v=20261202a';
+import { sb, el, fmtNum, errMsg, fmtDateTime, openDialog, toast, askConfirm } from '../portal/common.js?v=20261212a';
+import { imageUrls, reviewQuestion, isMissed, MISSED_TEXT, fmtDeadline } from '../portal/quiz-common.js?v=20261212a';
 
 const LEVEL_NAME = { tb: 'Mức độ 1', kha: 'Mức độ 2', gioi: 'Mức độ 3' };
 const PAGE = 50;
@@ -15,6 +15,11 @@ function kindOf(z) {
   if (z?.homework_id) return { key: 'homework', label: 'Bài về nhà' };
   if (z && z.class_id == null) return { key: 'practice', label: 'Luyện đề' };
   return { key: 'class', label: 'Bài của lớp' };
+}
+
+function statusOf(a) {
+  if (a.missed) return 'missed';
+  return a.submitted_at ? 'done' : 'doing';
 }
 
 function quizName(z) {
@@ -44,18 +49,36 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
       : 'Bài học sinh các lớp của bạn làm trên website: luyện đề theo chuyên đề, bài về nhà, đề trực tuyến của lớp. Giáo viên chỉ xem; muốn cho em làm lại, hãy báo quản trị viên.' }),
     box));
 
-  const [{ data: students, error }, { data: attempts, error: e2 }] = await Promise.all([
-    fetchAll(() => sb.from('students').select('id, code, full_name, class_id').order('full_name').order('id')),
+  const nowIso = new Date().toISOString();
+  const [{ data: students, error }, { data: attempts, error: e2 }, { data: overdue, error: e4 }] = await Promise.all([
+    fetchAll(() => sb.from('students').select('id, code, full_name, class_id, created_at').order('full_name').order('id')),
     fetchAll(() => sb.from('quiz_attempts')
       .select('id, quiz_id, student_id, started_at, submitted_at, score, max_score, mode, answers, detail, quizzes(id, title, class_id, homework_id, grade, topic, level)')
       .order('started_at', { ascending: false }).order('id', { ascending: false })),
+    // Bài giáo viên giao đã quá hạn nộp — em nào không làm thì tính 0 điểm.
+    fetchAll(() => sb.from('quizzes')
+      .select('id, title, class_id, student_id, homework_id, grade, topic, level, due_at, published')
+      .not('class_id', 'is', null).eq('published', true).lte('due_at', nowIso).order('id')),
   ]);
-  if (error || e2) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error || e2) })); return; }
+  if (error || e2 || e4) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error || e2 || e4) })); return; }
 
   // Giáo viên: chỉ học sinh các lớp mình (quản trị viên: tất cả).
   const myStudents = admin ? students : students.filter((s) => s.class_id != null && state.classes.some((c) => c.id === s.class_id));
   const byId = new Map(myStudents.map((s) => [s.id, s]));
-  const all = attempts.filter((a) => byId.has(a.student_id));
+  const tried = new Set(attempts.map((a) => `${a.quiz_id}:${a.student_id}`));
+  const missedRows = [];
+  for (const z of overdue) {
+    // Bài về nhà: đề riêng của một em. Bài của lớp: các em đang ở lớp, có tài khoản trước hạn nộp.
+    const who = z.student_id != null ? [byId.get(z.student_id)].filter(Boolean)
+      : myStudents.filter((s) => s.class_id === z.class_id && (!s.created_at || new Date(s.created_at) < new Date(z.due_at)));
+    for (const s of who) {
+      if (tried.has(`${z.id}:${s.id}`) || !isMissed(z, null)) continue;
+      missedRows.push({ id: `m${z.id}-${s.id}`, missed: true, quiz_id: z.id, student_id: s.id, quizzes: z });
+    }
+  }
+  const when = (a) => (a.missed ? a.quizzes.due_at : a.submitted_at || a.started_at) || '';
+  const all = [...attempts.filter((a) => byId.has(a.student_id)), ...missedRows]
+    .sort((x, y) => String(when(y)).localeCompare(String(when(x))));
   const className = new Map(state.classes.map((c) => [c.id, c.name]));
 
   const classes = state.classes.filter((c) => myStudents.some((s) => s.class_id === c.id));
@@ -71,7 +94,7 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
   function fillStudents() {
     const list = myStudents.filter(inClass).filter((s) => all.some((a) => a.student_id === s.id));
     if (filter.studentId && !list.some((s) => String(s.id) === filter.studentId)) filter.studentId = '';
-    studentSel.replaceChildren(el('option', { value: '', text: `Tất cả học sinh (${list.length} em đã làm)` }),
+    studentSel.replaceChildren(el('option', { value: '', text: `Tất cả học sinh (${list.length} em)` }),
       ...list.map((s) => el('option', { value: String(s.id), selected: String(s.id) === filter.studentId, text: `${s.full_name} · ${s.code}` })));
   }
   fillStudents();
@@ -79,7 +102,7 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
     [['', 'Tất cả loại bài'], ['practice', 'Luyện đề'], ['homework', 'Bài về nhà'], ['class', 'Bài của lớp']]
       .map(([v, t]) => el('option', { value: v, selected: v === filter.kind, text: t })));
   const statusSel = el('select', { onchange: (e) => { filter.status = e.target.value; draw(true); } },
-    [['', 'Đã nộp và đang làm'], ['done', 'Đã nộp'], ['doing', 'Đang làm']]
+    [['', 'Tất cả trạng thái'], ['done', 'Đã nộp'], ['doing', 'Đang làm'], ['missed', 'Không nộp (0 điểm)']]
       .map(([v, t]) => el('option', { value: v, selected: v === filter.status, text: t })));
   const out = el('div', { class: 'section-gap' });
   box.replaceChildren(
@@ -98,10 +121,11 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
       return inClass(s)
         && (!filter.studentId || String(a.student_id) === filter.studentId)
         && (!filter.kind || kindOf(a.quizzes).key === filter.kind)
-        && (!filter.status || (filter.status === 'done') === !!a.submitted_at);
+        && (!filter.status || filter.status === statusOf(a));
     });
     if (!rows.length) { out.replaceChildren(el('p', { class: 'muted', text: 'Chưa có bài làm nào.' })); return; }
     const done = rows.filter((a) => a.submitted_at && Number(a.max_score) > 0);
+    // Bài không nộp (0 điểm) không tính vào điểm trung bình.
     const on10 = done.map((a) => (Number(a.score) / Number(a.max_score)) * 10);
     const r2 = (x) => fmtNum(Math.round(x * 100) / 100);
     out.replaceChildren(
@@ -119,6 +143,15 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
   function row(a) {
     const s = byId.get(a.student_id);
     const k = kindOf(a.quizzes);
+    if (a.missed) {
+      return el('tr', {},
+        el('td', {}, el('b', { text: s.full_name }),
+          el('div', { class: 'muted small', text: [s.code, s.class_id ? className.get(s.class_id) : 'Chưa xếp lớp'].filter(Boolean).join(' · ') })),
+        el('td', {}, el('div', { text: quizName(a.quizzes) }), el('span', { class: 'badge', text: k.label })),
+        el('td', {}, el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })))),
+        el('td', { class: 'small', text: `Hết hạn ${fmtDeadline(a.quizzes.due_at)}` }),
+        el('td', {}));
+    }
     const ten = a.submitted_at && Number(a.max_score) > 0 ? (Number(a.score) / Number(a.max_score)) * 10 : null;
     const score = !a.submitted_at ? el('span', { class: 'badge warn', text: 'Đang làm' })
       : el('div', {}, el('b', { text: ten == null ? '—' : `${fmtNum(Math.round(ten * 100) / 100)} / 10` }),

@@ -2,11 +2,11 @@ import {
   sb, logout, configured, $, el, normalizeCode, mondayOf, toISODate, weekLabel, fmtNum,
   randomPassword, uploadTo, toast, errMsg, openDialog, showFiles, FILE_ACCEPT, fileKind, notConfiguredNotice, formatLinkCode, displayLogin,
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm, copyBox, fmtDateTime,
-} from '../portal/common.js?v=20261202a';
+} from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL } from '../portal/config.js';
-import { renderQuizTab } from './quiz.js?v=20261207b';
-import { renderBankTab } from './bank.js?v=20261207b';
-import { renderOnlineTab } from './online-results.js?v=20261207b';
+import { renderQuizTab } from './quiz.js?v=20261212a';
+import { renderBankTab } from './bank.js?v=20261212a';
+import { renderOnlineTab } from './online-results.js?v=20261212a';
 
 const app = $('#app');
 const top = $('#top-actions');
@@ -550,7 +550,13 @@ async function renderStudents(view) {
     return [s.id, data?.code || null];
   })));
 
+  const cls = state.classes.find((c) => c.id === state.classId);
   listBox.replaceChildren(
+    el('div', { class: 'row' },
+      el('button', { class: 'btn btn-navy btn-sm', text: 'In danh sách lớp',
+        onclick: () => printClassDialog(cls, students, linkCodes, parentsOf) }),
+      isAdmin() ? el('button', { class: 'btn btn-outline btn-sm', text: 'Chuyển lớp (năm học mới)',
+        onclick: () => moveClassDialog(cls, students) }) : null),
     el('p', { class: 'muted small', text: 'Mỗi học sinh có 1 tài khoản đăng nhập bằng mã học sinh để làm bài. Phụ huynh tự đăng ký tài khoản riêng (số điện thoại hoặc email) rồi nhập mã liên kết của con — bấm "Mã liên kết" để xem mã và gửi qua Zalo. Bố và mẹ dùng chung một mã; một phụ huynh theo dõi được các con của mình.' }),
     ...students.map((s) => el('div', { class: 'item' },
       el('div', { class: 'meta' },
@@ -578,6 +584,107 @@ async function renderStudents(view) {
         el('button', { class: 'btn btn-gold btn-sm', text: 'Mã liên kết', onclick: () => showLinkCode(s) }),
         isAdmin() ? el('button', { class: 'btn btn-outline btn-sm', text: 'Sửa', onclick: () => editStudent(s) }) : null,
         isAdmin() ? el('button', { class: 'btn btn-danger btn-sm', text: 'Xóa', onclick: () => deleteStudent(s) }) : null))));
+}
+
+// ----- In danh sách học sinh của lớp -----
+function printClassDialog(cls, students, linkCodes, parentsOf) {
+  const withLink = el('input', { type: 'checkbox' });
+  const withParent = el('input', { type: 'checkbox', checked: true });
+  const btn = el('button', { class: 'btn btn-gold', text: 'In danh sách' });
+  const dlg = openDialog(`In danh sách lớp ${cls?.name ?? ''}`, el('div', { class: 'form-grid' },
+    el('p', { class: 'muted small', text: `${students.length} học sinh, xếp theo họ tên. Trình duyệt sẽ mở hộp thoại in — có thể chọn "Lưu thành PDF".` }),
+    el('label', { class: 'check-line' }, withParent, ' Kèm tên phụ huynh đã liên kết'),
+    el('label', { class: 'check-line' }, withLink, ' Kèm mã liên kết phụ huynh'),
+    el('div', { class: 'row' }, btn)));
+  btn.addEventListener('click', () => {
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const head = ['STT', 'Họ và tên', 'Ngày sinh', 'Mã học sinh',
+      ...(withLink.checked ? ['Mã liên kết PH'] : []), ...(withParent.checked ? ['Phụ huynh'] : []), 'Ghi chú'];
+    const rows = students.map((st, i) => [String(i + 1), st.full_name, st.birth_date ? fmtBirth(st.birth_date) : '', st.code,
+      ...(withLink.checked ? [linkCodes.get(st.id) ? formatLinkCode(linkCodes.get(st.id)) : ''] : []),
+      ...(withParent.checked ? [parentsOf(st.id).map((pa) => pa.full_name || displayLogin(pa.login)).join(', ')] : []), '']);
+    const today = new Date().toLocaleDateString('vi-VN');
+    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Danh sách lớp ${esc(cls?.name)}</title>
+<style>
+  body { font-family: "Times New Roman", serif; color: #000; margin: 0; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 4px; }
+  .sub { text-align: center; margin: 0 0 14px; font-size: 11pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 12pt; }
+  th, td { border: 1px solid #000; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  td:first-child, th:first-child { text-align: center; width: 36px; }
+  td:last-child { min-width: 90px; }
+  tr { page-break-inside: avoid; }
+  @page { size: A4 ${head.length > 6 ? 'landscape' : 'portrait'}; margin: 14mm; }
+</style></head><body>
+<h1>DANH SÁCH HỌC SINH LỚP ${esc(cls?.name).toUpperCase()}</h1>
+<p class="sub">Trí Đức Math · Sĩ số: ${students.length} · Ngày in: ${today}</p>
+<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+</body></html>`;
+    // In qua khung ẩn (không bị chặn cửa sổ bật lên, dùng được cả trên điện thoại).
+    const frame = el('iframe', { style: 'position:fixed;right:0;bottom:0;width:0;height:0;border:0', 'aria-hidden': 'true' });
+    document.body.append(frame);
+    frame.contentDocument.open(); frame.contentDocument.write(html); frame.contentDocument.close();
+    dlg.close();
+    setTimeout(() => {
+      frame.contentWindow.focus(); frame.contentWindow.print();
+      setTimeout(() => frame.remove(), 60000);
+    }, 300);
+  });
+}
+
+// ----- Chuyển cả lớp (hoặc một số em) sang lớp khác khi lên năm học mới (chỉ quản trị viên) -----
+function moveClassDialog(cls, students) {
+  const others = state.classes.filter((c) => c.id !== cls?.id)
+    .sort((a, b) => Number(b.active) - Number(a.active) || a.grade - b.grade || a.name.localeCompare(b.name, 'vi'));
+  if (!others.length) { toast('Chưa có lớp nào khác. Tạo lớp mới ở tab Quản trị trước.', 'error'); return; }
+  // Gợi ý lớp đích: lớp đang hoạt động của khối trên.
+  const guess = others.find((c) => c.active && c.grade === (cls?.grade ?? 0) + 1) || others[0];
+  const target = el('select', {}, others.map((c) => el('option', { value: String(c.id), selected: c.id === guess.id,
+    text: `${c.name} (khối ${c.grade}${c.active ? '' : ' · đã ẩn'})` })));
+  const boxes = students.map((st) => [st, el('input', { type: 'checkbox', checked: true })]);
+  const count = el('span', { class: 'muted small' });
+  const btn = el('button', { class: 'btn btn-gold' });
+  const deactivate = el('input', { type: 'checkbox' });
+  const sync = () => {
+    const n = boxes.filter(([, b]) => b.checked).length;
+    count.textContent = `(đã chọn ${n}/${students.length} em)`;
+    btn.textContent = `Chuyển ${n} em`; btn.disabled = !n;
+  };
+  const all = el('input', { type: 'checkbox', checked: true, onchange: (e) => { boxes.forEach(([, b]) => { b.checked = e.target.checked; }); sync(); } });
+  boxes.forEach(([, b]) => b.addEventListener('change', sync));
+  sync();
+  const dlg = openDialog(`Chuyển lớp — ${cls?.name ?? ''}`, el('div', { class: 'form-grid' },
+    el('p', { class: 'muted small', text: 'Dùng khi lên năm học mới: chuyển các em sang lớp mới (tạo lớp mới ở tab Quản trị trước). Mã học sinh, tài khoản, liên kết phụ huynh và toàn bộ điểm cũ được giữ nguyên.' }),
+    el('label', {}, 'Chuyển sang lớp', target),
+    el('label', { class: 'check-line' }, all, ' Chọn tất cả ', count),
+    el('div', { class: 'move-list' }, boxes.map(([st, b]) => el('label', { class: 'check-line' }, b, ` ${st.full_name} · ${st.code}`))),
+    el('label', { class: 'check-line' }, deactivate, ` Ẩn lớp ${cls?.name ?? ''} nếu đã chuyển hết các em (lớp cũ không còn hiện ở các tab nhập điểm, giao bài)`),
+    el('div', { class: 'row' }, btn)));
+  btn.addEventListener('click', async () => {
+    const ids = boxes.filter(([, b]) => b.checked).map(([st]) => st.id);
+    const to = state.classes.find((c) => c.id === Number(target.value));
+    if (!ids.length || !to) return;
+    if (!await askConfirm(`Chuyển ${ids.length} học sinh từ lớp ${cls?.name} sang lớp ${to.name}?`)) return;
+    btn.disabled = true; btn.textContent = 'Đang chuyển…';
+    const { data: moved, error } = await sb.from('students').update({ class_id: to.id }).in('id', ids).select('id');
+    if (error) { toast(errMsg(error), 'error'); sync(); return; }
+    if ((moved?.length ?? 0) < ids.length) {
+      toast(`Chỉ chuyển được ${moved?.length ?? 0}/${ids.length} em (chỉ quản trị viên được chuyển lớp).`, 'error');
+      dlg.close(); renderShell(); return;
+    }
+    let note = '';
+    if (deactivate.checked && ids.length === students.length && cls) {
+      const { error: e2 } = await sb.from('classes').update({ active: false }).eq('id', cls.id);
+      note = e2 ? ` Chưa ẩn được lớp cũ: ${errMsg(e2)}` : ` Đã ẩn lớp ${cls.name}.`;
+      if (!e2) await loadClasses();
+    }
+    dlg.close();
+    toast(`Đã chuyển ${ids.length} em sang lớp ${to.name}.${note}`);
+    state.classId = to.id;
+    renderShell();
+  });
 }
 
 const fmtBirth = (iso) => String(iso).slice(0, 10).split('-').reverse().join('/');
