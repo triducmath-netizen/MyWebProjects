@@ -5,9 +5,13 @@ import {
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
+import { loadGradeVideos, newVideosNotice, renderVideoTab } from '../portal/videos.js?v=20261213a';
 
 const app = $('#app');
-let currentTab = 'weekly'; // mở sẵn "Bài giáo viên giao"
+// Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.
+let currentTab = location.hash === '#video' ? 'video' : 'weekly';
+const videoCache = new Map(); // khối lớp → { videos, seen, fresh } (tải 1 lần mỗi lần mở trang)
+let videoNewsHidden = false;
 const top = $('#top-actions');
 
 if (!configured) {
@@ -234,10 +238,12 @@ async function showStudent(students, s, tab = currentTab) {
           onclick: () => showStudent(students, x) })))
     : null;
 
+  const videoTab = el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === 'video'), text: 'Video bài giảng',
+    onclick: () => showStudent(students, s, 'video') });
   const tabs = el('div', { class: 'tabs', role: 'tablist' },
     [['weekly', 'Bài giáo viên giao'], ['summary', 'Kết quả hằng tuần'], ['quiz', parentMode ? 'Bài trực tuyến đã làm' : 'Luyện đề & bài trực tuyến']].map(([id, label]) =>
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === id), text: label,
-        onclick: () => showStudent(students, s, id) })));
+        onclick: () => showStudent(students, s, id) })), videoTab);
 
   if (parentMode) {
     head.append(el('div', { class: 'acts' },
@@ -245,8 +251,40 @@ async function showStudent(students, s, tab = currentTab) {
   }
   const listBox = el('div', {}, el('p', { class: 'muted', text: 'Đang tải…' }));
   const linksBox = parentMode ? el('div', { class: 'linked-accounts' }) : null;
-  app.replaceChildren(...[switcher, head, linksBox, tabs, listBox].filter(Boolean));
+  const newsBox = el('div');
+  app.replaceChildren(...[switcher, head, linksBox, newsBox, tabs, listBox].filter(Boolean));
   if (linksBox) renderLinkedAccounts(linksBox, s);
+
+  // Video bài giảng của khối lớp em: báo ngay video mới (chuyên đề gì) + số video mới trên tab.
+  const grade = s.classes?.grade ?? null;
+  const videosReady = (async () => {
+    if (!grade) return null;
+    if (!videoCache.has(grade)) {
+      try { videoCache.set(grade, await loadGradeVideos(grade)); }
+      catch (err) { console.warn('Không tải được video:', errMsg(err)); return null; }
+    }
+    return videoCache.get(grade);
+  })();
+  const showVideoBadge = (data) => {
+    const n = data?.fresh.length || 0;
+    videoTab.replaceChildren('Video bài giảng', n ? el('span', { class: 'tab-new', text: `${n} mới` }) : '');
+  };
+  videosReady.then((data) => {
+    showVideoBadge(data);
+    if (data && tab !== 'video' && !videoNewsHidden) {
+      const note = newVideosNotice(grade, data.fresh, () => showStudent(students, s, 'video'));
+      if (note) {
+        note.querySelector('.icon-btn')?.addEventListener('click', () => { videoNewsHidden = true; });
+        newsBox.replaceChildren(note);
+      }
+    }
+  });
+  if (tab === 'video') {
+    const data = await videosReady;
+    if (grade && !data) { listBox.replaceChildren(el('p', { class: 'error-text', text: 'Chưa tải được video. Em thử tải lại trang nhé.' })); return; }
+    renderVideoTab(listBox, grade, data || { videos: [], seen: new Set(), fresh: [] }, () => showVideoBadge(data));
+    return;
+  }
   if (tab === 'quiz') { renderQuizList(listBox, s); return; }
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
 
