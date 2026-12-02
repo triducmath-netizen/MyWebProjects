@@ -8,6 +8,7 @@
 //   nhan:   chữ trên nút (ví dụ "Vào làm bài", "Xem")
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: 2 bài Toán nâng cao lớp 10 về Vectơ', moTa: 'Tập hợp điểm bằng tích vô hướng và giá trị nhỏ nhất của độ dài vectơ — kèm bài giải mẫu và bài tập tương tự.', ngay: '02/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Toán nâng cao lớp 6 — Chia hết của tổng lũy thừa', moTa: 'Vì sao 4 + 4² + … + 4⁹⁹ chia hết cho 21? Nhóm số hạng và đặt thừa số chung, kèm bài tập tương tự.', ngay: '02/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Bài toán chia kẹo Euler', moTa: 'Đếm nghiệm nguyên bằng vạch ngăn, kèm cái bẫy hay mất điểm.', ngay: '01/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Tài khoản phụ huynh: tự đăng ký, theo dõi các con', moTa: 'Nhận mã liên kết từ giáo viên, đăng ký bằng số điện thoại hoặc email và xem kết quả của tất cả các con.', ngay: '24/11/2026', link: 'phu-huynh/', nhan: 'Đăng ký' },
