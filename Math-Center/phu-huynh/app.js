@@ -5,7 +5,7 @@ import {
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
-import { loadGradeVideos, newVideosNotice, renderVideoTab } from '../portal/videos.js?v=20261213a';
+import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 
 const app = $('#app');
 // Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.
@@ -67,7 +67,9 @@ function renderLogin() {
     el('p', { class: 'muted small' }, 'Phụ huynh chưa có tài khoản? ',
       el('a', { href: '#dang-ky', text: 'Đăng ký tài khoản phụ huynh', onclick: (e) => { e.preventDefault(); renderSignup(); } })),
     el('p', { class: 'muted small' },
-      el('a', { href: '#quen-mat-khau', text: 'Quên mật khẩu?', onclick: (e) => { e.preventDefault(); forgotPassword(); } }))));
+      el('a', { href: '#quen-mat-khau', text: 'Quên mật khẩu?', onclick: (e) => { e.preventDefault(); forgotPassword(); } }))),
+    // Kho video miễn phí: phụ huynh / học sinh xem được ngay, chưa cần đăng nhập.
+    el('div', { class: 'public-after-link' }, publicVideoSection(null)));
   (lastCode ? form.password : form.code).focus();
 }
 
@@ -183,7 +185,7 @@ async function renderDashboard(user) {
     app.replaceChildren(el('div', { class: 'panel narrow-panel' },
       el('h2', { text: 'Liên kết với học sinh' }),
       el('p', { class: 'muted', text: 'Nhập mã liên kết do giáo viên Trí Đức Math gửi để xem kết quả học tập của con. Chỉ cần liên kết một lần; những lần sau thông tin của con tự hiện.' }),
-      form));
+      form), el('div', { class: 'public-after-link' }, publicVideoSection(null)));
     form.querySelector('input').focus();
     return;
   }
@@ -276,6 +278,14 @@ async function showStudent(students, s, tab = currentTab) {
       if (note) {
         note.querySelector('.icon-btn')?.addEventListener('click', () => { videoNewsHidden = true; });
         newsBox.replaceChildren(note);
+      }
+    }
+    // Không có video mới riêng của khối → giới thiệu video mới trên kênh (kho video miễn phí).
+    if (tab !== 'video' && !videoNewsHidden && !newsBox.firstChild) {
+      const promo = publicPromoNotice(grade, () => showStudent(students, s, 'video'));
+      if (promo) {
+        promo.querySelector('.icon-btn')?.addEventListener('click', () => { videoNewsHidden = true; });
+        newsBox.replaceChildren(promo);
       }
     }
   });

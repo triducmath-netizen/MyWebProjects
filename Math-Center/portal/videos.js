@@ -86,7 +86,8 @@ export function renderVideoTab(box, grade, data, onViewed) {
   if (!grade) {
     box.replaceChildren(el('div', { class: 'panel empty' },
       el('h2', { text: 'Chưa xếp lớp' }),
-      el('p', { class: 'muted', text: 'Em chưa được xếp vào lớp nào nên chưa xem được video bài giảng. Em nhờ giáo viên xếp lớp nhé.' })));
+      el('p', { class: 'muted', text: 'Em chưa được xếp vào lớp nào nên chưa xem được video bài giảng riêng của lớp. Em nhờ giáo viên xếp lớp nhé.' })),
+      publicVideoSection(null));
     return;
   }
   const { videos, seen, fresh } = data;
@@ -96,9 +97,9 @@ export function renderVideoTab(box, grade, data, onViewed) {
       el('h2', { text: `Video bài giảng lớp ${grade}` }),
       el('p', { class: 'muted small', text: `Video dành riêng cho học sinh lớp ${grade} của Trí Đức Math, chia theo chuyên đề. Bấm vào video để xem.` })));
   if (!videos.length) {
-    box.replaceChildren(head, el('div', { class: 'panel empty' },
-      el('h2', { text: 'Video đang được chuẩn bị' }),
-      el('p', { class: 'muted', text: `Thầy cô đang chuẩn bị video bài giảng lớp ${grade}. Khi có video mới, em sẽ thấy thông báo ngay lúc đăng nhập.` })));
+    box.replaceChildren(head, el('p', { class: 'video-wait muted small',
+      text: `Thầy cô đang chuẩn bị video riêng cho lớp ${grade}. Khi có video mới, em sẽ thấy thông báo ngay lúc đăng nhập. Trong lúc chờ, em xem các video miễn phí bên dưới nhé.` }),
+      publicVideoSection(grade));
     return;
   }
 
@@ -131,7 +132,7 @@ export function renderVideoTab(box, grade, data, onViewed) {
     listBox.replaceChildren(...(out.length ? out : [el('p', { class: 'muted', text: 'Không có video nào khớp từ khoá.' })]));
   }
   q.addEventListener('input', draw);
-  box.replaceChildren(head, el('div', { class: 'video-tools' }, q), groups.length > 1 ? chips : null, listBox);
+  box.replaceChildren(head, el('div', { class: 'video-tools' }, q), groups.length > 1 ? chips : null, listBox, publicVideoSection(grade));
   draw();
 }
 
@@ -159,16 +160,89 @@ export function videoCard(v, { isNew = false, watched = false, onclick } = {}) {
   return b;
 }
 
-// Khung xem video YouTube (dùng kiểu .vb-modal của trang Video bài giảng).
+// ---------- Kho video miễn phí (video-bai-giang/danh-sach.js) trên trang học sinh & phụ huynh ----------
+// Trang nạp danh-sach.js trước (window.VIDEO_BAI_GIANG, window.KENH_YOUTUBE). Video công khai, để
+// quảng bá kênh: video hợp khối của con (trường khoi) lên đầu, có nút xem kênh / đăng ký kênh YouTube.
+const PUBLIC_BASE = '../video-bai-giang/';
+const PROMO_DAYS = 14; // video công khai đăng trong 14 ngày gần đây → báo "Video mới trên kênh"
+const parseDmy = (s) => { const m = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0; };
+
+export function publicVideos(grade) {
+  const list = (window.VIDEO_BAI_GIANG || []).map((v) => {
+    const file = String(v.file || '').trim();
+    return {
+      youtube_id: youtubeId(v.youtube), file: file && PUBLIC_BASE + file, poster: v.anh ? PUBLIC_BASE + v.anh : '',
+      title: v.tieuDe, topic: v.chuDe || '', description: v.moTa || '', date: v.ngay || '', time: parseDmy(v.ngay),
+      grades: Array.isArray(v.khoi) ? v.khoi.map(Number) : [], doc: !!v.doc, lop: Number(v.lop) || 0,
+    };
+  }).filter((v) => (v.youtube_id || v.file) && v.title && !v.lop);
+  const fits = (v) => !!grade && v.grades.includes(grade);
+  return list.map((v) => ({ ...v, fits: fits(v) })).sort((a, b) => (b.fits - a.fits) || (b.time - a.time));
+}
+
+function channelLinks() {
+  const ch = String(window.KENH_YOUTUBE || '').trim();
+  if (!/^https:\/\//.test(ch)) return null;
+  return el('div', { class: 'pv-channel' },
+    el('a', { class: 'btn btn-navy btn-sm', href: ch, target: '_blank', rel: 'noopener', text: 'Xem kênh YouTube Trí Đức Math' }),
+    el('a', { class: 'btn btn-outline btn-sm', href: `${ch}?sub_confirmation=1`, target: '_blank', rel: 'noopener', text: 'Đăng ký kênh' }));
+}
+
+function publicCard(v, grade) {
+  const b = el('button', { class: 'vb-card', type: 'button', onclick: () => openPlayer(v) });
+  const src = v.poster || (v.youtube_id ? thumbUrl(v.youtube_id) : '');
+  const thumb = el('span', { class: 'vb-thumb' }, src ? el('img', { src, alt: '', loading: 'lazy' }) : null, el('span', { class: 'vb-play' }, playIcon()));
+  if (v.fits) thumb.append(el('span', { class: 'vb-new', text: `Hợp với lớp ${grade}` }));
+  b.append(thumb, el('span', { class: 'vb-body' },
+    v.topic ? el('span', { class: 'vb-meta' }, el('span', { class: 'vb-topic', text: v.topic })) : null,
+    el('span', { class: 'vb-title', text: v.title }),
+    v.description ? el('span', { class: 'vb-desc', text: v.description }) : null,
+    v.date ? el('span', { class: 'vb-date', text: `Đăng ngày ${v.date}` }) : null));
+  return b;
+}
+
+// Mục "Video miễn phí của Trí Đức Math" (đặt dưới video theo khối, hoặc dưới ô liên kết học sinh).
+export function publicVideoSection(grade) {
+  const list = publicVideos(grade);
+  if (!list.length) return null;
+  return el('section', { class: 'video-topic public-videos' },
+    el('div', { class: 'video-topic-head' },
+      el('h3', { text: 'Video miễn phí của Trí Đức Math' }),
+      el('span', { class: 'muted small', text: `${list.length} video · cũng có trên kênh YouTube` })),
+    el('p', { class: 'muted small pv-note', text: 'Bài giảng Toán nâng cao theo lớp và chữa các câu khó trong đề thi. Phụ huynh có thể xem cùng con và chia sẻ cho các bạn học.' }),
+    el('div', { class: 'vb-grid' }, list.map((v) => publicCard(v, grade))),
+    channelLinks());
+}
+
+// Hộp "Video mới trên kênh" (khi không có video mới riêng của khối): video công khai mới nhất, ưu tiên đúng khối.
+export function publicPromoNotice(grade, onOpen) {
+  const since = Date.now() - PROMO_DAYS * 864e5;
+  const v = publicVideos(grade).filter((x) => x.time >= since).sort((a, b) => (b.fits - a.fits) || (b.time - a.time))[0];
+  if (!v) return null;
+  const box = el('div', { class: 'video-news', role: 'status' },
+    el('span', { class: 'video-news-icon', 'aria-hidden': 'true' }, playIcon()),
+    el('div', { class: 'video-news-body' },
+      el('b', { text: v.fits ? `Video mới hợp với lớp ${grade}` : 'Video mới trên kênh Trí Đức Math' }),
+      el('p', { class: 'pv-promo-title' }, el('span', { class: 'video-news-topic', text: v.topic ? `${v.topic}: ` : '' }), v.title)),
+    el('div', { class: 'video-news-acts' },
+      el('button', { class: 'btn btn-gold btn-sm', type: 'button', text: 'Xem ngay', onclick: () => openPlayer(v) }),
+      onOpen ? el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: 'Tất cả video', onclick: onOpen }) : null,
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Ẩn thông báo', text: '×', onclick: () => box.remove() })));
+  return box;
+}
+
+// Khung xem video (dùng kiểu .vb-modal của trang Video bài giảng): YouTube hoặc file .mp4 tự lưu trên web.
 export function openPlayer(v) {
   const last = document.activeElement;
   const close = () => { modal.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); last?.focus?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   const closeBtn = el('button', { class: 'vb-close', type: 'button', 'aria-label': 'Đóng video', text: '×', onclick: close });
-  const frame = el('iframe', {
-    src: `https://www.youtube-nocookie.com/embed/${v.youtube_id}?autoplay=1&rel=0`, title: v.title,
-    allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true });
-  const modal = el('div', { class: 'vb-modal' },
+  const frame = v.file
+    ? el('video', { src: v.file, poster: v.poster || null, controls: true, autoplay: true, playsinline: true, preload: 'metadata', controlslist: 'nodownload', title: v.title })
+    : el('iframe', {
+      src: `https://www.youtube-nocookie.com/embed/${v.youtube_id}?autoplay=1&rel=0`, title: v.title,
+      allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true });
+  const modal = el('div', { class: v.doc ? 'vb-modal doc' : 'vb-modal' },
     el('div', { class: 'vb-modal-box', role: 'dialog', 'aria-modal': 'true', 'aria-label': v.title },
       el('div', { class: 'vb-modal-head' }, el('h2', { text: v.title }), closeBtn),
       el('div', { class: 'vb-player' }, frame),

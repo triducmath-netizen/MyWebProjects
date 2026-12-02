@@ -7,7 +7,7 @@ import { SUPABASE_URL } from '../portal/config.js';
 import { renderQuizTab } from './quiz.js?v=20261212a';
 import { renderBankTab } from './bank.js?v=20261212a';
 import { renderOnlineTab } from './online-results.js?v=20261212a';
-import { renderVideoAdmin } from '../portal/videos.js?v=20261213a';
+import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
 
 const app = $('#app');
 const top = $('#top-actions');
