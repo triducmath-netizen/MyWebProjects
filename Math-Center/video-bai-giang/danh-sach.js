@@ -17,6 +17,7 @@
 //            đưa video này lên đầu và gắn nhãn "Hợp với lớp …" cho đúng khối của con.
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng. Xoá dấu // ở đầu dòng mẫu để dòng đó có hiệu lực.
 window.VIDEO_BAI_GIANG = [
+  { file: 'video/huong-dan-phu-huynh.mp4', anh: 'video/huong-dan-phu-huynh.jpg', tieuDe: 'Hướng dẫn sử dụng triducmath.vn cho phụ huynh và học sinh', chuDe: 'Hướng dẫn sử dụng', moTa: 'Đăng nhập, làm bài, nộp bài, xem video bài giảng và cách phụ huynh theo dõi kết quả của con mỗi tuần.', ngay: '02/12/2026' },
   { youtube: 'https://youtu.be/NKYuPEnUvsE', tieuDe: 'Toán nâng cao lớp 6 — Chứng minh tổng lũy thừa chia hết cho 21', khoi: [6], chuDe: 'Toán nâng cao · Lớp 6', moTa: 'M = 4 + 4² + … + 4⁹⁹ chia hết cho 21: nhóm 3 số hạng, đếm số hạng, đặt thừa số chung — kèm bài giải mẫu và 3 bài tập tương tự.', ngay: '02/12/2026' },
   { youtube: 'https://youtu.be/V3jJlKeBdNY', tieuDe: 'Câu chặn 10 — Bài toán chia kẹo Euler', khoi: [11, 12], chuDe: 'Câu chặn 10 · Tổ hợp', moTa: 'Chia 20 cái kẹo cho 3 em bé: đếm nghiệm nguyên bằng vạch ngăn, “ít nhất” thì phát trước, “nhiều nhất” thì lấy phần bù.', ngay: '01/12/2026' },
   { file: 'video/cau-chan-10-cau-01.mp4', anh: 'video/cau-chan-10-cau-01.jpg', tieuDe: 'Câu chặn 10 — Xác suất tam giác cân trong đa giác đều 39 đỉnh', khoi: [11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Đếm tam giác cân theo đỉnh cân, trừ tam giác đều — ra xác suất chỉ trong vài bước.', ngay: '30/11/2026' },
