@@ -1,4 +1,5 @@
-// Trang Video bài giảng (công khai, không cần đăng nhập): kho video dùng chung + bài giảng theo lớp, mở video trong khung xem.
+// Trang Video bài giảng (công khai, không cần đăng nhập): kho video dùng chung, mở video trong khung xem.
+// Bài giảng theo lớp: chỉ có link sang trang học sinh (phải đăng nhập, mỗi em xem đúng khối mình).
 (function () {
   // Menu trên điện thoại
   const toggle = document.querySelector('.nav-toggle');
@@ -23,7 +24,7 @@
 
   const videos = (window.VIDEO_BAI_GIANG || [])
     .map((v, i) => ({ ...v, yt: youtubeId(v.youtube), file: String(v.file || '').trim(), lop: Number(v.lop) || 0, key: String(i) }))
-    .filter((v) => (v.yt || v.file) && v.tieuDe);
+    .filter((v) => (v.yt || v.file) && v.tieuDe && !v.lop);
 
   const channel = String(window.KENH_YOUTUBE || '').trim();
   if (/^https:\/\//.test(channel)) {
@@ -32,11 +33,10 @@
     a.hidden = false;
   }
 
-  // Video có "lop" (6–12) → mục "Bài giảng theo lớp"; không có lớp → "Kho video dùng chung".
+  // Trang công khai chỉ hiện "Kho video dùng chung". Bài giảng theo lớp nằm trên trang học sinh
+  // (giáo viên thêm ở trang giáo viên → tab Video bài giảng), chỉ học sinh đúng khối mới xem được.
   const q = document.getElementById('vb-q');
-  const filters = document.getElementById('vb-filters');
-  const LOPS = [6, 7, 8, 9, 10, 11, 12];
-  let lopChon = 'all';
+  q.addEventListener('input', render);
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -44,24 +44,6 @@
     if (text != null) n.textContent = text;
     return n;
   }
-
-  [['all', 'Tất cả']].concat(LOPS.map((l) => [String(l), 'Lớp ' + l])).forEach(([val, label]) => {
-    const b = el('button', 'vb-chip', label);
-    b.type = 'button';
-    b.dataset.val = val;
-    const n = videos.filter((v) => v.lop && (val === 'all' || v.lop === Number(val))).length;
-    if (n) b.appendChild(el('span', 'vb-chip-n', String(n)));
-    b.setAttribute('aria-pressed', String(val === lopChon));
-    filters.appendChild(b);
-  });
-  filters.addEventListener('click', (e) => {
-    const b = e.target.closest('.vb-chip');
-    if (!b) return;
-    lopChon = b.dataset.val;
-    filters.querySelectorAll('.vb-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    render();
-  });
-  q.addEventListener('input', render);
 
   function card(v) {
     const b = el('button', 'vb-card' + (v.doc ? ' vb-card-doc' : ''));
@@ -102,13 +84,8 @@
   function render() {
     const kw = fold(q.value.trim());
     const match = (v) => !kw || fold(v.tieuDe + ' ' + (v.chuDe || '') + ' ' + (v.moTa || '')).includes(kw);
-    const chung = videos.filter((v) => !v.lop && match(v));
-    const theoLop = videos.filter((v) => v.lop && (lopChon === 'all' || v.lop === Number(lopChon)) && match(v));
-    fill('vb-grid-chung', 'vb-none-chung', chung,
+    fill('vb-grid-chung', 'vb-none-chung', videos.filter(match),
       kw ? 'Không có video nào khớp từ khoá.' : 'Video đang được cập nhật — các em quay lại sau nhé!');
-    const tenLop = lopChon === 'all' ? '' : ' lớp ' + lopChon;
-    fill('vb-grid-lop', 'vb-none-lop', theoLop,
-      kw ? 'Không có bài giảng' + tenLop + ' nào khớp từ khoá.' : 'Bài giảng' + tenLop + ' đang được thầy cô chuẩn bị — sắp có!');
   }
   render();
 

@@ -7,6 +7,7 @@ import { SUPABASE_URL } from '../portal/config.js';
 import { renderQuizTab } from './quiz.js?v=20261212a';
 import { renderBankTab } from './bank.js?v=20261212a';
 import { renderOnlineTab } from './online-results.js?v=20261212a';
+import { renderVideoAdmin } from '../portal/videos.js?v=20261213a';
 
 const app = $('#app');
 const top = $('#top-actions');
@@ -87,7 +88,7 @@ async function loadClasses() {
 }
 
 function renderShell() {
-  const tabs = [['grades', 'Nhập kết quả'], ['quiz', 'Bài tập trực tuyến'], ['online', 'Kết quả trực tuyến'], ['bank', 'Ngân hàng đề'], ['students', 'Học sinh & tài khoản']];
+  const tabs = [['grades', 'Nhập kết quả'], ['quiz', 'Bài tập trực tuyến'], ['online', 'Kết quả trực tuyến'], ['bank', 'Ngân hàng đề'], ['videos', 'Video bài giảng'], ['students', 'Học sinh & tài khoản']];
   if (isAdmin()) tabs.push(['admin', 'Lớp & giáo viên'], ['trials', state.newTrials ? `Đăng ký học thử (${state.newTrials})` : 'Đăng ký học thử']);
   const view = el('div');
   app.replaceChildren(
@@ -95,7 +96,7 @@ function renderShell() {
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(state.tab === id), text: label,
         onclick: () => { state.tab = id; state.quizId = null; state.quizResultsId = null; state.homeworkId = null; state.bankQuizId = null; renderShell(); } }))),
     view);
-  if (!state.classes.length && !['admin', 'bank', 'trials', 'online'].includes(state.tab)) {
+  if (!state.classes.length && !['admin', 'bank', 'trials', 'online', 'videos'].includes(state.tab)) {
     view.append(el('div', { class: 'panel empty' },
       el('h2', { text: 'Bạn chưa được phân công lớp nào' }),
       el('p', { class: 'muted', text: isAdmin()
@@ -110,6 +111,7 @@ function renderShell() {
     if (!state.bankQuizId) renderClassTests(view);
     renderBankTab(view, { state, classSelect, rerender: renderShell, isAdmin });
   }
+  else if (state.tab === 'videos') renderVideoAdmin(view, { state, rerender: renderShell });
   else if (state.tab === 'students') renderStudents(view);
   else if (state.tab === 'trials') renderTrials(view);
   else renderAdmin(view);

@@ -8,8 +8,8 @@
 //   youtube: đường link video YouTube (ví dụ "https://youtu.be/abc123XYZ_0" — dán nguyên link là được)
 //   doc:     true nếu là video dọc 9:16 (web nên dùng bản ngang 16:9 → không ghi doc)
 //   tieuDe:  tên bài giảng (ngắn gọn)
-//   lop:     bài giảng theo lớp → ghi số lớp 6–12 (hiện ở mục "Bài giảng theo lớp", lọc theo lớp)
-//            video dùng chung (Câu chặn 10, phương pháp học…) → KHÔNG ghi lop (hiện ở "Kho video dùng chung")
+//   (Bài giảng THEO LỚP không ghi ở đây — vào trang giáo viên → tab "Video bài giảng" để thêm;
+//    video đó chỉ học sinh đúng khối lớp xem được. Dòng nào ở đây có ghi lop sẽ bị bỏ qua.)
 //   chuDe:   loạt video / chương (ví dụ "Câu chặn 10 · Xác suất", "Hàm số")
 //   moTa:    một câu giới thiệu (có thể bỏ trống "")
 //   ngay:    ngày đăng, dạng "ngày/tháng/năm"
@@ -17,7 +17,7 @@
 window.VIDEO_BAI_GIANG = [
   { youtube: 'https://youtu.be/V3jJlKeBdNY', tieuDe: 'Câu chặn 10 — Bài toán chia kẹo Euler', chuDe: 'Câu chặn 10 · Tổ hợp', moTa: 'Chia 20 cái kẹo cho 3 em bé: đếm nghiệm nguyên bằng vạch ngăn, “ít nhất” thì phát trước, “nhiều nhất” thì lấy phần bù.', ngay: '01/12/2026' },
   { file: 'video/cau-chan-10-cau-01.mp4', anh: 'video/cau-chan-10-cau-01.jpg', tieuDe: 'Câu chặn 10 — Xác suất tam giác cân trong đa giác đều 39 đỉnh', chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Đếm tam giác cân theo đỉnh cân, trừ tam giác đều — ra xác suất chỉ trong vài bước.', ngay: '30/11/2026' },
-  // { youtube: 'https://youtu.be/XXXXXXXXXXX', tieuDe: 'Tính đơn điệu của hàm số', lop: 12, chuDe: 'Ứng dụng đạo hàm', moTa: 'Cách lập bảng biến thiên và đọc khoảng đồng biến, nghịch biến.', ngay: '30/11/2026' },
+  // { youtube: 'https://youtu.be/XXXXXXXXXXX', tieuDe: 'Phương pháp học Toán hiệu quả', chuDe: 'Phương pháp học', moTa: 'Một câu giới thiệu.', ngay: '30/11/2026' },
 ];
 
 // Link kênh YouTube của Trí Đức Math (để trống '' nếu chưa có) — hiện nút "Xem kênh YouTube".
