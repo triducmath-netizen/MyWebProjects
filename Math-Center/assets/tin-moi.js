@@ -9,6 +9,7 @@
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
   { tieuDe: 'Video mới: Câu chặn 10 — Xác suất đa giác đều 24 đỉnh', moTa: 'Tổng bình phương chia hết cho 4 — nhìn đúng tính chẵn lẻ là cả bài gọn lại, kèm cái bẫy quên chọn hình vuông.', ngay: '03/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
+  { tieuDe: 'Video mới: Câu chặn 10 — Xác suất “Điểm vàng” 20 bóng đèn', moTa: 'Mẹo “nửa đường tròn” đếm tam giác không chứa tâm mà không cần vẽ, kèm bẫy tam giác vuông.', ngay: '02/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: 2 bài Toán nâng cao lớp 10 về Vectơ', moTa: 'Dành cho học sinh lớp 10 (đăng nhập để xem). Tập hợp điểm bằng tích vô hướng và giá trị nhỏ nhất của độ dài vectơ — kèm bài giải mẫu và bài tập tương tự.', ngay: '02/12/2026', link: 'phu-huynh/', nhan: 'Đăng nhập để xem' },
   { tieuDe: 'Video mới: Toán nâng cao lớp 6 — Chia hết của tổng lũy thừa', moTa: 'Dành cho học sinh lớp 6 (đăng nhập để xem). Vì sao 4 + 4² + … + 4⁹⁹ chia hết cho 21? Nhóm số hạng và đặt thừa số chung, kèm bài tập tương tự.', ngay: '02/12/2026', link: 'phu-huynh/', nhan: 'Đăng nhập để xem' },
   { tieuDe: 'Video mới: Câu chặn 10 — Bài toán chia kẹo Euler', moTa: 'Đếm nghiệm nguyên bằng vạch ngăn, kèm cái bẫy hay mất điểm.', ngay: '01/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
