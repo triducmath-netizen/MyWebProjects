@@ -17,6 +17,7 @@
 //            đưa video này lên đầu và gắn nhãn "Hợp với lớp …" cho đúng khối của con.
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng. Xoá dấu // ở đầu dòng mẫu để dòng đó có hiệu lực.
 window.VIDEO_BAI_GIANG = [
+  { youtube: 'https://youtu.be/KzW1uRcozjA', tieuDe: 'Câu chặn 10 — Xác suất đa giác đều 24 đỉnh: tổng bình phương chia hết cho 4', khoi: [11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Điền 1–24 vào 24 đỉnh đa giác đều: đa giác có đúng 6 hình vuông rời nhau, bình phương chia 4 chỉ dư 0 hoặc 1 — chỉ cần xét chẵn lẻ.', ngay: '03/12/2026' },
   { file: 'video/huong-dan-phu-huynh.mp4', anh: 'video/huong-dan-phu-huynh.jpg', tieuDe: 'Hướng dẫn sử dụng triducmath.vn cho phụ huynh và học sinh', chuDe: 'Hướng dẫn sử dụng', moTa: 'Đăng nhập, làm bài, nộp bài, xem video bài giảng và cách phụ huynh theo dõi kết quả của con mỗi tuần.', ngay: '02/12/2026' },
   { youtube: 'https://youtu.be/V3jJlKeBdNY', tieuDe: 'Câu chặn 10 — Bài toán chia kẹo Euler', khoi: [11, 12], chuDe: 'Câu chặn 10 · Tổ hợp', moTa: 'Chia 20 cái kẹo cho 3 em bé: đếm nghiệm nguyên bằng vạch ngăn, “ít nhất” thì phát trước, “nhiều nhất” thì lấy phần bù.', ngay: '01/12/2026' },
   { file: 'video/cau-chan-10-cau-01.mp4', anh: 'video/cau-chan-10-cau-01.jpg', tieuDe: 'Câu chặn 10 — Xác suất tam giác cân trong đa giác đều 39 đỉnh', khoi: [11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Đếm tam giác cân theo đỉnh cân, trừ tam giác đều — ra xác suất chỉ trong vài bước.', ngay: '30/11/2026' },
