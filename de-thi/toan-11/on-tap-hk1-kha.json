@@ -1,0 +1,320 @@
+{
+  "grade": 11,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan11-on-tap-hk1-kha-01",
+      "title": "Ôn tập học kì I — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 2 (vận dụng), cấu trúc thi TN THPT, 90 phút: phương trình lượng giác và dao động điều hòa, cấp số trong thực tế, mốt – tứ phân vị của mẫu số liệu ghép nhóm, giao tuyến – thiết diện – phép chiếu song song, giới hạn và liên tục có tham số (hết Chương V).",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Tập giá trị của hàm số $y=3-2\\cos x$ là",
+          "options": [
+            "$[-1;5]$",
+            "$[3;5]$",
+            "$[1;5]$",
+            "$[1;3]$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Vì $-1\\le\\cos x\\le1$ nên $-2\\le-2\\cos x\\le2$, suy ra $1\\le y\\le5$; $y=1$ khi $\\cos x=1$, $y=5$ khi $\\cos x=-1$. Tập giá trị là $[1;5]$. Phương án $[3;5]$ là chỉ xét $\\cos x\\le0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số nghiệm thuộc đoạn $[-\\pi;2\\pi]$ của phương trình $2\\sin x+1=0$ là",
+          "options": [
+            "$4$",
+            "$3$",
+            "$2$",
+            "$6$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\sin x=-\\dfrac12\\Leftrightarrow x=-\\dfrac{\\pi}{6}+k2\\pi$ hoặc $x=\\dfrac{7\\pi}{6}+k2\\pi$. Trên $[-\\pi;2\\pi]$: họ thứ nhất cho $-\\dfrac{\\pi}{6}$, $\\dfrac{11\\pi}{6}$; họ thứ hai cho $-\\dfrac{5\\pi}{6}$, $\\dfrac{7\\pi}{6}$. Có $4$ nghiệm. Phương án $2$ là chỉ xét một chu kì $[0;2\\pi]$. Chọn A.",
+          "verify": "(()=>{const f=x=>2*Math.sin(x)+1;let c=0;const h=1e-3;for(let x=-Math.PI+0.00037;x<2*Math.PI;x+=h){if(f(x)*f(x+h)<0)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong các dãy số $(u_n)$ cho bởi số hạng tổng quát dưới đây, dãy số nào là dãy số giảm?",
+          "options": [
+            "$u_n=n^2-4n$",
+            "$u_n=\\dfrac{n+2}{n+1}$",
+            "$u_n=\\dfrac{(-1)^n}{n}$",
+            "$u_n=\\dfrac{2^n}{n}$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$u_n=\\dfrac{n+2}{n+1}=1+\\dfrac{1}{n+1}$, khi $n$ tăng thì $\\dfrac{1}{n+1}$ giảm nên $u_{n+1}<u_n$: dãy giảm. Dãy $n^2-4n$ có $u_1=-3>u_2=-4$ nhưng $u_3=-3>u_2$ nên không đơn điệu; dãy $\\dfrac{(-1)^n}{n}$ đổi dấu liên tục; dãy $\\dfrac{2^n}{n}$ có $u_1=u_2=2$, $u_3=\\dfrac83$ nên không giảm. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho cấp số cộng $(u_n)$ thỏa mãn $u_2+u_5=20$ và $u_4=12$. Tổng $10$ số hạng đầu tiên của cấp số cộng là",
+          "options": [
+            "$180$",
+            "$200$",
+            "$160$",
+            "$220$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\begin{cases}2u_1+5d=20\\\\u_1+3d=12\\end{cases}\\Leftrightarrow\\begin{cases}u_1=0\\\\d=4\\end{cases}$. $S_{10}=\\dfrac{10(2u_1+9d)}{2}=5\\cdot36=180$. Phương án $200$ là dùng nhầm $S_{10}=5(2u_1+10d)$. Chọn A.",
+          "verify": "(()=>{for(let d=-20;d<=20;d++){const u1=12-3*d;if(2*u1+5*d===20){let s=0;for(let k=0;k<10;k++)s+=u1+k*d;return s}}})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho cấp số nhân $(u_n)$ có $u_2=6$ và $u_5=162$. Số hạng $u_7$ bằng",
+          "options": [
+            "$486$",
+            "$4374$",
+            "$729$",
+            "$1458$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\dfrac{u_5}{u_2}=q^3=27\\Rightarrow q=3$, $u_1=\\dfrac{u_2}{q}=2$. $u_7=u_1q^6=2\\cdot729=1458$. Phương án $486$ là $u_6$; $4374$ là $u_8$; $729$ là quên nhân $u_1$. Chọn D.",
+          "verify": "(()=>{const q=Math.cbrt(162/6),u1=6/q;return Math.round(u1*q**6)})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giới hạn $\\lim\\dfrac{3^n-2\\cdot5^n}{5^n+4}$ bằng",
+          "options": [
+            "$\\dfrac35$",
+            "$-2$",
+            "$0$",
+            "$-\\infty$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Chia cả tử và mẫu cho $5^n$: $\\lim\\dfrac{\\left(\\frac35\\right)^n-2}{1+\\frac{4}{5^n}}=\\dfrac{0-2}{1+0}=-2$ (vì $\\left(\\frac35\\right)^n\\to0$). Phương án $\\dfrac35$ là chia nhầm hệ số của hai lũy thừa khác cơ số. Chọn B.",
+          "verify": "(n=>Math.round((3**n-2*5**n)/(5**n+4)*1e6)/1e6)(60)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giới hạn $\\lim\\limits_{x\\to2^-}\\dfrac{x+1}{x-2}$ bằng",
+          "options": [
+            "$-\\infty$",
+            "$+\\infty$",
+            "$\\dfrac32$",
+            "$0$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Khi $x\\to2^-$: tử $x+1\\to3>0$, mẫu $x-2\\to0$ và $x-2<0$. Do đó $\\lim\\limits_{x\\to2^-}\\dfrac{x+1}{x-2}=-\\infty$. Phương án $+\\infty$ là giới hạn bên phải. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{x^2-3x+2}{x-1} & \\text{khi } x\\neq1\\\\ 2m+1 & \\text{khi } x=1\\end{cases}$. Giá trị của $m$ để hàm số liên tục tại $x=1$ là",
+          "options": [
+            "$0$",
+            "$1$",
+            "$-2$",
+            "$-1$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\lim\\limits_{x\\to1}\\dfrac{(x-1)(x-2)}{x-1}=\\lim\\limits_{x\\to1}(x-2)=-1$. Hàm số liên tục tại $x=1\\Leftrightarrow2m+1=-1\\Leftrightarrow m=-1$. Phương án $0$ là cho $2m+1=1$ (nhầm giới hạn bằng $1$). Chọn D.",
+          "verify": "(()=>{const L=Math.round((((1+1e-7)**2-3*(1+1e-7)+2)/1e-7)*1e5)/1e5;for(let m=-5;m<=5;m++)if(2*m+1===L)return m})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Đường thẳng $MN$ song song với mặt phẳng nào dưới đây?",
+          "options": [
+            "$(ABD)$",
+            "$(BCD)$",
+            "$(ACD)$",
+            "$(ABC)$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$MN$ là đường trung bình của tam giác $ABC$ nên $MN\\parallel BC$, mà $BC\\subset(BCD)$ và $MN\\not\\subset(BCD)$, nên $MN\\parallel(BCD)$. Đường thẳng $MN$ nằm trong $(ABC)$; cắt $(ABD)$ tại $M$ và cắt $(ACD)$ tại $N$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình thang, $AB\\parallel CD$ và $AB=2CD$ (hình bên). Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ là",
+          "options": [
+            "đường thẳng đi qua $S$ và song song với $AB$",
+            "đường thẳng $SO$ với $O$ là giao điểm của $AC$ và $BD$",
+            "đường thẳng đi qua $S$ và song song với $AD$",
+            "đường thẳng $SI$ với $I$ là giao điểm của $AD$ và $BC$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Vì $ABCD$ là hình thang có hai đáy $AB$, $CD$ khác độ dài nên hai cạnh bên $AD$, $BC$ cắt nhau tại $I$. Điểm $I$ thuộc cả $(SAD)$ và $(SBC)$; điểm $S$ cũng chung. Vậy giao tuyến là $SI$. Đường thẳng qua $S$ song song $AB$ là giao tuyến của $(SAB)$ và $(SCD)$. Chọn D.",
+          "image": "hinh/on-tap-hk1/kha-cau-10.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Qua phép chiếu song song, hình chiếu của một hình vuông không thể là hình nào dưới đây?",
+          "options": [
+            "Hình bình hành",
+            "Hình thoi",
+            "Hình thang có hai đáy không bằng nhau",
+            "Hình chữ nhật"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song (hoặc trùng nhau) và giữ nguyên tỉ số độ dài của hai đoạn thẳng cùng phương. Hình vuông có hai cặp cạnh đối song song và bằng nhau nên hình chiếu (nếu không suy biến thành đoạn thẳng) là một hình bình hành — có thể là hình thoi, hình chữ nhật. Hình chiếu không thể là hình thang có hai đáy không bằng nhau. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Thời gian sử dụng điện thoại mỗi ngày (đơn vị: giờ) của $50$ học sinh được ghi lại như sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Thời gian (giờ)} & [0;1) & [1;2) & [2;3) & [3;4) & [4;5) \\\\\\hline \\text{Số học sinh} & 6 & 10 & 16 & 12 & 6 \\\\\\hline\\end{array}$$Mốt của mẫu số liệu ghép nhóm trên là",
+          "options": [
+            "$2{,}5$",
+            "$2{,}4$",
+            "$2{,}6$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Nhóm $[2;3)$ có tần số lớn nhất $n_3=16$, nhóm trước có $n_2=10$, nhóm sau có $n_4=12$. $M_0=2+\\dfrac{16-10}{(16-10)+(16-12)}\\cdot1=2+\\dfrac{6}{10}=2{,}6$ (giờ). Phương án $2{,}5$ là lấy giá trị đại diện của nhóm chứa mốt. Chọn C.",
+          "verify": "((u,n)=>{let j=0;n.forEach((x,i)=>{if(x>n[j])j=i});const a=n[j]-(n[j-1]||0),b=n[j]-(n[j+1]||0);return u[j]+a/(a+b)*(u[j+1]-u[j])})([0,1,2,3,4,5],[6,10,16,12,6])"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một vật dao động điều hòa có li độ (đơn vị: cm) theo thời gian $t$ (giây) là $x(t)=4\\cos\\left(\\pi t+\\dfrac{\\pi}{3}\\right)$, $t\\ge0$.",
+          "options": [
+            "Tại thời điểm $t=0$, li độ của vật là $2$ cm.",
+            "Li độ của vật luôn thỏa mãn $-4\\le x(t)\\le4$.",
+            "Chu kì dao động của vật là $1$ giây.",
+            "Thời điểm đầu tiên ($t>0$) vật đi qua vị trí cân bằng ($x=0$) là $t=\\dfrac16$ giây."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $x(0)=4\\cos\\dfrac{\\pi}{3}=2$. b) Đúng: vì $-1\\le\\cos\\left(\\pi t+\\dfrac{\\pi}{3}\\right)\\le1$. c) Sai: hàm $\\cos(\\pi t+\\varphi)$ tuần hoàn với chu kì $\\dfrac{2\\pi}{\\pi}=2$ (giây). d) Đúng: $x=0\\Leftrightarrow\\pi t+\\dfrac{\\pi}{3}=\\dfrac{\\pi}{2}+k\\pi\\Leftrightarrow t=\\dfrac16+k$; với $t>0$ nhỏ nhất là $t=\\dfrac16$.",
+          "verify": "(()=>{const x=t=>4*Math.cos(Math.PI*t+Math.PI/3);let t0=0;for(let t=1e-4;t<3;t+=1e-4){if(x(t)<=0){t0=t;break}}let T=0;for(let k=1;k<=400;k++){const P=k/100;if([0.1,0.37,0.9].every(t=>Math.abs(x(t+P)-x(t))<1e-9)){T=P;break}}return [Math.abs(x(0)-2)<1e-9, true, T===1, Math.abs(t0-1/6)<2e-4]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một quả bóng được thả rơi từ độ cao $10$ m. Mỗi lần chạm đất, quả bóng nảy lên một độ cao bằng một nửa độ cao lần rơi ngay trước đó (bỏ qua sức cản, bóng chuyển động theo phương thẳng đứng).",
+          "options": [
+            "Độ cao lần nảy thứ ba của quả bóng là $2{,}5$ m.",
+            "Độ cao các lần nảy lập thành cấp số nhân có công bội $\\dfrac12$.",
+            "Tổng quãng đường quả bóng đã di chuyển từ lúc thả đến lúc chạm đất lần thứ tư là $28{,}75$ m.",
+            "Tổng quãng đường quả bóng di chuyển (kể cả khi bóng nảy mãi) không vượt quá $30$ m."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "Độ cao các lần nảy: $5;\\ 2{,}5;\\ 1{,}25;\\dots$ a) Sai: lần nảy thứ ba cao $1{,}25$ m ($2{,}5$ m là lần thứ hai). b) Đúng: mỗi lần bằng $\\dfrac12$ lần trước, $h_1=5$, $q=\\dfrac12$. c) Sai: đến lần chạm đất thứ tư, bóng rơi $10$ m rồi lên – xuống ba lần: $10+2(5+2{,}5+1{,}25)=27{,}5$ m. d) Đúng: tổng quãng đường là $10+2(5+2{,}5+\\dots)=10+2\\cdot\\dfrac{5}{1-\\frac12}=30$ m; mọi tổng hữu hạn đều nhỏ hơn $30$.",
+          "verify": "(()=>{const h=k=>10/2**k;let s=10;for(let k=1;k<=3;k++)s+=2*h(k);let inf=10;for(let k=1;k<200;k++)inf+=2*h(k);return [h(3)===2.5, h(2)/h(1)===0.5&&h(3)/h(2)===0.5, s===28.75, inf<=30+1e-9]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ (hình bên).",
+          "options": [
+            "$(A'BD)\\parallel(CB'D')$.",
+            "Hình chiếu song song của điểm $C'$ trên mặt phẳng $(ABCD)$ theo phương $AA'$ là điểm $C$.",
+            "Đường chéo $AC'$ cắt mặt phẳng $(A'BD)$ tại trọng tâm của tam giác $A'BD$.",
+            "Đường thẳng $A'C$ song song với mặt phẳng $(AB'D')$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $BD\\parallel B'D'$ và $A'B\\parallel D'C$ (vì $A'BCD'$ là hình bình hành), nên $(A'BD)\\parallel(CB'D')$. b) Đúng: $CC'\\parallel AA'$ nên đường thẳng qua $C'$ theo phương $AA'$ cắt $(ABCD)$ tại $C$. c) Đúng: gọi $O$ là tâm $ABCD$, $AC'$ và $A'O$ cùng nằm trong mặt phẳng $(ACC'A')$, cắt nhau tại $G$ với $\\dfrac{OG}{GA'}=\\dfrac{AO}{A'C'}=\\dfrac12$ (Thalès, vì $AO\\parallel A'C'$). $A'O$ là trung tuyến của tam giác $A'BD$, $A'G=\\dfrac23A'O$ nên $G$ là trọng tâm. d) Sai: $A$, $B'$, $D'$ là ba đỉnh kề với $A'$; lập luận như ý c cho đỉnh $A'$ và đường chéo $A'C$ (trong mặt phẳng $(ACC'A')$), đường thẳng $A'C$ cắt $(AB'D')$ tại trọng tâm của tam giác $AB'D'$, nên không song song với mặt phẳng đó.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const nrm=(A,B,C)=>cr(sub(B,A),sub(C,A)),lineParPlane=(P,u,A,B,C)=>{const n=nrm(A,B,C);return near(dot(u,n),0)&&!near(dot(sub(P,A),n),0)},planePar=(A,B,C,D,E,F)=>{const n=nrm(A,B,C),m=nrm(D,E,F);return par(n,m)&&!near(dot(sub(D,A),n),0)};const A=[0,0,0],B=[3,0,0],D=[1,2,0],s=[0.5,0.5,3],C=add(B,sub(D,A)),A1=add(A,s),B1=add(B,s),C1=add(C,s),D1=add(D,s);const n=nrm(A1,B,D),t=dot(sub(A1,A),n)/dot(sub(C1,A),n),I=add(A,mul(t,sub(C1,A))),G=mul(1/3,add(add(A1,B),D));return [planePar(A1,B,D,C,B1,D1), eq(sub(C1,s),C), eq(I,G), lineParPlane(A1,sub(C,A1),A,B1,D1)]})()",
+          "image": "hinh/on-tap-hk1/kha-cau-15.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{x+3}-2}{x-1} & \\text{khi } x\\ge-3,\\ x\\neq1\\\\ m & \\text{khi } x=1\\end{cases}$.",
+          "options": [
+            "$\\lim\\limits_{x\\to1}f(x)=\\dfrac14$.",
+            "Khi $m=\\dfrac14$, hàm số liên tục tại $x=1$.",
+            "$\\lim\\limits_{x\\to+\\infty}f(x)=\\dfrac12$.",
+            "Khi $m=\\dfrac14$, hàm số liên tục trên $\\mathbb{R}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 1,
+          "explanation": "Với $x\\neq1$: $f(x)=\\dfrac{(x+3)-4}{(x-1)(\\sqrt{x+3}+2)}=\\dfrac{1}{\\sqrt{x+3}+2}$. a) Đúng: $\\lim\\limits_{x\\to1}f(x)=\\dfrac{1}{2+2}=\\dfrac14$. b) Đúng: khi đó $f(1)=\\lim\\limits_{x\\to1}f(x)$. c) Sai: $\\sqrt{x+3}+2\\to+\\infty$ nên $\\lim\\limits_{x\\to+\\infty}f(x)=0$. d) Sai: hàm số chỉ xác định trên $[-3;+\\infty)$, không xác định trên $(-\\infty;-3)$, nên không thể liên tục trên $\\mathbb{R}$ (nó liên tục trên $[-3;+\\infty)$).",
+          "verify": "(()=>{const f=x=>(Math.sqrt(x+3)-2)/(x-1),L=Math.round(f(1+1e-7)*1e5)/1e5;return [L===0.25, L===0.25, Math.round(f(1e12)*1e3)/1e3===0.5, Number.isFinite(f(-4))]})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Phương trình $\\sin2x=\\cos x$ có bao nhiêu nghiệm thuộc đoạn $[0;2\\pi]$?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "explanation": "$\\sin2x=\\cos x\\Leftrightarrow2\\sin x\\cos x-\\cos x=0\\Leftrightarrow\\cos x(2\\sin x-1)=0$. $\\cos x=0$ cho $x=\\dfrac{\\pi}{2}$, $x=\\dfrac{3\\pi}{2}$; $\\sin x=\\dfrac12$ cho $x=\\dfrac{\\pi}{6}$, $x=\\dfrac{5\\pi}{6}$. Có $4$ nghiệm.",
+          "verify": "(()=>{const f=x=>Math.sin(2*x)-Math.cos(x);let c=0;const h=1e-3;for(let x=0+0.00037;x<2*Math.PI;x+=h){if(f(x)*f(x+h)<0)c++}return c})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Bạn Minh tiết kiệm tiền: tháng thứ nhất để dành $2$ triệu đồng, mỗi tháng sau để dành nhiều hơn tháng liền trước $200$ nghìn đồng. Hỏi sau ít nhất bao nhiêu tháng thì tổng số tiền tiết kiệm được không ít hơn $50$ triệu đồng?",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "explanation": "Số tiền mỗi tháng (triệu đồng) lập cấp số cộng $u_1=2$, $d=0{,}2$. Sau $n$ tháng: $S_n=\\dfrac{n[4+0{,}2(n-1)]}{2}=0{,}1n^2+1{,}9n$. $S_n\\ge50\\Leftrightarrow n^2+19n-500\\ge0$. Với $n=14$: $S_{14}=19{,}6+26{,}6=46{,}2<50$; với $n=15$: $S_{15}=22{,}5+28{,}5=51\\ge50$. Vậy cần ít nhất $15$ tháng.",
+          "verify": "(()=>{let s=0;for(let n=1;n<100;n++){s+=2+0.2*(n-1);if(s>=50-1e-9)return n}})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính giới hạn $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{4x^2+x}-2x\\right)$.",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "explanation": "$\\sqrt{4x^2+x}-2x=\\dfrac{x}{\\sqrt{4x^2+x}+2x}=\\dfrac{1}{\\sqrt{4+\\frac1x}+2}\\to\\dfrac{1}{2+2}=0{,}25$ (với $x>0$).",
+          "verify": "(x=>Math.round(x/(Math.sqrt(4*x*x+x)+2*x)*1e6)/1e6)(1e9)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{x^2+ax-2}{x-1} & \\text{khi } x\\neq1\\\\ 3 & \\text{khi } x=1\\end{cases}$. Tìm số thực $a$ để hàm số liên tục tại $x=1$.",
+          "answer": [
+            "1"
+          ],
+          "points": 0.5,
+          "explanation": "Để $\\lim\\limits_{x\\to1}f(x)$ hữu hạn thì tử số phải triệt tiêu tại $x=1$: $1+a-2=0\\Leftrightarrow a=1$. Khi đó $\\dfrac{x^2+x-2}{x-1}=x+2\\to3=f(1)$, hàm số liên tục tại $x=1$. (Nếu $a\\neq1$ thì giới hạn là vô cực, hàm số không liên tục.) Vậy $a=1$.",
+          "verify": "(()=>{for(let a=-10;a<=10;a++){const f=x=>(x*x+a*x-2)/(x-1);const l=f(1-1e-7),r=f(1+1e-7);if(Math.abs(l-3)<1e-4&&Math.abs(r-3)<1e-4)return a}})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Điểm $M$ thuộc cạnh $AB$ sao cho $AM=\\dfrac14AB$. Mặt phẳng $(\\alpha)$ đi qua $M$ và song song với mặt phẳng $(SAD)$ cắt cạnh $SB$ tại $N$ (hình bên). Tính tỉ số $\\dfrac{SN}{SB}$.",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "explanation": "$(\\alpha)\\parallel(SAD)$ nên giao tuyến của $(SAB)$ với $(\\alpha)$ và $(SAD)$ song song: $MN\\parallel SA$. Trong tam giác $SAB$, theo Thalès: $\\dfrac{SN}{SB}=\\dfrac{AM}{AB}=\\dfrac14=0{,}25$. (Thiết diện là hình thang $MNPQ$ với $P\\in SC$, $Q\\in CD$.)",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const nrm=(A,B,C)=>cr(sub(B,A),sub(C,A)),lineParPlane=(P,u,A,B,C)=>{const n=nrm(A,B,C);return near(dot(u,n),0)&&!near(dot(sub(P,A),n),0)},planePar=(A,B,C,D,E,F)=>{const n=nrm(A,B,C),m=nrm(D,E,F);return par(n,m)&&!near(dot(sub(D,A),n),0)};const A=[0,0,0],B=[4,0,0],D=[1,3,0],C=[5,3,0],S=[1.5,1,4],O=mul(0.5,add(A,C));const M=add(A,mul(0.25,sub(B,A))),n=nrm(S,A,D);return Math.round(dot(sub(M,S),n)/dot(sub(B,S),n)*1e9)/1e9})()",
+          "image": "hinh/on-tap-hk1/kha-cau-21.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Khảo sát thời gian ngủ mỗi đêm (đơn vị: giờ) của $40$ học sinh khối 11, thu được bảng sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Thời gian (giờ)} & [4;5) & [5;6) & [6;7) & [7;8) & [8;9) \\\\\\hline \\text{Số học sinh} & 4 & 10 & 14 & 8 & 4 \\\\\\hline\\end{array}$$Tính tứ phân vị thứ ba của mẫu số liệu ghép nhóm trên.",
+          "answer": [
+            "7,25",
+            "7.25"
+          ],
+          "points": 0.5,
+          "explanation": "$n=40$, tần số tích lũy: $4;14;28;36;40$. $Q_3$ là giá trị ứng với vị trí $\\dfrac{3n}{4}=30$, thuộc nhóm $[7;8)$: $Q_3=7+\\dfrac{30-28}{8}\\cdot1=7{,}25$ (giờ).",
+          "verify": "((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([4,5,6,7,8,9],[4,10,14,8,4],0.75)"
+        }
+      ]
+    }
+  ]
+}

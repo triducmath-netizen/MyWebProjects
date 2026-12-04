@@ -1,0 +1,317 @@
+{
+  "grade": 7,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan7-on-tap-hk1-gioi-01",
+      "title": "Ôn tập học kì I — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), 90 phút: tính hợp lí tích và tổng dãy số, so sánh lũy thừa, giá trị lớn nhất với giá trị tuyệt đối, làm tròn theo độ chính xác, phân tích tính hợp lí của dữ liệu, tia phân giác, đường thẳng song song, tam giác vuông bằng nhau.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của tích $\\left(1-\\dfrac12\\right)\\left(1-\\dfrac13\\right)\\left(1-\\dfrac14\\right)\\cdots\\left(1-\\dfrac{1}{10}\\right)$ là",
+          "options": [
+            "$0{,}9$",
+            "$0{,}1$",
+            "$1$",
+            "$0{,}5$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Tích bằng $\\dfrac12\\cdot\\dfrac23\\cdot\\dfrac34\\cdots\\dfrac{9}{10}$; tử của mỗi phân số rút gọn với mẫu của phân số đứng trước, còn lại $\\dfrac{1}{10}=0{,}1$. Phương án $0{,}9$ là chỉ lấy thừa số cuối cùng $\\dfrac{9}{10}$. Chọn B.",
+          "verify": "(()=>{let p=1;for(let k=2;k<=10;k++)p*=1-1/k;return Math.round(p*1e12)/1e12})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số $x$ thỏa mãn $\\left(\\dfrac13\\right)^{2x-1}=\\dfrac{1}{27}$ là",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$-1$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$\\dfrac{1}{27}=\\left(\\dfrac13\\right)^3$ nên $2x-1=3\\Leftrightarrow x=2$. Phương án $3$ là quên giải tiếp $2x-1=3$. Chọn C.",
+          "verify": "(()=>{for(let x=-10;x<=10;x++)if(Math.abs((1/3)**(2*x-1)-1/27)<1e-15)return x})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "So sánh hai số $2^{30}$ và $3^{20}$ ta được",
+          "options": [
+            "$2^{30}>3^{20}$",
+            "$2^{30}=3^{20}$",
+            "Không so sánh được",
+            "$2^{30}<3^{20}$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$2^{30}=\\left(2^3\\right)^{10}=8^{10}$ và $3^{20}=\\left(3^2\\right)^{10}=9^{10}$. Vì $8<9$ nên $8^{10}<9^{10}$, tức $2^{30}<3^{20}$. Phương án \"$2^{30}>3^{20}$\" là so sánh nhầm theo số mũ ($30>20$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị lớn nhất của biểu thức $A=1{,}5-|2x-3|$ là",
+          "options": [
+            "$1{,}5$",
+            "$3$",
+            "$-1{,}5$",
+            "$0$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$|2x-3|\\ge0$ nên $A\\le1{,}5$, dấu bằng khi $2x-3=0\\Leftrightarrow x=1{,}5$. Giá trị lớn nhất của $A$ là $1{,}5$. Chọn A.",
+          "verify": "(()=>{let m=-Infinity;for(let k=-1000;k<=1000;k++){const x=k/100;m=Math.max(m,1.5-Math.abs(2*x-3))}return m})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong các số $\\sqrt4$; $\\sqrt5$; $-\\sqrt9$; $\\pi$; $0{,}(12)$; $\\sqrt{0{,}25}$; $\\sqrt8$, có bao nhiêu số vô tỉ?",
+          "options": [
+            "$2$",
+            "$3$",
+            "$4$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\sqrt4=2$, $-\\sqrt9=-3$, $0{,}(12)=\\dfrac{12}{99}$, $\\sqrt{0{,}25}=0{,}5$ là số hữu tỉ. Các số vô tỉ là $\\sqrt5$, $\\pi$, $\\sqrt8$: có $3$ số. Phương án $4$ là coi nhầm $0{,}(12)$ (số thập phân vô hạn tuần hoàn) là số vô tỉ. Chọn B.",
+          "verify": "[4,5,9,8].filter(n=>!Number.isInteger(Math.sqrt(n))).length+1"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Làm tròn số $3{,}14159$ với độ chính xác $0{,}005$ ta được",
+          "options": [
+            "$3{,}142$",
+            "$3{,}1$",
+            "$3{,}14$",
+            "$3{,}15$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Độ chính xác $0{,}005$ (nửa đơn vị của hàng phần trăm) nghĩa là làm tròn đến hàng phần trăm: $3{,}14159\\approx3{,}14$ (chữ số sau hàng phần trăm là $1<5$). Phương án $3{,}142$ là làm tròn đến hàng phần nghìn. Chọn C.",
+          "verify": "Math.round(3.14159*100)/100"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong một biểu đồ hình quạt tròn, phần ứng với tỉ lệ $25\\%$ là một hình quạt có góc ở tâm bằng",
+          "options": [
+            "$25^\\circ$",
+            "$45^\\circ$",
+            "$100^\\circ$",
+            "$90^\\circ$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Cả hình tròn ($360^\\circ$) ứng với $100\\%$, nên $25\\%$ ứng với góc ở tâm $360^\\circ\\cdot25\\%=90^\\circ$. Phương án $25^\\circ$ là lấy nhầm số phần trăm làm số đo góc. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một bạn lập bảng tỉ lệ phần trăm học sinh lớp 7B theo loại cây được chọn trồng: Bàng $30\\%$, Phượng $25\\%$, Sấu $40\\%$, Hoa sữa $10\\%$. Nhận xét nào sau đây đúng?",
+          "options": [
+            "Dữ liệu không hợp lí vì tổng các tỉ lệ là $105\\%$.",
+            "Dữ liệu hợp lí; cây Sấu được chọn nhiều nhất.",
+            "Dữ liệu hợp lí; cây Hoa sữa được chọn ít nhất.",
+            "Dữ liệu không hợp lí vì tỉ lệ Sấu lớn hơn Bàng."
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Mỗi học sinh chọn một loại cây nên tổng các tỉ lệ phải bằng $100\\%$. Ở đây $30+25+40+10=105\\%$, nên dữ liệu không hợp lí (cần kiểm tra lại). Các nhận xét \"Sấu nhiều nhất\", \"Hoa sữa ít nhất\" dựa trên dữ liệu sai nên không có ý nghĩa. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hai góc kề bù $\\widehat{xOy}$ và $\\widehat{yOz}$. Gọi $Om$, $On$ lần lượt là tia phân giác của hai góc đó. Số đo góc $mOn$ là",
+          "options": [
+            "$90^\\circ$",
+            "$180^\\circ$",
+            "$45^\\circ$",
+            "$60^\\circ$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\widehat{mOn}=\\widehat{mOy}+\\widehat{yOn}=\\dfrac12\\widehat{xOy}+\\dfrac12\\widehat{yOz}=\\dfrac12\\cdot180^\\circ=90^\\circ$. Phương án $45^\\circ$ là chia đôi thêm một lần. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình bên, trong đó $Ax\\parallel By$, $\\widehat{xAC}=40^\\circ$, $\\widehat{yBC}=30^\\circ$ ($C$ nằm giữa hai đường thẳng). Số đo góc $ACB$ là",
+          "options": [
+            "$110^\\circ$",
+            "$70^\\circ$",
+            "$10^\\circ$",
+            "$140^\\circ$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Qua $C$ kẻ tia $Ct\\parallel Ax$ (cùng chiều), khi đó $Ct\\parallel By$. $\\widehat{ACt}=\\widehat{xAC}=40^\\circ$, $\\widehat{BCt}=\\widehat{yBC}=30^\\circ$ (các cặp góc so le trong). Vậy $\\widehat{ACB}=40^\\circ+30^\\circ=70^\\circ$. Phương án $10^\\circ$ là lấy hiệu hai góc. Chọn B.",
+          "image": "hinh/on-tap-hk1/gioi-cau-10.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Tam giác $ABC$ có $\\widehat A=40^\\circ$ và $\\widehat B-\\widehat C=50^\\circ$. Tam giác $ABC$ là",
+          "options": [
+            "tam giác vuông tại $B$",
+            "tam giác nhọn",
+            "tam giác vuông tại $C$",
+            "tam giác tù"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\widehat B+\\widehat C=140^\\circ$ và $\\widehat B-\\widehat C=50^\\circ$ nên $\\widehat B=95^\\circ$, $\\widehat C=45^\\circ$. Tam giác có một góc tù ($95^\\circ$) nên là tam giác tù. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Hai tam giác $ABC$ vuông tại $A$ và $DEF$ vuông tại $D$ có $BC=EF$. Cần thêm điều kiện nào để hai tam giác bằng nhau theo trường hợp cạnh huyền – góc nhọn?",
+          "options": [
+            "$AB=DE$",
+            "$\\widehat A=\\widehat D$",
+            "$\\widehat B=\\widehat E$",
+            "$AC=EF$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Trường hợp cạnh huyền – góc nhọn cần thêm một cặp góc nhọn tương ứng bằng nhau: $\\widehat B=\\widehat E$. Điều kiện $AB=DE$ cho trường hợp cạnh huyền – cạnh góc vuông (khác trường hợp được hỏi); $\\widehat A=\\widehat D=90^\\circ$ đã có sẵn. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho $A=2^0+2^1+2^2+\\dots+2^{10}$.",
+          "options": [
+            "$A=2^{11}-1$.",
+            "$A=2048$.",
+            "$A<2^{11}$.",
+            "$A$ chia hết cho $3$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $2A=2^1+2^2+\\dots+2^{11}$, nên $2A-A=2^{11}-2^0$, tức $A=2^{11}-1$. b) Sai: $A=2048-1=2047$. c) Đúng: $A=2^{11}-1<2^{11}$. d) Sai: $2047$ có tổng các chữ số là $13$, không chia hết cho $3$.",
+          "verify": "(()=>{let A=0;for(let k=0;k<=10;k++)A+=2**k;return [A===2**11-1, A===2048, A<2**11, A%3===0]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho biểu thức $E=3-|x-1{,}5|$.",
+          "options": [
+            "$E\\le3$ với mọi giá trị của $x$.",
+            "$E$ đạt giá trị lớn nhất khi $x=1{,}5$.",
+            "$E=1$ khi và chỉ khi $x=3{,}5$.",
+            "Có đúng $7$ số nguyên $x$ để $E\\ge0$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $|x-1{,}5|\\ge0$. b) Đúng: $E=3$ khi $x=1{,}5$. c) Sai: $|x-1{,}5|=2\\Leftrightarrow x=3{,}5$ hoặc $x=-0{,}5$ (hai giá trị). d) Sai: $E\\ge0\\Leftrightarrow|x-1{,}5|\\le3\\Leftrightarrow-1{,}5\\le x\\le4{,}5$; các số nguyên là $-1;0;1;2;3;4$: có $6$ số.",
+          "verify": "(()=>{const E=x=>3-Math.abs(x-1.5);let le=true,arg=null,mx=-Infinity,sol=[],c=0;for(let k=-1000;k<=1000;k++){const x=k/100;if(E(x)>3)le=false;if(E(x)>mx){mx=E(x);arg=x}if(Math.abs(E(x)-1)<1e-12)sol.push(x)}for(let x=-50;x<=50;x++)if(E(x)>=0)c++;return [le, arg===1.5, sol.length===1&&sol[0]===3.5, c===7]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Biểu đồ đoạn thẳng ở hình bên biểu diễn số khách du lịch (nghìn lượt) đến một khu nghỉ dưỡng từ năm $2019$ đến năm $2024$.",
+          "options": [
+            "Số khách giảm liên tục từ năm $2019$ đến năm $2021$.",
+            "Số khách năm $2024$ tăng $20\\%$ so với năm $2023$.",
+            "Số khách năm $2021$ bằng $\\dfrac13$ số khách năm $2019$.",
+            "Trung bình mỗi năm (trong $6$ năm) khu nghỉ dưỡng đón hơn $110$ nghìn lượt khách."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "Đọc biểu đồ: $120;\\ 60;\\ 40;\\ 90;\\ 150;\\ 180$ (nghìn lượt). a) Đúng: $120>60>40$. b) Đúng: $\\dfrac{180-150}{150}=20\\%$. c) Đúng: $\\dfrac{40}{120}=\\dfrac13$. d) Sai: trung bình $\\dfrac{640}{6}\\approx106{,}7<110$ nghìn lượt.",
+          "verify": "(()=>{const v=[120,60,40,90,150,180];return [v[0]>v[1]&&v[1]>v[2], Math.abs((v[5]-v[4])/v[4]-0.2)<1e-12, Math.abs(v[2]/v[0]-1/3)<1e-12, v.reduce((a,b)=>a+b,0)/6>110]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-15.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho tam giác $ABC$ vuông tại $A$; $M$ là trung điểm của $BC$. Trên tia đối của tia $MA$ lấy điểm $E$ sao cho $ME=MA$ (hình bên).",
+          "options": [
+            "$\\triangle AMB=\\triangle EMC$.",
+            "$CE=AB$ và $CE\\perp AB$.",
+            "$AC\\perp CE$.",
+            "$AE=BC$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $MA=ME$, $MB=MC$, $\\widehat{AMB}=\\widehat{EMC}$ (đối đỉnh) (c.g.c). b) Sai: $CE=AB$ đúng nhưng $\\widehat{MCE}=\\widehat{MBA}$ (so le trong) nên $CE\\parallel AB$, không vuông góc. c) Đúng: $CE\\parallel AB$ và $AB\\perp AC$ nên $AC\\perp CE$. d) Đúng: $\\triangle ACE=\\triangle CAB$ (c.g.c, vì $CE=AB$, $\\widehat{ACE}=\\widehat{CAB}=90^\\circ$, $AC$ là cạnh chung), nên $AE=BC$ (hai cạnh tương ứng); từ đó $AM=\\dfrac{AE}{2}=\\dfrac{BC}{2}$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const A=[0,0],B=[0,6],C=[8,0],M=mul(0.5,add(B,C)),E=sub(mul(2,M),A);return [near(len(sub(B,A)),len(sub(E,C)))&&near(len(sub(M,A)),len(sub(M,E))), near(len(sub(E,C)),6)&&near(dot(sub(E,C),sub(B,A)),0), near(dot(sub(C,A),sub(E,C)),0), near(len(sub(E,A)),len(sub(C,B)))]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-16.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính tổng $\\dfrac{1}{1\\cdot2}+\\dfrac{1}{2\\cdot3}+\\dfrac{1}{3\\cdot4}+\\dots+\\dfrac{1}{9\\cdot10}$ (viết dưới dạng số thập phân).",
+          "answer": [
+            "0,9",
+            "0.9"
+          ],
+          "points": 0.5,
+          "explanation": "$\\dfrac{1}{k(k+1)}=\\dfrac1k-\\dfrac{1}{k+1}$. Tổng bằng $\\left(1-\\dfrac12\\right)+\\left(\\dfrac12-\\dfrac13\\right)+\\dots+\\left(\\dfrac19-\\dfrac{1}{10}\\right)=1-\\dfrac{1}{10}=0{,}9$.",
+          "verify": "(()=>{let s=0;for(let k=1;k<=9;k++)s+=1/(k*(k+1));return Math.round(s*1e12)/1e12})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tìm $x$, biết $(2x-1)^3=-27$.",
+          "answer": [
+            "-1"
+          ],
+          "points": 0.5,
+          "explanation": "$(2x-1)^3=(-3)^3\\Leftrightarrow2x-1=-3\\Leftrightarrow x=-1$.",
+          "verify": "(()=>{for(let x=-20;x<=20;x++)if((2*x-1)**3===-27)return x})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tìm số tự nhiên $n$, biết $2^n\\cdot4=128$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "explanation": "$2^n\\cdot2^2=2^7\\Leftrightarrow2^{n+2}=2^7\\Leftrightarrow n+2=7\\Leftrightarrow n=5$.",
+          "verify": "(()=>{for(let n=0;n<=20;n++)if(2**n*4===128)return n})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Biết $1$ dặm $\\approx1{,}609$ km. Quãng đường $100$ km dài khoảng bao nhiêu dặm (làm tròn đến hàng đơn vị)?",
+          "answer": [
+            "62"
+          ],
+          "points": 0.5,
+          "explanation": "$100:1{,}609\\approx62{,}15$, làm tròn đến hàng đơn vị được $62$ dặm.",
+          "verify": "Math.round(100/1.609)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho tam giác $ABC$ có $\\widehat B=70^\\circ$, $\\widehat C=30^\\circ$. Tia phân giác của góc $A$ cắt cạnh $BC$ tại $D$. Tính số đo góc $ADB$ (đơn vị: độ).",
+          "answer": [
+            "70"
+          ],
+          "points": 0.5,
+          "explanation": "$\\widehat{BAC}=180^\\circ-70^\\circ-30^\\circ=80^\\circ$, nên $\\widehat{BAD}=40^\\circ$. Trong tam giác $ABD$: $\\widehat{ADB}=180^\\circ-70^\\circ-40^\\circ=70^\\circ$.",
+          "verify": "180-70-(180-70-30)/2"
+        },
+        {
+          "kind": "short",
+          "prompt": "Lớp 7A có $40$ học sinh, mỗi bạn chọn đúng một môn thể thao yêu thích nhất. Kết quả: bóng đá $40\\%$, cầu lông $x\\%$, bơi $2x\\%$, các môn khác $15\\%$. Có bao nhiêu học sinh chọn môn bơi?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "Tổng các tỉ lệ bằng $100\\%$: $40+x+2x+15=100\\Leftrightarrow3x=45\\Leftrightarrow x=15$. Bơi chiếm $2x=30\\%$, tức $40\\cdot30\\%=12$ học sinh.",
+          "verify": "(()=>{for(let x=0;x<=100;x++)if(40+3*x+15===100)return 40*2*x/100})()"
+        }
+      ]
+    }
+  ]
+}

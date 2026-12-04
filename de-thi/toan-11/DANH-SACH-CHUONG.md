@@ -22,3 +22,4 @@ Mỗi chương: 3 đề (mỗi mức độ 1, 2, 3 một đề) trong `<slug>-tb
 | Chương | Số đề | Trạng thái |
 |---|---|---|
 | IV. Quan hệ song song trong không gian (`quan-he-song-song`) | 3 (1 · 1 · 1) | đã tải lên 28/11/2026 (kèm 32 hình SVG → PNG, thư mục `hinh/quan-he-song-song/`) |
+| Ôn tập học kì I — Chương I–V (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), cấu trúc thi TN THPT 12–4–6, 90 phút, 12 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương HK1 THPT Việt Đức 2026–2027; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
