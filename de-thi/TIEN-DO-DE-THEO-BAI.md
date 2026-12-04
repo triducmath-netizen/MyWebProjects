@@ -111,7 +111,7 @@ File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng 
 | Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác | Chương X. Một số hình khối trong thực tiễn | ⬜ chưa làm |
 | Ôn tập chương X | Chương X. Một số hình khối trong thực tiễn | ⬜ chưa làm |
 
-## Toán 8 — 2/49 bài có đề
+## Toán 8 — 3/49 bài có đề
 
 | Bài | Chương | Trạng thái |
 |---|---|---|
@@ -139,7 +139,7 @@ File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng 
 | Bài 18. Thu thập và phân loại dữ liệu | Chương V. Dữ liệu và biểu đồ | ✅ đã có đề (2026-11-27, ghi tay) |
 | Bài 19. Biểu diễn dữ liệu bằng bảng, biểu đồ | Chương V. Dữ liệu và biểu đồ | ⬜ chưa làm |
 | Bài 20. Phân tích số liệu thống kê dựa vào biểu đồ | Chương V. Dữ liệu và biểu đồ | ⬜ chưa làm |
-| Ôn tập chương V | Chương V. Dữ liệu và biểu đồ | ⬜ chưa làm |
+| Ôn tập chương V | Chương V. Dữ liệu và biểu đồ | ✅ đã có đề (2026-12-04, ghi tay) |
 | Bài 21. Phân thức đại số | Chương VI. Phân thức đại số | ⬜ chưa làm |
 | Bài 22. Tính chất cơ bản của phân thức đại số | Chương VI. Phân thức đại số | ⬜ chưa làm |
 | Bài 23. Phép cộng và phép trừ phân thức đại số | Chương VI. Phân thức đại số | ⬜ chưa làm |
