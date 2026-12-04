@@ -28,3 +28,8 @@ Mỗi chương = một chuyên đề trong Ngân hàng đề (10 đề: 3 mức 
 - **Chương IX. Dữ liệu và xác suất thực nghiệm**: Bài 38 Dữ liệu và thu thập dữ liệu; Bài 39 Bảng thống kê và biểu đồ tranh; Bài 40 Biểu đồ cột; Bài 41 Biểu đồ cột kép; Bài 42 Kết quả có thể và sự kiện trong trò chơi, thí nghiệm; Bài 43 Xác suất thực nghiệm.
 
 Ghi chú: các mục "Hoạt động thực hành trải nghiệm" không phải chương nên không ra đề riêng.
+
+## Tiến độ
+| Chương | Số đề |
+|---|---|
+| Ôn tập học kì I (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), 90 phút, 12 trắc nghiệm – 4 Đúng/Sai – 6 trả lời ngắn, 9 hình; theo đề cương HK1 THCS Nguyễn Trường Tộ (Hà Nội) 2025–2026, sinh bằng `sinh-de/on-tap-hk1.mjs` — đã tải lên ngân hàng đề (04/12/2026) |
