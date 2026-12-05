@@ -26,3 +26,4 @@ Nguồn đối chiếu mục lục: loigiaihay.com (SGK Toán 7 Kết nối tri 
 | Chương | Số đề trên ngân hàng đề |
 |---|---|
 | Ôn tập học kì I (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), 90 phút, 12 trắc nghiệm – 4 Đúng/Sai – 6 trả lời ngắn, 13 hình (biểu đồ, hình học); tải lên 29/11/2026 theo đề cương HK1 THCS Phúc Diễn 2025–2026, sinh bằng `sinh-de/on-tap-hk1.mjs` |
+| Ôn tập học kì I — bộ 2 (`on-tap-hk1-02`, topic "Ôn tập học kì I", Đề 4–6, slug `toan7-on-tap-hk1-<mức>-02`, sort_order 2) | 3 (1 · 1 · 1), 90 phút, 12 trắc nghiệm – 4 Đúng/Sai – 6 trả lời ngắn, 10 hình; theo đề cương HK1 THCS Nguyễn Trường Tộ (Hà Nội) 2026–2027, sinh bằng `sinh-de/on-tap-hk1-02.mjs` — tải lên ngân hàng đề 05/12/2026 |
