@@ -25,3 +25,4 @@ File đề: `de-thi/toan-9/<slug>-tb.json` (mức độ 1, đề 1–3), `<slug>
 |---|---|---|
 | I. Phương trình và hệ hai phương trình bậc nhất hai ẩn (`he-phuong-trinh-bac-nhat-hai-an`) | 10 (3 · 4 · 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 1 và 3 soạn ngày 24/11/2026) |
 | II. Phương trình và bất phương trình bậc nhất một ẩn (`phuong-trinh-bat-phuong-trinh-bac-nhat-mot-an`) | 10 (3 · 4 · 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 3 mới; sửa phương án câu 8 đề kha-02 và câu 4 đề kha-03 thành số) |
+| Ôn tập học kì I — bộ 2, Đề 4–6 (`on-tap-hk1-02`, topic "Ôn tập học kì I", slug `toan9-on-tap-hk1-<mức>-02`) | 3 (1 · 1 · 1), 90 phút, 12–4–6, 10 hình | đã tải lên ngân hàng đề 05/12/2026 (phỏng theo đề cuối HK1 2025–2026 THCS Đống Đa, Giảng Võ, Ba Đình; sinh bằng `sinh-de/on-tap-hk1-02.mjs`) |
