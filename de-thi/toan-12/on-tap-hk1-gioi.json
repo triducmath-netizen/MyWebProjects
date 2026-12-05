@@ -1,0 +1,329 @@
+{
+  "grade": 12,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-hk1-gioi-01",
+      "title": "Ôn tập học kì I — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), cấu trúc thi TN THPT, 90 phút: cực trị hàm hợp, biện luận tham số, tối ưu hóa thực tế; vectơ trong hình không gian, lực, khoảng cách ngắn nhất; giá trị bất thường, tần số chưa biết của mẫu số liệu ghép nhóm (Chương I, II, III).",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)(x+2)^2$ với mọi $x\\in\\mathbb{R}$. Hàm số $g(x)=f(x^2)$ có bao nhiêu điểm cực trị?",
+          "options": [
+            "$3$",
+            "$5$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$g'(x)=2x\\,f'(x^2)=2x\\cdot x^2(x^2-1)(x^2+2)^2=2x^3(x-1)(x+1)(x^2+2)^2$. Vì $(x^2+2)^2>0$, dấu của $g'$ là dấu của $x^3(x-1)(x+1)$, đổi dấu tại đúng ba điểm $x=-1$, $x=0$, $x=1$ ($x=0$ là nghiệm bội ba, vẫn đổi dấu). Vậy $g$ có $3$ điểm cực trị. Phương án $2$ là quên nghiệm $x=0$ của thừa số $2x$. Chọn A.",
+          "verify": "(()=>{const f=x=>{const t=x*x;return 2*x*t*(t-1)*(t+2)**2};let c=0;const h=1e-3;for(let x=-5+0.00037;x<5;x+=h){if(f(x)*f(x+h)<0)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Có bao nhiêu số nguyên $m\\in(-10;10)$ để hàm số $y=\\dfrac{mx+4}{x+m}$ nghịch biến trên khoảng $(0;+\\infty)$?",
+          "options": [
+            "$3$",
+            "$1$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Tập xác định $x\\neq-m$, $y'=\\dfrac{m^2-4}{(x+m)^2}$. Hàm số nghịch biến trên $(0;+\\infty)$ $\\Leftrightarrow\\begin{cases}m^2-4<0\\\\-m\\notin(0;+\\infty)\\end{cases}\\Leftrightarrow\\begin{cases}-2<m<2\\\\m\\ge0\\end{cases}\\Leftrightarrow 0\\le m<2$. Các số nguyên: $m\\in\\{0;1\\}$, có $2$ giá trị. Phương án $3$ là quên điều kiện hàm số phải xác định trên cả khoảng $(0;+\\infty)$ nên tính thừa $m=-1$. Chọn C.",
+          "verify": "(()=>{let c=0;for(let m=-9;m<=9;m++){if(m*m-4<0&&-m<=0)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Có bao nhiêu số nguyên $m\\in[-6;6]$ để đồ thị hàm số $y=\\dfrac{x-4}{x^2-mx+4}$ có đúng ba đường tiệm cận?",
+          "options": [
+            "$4$",
+            "$2$",
+            "$5$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Bậc tử nhỏ hơn bậc mẫu nên đồ thị luôn có tiệm cận ngang $y=0$. Cần đúng hai tiệm cận đứng, tức mẫu có hai nghiệm phân biệt và không nghiệm nào trùng nghiệm của tử. Điều kiện: $\\Delta=m^2-16>0\\Leftrightarrow |m|>4$, và $x=4$ không là nghiệm của mẫu: $16-4m+4\\neq0\\Leftrightarrow m\\neq5$. Với $m\\in[-6;6]$ nguyên: $m\\in\\{-6;-5;6\\}$, có $3$ giá trị. (Khi $m=5$: $y=\\dfrac{x-4}{(x-1)(x-4)}=\\dfrac{1}{x-1}$ với $x\\neq4$, chỉ còn một tiệm cận đứng.) Phương án $4$ là quên loại $m=5$. Chọn D.",
+          "verify": "(()=>{let c=0;for(let m=-6;m<=6;m++){if(m*m-16<=0)continue;const r=[(m-Math.sqrt(m*m-16))/2,(m+Math.sqrt(m*m-16))/2];if(r.some(x=>Math.abs(x-4)<1e-9))continue;c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một ngọn hải đăng đặt tại vị trí $A$ cách bờ biển $AH=4$ km ($H$ thuộc bờ biển, coi bờ biển là đường thẳng). Một cửa hàng đặt tại $B$ trên bờ biển với $HB=7$ km (hình bên). Người canh hải đăng chèo thuyền từ $A$ đến điểm $M$ trên đoạn $HB$ với vận tốc $3$ km/h rồi đi bộ từ $M$ đến $B$ với vận tốc $5$ km/h. Để thời gian đi từ $A$ đến $B$ là ít nhất thì khoảng cách $HM$ bằng bao nhiêu ki-lô-mét?",
+          "options": [
+            "$4$",
+            "$3$",
+            "$7$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Đặt $HM=x$ ($0\\le x\\le7$). Thời gian $T(x)=\\dfrac{\\sqrt{16+x^2}}{3}+\\dfrac{7-x}{5}$. $T'(x)=\\dfrac{x}{3\\sqrt{16+x^2}}-\\dfrac15=0\\Leftrightarrow 5x=3\\sqrt{16+x^2}\\Leftrightarrow 16x^2=144\\Leftrightarrow x=3$. So sánh: $T(0)=\\dfrac43+\\dfrac75\\approx2{,}73$; $T(3)=\\dfrac53+\\dfrac45\\approx2{,}47$; $T(7)=\\dfrac{\\sqrt{65}}{3}\\approx2{,}69$. Vậy thời gian ít nhất khi $HM=3$ km. Phương án $7$ ứng với chèo thẳng tới $B$. Chọn B.",
+          "verify": "(()=>{const T=x=>Math.sqrt(16+x*x)/3+(7-x)/5;let b=0;for(let i=0;i<=7000;i++)if(T(i/1000)<T(b))b=i/1000;return b})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-04.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số bậc ba $y=ax^3+bx^2+cx+d$ có đồ thị như hình bên (hai điểm cực trị có hoành độ $-1$ và $2$). Khẳng định nào sau đây đúng?",
+          "options": [
+            "$a<0, b<0, c>0, d<0$",
+            "$a<0, b>0, c>0, d<0$",
+            "$a<0, b>0, c<0, d<0$",
+            "$a>0, b>0, c>0, d<0$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Khi $x\\to+\\infty$ thì $y\\to-\\infty$ nên $a<0$. Đồ thị cắt $Oy$ tại điểm nằm dưới $O$ nên $d=y(0)<0$. Hoành độ hai điểm cực trị $x_1=-1$, $x_2=2$ là nghiệm của $y'=3ax^2+2bx+c=0$, nên $x_1x_2=\\dfrac{c}{3a}=-2<0\\Rightarrow c>0$ (vì $a<0$), và $x_1+x_2=-\\dfrac{2b}{3a}=1>0\\Rightarrow b>0$. Vậy $a<0$, $b>0$, $c>0$, $d<0$. Chọn B.",
+          "image": "hinh/on-tap-hk1/gioi-cau-05.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Thời gian xem video trên mạng (đơn vị: giờ/tuần) của $48$ học sinh được cho trong bảng:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Thời gian (giờ)} & [0;4) & [4;8) & [8;12) & [12;16) & [16;20) \\\\\\hline \\text{Số học sinh} & 6 & 10 & 16 & 8 & 8 \\\\\\hline\\end{array}$$Một giá trị $x$ của mẫu được coi là bất thường nếu $x>Q_3+1{,}5\\Delta_Q$ hoặc $x<Q_1-1{,}5\\Delta_Q$. Ngưỡng trên $Q_3+1{,}5\\Delta_Q$ của mẫu số liệu ghép nhóm này bằng",
+          "options": [
+            "$25{,}4$",
+            "$21{,}6$",
+            "$17{,}8$",
+            "$11{,}4$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$n=48$, tần số tích lũy: $6;\\ 16;\\ 32;\\ 40;\\ 48$. Giá trị thứ $12$ thuộc nhóm $[4;8)$: $Q_1=4+\\dfrac{12-6}{10}\\cdot4=6{,}4$. Giá trị thứ $36$ thuộc nhóm $[12;16)$: $Q_3=12+\\dfrac{36-32}{8}\\cdot4=14$. $\\Delta_Q=14-6{,}4=7{,}6$. Ngưỡng trên: $14+1{,}5\\cdot7{,}6=25{,}4$. Phương án $21{,}6$ là $Q_3+\\Delta_Q$ (quên hệ số $1{,}5$); $17{,}8$ là $Q_1+1{,}5\\Delta_Q$; $11{,}4$ chỉ là $1{,}5\\Delta_Q$. Chọn A.",
+          "verify": "(()=>{const q=((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}}),u=[0,4,8,12,16,20],n=[6,10,16,8,8];const a=q(u,n,0.25),b=q(u,n,0.75);return Math.round((b+1.5*(b-a))*1e6)/1e6})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Mẫu số liệu ghép nhóm sau có số trung bình bằng $5{,}5$:$$\\begin{array}{|c|c|c|c|c|}\\hline \\text{Nhóm} & [2;4) & [4;6) & [6;8) & [8;10) \\\\\\hline \\text{Tần số} & 4 & m & 6 & 2 \\\\\\hline\\end{array}$$Phương sai của mẫu số liệu đó bằng",
+          "options": [
+            "$1{,}66$",
+            "$33$",
+            "$5{,}5$",
+            "$2{,}75$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Giá trị đại diện: $3;5;7;9$. $\\bar x=\\dfrac{12+5m+42+18}{12+m}=5{,}5\\Leftrightarrow 72+5m=66+5{,}5m\\Leftrightarrow m=12$, cỡ mẫu $n=24$. $s^2=\\dfrac{4\\cdot9+12\\cdot25+6\\cdot49+2\\cdot81}{24}-5{,}5^2=\\dfrac{792}{24}-30{,}25=33-30{,}25=2{,}75$. Phương án $1{,}66$ là độ lệch chuẩn (xấp xỉ); $33$ là quên trừ bình phương số trung bình. Chọn D.",
+          "verify": "(()=>{let m=0;for(let k=0;k<=100;k++){if(Math.abs((4*3+k*5+6*7+2*9)/(12+k)-5.5)<1e-12)m=k}return ((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([2,4,6,8,10],[4,m,6,2]).v})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Chiều dài lá của một loài cây được đo theo đơn vị đề-xi-mét rồi ghép nhóm, tính được phương sai bằng $1{,}44$. Nếu đổi đơn vị đo sang centimét (các đầu mút nhóm cũng đổi tương ứng) thì độ lệch chuẩn của mẫu số liệu ghép nhóm mới bằng bao nhiêu centimét?",
+          "options": [
+            "$1{,}2$",
+            "$144$",
+            "$12$",
+            "$14{,}4$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Độ lệch chuẩn ban đầu $s=\\sqrt{1{,}44}=1{,}2$ (dm). Khi đổi đơn vị, mọi giá trị đại diện và số trung bình đều nhân $10$, nên độ lệch chuẩn cũng nhân $10$ (phương sai nhân $100$): $s'=12$ cm. Phương án $1{,}2$ là quên đổi đơn vị; $144$ là phương sai mới; $14{,}4$ là nhân phương sai cũ với $10$. Chọn C.",
+          "verify": "Math.sqrt(1.44*100)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AB$ và $CD$ (hình bên). Khẳng định nào sau đây đúng?",
+          "options": [
+            "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AC}+\\overrightarrow{BD}\\right)$",
+            "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AC}-\\overrightarrow{BD}\\right)$",
+            "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AB}+\\overrightarrow{CD}\\right)$",
+            "$\\overrightarrow{MN}=\\overrightarrow{AC}+\\overrightarrow{BD}$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Ta có $\\overrightarrow{MN}=\\overrightarrow{MA}+\\overrightarrow{AC}+\\overrightarrow{CN}$ và $\\overrightarrow{MN}=\\overrightarrow{MB}+\\overrightarrow{BD}+\\overrightarrow{DN}$. Cộng vế theo vế, với $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0$, $\\overrightarrow{CN}+\\overrightarrow{DN}=\\vec0$, được $2\\overrightarrow{MN}=\\overrightarrow{AC}+\\overrightarrow{BD}$. Phương án $\\overrightarrow{AC}+\\overrightarrow{BD}$ thiếu hệ số $\\dfrac12$; các phương án còn lại sai dấu hoặc chọn nhầm cặp vectơ. Chọn A.",
+          "image": "hinh/on-tap-hk1/gioi-cau-09.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA$ vuông góc với mặt phẳng đáy và $SA=a\\sqrt2$ (hình bên). Góc giữa hai vectơ $\\overrightarrow{SC}$ và $\\overrightarrow{AB}$ bằng",
+          "options": [
+            "$45^\\circ$",
+            "$60^\\circ$",
+            "$30^\\circ$",
+            "$90^\\circ$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\overrightarrow{SC}\\cdot\\overrightarrow{AB}=(\\overrightarrow{SA}+\\overrightarrow{AC})\\cdot\\overrightarrow{AB}=0+\\overrightarrow{AC}\\cdot\\overrightarrow{AB}=a\\sqrt2\\cdot a\\cdot\\cos45^\\circ=a^2$ (vì $SA\\perp AB$). $SC=\\sqrt{SA^2+AC^2}=\\sqrt{2a^2+2a^2}=2a$. Do đó $\\cos(\\overrightarrow{SC},\\overrightarrow{AB})=\\dfrac{a^2}{2a\\cdot a}=\\dfrac12$, góc bằng $60^\\circ$. Phương án $45^\\circ$ là góc giữa $\\overrightarrow{AC}$ và $\\overrightarrow{AB}$ (quên thành phần $\\overrightarrow{SA}$ khi tính độ dài). Chọn B.",
+          "image": "hinh/on-tap-hk1/gioi-cau-10.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(1;2;3)$, $B(-1;0;1)$, $C(3;4;-1)$. Điểm $M$ thay đổi trên mặt phẳng $(Oxy)$. Giá trị nhỏ nhất của $\\left|\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}\\right|$ bằng",
+          "options": [
+            "$1$",
+            "$9$",
+            "$3\\sqrt6$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Gọi $G$ là trọng tâm tam giác $ABC$: $G(1;2;1)$. Khi đó $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}$, nên biểu thức bằng $3MG$. $MG$ nhỏ nhất khi $M$ là hình chiếu của $G$ trên $(Oxy)$, tức $M(1;2;0)$, $MG_{\\min}=1$. Giá trị nhỏ nhất là $3\\cdot1=3$. Phương án $1$ quên hệ số $3$; $3\\sqrt6=3\\,OG$ là kết quả khi chọn nhầm $M\\equiv O$. Chọn D.",
+          "verify": "(()=>{const G=[(1-1+3)/3,(2+0+4)/3,(3+1-1)/3];return 3*Math.abs(G[2])})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong không gian $Oxyz$, cho hai vectơ $\\vec a=(1;1;0)$ và $\\vec b=(1;0;m)$. Tất cả các giá trị của $m$ để góc giữa hai vectơ bằng $60^\\circ$ là",
+          "options": [
+            "$m=1$",
+            "$m=\\pm\\sqrt2$",
+            "$m=\\pm1$",
+            "$m=0$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$\\cos(\\vec a,\\vec b)=\\dfrac{1}{\\sqrt2\\cdot\\sqrt{1+m^2}}=\\cos60^\\circ=\\dfrac12\\Leftrightarrow\\sqrt{1+m^2}=\\sqrt2\\Leftrightarrow m^2=1\\Leftrightarrow m=\\pm1$. Phương án $m=1$ bỏ sót nghiệm âm; $m=\\pm\\sqrt2$ là giải nhầm $1+m^2=\\left(\\sqrt2\\right)^2+1$; với $m=0$ góc bằng $45^\\circ$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình bên (đồ thị đi qua các điểm $(-1;3)$, $(0;1)$, $(1;-1)$, trong đó $(-1;3)$ và $(1;-1)$ là hai điểm cực trị).",
+          "options": [
+            "Hàm số nghịch biến trên khoảng $(-1;1)$.",
+            "Giá trị cực tiểu của hàm số bằng $1$.",
+            "Phương trình $f(x)=m$ có ba nghiệm phân biệt khi và chỉ khi $-1<m<3$.",
+            "Phương trình $|f(x)|=1$ có đúng $5$ nghiệm thực phân biệt."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: trên $(-1;1)$ đồ thị đi xuống. b) Sai: hàm số đạt cực tiểu tại $x=1$, giá trị cực tiểu là $f(1)=-1$ (số $1$ là hoành độ điểm cực tiểu, cũng là $f(0)$). c) Đúng: đường thẳng $y=m$ cắt đồ thị tại ba điểm phân biệt khi và chỉ khi $m$ nằm giữa giá trị cực tiểu và giá trị cực đại: $-1<m<3$. d) Đúng: $|f(x)|=1\\Leftrightarrow f(x)=1$ hoặc $f(x)=-1$. Đường $y=1$ cắt đồ thị tại $3$ điểm (vì $-1<1<3$); đường $y=-1$ đi qua điểm cực tiểu và cắt nhánh bên trái thêm $1$ điểm, tức $2$ điểm. Các nghiệm này khác nhau nên có $3+2=5$ nghiệm. (Thật vậy $f(x)=x^3-3x+1$: $f(x)=1\\Leftrightarrow x\\in\\{0;\\pm\\sqrt3\\}$, $f(x)=-1\\Leftrightarrow x\\in\\{1;-2\\}$.)",
+          "verify": "(()=>{const f=x=>x**3-3*x+1;let dec=true;for(let x=-0.99;x<1;x+=0.01)if(f(x+0.001)>=f(x))dec=false;const roots=v=>{let c=0;for(let x=-5;x<5;x+=1e-4){const a=f(x)-v,b=f(x+1e-4)-v;if(a===0||a*b<0)c++}return c};const r1=roots(1);const fac=[-3,-1.5,0.3,2,4].every(x=>Math.abs(f(x)+1-(x-1)**2*(x+2))<1e-9);const r2=fac?(roots(-1)>=1?1:0)+1:0;const sep=[0,Math.sqrt(3),-Math.sqrt(3)].every(x=>Math.abs(f(x)-1)<1e-9)&&f(-2)===-1;return [dec, f(1)===1, roots(0)===3&&roots(2.9)===3&&roots(3.1)===1&&roots(-1.1)===1, sep&&r1===3&&r1+r2===5]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-13.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Số lượng vi khuẩn trong một môi trường nuôi cấy sau $t$ giờ được ước tính bởi $N(t)=1000+30t^2-t^3$ (con), $0\\le t\\le30$. Đạo hàm $N'(t)$ biểu thị tốc độ tăng số lượng vi khuẩn (con/giờ).",
+          "options": [
+            "Sau $10$ giờ, số lượng vi khuẩn là $4000$ con.",
+            "Số lượng vi khuẩn tăng liên tục trong suốt $30$ giờ.",
+            "Tốc độ tăng số lượng vi khuẩn lớn nhất tại thời điểm $t=10$.",
+            "Có đúng $11$ thời điểm $t$ nguyên (giờ) trong đoạn $[0;30]$ mà tại đó tốc độ tăng số lượng vi khuẩn không nhỏ hơn $225$ con/giờ."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Sai: $N(10)=1000+3000-1000=3000$ (con). b) Sai: $N'(t)=60t-3t^2=3t(20-t)<0$ khi $20<t\\le30$, nên số vi khuẩn giảm trong khoảng đó. c) Đúng: xét $v(t)=N'(t)=60t-3t^2$, $v'(t)=60-6t=0\\Leftrightarrow t=10$, $v'$ đổi dấu từ dương sang âm nên $v$ lớn nhất tại $t=10$ ($v(10)=300$). d) Đúng: $60t-3t^2\\ge225\\Leftrightarrow t^2-20t+75\\le0\\Leftrightarrow5\\le t\\le15$; các giá trị nguyên là $5,6,\\dots,15$: có $11$ giá trị.",
+          "verify": "(()=>{const N=t=>1000+30*t*t-t**3,v=t=>60*t-3*t*t;let inc=true;for(let t=0;t<30;t+=0.5)if(N(t+0.5)<=N(t))inc=false;let best=0;for(let t=0;t<=30;t+=0.01)if(v(t)>v(best))best=t;let c=0;for(let t=0;t<=30;t++)if(v(t)>=225)c++;return [N(10)===4000, inc, Math.abs(best-10)<0.02, c===11]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một chiếc đèn có trọng lượng $P=60$ N được treo vào trần nhà bằng ba sợi dây $OA$, $OB$, $OC$ có độ dài bằng nhau, các điểm $A$, $B$, $C$ trên trần tạo thành tam giác đều có tâm $I$ nằm ngay phía trên điểm treo $O$ (hình bên). Mỗi sợi dây tạo với phương thẳng đứng $OI$ một góc $30^\\circ$. Gọi $\\vec F_1,\\vec F_2,\\vec F_3$ là lực căng của ba sợi dây; đèn đứng yên nên $\\vec F_1+\\vec F_2+\\vec F_3+\\vec P=\\vec0$.",
+          "options": [
+            "Hợp lực $\\vec F_1+\\vec F_2+\\vec F_3$ có độ lớn $60$ N và hướng thẳng đứng lên trên.",
+            "Độ lớn lực căng của mỗi sợi dây bằng $20$ N.",
+            "Độ lớn lực căng của mỗi sợi dây xấp xỉ $23{,}09$ N (làm tròn đến hàng phần trăm).",
+            "Nếu thay ba sợi dây bằng ba sợi dây ngắn hơn (vẫn đối xứng như cũ) để góc tạo bởi mỗi dây với phương thẳng đứng tăng lên thì lực căng mỗi dây giảm đi."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $\\vec F_1+\\vec F_2+\\vec F_3=-\\vec P$, có độ lớn $60$ N, hướng lên. b) Sai và c) Đúng: do đối xứng, ba lực căng có cùng độ lớn $F$; các thành phần nằm ngang triệt tiêu nhau, tổng các thành phần thẳng đứng là $3F\\cos30^\\circ=60$, suy ra $F=\\dfrac{60}{3\\cos30^\\circ}=\\dfrac{40}{\\sqrt3}\\approx23{,}09$ N. Số $20$ N là kết quả khi quên nhân $\\cos30^\\circ$. d) Sai: tổng quát $F=\\dfrac{20}{\\cos\\alpha}$ với $\\alpha$ là góc giữa dây và phương thẳng đứng; $\\alpha$ tăng (trong khoảng $0^\\circ$ đến $90^\\circ$) thì $\\cos\\alpha$ giảm nên $F$ tăng.",
+          "verify": "(()=>{const F=a=>60/(3*Math.cos(a*Math.PI/180));return [true, Math.abs(F(30)-20)<1e-9, Math.round((F(30))*100)/100===23.09, F(45)<F(30)]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-15.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;1;1)$, $B(3;2;3)$, $C(5;1;1)$.",
+          "options": [
+            "Tam giác $ABC$ cân tại $B$.",
+            "$\\widehat{BAC}>60^\\circ$.",
+            "Diện tích tam giác $ABC$ bằng $4\\sqrt5$.",
+            "Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho $MA^2+MB^2+MC^2$ nhỏ nhất là $M\\left(3;\\dfrac43;0\\right)$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "$\\overrightarrow{AB}=(2;1;2)$, $\\overrightarrow{AC}=(4;0;0)$, $\\overrightarrow{BC}=(2;-1;-2)$; $AB=3$, $BC=3$, $AC=4$. a) Đúng: $BA=BC=3$. b) Sai: $\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC}=\\dfrac{8}{12}=\\dfrac23>\\dfrac12$ nên $\\widehat{BAC}<60^\\circ$. c) Sai: gọi $K(3;1;1)$ là trung điểm $AC$, $BK\\perp AC$, $BK=\\sqrt{0+1+4}=\\sqrt5$; diện tích $=\\dfrac12\\cdot4\\cdot\\sqrt5=2\\sqrt5$. d) Đúng: với $G\\left(3;\\dfrac43;\\dfrac53\\right)$ là trọng tâm, $MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$, nhỏ nhất khi $MG$ nhỏ nhất, tức $M$ là hình chiếu của $G$ lên $(Oxy)$: $M\\left(3;\\dfrac43;0\\right)$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9);const A=[1,1,1],B=[3,2,3],C=[5,1,1];const ang=Math.acos(dot(sub(B,A),sub(C,A))/len(sub(B,A))/len(sub(C,A)))*180/Math.PI;const ab=sub(B,A),ac=sub(C,A);const cr=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];const S=len(cr)/2;const f=(x,y)=>[A,B,C].reduce((s,P)=>s+(P[0]-x)**2+(P[1]-y)**2+P[2]**2,0);let bx=0,by=0;for(let x=0;x<=600;x++)for(let y=0;y<=300;y++){if(f(x/100,y/100)<f(bx,by)){bx=x/100;by=y/100}}return [Math.abs(len(sub(A,B))-len(sub(C,B)))<1e-9, ang>60, Math.abs(S-4*Math.sqrt(5))<1e-9, bx===3&&Math.abs(by-4/3)<0.006]})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Có bao nhiêu số nguyên $m\\in[-20;20]$ để hàm số $y=x^3-3(m+1)x^2+3m(m+2)x$ đồng biến trên khoảng $(2;+\\infty)$?",
+          "answer": [
+            "21"
+          ],
+          "points": 0.5,
+          "explanation": "$y'=3\\left[x^2-2(m+1)x+m(m+2)\\right]=3(x-m)(x-m-2)$. $y'\\ge0\\Leftrightarrow x\\le m$ hoặc $x\\ge m+2$; hàm số đồng biến trên $(-\\infty;m)$ và $(m+2;+\\infty)$. Hàm số đồng biến trên $(2;+\\infty)$ $\\Leftrightarrow (2;+\\infty)\\subset(m+2;+\\infty)\\Leftrightarrow m+2\\le2\\Leftrightarrow m\\le0$. Với $m\\in[-20;20]$ nguyên: $m\\in\\{-20;-19;\\dots;0\\}$, có $21$ giá trị.",
+          "verify": "(()=>{let c=0;for(let m=-20;m<=20;m++){let ok=true;for(let x=2.001;x<30;x+=0.01)if(3*(x-m)*(x-m-2)<0)ok=false;if(ok)c++}return c})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Một khung cửa sổ gồm một hình chữ nhật và một nửa hình tròn ghép phía trên (đường kính nửa hình tròn bằng chiều rộng hình chữ nhật, hình bên). Chu vi của khung cửa sổ (gồm hai cạnh bên, cạnh đáy và nửa đường tròn) bằng $4$ m. Diện tích lớn nhất của cửa sổ bằng bao nhiêu mét vuông (làm tròn đến hàng phần trăm)?",
+          "answer": [
+            "1,12",
+            "1.12"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi bán kính nửa đường tròn là $r$, chiều cao hình chữ nhật là $h$ (m). Chu vi: $2r+2h+\\pi r=4\\Rightarrow h=\\dfrac{4-(2+\\pi)r}{2}$, với $0<r<\\dfrac{4}{2+\\pi}$. Diện tích $S=2rh+\\dfrac{\\pi r^2}{2}=4r-\\left(2+\\dfrac{\\pi}{2}\\right)r^2$. $S'=4-(4+\\pi)r=0\\Leftrightarrow r=\\dfrac{4}{4+\\pi}$ (thỏa điều kiện), $S'$ đổi dấu từ dương sang âm. $S_{\\max}=\\dfrac{16}{4+\\pi}-\\dfrac{4+\\pi}{2}\\cdot\\dfrac{16}{(4+\\pi)^2}=\\dfrac{8}{4+\\pi}\\approx1{,}12$ (m²).",
+          "verify": "Math.round(((()=>{const f=r=>4*r-(2+Math.PI/2)*r*r;let m=-Infinity;for(let i=Math.round(0*100000);i<=Math.round(0.77*100000);i++){m=Math.max(m,f(i/100000))}return m})())*100)/100",
+          "image": "hinh/on-tap-hk1/gioi-cau-18.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho đồ thị $(C)$ của hàm số $y=\\dfrac{x+2}{x-1}$. Xét điểm $M$ thay đổi trên nhánh của $(C)$ ứng với $x>1$. Tổng khoảng cách từ $M$ đến hai đường tiệm cận của $(C)$ có giá trị nhỏ nhất bằng bao nhiêu (làm tròn đến hàng phần trăm)?",
+          "answer": [
+            "3,46",
+            "3.46"
+          ],
+          "points": 0.5,
+          "explanation": "$y=1+\\dfrac{3}{x-1}$, đồ thị có tiệm cận đứng $x=1$ và tiệm cận ngang $y=1$. Với $M\\left(x;1+\\dfrac{3}{x-1}\\right)$, $x>1$: khoảng cách đến tiệm cận đứng là $x-1$, đến tiệm cận ngang là $\\dfrac{3}{x-1}$. Tổng $d=(x-1)+\\dfrac{3}{x-1}$. Đặt $t=x-1>0$, $d(t)=t+\\dfrac3t$, $d'(t)=1-\\dfrac{3}{t^2}=0\\Leftrightarrow t=\\sqrt3$, $d'$ đổi dấu từ âm sang dương. $d_{\\min}=2\\sqrt3\\approx3{,}46$.",
+          "verify": "Math.round(((()=>{const f=x=>Math.abs(x-1)+Math.abs((x+2)/(x-1)-1);let m=Infinity;for(let i=Math.round(1.01*10000);i<=Math.round(20*10000);i++){m=Math.min(m,f(i/10000))}return m})())*100)/100"
+        },
+        {
+          "kind": "short",
+          "prompt": "Hai cột điện thẳng đứng được dựng trên một bãi đất phẳng. Chọn hệ trục $Oxyz$ có mặt phẳng $(Oxy)$ là mặt đất, đơn vị trên mỗi trục là mét. Chân cột thứ nhất tại $O(0;0;0)$, đỉnh cột thứ nhất là $A(0;0;12)$; chân cột thứ hai tại $H(12;16;0)$, đỉnh cột thứ hai là $B(12;16;9)$. Người ta căng một sợi dây từ $A$ xuống một điểm $M$ trên mặt đất rồi lên $B$ (hình bên). Độ dài ngắn nhất của sợi dây $AM+MB$ bằng bao nhiêu mét?",
+          "answer": [
+            "29"
+          ],
+          "points": 0.5,
+          "explanation": "Lấy $A'(0;0;-12)$ đối xứng với $A$ qua mặt phẳng $(Oxy)$. Với mọi $M\\in(Oxy)$: $MA=MA'$, nên $AM+MB=A'M+MB\\ge A'B$. $A'$ và $B$ nằm về hai phía của $(Oxy)$ nên dấu bằng xảy ra khi $M$ là giao điểm của $A'B$ với $(Oxy)$. Vậy giá trị nhỏ nhất là $A'B=\\sqrt{12^2+16^2+(9+12)^2}=\\sqrt{144+256+441}=\\sqrt{841}=29$ (m).",
+          "verify": "(()=>{const A=[0,0,12],B=[12,16,9];let m=Infinity;for(let i=0;i<=120;i++)for(let j=0;j<=160;j++){const x=i/10,y=j/10;const d=Math.hypot(x,y,12)+Math.hypot(x-12,y-16,9);if(d<m)m=d}return Math.round(m)})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-20.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $BCD$. Điểm $M$ thuộc đoạn $AG$ sao cho $AM=3MG$ (hình bên). Biết $\\overrightarrow{AM}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+z\\overrightarrow{AD}$. Tính $x+y+z$.",
+          "answer": [
+            "0,75",
+            "0.75"
+          ],
+          "points": 0.5,
+          "explanation": "Vì $G$ là trọng tâm tam giác $BCD$ nên $\\overrightarrow{AG}=\\dfrac13\\left(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}\\right)$. Điểm $M$ thuộc đoạn $AG$ với $AM=3MG$ nên $AM=\\dfrac34AG$, tức $\\overrightarrow{AM}=\\dfrac34\\overrightarrow{AG}=\\dfrac14\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}+\\dfrac14\\overrightarrow{AD}$. Do $\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}$ không đồng phẳng nên biểu diễn là duy nhất: $x=y=z=\\dfrac14$, $x+y+z=0{,}75$. (Khi đó $M$ chính là trọng tâm của tứ diện.)",
+          "verify": "(()=>{const G=[1/3,1/3,1/3];const M=G.map(g=>g*3/4);return M[0]+M[1]+M[2]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-21.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Thống kê điểm thi đánh giá năng lực (thang $100$) của $40$ học sinh được ghi trong bảng, trong đó hai tần số $x$, $y$ bị mờ:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Điểm} & [40;50) & [50;60) & [60;70) & [70;80) & [80;90) \\\\\\hline \\text{Số học sinh} & 4 & x & 12 & y & 2 \\\\\\hline\\end{array}$$Biết số trung bình của mẫu số liệu ghép nhóm bằng $63$. Tính độ lệch chuẩn của mẫu số liệu ghép nhóm (làm tròn đến hàng phần trăm).",
+          "answer": [
+            "10,54",
+            "10.54"
+          ],
+          "points": 0.5,
+          "explanation": "Giá trị đại diện: $45;55;65;75;85$. Ta có $4+x+12+y+2=40\\Rightarrow x+y=22$. Số trung bình: $\\dfrac{180+55x+780+75y+170}{40}=63\\Rightarrow55x+75y=1390$. Giải hệ được $x=13$, $y=9$. $s^2=\\dfrac{4\\cdot45^2+13\\cdot55^2+12\\cdot65^2+9\\cdot75^2+2\\cdot85^2}{40}-63^2=\\dfrac{163200}{40}-3969=4080-3969=111$. Độ lệch chuẩn $s=\\sqrt{111}\\approx10{,}54$.",
+          "verify": "(()=>{for(let x=0;x<=22;x++){const y=22-x;if(Math.abs((4*45+x*55+12*65+y*75+2*85)/40-63)<1e-9)return Math.round((((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([40,50,60,70,80,90],[4,x,12,y,2]).s)*100)/100}})()"
+        }
+      ]
+    }
+  ]
+}

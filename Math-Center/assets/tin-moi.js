@@ -8,6 +8,11 @@
 //   nhan:   chữ trên nút (ví dụ "Vào làm bài", "Xem")
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: Câu chặn 10 — Xác suất đa giác đều 24 đỉnh', moTa: 'Tổng bình phương chia hết cho 4 — nhìn đúng tính chẵn lẻ là cả bài gọn lại, kèm cái bẫy quên chọn hình vuông.', ngay: '03/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
+  { tieuDe: 'Video mới: Câu chặn 10 — Xác suất “Điểm vàng” 20 bóng đèn', moTa: 'Mẹo “nửa đường tròn” đếm tam giác không chứa tâm mà không cần vẽ, kèm bẫy tam giác vuông.', ngay: '02/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
+  { tieuDe: 'Video mới: 2 bài Toán nâng cao lớp 10 về Vectơ', moTa: 'Dành cho học sinh lớp 10 (đăng nhập để xem). Tập hợp điểm bằng tích vô hướng và giá trị nhỏ nhất của độ dài vectơ — kèm bài giải mẫu và bài tập tương tự.', ngay: '02/12/2026', link: 'phu-huynh/', nhan: 'Đăng nhập để xem' },
+  { tieuDe: 'Video mới: Toán nâng cao lớp 6 — Chia hết của tổng lũy thừa', moTa: 'Dành cho học sinh lớp 6 (đăng nhập để xem). Vì sao 4 + 4² + … + 4⁹⁹ chia hết cho 21? Nhóm số hạng và đặt thừa số chung, kèm bài tập tương tự.', ngay: '02/12/2026', link: 'phu-huynh/', nhan: 'Đăng nhập để xem' },
+  { tieuDe: 'Video mới: Câu chặn 10 — Bài toán chia kẹo Euler', moTa: 'Đếm nghiệm nguyên bằng vạch ngăn, kèm cái bẫy hay mất điểm.', ngay: '01/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Tài khoản phụ huynh: tự đăng ký, theo dõi các con', moTa: 'Nhận mã liên kết từ giáo viên, đăng ký bằng số điện thoại hoặc email và xem kết quả của tất cả các con.', ngay: '24/11/2026', link: 'phu-huynh/', nhan: 'Đăng ký' },
   { tieuDe: 'Trang giáo viên có mục Ngân hàng đề', moTa: 'Thầy cô xem và sửa câu hỏi, đáp án, lời giải của các đề luyện tập.', ngay: '24/11/2026', link: 'giao-vien/', nhan: 'Trang giáo viên' },
   { tieuDe: 'Ngân hàng đề Toán 6 – Số nguyên: 10 đề luyện tập', moTa: 'Ba mức độ 1, 2, 3 — học sinh làm trực tuyến, nộp bài là có điểm và lời giải.', ngay: '23/11/2026', link: 'phu-huynh/', nhan: 'Vào luyện đề' },

@@ -1,9 +1,9 @@
 // Trang học sinh — làm bài trực tuyến, xem điểm và lời giải.
-import { sb, el, fmtNum, toast, errMsg, openDialog, fmtDateTime, askConfirm } from '../portal/common.js?v=20261202a';
+import { sb, el, fmtNum, toast, errMsg, openDialog, fmtDateTime, askConfirm } from '../portal/common.js?v=20261212a';
 import {
-  rich, imageUrls, qImage, KIND_LABEL, LETTERS, TF_LETTERS, reviewQuestion, isAnswered, fmtDeadline,
-} from '../portal/quiz-common.js?v=20261202a';
-import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261202a';
+  rich, imageUrls, qImage, KIND_LABEL, LETTERS, TF_LETTERS, reviewQuestion, isAnswered, fmtDeadline, isMissed, MISSED_TEXT,
+} from '../portal/quiz-common.js?v=20261212a';
+import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261212a';
 
 let timer = null;
 let leaveGuard = null;
@@ -75,6 +75,10 @@ function quizItem(box, student, z, a) {
     right = el('button', { class: 'btn btn-gold', text: 'Làm tiếp', onclick: () => begin(box, student, z) });
   } else if (z.opens_at && new Date(z.opens_at) > now) {
     right = el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
+  } else if (isMissed(z, a, now)) {
+    right = el('div', { class: 'quiz-status' },
+      el('div', { class: 'score' }, el('b', { text: '0' }), el('span', { text: ' / 10' })),
+      el('span', { class: 'badge warn', text: `${MISSED_TEXT} · hết hạn` }));
   } else if (z.due_at && new Date(z.due_at) <= now) {
     right = el('span', { class: 'badge warn', text: 'Đã hết hạn' });
   } else {
@@ -178,25 +182,46 @@ async function answerSheet(box, student, z) {
 const LEVEL_NAME = { tb: 'Mức độ 1', kha: 'Mức độ 2', gioi: 'Mức độ 3' };
 async function renderChildAttempts(box, student) {
   box.replaceChildren(el('p', { class: 'muted', text: 'Đang tải…' }));
-  const { data: attempts, error } = await sb.from('quiz_attempts')
-    .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, grade, topic, level, due_at, show_key_after)')
-    .eq('student_id', student.id).order('started_at', { ascending: false });
+  const [{ data: attempts, error }, todo, { data: assignedList }] = await Promise.all([
+    sb.from('quiz_attempts')
+      .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, grade, topic, level, due_at, show_key_after)')
+      .eq('student_id', student.id).order('started_at', { ascending: false }),
+    childTodoSection(student),
+    sb.rpc('child_quiz_list', { p_student: student.id }).select('id, title, class_id, student_id, homework_id, due_at'),
+  ]);
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  const done = (attempts || []).filter((a) => a.submitted_at && a.quizzes);
+  const tried = new Set((attempts || []).map((a) => a.quiz_id));
+  // Bài thầy cô giao quá hạn mà con không làm → 0 điểm.
+  const missed = (assignedList || [])
+    .filter((z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id))
+    .filter((z) => isMissed(z, tried.has(z.id) ? true : null))
+    .map((z) => ({ missed: true, quizzes: z, when: z.due_at }));
+  const done = [...(attempts || []).filter((a) => a.submitted_at && a.quizzes).map((a) => ({ ...a, when: a.submitted_at })), ...missed]
+    .sort((x, y) => new Date(y.when) - new Date(x.when));
   if (!done.length) {
     box.replaceChildren(el('div', { class: 'panel empty' },
       el('h2', { text: 'Con chưa nộp bài trực tuyến nào' }),
-      el('p', { class: 'muted', text: 'Khi con làm và nộp bài luyện tập hoặc bài giáo viên giao, điểm và lời giải sẽ hiện ở đây.' })));
+      el('p', { class: 'muted', text: 'Khi con làm và nộp bài luyện tập hoặc bài giáo viên giao, điểm và lời giải sẽ hiện ở đây.' })),
+    todo);
     return;
   }
-  const on10 = done.map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
-  const avg = on10.reduce((x, y) => x + y, 0) / on10.length;
+  // Bài không nộp (0 điểm) không tính vào điểm trung bình.
+  const on10 = done.filter((a) => !a.missed).map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
+  const avg = on10.length ? on10.reduce((x, y) => x + y, 0) / on10.length : null;
   box.replaceChildren(
     el('div', { class: 'stats' },
-      el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Số bài đã nộp' }), el('div', { class: 'v', text: String(done.length) })),
-      el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Điểm trung bình (thang 10)' }), el('div', { class: 'v', text: fmtNum(Math.round(avg * 10) / 10) }))),
+      el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Số bài đã nộp' }), el('div', { class: 'v', text: String(done.length - missed.length) })),
+      el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Điểm trung bình (thang 10)' }), el('div', { class: 'v', text: avg == null ? '—' : fmtNum(Math.round(avg * 10) / 10) }))),
     el('div', { class: 'list section-gap' }, done.map((a) => {
       const z = a.quizzes;
+      if (a.missed) {
+        return el('div', { class: 'item' },
+          el('div', { class: 'meta' }, el('b', { text: z.title }),
+            el('span', { class: 'muted small', text: `${z.homework_id ? 'Bài tập về nhà' : 'Bài giáo viên giao'} · Hết hạn ${fmtDeadline(z.due_at)}` })),
+          el('div', { class: 'quiz-status' },
+            el('div', { class: 'score' }, el('b', { text: '0' }), el('span', { text: ' / 10' })),
+            el('span', { class: 'badge warn', text: MISSED_TEXT })));
+      }
       const kind = z.class_id ? 'Bài giáo viên giao' : `Luyện tập · Toán ${z.grade} · ${z.topic} · ${LEVEL_NAME[z.level] ?? ''}`;
       return el('div', { class: 'item' },
         el('div', { class: 'meta' }, el('b', { text: z.title }),
@@ -205,7 +230,86 @@ async function renderChildAttempts(box, student) {
         el('div', { class: 'quiz-status' },
           el('div', { class: 'score' }, el('b', { text: fmtNum(a.score) }), el('span', { text: ` / ${fmtNum(a.max_score)}` })),
           el('button', { class: 'btn btn-outline btn-sm', text: 'Xem bài làm & lời giải', onclick: () => showResult(box, student, z, a.id) })));
-    })));
+    })),
+    todo);
+}
+
+// Phụ huynh: bài trực tuyến con chưa nộp —
+//   (1) bài thầy cô giao (bài của lớp + bài tập về nhà riêng của con);
+//   (2) đề luyện tập theo chuyên đề của khối lớp con, nhóm theo chuyên đề.
+// Chỉ hiện tên bài, số câu, hạn nộp — không có nút xem đề hay lời giải.
+async function childTodoSection(student) {
+  const section = el('div', { class: 'section-gap' });
+  const grade = student.classes?.grade ?? null;
+  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, grade, topic, level, sort_order, created_at';
+  // Phụ huynh liên kết bằng mã không đọc thẳng được đề chưa làm → lấy qua hàm child_quiz_list
+  // (chỉ thông tin đề: tên, số câu, hạn nộp; không có câu hỏi, lời giải).
+  const [{ data: list, error }, { data: attempts }] = await Promise.all([
+    sb.rpc('child_quiz_list', { p_student: student.id }).select(cols),
+    sb.from('quiz_attempts').select('quiz_id, submitted_at').eq('student_id', student.id),
+  ]);
+  if (error) { section.append(el('p', { class: 'error-text', text: errMsg(error) })); return section; }
+  const byCreated = (x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''));
+  const assigned = { data: (list || []).filter((z) => z.class_id != null).sort(byCreated) };
+  const practice = { data: (list || []).filter((z) => z.class_id == null)
+    .sort((x, y) => String(x.topic).localeCompare(String(y.topic), 'vi') || (x.sort_order ?? 0) - (y.sort_order ?? 0) || x.id - y.id) };
+  const byQuiz = new Map((attempts || []).map((a) => [a.quiz_id, a]));
+  const notDone = (z) => !byQuiz.get(z.id)?.submitted_at;
+  const now = new Date();
+  const badgeFor = (z) => {
+    if (byQuiz.get(z.id)) return el('span', { class: 'badge', text: 'Đang làm dở' });
+    if (z.opens_at && new Date(z.opens_at) > now) return el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
+    if (z.due_at && new Date(z.due_at) <= now) return el('span', { class: 'badge warn', text: 'Đã hết hạn' });
+    return el('span', { class: 'badge warn', text: 'Chưa làm' });
+  };
+  const row = (z, info) => el('div', { class: 'item' },
+    el('div', { class: 'meta' }, el('b', { text: z.title }), el('span', { class: 'muted small', text: info })),
+    badgeFor(z));
+
+  // (1) Bài thầy cô giao. Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem.
+  const mine = (z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
+  // Bài quá hạn không nộp đã hiện ở danh sách điểm (0 điểm), không nhắc lại ở đây.
+  const todoAssigned = (assigned.data || []).filter((z) => mine(z) && notDone(z) && !isMissed(z, byQuiz.get(z.id)));
+  section.append(
+    el('h2', { text: 'Các bài tập trực tuyến chưa làm' }),
+    el('p', { class: 'muted small', text: 'Phụ huynh chỉ xem được tên bài, số câu và hạn nộp; đề và lời giải chỉ con xem được khi làm bài.' }),
+    el('h3', { text: 'Bài thầy cô giao' }),
+    todoAssigned.length
+      ? el('div', { class: 'list' }, todoAssigned.map((z) => row(z, [z.homework_id ? 'Bài tập về nhà' : 'Bài trắc nghiệm của lớp',
+        z.question_count ? `${z.question_count} câu` : null,
+        z.time_limit_min ? `${z.time_limit_min} phút` : null,
+        z.due_at ? `Hạn nộp: ${fmtDeadline(z.due_at)}` : 'Không có hạn nộp'].filter(Boolean).join(' · '))))
+      : el('p', { class: 'muted', text: 'Không còn bài thầy cô giao nào con cần làm.' }));
+
+  // (2) Đề luyện tập theo chuyên đề của khối lớp con.
+  if (grade) {
+    const topics = new Map();
+    for (const z of practice.data || []) {
+      if (!topics.has(z.topic)) topics.set(z.topic, []);
+      topics.get(z.topic).push(z);
+    }
+    const all = practice.data || [];
+    const left = all.filter(notDone).length;
+    section.append(
+      el('h3', { class: 'section-gap', text: `Luyện đề theo chuyên đề — Toán ${grade}` }),
+      el('p', { class: 'muted small', text: all.length
+        ? `Con đã làm ${all.length - left}/${all.length} đề luyện tập, còn ${left} đề chưa làm. Bấm vào từng chuyên đề để xem các đề chưa làm.`
+        : 'Chưa có đề luyện tập cho khối lớp này.' }),
+      el('div', { class: 'list' }, [...topics].map(([topic, qs]) => {
+        const lv = (z) => LEVELS.findIndex((l) => l[0] === z.level);
+        const todo = qs.filter(notDone).sort((a, b) => lv(a) - lv(b) || (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.id - b.id);
+        return el('details', { class: 'todo-topic' },
+          el('summary', {},
+            el('b', { text: topic }),
+            el('span', { class: `badge${todo.length ? ' warn' : ''}`, text: todo.length ? `Còn ${todo.length}/${qs.length} đề chưa làm` : `Đã làm hết ${qs.length} đề` })),
+          todo.length
+            ? el('div', { class: 'list' }, todo.map((z) => row(z, [LEVEL_NAME[z.level] ?? null,
+              z.question_count ? `${z.question_count} câu` : null,
+              z.time_limit_min ? `${z.time_limit_min} phút` : null].filter(Boolean).join(' · '))))
+            : el('p', { class: 'muted small', text: 'Con đã làm hết các đề của chuyên đề này.' }));
+      })));
+  }
+  return section;
 }
 
 // Bài tập về nhà theo bài học (mỗi em một đề riêng), hiện ở thẻ "Bài giáo viên giao".
@@ -216,8 +320,8 @@ export async function renderHomeworkList(list, box, student, onBack) {
     loadAttempts(student),
   ]);
   if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  // Phụ huynh: chỉ xem bài con đã nộp.
-  const shown = (quizzes || []).filter((z) => !readOnly || byQuiz.get(z.id)?.submitted_at);
+  // Phụ huynh: chỉ xem bài con đã nộp (và bài quá hạn không nộp — 0 điểm).
+  const shown = (quizzes || []).filter((z) => !readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id)));
   if (!shown.length) { list.replaceChildren(); return; }
   const wrap = (z) => {
     const item = quizItem(box, student, z, byQuiz.get(z.id));
@@ -227,7 +331,7 @@ export async function renderHomeworkList(list, box, student, onBack) {
   list.replaceChildren(
     el('h2', { text: 'Bài tập về nhà' }),
     el('p', { class: 'muted small', text: readOnly
-      ? 'Bài tập về nhà theo bài học con đã nộp. Bấm "Xem kết quả & lời giải" để xem bài làm.'
+      ? 'Bài tập về nhà theo bài học con đã nộp (bài quá hạn không nộp tính 0 điểm). Bấm "Xem kết quả & lời giải" để xem bài làm.'
       : 'Mỗi em một đề riêng theo bài vừa học. Làm trên web trước hạn nộp; nộp xong em xem được điểm và lời giải ngay.' }),
     el('div', { class: 'list' }, shown.map(wrap)));
 }

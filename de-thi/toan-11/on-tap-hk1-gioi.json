@@ -1,0 +1,320 @@
+{
+  "grade": 11,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan11-on-tap-hk1-gioi-01",
+      "title": "Ôn tập học kì I — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), cấu trúc thi TN THPT, 90 phút: phương trình lượng giác quy về bậc hai, cấp số nhân lùi vô hạn, so sánh phương án lương, Thalès trong không gian và thiết diện, giới hạn dạng vô định, tần số chưa biết của mẫu số liệu ghép nhóm (hết Chương V).",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Số nghiệm thuộc đoạn $[0;2\\pi]$ của phương trình $\\cos2x-3\\cos x+2=0$ là",
+          "options": [
+            "$4$",
+            "$3$",
+            "$2$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\cos2x=2\\cos^2x-1$ nên phương trình $\\Leftrightarrow2\\cos^2x-3\\cos x+1=0\\Leftrightarrow\\cos x=1$ hoặc $\\cos x=\\dfrac12$. Trên $[0;2\\pi]$: $\\cos x=1$ cho $x=0$, $x=2\\pi$; $\\cos x=\\dfrac12$ cho $x=\\dfrac{\\pi}{3}$, $x=\\dfrac{5\\pi}{3}$. Có $4$ nghiệm. Phương án $3$ là bỏ sót một trong hai đầu mút $0$, $2\\pi$. Chọn A.",
+          "verify": "(()=>{const f=x=>Math.cos(2*x)-3*Math.cos(x)+2;return (()=>{const f=x=>Math.cos(2*x)-3*Math.cos(x)+2;let c=0;const h=1e-3;for(let x=0.001+0.00037;x<2*Math.PI-0.001;x+=h){if(f(x)*f(x+h)<0)c++}return c})()+(Math.abs(f(0))<1e-12?1:0)+(Math.abs(f(2*Math.PI))<1e-12?1:0)})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Biết $\\sin a+\\cos a=\\dfrac12$. Giá trị của $\\sin2a$ bằng",
+          "options": [
+            "$\\dfrac34$",
+            "$-\\dfrac12$",
+            "$-\\dfrac34$",
+            "$\\dfrac14$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Bình phương hai vế: $\\sin^2a+2\\sin a\\cos a+\\cos^2a=\\dfrac14\\Leftrightarrow1+\\sin2a=\\dfrac14\\Leftrightarrow\\sin2a=-\\dfrac34$. Phương án $\\dfrac34$ là quên trừ $1$ khi chuyển vế ($1-\\frac14$). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho dãy số $(u_n)$ với $u_n=\\dfrac{2n+1}{n+2}$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Dãy số giảm và bị chặn dưới bởi $1$.",
+            "Dãy số tăng và không bị chặn trên.",
+            "Dãy số không tăng, không giảm.",
+            "Dãy số tăng và bị chặn trên bởi $2$."
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$u_n=2-\\dfrac{3}{n+2}$. Khi $n$ tăng, $\\dfrac{3}{n+2}$ giảm nên $u_n$ tăng. Lại có $u_n<2$ với mọi $n$ nên dãy bị chặn trên bởi $2$ (và bị chặn dưới bởi $u_1=1$). Phương án \"không bị chặn trên\" sai vì $u_n<2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Ba số lập thành một cấp số cộng có tổng bằng $15$ và tích bằng $105$. Số lớn nhất trong ba số đó là",
+          "options": [
+            "$5$",
+            "$7$",
+            "$9$",
+            "$21$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Gọi ba số là $5-d$, $5$, $5+d$ (tổng $15$ nên số giữa bằng $5$). Tích: $5(25-d^2)=105\\Leftrightarrow d^2=4\\Leftrightarrow d=\\pm2$. Ba số là $3;5;7$ (hoặc $7;5;3$). Số lớn nhất là $7$. Chọn B.",
+          "verify": "(()=>{let b=-Infinity;for(let a=-30;a<=30;a++)for(let d=-30;d<=30;d++){if(3*a+3*d===15&&a*(a+d)*(a+2*d)===105)b=Math.max(b,a,a+2*d)}return b})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số thập phân vô hạn tuần hoàn $0{,}272727\\ldots$ được viết dưới dạng phân số tối giản $\\dfrac{a}{b}$ ($a,b\\in\\mathbb{N}^*$). Giá trị của $a+b$ là",
+          "options": [
+            "$126$",
+            "$38$",
+            "$11$",
+            "$14$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$0{,}2727\\ldots=\\dfrac{27}{100}+\\dfrac{27}{100^2}+\\dots$ là tổng của cấp số nhân lùi vô hạn với $u_1=\\dfrac{27}{100}$, $q=\\dfrac{1}{100}$: $S=\\dfrac{\\frac{27}{100}}{1-\\frac{1}{100}}=\\dfrac{27}{99}=\\dfrac{3}{11}$. Vậy $a+b=14$. Phương án $126$ là cộng $27+99$ mà chưa rút gọn. Chọn D.",
+          "verify": "(()=>{const a=27,b=99,g=gcd(a,b);return a/g+b/g})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giới hạn $\\lim\\left(\\sqrt{n^2+2n}-\\sqrt{n^2-n}\\right)$ bằng",
+          "options": [
+            "$\\dfrac32$",
+            "$\\dfrac12$",
+            "$0$",
+            "$+\\infty$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Nhân liên hợp: $\\sqrt{n^2+2n}-\\sqrt{n^2-n}=\\dfrac{3n}{\\sqrt{n^2+2n}+\\sqrt{n^2-n}}=\\dfrac{3}{\\sqrt{1+\\frac2n}+\\sqrt{1-\\frac1n}}\\to\\dfrac32$. Phương án $0$ là cho rằng \"vô cực trừ vô cực bằng $0$\". Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giới hạn $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2-3x+1}+2x\\right)$ bằng",
+          "options": [
+            "$-\\dfrac34$",
+            "$\\dfrac34$",
+            "$0$",
+            "$-\\infty$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Nhân liên hợp: $\\sqrt{4x^2-3x+1}+2x=\\dfrac{-3x+1}{\\sqrt{4x^2-3x+1}-2x}$. Với $x<0$: $\\sqrt{4x^2-3x+1}=|x|\\sqrt{4-\\frac3x+\\frac1{x^2}}=-x\\sqrt{\\dots}$. Chia tử và mẫu cho $-x>0$: $\\dfrac{3-\\frac1x}{\\sqrt{4-\\frac3x+\\frac{1}{x^2}}+2}\\to\\dfrac{3}{4}$. Phương án $-\\dfrac34$ là quên $\\sqrt{x^2}=-x$ khi $x<0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{x+2}-2}{x-2} & \\text{khi } x>2\\\\ mx-1 & \\text{khi } x\\le2\\end{cases}$. Giá trị của $m$ để hàm số liên tục tại $x=2$ là",
+          "options": [
+            "$\\dfrac38$",
+            "$\\dfrac18$",
+            "$\\dfrac58$",
+            "$-\\dfrac38$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$\\lim\\limits_{x\\to2^+}\\dfrac{\\sqrt{x+2}-2}{x-2}=\\lim\\limits_{x\\to2^+}\\dfrac{1}{\\sqrt{x+2}+2}=\\dfrac14$; $\\lim\\limits_{x\\to2^-}f(x)=f(2)=2m-1$. Liên tục tại $x=2\\Leftrightarrow2m-1=\\dfrac14\\Leftrightarrow m=\\dfrac58$. Phương án $\\dfrac38$ ứng với $2m-1=-\\dfrac14$ (sai dấu của giới hạn). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SC$ (hình bên). Gọi $I$ là giao điểm của đường thẳng $AM$ với mặt phẳng $(SBD)$. Tỉ số $\\dfrac{AI}{AM}$ bằng",
+          "options": [
+            "$\\dfrac23$",
+            "$\\dfrac12$",
+            "$\\dfrac34$",
+            "$\\dfrac13$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Trong mặt phẳng $(SAC)$, $AM$ cắt $SO$ tại $I$; vì $SO\\subset(SBD)$ nên $I=AM\\cap(SBD)$. Trong tam giác $SAC$, $AM$ và $SO$ là hai đường trung tuyến nên $I$ là trọng tâm: $\\dfrac{AI}{AM}=\\dfrac23$. Phương án $\\dfrac13$ là tỉ số $\\dfrac{IM}{AM}$. Chọn A.",
+          "image": "hinh/on-tap-hk1/gioi-cau-09.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ là trung điểm của $SA$ (hình bên). Thiết diện của hình chóp cắt bởi mặt phẳng $(MBC)$ là",
+          "options": [
+            "một hình bình hành",
+            "một hình thang",
+            "một tam giác",
+            "một ngũ giác"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$(MBC)$ chứa $BC\\parallel AD$ nên cắt $(SAD)$ theo giao tuyến qua $M$ song song với $AD$, cắt $SD$ tại trung điểm $N$. Thiết diện là tứ giác $MNCB$ có $MN\\parallel BC$ và $MN=\\dfrac12AD=\\dfrac12BC\\neq BC$, nên là hình thang (không phải hình bình hành). Chọn B.",
+          "image": "hinh/on-tap-hk1/gioi-cau-10.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Ba mặt phẳng đôi một song song $(P)$, $(Q)$, $(R)$ cắt đường thẳng $d_1$ lần lượt tại $A$, $B$, $C$ và cắt đường thẳng $d_2$ lần lượt tại $A'$, $B'$, $C'$. Biết $AB=3$, $BC=5$ và $A'C'=12$. Độ dài $A'B'$ bằng",
+          "options": [
+            "$7{,}5$",
+            "$7{,}2$",
+            "$6$",
+            "$4{,}5$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Theo định lí Thalès trong không gian: $\\dfrac{A'B'}{AB}=\\dfrac{B'C'}{BC}=\\dfrac{A'C'}{AC}=\\dfrac{12}{8}=\\dfrac32$. Suy ra $A'B'=\\dfrac32\\cdot3=4{,}5$. Phương án $7{,}5$ là $B'C'$; phương án $7{,}2$ là lấy nhầm $\\dfrac{12\\cdot3}{5}$. Chọn D.",
+          "verify": "12*3/(3+5)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Mẫu số liệu ghép nhóm sau có trung vị bằng $22$:$$\\begin{array}{|c|c|c|c|c|}\\hline \\text{Nhóm} & [0;10) & [10;20) & [20;30) & [30;40) \\\\\\hline \\text{Tần số} & 4 & 8 & x & 6 \\\\\\hline\\end{array}$$Giá trị của $x$ là",
+          "options": [
+            "$12$",
+            "$8$",
+            "$10$",
+            "$14$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Cỡ mẫu $n=18+x$. Vì trung vị $22\\in[20;30)$ nên nhóm chứa trung vị là $[20;30)$, với tần số tích lũy trước nó $C=12$: $22=20+\\dfrac{\\frac{18+x}{2}-12}{x}\\cdot10\\Leftrightarrow2x=5(18+x)-120\\Leftrightarrow3x=30\\Leftrightarrow x=10$. Kiểm tra: $n=28$, $\\dfrac n2=14$ nằm trong nhóm $[20;30)$ (tích lũy $12<14\\le22$). Đúng. Chọn C.",
+          "verify": "(()=>{for(let x=1;x<=50;x++){if(Math.abs(((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([0,10,20,30,40],[4,8,x,6],0.5)-22)<1e-9)return x}})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho phương trình $2\\cos^2x+3\\sin x-3=0$.",
+          "options": [
+            "Đặt $t=\\sin x$, phương trình trở thành $2t^2-3t+1=0$.",
+            "Phương trình có họ nghiệm $x=\\dfrac{\\pi}{2}+k2\\pi$ $(k\\in\\mathbb{Z})$.",
+            "Phương trình có đúng $4$ nghiệm thuộc đoạn $[0;2\\pi]$.",
+            "Tổng các nghiệm thuộc đoạn $[0;2\\pi]$ của phương trình bằng $\\dfrac{3\\pi}{2}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $2(1-\\sin^2x)+3\\sin x-3=0\\Leftrightarrow-2\\sin^2x+3\\sin x-1=0\\Leftrightarrow2t^2-3t+1=0$ với $t=\\sin x$. b) Đúng: $t=1$ hoặc $t=\\dfrac12$; $\\sin x=1\\Leftrightarrow x=\\dfrac{\\pi}{2}+k2\\pi$. c) Sai: trên $[0;2\\pi]$ có $x=\\dfrac{\\pi}{2}$ (từ $\\sin x=1$), $x=\\dfrac{\\pi}{6}$, $x=\\dfrac{5\\pi}{6}$ (từ $\\sin x=\\dfrac12$): đúng $3$ nghiệm. d) Đúng: tổng $\\dfrac{\\pi}{2}+\\dfrac{\\pi}{6}+\\dfrac{5\\pi}{6}=\\dfrac{3\\pi}{2}$.",
+          "verify": "(()=>{const f=x=>2*Math.cos(x)**2+3*Math.sin(x)-3,P=Math.PI;const sc=(()=>{const f=x=>2*Math.cos(x)**2+3*Math.sin(x)-3;let c=0;const h=1e-3;for(let x=0+0.00037;x<2*Math.PI;x+=h){if(f(x)*f(x+h)<0)c++}return c})();const tang=Math.abs(f(P/2))<1e-12?1:0;const roots=[P/6,5*P/6,P/2];return [[0.2,1.1,2.5,4].every(x=>{const t=Math.sin(x);return Math.abs(f(x)+(2*t*t-3*t+1))<1e-12}), Math.abs(f(P/2+2*P))<1e-9, sc+tang===4, roots.every(x=>Math.abs(f(x))<1e-12)&&sc===2&&Math.abs(roots.reduce((a,b)=>a+b,0)-1.5*P)<1e-12]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Khi ký hợp đồng $10$ năm, một công ty đưa ra hai phương án trả lương. Phương án 1: năm đầu $120$ triệu đồng, mỗi năm sau tăng thêm $12$ triệu đồng so với năm trước. Phương án 2: năm đầu $120$ triệu đồng, mỗi năm sau tăng thêm $8\\%$ so với năm trước.",
+          "options": [
+            "Theo phương án 1, lương năm thứ ba là $144$ triệu đồng.",
+            "Theo phương án 2, lương năm thứ ba nhiều hơn $140$ triệu đồng.",
+            "Theo phương án 1, tổng lương $10$ năm là $1740$ triệu đồng.",
+            "Tổng lương $10$ năm theo phương án 2 nhiều hơn theo phương án 1."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "Phương án 1 là cấp số cộng $u_1=120$, $d=12$; phương án 2 là cấp số nhân $v_1=120$, $q=1{,}08$. a) Đúng: $u_3=120+2\\cdot12=144$. b) Sai: $v_3=120\\cdot1{,}08^2=139{,}968<140$. c) Đúng: $S_{10}=\\dfrac{10(2\\cdot120+9\\cdot12)}{2}=5\\cdot348=1740$. d) Sai: $T_{10}=120\\cdot\\dfrac{1{,}08^{10}-1}{0{,}08}\\approx1738{,}4<1740$ (triệu đồng).",
+          "verify": "(()=>{let s1=0,s2=0;for(let k=1;k<=10;k++){s1+=120+12*(k-1);s2+=120*1.08**(k-1)}return [120+12*2===144, 120*1.08**2>140, s1===1740, s2>s1]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $A'B'$; $G$, $G'$ lần lượt là trọng tâm của các tam giác $ABC$, $A'B'C'$ (hình bên).",
+          "options": [
+            "$MN\\parallel CC'$.",
+            "$GG'\\parallel(ABB'A')$.",
+            "Giao tuyến của hai mặt phẳng $(A'BC)$ và $(AB'C')$ song song với $BC$.",
+            "Đường thẳng $MG'$ song song với mặt phẳng $(BCC'B')$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $ABB'A'$ là hình bình hành nên $MN\\parallel AA'\\parallel CC'$. b) Đúng: $MNC'C$ là hình bình hành ($MN\\parallel CC'$, $MN=CC'$); $G\\in CM$, $G'\\in C'N$ với $\\dfrac{CG}{CM}=\\dfrac{C'G'}{C'N}=\\dfrac23$ nên $GG'\\parallel CC'\\parallel AA'$, mà $AA'\\subset(ABB'A')$, $G\\notin(ABB'A')$. c) Đúng: gọi $P=A'B\\cap AB'$, $Q=A'C\\cap AC'$ (tâm các mặt bên). $P$, $Q$ chung cho hai mặt phẳng nên giao tuyến là $PQ$, và $PQ$ là đường trung bình của tam giác $A'BC$ nên $PQ\\parallel BC$. d) Sai: $G'$ nằm trên $C'N$ với $C'G'=\\dfrac23C'N$; trong mặt phẳng $(MNC'C)$, đường thẳng $MG'$ cắt $CC'$ (kéo dài) vì $MG'$ không song song với $MN\\parallel CC'$, mà $CC'\\subset(BCC'B')$, nên $MG'$ cắt $(BCC'B')$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const nrm=(A,B,C)=>cr(sub(B,A),sub(C,A)),lineParPlane=(P,u,A,B,C)=>{const n=nrm(A,B,C);return near(dot(u,n),0)&&!near(dot(sub(P,A),n),0)},planePar=(A,B,C,D,E,F)=>{const n=nrm(A,B,C),m=nrm(D,E,F);return par(n,m)&&!near(dot(sub(D,A),n),0)};const A=[0,0,0],B=[4,0,0],C=[1,3,0],s=[0.8,0.6,4],A1=add(A,s),B1=add(B,s),C1=add(C,s),M=mul(0.5,add(A,B)),N=mul(0.5,add(A1,B1)),G=mul(1/3,add(add(A,B),C)),G1=add(G,s),P=mul(0.5,add(A1,B)),Q=mul(0.5,add(A1,C)),on=(X,a,b,c)=>near(dot(sub(X,a),nrm(a,b,c)),0);return [par(sub(N,M),sub(C1,C)), lineParPlane(G,sub(G1,G),A,B,A1), on(P,A1,B,C)&&on(P,A,B1,C1)&&on(Q,A1,B,C)&&on(Q,A,B1,C1)&&par(sub(Q,P),sub(C,B)), lineParPlane(M,sub(G1,M),B,C,B1)]})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-15.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{x^2-(m+1)x+m}{x-1} & \\text{khi } x\\neq1\\\\ m^2-1 & \\text{khi } x=1\\end{cases}$ với $m$ là tham số.",
+          "options": [
+            "$\\lim\\limits_{x\\to1}f(x)=1-m$.",
+            "Có đúng hai giá trị của $m$ để hàm số liên tục tại $x=1$.",
+            "$\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)}{2x+1}=1$.",
+            "Khi $m=-2$, hàm số liên tục trên $\\mathbb{R}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "$x^2-(m+1)x+m=(x-1)(x-m)$ nên $f(x)=x-m$ với $x\\neq1$. a) Đúng: $\\lim\\limits_{x\\to1}f(x)=1-m$. b) Đúng: liên tục tại $x=1\\Leftrightarrow m^2-1=1-m\\Leftrightarrow m^2+m-2=0\\Leftrightarrow m=1$ hoặc $m=-2$. c) Sai: $\\lim\\limits_{x\\to+\\infty}\\dfrac{x-m}{2x+1}=\\dfrac12$. d) Đúng: khi $m=-2$, $f(x)=x+2$ với $x\\neq1$ và $f(1)=3=1+2$, nên $f(x)=x+2$ trên $\\mathbb{R}$, liên tục.",
+          "verify": "(()=>{const F=m=>x=>(x*x-(m+1)*x+m)/(x-1),lim=m=>Math.round(F(m)(1+1e-7)*1e5)/1e5;let c=0;for(let m=-20;m<=20;m+=0.5)if(Math.abs(lim(m)-(m*m-1))<1e-4)c++;return [[0,2,-3].every(m=>Math.abs(lim(m)-(1-m))<1e-4), c===2, Math.round(F(3)(1e9)/(2e9+1)*1e6)/1e6===1, Math.abs(lim(-2)-((-2)**2-1))<1e-4]})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Ở một cảng biển, độ sâu của mực nước (đơn vị: mét) sau $t$ giờ kể từ $0$ giờ được mô hình hóa bởi $h(t)=5+2\\sin\\dfrac{\\pi t}{6}$. Trong khoảng thời gian $0\\le t\\le24$, có bao nhiêu thời điểm độ sâu của mực nước bằng $6$ m?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "explanation": "$h(t)=6\\Leftrightarrow\\sin\\dfrac{\\pi t}{6}=\\dfrac12\\Leftrightarrow\\dfrac{\\pi t}{6}=\\dfrac{\\pi}{6}+k2\\pi$ hoặc $\\dfrac{\\pi t}{6}=\\dfrac{5\\pi}{6}+k2\\pi\\Leftrightarrow t=1+12k$ hoặc $t=5+12k$. Với $0\\le t\\le24$: $t\\in\\{1;5;13;17\\}$. Có $4$ thời điểm.",
+          "verify": "(()=>{const f=t=>5+2*Math.sin(Math.PI*t/6)-6;let c=0;const h=1e-3;for(let x=0+0.00037;x<24;x+=h){if(f(x)*f(x+h)<0)c++}return c})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Một chiếc máy được mua với giá $500$ triệu đồng. Mỗi năm giá trị của máy giảm $10\\%$ so với năm trước. Hỏi sau ít nhất bao nhiêu năm thì giá trị của chiếc máy nhỏ hơn $200$ triệu đồng?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "explanation": "Giá trị sau $n$ năm là $u_n=500\\cdot0{,}9^n$ (cấp số nhân công bội $0{,}9$). Tính lần lượt: $0{,}9^8\\approx0{,}4305$ nên $u_8\\approx215{,}2>200$; $0{,}9^9\\approx0{,}3874$ nên $u_9\\approx193{,}7<200$. Vậy cần ít nhất $9$ năm.",
+          "verify": "(()=>{let v=500,n=0;while(v>=200){v*=0.9;n++}return n})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính giới hạn $\\lim\\limits_{x\\to3}\\dfrac{\\sqrt{x+1}-2}{\\sqrt{x+6}-3}$.",
+          "answer": [
+            "1,5",
+            "1.5"
+          ],
+          "points": 0.5,
+          "explanation": "Nhân liên hợp cả tử và mẫu: $\\dfrac{\\sqrt{x+1}-2}{\\sqrt{x+6}-3}=\\dfrac{(x-3)(\\sqrt{x+6}+3)}{(x-3)(\\sqrt{x+1}+2)}=\\dfrac{\\sqrt{x+6}+3}{\\sqrt{x+1}+2}\\to\\dfrac{6}{4}=1{,}5$.",
+          "verify": "(x=>Math.round((Math.sqrt(x+1)-2)/(Math.sqrt(x+6)-3)*1e5)/1e5)(3+1e-7)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{x^2+ax+b}{x-2} & \\text{khi } x\\neq2\\\\ 5 & \\text{khi } x=2\\end{cases}$ ($a$, $b$ là các số thực). Biết hàm số liên tục tại $x=2$. Tính $a-b$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "explanation": "Để $\\lim\\limits_{x\\to2}f(x)$ hữu hạn, tử số phải triệt tiêu tại $x=2$: $4+2a+b=0\\Rightarrow b=-4-2a$. Khi đó $x^2+ax+b=(x-2)(x+a+2)$ nên $\\lim\\limits_{x\\to2}f(x)=4+a$. Liên tục tại $x=2\\Leftrightarrow4+a=5\\Leftrightarrow a=1$, $b=-6$. Vậy $a-b=7$.",
+          "verify": "(()=>{for(let a=-10;a<=10;a++)for(let b=-20;b<=20;b++){const f=x=>(x*x+a*x+b)/(x-2);if(Math.abs(f(2+1e-7)-5)<1e-4&&Math.abs(f(2-1e-7)-5)<1e-4)return a-b}})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Điểm $M$ thuộc cạnh $SA$ sao cho $SM=3MA$. Mặt phẳng $(MCD)$ cắt cạnh $SB$ tại $N$ (hình bên). Tính tỉ số $\\dfrac{MN}{CD}$.",
+          "answer": [
+            "0,75",
+            "0.75"
+          ],
+          "points": 0.5,
+          "explanation": "Ta có $CD\\parallel AB$ nên $CD\\parallel(SAB)$. Mặt phẳng $(MCD)$ chứa $CD$ và cắt $(SAB)$ theo giao tuyến qua $M$ song song với $CD$, tức song song với $AB$; giao tuyến cắt $SB$ tại $N$. Trong tam giác $SAB$: $\\dfrac{MN}{AB}=\\dfrac{SM}{SA}=\\dfrac34$. Vì $AB=CD$ nên $\\dfrac{MN}{CD}=0{,}75$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const nrm=(A,B,C)=>cr(sub(B,A),sub(C,A)),lineParPlane=(P,u,A,B,C)=>{const n=nrm(A,B,C);return near(dot(u,n),0)&&!near(dot(sub(P,A),n),0)},planePar=(A,B,C,D,E,F)=>{const n=nrm(A,B,C),m=nrm(D,E,F);return par(n,m)&&!near(dot(sub(D,A),n),0)};const A=[0,0,0],B=[4,0,0],D=[1,3,0],C=[5,3,0],S=[1.5,1,4],O=mul(0.5,add(A,C));const M=add(S,mul(0.75,sub(A,S))),n=nrm(M,C,D),t=dot(sub(M,S),n)/dot(sub(B,S),n),N=add(S,mul(t,sub(B,S)));return Math.round(len(sub(N,M))/len(sub(D,C))*1e9)/1e9})()",
+          "image": "hinh/on-tap-hk1/gioi-cau-21.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cân nặng (đơn vị: kg) của $50$ trẻ em $3$ tuổi ở một khu dân cư được ghi lại như sau:$$\\begin{array}{|c|c|c|c|c|c|}\\hline \\text{Cân nặng (kg)} & [10;12) & [12;14) & [14;16) & [16;18) & [18;20) \\\\\\hline \\text{Số trẻ} & 5 & 12 & 18 & 10 & 5 \\\\\\hline\\end{array}$$Tính mốt của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
+          "answer": [
+            "14,86",
+            "14.86"
+          ],
+          "points": 0.5,
+          "explanation": "Nhóm chứa mốt là $[14;16)$ (tần số lớn nhất $18$), nhóm trước có tần số $12$, nhóm sau có tần số $10$. $M_0=14+\\dfrac{18-12}{(18-12)+(18-10)}\\cdot2=14+\\dfrac{6}{14}\\cdot2=14+\\dfrac67\\approx14{,}86$ (kg).",
+          "verify": "Math.round((((u,n)=>{let j=0;n.forEach((x,i)=>{if(x>n[j])j=i});const a=n[j]-(n[j-1]||0),b=n[j]-(n[j+1]||0);return u[j]+a/(a+b)*(u[j+1]-u[j])})([10,12,14,16,18,20],[5,12,18,10,5]))*100)/100"
+        }
+      ]
+    }
+  ]
+}

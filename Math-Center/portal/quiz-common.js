@@ -1,5 +1,5 @@
 // Dùng chung cho trang giáo viên và trang học sinh: hiển thị công thức, hình, xem lại bài.
-import { el, sb, BUCKET, fmtNum } from './common.js?v=20261202a';
+import { el, sb, BUCKET, fmtNum } from './common.js?v=20261212a';
 
 let katex = null;
 try {
@@ -64,6 +64,13 @@ export function isAnswered(q, a) {
   if (q.kind === 'tf') return Array.isArray(a) && a.some((v) => typeof v === 'boolean');
   return typeof a === 'string' && a.trim() !== '';
 }
+
+// Bài giáo viên giao (bài của lớp, bài về nhà) đã quá hạn nộp mà học sinh không làm → tính 0 điểm.
+// (Bài đang làm dở khi hết hạn thì máy tự chốt bằng câu trả lời đã lưu, không thuộc trường hợp này.)
+export function isMissed(z, attempt, now = new Date()) {
+  return !!z && z.class_id != null && z.published !== false && !!z.due_at && new Date(z.due_at) <= now && !attempt;
+}
+export const MISSED_TEXT = 'Không nộp bài';
 
 export function fmtDeadline(ts) {
   return new Date(ts).toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

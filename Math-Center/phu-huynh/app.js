@@ -2,12 +2,16 @@ import {
   sb, logout, configured, $, el, loginToEmail, phoneToEmail, weekLabel, fmtNum, fmtDateTime, mondayOf, toISODate,
   toast, errMsg, openDialog, showFiles, notConfiguredNotice, uploadTo,
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
-} from '../portal/common.js?v=20261202a';
+} from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261207a';
+import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
+import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 
 const app = $('#app');
-let currentTab = 'weekly'; // mở sẵn "Bài giáo viên giao"
+// Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.
+let currentTab = location.hash === '#video' ? 'video' : 'weekly';
+const videoCache = new Map(); // khối lớp → { videos, seen, fresh } (tải 1 lần mỗi lần mở trang)
+let videoNewsHidden = false;
 const top = $('#top-actions');
 
 if (!configured) {
@@ -63,7 +67,9 @@ function renderLogin() {
     el('p', { class: 'muted small' }, 'Phụ huynh chưa có tài khoản? ',
       el('a', { href: '#dang-ky', text: 'Đăng ký tài khoản phụ huynh', onclick: (e) => { e.preventDefault(); renderSignup(); } })),
     el('p', { class: 'muted small' },
-      el('a', { href: '#quen-mat-khau', text: 'Quên mật khẩu?', onclick: (e) => { e.preventDefault(); forgotPassword(); } }))));
+      el('a', { href: '#quen-mat-khau', text: 'Quên mật khẩu?', onclick: (e) => { e.preventDefault(); forgotPassword(); } }))),
+    // Kho video miễn phí: phụ huynh / học sinh xem được ngay, chưa cần đăng nhập.
+    el('div', { class: 'public-after-link' }, publicVideoSection(null)));
   (lastCode ? form.password : form.code).focus();
 }
 
@@ -179,7 +185,7 @@ async function renderDashboard(user) {
     app.replaceChildren(el('div', { class: 'panel narrow-panel' },
       el('h2', { text: 'Liên kết với học sinh' }),
       el('p', { class: 'muted', text: 'Nhập mã liên kết do giáo viên Trí Đức Math gửi để xem kết quả học tập của con. Chỉ cần liên kết một lần; những lần sau thông tin của con tự hiện.' }),
-      form));
+      form), el('div', { class: 'public-after-link' }, publicVideoSection(null)));
     form.querySelector('input').focus();
     return;
   }
@@ -234,17 +240,61 @@ async function showStudent(students, s, tab = currentTab) {
           onclick: () => showStudent(students, x) })))
     : null;
 
+  const videoTab = el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === 'video'), text: 'Video bài giảng',
+    onclick: () => showStudent(students, s, 'video') });
   const tabs = el('div', { class: 'tabs', role: 'tablist' },
     [['weekly', 'Bài giáo viên giao'], ['summary', 'Kết quả hằng tuần'], ['quiz', parentMode ? 'Bài trực tuyến đã làm' : 'Luyện đề & bài trực tuyến']].map(([id, label]) =>
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === id), text: label,
-        onclick: () => showStudent(students, s, id) })));
+        onclick: () => showStudent(students, s, id) })), videoTab);
 
   if (parentMode) {
     head.append(el('div', { class: 'acts' },
       el('button', { class: 'btn btn-outline btn-sm', text: 'Đặt lại mật khẩu cho con', onclick: () => resetChildPassword(s) })));
   }
   const listBox = el('div', {}, el('p', { class: 'muted', text: 'Đang tải…' }));
-  app.replaceChildren(...[switcher, head, tabs, listBox].filter(Boolean));
+  const linksBox = parentMode ? el('div', { class: 'linked-accounts' }) : null;
+  const newsBox = el('div');
+  app.replaceChildren(...[switcher, head, linksBox, newsBox, tabs, listBox].filter(Boolean));
+  if (linksBox) renderLinkedAccounts(linksBox, s);
+
+  // Video bài giảng của khối lớp em: báo ngay video mới (chuyên đề gì) + số video mới trên tab.
+  const grade = s.classes?.grade ?? null;
+  const videosReady = (async () => {
+    if (!grade) return null;
+    if (!videoCache.has(grade)) {
+      try { videoCache.set(grade, await loadGradeVideos(grade)); }
+      catch (err) { console.warn('Không tải được video:', errMsg(err)); return null; }
+    }
+    return videoCache.get(grade);
+  })();
+  const showVideoBadge = (data) => {
+    const n = data?.fresh.length || 0;
+    videoTab.replaceChildren('Video bài giảng', n ? el('span', { class: 'tab-new', text: `${n} mới` }) : '');
+  };
+  videosReady.then((data) => {
+    showVideoBadge(data);
+    if (data && tab !== 'video' && !videoNewsHidden) {
+      const note = newVideosNotice(grade, data.fresh, () => showStudent(students, s, 'video'));
+      if (note) {
+        note.querySelector('.icon-btn')?.addEventListener('click', () => { videoNewsHidden = true; });
+        newsBox.replaceChildren(note);
+      }
+    }
+    // Không có video mới riêng của khối → giới thiệu video mới trên kênh (kho video miễn phí).
+    if (tab !== 'video' && !videoNewsHidden && !newsBox.firstChild) {
+      const promo = publicPromoNotice(grade, () => showStudent(students, s, 'video'));
+      if (promo) {
+        promo.querySelector('.icon-btn')?.addEventListener('click', () => { videoNewsHidden = true; });
+        newsBox.replaceChildren(promo);
+      }
+    }
+  });
+  if (tab === 'video') {
+    const data = await videosReady;
+    if (grade && !data) { listBox.replaceChildren(el('p', { class: 'error-text', text: 'Chưa tải được video. Em thử tải lại trang nhé.' })); return; }
+    renderVideoTab(listBox, grade, data || { videos: [], seen: new Set(), fresh: [] }, () => showVideoBadge(data));
+    return;
+  }
   if (tab === 'quiz') { renderQuizList(listBox, s); return; }
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
 
@@ -476,6 +526,22 @@ async function myWork(r, a, refresh) {
 }
 
 // Phụ huynh đặt lại mật khẩu cho con (khi con quên).
+// Phụ huynh: những tài khoản đang liên kết với con (để phát hiện người lạ).
+async function renderLinkedAccounts(box, s) {
+  const { data, error } = await sb.rpc('child_linked_accounts', { p_student: s.id });
+  if (error) { box.replaceChildren(el('p', { class: 'error-text small', text: errMsg(error) })); return; }
+  const rows = data || [];
+  box.replaceChildren(el('details', { class: 'todo-topic' },
+    el('summary', {},
+      el('b', { text: `Tài khoản phụ huynh đang liên kết với con: ${rows.length}` }),
+      el('span', { class: 'badge', text: 'Bấm để xem là những ai' })),
+    el('div', { class: 'list' }, rows.map((r) => el('div', { class: 'item' },
+      el('div', { class: 'meta' },
+        el('b', { text: `${r.full_name || '(chưa có tên)'}${r.is_me ? ' (bạn)' : ''}` }),
+        el('span', { class: 'muted small', text: `Đăng nhập: ${r.login || '—'} · Liên kết lúc ${fmtDateTime(r.linked_at)}` }))))),
+    el('p', { class: 'muted small', text: 'Nếu có tài khoản không phải bố mẹ hoặc người giám hộ của con, hãy báo ngay cho giáo viên Trí Đức Math để quản trị viên gỡ liên kết.' })));
+}
+
 async function resetChildPassword(s) {
   if (!await askConfirm(`Đặt lại mật khẩu cho em ${s.full_name}? Em sẽ nhận một mật khẩu tạm mới, đăng nhập rồi đặt mật khẩu mới.`)) return;
   try {
