@@ -1,0 +1,206 @@
+{
+  "grade": 12,
+  "topic": "Nguyên hàm và tích phân",
+  "exams": [
+    {
+      "slug": "toan12-nguyen-ham-tich-phan-tb-01",
+      "title": "Nguyên hàm và tích phân — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): nguyên hàm của hàm lũy thừa, lượng giác, mũ; nguyên hàm thỏa mãn điều kiện cho trước; tính tích phân, tính chất của tích phân, tích phân chứa dấu giá trị tuyệt đối; diện tích hình phẳng, thể tích khối tròn xoay; quãng đường ô tô khi phanh, vận tốc từ gia tốc.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Họ các nguyên hàm của hàm số $f(x)=3x^2-4x+1$ là",
+          "options": [
+            "$x^3-2x^2+x+C$",
+            "$6x-4+C$",
+            "$x^3-4x^2+x+C$",
+            "$3x^3-4x^2+x+C$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int\\left(3x^2-4x+1\\right)\\mathrm dx=3\\cdot\\dfrac{x^3}{3}-4\\cdot\\dfrac{x^2}{2}+x+C=x^3-2x^2+x+C$. Phương án $6x-4+C$ là đạo hàm của $f(x)$ (nhầm nguyên hàm với đạo hàm); phương án $x^3-4x^2+x+C$ quên chia $2$ khi lấy nguyên hàm của $4x$; phương án $3x^3-4x^2+x+C$ quên chia cho số mũ mới. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "$\\displaystyle\\int(\\cos x-2\\sin x)\\,\\mathrm dx$ bằng",
+          "options": [
+            "$\\sin x-2\\cos x+C$",
+            "$\\sin x+2\\cos x+C$",
+            "$-\\sin x+2\\cos x+C$",
+            "$-\\sin x-2\\cos x+C$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int\\cos x\\,\\mathrm dx=\\sin x+C$ và $\\displaystyle\\int\\sin x\\,\\mathrm dx=-\\cos x+C$ nên $\\displaystyle\\int(\\cos x-2\\sin x)\\,\\mathrm dx=\\sin x-2(-\\cos x)+C=\\sin x+2\\cos x+C$. Phương án $\\sin x-2\\cos x+C$ nhầm $\\displaystyle\\int\\sin x\\,\\mathrm dx=\\cos x+C$; hai phương án còn lại nhầm dấu nguyên hàm của $\\cos x$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một nguyên hàm của hàm số $f(x)=3^x$ là",
+          "options": [
+            "$F(x)=3^x\\ln3$",
+            "$F(x)=x\\cdot3^{x-1}$",
+            "$F(x)=\\dfrac{3^x}{\\ln3}$",
+            "$F(x)=\\dfrac{3^{x+1}}{x+1}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Theo bảng nguyên hàm: $\\displaystyle\\int a^x\\,\\mathrm dx=\\dfrac{a^x}{\\ln a}+C$, nên $F(x)=\\dfrac{3^x}{\\ln3}$ là một nguyên hàm của $3^x$ (kiểm tra: $F'(x)=\\dfrac{3^x\\ln3}{\\ln3}=3^x$). Phương án $3^x\\ln3$ là đạo hàm của $3^x$; hai phương án $x\\cdot3^{x-1}$ và $\\dfrac{3^{x+1}}{x+1}$ áp dụng nhầm công thức của hàm lũy thừa $x^\\alpha$ cho hàm mũ. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Biết $F(x)$ là một nguyên hàm của hàm số $f(x)=4x^3$ và $F(1)=3$. Giá trị của $F(2)$ bằng",
+          "options": [
+            "$16$",
+            "$19$",
+            "$14$",
+            "$18$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$F(x)=x^4+C$. Từ $F(1)=1+C=3$ suy ra $C=2$, nên $F(2)=2^4+2=18$. Phương án $16$ bỏ quên hằng số $C$; phương án $19$ lấy nhầm $C=3$; phương án $14$ sai dấu khi tìm $C$. Chọn D.",
+          "verify": "(()=>{const F=x=>x**4,C=3-F(1);return F(2)+C})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Tích phân $\\displaystyle\\int_1^3(2x+1)\\,\\mathrm dx$ bằng",
+          "options": [
+            "$8$",
+            "$10$",
+            "$12$",
+            "$14$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int_1^3(2x+1)\\,\\mathrm dx=\\left(x^2+x\\right)\\Big|_1^3=(9+3)-(1+1)=10$. Phương án $8$ quên nguyên hàm của số hạng $1$; phương án $12$ chỉ tính $F(3)$; phương án $14$ cộng $F(3)+F(1)$ thay vì trừ. Chọn B.",
+          "verify": "(()=>{const F=x=>x*x+x;return F(3)-F(1)})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho $\\displaystyle\\int_0^2 f(x)\\,\\mathrm dx=3$ và $\\displaystyle\\int_0^2 g(x)\\,\\mathrm dx=-1$. Giá trị của $\\displaystyle\\int_0^2\\left[2f(x)-3g(x)\\right]\\mathrm dx$ bằng",
+          "options": [
+            "$9$",
+            "$3$",
+            "$7$",
+            "$6$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int_0^2\\left[2f(x)-3g(x)\\right]\\mathrm dx=2\\int_0^2 f(x)\\,\\mathrm dx-3\\int_0^2 g(x)\\,\\mathrm dx=2\\cdot3-3\\cdot(-1)=9$. Phương án $3$ bỏ mất dấu âm của $\\displaystyle\\int_0^2 g(x)\\,\\mathrm dx$ ($6-3$); phương án $7$ quên nhân hệ số $3$; phương án $6$ bỏ qua phần của $g$. Chọn A.",
+          "verify": "2*3-3*(-1)"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2-1$, trục hoành và hai đường thẳng $x=0$, $x=2$ (phần tô màu ở hình bên) bằng",
+          "options": [
+            "$\\dfrac23$",
+            "$\\dfrac43$",
+            "$\\dfrac83$",
+            "$2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$S=\\displaystyle\\int_0^2\\left|x^2-1\\right|\\mathrm dx$. Trên $[0;1]$ thì $x^2-1\\le0$, trên $[1;2]$ thì $x^2-1\\ge0$, nên $S=\\displaystyle\\int_0^1\\left(1-x^2\\right)\\mathrm dx+\\int_1^2\\left(x^2-1\\right)\\mathrm dx=\\left(x-\\dfrac{x^3}{3}\\right)\\Big|_0^1+\\left(\\dfrac{x^3}{3}-x\\right)\\Big|_1^2=\\dfrac23+\\dfrac43=2$. Phương án $\\dfrac23$ tính $\\displaystyle\\int_0^2\\left(x^2-1\\right)\\mathrm dx$ mà quên dấu giá trị tuyệt đối (phần dưới trục hoành bị trừ đi); phương án $\\dfrac43$ chỉ tính phần trên trục hoành; phương án $\\dfrac83$ tính $\\displaystyle\\int_0^2x^2\\,\\mathrm dx$. Chọn D.",
+          "image": "hinh/nguyen-ham-tich-phan/tb-cau-07.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình phẳng giới hạn bởi đồ thị hàm số $y=\\sqrt x$, trục hoành và đường thẳng $x=4$. Thể tích của khối tròn xoay sinh ra khi quay hình phẳng đó quanh trục $Ox$ (hình bên) bằng",
+          "options": [
+            "$\\dfrac{16\\pi}{3}$",
+            "$16\\pi$",
+            "$8\\pi$",
+            "$8$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$V=\\pi\\displaystyle\\int_0^4\\left(\\sqrt x\\right)^2\\mathrm dx=\\pi\\int_0^4x\\,\\mathrm dx=\\pi\\cdot\\dfrac{x^2}{2}\\Big|_0^4=8\\pi$. Phương án $\\dfrac{16\\pi}{3}$ quên bình phương $f(x)$ (tính $\\pi\\displaystyle\\int_0^4\\sqrt x\\,\\mathrm dx$); phương án $16\\pi$ quên chia $2$; phương án $8$ quên thừa số $\\pi$. Chọn C.",
+          "image": "hinh/nguyen-ham-tich-phan/tb-cau-08.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=e^x+2x$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Hàm số $F(x)=e^x+x^2$ là một nguyên hàm của $f(x)$ trên $\\mathbb R$.",
+            "$\\displaystyle\\int f(x)\\,\\mathrm dx=e^x+2x^2+C$.",
+            "Nguyên hàm $F(x)$ của $f(x)$ thỏa mãn $F(0)=3$ là $F(x)=e^x+x^2+2$.",
+            "$\\displaystyle\\int_0^1 f(x)\\,\\mathrm dx=e+1$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "explanation": "a) Đúng: $\\left(e^x+x^2\\right)'=e^x+2x=f(x)$. b) Sai: $\\displaystyle\\int2x\\,\\mathrm dx=x^2+C$ nên $\\displaystyle\\int f(x)\\,\\mathrm dx=e^x+x^2+C$. c) Đúng: $F(x)=e^x+x^2+C$, $F(0)=1+C=3\\Rightarrow C=2$. d) Sai: $\\displaystyle\\int_0^1 f(x)\\,\\mathrm dx=\\left(e^x+x^2\\right)\\Big|_0^1=(e+1)-(1+0)=e$ (sai lầm thường gặp là quên trừ $e^0=1$).",
+          "verify": "(()=>{const f=x=>Math.exp(x)+2*x,d=(G,x)=>(G(x+1e-5)-G(x-1e-5))/2e-5,ok=G=>[0.2,0.9,1.7].every(x=>Math.abs(d(G,x)-f(x))<1e-4),F=x=>Math.exp(x)+x*x,G=x=>F(x)+2;return [ok(F),ok(x=>Math.exp(x)+2*x*x),G(0)===3&&ok(G),Math.abs(F(1)-F(0)-(Math.E+1))<1e-9]})()"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một ô tô đang chạy với vận tốc $15$ m/s thì người lái đạp phanh; từ thời điểm đó ô tô chuyển động chậm dần đều với vận tốc $v(t)=-5t+15$ (m/s), trong đó $t$ (giây) là thời gian kể từ lúc đạp phanh (hình bên). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Ô tô dừng hẳn sau $3$ giây kể từ lúc đạp phanh.",
+            "Quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn là $22{,}5$ m.",
+            "Trong giây đầu tiên sau khi đạp phanh, ô tô đi được $15$ m.",
+            "Trong giây cuối cùng trước khi dừng hẳn, ô tô đi được $2{,}5$ m."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "explanation": "a) Đúng: $v(t)=0\\Leftrightarrow-5t+15=0\\Leftrightarrow t=3$. b) Đúng: $s=\\displaystyle\\int_0^3(15-5t)\\,\\mathrm dt=\\left(15t-\\dfrac52t^2\\right)\\Big|_0^3=45-22{,}5=22{,}5$ (m). c) Sai: $\\displaystyle\\int_0^1(15-5t)\\,\\mathrm dt=15-2{,}5=12{,}5$ (m); con số $15$ m là tính như thể vận tốc giữ nguyên $15$ m/s. d) Đúng: giây cuối cùng là từ $t=2$ đến $t=3$: $\\displaystyle\\int_2^3(15-5t)\\,\\mathrm dt=(45-22{,}5)-(30-10)=2{,}5$ (m).",
+          "verify": "(()=>{const S=t=>15*t-2.5*t*t,n=(a,b)=>Math.abs(a-b)<1e-9;return [n(-5*3+15,0),n(S(3)-S(0),22.5),n(S(1)-S(0),15),n(S(3)-S(2),2.5)]})()",
+          "image": "hinh/nguyen-ham-tich-phan/tb-cau-10.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\int_1^2\\left(4x^3-2x\\right)\\mathrm dx$.",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int_1^2\\left(4x^3-2x\\right)\\mathrm dx=\\left(x^4-x^2\\right)\\Big|_1^2=(16-4)-(1-1)=12$.",
+          "verify": "(()=>{const F=x=>x**4-x*x;return F(2)-F(1)})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\int_0^4|x-1|\\,\\mathrm dx$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "explanation": "Trên $[0;1]$: $|x-1|=1-x$; trên $[1;4]$: $|x-1|=x-1$. Do đó $\\displaystyle\\int_0^4|x-1|\\,\\mathrm dx=\\int_0^1(1-x)\\,\\mathrm dx+\\int_1^4(x-1)\\,\\mathrm dx=\\left(x-\\dfrac{x^2}{2}\\right)\\Big|_0^1+\\left(\\dfrac{x^2}{2}-x\\right)\\Big|_1^4=\\dfrac12+\\dfrac92=5$.",
+          "verify": "(()=>{const I=(f,a,b)=>{const n=20000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};return Math.round(I(x=>Math.abs(x-1),0,4)*1e9)/1e9})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính diện tích hình phẳng giới hạn bởi đồ thị hai hàm số $y=x^2$ và $y=x+2$ (phần tô màu ở hình bên).",
+          "answer": [
+            "4,5",
+            "4.5"
+          ],
+          "points": 0.5,
+          "explanation": "Phương trình hoành độ giao điểm: $x^2=x+2\\Leftrightarrow x^2-x-2=0\\Leftrightarrow x=-1$ hoặc $x=2$. Trên $[-1;2]$ thì $x+2\\ge x^2$, nên $S=\\displaystyle\\int_{-1}^2\\left(x+2-x^2\\right)\\mathrm dx=\\left(\\dfrac{x^2}{2}+2x-\\dfrac{x^3}{3}\\right)\\Big|_{-1}^2=\\dfrac{10}{3}-\\left(-\\dfrac76\\right)=\\dfrac92=4{,}5$.",
+          "verify": "(()=>{const F=x=>x*x/2+2*x-x**3/3;return Math.round((F(2)-F(-1))*1e9)/1e9})()",
+          "image": "hinh/nguyen-ham-tich-phan/tb-cau-13.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Một vật chuyển động có gia tốc $a(t)=6t+2$ (m/s²), trong đó $t$ (giây) là thời gian kể từ lúc vật bắt đầu được quan sát. Biết vận tốc ban đầu của vật là $2$ m/s. Vận tốc của vật sau $3$ giây là bao nhiêu mét/giây?",
+          "answer": [
+            "35"
+          ],
+          "points": 0.5,
+          "explanation": "Vận tốc là một nguyên hàm của gia tốc: $v(t)=\\displaystyle\\int(6t+2)\\,\\mathrm dt=3t^2+2t+C$. Vì $v(0)=2$ nên $C=2$. Vậy $v(3)=27+6+2=35$ (m/s).",
+          "verify": "(()=>{const v=t=>3*t*t+2*t,C=2-v(0);return v(3)+C})()"
+        }
+      ]
+    }
+  ]
+}
