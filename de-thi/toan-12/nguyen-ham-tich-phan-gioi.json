@@ -1,0 +1,210 @@
+{
+  "grade": 12,
+  "topic": "Nguyên hàm và tích phân",
+  "exams": [
+    {
+      "slug": "toan12-nguyen-ham-tich-phan-gioi-01",
+      "title": "Nguyên hàm và tích phân — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): nguyên hàm hàm mũ và lượng giác cần biến đổi, tích phân hàm ẩn, diện tích hình phẳng nhiều phần, thể tích vật thể theo mặt cắt, khối chỏm cầu, khối tròn xoay giữa hai đồ thị, lòng bát dạng parabol; thặng dư tiêu dùng, độ cao lớn nhất, xả nước khỏi bể.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Họ các nguyên hàm của hàm số $f(x)=2^x\\cdot3^x$ là",
+          "options": [
+            "$6^x\\ln6+C$",
+            "$\\dfrac{2^x\\cdot3^x}{\\ln2\\cdot\\ln3}+C$",
+            "$\\dfrac{6^{x+1}}{x+1}+C$",
+            "$\\dfrac{6^x}{\\ln6}+C$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$2^x\\cdot3^x=6^x$, nên $\\displaystyle\\int2^x\\cdot3^x\\,\\mathrm dx=\\int6^x\\,\\mathrm dx=\\dfrac{6^x}{\\ln6}+C$. Phương án $6^x\\ln6+C$ là đạo hàm của $6^x$; phương án $\\dfrac{2^x\\cdot3^x}{\\ln2\\cdot\\ln3}+C$ lấy nguyên hàm từng thừa số rồi nhân lại (nguyên hàm của tích không bằng tích các nguyên hàm); phương án $\\dfrac{6^{x+1}}{x+1}+C$ áp dụng nhầm công thức của hàm lũy thừa. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "$\\displaystyle\\int(\\sin x+\\cos x)^2\\,\\mathrm dx$ bằng",
+          "options": [
+            "$x+\\dfrac12\\cos2x+C$",
+            "$x-\\cos2x+C$",
+            "$x-\\dfrac12\\cos2x+C$",
+            "$\\dfrac{(\\sin x+\\cos x)^3}{3}+C$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$(\\sin x+\\cos x)^2=1+2\\sin x\\cos x=1+\\sin2x$. Vì $\\left(-\\dfrac12\\cos2x\\right)'=\\dfrac12\\cdot2\\sin2x=\\sin2x$ nên $\\displaystyle\\int(1+\\sin2x)\\,\\mathrm dx=x-\\dfrac12\\cos2x+C$. Phương án $x+\\dfrac12\\cos2x+C$ sai dấu; phương án $x-\\cos2x+C$ quên hệ số $\\dfrac12$ (đạo hàm của nó là $1+2\\sin2x$); phương án $\\dfrac{(\\sin x+\\cos x)^3}{3}+C$ áp dụng nhầm công thức lũy thừa cho cả biểu thức. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)$ liên tục trên $[1;2]$ và $\\displaystyle\\int_1^2\\left[3f(x)-2x\\right]\\mathrm dx=6$. Giá trị của $\\displaystyle\\int_1^2 f(x)\\,\\mathrm dx$ bằng",
+          "options": [
+            "$3$",
+            "$1$",
+            "$4$",
+            "$9$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int_1^2 2x\\,\\mathrm dx=x^2\\Big|_1^2=3$. Từ giả thiết: $3\\displaystyle\\int_1^2 f(x)\\,\\mathrm dx-3=6\\Rightarrow\\int_1^2 f(x)\\,\\mathrm dx=3$. Phương án $1$ sai dấu khi chuyển vế ($3I+3=6$); phương án $4$ tính nhầm $\\displaystyle\\int_1^2 2x\\,\\mathrm dx=6$; phương án $9$ quên chia cho $3$. Chọn A.",
+          "verify": "(()=>{const J=2*2-1*1;return (6+J)/3})()"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^3-x$ và trục hoành (phần tô màu ở hình bên) bằng",
+          "options": [
+            "$0$",
+            "$\\dfrac12$",
+            "$\\dfrac14$",
+            "$\\dfrac32$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$x^3-x=0\\Leftrightarrow x\\in\\{-1;0;1\\}$. Trên $[-1;0]$ thì $x^3-x\\ge0$, trên $[0;1]$ thì $x^3-x\\le0$. $S=\\displaystyle\\int_{-1}^0\\left(x^3-x\\right)\\mathrm dx+\\int_0^1\\left(x-x^3\\right)\\mathrm dx=\\dfrac14+\\dfrac14=\\dfrac12$. Phương án $0$ tính $\\displaystyle\\int_{-1}^1\\left(x^3-x\\right)\\mathrm dx$ mà quên dấu giá trị tuyệt đối (hai phần bù trừ nhau); phương án $\\dfrac14$ chỉ tính một phần; phương án $\\dfrac32$ lấy nhầm nguyên hàm của $x$ là $x^2$. Chọn B.",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-04.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Diện tích hình phẳng giới hạn bởi đồ thị các hàm số $y=e^x$, $y=-x$ và hai đường thẳng $x=0$, $x=1$ (phần tô màu ở hình bên) bằng",
+          "options": [
+            "$e-\\dfrac32$",
+            "$e+\\dfrac12$",
+            "$e-\\dfrac12$",
+            "$e-1$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Trên $[0;1]$ thì $e^x>0\\ge-x$, nên $S=\\displaystyle\\int_0^1\\left(e^x+x\\right)\\mathrm dx=\\left(e^x+\\dfrac{x^2}{2}\\right)\\Big|_0^1=\\left(e+\\dfrac12\\right)-1=e-\\dfrac12$. Phương án $e-\\dfrac32$ sai dấu, tính $\\displaystyle\\int_0^1\\left(e^x-x\\right)\\mathrm dx$; phương án $e+\\dfrac12$ quên trừ $e^0=1$; phương án $e-1$ bỏ qua đường $y=-x$. Chọn C.",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-05.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Khối chỏm cầu được sinh ra khi quay quanh trục $Ox$ hình phẳng giới hạn bởi cung tròn $y=\\sqrt{25-x^2}$, trục hoành và hai đường thẳng $x=3$, $x=5$ (phần tô màu ở hình bên). Thể tích của khối chỏm cầu đó bằng",
+          "options": [
+            "$\\dfrac{142\\pi}{3}$",
+            "$\\dfrac{52}{3}$",
+            "$12\\pi$",
+            "$\\dfrac{52\\pi}{3}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$V=\\pi\\displaystyle\\int_3^5\\left(\\sqrt{25-x^2}\\right)^2\\mathrm dx=\\pi\\int_3^5\\left(25-x^2\\right)\\mathrm dx=\\pi\\left(25x-\\dfrac{x^3}{3}\\right)\\Big|_3^5=\\pi\\left(\\dfrac{250}{3}-66\\right)=\\dfrac{52\\pi}{3}$. Phương án $\\dfrac{142\\pi}{3}$ lấy nhầm cận từ $0$ đến $2$ (chiều cao chỏm $h=2$); phương án $\\dfrac{52}{3}$ quên thừa số $\\pi$; phương án $12\\pi$ dùng sai công thức $\\pi h^2(R-h)$. Chọn D.",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-06.svg"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một vật thể nằm giữa hai mặt phẳng vuông góc với trục $Ox$ tại $x=0$ và $x=2$. Cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($0\\le x\\le2$) thì được mặt cắt là một hình vuông có cạnh bằng $\\sqrt{4-x^2}$. Thể tích của vật thể đó bằng",
+          "options": [
+            "$\\dfrac{16}{3}$",
+            "$\\dfrac{16\\pi}{3}$",
+            "$8$",
+            "$\\pi$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Diện tích mặt cắt: $S(x)=\\left(\\sqrt{4-x^2}\\right)^2=4-x^2$. Thể tích $V=\\displaystyle\\int_0^2 S(x)\\,\\mathrm dx=\\left(4x-\\dfrac{x^3}{3}\\right)\\Big|_0^2=8-\\dfrac83=\\dfrac{16}{3}$. Phương án $\\dfrac{16\\pi}{3}$ nhầm sang công thức khối tròn xoay (mặt cắt là hình vuông chứ không phải hình tròn); phương án $8$ quên số hạng $x^2$; phương án $\\pi$ quên bình phương cạnh hình vuông (tính $\\displaystyle\\int_0^2\\sqrt{4-x^2}\\,\\mathrm dx$, là diện tích một phần tư hình tròn bán kính $2$). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Hàm cầu và hàm cung của một loại sản phẩm được mô hình hóa bởi $p=10-0{,}2x$ và $p=0{,}3x+5$, trong đó $x$ là số đơn vị sản phẩm và $p$ là giá (nghìn đồng). Giao điểm $E(x_0;p_0)$ của hai đồ thị là điểm cân bằng. Thặng dư tiêu dùng là diện tích hình giới hạn bởi đồ thị hàm cầu, đường thẳng $p=p_0$ và trục tung (phần màu xanh ở hình bên). Thặng dư tiêu dùng của sản phẩm này bằng",
+          "options": [
+            "$15$",
+            "$10$",
+            "$25$",
+            "$20$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Điểm cân bằng: $10-0{,}2x=0{,}3x+5\\Leftrightarrow x_0=10$, $p_0=8$. Thặng dư tiêu dùng $=\\displaystyle\\int_0^{10}\\left[(10-0{,}2x)-8\\right]\\mathrm dx=\\left(2x-0{,}1x^2\\right)\\Big|_0^{10}=20-10=10$. Phương án $15$ là thặng dư sản xuất $\\displaystyle\\int_0^{10}\\left[8-(0{,}3x+5)\\right]\\mathrm dx$ (phần màu hồng); phương án $25$ là tổng hai phần; phương án $20$ quên số hạng $0{,}2x$. Chọn B.",
+          "verify": "(()=>{const x0=(10-5)/(0.2+0.3),p0=10-0.2*x0,F=x=>(10-p0)*x-0.1*x*x;return Math.round((F(x0)-F(0))*1e9)/1e9})()",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-08.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=x^3-3x^2+2x$ có đồ thị như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$f(x)\\ge0$ với mọi $x\\in[0;1]$.",
+            "$\\displaystyle\\int_0^2 f(x)\\,\\mathrm dx=\\dfrac12$.",
+            "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$ và trục hoành bằng $0$.",
+            "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành và hai đường thẳng $x=0$, $x=3$ bằng $\\dfrac{11}{4}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "explanation": "$f(x)=x(x-1)(x-2)$; một nguyên hàm là $F(x)=\\dfrac{x^4}{4}-x^3+x^2$ với $F(0)=0$, $F(1)=\\dfrac14$, $F(2)=0$, $F(3)=\\dfrac94$. a) Đúng: với $0\\le x\\le1$ thì $x\\ge0$, $x-1\\le0$, $x-2<0$ nên tích $\\ge0$. b) Sai: $\\displaystyle\\int_0^2 f(x)\\,\\mathrm dx=F(2)-F(0)=0$. c) Sai: đồ thị cắt trục hoành tại $x=0,1,2$; diện tích $S=\\left[F(1)-F(0)\\right]+\\left[F(1)-F(2)\\right]=\\dfrac14+\\dfrac14=\\dfrac12$ (diện tích không thể bằng $0$; giá trị $0$ là của tích phân, do hai phần bù trừ nhau). d) Đúng: thêm phần trên $[2;3]$ (ở đó $f(x)\\ge0$): $F(3)-F(2)=\\dfrac94$, nên $S=\\dfrac12+\\dfrac94=\\dfrac{11}{4}$.",
+          "verify": "(()=>{const I=(f,a,b)=>{const n=20000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};const f=x=>x**3-3*x*x+2*x,n=(a,b,e=1e-6)=>Math.abs(a-b)<e;let ok=true;for(let i=0;i<=1000;i++)if(f(i/1000)<-1e-12)ok=false;return [ok,n(I(f,0,2),1/2),n(I(x=>Math.abs(f(x)),0,2),0),n(I(x=>Math.abs(f(x)),0,3),11/4)]})()",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-09.svg"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Lòng của một chiếc bát có dạng khối tròn xoay sinh ra khi quay quanh trục $Ox$ hình phẳng giới hạn bởi đồ thị hàm số $y=\\sqrt{10x}$, trục hoành và đường thẳng $x=10$ (đơn vị trên các trục là centimét; trục $Ox$ là trục của bát, gốc $O$ ở đáy lòng bát, hình bên). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Miệng bát là hình tròn có bán kính $10$ cm.",
+            "Mặt cắt của lòng bát bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($0\\le x\\le10$) có diện tích $S(x)=10\\pi x$ (cm²).",
+            "Thể tích lòng bát bằng $1000\\pi$ cm³.",
+            "Khi đổ nước vào bát đến độ sâu $5$ cm (tính từ đáy lòng bát) thì thể tích nước bằng một nửa thể tích lòng bát."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "explanation": "a) Đúng: miệng bát ứng với $x=10$, bán kính $\\sqrt{10\\cdot10}=10$ (cm). b) Đúng: mặt cắt là hình tròn bán kính $\\sqrt{10x}$, diện tích $\\pi\\left(\\sqrt{10x}\\right)^2=10\\pi x$. c) Sai: $V=\\displaystyle\\int_0^{10}10\\pi x\\,\\mathrm dx=5\\pi x^2\\Big|_0^{10}=500\\pi$ (cm³). d) Sai: nước sâu $5$ cm có thể tích $\\displaystyle\\int_0^5 10\\pi x\\,\\mathrm dx=125\\pi=\\dfrac14\\cdot500\\pi$, chỉ bằng một phần tư thể tích lòng bát (vì lòng bát phình rộng dần lên phía miệng).",
+          "verify": "(()=>{const I=(f,a,b)=>{const n=20000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};const S=x=>Math.PI*10*x,n=(a,b,e=1e-6)=>Math.abs(a-b)<e,V=I(S,0,10);return [n(Math.sqrt(100),10),[1,4,7].every(x=>n(Math.PI*Math.sqrt(10*x)**2,10*Math.PI*x)),n(V,1000*Math.PI),n(I(S,0,5),V/2)]})()",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-10.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Một quả bóng được ném thẳng đứng lên trên từ độ cao $2$ m so với mặt đất với vận tốc $v(t)=24{,}5-9{,}8t$ (m/s), trong đó $t$ (giây) là thời gian kể từ lúc ném. Độ cao lớn nhất của quả bóng so với mặt đất là bao nhiêu mét (làm tròn đến hàng phần mười)?",
+          "answer": [
+            "32,6",
+            "32.6"
+          ],
+          "points": 0.5,
+          "explanation": "Độ cao $h(t)=2+\\displaystyle\\int_0^t(24{,}5-9{,}8s)\\,\\mathrm ds=2+24{,}5t-4{,}9t^2$. Quả bóng lên cao nhất khi $v(t)=0\\Leftrightarrow t=2{,}5$ (trước đó $v>0$, sau đó $v<0$). Khi đó $h(2{,}5)=2+61{,}25-30{,}625=32{,}625\\approx32{,}6$ (m).",
+          "verify": "(()=>{let m=0;for(let i=0;i<=5000;i++){const t=i/1000;m=Math.max(m,2+24.5*t-4.9*t*t)}return Math.round(m*10)/10})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\int_0^3\\left|x^2-3x+2\\right|\\mathrm dx$ (làm tròn đến hàng phần trăm).",
+          "answer": [
+            "1,83",
+            "1.83"
+          ],
+          "points": 0.5,
+          "explanation": "$x^2-3x+2=(x-1)(x-2)$: không âm trên $[0;1]$ và $[2;3]$, không dương trên $[1;2]$. Với $F(x)=\\dfrac{x^3}{3}-\\dfrac32x^2+2x$: $F(0)=0$, $F(1)=\\dfrac56$, $F(2)=\\dfrac23$, $F(3)=\\dfrac32$. Tích phân bằng $\\left[F(1)-F(0)\\right]+\\left[F(1)-F(2)\\right]+\\left[F(3)-F(2)\\right]=\\dfrac56+\\dfrac16+\\dfrac56=\\dfrac{11}{6}\\approx1{,}83$.",
+          "verify": "(()=>{const I=(f,a,b)=>{const n=20000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};return Math.round(I(x=>Math.abs(x*x-3*x+2),0,3)*100)/100})()"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính thể tích khối tròn xoay sinh ra khi quay quanh trục $Ox$ hình phẳng giới hạn bởi đồ thị hai hàm số $y=\\sqrt x$ và $y=x$ (phần tô màu ở hình bên), làm tròn kết quả đến hàng phần trăm.",
+          "answer": [
+            "0,52",
+            "0.52"
+          ],
+          "points": 0.5,
+          "explanation": "Hoành độ giao điểm: $\\sqrt x=x\\Leftrightarrow x=0$ hoặc $x=1$; trên $[0;1]$ thì $\\sqrt x\\ge x\\ge0$. Khối cần tìm là khối sinh bởi hình phẳng dưới $y=\\sqrt x$ trừ đi khối sinh bởi hình phẳng dưới $y=x$ (khối nón): $V=\\pi\\displaystyle\\int_0^1x\\,\\mathrm dx-\\pi\\int_0^1x^2\\,\\mathrm dx=\\dfrac\\pi2-\\dfrac\\pi3=\\dfrac\\pi6\\approx0{,}52$. Lưu ý: không được tính $\\pi\\displaystyle\\int_0^1\\left(\\sqrt x-x\\right)^2\\mathrm dx$.",
+          "verify": "(()=>{const I=(f,a,b)=>{const n=20000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};return Math.round(Math.PI*I(x=>x-x*x,0,1)*100)/100})()",
+          "image": "hinh/nguyen-ham-tich-phan/gioi-cau-13.svg"
+        },
+        {
+          "kind": "short",
+          "prompt": "Một bể đang chứa $200$ lít nước. Người ta mở van xả, nước chảy ra khỏi bể với tốc độ $r(t)=10-0{,}5t$ (lít/phút), trong đó $t$ (phút) là thời gian kể từ lúc mở van, $0\\le t\\le20$. Sau bao nhiêu phút kể từ lúc mở van thì trong bể còn lại $116$ lít nước?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "Lượng nước chảy ra sau $t$ phút: $\\displaystyle\\int_0^t(10-0{,}5s)\\,\\mathrm ds=10t-0{,}25t^2$. Cần $10t-0{,}25t^2=200-116=84\\Leftrightarrow t^2-40t+336=0\\Leftrightarrow t=12$ hoặc $t=28$. Vì $0\\le t\\le20$ nên $t=12$ phút.",
+          "verify": "(()=>{const r=[];for(let i=0;i<=2000;i++){const t=i/100;if(Math.abs(200-(10*t-0.25*t*t)-116)<1e-9)r.push(t)}return r.length===1?r[0]:NaN})()"
+        }
+      ]
+    }
+  ]
+}
