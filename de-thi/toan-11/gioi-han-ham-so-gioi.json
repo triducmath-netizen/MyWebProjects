@@ -1,0 +1,205 @@
+{
+  "grade": 11,
+  "topic": "Giới hạn của hàm số",
+  "exams": [
+    {
+      "slug": "toan11-gioi-han-ham-so-gioi-01",
+      "title": "Giới hạn của hàm số — Đề 1",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): khử dạng vô định với căn bậc hai, căn bậc ba và đa thức bậc cao; tìm tham số theo giới hạn tại vô cực và giới hạn một bên; đếm giá trị nguyên của tham số; chi phí xử lí ô nhiễm, chân đường cao trong tam giác vuông, nồng độ muối trong bể.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 1}\\frac{x^3-3x+2}{x^2-2x+1}$ bằng",
+          "options": [
+            "$0$",
+            "$1$",
+            "$3$",
+            "$+\\infty$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x**3-3*x+2)/(x*x-2*x+1))(1+1e-4))*1e3)/1e3",
+          "explanation": "Dạng $\\frac{0}{0}$. Chia đa thức: $x^3-3x+2=(x-1)^2(x+2)$ (kiểm tra: $(x^2-2x+1)(x+2)=x^3-3x+2$), còn $x^2-2x+1=(x-1)^2$. Với $x\\neq 1$:\n$$\\frac{x^3-3x+2}{(x-1)^2}=x+2.$$\nVậy giới hạn bằng $1+2=3$.\nPhương án D do thấy mẫu dần tới $0$ rồi vội kết luận giới hạn vô cực, quên rằng tử cũng dần tới $0$; phương án A do thay $x=1$ vào tử được $0$ rồi kết luận ngay. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 1}\\frac{x^5-1}{x^3-1}$ bằng",
+          "options": [
+            "$\\frac{5}{3}$",
+            "$1$",
+            "$\\frac{3}{5}$",
+            "$2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Dạng $\\frac{0}{0}$. Dùng $x^5-1=(x-1)\\left(x^4+x^3+x^2+x+1\\right)$ và $x^3-1=(x-1)\\left(x^2+x+1\\right)$. Với $x\\neq 1$:\n$$\\frac{x^5-1}{x^3-1}=\\frac{x^4+x^3+x^2+x+1}{x^2+x+1}\\to \\frac{5}{3}.$$\nPhương án C do lật ngược tỉ số; phương án B do \"triệt tiêu\" $x^5$ với $x^3$ và $-1$ với $-1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Biết $\\displaystyle\\lim_{x\\to -\\infty}\\left(\\sqrt{4x^2+ax+1}+2x\\right)=3$. Giá trị của tham số $a$ là",
+          "options": [
+            "$12$",
+            "$3$",
+            "$-3$",
+            "$-12$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "[12,3,-3,-12].find((a)=>Math.round((((x)=>(a*x+1)/(Math.sqrt(4*x*x+a*x+1)-2*x))(-1e9))*1e3)/1e3===3)",
+          "explanation": "Nhân và chia với liên hợp:\n$$\\sqrt{4x^2+ax+1}+2x=\\frac{ax+1}{\\sqrt{4x^2+ax+1}-2x}.$$\nKhi $x<0$: $\\sqrt{4x^2+ax+1}=-x\\sqrt{4+\\frac{a}{x}+\\frac{1}{x^2}}$. Chia tử và mẫu cho $-x>0$:\n$$\\frac{-a-\\frac{1}{x}}{\\sqrt{4+\\frac{a}{x}+\\frac{1}{x^2}}+2}\\to \\frac{-a}{4}.$$\nTừ $-\\dfrac{a}{4}=3$ suy ra $a=-12$.\nPhương án A do làm mất dấu \"$-$\" (viết nhầm $\\sqrt{x^2}=x$ khi $x<0$, dẫn tới $\\frac{a}{4}=3$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases} x^2+m & \\text{nếu } x<2\\\\ mx-1 & \\text{nếu } x\\ge 2\\end{cases}$ ($m$ là tham số). Giá trị của $m$ để hàm số có giới hạn khi $x\\to 2$ là",
+          "options": [
+            "$-5$",
+            "$5$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[-5,5,3,1].find((m)=>Math.abs(Math.round((((x)=>x*x+m)(2-1e-7))*1e3)/1e3-Math.round((((x)=>m*x-1)(2+1e-7))*1e3)/1e3)<1e-9)",
+          "explanation": "Ta có $\\displaystyle\\lim_{x\\to 2^-}f(x)=\\lim_{x\\to 2^-}\\left(x^2+m\\right)=4+m$ và $\\displaystyle\\lim_{x\\to 2^+}f(x)=\\lim_{x\\to 2^+}(mx-1)=2m-1$.\nHàm số có giới hạn khi $x\\to 2$ khi và chỉ khi hai giới hạn một bên bằng nhau: $4+m=2m-1\\Leftrightarrow m=5$.\nPhương án A do chuyển vế sai dấu. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 2^-}\\frac{x^2-x-3}{x^2-4}$ là",
+          "options": [
+            "$+\\infty$",
+            "$-\\infty$",
+            "$-\\frac{1}{4}$",
+            "$0$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tử: $\\displaystyle\\lim_{x\\to 2^-}\\left(x^2-x-3\\right)=4-2-3=-1<0$.\nMẫu: $x^2-4\\to 0$; khi $x\\to 2^-$ (tức $x$ gần $2$ và $0<x<2$) thì $x^2<4$ nên $x^2-4<0$.\nThương của một biểu thức dần tới số âm và một biểu thức dần tới $0$ mang dấu âm có giới hạn $+\\infty$.\nPhương án B do bỏ qua dấu của mẫu (nghĩ mẫu dương); phương án C do lấy $\\frac{-1}{4}$ như thay số. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10;10]$ để $\\displaystyle\\lim_{x\\to -\\infty}\\left[(m-3)x^3+x^2+1\\right]=+\\infty$?",
+          "options": [
+            "$13$",
+            "$7$",
+            "$14$",
+            "$21$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[...Array(21)].map((_,i)=>i-10).filter((m)=>{const x=-1e5;return (m-3)*x**3+x*x+1>1e8;}).length",
+          "explanation": "• Nếu $m>3$: $(m-3)x^3+x^2+1=x^3\\left(m-3+\\frac{1}{x}+\\frac{1}{x^3}\\right)$, với $x^3\\to -\\infty$ và thừa số còn lại dần tới $m-3>0$, nên giới hạn là $-\\infty$ (loại).\n• Nếu $m<3$: thừa số còn lại dần tới $m-3<0$ nên giới hạn là $+\\infty$ (nhận).\n• Nếu $m=3$: biểu thức là $x^2+1\\to +\\infty$ (nhận).\nVậy $m\\le 3$, $m\\in[-10;10]$ nguyên: $m\\in\\{-10;-9;\\dots;3\\}$, có $14$ giá trị.\nPhương án A do quên xét riêng trường hợp $m=3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to +\\infty}x\\left(\\sqrt{x^2+1}-x\\right)$ bằng",
+          "options": [
+            "$0$",
+            "$\\frac{1}{2}$",
+            "$1$",
+            "$+\\infty$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Nhân và chia với liên hợp:\n$$x\\left(\\sqrt{x^2+1}-x\\right)=\\frac{x\\left(x^2+1-x^2\\right)}{\\sqrt{x^2+1}+x}=\\frac{x}{\\sqrt{x^2+1}+x}=\\frac{1}{\\sqrt{1+\\frac{1}{x^2}}+1}\\quad(x>0).$$\nDo đó giới hạn bằng $\\dfrac{1}{1+1}=\\dfrac{1}{2}$.\nPhương án A do nghĩ $\\sqrt{x^2+1}-x\\to 0$ nên cả tích dần tới $0$ — đây là dạng $\\infty\\cdot 0$, chưa kết luận được. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Chi phí (triệu đồng) để loại bỏ $p\\%$ chất gây ô nhiễm trong nước thải của một nhà máy được ước tính bởi $C(p)=\\dfrac{300p}{100-p}$ với $0\\le p<100$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$\\displaystyle\\lim_{p\\to 100^-}C(p)=300$",
+            "$\\displaystyle\\lim_{p\\to 100^-}C(p)=0$",
+            "$\\displaystyle\\lim_{p\\to 100^-}C(p)=-\\infty$",
+            "$\\displaystyle\\lim_{p\\to 100^-}C(p)=+\\infty$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Tử: $300p\\to 30000>0$. Mẫu: $100-p\\to 0$ và $100-p>0$ khi $p<100$.\nTheo quy tắc tìm giới hạn của thương: $\\displaystyle\\lim_{p\\to 100^-}C(p)=+\\infty$.\nÝ nghĩa: chi phí tăng lên vô hạn khi muốn loại bỏ gần như toàn bộ chất ô nhiễm — không thể loại bỏ được $100\\%$.\nPhương án C do xét sai dấu của $100-p$ (nghĩ $100-p<0$). Chọn D."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\dfrac{\\sqrt{x+3}-2}{x^2-1}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tập xác định của hàm số là $[-3;+\\infty)\\setminus\\{-1;1\\}$.",
+            "$\\displaystyle\\lim_{x\\to 1}f(x)=\\frac{1}{4}$.",
+            "$\\displaystyle\\lim_{x\\to -1^+}f(x)=-\\infty$.",
+            "$\\displaystyle\\lim_{x\\to +\\infty}x\\sqrt{x}\\cdot f(x)=1$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "((f,r)=>[Number.isFinite(f(-3))&&Number.isNaN(f(-3.001))&&!Number.isFinite(f(1))&&!Number.isFinite(f(-1))&&Number.isFinite(f(0)), r(f(1+1e-7))===0.25, f(-1+1e-7)< -1e5, r(1e12*Math.sqrt(1e12)*f(1e12))===1])((x)=>(Math.sqrt(x+3)-2)/(x*x-1), (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "a) Đúng. Điều kiện: $x+3\\ge 0$ và $x^2-1\\neq 0$, tức $x\\ge -3$, $x\\neq \\pm 1$.\nb) Sai. Với $x\\neq 1$: $f(x)=\\dfrac{(x+3)-4}{(x-1)(x+1)\\left(\\sqrt{x+3}+2\\right)}=\\dfrac{1}{(x+1)\\left(\\sqrt{x+3}+2\\right)}$, nên $\\displaystyle\\lim_{x\\to 1}f(x)=\\frac{1}{2\\cdot 4}=\\frac{1}{8}$. (Kết quả $\\frac{1}{4}$ là do quên thừa số $x+1$.)\nc) Sai. Tử $\\to \\sqrt 2-2<0$. Khi $x\\to -1^+$ thì $-1<x<1$ nên $x^2-1<0$, mẫu $\\to 0$ mang dấu âm. Do đó $\\displaystyle\\lim_{x\\to -1^+}f(x)=+\\infty$.\nd) Đúng. Với $x>1$: $x\\sqrt{x}\\cdot f(x)=\\dfrac{x\\sqrt{x}\\left(\\sqrt{x+3}-2\\right)}{x^2-1}=\\dfrac{\\sqrt{1+\\frac{3}{x}}-\\frac{2}{\\sqrt x}}{1-\\frac{1}{x^2}}\\to \\dfrac{1-0}{1-0}=1$ (chia tử và mẫu cho $x^2$)."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác vuông $OAB$ với $A(a;0)$ ($a>0$) và $B(0;2)$. Gọi $H\\left(x_H;y_H\\right)$ là chân đường cao kẻ từ $O$ và $h=OH$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/gioi-han-ham-so/gioi-cau-10.svg",
+          "options": [
+            "Khi $a=2$ thì $h=\\sqrt{2}$.",
+            "$\\displaystyle\\lim_{a\\to +\\infty}h=2$.",
+            "$\\displaystyle\\lim_{a\\to 0^+}\\frac{h}{a}=2$.",
+            "$\\displaystyle\\lim_{a\\to +\\infty}a^2\\left(2-y_H\\right)=8$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "((h,yH,r)=>[r(h(2))===r(Math.SQRT2), r(h(1e9))===2, r(h(1e-9)/1e-9)===2, r(1e6*(2-yH(1e3)))===8])((a)=>{const AB=Math.hypot(a,2);return a*2/AB;}, (a)=>{const s=(a*a)/(a*a+4);return 2*s;}, (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "Trong tam giác vuông $OAB$: $OH\\cdot AB=OA\\cdot OB$ nên $h=\\dfrac{2a}{\\sqrt{a^2+4}}$.\na) Đúng. $a=2$: $h=\\dfrac{4}{\\sqrt 8}=\\sqrt 2$.\nb) Đúng. $h=\\dfrac{2}{\\sqrt{1+\\frac{4}{a^2}}}\\to 2$ (khi $A$ ra xa vô cực, $H$ tiến về $B$ và $OH$ gần bằng $OB=2$).\nc) Sai. $\\dfrac{h}{a}=\\dfrac{2}{\\sqrt{a^2+4}}\\to \\dfrac{2}{2}=1$.\nd) Đúng. Trong tam giác vuông $OHB$ (vuông tại $H$): $BH=\\dfrac{OB^2}{AB}=\\dfrac{4}{\\sqrt{a^2+4}}$. Hình chiếu của $BH$ lên trục $Oy$ là $2-y_H=BH\\cdot\\cos\\widehat{OBA}=BH\\cdot\\dfrac{OB}{AB}=\\dfrac{8}{a^2+4}$, tức $H\\left(\\dfrac{4a}{a^2+4};\\dfrac{2a^2}{a^2+4}\\right)$. Do đó $a^2\\left(2-y_H\\right)=\\dfrac{8a^2}{a^2+4}=\\dfrac{8}{1+\\frac{4}{a^2}}\\to 8$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to 0}\\frac{\\sqrt{1+4x}-\\sqrt[3]{1+6x}}{x^2}$.",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "Math.round(((x)=>(Math.sqrt(1+4*x)-Math.cbrt(1+6*x))/(x*x))(1e-5)*100)/100",
+          "explanation": "Thêm bớt $1+2x$ để tách thành hai giới hạn dạng $\\frac{0}{0}$:\n$$\\frac{\\sqrt{1+4x}-\\sqrt[3]{1+6x}}{x^2}=\\frac{\\sqrt{1+4x}-(1+2x)}{x^2}+\\frac{(1+2x)-\\sqrt[3]{1+6x}}{x^2}.$$\n• $\\dfrac{\\sqrt{1+4x}-(1+2x)}{x^2}=\\dfrac{1+4x-(1+2x)^2}{x^2\\left(\\sqrt{1+4x}+1+2x\\right)}=\\dfrac{-4}{\\sqrt{1+4x}+1+2x}\\to \\dfrac{-4}{2}=-2$.\n• Đặt $u=\\sqrt[3]{1+6x}$, $v=1+2x$: $v-u=\\dfrac{v^3-u^3}{v^2+uv+u^2}$ với $v^3-u^3=(1+2x)^3-(1+6x)=12x^2+8x^3$. Nên $\\dfrac{(1+2x)-\\sqrt[3]{1+6x}}{x^2}=\\dfrac{12+8x}{v^2+uv+u^2}\\to \\dfrac{12}{3}=4$.\nVậy giới hạn bằng $-2+4=2$.\nĐáp số: $2$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Biết $\\displaystyle\\lim_{x\\to -\\infty}\\left(\\sqrt{4x^2-8x+3}+ax+b\\right)=0$ với $a,b$ là các số thực. Tính $a-b$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let res=[];for(let a=-10;a<=10;a++)for(let b=-10;b<=10;b++){const x=-1e7;const v=Math.sqrt(4*x*x-8*x+3)+a*x+b;if(Math.abs(v)<1e-3)res.push(a-b);}return res.length===1?res[0]:NaN;})()",
+          "explanation": "Khi $x\\to -\\infty$: $\\sqrt{4x^2-8x+3}=-x\\sqrt{4-\\frac{8}{x}+\\frac{3}{x^2}}$ nên $\\sqrt{4x^2-8x+3}+ax+b=x\\left(a-\\sqrt{4-\\frac{8}{x}+\\frac{3}{x^2}}\\right)+b$.\nĐể giới hạn hữu hạn thì $a-2=0$, tức $a=2$ (nếu $a\\neq 2$ biểu thức dần tới $\\pm\\infty$).\nVới $a=2$:\n$$\\sqrt{4x^2-8x+3}+2x=\\frac{-8x+3}{\\sqrt{4x^2-8x+3}-2x}=\\frac{8-\\frac{3}{x}}{\\sqrt{4-\\frac{8}{x}+\\frac{3}{x^2}}+2}\\to \\frac{8}{4}=2$$\n(chia tử và mẫu cho $-x>0$). Do đó giới hạn bằng $2+b=0\\Rightarrow b=-2$.\nVậy $a-b=2-(-2)=4$.\nĐáp số: $4$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Một bể chứa ban đầu có $500$ lít nước, trong đó hòa tan $4$ kg muối. Người ta bơm vào bể nước muối có nồng độ $30$ g/lít với tốc độ $25$ lít/phút, đồng thời bơm thêm nước sạch với tốc độ $k$ lít/phút ($k>0$); bể đủ lớn để nước không tràn (như hình vẽ). Biết rằng về lâu dài (khi $t\\to +\\infty$), nồng độ muối trong bể dần tới $24$ g/lít. Tìm $k$ (viết kết quả dưới dạng số thập phân).",
+          "image": "hinh/gioi-han-ham-so/gioi-cau-13.svg",
+          "answer": [
+            "6,25",
+            "6.25"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ks=[];for(let i=1;i<=4000;i++){const k=i/100;const C=(4000+750*1e12)/(500+(25+k)*1e12);if(Math.abs(C-24)<1e-6)ks.push(k);}return ks.length===1?ks[0]:NaN;})()",
+          "explanation": "Sau $t$ phút, lượng muối trong bể là $4000+30\\cdot 25t=4000+750t$ (g), thể tích nước là $500+(25+k)t$ (lít). Nồng độ muối:\n$$C(t)=\\frac{4000+750t}{500+(25+k)t}.$$\nDo đó $\\displaystyle\\lim_{t\\to +\\infty}C(t)=\\lim_{t\\to +\\infty}\\frac{\\frac{4000}{t}+750}{\\frac{500}{t}+25+k}=\\frac{750}{25+k}$.\nTừ $\\dfrac{750}{25+k}=24$ suy ra $25+k=31{,}25$, tức $k=6{,}25$ (lít/phút).\nĐáp số: $6{,}25$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-20;20]$ để $\\displaystyle\\lim_{x\\to 1^+}\\frac{mx-3}{x-1}=+\\infty$?",
+          "answer": [
+            "17"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(41)].map((_,i)=>i-20).filter((m)=>((x)=>(m*x-3)/(x-1))(1+1e-9)>1e8).length",
+          "explanation": "Mẫu: $x-1\\to 0$ và $x-1>0$ khi $x\\to 1^+$. Tử: $mx-3\\to m-3$.\n• Nếu $m-3>0$ (tức $m>3$): giới hạn là $+\\infty$ (nhận).\n• Nếu $m-3<0$: giới hạn là $-\\infty$ (loại).\n• Nếu $m=3$: $\\dfrac{3x-3}{x-1}=3$, giới hạn bằng $3$ (loại).\nVậy $m\\in\\{4;5;\\dots;20\\}$, có $20-4+1=17$ giá trị.\nĐáp số: $17$."
+        }
+      ]
+    }
+  ]
+}

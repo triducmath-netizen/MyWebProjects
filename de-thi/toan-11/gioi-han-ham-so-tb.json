@@ -1,0 +1,204 @@
+{
+  "grade": 11,
+  "topic": "Giới hạn của hàm số",
+  "exams": [
+    {
+      "slug": "toan11-gioi-han-ham-so-tb-01",
+      "title": "Giới hạn của hàm số — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): giới hạn hữu hạn tại một điểm (thay số, khử dạng 0/0 bằng phân tích nhân tử và nhân liên hợp); giới hạn một bên của hàm số cho bởi nhiều công thức; giới hạn hữu hạn tại vô cực; giới hạn vô cực; bài toán số cá thể trong hồ và chi phí trung bình.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 2}\\left(x^2-3x+5\\right)$ bằng",
+          "options": [
+            "$3$",
+            "$-3$",
+            "$15$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "2**2-3*2+5",
+          "explanation": "Hàm số là đa thức nên ta thay trực tiếp $x=2$: $\\displaystyle\\lim_{x\\to 2}\\left(x^2-3x+5\\right)=2^2-3\\cdot 2+5=4-6+5=3$.\nPhương án C do nhầm dấu: $4+6+5=15$; phương án D chỉ lấy hệ số tự do. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 1}\\frac{x^2-1}{x-1}$ bằng",
+          "options": [
+            "$0$",
+            "$1$",
+            "$2$",
+            "$-2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x*x-1)/(x-1))(1+1e-6))*1e3)/1e3",
+          "explanation": "Khi $x\\to 1$ cả tử và mẫu đều dần tới $0$ (dạng $\\frac{0}{0}$) nên chưa áp dụng được quy tắc giới hạn của thương. Với $x\\neq 1$:\n$$\\frac{x^2-1}{x-1}=\\frac{(x-1)(x+1)}{x-1}=x+1.$$\nDo đó $\\displaystyle\\lim_{x\\to 1}\\frac{x^2-1}{x-1}=\\lim_{x\\to 1}(x+1)=2$.\nPhương án A do thay $x=1$ vào tử rồi kết luận ngay bằng $0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to +\\infty}\\frac{3x+1}{x-2}$ bằng",
+          "options": [
+            "$-\\frac{1}{2}$",
+            "$3$",
+            "$1$",
+            "$+\\infty$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(3*x+1)/(x-2))(1e9))*1e3)/1e3",
+          "explanation": "Chia cả tử và mẫu cho $x$:\n$$\\lim_{x\\to +\\infty}\\frac{3x+1}{x-2}=\\lim_{x\\to +\\infty}\\frac{3+\\frac{1}{x}}{1-\\frac{2}{x}}=\\frac{3+0}{1-0}=3.$$\nPhương án A do lấy tỉ số hai hệ số tự do $\\frac{1}{-2}$; phương án D do nghĩ tử dần tới $+\\infty$ thì cả phân thức dần tới $+\\infty$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to -\\infty}x^3$ là",
+          "options": [
+            "$+\\infty$",
+            "$0$",
+            "$1$",
+            "$-\\infty$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Theo giới hạn đặc biệt: $\\displaystyle\\lim_{x\\to -\\infty}x^k=-\\infty$ với $k$ là số nguyên dương lẻ. Ở đây $k=3$ lẻ nên $\\displaystyle\\lim_{x\\to -\\infty}x^3=-\\infty$ (lập phương của số âm là số âm, trị tuyệt đối rất lớn).\nPhương án A là kết quả đúng với $k$ chẵn, không phải với $k$ lẻ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 0}\\frac{\\sqrt{x+4}-2}{x}$ bằng",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{1}{4}$",
+            "$0$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Dạng $\\frac{0}{0}$, ta nhân cả tử và mẫu với biểu thức liên hợp $\\sqrt{x+4}+2$:\n$$\\frac{\\sqrt{x+4}-2}{x}=\\frac{(x+4)-4}{x\\left(\\sqrt{x+4}+2\\right)}=\\frac{1}{\\sqrt{x+4}+2}\\quad (x\\neq 0).$$\nDo đó $\\displaystyle\\lim_{x\\to 0}\\frac{\\sqrt{x+4}-2}{x}=\\frac{1}{\\sqrt{4}+2}=\\frac{1}{4}$.\nPhương án A do quên cộng thêm $2$ ở mẫu (chỉ lấy $\\frac{1}{\\sqrt 4}$). Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases} x^2+1 & \\text{nếu } x<2\\\\ 3x-1 & \\text{nếu } x\\ge 2.\\end{cases}$ Giá trị của $\\displaystyle\\lim_{x\\to 2}f(x)$ là",
+          "options": [
+            "$5$",
+            "$4$",
+            "$6$",
+            "không tồn tại"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "((L,P)=>Math.abs(L-P)<1e-9 ? L : NaN)(Math.round((((x)=>x*x+1)(2-1e-7))*1e3)/1e3, Math.round((((x)=>3*x-1)(2+1e-7))*1e3)/1e3)",
+          "explanation": "Tính hai giới hạn một bên:\n• $\\displaystyle\\lim_{x\\to 2^-}f(x)=\\lim_{x\\to 2^-}\\left(x^2+1\\right)=4+1=5$;\n• $\\displaystyle\\lim_{x\\to 2^+}f(x)=\\lim_{x\\to 2^+}(3x-1)=6-1=5$.\nHai giới hạn một bên bằng nhau và bằng $5$ nên $\\displaystyle\\lim_{x\\to 2}f(x)=5$.\nPhương án D sai vì chỉ khi hai giới hạn một bên khác nhau thì giới hạn mới không tồn tại; phương án B do quên cộng $1$ ($2^2=4$). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 0}\\frac{x+2}{x^2}$ là",
+          "options": [
+            "$0$",
+            "$2$",
+            "$-\\infty$",
+            "$+\\infty$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Ta có $\\displaystyle\\lim_{x\\to 0}(x+2)=2>0$; mẫu $x^2\\to 0$ và $x^2>0$ với mọi $x\\neq 0$.\nTheo quy tắc tìm giới hạn của thương (tử dần tới số dương, mẫu dần tới $0$ và mang dấu dương) ta được $\\displaystyle\\lim_{x\\to 0}\\frac{x+2}{x^2}=+\\infty$.\nPhương án C do nghĩ $x\\to 0$ có cả giá trị âm nên kết quả âm — nhưng $x^2$ luôn dương. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số cá thể của một loài cá trong một hồ sau $t$ tháng được ước tính bởi $P(t)=\\dfrac{800t+1200}{t+3}$ (con). Về lâu dài (khi $t\\to +\\infty$), số cá thể của loài cá này dần tới bao nhiêu con?",
+          "options": [
+            "$400$",
+            "$1200$",
+            "$800$",
+            "$2000$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "Math.round((((t)=>(800*t+1200)/(t+3))(1e9))*1e3)/1e3",
+          "explanation": "Ta có\n$$\\lim_{t\\to +\\infty}P(t)=\\lim_{t\\to +\\infty}\\frac{800+\\frac{1200}{t}}{1+\\frac{3}{t}}=\\frac{800+0}{1+0}=800.$$\nVậy về lâu dài số cá thể dần tới $800$ con (đây là \"sức chứa\" của hồ).\nPhương án A là số cá thể ban đầu $P(0)=\\frac{1200}{3}=400$, không phải giới hạn; phương án B do chỉ lấy hệ số tự do của tử. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\dfrac{x^2-3x+2}{x-1}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tập xác định của hàm số là $\\mathbb{R}\\setminus\\{1\\}$.",
+            "$\\displaystyle\\lim_{x\\to 1}f(x)=1$.",
+            "$\\displaystyle\\lim_{x\\to 3}f(x)=1$.",
+            "$\\displaystyle\\lim_{x\\to +\\infty}\\frac{f(x)}{x}=1$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "((f,r)=>[Number.isNaN(f(1)) && Number.isFinite(f(0)) && Number.isFinite(f(2)), r(f(1+1e-7))===1, r(f(3+1e-7))===1, r(f(1e9)/1e9)===1])((x)=>(x*x-3*x+2)/(x-1), (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "a) Đúng. Hàm số xác định khi $x-1\\neq 0\\Leftrightarrow x\\neq 1$.\nb) Sai. Với $x\\neq 1$: $f(x)=\\dfrac{(x-1)(x-2)}{x-1}=x-2$ nên $\\displaystyle\\lim_{x\\to 1}f(x)=\\lim_{x\\to 1}(x-2)=-1$, không phải $1$.\nc) Đúng. $\\displaystyle\\lim_{x\\to 3}f(x)=\\lim_{x\\to 3}(x-2)=1$.\nd) Đúng. $\\dfrac{f(x)}{x}=\\dfrac{x-2}{x}=1-\\dfrac{2}{x}$ nên $\\displaystyle\\lim_{x\\to +\\infty}\\frac{f(x)}{x}=1-0=1$."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $g(x)=\\begin{cases} 2x+1 & \\text{nếu } x<1\\\\ x^2+1 & \\text{nếu } x\\ge 1.\\end{cases}$ Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$\\displaystyle\\lim_{x\\to 1^-}g(x)=3$.",
+            "$\\displaystyle\\lim_{x\\to 1^+}g(x)=3$.",
+            "Hàm số $g(x)$ không có giới hạn khi $x\\to 1$.",
+            "$\\displaystyle\\lim_{x\\to -\\infty}g(x)=+\\infty$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "((g,r)=>[r(g(1-1e-7))===3, r(g(1+1e-7))===3, r(g(1-1e-7))!==r(g(1+1e-7)), g(-1e9)>1e6])((x)=>x<1?2*x+1:x*x+1, (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "a) Đúng. Khi $x<1$ thì $g(x)=2x+1$ nên $\\displaystyle\\lim_{x\\to 1^-}g(x)=2\\cdot 1+1=3$.\nb) Sai. Khi $x>1$ thì $g(x)=x^2+1$ nên $\\displaystyle\\lim_{x\\to 1^+}g(x)=1+1=2$, không phải $3$.\nc) Đúng. Vì $\\displaystyle\\lim_{x\\to 1^-}g(x)=3\\neq 2=\\lim_{x\\to 1^+}g(x)$ nên không tồn tại $\\displaystyle\\lim_{x\\to 1}g(x)$.\nd) Sai. Khi $x\\to -\\infty$ thì $x<1$, $g(x)=2x+1$ nên $\\displaystyle\\lim_{x\\to -\\infty}g(x)=\\lim_{x\\to -\\infty}(2x+1)=-\\infty$. (Lỗi thường gặp: dùng nhầm biểu thức $x^2+1$.)"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to 2}\\frac{x^3-8}{x-2}$.",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x**3-8)/(x-2))(2+1e-6))*1e3)/1e3",
+          "explanation": "Dạng $\\frac{0}{0}$. Dùng hằng đẳng thức $x^3-8=(x-2)\\left(x^2+2x+4\\right)$, với $x\\neq 2$:\n$$\\frac{x^3-8}{x-2}=x^2+2x+4.$$\nVậy $\\displaystyle\\lim_{x\\to 2}\\frac{x^3-8}{x-2}=2^2+2\\cdot 2+4=12$.\nĐáp số: $12$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to -\\infty}\\frac{\\sqrt{9x^2+2}}{2x+1}$ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "-1,5",
+            "-1.5"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>Math.sqrt(9*x*x+2)/(2*x+1))(-1e8))*1e3)/1e3",
+          "explanation": "Khi $x<0$ ta có $\\sqrt{9x^2+2}=\\sqrt{x^2\\left(9+\\frac{2}{x^2}\\right)}=|x|\\sqrt{9+\\frac{2}{x^2}}=-x\\sqrt{9+\\frac{2}{x^2}}$. Do đó\n$$\\lim_{x\\to -\\infty}\\frac{\\sqrt{9x^2+2}}{2x+1}=\\lim_{x\\to -\\infty}\\frac{-x\\sqrt{9+\\frac{2}{x^2}}}{x\\left(2+\\frac{1}{x}\\right)}=\\lim_{x\\to -\\infty}\\frac{-\\sqrt{9+\\frac{2}{x^2}}}{2+\\frac{1}{x}}=-\\frac{3}{2}.$$\nLưu ý: nếu viết $\\sqrt{x^2}=x$ (quên $x<0$) sẽ ra sai kết quả $1{,}5$.\nĐáp số: $-1{,}5$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to 4}\\frac{x-4}{\\sqrt{x}-2}$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x-4)/(Math.sqrt(x)-2))(4+1e-6))*1e3)/1e3",
+          "explanation": "Dạng $\\frac{0}{0}$. Với $x\\ge 0$, $x\\neq 4$: $x-4=\\left(\\sqrt{x}-2\\right)\\left(\\sqrt{x}+2\\right)$ nên\n$$\\frac{x-4}{\\sqrt{x}-2}=\\sqrt{x}+2.$$\nVậy $\\displaystyle\\lim_{x\\to 4}\\frac{x-4}{\\sqrt{x}-2}=\\sqrt{4}+2=4$.\nĐáp số: $4$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Một xưởng in áo đồng phục có chi phí cố định là $5$ triệu đồng và mỗi chiếc áo in thêm tốn $20$ nghìn đồng. Khi in $x$ chiếc áo, chi phí trung bình cho mỗi chiếc là $\\overline{C}(x)=\\dfrac{5000+20x}{x}$ (nghìn đồng). Khi số áo in ra càng nhiều ($x\\to +\\infty$), chi phí trung bình mỗi chiếc áo dần tới bao nhiêu nghìn đồng?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(5000+20*x)/x)(1e9))*1e3)/1e3",
+          "explanation": "Ta có $\\overline{C}(x)=\\dfrac{5000}{x}+20$. Vì $\\displaystyle\\lim_{x\\to +\\infty}\\frac{5000}{x}=0$ nên\n$$\\lim_{x\\to +\\infty}\\overline{C}(x)=0+20=20.$$\nÝ nghĩa: in càng nhiều, phần chi phí cố định chia cho mỗi áo càng nhỏ, chi phí trung bình dần tới $20$ nghìn đồng (chi phí in một chiếc).\nĐáp số: $20$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "grade": 11,
+  "topic": "Giới hạn của hàm số",
+  "exams": [
+    {
+      "slug": "toan11-gioi-han-ham-so-kha-01",
+      "title": "Giới hạn của hàm số — Đề 1",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): khử dạng 0/0 có căn thức, dạng ∞ − ∞; giới hạn một bên với giá trị tuyệt đối; quy tắc dấu của giới hạn vô cực; tìm tham số để giới hạn hữu hạn; thấu kính hội tụ, điện trở mắc song song, vận tốc tức thời.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to -1}\\frac{x^2+3x+2}{x+1}$ bằng",
+          "options": [
+            "$-1$",
+            "$1$",
+            "$0$",
+            "$2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x*x+3*x+2)/(x+1))(-1+1e-6))*1e3)/1e3",
+          "explanation": "Dạng $\\frac{0}{0}$. Phân tích $x^2+3x+2=(x+1)(x+2)$, với $x\\neq -1$:\n$$\\frac{x^2+3x+2}{x+1}=x+2.$$\nVậy $\\displaystyle\\lim_{x\\to -1}\\frac{x^2+3x+2}{x+1}=-1+2=1$.\nPhương án C do thấy tử bằng $0$ tại $x=-1$ rồi vội kết luận giới hạn bằng $0$; phương án A do rút gọn nhầm thành $x$ rồi thay $x=-1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 2}\\frac{\\sqrt{x+7}-3}{x-2}$ bằng",
+          "options": [
+            "$\\frac{1}{3}$",
+            "$0$",
+            "$6$",
+            "$\\frac{1}{6}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Dạng $\\frac{0}{0}$. Nhân tử và mẫu với $\\sqrt{x+7}+3$:\n$$\\frac{\\sqrt{x+7}-3}{x-2}=\\frac{(x+7)-9}{(x-2)\\left(\\sqrt{x+7}+3\\right)}=\\frac{1}{\\sqrt{x+7}+3}\\quad (x\\neq 2).$$\nVậy giới hạn bằng $\\dfrac{1}{\\sqrt 9+3}=\\dfrac{1}{6}$.\nPhương án A do quên số $3$ ở mẫu (chỉ lấy $\\frac{1}{\\sqrt 9}$); phương án C do lật ngược phân số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to +\\infty}\\left(\\sqrt{x^2+4x}-x\\right)$ bằng",
+          "options": [
+            "$2$",
+            "$4$",
+            "$0$",
+            "$+\\infty$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "Math.round((((x)=>4*x/(Math.sqrt(x*x+4*x)+x))(1e9))*1e3)/1e3",
+          "explanation": "Dạng $\\infty-\\infty$, nhân và chia với biểu thức liên hợp:\n$$\\sqrt{x^2+4x}-x=\\frac{x^2+4x-x^2}{\\sqrt{x^2+4x}+x}=\\frac{4x}{\\sqrt{x^2+4x}+x}=\\frac{4}{\\sqrt{1+\\frac{4}{x}}+1}\\quad (x>0).$$\nDo đó giới hạn bằng $\\dfrac{4}{1+1}=2$.\nPhương án B do quên mẫu có hai số hạng ($\\sqrt{1}+1=2$); phương án C do cho rằng $\\sqrt{x^2+4x}\\approx x$ nên hiệu bằng $0$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to 2^-}\\frac{x+1}{x-2}$ là",
+          "options": [
+            "$+\\infty$",
+            "$0$",
+            "$-\\infty$",
+            "$-\\frac{3}{2}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Ta có $\\displaystyle\\lim_{x\\to 2^-}(x+1)=3>0$. Khi $x\\to 2^-$ thì $x<2$ nên $x-2<0$ và $x-2\\to 0$.\nTheo quy tắc tìm giới hạn của thương (tử dần tới số dương, mẫu dần tới $0$ và mang dấu âm): $\\displaystyle\\lim_{x\\to 2^-}\\frac{x+1}{x-2}=-\\infty$.\nPhương án A là lỗi bỏ qua dấu của mẫu (đó là kết quả khi $x\\to 2^+$). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hàm số $f(x)=\\dfrac{|x-3|}{x-3}$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$\\displaystyle\\lim_{x\\to 3}f(x)=1$",
+            "$\\displaystyle\\lim_{x\\to 3}f(x)=-1$",
+            "$\\displaystyle\\lim_{x\\to 3}f(x)=0$",
+            "$\\displaystyle\\lim_{x\\to 3^-}f(x)=-1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "• Khi $x>3$: $|x-3|=x-3$ nên $f(x)=1$, suy ra $\\displaystyle\\lim_{x\\to 3^+}f(x)=1$.\n• Khi $x<3$: $|x-3|=-(x-3)$ nên $f(x)=-1$, suy ra $\\displaystyle\\lim_{x\\to 3^-}f(x)=-1$.\nHai giới hạn một bên khác nhau nên không tồn tại $\\displaystyle\\lim_{x\\to 3}f(x)$; do đó A, B, C đều sai. Khẳng định D đúng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Biết $\\displaystyle\\lim_{x\\to 1}\\frac{x^2+ax+2}{x-1}$ là một số thực. Giá trị của tham số $a$ là",
+          "options": [
+            "$3$",
+            "$-3$",
+            "$2$",
+            "$-2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[3,-3,2,-2].find((a)=>1+a+2===0 && Number.isFinite(Math.round((((x)=>(x*x+a*x+2)/(x-1))(1+1e-7))*1e3)/1e3))",
+          "explanation": "Mẫu $x-1\\to 0$. Nếu tử dần tới một số khác $0$ thì giới hạn là vô cực. Vì vậy để giới hạn là số thực, tử phải dần tới $0$: $1+a+2=0\\Leftrightarrow a=-3$.\nThử lại: với $a=-3$, $\\dfrac{x^2-3x+2}{x-1}=\\dfrac{(x-1)(x-2)}{x-1}=x-2\\to -1$ (là số thực).\nPhương án A do giải sai dấu $1+a+2=0\\Rightarrow a=3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của $\\displaystyle\\lim_{x\\to -\\infty}\\left(-2x^3+x^2+5\\right)$ là",
+          "options": [
+            "$-\\infty$",
+            "$-2$",
+            "$+\\infty$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Viết $-2x^3+x^2+5=x^3\\left(-2+\\dfrac{1}{x}+\\dfrac{5}{x^3}\\right)$.\nKhi $x\\to -\\infty$: $x^3\\to -\\infty$ (mũ lẻ) và $-2+\\dfrac{1}{x}+\\dfrac{5}{x^3}\\to -2<0$.\nTheo quy tắc tìm giới hạn của tích (một thừa số dần tới $-\\infty$, thừa số kia dần tới số âm): giới hạn bằng $+\\infty$.\nPhương án A do chỉ nhìn hệ số $-2$ mà quên $x^3\\to -\\infty$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Đặt một vật sáng $AB$ vuông góc với trục chính của một thấu kính hội tụ có tiêu cự $20$ cm, cách thấu kính $d$ cm ($d>20$) như hình vẽ ($F$, $F'$ là các tiêu điểm). Khi đó ảnh thật của vật cách thấu kính $d'=\\dfrac{20d}{d-20}$ (cm). Khi vật ở rất xa thấu kính ($d\\to +\\infty$), khoảng cách $d'$ dần tới bao nhiêu xentimét?",
+          "image": "hinh/gioi-han-ham-so/kha-cau-08.svg",
+          "options": [
+            "$20$",
+            "$0$",
+            "$+\\infty$",
+            "$1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "Math.round((((d)=>20*d/(d-20))(1e9))*1e3)/1e3",
+          "explanation": "Ta có\n$$\\lim_{d\\to +\\infty}d'=\\lim_{d\\to +\\infty}\\frac{20d}{d-20}=\\lim_{d\\to +\\infty}\\frac{20}{1-\\frac{20}{d}}=20.$$\nÝ nghĩa: vật ở rất xa thì ảnh hiện ra gần tiêu điểm của thấu kính.\nPhương án C do nghĩ tử $20d\\to +\\infty$ nên cả phân thức dần tới $+\\infty$ (quên mẫu cũng dần tới $+\\infty$). Chọn A."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\dfrac{x^2+x-6}{|x-2|}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$\\displaystyle\\lim_{x\\to 2^+}f(x)=5$.",
+            "$\\displaystyle\\lim_{x\\to 2^-}f(x)=5$.",
+            "$\\displaystyle\\lim_{x\\to 2^+}f(x)+\\lim_{x\\to 2^-}f(x)=0$.",
+            "$\\displaystyle\\lim_{x\\to -\\infty}\\frac{f(x)}{x}=1$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "((f,r)=>[r(f(2+1e-7))===5, r(f(2-1e-7))===5, r(f(2+1e-7))+r(f(2-1e-7))===0, r(f(-1e9)/(-1e9))===1])((x)=>(x*x+x-6)/Math.abs(x-2), (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "Ta có $x^2+x-6=(x-2)(x+3)$.\na) Đúng. Khi $x>2$: $|x-2|=x-2$ nên $f(x)=x+3$, do đó $\\displaystyle\\lim_{x\\to 2^+}f(x)=5$.\nb) Sai. Khi $x<2$: $|x-2|=-(x-2)$ nên $f(x)=-(x+3)$, do đó $\\displaystyle\\lim_{x\\to 2^-}f(x)=-5$.\nc) Đúng. $5+(-5)=0$.\nd) Sai. Khi $x\\to -\\infty$ thì $x<2$, $\\dfrac{f(x)}{x}=\\dfrac{-(x+3)}{x}=-1-\\dfrac{3}{x}\\to -1$, không phải $1$."
+        },
+        {
+          "kind": "tf",
+          "prompt": "Hai điện trở $R_1=6\\ \\Omega$ và $R_2=x\\ \\Omega$ ($x>0$) được mắc song song như hình vẽ. Điện trở tương đương của đoạn mạch là $R(x)=\\dfrac{6x}{x+6}$ ($\\Omega$). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/gioi-han-ham-so/kha-cau-10.svg",
+          "options": [
+            "Khi $x=3$ thì $R(x)=2\\ \\Omega$.",
+            "$\\displaystyle\\lim_{x\\to +\\infty}R(x)=6$.",
+            "$\\displaystyle\\lim_{x\\to 0^+}R(x)=6$.",
+            "$\\displaystyle\\lim_{x\\to +\\infty}x\\left[R(x)-6\\right]=-36$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "((R,r)=>[R(3)===2, r(R(1e9))===6, r(R(1e-9))===6, r(1e6*(R(1e6)-6))===-36])((x)=>6*x/(x+6), (v)=>Math.round(v*1e3)/1e3)",
+          "explanation": "a) Đúng. $R(3)=\\dfrac{18}{9}=2$.\nb) Đúng. $\\displaystyle\\lim_{x\\to +\\infty}\\frac{6x}{x+6}=\\lim_{x\\to +\\infty}\\frac{6}{1+\\frac{6}{x}}=6$ (điện trở $R_2$ rất lớn thì gần như chỉ còn $R_1$).\nc) Sai. $\\displaystyle\\lim_{x\\to 0^+}\\frac{6x}{x+6}=\\frac{0}{6}=0$ (mắc song song với dây gần như không có điện trở thì đoạn mạch gần như bị nối tắt).\nd) Đúng. $R(x)-6=\\dfrac{6x-6x-36}{x+6}=\\dfrac{-36}{x+6}$ nên $x\\left[R(x)-6\\right]=\\dfrac{-36x}{x+6}=\\dfrac{-36}{1+\\frac{6}{x}}\\to -36$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to 3}\\frac{x^2-9}{\\sqrt{x+1}-2}$.",
+          "answer": [
+            "24"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(x*x-9)/(Math.sqrt(x+1)-2))(3+1e-6))*1e3)/1e3",
+          "explanation": "Dạng $\\frac{0}{0}$. Nhân tử và mẫu với $\\sqrt{x+1}+2$:\n$$\\frac{x^2-9}{\\sqrt{x+1}-2}=\\frac{(x-3)(x+3)\\left(\\sqrt{x+1}+2\\right)}{(x+1)-4}=(x+3)\\left(\\sqrt{x+1}+2\\right)\\quad (x\\neq 3).$$\nVậy giới hạn bằng $(3+3)\\left(\\sqrt 4+2\\right)=6\\cdot 4=24$.\nĐáp số: $24$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính $\\displaystyle\\lim_{x\\to -\\infty}\\left(\\sqrt{x^2-6x+1}+x\\right)$.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((x)=>(-6*x+1)/(Math.sqrt(x*x-6*x+1)-x))(-1e9))*1e3)/1e3",
+          "explanation": "Dạng $\\infty-\\infty$ (vì $\\sqrt{x^2-6x+1}\\to +\\infty$, $x\\to -\\infty$). Nhân và chia với liên hợp:\n$$\\sqrt{x^2-6x+1}+x=\\frac{x^2-6x+1-x^2}{\\sqrt{x^2-6x+1}-x}=\\frac{-6x+1}{\\sqrt{x^2-6x+1}-x}.$$\nKhi $x<0$: $\\sqrt{x^2-6x+1}=-x\\sqrt{1-\\frac{6}{x}+\\frac{1}{x^2}}$, nên chia cả tử và mẫu cho $-x>0$:\n$$\\frac{6-\\frac{1}{x}}{\\sqrt{1-\\frac{6}{x}+\\frac{1}{x^2}}+1}\\to \\frac{6}{1+1}=3.$$\nĐáp số: $3$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Biết $\\displaystyle\\lim_{x\\to 1}\\frac{x^2+ax+b}{x-1}=5$ với $a,b$ là các số thực. Tính $a-b$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let res=[];for(let a=-20;a<=20;a++)for(let b=-20;b<=20;b++){const f=(x)=>(x*x+a*x+b)/(x-1);if(Math.abs(f(1+1e-7)-5)<1e-3&&Math.abs(f(1-1e-7)-5)<1e-3)res.push(a-b);}return res.length===1?res[0]:NaN;})()",
+          "explanation": "Mẫu $x-1\\to 0$ mà giới hạn là số thực nên tử phải dần tới $0$: $1+a+b=0\\Rightarrow b=-1-a$.\nKhi đó $x^2+ax+b=x^2+ax-1-a=(x-1)(x+1)+a(x-1)=(x-1)(x+1+a)$, nên\n$$\\lim_{x\\to 1}\\frac{x^2+ax+b}{x-1}=\\lim_{x\\to 1}(x+1+a)=2+a.$$\nTừ $2+a=5$ suy ra $a=3$, $b=-4$. Vậy $a-b=3-(-4)=7$.\nĐáp số: $7$."
+        },
+        {
+          "kind": "short",
+          "prompt": "Một ô tô chuyển động thẳng với quãng đường đi được sau $t$ giây là $s(t)=t^2+4t$ (mét). Vận tốc tức thời của ô tô tại thời điểm $t=3$ giây là $v=\\displaystyle\\lim_{t\\to 3}\\frac{s(t)-s(3)}{t-3}$ (m/s). Tính $v$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((((s)=>(s(3+1e-6)-s(3))/1e-6)((t)=>t*t+4*t))*1e3)/1e3",
+          "explanation": "Ta có $s(3)=9+12=21$, nên $s(t)-s(3)=t^2+4t-21=(t-3)(t+7)$.\nVới $t\\neq 3$: $\\dfrac{s(t)-s(3)}{t-3}=t+7$.\nVậy $v=\\displaystyle\\lim_{t\\to 3}(t+7)=10$ (m/s).\nĐáp số: $10$."
+        }
+      ]
+    }
+  ]
+}
