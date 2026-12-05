@@ -33,3 +33,4 @@ Ghi chú: các mục "Hoạt động thực hành trải nghiệm" không phải
 | Chương | Số đề |
 |---|---|
 | Ôn tập học kì I (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), 90 phút, 12 trắc nghiệm – 4 Đúng/Sai – 6 trả lời ngắn, 9 hình; theo đề cương HK1 THCS Nguyễn Trường Tộ (Hà Nội) 2025–2026, sinh bằng `sinh-de/on-tap-hk1.mjs` — đã tải lên ngân hàng đề (04/12/2026) |
+| Ôn tập học kì I — bộ 2, Đề 4–6 (`on-tap-hk1-02`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 12 hình; theo đề cương HK1 THCS Nguyễn Trãi (Hà Đông) 2025–2026; phiên khác soạn, phiên chính soát (sửa tên đề, nhãn O ở Đề 6 câu 16); sinh bằng `sinh-de/on-tap-hk1-02.mjs`. Đã tải lên ngân hàng đề 05/12/2026 |
