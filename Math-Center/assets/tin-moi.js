@@ -6,9 +6,10 @@
 //   ngay:   ngày đưa lên, dạng "ngày/tháng/năm"; hoặc "Sắp có" nếu chưa ra mắt
 //   link:   trang muốn mở khi bấm vào (ví dụ "phu-huynh/", "giao-vien/", "#lich-hoc")
 //   nhan:   chữ trên nút (ví dụ "Vào làm bài", "Xem")
+//   hienLuc: (không bắt buộc) giờ bắt đầu hiện tin, dạng '2026-12-09T11:00:00+07:00' — trước giờ đó tin tự ẩn
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
-  { tieuDe: 'Video mới: 4 bài Toán nâng cao 10 · 11 · 12 — tổ hợp và xác suất', moTa: 'Robot trên mặt phẳng tọa độ, cầu thang 19 bậc và bài xếp bóng vào túi (2 cách giải) — kèm bẫy hay gặp và bài tập tương tự. Video lên dần 09–10/12.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
+  { tieuDe: 'Video mới: 4 bài Toán nâng cao 10 · 11 · 12 — tổ hợp và xác suất', hienLuc: '2026-12-09T11:00:00+07:00', moTa: 'Robot trên mặt phẳng tọa độ, cầu thang 19 bậc và bài xếp bóng vào túi (2 cách giải) — kèm bẫy hay gặp và bài tập tương tự. Video lên dần 09–10/12.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí tô màu', moTa: 'Ghép 5 thẻ vào hình chữ thập: tô ô kề nhiều nhất trước, kèm cái bẫy hai ô đối diện có thể cùng số.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí vết dầu loang', moTa: 'Đi từ A đến C trên lưới 10 × 8, đổi hướng đúng 4 lần — cắt đường thành 5 đoạn là đếm gọn, kèm cái bẫy quên trường hợp đi lên trước.', ngay: '07/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Xác suất đa giác đều 24 đỉnh', moTa: 'Tổng bình phương chia hết cho 4 — nhìn đúng tính chẵn lẻ là cả bài gọn lại, kèm cái bẫy quên chọn hình vuông.', ngay: '03/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
@@ -22,3 +23,8 @@ window.TIN_MOI = [
   { tieuDe: 'Làm bài trực tuyến: trắc nghiệm, Đúng/Sai, trả lời ngắn', moTa: 'Học sinh làm bài thầy cô giao ngay trên web, bài được chấm tự động.', ngay: '23/11/2026', link: 'phu-huynh/', nhan: 'Đăng nhập' },
   { tieuDe: 'Lịch học năm 2026 – 2027 cho lớp 6 đến lớp 12', moTa: 'Áp dụng từ ngày 01/07/2026.', ngay: '22/11/2026', link: '#lich-hoc', nhan: 'Xem lịch học' },
 ];
+
+// Ẩn tin chưa tới giờ (hienLuc) — đến giờ tự hiện.
+window.TIN_MOI = window.TIN_MOI.filter(function (t) {
+  return !t || !t.hienLuc || Date.now() >= Date.parse(t.hienLuc);
+});

@@ -83,7 +83,10 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
   // ----- Các lượt đã giao -----
   const total = await classSize(cls.id);
   if (!hws?.length) { list.replaceChildren(); return; }
-  list.replaceChildren(el('h3', { text: 'Bài về nhà đã giao' }), ...hws.map((h) => {
+  const now = new Date();
+  const expired = hws.filter((h) => h.published && h.due_at && new Date(h.due_at) < now);
+  const revoked = hws.filter((h) => !h.published);
+  const row = (h) => {
     const given = h.quizzes?.length ?? 0;
     const done = (h.quizzes || []).filter((z) => z.quiz_attempts?.some((a) => a.submitted_at)).length;
     const meta = [h.chapter, h.due_at ? `Hạn: ${fmtDeadline(h.due_at)}` : null,
@@ -115,7 +118,20 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
           if (!gone?.length) { toast('Bạn không có quyền xóa lượt giao này.', 'error'); return; }
           toast('Đã xóa.'); ctx.rerender();
         } }) : null));
-  }));
+  };
+  list.replaceChildren(
+    el('div', { class: 'row' }, el('h3', { text: 'Bài về nhà đã giao' }),
+      expired.length ? el('button', { class: 'btn btn-outline btn-sm', text: `Thu hồi ${expired.length} bài đã quá hạn`, onclick: async () => {
+        if (!await askConfirm(`Thu hồi ${expired.length} bài về nhà đã quá hạn? Học sinh sẽ không thấy các bài này nữa. Bài đã làm và điểm vẫn được giữ.`)) return;
+        for (const h of expired) {
+          const { error: e7 } = await sb.rpc('homework_set_published', { p_homework: h.id, p_published: false });
+          if (e7) { toast(errMsg(e7), 'error'); break; }
+        }
+        toast('Đã thu hồi.'); ctx.rerender();
+      } }) : null),
+    ...hws.filter((h) => h.published).map(row),
+    revoked.length ? el('details', { class: 'revoked' }, el('summary', { class: 'muted small', text: `${revoked.length} bài đã thu hồi (bấm để xem)` }),
+      el('div', { class: 'list' }, revoked.map(row))) : null);
 }
 
 async function classSize(classId) {
