@@ -124,6 +124,15 @@ export function checkFiles(paths, { partial = false } = {}) {
       e.questions.forEach((q, i) => {
         const qa = (s) => at(`câu ${i + 1} (${q.kind}) › ${s}`);
         if (F.parts[q.kind] && q.points !== F.parts[q.kind].points) errors.push(qa(`points phải là ${F.parts[q.kind].points}`));
+        // Nhãn cho báo cáo tuần (phiếu điểm gửi phụ huynh): mức độ, dạng bài, kiến thức – kĩ năng, năng lực.
+        if (q.muc != null && !['NB', 'TH', 'VD', 'VDC'].includes(q.muc)) errors.push(qa('muc phải là NB | TH | VD | VDC'));
+        for (const f of ['dang', 'kien_thuc']) {
+          if (q[f] != null && (typeof q[f] !== 'string' || !q[f].trim() || q[f].length > 300)) errors.push(qa(`${f} phải là chuỗi 1–300 kí tự`));
+        }
+        if (q.nang_luc != null && !(Array.isArray(q.nang_luc) && q.nang_luc.length && q.nang_luc.every((c) => ['TD', 'MH', 'GQ', 'GT', 'CC'].includes(c)))) {
+          errors.push(qa('nang_luc phải là mảng mã TD | MH | GQ | GT | CC'));
+        }
+        if (!q.dang || !q.kien_thuc) warns.push(qa('thiếu nhãn dang / kien_thuc (dùng cho phiếu điểm tuần)'));
         if (!q.prompt?.trim()) errors.push(qa('thiếu prompt'));
         else {
           const key = q.prompt.replace(/\s+/g, ' ').trim();

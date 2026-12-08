@@ -5,7 +5,11 @@
 //
 // POST { exams: [ { slug, title, grade, topic, level, time_limit_min?, description?,
 //                   sort_order?, usage?, chapter?, lesson_no?, questions: [ { kind, prompt, options?, points, answer, explanation?,
-//                                               image_png?, explanation_image_png? } ] } ] }
+//                                               image_png?, explanation_image_png?,
+//                                               muc?, dang?, kien_thuc?, nang_luc? } ] } ], tags_only? }
+// Nhãn câu (báo cáo tuần): muc NB|TH|VD|VDC, dang, kien_thuc (chuỗi ≤ 300), nang_luc ⊂ [TD, MH, GQ, GT, CC].
+// tags_only = true: chỉ ghi nhãn theo vị trí câu cho đề đã có (kể cả đề đã có học sinh làm), không đổi gì khác;
+// các bản chép bài về nhà của đề cũng được ghi nhãn.
 // image_png / explanation_image_png: ảnh PNG mã hoá base64 (tuỳ chọn, tối đa 2 MB mỗi ảnh),
 // lưu vào kho "tdm" tại quizzes/<id đề>/... (hình câu) và quizzes/<id đề>/sol/... (hình lời giải).
 // usage: "practice" (mặc định, đề luyện tập) | "homework" (đề tương đương của một bài, dùng để
@@ -69,10 +73,21 @@ function validateExam(e: Any): string | null {
     if (q.kind === "tf" && !(Array.isArray(q.answer) && q.answer.length === 4 && q.answer.every((v: Any) => typeof v === "boolean"))) return `${at}: answer Đúng/Sai phải là 4 giá trị true/false`;
     if (q.kind === "short" && !(Array.isArray(q.answer) && q.answer.length && q.answer.every((v: Any) => typeof v === "string" && v.trim()))) return `${at}: answer trả lời ngắn phải là mảng chuỗi`;
     if (q.image_png != null && !decodePng(q.image_png)) return `${at}: image_png phải là ảnh PNG base64, tối đa 2 MB`;
+    if (q.muc != null && !["NB", "TH", "VD", "VDC"].includes(q.muc)) return `${at}: muc phải là NB | TH | VD | VDC`;
+    for (const f of ["dang", "kien_thuc"]) {
+      if (q[f] != null && (typeof q[f] !== "string" || q[f].length > 300)) return `${at}: ${f} phải là chuỗi ≤ 300 kí tự`;
+    }
+    if (q.nang_luc != null && !(Array.isArray(q.nang_luc) && q.nang_luc.every((c: Any) => NL_CODES.includes(c)))) return `${at}: nang_luc chỉ gồm ${NL_CODES.join(", ")}`;
     if (q.explanation_image_png != null && !decodePng(q.explanation_image_png)) return `${at}: explanation_image_png phải là ảnh PNG base64, tối đa 2 MB`;
   }
   return null;
 }
+
+const NL_CODES = ["TD", "MH", "GQ", "GT", "CC"];
+const tagsOf = (q: Any) => ({
+  muc: q.muc ?? null, dang: q.dang?.trim() || null, kien_thuc: q.kien_thuc?.trim() || null,
+  nang_luc: Array.isArray(q.nang_luc) && q.nang_luc.length ? [...new Set(q.nang_luc)].sort() : null,
+});
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -125,6 +140,22 @@ Deno.serve(async (req) => {
   };
 
   const results: Any[] = [];
+  if (body.tags_only === true) {
+    for (const e of body.exams) {
+      const { data: z } = await db.from("quizzes").select("id").eq("slug", e.slug).maybeSingle();
+      if (!z) { results.push({ slug: e.slug, status: "skipped", reason: "chưa có đề này" }); continue; }
+      const { data: copies } = await db.from("quizzes").select("id").eq("source_quiz_id", z.id);
+      const ids = [z.id, ...(copies ?? []).map((c: Any) => c.id)];
+      let failed: string | null = null;
+      for (const [i, q] of e.questions.entries()) {
+        const { error } = await db.from("quiz_questions").update(tagsOf(q)).in("quiz_id", ids).eq("position", i + 1);
+        if (error) { failed = `câu ${i + 1}: ${error.message}`; break; }
+      }
+      results.push(failed ? { slug: e.slug, status: "error", reason: failed }
+        : { slug: e.slug, status: "tagged", quiz_id: z.id, questions: e.questions.length, copies: ids.length - 1 });
+    }
+    return reply(200, { results });
+  }
   for (const e of body.exams) {
     const row = {
       class_id: null, title: e.title.trim(), grade: e.grade, topic: e.topic.trim(), level: e.level,
@@ -161,7 +192,7 @@ Deno.serve(async (req) => {
       } catch (err) { failed = `câu ${i + 1}: ${(err as Error).message}`; break; }
       const { data: qrow, error: qe } = await db.from("quiz_questions").insert({
         quiz_id: quizId, position: i + 1, kind: q.kind, prompt: q.prompt,
-        options: q.kind === "short" ? null : q.options, points: q.points, image_path,
+        options: q.kind === "short" ? null : q.options, points: q.points, image_path, ...tagsOf(q),
       }).select("id").single();
       if (qe || !qrow) { failed = `câu ${i + 1}: ${qe?.message}`; break; }
       const { error: ke } = await db.from("quiz_keys").insert({

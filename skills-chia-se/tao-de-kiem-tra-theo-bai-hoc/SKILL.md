@@ -60,7 +60,8 @@ Các yêu cầu dưới đây do chính thầy Đức nêu khi xây dựng skill
 
 Đọc **toàn bộ** `<SKILL>/tai-lieu/quy-tac-de-theo-bai.md` (cấu trúc, ma trận, hạn chế bấm máy, hình vẽ, định dạng JSON, `verify`) và xem đề mẫu `<SKILL>/tai-lieu/de-mau-theo-bai.json` cùng hình mẫu `<SKILL>/tai-lieu/hinh-mau/`.
 
-1. Soạn **đề gốc** (Đề 1): đủ 22 câu, ghi `muc` (NB/TH/VD), `thuc_te`, `bam_may`, `verify` cho từng câu; vẽ đủ hình SVG.
+1. Soạn **đề gốc** (Đề 1): đủ 22 câu, ghi `muc` (NB/TH/VD), `thuc_te`, `bam_may`, `verify`, `dang`, `kien_thuc`, `nang_luc` cho từng câu; vẽ đủ hình SVG.
+   **Nhãn cho phiếu điểm tuần** (bắt buộc từ 12/2026 — phiếu gửi phụ huynh phân tích câu sai theo các nhãn này): mỗi câu ghi thêm `dang` (dạng bài, vd "Tìm tham số từ giá trị tích phân"), `kien_thuc` (kiến thức – kĩ năng, vd "Tính chất của tích phân"), `nang_luc` (1–3 mã năng lực cốt lõi CT GDPT 2018: `TD` tư duy và lập luận, `MH` mô hình hoá, `GQ` giải quyết vấn đề, `GT` giao tiếp toán học, `CC` sử dụng công cụ, phương tiện). Câu thực tế thường có `MH`; câu đọc hình, đọc bảng/biểu đồ có `GT`; câu nhiều bước có `GQ`. Đề tương đương giữ nguyên nhãn của câu cùng vị trí. Xem đề mẫu.
    **Chống bấm máy là yêu cầu hàng đầu** (quy tắc mục 4): học sinh có máy Casio fx-580VN X tính được tích phân số, đạo hàm tại điểm, giải phương trình, bảng giá trị và thử từng phương án. Với mỗi câu, tự hỏi "nhập đề vào máy có ra ngay đáp án không?"; nếu có thì đổi sang tham số, hàm ẩn, đọc hình, mô hình hoá hoặc suy luận. Tối đa 3 câu NB ở Phần I được phép bấm máy ra ngay.
 2. Lưu vào `de-thi/toan-<lớp>/theo-bai/_nhap/<tên-file>-de-01.json`; hình ở `de-thi/toan-<lớp>/theo-bai/hinh/bai-<số>/de-01-cau-<mm>.svg`.
 3. Chạy bộ kiểm tra với `--partial` cho riêng file này đến khi **0 lỗi**, và tự giải lại từng câu. Đề gốc là khuôn cho 19 đề kia: sai ở đây sẽ nhân lên 20 lần.
@@ -81,7 +82,7 @@ Các yêu cầu dưới đây do chính thầy Đức nêu khi xây dựng skill
 1. Chạy song song **4 subagent** (công cụ Agent, `model: "sonnet"`), mỗi subagent một nhóm đề: 2–6, 7–11, 12–16, 17–20. Nội dung giao cho mỗi subagent:
    - toàn văn `<SKILL>/tai-lieu/quy-tac-de-theo-bai.md` và file đề gốc;
    - nhóm số đề phải làm, `slug` / `title` / `sort_order` tương ứng (ví dụ `toan12-bai12-tich-phan-07`, `Bài 12. Tích phân — Đề 7`, 7);
-   - yêu cầu: giữ đúng dạng câu, `muc`, `thuc_te`, `bam_may`, có/không hình ở từng vị trí; chỉ đổi số liệu, hệ số, hàm cùng dạng, bối cảnh cùng loại; số đẹp, không cần máy tính; mỗi câu có `verify`; vẽ lại hình theo số liệu mới tại `hinh/bai-<số>/de-<nn>-cau-<mm>.svg`;
+   - yêu cầu: giữ đúng dạng câu, `muc`, `dang`, `kien_thuc`, `nang_luc`, `thuc_te`, `bam_may`, có/không hình ở từng vị trí; chỉ đổi số liệu, hệ số, hàm cùng dạng, bối cảnh cùng loại; số đẹp, không cần máy tính; mỗi câu có `verify`; vẽ lại hình theo số liệu mới tại `hinh/bai-<số>/de-<nn>-cau-<mm>.svg`;
    - ghi vào **file riêng** `de-thi/toan-<lớp>/theo-bai/_nhap/<tên-file>-de-<a>-<b>.json`, tự chạy `node <SKILL>/scripts/check-lesson-exams.mjs --partial <file>` đến 0 lỗi;
    - **không** tải lên, không sửa file của nhóm khác, không đọc `.env`;
    - **mỗi nhóm một dải số liệu riêng** để tránh trùng câu giữa các nhóm (ví dụ nhóm 1 dùng cận/hệ số 1–3, nhóm 2 dùng 4–6, nhóm 3 dùng số âm, nhóm 4 dùng 7–9), và **đáp số khác nhau giữa các đề** (học sinh cùng lớp không chép được của nhau);
