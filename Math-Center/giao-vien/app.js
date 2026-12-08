@@ -8,7 +8,7 @@ import { renderQuizTab } from './quiz.js?v=20261212a';
 import { renderBankTab } from './bank.js?v=20261212a';
 import { renderOnlineTab } from './online-results.js?v=20261212a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
-import { renderWeeklyReportTab } from './weekly-report.js?v=20261216a';
+import { renderWeeklyReportTab, editAssessmentItems } from './weekly-report.js?v=20261217a';
 import { renderTeacherQA, teacherUnread } from '../portal/qa.js?v=20261216a';
 
 const app = $('#app');
@@ -170,7 +170,7 @@ async function renderGrades(view) {
   body);
 
   const { data: list, error } = await sb.from('assessments')
-    .select('id, title, week_start, max_score').eq('class_id', state.classId).eq('week_start', state.gradeWeek)
+    .select('id, title, week_start, max_score, items').eq('class_id', state.classId).eq('week_start', state.gradeWeek)
     .order('id');
   if (error) { body.append(el('p', { class: 'error-text', text: errMsg(error) })); return; }
 
@@ -305,7 +305,7 @@ async function renderAssessment(body, a) {
   const [{ data: students, error: e1 }, { data: results, error: e2 }, { data: testFiles }] = await Promise.all([
     sb.from('students').select('id, code, full_name').eq('class_id', state.classId).order('full_name'),
     a.id != null
-      ? sb.from('results').select('id, student_id, score, comment, result_files(id, path)').eq('assessment_id', a.id)
+      ? sb.from('results').select('id, student_id, score, comment, wrong_items, result_files(id, path)').eq('assessment_id', a.id)
       : Promise.resolve({ data: [] }),
     a.id != null
       ? sb.from('assessment_files').select('path').eq('assessment_id', a.id).order('id')
@@ -326,9 +326,14 @@ async function renderAssessment(body, a) {
         el('div', {},
           el('h2', { text: a.title }),
           el('p', { class: 'muted', text: `Điểm tối đa: ${fmtNum(a.max_score)}` })),
-        el('button', { class: 'btn btn-outline btn-sm', disabled: !paths.length,
-          text: paths.length ? `Xem đề bài (${paths.length})` : 'Chưa có file đề',
-          onclick: () => showFiles(`Đề bài — ${a.title}`, paths) }))));
+        el('div', { class: 'acts' },
+          el('button', { class: 'btn btn-outline btn-sm', disabled: !paths.length,
+            text: paths.length ? `Xem đề bài (${paths.length})` : 'Chưa có file đề',
+            onclick: () => showFiles(`Đề bài — ${a.title}`, paths) }),
+          a.id != null ? el('button', { class: 'btn btn-outline btn-sm',
+            text: a.items?.length ? `Các câu của bài (${a.items.length})` : 'Khai báo câu để tích câu sai',
+            onclick: () => editAssessmentItems(a, (items) => { a.items = items; renderShell(); }) }) : null)),
+      a.items?.length ? el('p', { class: 'muted small', text: 'Khi chấm, tích nhanh các câu em làm sai để phiếu điểm tuần phân tích dạng bài, kiến thức – kĩ năng và năng lực cần bổ sung.' }) : null));
   }
 
   const byStudent = new Map(results.map((r) => [r.student_id, r]));
@@ -383,18 +388,30 @@ function gradeCard(a, s, r, ensureId) {
   setInfo(r?.result_files?.length ?? 0);
   fileInfo.addEventListener('click', () => manageFiles('result', current.id, `Bài làm — ${s.full_name}`, renderShell));
   const btn = el('button', { class: 'btn btn-gold btn-sm', type: 'button', text: 'Lưu' });
+  // Bài đã khai báo câu: tích nhanh câu sai (để phân tích trong phiếu điểm tuần).
+  const items = Array.isArray(a.items) ? a.items : [];
+  const wrongKey = (arr) => (Array.isArray(arr) ? [...arr].sort((x, y) => x - y).join(',') : '');
+  let savedWrong = wrongKey(r?.wrong_items);
+  const wrongBoxes = items.map((x, i) => el('input', { type: 'checkbox', checked: Array.isArray(r?.wrong_items) && r.wrong_items.includes(i),
+    'aria-label': `${s.full_name} sai ${x.label || `câu ${i + 1}`}` }));
+  const wrongNow = () => wrongBoxes.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0);
 
   const card = el('div', { class: `grade-card${r?.score != null ? ' saved' : ''}` },
     el('div', { class: 'who' }, el('b', { text: s.full_name }), el('span', { class: 'muted small', text: s.code })),
     el('label', { class: 'field' }, `Điểm /${fmtNum(a.max_score)}`, score),
     el('label', { class: 'field cmt' }, 'Nhận xét', comment),
+    items.length ? el('div', { class: 'wrong-items', style: 'grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center' },
+      el('span', { class: 'small', text: 'Câu sai:' }),
+      items.map((x, i) => el('label', { class: 'check-line small' }, wrongBoxes[i], ` ${x.label || `Câu ${i + 1}`}`))) : null,
     el('div', { class: 'files' }, viewWork, files, fileInfo, btn));
 
-  const dirty = () => score.value.trim() !== saved.score || comment.value.trim() !== saved.comment.trim() || files.files.length > 0;
+  const dirty = () => score.value.trim() !== saved.score || comment.value.trim() !== saved.comment.trim() || files.files.length > 0
+    || (items.length > 0 && wrongKey(wrongNow()) !== savedWrong);
   const markDirty = () => card.classList.toggle('dirty', dirty());
   score.addEventListener('input', markDirty);
   comment.addEventListener('input', markDirty);
   files.addEventListener('change', markDirty);
+  wrongBoxes.forEach((b) => b.addEventListener('change', markDirty));
 
   // Lưu điểm + nhận xét của em này. quiet = không báo từng em (khi bấm "Lưu tất cả").
   async function save(quiet = false) {
@@ -407,7 +424,8 @@ function gradeCard(a, s, r, ensureId) {
       const aid = await ensureId();
       const text = comment.value.trim() || null;
       const { data, error } = await sb.from('results')
-        .upsert({ assessment_id: aid, student_id: s.id, score: val, comment: text },
+        .upsert({ assessment_id: aid, student_id: s.id, score: val, comment: text,
+          ...(items.length && (val != null || wrongNow().length) ? { wrong_items: wrongNow() } : {}) },
           { onConflict: 'assessment_id,student_id' })
         .select('id, result_files(id)').single();
       if (error) throw error;
@@ -416,6 +434,7 @@ function gradeCard(a, s, r, ensureId) {
       const { count } = await sb.from('result_files').select('id', { count: 'exact', head: true }).eq('result_id', data.id);
       setInfo(count ?? 0);
       saved = { score: val == null ? '' : String(val), comment: text || '' };
+      if (items.length && (val != null || wrongNow().length)) savedWrong = wrongKey(wrongNow());
       score.value = saved.score;
       card.classList.toggle('saved', val != null);
       markDirty();

@@ -30,6 +30,10 @@ Trong file này, `<SKILL>` là thư mục chứa file SKILL.md này (ví dụ `~
 2. Soạn 3 file: `de-thi/toan-<lớp>/<slug>-tb.json` (3 đề), `<slug>-kha.json` (4 đề), `<slug>-gioi.json` (3 đề). Có thể giao 3 mức độ cho 3 subagent chạy song song (mỗi subagent một file, gửi kèm toàn bộ quy tắc, dặn không tải lên).
 3. Tự giải lại từng câu như học sinh giỏi: đủ dữ kiện, đúng một phương án đúng, phương án nhiễu không vô tình đúng, từng ý Đúng/Sai chính xác, đáp số trả lời ngắn duy nhất và là một số.
 
+### Nhãn câu cho phiếu điểm tuần
+
+Mỗi câu ghi thêm `muc` (NB/TH/VD/VDC), `dang` (dạng bài), `kien_thuc` (kiến thức – kĩ năng) và `nang_luc` (1–3 mã: `TD` tư duy và lập luận, `MH` mô hình hoá, `GQ` giải quyết vấn đề, `GT` giao tiếp toán học, `CC` sử dụng công cụ, phương tiện học toán — CT GDPT 2018). Phiếu điểm tuần gửi phụ huynh dùng các nhãn này để nêu em sai dạng nào, cần bổ sung kiến thức, năng lực nào. Bộ kiểm tra cảnh báo câu thiếu `dang` / `kien_thuc`.
+
 ## Bước 3 — Kiểm tra bằng công cụ
 
 ```

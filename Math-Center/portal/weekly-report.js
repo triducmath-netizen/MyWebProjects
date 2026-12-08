@@ -16,7 +16,7 @@ export const NANG_LUC = [
 export const NL_NAME = Object.fromEntries(NANG_LUC.map(([c, n]) => [c, n]));
 export const MUC_LABEL = { NB: 'Nhận biết', TH: 'Thông hiểu', VD: 'Vận dụng', VDC: 'Vận dụng cao' };
 export const KIND_NAME = { mcq: 'Trắc nghiệm', tf: 'Đúng/Sai', short: 'Trả lời ngắn', paper: 'Bài giấy' };
-const SOURCE_NAME = { paper: 'Bài kiểm tra trên giấy', online: 'Bài trực tuyến', homework: 'Bài về nhà' };
+export const SOURCE_NAME = { paper: 'Bài kiểm tra trên giấy', online: 'Bài trực tuyến', homework: 'Bài về nhà', practice: 'Tự luyện' };
 
 // Câu chưa gắn năng lực: ước lượng theo mức độ (hoặc loại câu nếu chưa có mức độ).
 export function suggestNangLuc(q) {
@@ -60,13 +60,25 @@ export function statusText(sc) {
   if (!sc) return '—';
   return { done: `${fmtNum(sc.score)}/${fmtNum(sc.max)}`, missed: 'Không nộp', doing: 'Đang làm', todo: 'Chưa làm', pending: 'Chưa chấm' }[sc.status] || '—';
 }
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+// Bài tự luyện của một em trong tuần, mỗi lần làm một mục (giống một bài).
+export function practiceOf(report, sid) {
+  return (report.practice || []).filter((p) => p.student_id === sid)
+    .map((p) => ({ it: { key: p.key, kind: 'practice', title: p.title, topic: p.topic, avg10: p.avg10, max: p.max }, sc: p }));
+}
+// Điểm tự luyện của em (thang 10, trung bình các lần làm trong tuần) — tính như một bài.
+export function practiceAvg(report, sid) { return mean(practiceOf(report, sid).map((x) => on10(x.sc)).filter((x) => x != null)); }
+export function classPracticeAvg(report) { return mean((report.practice || []).map(on10).filter((x) => x != null)); }
+// "TB của em": các bài trong tuần + (nếu có) điểm tự luyện tính như một bài.
 export function weekAvg(report, sid) {
   const xs = report.items.map((it) => on10(scoreOf(report, it.key, sid))).filter((x) => x != null);
-  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  const p = practiceAvg(report, sid);
+  if (p != null) xs.push(p);
+  return mean(xs);
 }
-// Trung bình lớp của "TB tuần" các em có ít nhất một bài.
+// Trung bình lớp của "TB của em" các em có ít nhất một bài.
 export function classWeekAvg(report) {
-  const ids = [...new Set(report.scores.map((s) => s.student_id))];
+  const ids = [...new Set([...report.scores, ...(report.practice || [])].map((s) => s.student_id))];
   const xs = ids.map((id) => weekAvg(report, id)).filter((x) => x != null);
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
@@ -144,6 +156,7 @@ tr.avg td { background: #fbf8ef; font-weight: 700; }
 .up { color: #0b6b2f; } .down { color: #b3261e; }
 .muted { color: #555; font-size: 9.5pt; }
 .ok { color: #0b6b2f; }
+.note { margin: 2px 0 6px; padding: 6px 10px; border-left: 3px solid #C9A23F; background: #fbf8ef; }
 .need { color: #b3261e; font-weight: 600; }
 .item { page-break-inside: avoid; break-inside: avoid; }
 ul { margin: 2px 0 6px 18px; padding: 0; }
@@ -171,19 +184,23 @@ const diffCell = (mine, avg) => {
 export function classSheetHtml(report) {
   const cls = report.class?.name ?? '';
   const items = report.items;
+  const hasP = (report.practice || []).length > 0;
   const head = `<tr><th>STT</th><th>Mã HS</th><th>Họ và tên</th>${items.map((it) =>
-    `<th>${esc(it.title)}<br><span class="muted">${esc(SOURCE_NAME[it.kind])}</span></th>`).join('')}<th>TB tuần</th></tr>`;
+    `<th>${esc(it.title)}<br><span class="muted">${esc(SOURCE_NAME[it.kind])}</span></th>`).join('')}${
+    hasP ? '<th>Tự luyện<br><span class="muted">TB các lần làm</span></th>' : ''}<th>TB của em</th></tr>`;
+  const pCell = (sid) => { if (!hasP) return ''; const n = practiceOf(report, sid).length;
+    return `<td class="c">${n ? `${n2(practiceAvg(report, sid))}<br><span class="muted">${n} bài</span>` : '—'}</td>`; };
   const rows = report.students.map((s, i) => `<tr><td class="c">${i + 1}</td><td class="c">${esc(s.code)}</td><td>${esc(s.full_name)}</td>${
     items.map((it) => { const sc = scoreOf(report, it.key, s.id); const x = on10(sc);
-      return `<td class="c">${x != null ? n2(x) : esc(statusText(sc))}</td>`; }).join('')}<td class="c"><b>${n2(weekAvg(report, s.id))}</b></td></tr>`).join('');
-  const avg = `<tr class="avg"><td colspan="3">Điểm trung bình của lớp</td>${items.map((it) => `<td class="c">${n2(it.avg10)}</td>`).join('')}<td class="c">${n2(classWeekAvg(report))}</td></tr>`;
+      return `<td class="c">${x != null ? n2(x) : esc(statusText(sc))}</td>`; }).join('')}${pCell(s.id)}<td class="c"><b>${n2(weekAvg(report, s.id))}</b></td></tr>`).join('');
+  const avg = `<tr class="avg"><td colspan="3">Điểm trung bình của lớp</td>${items.map((it) => `<td class="c">${n2(it.avg10)}</td>`).join('')}${hasP ? `<td class="c">${n2(classPracticeAvg(report))}</td>` : ''}<td class="c">${n2(classWeekAvg(report))}</td></tr>`;
   const body = `<div class="page">${header('BẢNG ĐIỂM TUẦN')}
 <h1>Bảng điểm lớp ${esc(cls)}</h1><p class="week">${esc(weekTitle(report.week_start))}</p>
-${items.length ? `<table><thead>${head}</thead><tbody>${rows}${avg}</tbody></table>
-<p class="muted">Điểm quy về thang 10. Điểm trung bình không tính bài không nộp, bài chưa làm, chưa chấm.</p>`
+${items.length || hasP ? `<table><thead>${head}</thead><tbody>${rows}${avg}</tbody></table>
+<p class="muted">Điểm quy về thang 10. "TB của em" gồm các bài trong tuần và điểm tự luyện (tính như một bài). Điểm trung bình không tính bài không nộp, bài chưa làm, chưa chấm.</p>`
     : '<p>Tuần này lớp chưa có bài nào.</p>'}
 <p class="muted">Ngày in: ${dmy(new Date())}</p></div>`;
-  return doc(`Bảng điểm ${cls} — ${weekTitle(report.week_start)}`, body, { landscape: items.length > 4 });
+  return doc(`Bảng điểm ${cls} — ${weekTitle(report.week_start)}`, body, { landscape: items.length + (hasP ? 1 : 0) > 4 });
 }
 
 function itemAnalysisHtml(report, it, sc, idx) {
@@ -205,23 +222,80 @@ function itemAnalysisHtml(report, it, sc, idx) {
 <table><thead><tr><th>Câu</th><th>Loại · mức độ</th><th>Dạng bài</th><th>Kiến thức – kĩ năng</th><th>Năng lực</th><th>Điểm</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+// Các bài của em trong tuần: bài giáo viên giao (theo thứ tự) rồi các lần tự luyện.
+export function entriesOf(report, sid) {
+  return [...report.items.map((it) => ({ it, sc: scoreOf(report, it.key, sid) })), ...practiceOf(report, sid)];
+}
+
+// Tổng hợp tuần của một em (dùng cho phiếu và lời nhận xét tự soạn).
+export function weekSummary(report, sid) {
+  const entries = entriesOf(report, sid);
+  const lists = [];
+  const kt = new Map();
+  for (const { it, sc } of entries) {
+    const res = questionsOf(report, it, sc);
+    if (!res?.list) continue;
+    lists.push(res.list);
+    for (const q of res.list.filter(isWrong)) {
+      const k = q.kien_thuc || it.topic; // chỉ kiến thức thật (không lấy tên bài)
+      if (k) kt.set(k, (kt.get(k) || 0) + 1);
+    }
+  }
+  return { entries, lists, kt: [...kt].sort((a, b) => b[1] - a[1]), comps: competencies(lists) };
+}
+
+// Lời nhận xét máy soạn sẵn (giáo viên sửa / thêm lời dặn trước khi in hoặc gửi).
+export function autoComment(report, sid) {
+  const s = report.students.find((x) => x.id === sid);
+  const { entries, kt, comps, lists } = weekSummary(report, sid);
+  const given = entries.filter((e) => e.it.kind !== 'practice' && e.sc);
+  const done = given.filter((e) => e.sc?.status === 'done');
+  const missed = given.filter((e) => e.sc?.status === 'missed');
+  const nPractice = entries.length - given.length;
+  const mine = weekAvg(report, sid);
+  const cls = classWeekAvg(report);
+  const name = s ? s.full_name.trim().split(/\s+/).pop() : 'Em';
+  const out = [];
+  if (!entries.length) return `Tuần này ${name} chưa có bài làm nào được ghi nhận.`;
+  let first = `Tuần này ${name} đã làm ${done.length}/${given.length} bài giáo viên giao`;
+  if (nPractice) first += ` và tự luyện ${nPractice} bài`;
+  if (mine != null) {
+    first += `, điểm trung bình ${n2(mine)}/10`;
+    if (cls != null) {
+      const d = mine - cls;
+      first += Math.abs(d) < 0.25 ? ` (ngang trung bình lớp ${n2(cls)})` : d > 0 ? ` (cao hơn trung bình lớp ${n2(cls)})` : ` (thấp hơn trung bình lớp ${n2(cls)})`;
+    }
+  }
+  out.push(`${first}.`);
+  if (missed.length) out.push(`Em chưa nộp: ${missed.map((e) => e.it.title).join('; ')} — cần nộp bài đúng hạn.`);
+  if (kt.length) out.push(`Cần ôn lại: ${kt.slice(0, 3).map(([k]) => k).join('; ')}.`);
+  const weak = comps.filter((c) => c.level === 'Cần bổ sung');
+  const good = comps.filter((c) => c.level === 'Tốt');
+  if (weak.length) out.push(`Năng lực cần bổ sung: ${weak.map((c) => c.name.toLowerCase()).join('; ')}.`);
+  else if (lists.length && good.length) out.push(`Em làm tốt về ${good.map((c) => c.name.toLowerCase()).join('; ')}.`);
+  if (mine != null && mine >= 8 && !missed.length) out.push('Em giữ vững phong độ nhé!');
+  return out.join(' ');
+}
+// Lời nhận xét tuần: giáo viên đã lưu thì dùng, chưa có thì máy soạn.
+export function savedReport(report, sid) { return (report.reports || []).find((r) => r.student_id === sid) || null; }
+export function weekComment(report, sid) { return savedReport(report, sid)?.comment ?? autoComment(report, sid); }
+
 // Phần thân phiếu của một em (một trang).
 function studentPage(report, sid) {
   const s = report.students.find((x) => x.id === sid);
   if (!s) return '';
-  const items = report.items;
+  const entries = entriesOf(report, sid);
   const mine = weekAvg(report, sid);
   const clsAvg = classWeekAvg(report);
-  const rows = items.map((it, i) => {
-    const sc = scoreOf(report, it.key, sid);
+  const rows = entries.map(({ it, sc }, i) => {
     const x = on10(sc);
     return `<tr><td class="c">${i + 1}</td><td>${esc(it.title)}<br><span class="muted">${esc(SOURCE_NAME[it.kind])}</span></td><td class="c">${esc(statusText(sc))}</td>
 <td class="c"><b>${n2(x)}</b></td><td class="c">${n2(it.avg10)}</td>${diffCell(x, it.avg10)}</tr>`;
   }).join('');
   const lists = [];
   const kt = new Map(); // kiến thức – kĩ năng → { n câu sai, dạng }
-  items.forEach((it) => {
-    const res = questionsOf(report, it, scoreOf(report, it.key, sid));
+  entries.forEach(({ it, sc }) => {
+    const res = questionsOf(report, it, sc);
     if (!res?.list) return;
     lists.push(res.list);
     for (const q of res.list.filter(isWrong)) {
@@ -233,21 +307,25 @@ function studentPage(report, sid) {
   });
   const comps = competencies(lists);
   const anyEst = comps.some((c) => c.est);
-  const comments = items.map((it) => ({ it, sc: scoreOf(report, it.key, sid) })).filter((x) => x.sc?.comment);
+  const comments = entries.filter((x) => x.sc?.comment);
+  const note = weekComment(report, sid);
   return `<div class="page">${header('PHIẾU BÁO ĐIỂM TUẦN')}
 <h1>Phiếu báo điểm và nhận xét học tập</h1><p class="week">${esc(weekTitle(report.week_start))}</p>
 <div class="info"><span>Họ và tên: <b>${esc(s.full_name)}</b></span><span>Mã HS: <b>${esc(s.code)}</b></span><span>Lớp: <b>${esc(report.class?.name ?? '')}</b></span></div>
 <h2>1. Điểm các bài trong tuần</h2>
-${items.length ? `<table><thead><tr><th>STT</th><th>Bài</th><th>Điểm của em</th><th>Thang 10</th><th>TB lớp (thang 10)</th><th>So với TB lớp</th></tr></thead>
-<tbody>${rows}<tr class="avg"><td colspan="3">Điểm trung bình tuần</td><td class="c">${n2(mine)}</td><td class="c">${n2(clsAvg)}</td>${diffCell(mine, clsAvg)}</tr></tbody></table>`
+${entries.length ? `<table><thead><tr><th>STT</th><th>Bài</th><th>Điểm của em</th><th>Thang 10</th><th>TB lớp (thang 10)</th><th>So với TB lớp</th></tr></thead>
+<tbody>${rows}<tr class="avg"><td colspan="3">Điểm trung bình của em</td><td class="c">${n2(mine)}</td><td class="c">${n2(clsAvg)}</td>${diffCell(mine, clsAvg)}</tr></tbody></table>
+<p class="muted">Điểm trung bình chỉ tính các bài đã làm và đã chấm (không tính bài chưa làm, không nộp, chưa chấm); điểm tự luyện tính như một bài.</p>`
     : '<p>Tuần này lớp chưa có bài nào.</p>'}
-${comments.length ? `<h2>Nhận xét của giáo viên</h2><ul>${comments.map(({ it, sc }) => `<li><b>${esc(it.title)}:</b> ${esc(sc.comment)}</li>`).join('')}</ul>` : ''}
+<h2>Nhận xét của giáo viên</h2>
+${note ? `<p class="note">${esc(note).replace(/\n/g, '<br>')}</p>` : ''}
+${comments.length ? `<ul>${comments.map(({ it, sc }) => `<li><b>${esc(it.title)}:</b> ${esc(sc.comment)}</li>`).join('')}</ul>` : ''}
 <h2>2. Phân tích từng bài làm</h2>
-${items.length ? items.map((it, i) => itemAnalysisHtml(report, it, scoreOf(report, it.key, sid), i + 1)).join('') : '<p class="muted">—</p>'}
-<h2>3. Kiến thức – kĩ năng cần bổ sung</h2>
+${entries.length ? entries.map(({ it, sc }, i) => itemAnalysisHtml(report, it, sc, i + 1)).join('') : '<p class="muted">—</p>'}
+<h2>3. Tổng hợp tuần: kiến thức – kĩ năng cần bổ sung</h2>
 ${kt.size ? `<ul>${[...kt].sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<li><b>${esc(k)}</b> — ${v.n} câu sai${v.dang.size ? ` (dạng: ${esc([...v.dang].join('; '))})` : ''}</li>`).join('')}</ul>`
     : `<p>${lists.length ? 'Không có câu sai trong các bài đã phân tích.' : 'Chưa có dữ liệu phân tích từng câu trong tuần.'}</p>`}
-<h2>4. Năng lực cốt lõi môn Toán</h2>
+<h2>4. Tổng hợp tuần: năng lực cốt lõi môn Toán</h2>
 ${lists.length ? `<table><thead><tr><th>Năng lực</th><th>Tỉ lệ điểm đạt</th><th>Đánh giá</th><th>Gợi ý luyện tập</th></tr></thead><tbody>${
   comps.map((c) => `<tr><td>${esc(c.name)}${c.est ? ' *' : ''}</td><td class="c">${c.rate == null ? '—' : `${Math.round(c.rate * 100)}%`}</td>
 <td class="c ${c.level === 'Cần bổ sung' ? 'need' : c.level === 'Tốt' ? 'ok' : ''}">${esc(c.level)}</td><td>${c.level === 'Cần bổ sung' || c.level === 'Đạt' ? esc(c.tip) : ''}</td></tr>`).join('')}</tbody></table>

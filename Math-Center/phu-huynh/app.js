@@ -6,7 +6,7 @@ import {
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
-import { weekSelect, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261216a';
+import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
 import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
 
 const app = $('#app');
@@ -14,7 +14,7 @@ const app = $('#app');
 let currentTab = location.hash === '#video' ? 'video' : 'weekly';
 const videoCache = new Map(); // khối lớp → { videos, seen, fresh } (tải 1 lần mỗi lần mở trang)
 let videoNewsHidden = false;
-let reportWeek = toISODate(mondayOf()); // tuần đang xem ở "Phiếu điểm tuần"
+let reportWeek = null; // tuần đang xem ở "Phiếu điểm tuần" (mặc định: tuần gửi gần nhất)
 const top = $('#top-actions');
 
 if (!configured) {
@@ -431,13 +431,25 @@ async function renderWeeklySummary(box, s) {
 
 // ---------- Phiếu điểm tuần ----------
 // Phiếu giáo viên gửi phụ huynh: điểm từng bài so với trung bình lớp, câu sai, kiến thức và năng lực cần bổ sung.
+// Chỉ hiện các tuần giáo viên đã bấm "Gửi phụ huynh".
 async function renderWeekReport(box, s) {
+  box.replaceChildren(el('p', { class: 'muted', text: 'Đang tải…' }));
+  const { data: weeks, error: e1 } = await sb.rpc('student_sent_weeks', { p_student: s.id });
+  if (e1) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(e1) })); return; }
+  const list = (weeks || []).map((w) => (typeof w === 'string' ? w : w.student_sent_weeks));
+  if (!list.length) {
+    box.replaceChildren(el('div', { class: 'panel empty' }, el('h2', { text: 'Chưa có phiếu điểm tuần' }),
+      el('p', { class: 'muted', text: 'Khi thầy cô gửi phiếu điểm tuần (điểm từng bài, nhận xét, kiến thức và năng lực cần bổ sung), phiếu sẽ hiện ở đây.' })));
+    return;
+  }
+  if (!list.includes(reportWeek)) reportWeek = list[0];
   const out = el('div', { class: 'section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
   box.replaceChildren(el('div', { class: 'row' },
-    el('label', { class: 'field' }, 'Tuần', weekSelect(reportWeek, (v) => { reportWeek = v; renderWeekReport(box, s); }))), out);
+    el('label', { class: 'field' }, 'Tuần', el('select', { onchange: (e) => { reportWeek = e.target.value; renderWeekReport(box, s); } },
+      list.map((w) => el('option', { value: w, selected: w === reportWeek, text: weekTitle(w) }))))), out);
   const { data, error } = await sb.rpc('student_week_report', { p_student: s.id, p_week: reportWeek });
   if (error) { out.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  if (!data.class) { out.replaceChildren(el('p', { class: 'muted', text: 'Em chưa được xếp lớp nên chưa có phiếu điểm tuần.' })); return; }
+  if (data.not_sent || !data.class) { out.replaceChildren(el('p', { class: 'muted', text: 'Thầy cô chưa gửi phiếu điểm tuần này.' })); return; }
   const html = studentSheetsHtml(data, [s.id]);
   out.replaceChildren(
     el('div', { class: 'row' }, el('button', { class: 'btn btn-gold btn-sm', text: 'In / lưu PDF', onclick: () => printHtml(html) })),

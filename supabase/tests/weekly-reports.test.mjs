@@ -77,6 +77,16 @@ await db.exec(`
   insert into public.homework (class_id, grade, lesson, title, due_at) values (1, 12, 'Bài 12. Tích phân', 'Về nhà Bài 12', '2026-12-12 21:00+07');
   select public.homework_copy_quiz(1, 3, 1);
 `);
+// Bài tự luyện (đề luyện tập ngân hàng) em A và em B nộp trong tuần.
+await db.exec(`
+  insert into public.quizzes (class_id, title, grade, topic, level, slug, published)
+   values (null, 'Luyện đề Tích phân', 12, 'Tích phân', 'tb', 'lt-1', true);
+  insert into public.quiz_questions (quiz_id, position, kind, prompt, options, points, muc) values (5, 1, 'short', 'y', null, 2, 'NB');
+  insert into public.quiz_keys (question_id, answer) values (7, '["1"]');
+  insert into public.quiz_attempts (quiz_id, student_id, submitted_at, answers, score, max_score, detail) values
+   (5, 1, '2026-12-09 20:00+07', '{"7":"1"}', 2, 2, '{"7":2}'),
+   (5, 2, '2026-12-13 23:30+07', '{"7":"2"}', 0, 2, '{"7":0}');
+`);
 const hwQuiz = (await db.query(`select id from public.quizzes where homework_id = 1`)).rows[0].id;
 const hwQ = (await db.query(`select id from public.quiz_questions where quiz_id = $1`, [hwQuiz])).rows[0].id;
 await db.query(`insert into public.quiz_attempts (quiz_id, student_id, submitted_at, answers, score, max_score, detail)
@@ -127,15 +137,42 @@ await expect('Bài giấy: câu sai đã đánh dấu và khai báo câu có tro
   (r) => JSON.stringify(r.scores.find((s) => s.key === 'a1' && s.student_id === 1).wrong_items) === '[1]'
     && r.items.find((i) => i.key === 'a1').items.length === 2);
 
+await expect('Tự luyện: 2 lần làm trong tuần (cả 23:30 Chủ nhật giờ VN), TB lớp cùng đề = 5', async () => rep,
+  (r) => r.practice.length === 2 && r.practice.every((p) => Number(p.avg10) === 5) && !r.scores.some((x) => x.key.startsWith('p')));
+await expect('Tự luyện có phân tích câu', async () => rep, (r) => String(r.practice[0].attempt_id) in r.analysis);
+
 await expect('GV lớp khác KHÔNG xem được lớp này', () => as('t2', `select public.class_week_report(1, '2026-12-09')`), errRes);
 await expect('Phụ huynh KHÔNG xem bảng điểm cả lớp', () => as('p', `select public.class_week_report(1, '2026-12-09')`), errRes);
 await expect('Khách chưa đăng nhập KHÔNG gọi được', () => as(null, `select public.student_week_report(1, '2026-12-09')`), errRes);
+
+await expect('Phụ huynh CHƯA thấy phiếu khi GV chưa gửi',
+  () => as('p', `select public.student_week_report(1, '2026-12-09')`),
+  ok((x) => x.not_sent === true && x.items.length === 0 && x.scores.length === 0));
+await expect('Học sinh CHƯA thấy phiếu khi GV chưa gửi',
+  () => as('s1', `select public.student_week_report(1, '2026-12-09')`), ok((x) => x.not_sent === true));
+await expect('GV lớp khác KHÔNG lưu/gửi được',
+  () => as('t2', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":1,"comment":"x"}]', true)`), errRes);
+await expect('GV KHÔNG gửi cho em lớp khác',
+  () => as('t1', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":3,"comment":"x"}]', true)`), errRes);
+await expect('Phụ huynh KHÔNG tự gửi được',
+  () => as('p', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":1}]', true)`), errRes);
+await expect('Phụ huynh KHÔNG đọc thẳng bảng nhận xét', () => as('p', `select * from public.weekly_reports`), errRes);
+await expect('GV lưu nhận xét (chưa gửi)',
+  () => as('t1', `select public.save_week_reports(1, '2026-12-10', '[{"student_id":1,"comment":"Em cần ôn tích phân."}]')`), ok((n) => n === 1));
+await expect('Lưu nhận xét chưa gửi → phụ huynh vẫn chưa thấy',
+  () => as('p', `select public.student_week_report(1, '2026-12-09')`), ok((x) => x.not_sent === true));
+await expect('GV gửi phụ huynh cả lớp (giữ nhận xét đã lưu)',
+  () => as('t1', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":1},{"student_id":2,"comment":"Cố gắng nộp bài đúng hạn."}]', true)`), ok((n) => n === 2));
+await expect('Tuần đã gửi hiện trong danh sách tuần của phụ huynh',
+  () => as('p', `select public.student_sent_weeks(1)`), (r, e) => !e && r.rows.length === 1);
 
 let mine;
 await expect('Phụ huynh xem phiếu của con: chỉ điểm của con + TB lớp',
   () => as('p', `select public.student_week_report(1, '2026-12-09')`),
   ok((x) => { mine = x; return x.students.length === 1 && x.scores.every((s) => s.student_id === 1)
-    && Number(x.items.find((i) => i.key === 'a1').avg10) === 7 && x.full === false; }));
+    && Number(x.items.find((i) => i.key === 'a1').avg10) === 7 && x.full === false
+    && x.reports[0].comment === 'Em cần ôn tích phân.' && !!x.reports[0].sent_at
+    && x.practice.length === 1 && x.practice[0].student_id === 1; }));
 await expect('Phụ huynh chưa thấy phân tích bài "hiện đáp án sau hạn"; thấy bài hiện đáp án ngay', async () => mine,
   (r) => {
     const late = r.scores.find((s) => s.key === 'q2');
@@ -146,6 +183,10 @@ await expect('GV thấy cả phân tích bài "hiện đáp án sau hạn"', asy
   (r) => String(r.scores.find((s) => s.key === 'q2' && s.student_id === 1).attempt_id) in r.analysis);
 await expect('Học sinh tự xem phiếu của mình', () => as('s1', `select public.student_week_report(1, '2026-12-09')`),
   ok((x) => x.students[0].code === 'HS1'));
+await expect('GV thu hồi phiếu → phụ huynh không thấy nữa',
+  async () => { await as('t1', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":1}]', false)`);
+    return as('p', `select public.student_week_report(1, '2026-12-09')`); }, ok((x) => x.not_sent === true));
+await as('t1', `select public.save_week_reports(1, '2026-12-07', '[{"student_id":1}]', true)`);
 await expect('Phụ huynh KHÔNG xem phiếu của em khác', () => as('p', `select public.student_week_report(2, '2026-12-09')`), errRes);
 await expect('Học sinh KHÔNG xem phiếu của bạn', () => as('s2', `select public.student_week_report(1, '2026-12-09')`), errRes);
 await expect('Không ai gọi thẳng hàm nội bộ', () => as('t1', `select public.week_report_internal(1, '2026-12-09', null, true)`), errRes);

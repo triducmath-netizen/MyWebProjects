@@ -2,13 +2,15 @@
 //   * bảng điểm cả lớp (in / lưu PDF), phiếu điểm từng em hoặc cả lớp (mỗi em một trang);
 //   * phân tích từng bài: câu sai, dạng, kiến thức – kĩ năng, 5 năng lực cốt lõi;
 //   * công cụ cho phân tích: khai báo các câu của bài giấy + đánh dấu câu sai từng em,
-//     gắn nhãn câu hỏi bài trực tuyến, đánh dấu câu sai bài trực tuyến chấm tay.
+//     gắn nhãn câu hỏi bài trực tuyến, đánh dấu câu sai bài trực tuyến chấm tay;
+//   * lời nhận xét tuần (máy soạn sẵn, giáo viên sửa) và "Gửi phụ huynh" — phụ huynh chỉ thấy phiếu đã gửi.
 import { sb, el, errMsg, toast, openDialog, fmtNum, mondayOf, toISODate } from '../portal/common.js?v=20261212a';
 import { rich, KIND_LABEL } from '../portal/quiz-common.js?v=20261212a';
 import {
   NANG_LUC, MUC_LABEL, suggestNangLuc, weekSelect, weekTitle, scoreOf, statusText, on10, weekAvg, classWeekAvg,
   classSheetHtml, studentSheetsHtml, printHtml, previewFrame, questionsOf,
-} from '../portal/weekly-report.js?v=20261216a';
+  practiceOf, practiceAvg, classPracticeAvg, autoComment, savedReport, weekComment,
+} from '../portal/weekly-report.js?v=20261217a';
 
 const SOURCE = { paper: 'Bài giấy', online: 'Trực tuyến', homework: 'Bài về nhà' };
 const n2 = (x) => (x == null ? '—' : fmtNum(Math.round(x * 100) / 100));
@@ -22,7 +24,7 @@ export async function renderWeeklyReportTab(view, { state, classSelect }) {
   const out = el('div', { class: 'section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
   view.append(el('div', { class: 'panel' },
     el('h2', { text: 'Báo cáo tuần' }),
-    el('p', { class: 'muted small', text: 'Bảng điểm tuần của lớp và phiếu điểm từng em (so với điểm trung bình lớp), kèm phân tích câu sai theo dạng bài, kiến thức – kĩ năng và 5 năng lực cốt lõi môn Toán. Bấm "In" rồi chọn "Lưu thành PDF" để gửi Zalo. Phụ huynh cũng xem được phiếu của con ở mục "Phiếu điểm tuần".' }),
+    el('p', { class: 'muted small', text: 'Bảng điểm tuần của lớp và phiếu điểm từng em (so với điểm trung bình lớp), kèm phân tích câu sai theo dạng bài, kiến thức – kĩ năng và 5 năng lực cốt lõi môn Toán. Bấm "In" rồi chọn "Lưu thành PDF" để gửi Zalo. Bấm "Gửi phụ huynh" thì phụ huynh mới xem được phiếu của con ở mục "Phiếu điểm tuần".' }),
     el('div', { class: 'row' },
       classSelect(() => load()),
       el('label', { class: 'field' }, 'Tuần', weekSelect(state.reportWeek, (v) => { state.reportWeek = v; load(); })))),
@@ -44,37 +46,57 @@ export async function renderWeeklyReportTab(view, { state, classSelect }) {
     const items = report.items;
     const students = report.students;
     const allIds = students.map((s) => s.id);
+    const hasP = (report.practice || []).length > 0;
+    const nSent = students.filter((s) => savedReport(report, s.id)?.sent_at).length;
     out.replaceChildren(...[
       el('h3', { text: `${report.class?.name ?? ''} · ${weekTitle(report.week_start)}` }),
       el('div', { class: 'row' },
         el('button', { class: 'btn btn-gold', text: 'In bảng điểm lớp', disabled: !items.length || !students.length,
           onclick: () => printHtml(classSheetHtml(report)) }),
         el('button', { class: 'btn btn-outline', text: `In phiếu cả lớp (${students.length} em, mỗi em 1 trang)`, disabled: !students.length,
-          onclick: () => printHtml(studentSheetsHtml(report, allIds)) })),
-      !items.length ? el('p', { class: 'muted section-gap', text: 'Tuần này lớp chưa có bài nào (bài kiểm tra giấy theo tuần đã chọn; bài trực tuyến, bài về nhà theo hạn nộp).' }) : null,
+          onclick: () => printHtml(studentSheetsHtml(report, allIds)) }),
+        el('button', { class: 'btn btn-navy', text: nSent === students.length && nSent ? `Đã gửi phụ huynh cả lớp — gửi lại` : `Gửi phụ huynh cả lớp (${nSent}/${students.length} đã gửi)`,
+          disabled: !students.length, onclick: (e) => sendAll(e.currentTarget) })),
+      !items.length && !hasP ? el('p', { class: 'muted section-gap', text: 'Tuần này lớp chưa có bài nào (bài kiểm tra giấy theo tuần đã chọn; bài trực tuyến, bài về nhà theo hạn nộp; bài tự luyện theo ngày nộp).' }) : null,
       !students.length ? el('p', { class: 'muted', text: 'Lớp chưa có học sinh.' }) : el('div', { class: 'table-wrap section-gap' }, el('table', { class: 'results-table' },
         el('thead', {}, el('tr', {}, el('th', { text: 'STT' }), el('th', { text: 'Mã HS' }), el('th', { text: 'Họ và tên' }),
           items.map((it) => el('th', {}, el('div', { text: it.title }), el('div', { class: 'small', style: 'opacity:.75;font-weight:400', text: `${SOURCE[it.kind]} · thang 10` }))),
-          el('th', { text: 'TB tuần' }), el('th', { text: '' }))),
+          hasP ? el('th', {}, el('div', { text: 'Tự luyện' }), el('div', { class: 'small', style: 'opacity:.75;font-weight:400', text: 'TB các lần làm' })) : null,
+          el('th', { text: 'TB của em' }), el('th', { text: 'Phụ huynh' }), el('th', { text: '' }))),
         el('tbody', {},
           students.map((s, i) => el('tr', {},
             el('td', { text: String(i + 1) }), el('td', { text: s.code }), el('td', {}, el('b', { text: s.full_name })),
             items.map((it) => { const sc = scoreOf(report, it.key, s.id); const x = on10(sc);
               return el('td', { text: x != null ? n2(x) : statusText(sc) }); }),
+            hasP ? el('td', { text: practiceOf(report, s.id).length ? `${n2(practiceAvg(report, s.id))} (${practiceOf(report, s.id).length} bài)` : '—' }) : null,
             el('td', {}, el('b', { text: n2(weekAvg(report, s.id)) })),
+            el('td', {}, savedReport(report, s.id)?.sent_at ? el('span', { class: 'badge', text: 'Đã gửi' }) : el('span', { class: 'muted small', text: 'Chưa gửi' })),
             el('td', {}, el('button', { class: 'btn btn-outline btn-sm', text: 'Phiếu & phân tích', onclick: () => studentDialog(s) })))),
           el('tr', {}, el('td', { colspan: '3' }, el('b', { text: 'Điểm trung bình của lớp' })),
             items.map((it) => el('td', {}, el('b', { text: n2(it.avg10) }), el('div', { class: 'muted small', text: `${it.n_done} bài` }))),
-            el('td', {}, el('b', { text: n2(classWeekAvg(report)) })), el('td', {}))))),
+            hasP ? el('td', {}, el('b', { text: n2(classPracticeAvg(report)) }), el('div', { class: 'muted small', text: `${report.practice.length} bài` })) : null,
+            el('td', {}, el('b', { text: n2(classWeekAvg(report)) })), el('td', {}), el('td', {}))))),
       items.length ? el('h3', { class: 'section-gap', text: 'Chuẩn bị dữ liệu phân tích câu sai' }) : null,
       items.length ? el('p', { class: 'muted small', text: 'Bài giấy: khai báo các câu (mức độ, dạng, kiến thức, năng lực) rồi đánh dấu câu sai của từng em trong "Phiếu & phân tích". Bài trực tuyến: máy tự biết câu sai; gắn nhãn câu hỏi để phân tích đúng dạng, kiến thức và năng lực (câu chưa gắn nhãn thì năng lực được ước lượng theo mức độ).' }) : null,
       items.length ? el('div', { class: 'list' }, items.map((it) => el('div', { class: 'row', style: 'align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e5e7eb' },
         el('span', { class: 'badge', style: 'flex:none', text: SOURCE[it.kind] }), el('b', { text: it.title }),
         el('span', { class: 'muted small', text: `TB lớp ${n2(it.avg10)} · ${it.n_done} bài đã chấm` }),
-        it.kind === 'paper' ? el('button', { class: 'btn btn-outline btn-sm', text: `Khai báo câu (${it.items?.length ?? 0})`, onclick: () => itemsDialog(it) }) : null,
+        it.kind === 'paper' ? el('button', { class: 'btn btn-outline btn-sm', text: `Khai báo câu (${it.items?.length ?? 0})`, onclick: () => editAssessmentItems({ id: it.ref, title: it.title, items: it.items }, load) }) : null,
         it.kind === 'online' ? el('button', { class: 'btn btn-outline btn-sm', text: 'Gắn nhãn câu hỏi', onclick: () => tagDialog(it.ref, it.topic) }) : null,
         it.kind === 'homework' ? el('span', { class: 'muted small', text: 'Mỗi em một đề: gắn nhãn trong "Phiếu & phân tích" của em (nhãn ghi vào đề gốc, em khác cùng đề dùng chung).' }) : null))) : null,
     ].filter(Boolean));
+  }
+
+  // Gửi phụ huynh cả lớp: em nào chưa có nhận xét đã lưu thì dùng lời máy soạn.
+  async function sendAll(btn) {
+    btn.disabled = true;
+    const items = report.students.map((s) => (savedReport(report, s.id)?.comment != null
+      ? { student_id: s.id } : { student_id: s.id, comment: autoComment(report, s.id) }));
+    const { error } = await sb.rpc('save_week_reports', { p_class: state.classId, p_week: report.week_start, p_items: items, p_send: true });
+    btn.disabled = false;
+    if (error) { toast(errMsg(error), 'error'); return; }
+    toast(`Đã gửi phiếu tuần cho phụ huynh ${items.length} em. Phụ huynh xem ở mục "Phiếu điểm tuần".`);
+    load();
   }
 
   // ---------- Phiếu của một em ----------
@@ -95,9 +117,35 @@ export async function renderWeeklyReportTab(view, { state, classSelect }) {
           sc.mode === 'manual' ? el('button', { class: 'btn btn-outline btn-sm', text: 'Đánh dấu câu sai (bài chấm tay)', onclick: () => manualWrongDialog(it, sc) }) : null,
           el('button', { class: 'btn btn-outline btn-sm', text: 'Gắn nhãn câu hỏi', onclick: () => tagDialog(sc.quiz_id, it.topic) }));
       }).filter(Boolean);
+      for (const { it, sc } of practiceOf(report, s.id)) {
+        tools.push(el('div', { class: 'row', style: 'align-items:center;gap:8px' }, el('b', { text: `Tự luyện: ${it.title}` }),
+          el('button', { class: 'btn btn-outline btn-sm', text: 'Gắn nhãn câu hỏi', onclick: () => tagDialog(sc.quiz_id, it.topic) })));
+      }
+      const saved = savedReport(report, s.id);
+      const ta = el('textarea', { rows: 4, style: 'width:100%', 'aria-label': 'Nhận xét tuần' });
+      ta.value = weekComment(report, s.id);
+      const save = async (send, btn) => {
+        btn.disabled = true;
+        const { error } = await sb.rpc('save_week_reports', { p_class: state.classId, p_week: report.week_start,
+          p_items: [{ student_id: s.id, comment: ta.value }], p_send: send });
+        btn.disabled = false;
+        if (error) { toast(errMsg(error), 'error'); return; }
+        toast(send === true ? `Đã gửi phiếu cho phụ huynh em ${s.full_name}.` : send === false ? 'Đã thu hồi phiếu.' : 'Đã lưu nhận xét.');
+        load();
+      };
       body.replaceChildren(...[
         el('div', { class: 'row' },
           el('button', { class: 'btn btn-gold', text: 'In phiếu của em', onclick: () => printHtml(studentSheetsHtml(report, [s.id])) })),
+        el('div', { class: 'section-gap' },
+          el('b', { text: 'Nhận xét tuần ' }),
+          el('span', { class: 'muted small', text: saved?.comment != null ? '(đã lưu)' : '(máy soạn sẵn — thầy sửa hoặc thêm lời dặn rồi bấm Lưu)' }),
+          ta,
+          el('div', { class: 'row' },
+            el('button', { class: 'btn btn-outline btn-sm', text: 'Lưu nhận xét', onclick: (e) => save(null, e.currentTarget) }),
+            el('button', { class: 'btn btn-navy btn-sm', text: saved?.sent_at ? 'Lưu & gửi lại phụ huynh' : 'Lưu & gửi phụ huynh', onclick: (e) => save(true, e.currentTarget) }),
+            saved?.sent_at ? el('button', { class: 'btn btn-outline btn-sm', text: 'Thu hồi', onclick: (e) => save(false, e.currentTarget) }) : null,
+            el('button', { class: 'btn btn-outline btn-sm', text: 'Soạn lại tự động', onclick: () => { ta.value = autoComment(report, s.id); } }),
+            el('span', { class: 'muted small', text: saved?.sent_at ? `Đã gửi phụ huynh lúc ${new Date(saved.sent_at).toLocaleString('vi-VN')}` : 'Chưa gửi phụ huynh' }))),
         tools.length ? el('details', { class: 'section-gap', open: true }, el('summary', { text: 'Dữ liệu phân tích (đánh dấu câu sai, gắn nhãn)' }), ...tools) : null,
         el('div', { class: 'section-gap' }, previewFrame(studentSheetsHtml(report, [s.id]))),
       ].filter(Boolean));
@@ -145,40 +193,6 @@ export async function renderWeeklyReportTab(view, { state, classSelect }) {
     });
   }
 
-  // ---------- Khai báo câu của bài giấy ----------
-  function itemsDialog(it) {
-    const rows = [];
-    const list = el('div', { class: 'list' });
-    const addRow = (x = {}) => {
-      const r = tagFields(x, { label: x.label || `Câu ${rows.length + 1}`, points: x.points });
-      rows.push(r);
-      list.append(r.node);
-    };
-    (it.items?.length ? it.items : []).forEach(addRow);
-    const nInput = el('input', { type: 'number', min: '1', max: '100', value: '10', style: 'width:80px' });
-    const save = el('button', { class: 'btn btn-gold', text: 'Lưu' });
-    const dlg = openDialog(`Khai báo câu — ${it.title}`, el('div', { class: 'form-grid' },
-      el('p', { class: 'muted small', text: 'Ghi các câu (hoặc ý) của bài kiểm tra trên giấy. Điểm tối đa từng câu để trống = các câu tính ngang nhau. Năng lực đã đánh dấu sẵn theo mức độ — thầy sửa lại nếu cần. Đổi thứ tự / số câu sau khi đã đánh dấu câu sai thì cần đánh dấu lại.' }),
-      el('div', { class: 'row', style: 'align-items:end' },
-        el('label', { class: 'field' }, 'Số câu', nInput),
-        el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: 'Tạo đủ số câu', onclick: () => {
-          const n = Math.min(100, Math.max(1, Number(nInput.value) || 0));
-          while (rows.length < n) addRow();
-          while (rows.length > n) rows.pop().node.remove();
-        } }),
-        el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: '+ Thêm câu', onclick: () => addRow() })),
-      list,
-      el('div', { class: 'row' }, save)), { wide: true });
-    save.addEventListener('click', async () => {
-      const items = rows.map((r) => r.value());
-      save.disabled = true;
-      const { error } = await sb.from('assessments').update({ items: items.length ? items : null }).eq('id', it.ref);
-      save.disabled = false;
-      if (error) { toast(errMsg(error), 'error'); return; }
-      toast(`Đã lưu ${items.length} câu.`); dlg.close(); load();
-    });
-  }
-
   // ---------- Gắn nhãn câu hỏi trực tuyến ----------
   async function tagDialog(quizId, topic) {
     const { data: z } = await sb.from('quizzes').select('id, title, topic, source_quiz_id').eq('id', quizId).single();
@@ -212,6 +226,41 @@ export async function renderWeeklyReportTab(view, { state, classSelect }) {
 
   load();
 }
+
+// ---------- Khai báo câu của bài giấy (dùng cả ở tab Nhập kết quả) ----------
+export function editAssessmentItems(it, onSaved) {
+  const rows = [];
+  const list = el('div', { class: 'list' });
+  const addRow = (x = {}) => {
+    const r = tagFields(x, { label: x.label || `Câu ${rows.length + 1}`, points: x.points });
+    rows.push(r);
+    list.append(r.node);
+  };
+  (it.items?.length ? it.items : []).forEach(addRow);
+  const nInput = el('input', { type: 'number', min: '1', max: '100', value: '10', style: 'width:80px' });
+  const save = el('button', { class: 'btn btn-gold', text: 'Lưu' });
+  const dlg = openDialog(`Khai báo câu — ${it.title}`, el('div', { class: 'form-grid' },
+    el('p', { class: 'muted small', text: 'Ghi các câu (hoặc ý) của bài kiểm tra trên giấy. Điểm tối đa từng câu để trống = các câu tính ngang nhau. Năng lực đã đánh dấu sẵn theo mức độ — thầy sửa lại nếu cần. Đổi thứ tự / số câu sau khi đã đánh dấu câu sai thì cần đánh dấu lại.' }),
+    el('div', { class: 'row', style: 'align-items:end' },
+      el('label', { class: 'field' }, 'Số câu', nInput),
+      el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: 'Tạo đủ số câu', onclick: () => {
+        const n = Math.min(100, Math.max(1, Number(nInput.value) || 0));
+        while (rows.length < n) addRow();
+        while (rows.length > n) rows.pop().node.remove();
+      } }),
+      el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: '+ Thêm câu', onclick: () => addRow() })),
+    list,
+    el('div', { class: 'row' }, save)), { wide: true });
+  save.addEventListener('click', async () => {
+    const items = rows.map((r) => r.value());
+    save.disabled = true;
+    const { error } = await sb.from('assessments').update({ items: items.length ? items : null }).eq('id', it.id);
+    save.disabled = false;
+    if (error) { toast(errMsg(error), 'error'); return; }
+    toast(`Đã lưu ${items.length} câu.`); dlg.close(); onSaved?.(items);
+  });
+}
+
 
 // Ô nhập nhãn cho một câu: mức độ, dạng, kiến thức – kĩ năng, năng lực (+ tên câu, điểm cho bài giấy).
 function tagFields(x, { label, points, kind = null, placeholder = '' }) {

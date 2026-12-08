@@ -14,9 +14,12 @@
 --     đánh dấu câu sai của từng em (results.wrong_items = chỉ số câu trong items).
 --   * Bài trực tuyến giáo viên chấm tay (mode = 'manual'): giáo viên đánh dấu câu sai,
 --     máy ghi điểm từng câu vào detail để phân tích như bài làm trực tuyến.
---   * class_week_report: giáo viên lớp / quản trị xem cả lớp trong một tuần (thứ Hai → Chủ nhật).
+--   * class_week_report: giáo viên lớp / quản trị xem cả lớp trong một tuần (thứ Hai → Chủ nhật):
+--     bài kiểm tra giấy, bài trực tuyến giáo viên giao, bài về nhà theo bài và bài tự luyện.
 --     student_week_report: giáo viên, phụ huynh, chính học sinh xem phiếu của một em
 --     (chỉ điểm của em + điểm trung bình lớp, không lộ điểm bạn khác).
+--   * weekly_reports: lời nhận xét tuần của giáo viên cho từng em + thời điểm "Gửi phụ huynh".
+--     Phụ huynh / học sinh chỉ thấy phiếu tuần khi giáo viên đã gửi.
 -- Chạy sau 20261212000000_bank_assign.sql. File này không xóa dữ liệu; chạy lại nhiều lần cũng được.
 -- =====================================================================
 
@@ -49,6 +52,21 @@ begin
       check (wrong_items is null or jsonb_typeof(wrong_items) = 'array');
   end if;
 end $$;
+
+-- ---------- Nhận xét tuần + gửi phụ huynh ----------
+create table if not exists public.weekly_reports (
+  id          bigint generated always as identity primary key,
+  student_id  bigint not null references public.students (id) on delete cascade,
+  week_start  date not null check (extract(isodow from week_start) = 1),
+  comment     text check (comment is null or length(comment) <= 4000),
+  sent_at     timestamptz,
+  sent_by     uuid references public.profiles (id) on delete set null,
+  updated_at  timestamptz not null default now(),
+  unique (student_id, week_start)
+);
+alter table public.weekly_reports enable row level security;
+-- Chỉ đọc/ghi qua các hàm bên dưới.
+revoke all on public.weekly_reports from public, anon, authenticated;
 
 -- ---------- Bài về nhà chép đề: chép cả nhãn ----------
 create or replace function public.homework_copy_quiz(p_homework bigint, p_source bigint, p_student bigint)
@@ -148,7 +166,7 @@ declare
   w0 date := date_trunc('week', p_week)::date;
   w1 date := date_trunc('week', p_week)::date + 7;
   tz constant text := 'Asia/Ho_Chi_Minh';
-  v_items jsonb; v_scores jsonb; v_students jsonb; v_analysis jsonb; v_class jsonb;
+  v_items jsonb; v_scores jsonb; v_students jsonb; v_analysis jsonb; v_class jsonb; v_practice jsonb; v_reports jsonb;
 begin
   select jsonb_build_object('id', c.id, 'name', c.name, 'grade', c.grade) into v_class
     from public.classes c where c.id = p_class;
@@ -210,6 +228,15 @@ begin
     left join public.quiz_attempts at on at.quiz_id = z.id and at.student_id = s.id
    where i.kind in ('online', 'homework');
 
+  -- Bài tự luyện (đề luyện tập trong ngân hàng) em nộp trong tuần: mỗi lần làm một dòng.
+  insert into _wr_scores
+  select 'p' || at.id, s.id, 'done', at.score, at.max_score, null, null, at.id, z.id, z.source_quiz_id, at.mode, at.submitted_at
+    from public.quiz_attempts at
+    join public.quizzes z on z.id = at.quiz_id and z.class_id is null
+    join public.students s on s.id = at.student_id and s.class_id = p_class
+   where at.submitted_at is not null
+     and (at.submitted_at at time zone tz)::date >= w0 and (at.submitted_at at time zone tz)::date < w1;
+
   -- Bài trực tuyến: điểm tối đa lấy theo đề (mọi em cùng thang).
   update _wr_items i set max = (select max(sc.max) from _wr_scores sc where sc.key = i.key)
    where i.kind <> 'paper';
@@ -230,7 +257,26 @@ begin
            'quiz_id', sc.quiz_id, 'source_quiz_id', sc.source_quiz_id, 'mode', sc.mode,
            'wrong_items', (select r.wrong_items from public.results r where r.id = sc.result_id))), '[]')
     into v_scores
-    from _wr_scores sc where p_student is null or sc.student_id = p_student;
+    from _wr_scores sc where (p_student is null or sc.student_id = p_student) and sc.key not like 'p%';
+
+  -- Tự luyện: kèm điểm trung bình (thang 10) của các bạn trong lớp làm cùng đề trong tuần.
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'key', sc.key, 'student_id', sc.student_id, 'status', 'done', 'score', sc.score, 'max', sc.max,
+           'attempt_id', sc.attempt_id, 'quiz_id', sc.quiz_id, 'mode', sc.mode, 'submitted_at', sc.submitted_at,
+           'title', z.title, 'topic', z.topic, 'grade', z.grade,
+           'avg10', (select round(avg(o.score / o.max * 10), 2) from _wr_scores o
+                      where o.key like 'p%' and o.quiz_id = sc.quiz_id and o.max > 0),
+           'n_done', (select count(*) from _wr_scores o where o.key like 'p%' and o.quiz_id = sc.quiz_id))
+           order by sc.submitted_at), '[]')
+    into v_practice
+    from _wr_scores sc join public.quizzes z on z.id = sc.quiz_id
+   where sc.key like 'p%' and (p_student is null or sc.student_id = p_student);
+
+  select coalesce(jsonb_agg(jsonb_build_object('student_id', w.student_id, 'comment', w.comment,
+           'sent_at', w.sent_at, 'updated_at', w.updated_at)), '[]')
+    into v_reports
+    from public.weekly_reports w join public.students s on s.id = w.student_id and s.class_id = p_class
+   where w.week_start = w0 and (p_student is null or w.student_id = p_student);
 
   -- Chi tiết từng câu của các bài trực tuyến đã nộp (nhãn: của câu, thiếu thì lấy của đề gốc).
   select coalesce(jsonb_object_agg(sc.attempt_id::text, (
@@ -260,7 +306,8 @@ begin
 
   return jsonb_build_object(
     'week_start', w0, 'week_end', w1 - 1, 'class', v_class, 'students', v_students,
-    'items', v_items, 'scores', v_scores, 'analysis', v_analysis, 'full', p_full);
+    'items', v_items, 'scores', v_scores, 'practice', v_practice, 'analysis', v_analysis,
+    'reports', v_reports, 'full', p_full);
 end $$;
 
 create or replace function public.class_week_report(p_class bigint, p_week date) returns jsonb
@@ -272,15 +319,54 @@ end $$;
 
 create or replace function public.student_week_report(p_student bigint, p_week date) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
-declare cls bigint;
+declare cls bigint; w0 date := date_trunc('week', p_week)::date; mgr boolean;
 begin
   if not public.can_view_student(p_student) then raise exception 'Bạn không có quyền xem học sinh này'; end if;
   select class_id into cls from public.students where id = p_student;
-  if cls is null then
-    return jsonb_build_object('week_start', date_trunc('week', p_week)::date, 'week_end', date_trunc('week', p_week)::date + 6,
-      'class', null, 'students', '[]'::jsonb, 'items', '[]'::jsonb, 'scores', '[]'::jsonb, 'analysis', '{}'::jsonb, 'full', false);
+  mgr := cls is not null and public.can_manage_class(cls);
+  -- Phụ huynh / học sinh: chỉ khi giáo viên đã gửi phiếu tuần này.
+  if cls is null or (not mgr and not exists (select 1 from public.weekly_reports w
+                     where w.student_id = p_student and w.week_start = w0 and w.sent_at is not null)) then
+    return jsonb_build_object('week_start', w0, 'week_end', w0 + 6, 'not_sent', cls is not null,
+      'class', null, 'students', '[]'::jsonb, 'items', '[]'::jsonb, 'scores', '[]'::jsonb, 'practice', '[]'::jsonb,
+      'analysis', '{}'::jsonb, 'reports', '[]'::jsonb, 'full', false);
   end if;
-  return public.week_report_internal(cls, p_week, p_student, public.can_manage_class(cls));
+  return public.week_report_internal(cls, p_week, p_student, mgr);
+end $$;
+
+-- Các tuần đã gửi phiếu của một em (để phụ huynh chọn tuần).
+create or replace function public.student_sent_weeks(p_student bigint) returns setof date
+language sql stable security definer set search_path = '' as $$
+  select w.week_start from public.weekly_reports w
+   where w.student_id = p_student and w.sent_at is not null and public.can_view_student(p_student)
+   order by w.week_start desc;
+$$;
+
+-- Giáo viên lưu nhận xét tuần (p_items: [{student_id, comment}]) và gửi / thu hồi phiếu.
+-- p_send: true = gửi phụ huynh, false = thu hồi, null = giữ nguyên trạng thái gửi. Trả về số em đã ghi.
+create or replace function public.save_week_reports(p_class bigint, p_week date, p_items jsonb, p_send boolean default null)
+returns integer
+language plpgsql volatile security definer set search_path = '' as $$
+declare w0 date := date_trunc('week', p_week)::date; t jsonb; sid bigint; n int := 0;
+begin
+  if not public.can_manage_class(p_class) then raise exception 'Bạn không có quyền với lớp này'; end if;
+  if jsonb_typeof(p_items) is distinct from 'array' then raise exception 'Dữ liệu không hợp lệ'; end if;
+  for t in select * from jsonb_array_elements(p_items) loop
+    sid := (t ->> 'student_id')::bigint;
+    if not exists (select 1 from public.students s where s.id = sid and s.class_id = p_class) then
+      raise exception 'Học sinh % không thuộc lớp này', sid;
+    end if;
+    insert into public.weekly_reports as w (student_id, week_start, comment, sent_at, sent_by, updated_at)
+    values (sid, w0, nullif(trim(coalesce(t ->> 'comment', '')), ''),
+            case when p_send then now() end, case when p_send then auth.uid() end, now())
+    on conflict (student_id, week_start) do update
+      set comment = case when t ? 'comment' then excluded.comment else w.comment end,
+          sent_at = case when p_send is null then w.sent_at when p_send then now() end,
+          sent_by = case when p_send is null then w.sent_by when p_send then auth.uid() end,
+          updated_at = now();
+    n := n + 1;
+  end loop;
+  return n;
 end $$;
 
 revoke execute on function public.week_report_internal(bigint, date, bigint, boolean) from public, anon, authenticated;
@@ -288,6 +374,10 @@ revoke execute on function public.class_week_report(bigint, date) from public, a
 revoke execute on function public.student_week_report(bigint, date) from public, anon;
 revoke execute on function public.set_question_tags(bigint, jsonb) from public, anon;
 revoke execute on function public.set_manual_wrong(bigint, bigint[]) from public, anon;
+revoke execute on function public.student_sent_weeks(bigint) from public, anon;
+revoke execute on function public.save_week_reports(bigint, date, jsonb, boolean) from public, anon;
+grant execute on function public.student_sent_weeks(bigint) to authenticated;
+grant execute on function public.save_week_reports(bigint, date, jsonb, boolean) to authenticated;
 grant execute on function public.class_week_report(bigint, date) to authenticated;
 grant execute on function public.student_week_report(bigint, date) to authenticated;
 grant execute on function public.set_question_tags(bigint, jsonb) to authenticated;
