@@ -8,6 +8,7 @@
 //   nhan:   chữ trên nút (ví dụ "Vào làm bài", "Xem")
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí tô màu', moTa: 'Ghép 5 thẻ vào hình chữ thập: tô ô kề nhiều nhất trước, kèm cái bẫy hai ô đối diện có thể cùng số.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí vết dầu loang', moTa: 'Đi từ A đến C trên lưới 10 × 8, đổi hướng đúng 4 lần — cắt đường thành 5 đoạn là đếm gọn, kèm cái bẫy quên trường hợp đi lên trước.', ngay: '07/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Xác suất đa giác đều 24 đỉnh', moTa: 'Tổng bình phương chia hết cho 4 — nhìn đúng tính chẵn lẻ là cả bài gọn lại, kèm cái bẫy quên chọn hình vuông.', ngay: '03/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Xác suất “Điểm vàng” 20 bóng đèn', moTa: 'Mẹo “nửa đường tròn” đếm tam giác không chứa tâm mà không cần vẽ, kèm bẫy tam giác vuông.', ngay: '02/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
