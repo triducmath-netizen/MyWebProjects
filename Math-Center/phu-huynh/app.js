@@ -6,12 +6,14 @@ import {
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
+import { weekSelect, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261216a';
 
 const app = $('#app');
 // Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.
 let currentTab = location.hash === '#video' ? 'video' : 'weekly';
 const videoCache = new Map(); // khối lớp → { videos, seen, fresh } (tải 1 lần mỗi lần mở trang)
 let videoNewsHidden = false;
+let reportWeek = toISODate(mondayOf()); // tuần đang xem ở "Phiếu điểm tuần"
 const top = $('#top-actions');
 
 if (!configured) {
@@ -243,7 +245,7 @@ async function showStudent(students, s, tab = currentTab) {
   const videoTab = el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === 'video'), text: 'Video bài giảng',
     onclick: () => showStudent(students, s, 'video') });
   const tabs = el('div', { class: 'tabs', role: 'tablist' },
-    [['weekly', 'Bài giáo viên giao'], ['summary', 'Kết quả hằng tuần'], ['quiz', parentMode ? 'Bài trực tuyến đã làm' : 'Luyện đề & bài trực tuyến']].map(([id, label]) =>
+    [['weekly', 'Bài giáo viên giao'], ['summary', 'Kết quả hằng tuần'], ['report', 'Phiếu điểm tuần'], ['quiz', parentMode ? 'Bài trực tuyến đã làm' : 'Luyện đề & bài trực tuyến']].map(([id, label]) =>
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === id), text: label,
         onclick: () => showStudent(students, s, id) })), videoTab);
 
@@ -297,6 +299,7 @@ async function showStudent(students, s, tab = currentTab) {
   }
   if (tab === 'quiz') { renderQuizList(listBox, s); return; }
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
+  if (tab === 'report') { renderWeekReport(listBox, s); return; }
 
   // Bài tập về nhà theo bài học (mỗi em một đề riêng) — hiện trên cùng.
   const hwBox = el('div', { class: 'section-gap' });
@@ -413,6 +416,21 @@ async function renderWeeklySummary(box, s) {
         el('span', { class: `ws-score${x.score == null ? ' pending' : ''}`, text: `Điểm: ${scoreText(x.score, x.max)}` }),
         x.comment ? el('div', { class: 'ws-comment' }, el('span', { class: 'lbl', text: 'Nhận xét: ' }), x.comment) : null)));
   }));
+}
+
+// ---------- Phiếu điểm tuần ----------
+// Phiếu giáo viên gửi phụ huynh: điểm từng bài so với trung bình lớp, câu sai, kiến thức và năng lực cần bổ sung.
+async function renderWeekReport(box, s) {
+  const out = el('div', { class: 'section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
+  box.replaceChildren(el('div', { class: 'row' },
+    el('label', { class: 'field' }, 'Tuần', weekSelect(reportWeek, (v) => { reportWeek = v; renderWeekReport(box, s); }))), out);
+  const { data, error } = await sb.rpc('student_week_report', { p_student: s.id, p_week: reportWeek });
+  if (error) { out.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
+  if (!data.class) { out.replaceChildren(el('p', { class: 'muted', text: 'Em chưa được xếp lớp nên chưa có phiếu điểm tuần.' })); return; }
+  const html = studentSheetsHtml(data, [s.id]);
+  out.replaceChildren(
+    el('div', { class: 'row' }, el('button', { class: 'btn btn-gold btn-sm', text: 'In / lưu PDF', onclick: () => printHtml(html) })),
+    el('div', { class: 'section-gap' }, previewFrame(html)));
 }
 
 function stat(k, v) {
