@@ -19,7 +19,8 @@ Thang điểm 10, đánh số câu liên tục. Ghi `time_limit_min: 90` (thời
 
 - Mỗi câu ghi `muc`: `"NB"` (nhận biết), `"TH"` (thông hiểu), `"VD"` (vận dụng). Tỉ lệ ≈ 4:3:3 trên 22 câu, tức 9–10 NB, 6–7 TH, 6 VD. Công cụ cho phép NB 8–10, TH 6–8, VD 5–7.
 - Mỗi câu ghi `thuc_te`: `true`/`false`. Tổng điểm các câu thực tế **≥ 2,0** (20%). Câu thực tế có thể ở bất kỳ phần nào (một câu Đúng/Sai thực tế = 1 điểm).
-- `muc`, `thuc_te` và `bam_may` (mục 4.3) chỉ để kiểm tra nội bộ và in ma trận cho giáo viên; **không** gửi lên web, **không** viết vào chữ học sinh thấy.
+- Mỗi câu ghi nhãn `dang` (dạng bài), `kien_thuc` (kiến thức – kĩ năng), `nang_luc` (1–3 mã năng lực cốt lõi CT GDPT 2018: `TD` tư duy và lập luận, `MH` mô hình hoá, `GQ` giải quyết vấn đề, `GT` giao tiếp toán học, `CC` sử dụng công cụ, phương tiện) — dùng cho phiếu điểm tuần gửi phụ huynh; xem đề mẫu.
+- `thuc_te` và `bam_may` (mục 4.3) chỉ để kiểm tra nội bộ và in ma trận cho giáo viên. `muc`, `dang`, `kien_thuc`, `nang_luc` được gửi lên web để làm báo cáo tuần nhưng chỉ giáo viên thấy. Không viết nhãn nào vào chữ học sinh thấy.
 
 ## 3. Phạm vi kiến thức
 
@@ -84,7 +85,7 @@ Ví dụ đổi câu (Bài 12. Tích phân):
 
 ## 6. Dựng 20 đề tương đương — (chặn)
 
-- Ở cùng vị trí câu, 20 đề phải cùng `kind`, `muc`, `thuc_te`.
+- Ở cùng vị trí câu, 20 đề phải cùng `kind`, `muc`, `thuc_te`, `dang`, `kien_thuc`, `nang_luc`.
 - Chỉ đổi số liệu, hệ số, hàm cùng dạng, bối cảnh cùng loại. Không chép nguyên văn câu giữa các đề (công cụ chặn câu trùng).
 - Độ khó tương đương: không đổi số làm câu dễ hẳn (ví dụ hệ số 0) hoặc khó hẳn (số xấu).
 

@@ -64,15 +64,18 @@ Mỗi mức độ một file trong `de-thi/toan-<lớp>/`, tên `<slug-chuyên-�
       "time_limit_min": 45,
       "description": "Đề luyện tập mức độ 1 (cơ bản): cộng, trừ, so sánh số nguyên.",
       "questions": [
-        { "kind": "mcq", "prompt": "Kết quả của phép tính $(-7) + 4$ là", "options": ["$-3$", "$3$", "$-11$", "$11$"],
+        { "kind": "mcq", "muc": "NB", "dang": "Cộng hai số nguyên khác dấu", "kien_thuc": "Phép cộng số nguyên", "nang_luc": ["TD"],
+          "prompt": "Kết quả của phép tính $(-7) + 4$ là", "options": ["$-3$", "$3$", "$-11$", "$11$"],
           "answer": 0, "points": 0.5, "verify": "(-7) + 4",
           "explanation": "Cộng hai số nguyên khác dấu: ..." },
-        { "kind": "tf", "prompt": "Cho các số nguyên $a = -5$, $b = 3$. Xét tính đúng sai của các khẳng định sau:",
+        { "kind": "tf", "muc": "TH", "dang": "Xét đúng sai các phép tính số nguyên", "kien_thuc": "Cộng, trừ, nhân, so sánh số nguyên", "nang_luc": ["TD"],
+          "prompt": "Cho các số nguyên $a = -5$, $b = 3$. Xét tính đúng sai của các khẳng định sau:",
           "options": ["$a + b = -2$", "$a \\cdot b = 15$", "$a < b$", "$a - b = -8$"],
           "answer": [true, false, true, true], "points": 2,
           "verify": "[(-5)+3===-2, (-5)*3===15, -5<3, (-5)-3===-8]",
           "explanation": "a) ... b) ... c) ... d) ..." },
-        { "kind": "short", "prompt": "Tính $(-12) - (-20)$.", "answer": ["8"], "points": 0.5,
+        { "kind": "short", "muc": "NB", "dang": "Trừ hai số nguyên", "kien_thuc": "Phép trừ số nguyên", "nang_luc": ["TD"],
+          "prompt": "Tính $(-12) - (-20)$.", "answer": ["8"], "points": 0.5,
           "verify": "(-12) - (-20)", "explanation": "..." }
       ]
     }
@@ -81,6 +84,7 @@ Mỗi mức độ một file trong `de-thi/toan-<lớp>/`, tên `<slug-chuyên-�
 ```
 
 - `slug`: `toan<lớp>-<slug-chuyên-đề>-<mức>-<2 chữ số>`, không dấu, duy nhất. `title`: "<Chuyên đề> — Đề <n>". `sort_order`: số thứ tự đề trong mức.
+- Nhãn câu (bắt buộc từ 12/2026 — phiếu điểm tuần gửi phụ huynh phân tích câu sai theo các nhãn này; chỉ giáo viên thấy): `muc` (`NB`/`TH`/`VD`/`VDC`; mức 1 chủ yếu NB/TH, mức 2 TH/VD, mức 3 VD/VDC), `dang` (dạng bài), `kien_thuc` (kiến thức – kĩ năng), `nang_luc` (1–3 mã năng lực cốt lõi CT GDPT 2018: `TD` tư duy và lập luận, `MH` mô hình hoá, `GQ` giải quyết vấn đề, `GT` giao tiếp toán học, `CC` sử dụng công cụ, phương tiện). Đặt ngay sau `kind`. Câu thực tế thường có `MH`, câu đọc hình/bảng có `GT`, câu nhiều bước có `GQ`. Nhãn phải khớp nội dung toán; không dùng kí tự `|`. Bộ kiểm tra cảnh báo câu thiếu `dang` / `kien_thuc`.
 - `answer`: `mcq` → chỉ số 0–3 (0 = A); `tf` → 4 giá trị `true/false`; `short` → mảng chuỗi số.
 - `verify` (**bắt buộc với mọi câu tính toán được**): một biểu thức JavaScript tự tính lại đáp án. `mcq` → giá trị số của phương án đúng; `short` → đáp số; `tf` → mảng 4 boolean. Có sẵn `Math` và hàm `gcd(a, b)`. Viết `verify` **độc lập với đáp án bạn nghĩ ra** (tính lại từ đề bài), không chép hằng số. Câu thuần lý thuyết (không tính được) thì bỏ `verify` và tự kiểm tra kỹ hơn.
 
