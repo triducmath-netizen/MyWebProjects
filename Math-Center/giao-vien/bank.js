@@ -1,17 +1,21 @@
-// Trang giáo viên — Ngân hàng đề luyện tập theo chuyên đề.
-// Giáo viên: xem, sửa đề. Chỉ quản trị viên: ẩn/hiện, xóa câu, xóa đề.
+// Trang giáo viên — Ngân hàng đề: Khối → Chương → Bài/Chuyên đề, thu gọn mặc định,
+// tìm kiếm + lọc theo loại đề và mức độ; nút "Giao bài" ngay cạnh từng đề.
+// Giáo viên: xem, sửa, giao đề. Chỉ quản trị viên: ẩn/hiện, xóa đề.
 // Quyền được kiểm tra trên máy chủ (RLS); giao diện chỉ ẩn nút cho gọn.
-import { sb, el, toast, errMsg, askConfirm } from '../portal/common.js?v=20261212a';
-import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261212a';
+import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
+import { fmtDeadline } from '../portal/quiz-common.js?v=20261212a';
+import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261215a';
 
 export const LEVELS = [['tb', 'Mức độ 1'], ['kha', 'Mức độ 2'], ['gioi', 'Mức độ 3']];
 export const levelName = (lv) => LEVELS.find((l) => l[0] === lv)?.[1] ?? lv;
+const KINDS = [['practice', 'Luyện tập chuyên đề'], ['homework', 'Về nhà theo bài'], ['review', 'Ôn tập học kì']];
+const REVIEW_KEY = '~review';
 
 let ctx; // { state, rerender, isAdmin }
 
 export function renderBankTab(view, context) {
   ctx = context;
-  ctx.state.bank ??= { grade: '', topic: '', level: '' };
+  ctx.state.bank ??= { grade: '', q: '', kind: '', level: '', open: new Set() };
   if (ctx.state.bankQuizId) {
     return renderQuizEditor(view, ctx.state.bankQuizId, context, {
       bank: true,
@@ -21,90 +25,250 @@ export function renderBankTab(view, context) {
   return renderList(view);
 }
 
+// Bỏ dấu, chữ thường — để tìm "so nguyen" vẫn ra "Số nguyên".
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const kindOf = (z) => (z.usage === 'homework' ? 'homework' : /^ôn tập/i.test(z.topic) ? 'review' : 'practice');
+const ROMAN = { I: 1, V: 5, X: 10, L: 50 };
+const roman = (s) => [...s].reduce((acc, ch, i, a) => acc + (ROMAN[ch] < (ROMAN[a[i + 1]] || 0) ? -ROMAN[ch] : ROMAN[ch]), 0);
+const chapterNo = (c) => { const m = /^Chương\s+([IVXL]+)\b/i.exec(c || ''); return m ? roman(m[1].toUpperCase()) : null; };
+const chapterName = (c) => String(c || '').replace(/^Chương\s+[IVXL0-9]+\s*[.:–-]?\s*/i, '').trim();
+const vnSort = (a, b) => a.localeCompare(b, 'vi', { numeric: true });
+
 async function renderList(view) {
   const f = ctx.state.bank;
-  const box = el('div', { class: 'list section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
-  const filters = el('div', { class: 'row' });
-  view.append(
-    el('div', { class: 'panel' },
-      el('h2', { text: 'Ngân hàng đề luyện tập' }),
-      el('p', { class: 'muted small', text: ctx.isAdmin()
-        ? 'Đề học sinh tự luyện theo chuyên đề. Bấm "Xem / sửa" để sửa câu hỏi, đáp án, lời giải.'
-        : 'Đề học sinh tự luyện theo chuyên đề. Thầy cô xem và sửa được câu hỏi, đáp án, lời giải; chỉ quản trị viên được xóa hoặc ẩn đề.' }),
-      filters),
-    box);
+  const box = el('div', { class: 'section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
+  const head = el('div', { class: 'panel bank-tools' });
+  view.append(head, box);
 
-  const { data: all, error } = await sb.rpc('bank_quizzes');
+  const myClasses = ctx.state.classes.filter((c) => c.active);
+  const [{ data: all, error }, assigned] = await Promise.all([sb.rpc('bank_quizzes'), loadAssigned(myClasses)]);
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
 
+  // ----- Khối lớp: mặc định khối của lớp thầy cô đang chọn -----
   const grades = [...new Set(all.map((z) => z.grade))].sort((a, b) => a - b);
-  const topics = [...new Set(all.filter((z) => !f.grade || z.grade === Number(f.grade)).map((z) => z.topic))]
-    .sort((a, b) => a.localeCompare(b, 'vi'));
-  if (f.topic && !topics.includes(f.topic)) f.topic = '';
+  if (!grades.includes(Number(f.grade))) {
+    const cur = ctx.state.classes.find((c) => c.id === ctx.state.classId)?.grade;
+    f.grade = String(grades.includes(cur) ? cur : grades.includes(myClasses[0]?.grade) ? myClasses[0].grade : grades[0] ?? '');
+  }
+  const inGrade = all.filter((z) => z.grade === Number(f.grade));
+
+  // ----- Thanh công cụ -----
+  const search = el('input', { type: 'search', placeholder: 'Tìm tên đề, bài, chương…', value: f.q });
+  let timer;
+  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { f.q = search.value; draw(); }, 200); });
   const pick = (label, key, opts) => el('label', { class: 'field' }, label,
-    el('select', { onchange: (e) => { f[key] = e.target.value; ctx.rerender(); } },
+    el('select', { onchange: (e) => { f[key] = e.target.value; draw(); } },
       el('option', { value: '', text: 'Tất cả' }),
-      opts.map(([v, t]) => el('option', { value: String(v), selected: String(f[key]) === String(v), text: t }))));
-  filters.append(
-    pick('Lớp', 'grade', grades.map((g) => [g, `Toán ${g}`])),
-    pick('Chuyên đề', 'topic', topics.map((t) => [t, t])),
-    pick('Mức độ', 'level', LEVELS));
+      opts.map(([v, t]) => el('option', { value: v, selected: f[key] === v, text: t }))));
+  head.replaceChildren(
+    el('div', { class: 'bank-head' },
+      el('h2', { text: 'Ngân hàng đề' }),
+      el('div', { class: 'grade-chips', role: 'tablist' }, grades.map((g) => el('button', {
+        class: 'chip', role: 'tab', 'aria-selected': String(String(g) === f.grade), text: `Toán ${g}`,
+        onclick: () => { f.grade = String(g); f.open.clear(); ctx.rerender(); } })))),
+    el('div', { class: 'row bank-filters' },
+      el('label', { class: 'field bank-search' }, 'Tìm kiếm', search),
+      pick('Loại đề', 'kind', KINDS),
+      pick('Mức độ', 'level', LEVELS)),
+    el('p', { class: 'muted small', text: 'Bấm tên chương để mở. "Giao bài" chép đề thành bài của lớp — theo dõi kết quả ở tab "Bài tập trực tuyến". Đề về nhà theo bài: mỗi học sinh nhận ngẫu nhiên một đề riêng.' }));
+
+  // ----- Gom nhóm Chương → (luyện tập | về nhà theo bài) -----
+  // Đề luyện tập chuyên đề không ghi chương: khớp theo tên chương của đề về nhà cùng khối.
+  const chapterOfTopic = new Map();
+  for (const z of inGrade) if (z.usage === 'homework' && z.chapter) chapterOfTopic.set(norm(chapterName(z.chapter)), z.chapter);
+  const groupKey = (z) => {
+    const k = kindOf(z);
+    if (k === 'review') return REVIEW_KEY;
+    if (k === 'homework') return z.chapter || 'Chưa ghi chương';
+    return chapterOfTopic.get(norm(z.topic)) || z.topic;
+  };
+
+  function draw() {
+    const q = norm(f.q.trim());
+    const list = inGrade.filter((z) => (!f.kind || kindOf(z) === f.kind) && (!f.level || z.level === f.level)
+      && (!q || norm(`${z.title} ${z.topic} ${z.chapter || ''}`).includes(q)));
+    if (!list.length) {
+      box.replaceChildren(el('div', { class: 'panel empty' },
+        el('h3', { text: inGrade.length ? 'Không có đề nào khớp tìm kiếm / bộ lọc' : `Toán ${f.grade} chưa có đề nào` })));
+      return;
+    }
+    const groups = new Map();
+    for (const z of list) {
+      const k = groupKey(z);
+      if (!groups.has(k)) groups.set(k, { key: k, practice: [], review: [], lessons: new Map(), minLesson: 9999 });
+      const g = groups.get(k);
+      const kind = kindOf(z);
+      if (kind === 'homework') {
+        if (!g.lessons.has(z.topic)) g.lessons.set(z.topic, []);
+        g.lessons.get(z.topic).push(z);
+        g.minLesson = Math.min(g.minLesson, z.lesson_no ?? 9999);
+      } else g[kind].push(z);
+    }
+    const order = (g) => (g.key === REVIEW_KEY ? -1 : chapterNo(g.key) ?? (g.minLesson < 9999 ? 100 + g.minLesson : 10000));
+    const sorted = [...groups.values()].sort((a, b) => order(a) - order(b) || vnSort(a.key, b.key));
+    box.replaceChildren(...sorted.map((g) => groupBlock(g, !!q, assigned)));
+  }
+  draw();
+}
+
+// Bài đã giao cho các lớp thầy cô dạy (để hiện "Đã giao: 6A").
+async function loadAssigned(classes) {
+  const out = { quiz: new Map(), lesson: new Map() };
+  if (!classes.length) return out;
+  const ids = classes.map((c) => c.id);
+  const name = new Map(classes.map((c) => [c.id, c.name]));
+  const add = (map, k, cls) => { if (!map.has(k)) map.set(k, new Set()); map.get(k).add(name.get(cls)); };
+  const [{ data: qz }, { data: hw }] = await Promise.all([
+    sb.from('quizzes').select('source_quiz_id, class_id').in('class_id', ids).is('homework_id', null)
+      .eq('published', true).not('source_quiz_id', 'is', null),
+    sb.from('homework').select('grade, lesson, class_id').in('class_id', ids).eq('published', true),
+  ]);
+  for (const r of qz || []) add(out.quiz, r.source_quiz_id, r.class_id);
+  for (const r of hw || []) add(out.lesson, `${r.grade}|${r.lesson}`, r.class_id);
+  return out;
+}
+
+function groupBlock(g, forceOpen, assigned) {
+  const f = ctx.state.bank;
+  const isReview = g.key === REVIEW_KEY;
+  const title = isReview ? 'Ôn tập học kì' : g.key;
+  const nPractice = g.practice.length + g.review.length;
+  const counts = [nPractice ? `${nPractice} đề luyện tập` : null, g.lessons.size ? `${g.lessons.size} bài có đề về nhà` : null]
+    .filter(Boolean).join(' · ');
+  const det = el('details', { class: 'bank-group', open: forceOpen || f.open.has(g.key) },
+    el('summary', {}, el('span', { class: 'bank-group-title', text: title }), el('span', { class: 'muted small', text: counts })));
+  det.addEventListener('toggle', () => { if (det.open) f.open.add(g.key); else f.open.delete(g.key); });
 
   const lvIdx = (lv) => LEVELS.findIndex((l) => l[0] === lv);
-  const list = all.filter((z) => (!f.grade || z.grade === Number(f.grade))
-    && (!f.topic || z.topic === f.topic) && (!f.level || z.level === f.level))
-    .sort((a, b) => a.grade - b.grade || a.topic.localeCompare(b.topic, 'vi')
-      || lvIdx(a.level) - lvIdx(b.level) || a.sort_order - b.sort_order || a.id - b.id);
-  if (!list.length) {
-    box.replaceChildren(el('div', { class: 'panel empty' },
-      el('h3', { text: all.length ? 'Không có đề nào khớp bộ lọc' : 'Ngân hàng đề chưa có đề nào' })));
-    return;
+  const byLevel = (a, b) => lvIdx(a.level) - lvIdx(b.level) || a.sort_order - b.sort_order || a.id - b.id;
+  const singles = [...g.practice, ...g.review].sort((a, b) => vnSort(a.topic, b.topic) || byLevel(a, b));
+  if (singles.length) {
+    if (g.lessons.size) det.append(el('h4', { class: 'bank-sub', text: 'Luyện tập chuyên đề' }));
+    det.append(...singles.map((z) => quizRow(z, assigned.quiz.get(z.id))));
   }
-
-  // Gom theo "Toán 6 · Chuyên đề"
-  const groups = new Map();
-  for (const z of list) {
-    const k = `Toán ${z.grade} · ${z.topic}`;
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(z);
+  if (g.lessons.size) {
+    det.append(el('h4', { class: 'bank-sub', text: 'Về nhà theo bài · mỗi học sinh nhận ngẫu nhiên một đề' }));
+    const lessons = [...g.lessons.entries()].sort((a, b) => (a[1][0].lesson_no ?? 9999) - (b[1][0].lesson_no ?? 9999) || vnSort(a[0], b[0]));
+    det.append(...lessons.map(([lesson, vs]) => lessonRow(lesson, vs.sort(byLevel), assigned.lesson.get(`${vs[0].grade}|${lesson}`))));
   }
-  box.replaceChildren(...[...groups.entries()].flatMap(([title, items]) => [
-    el('h3', { class: 'section-gap', text: title }),
-    ...items.map((z) => item(z)),
-  ]));
+  return det;
 }
 
-function item(z) {
-  const meta = [
-    levelName(z.level),
-    `${z.question_count} câu`,
-    z.time_limit_min ? `${z.time_limit_min} phút` : 'Không giới hạn giờ',
-    `${z.submitted_count} bài đã nộp`,
-  ].join(' · ');
-  const locked = z.attempt_count > 0;
-  return el('div', { class: 'item' },
-    el('div', { class: 'meta' },
+const givenBadge = (set) => (set?.size ? el('span', { class: 'badge', text: `Đã giao: ${[...set].sort(vnSort).join(', ')}` }) : null);
+
+function quizRow(z, given) {
+  const meta = [`${z.question_count} câu`, z.time_limit_min ? `${z.time_limit_min} phút` : null,
+    z.submitted_count ? `${z.submitted_count} lượt luyện` : null].filter(Boolean).join(' · ');
+  const canAssign = z.published && z.question_count > 0;
+  return el('div', { class: 'bank-row' },
+    el('div', { class: 'bank-main' },
+      el('span', { class: `lv lv-${z.level}`, text: levelName(z.level) }),
       el('b', { text: z.title }),
-      el('span', { class: 'muted small' },
-        z.published ? null : el('span', { class: 'badge warn', text: 'Đang ẩn' }), z.published ? '' : ' ', meta)),
+      el('span', { class: 'muted small', text: meta }),
+      z.published ? null : el('span', { class: 'badge warn', text: 'Đang ẩn' }),
+      givenBadge(given)),
     el('div', { class: 'acts' },
-      el('button', { class: 'btn btn-navy btn-sm', text: 'Xem / sửa',
-        onclick: () => { ctx.state.bankQuizId = z.id; ctx.rerender(); } }),
-      ctx.isAdmin() ? el('button', { class: 'btn btn-outline btn-sm', text: z.published ? 'Ẩn đề' : 'Hiện đề',
-        title: z.published ? 'Học sinh sẽ không thấy đề này trong mục luyện tập' : 'Học sinh thấy lại đề này',
-        onclick: () => togglePublish(z) }) : null,
-      ctx.isAdmin() ? el('button', { class: 'btn btn-danger btn-sm', text: 'Xóa', disabled: locked,
-        title: locked ? 'Đề đã có học sinh làm nên không xóa được. Có thể bấm "Ẩn đề".' : 'Xóa đề',
-        onclick: () => deleteQuiz(z, () => ctx.rerender()) }) : null));
+      canAssign ? el('button', { class: 'btn btn-gold btn-sm', text: 'Giao bài', onclick: () => assignDialog({ quiz: z }) }) : null,
+      el('button', { class: 'btn btn-outline btn-sm', text: 'Xem / sửa', onclick: () => openQuiz(z) }),
+      adminMenu(z)));
 }
+
+function lessonRow(lesson, variants, given) {
+  const pub = variants.filter((v) => v.published);
+  const nq = variants[0]?.question_count ?? 0;
+  const list = el('div', { class: 'variant-grid' }, variants.map((v, i) => el('div', { class: 'variant' },
+    el('button', { class: 'linklike', title: v.title, text: `Đề ${i + 1}${v.published ? '' : ' (ẩn)'}`, onclick: () => openQuiz(v) }),
+    adminMenu(v))));
+  const more = el('details', { class: 'variants' }, el('summary', { text: `Xem ${variants.length} đề` }), list);
+  return el('div', { class: 'bank-row lesson' },
+    el('div', { class: 'bank-main' },
+      el('b', { text: lesson }),
+      el('span', { class: 'muted small', text: `${pub.length} đề tương đương · ${nq} câu/đề` }),
+      givenBadge(given)),
+    el('div', { class: 'acts' },
+      pub.length ? el('button', { class: 'btn btn-gold btn-sm', text: 'Giao bài',
+        onclick: () => assignDialog({ lesson, grade: variants[0].grade, count: pub.length, limit: variants[0].time_limit_min }) }) : null),
+    more);
+}
+
+const openQuiz = (z) => { ctx.state.bankQuizId = z.id; ctx.rerender(); };
+
+// Nút "⋯" (chỉ quản trị viên): ẩn/hiện, xóa đề.
+function adminMenu(z) {
+  if (!ctx.isAdmin()) return null;
+  const locked = z.attempt_count > 0;
+  const menu = el('details', { class: 'more-menu' },
+    el('summary', { class: 'btn btn-outline btn-sm', title: 'Thêm', 'aria-label': 'Thêm thao tác', text: '⋯' }),
+    el('div', { class: 'more-pop' },
+      el('button', { class: 'btn btn-outline btn-sm', text: z.published ? 'Ẩn đề' : 'Hiện đề',
+        title: z.published ? 'Học sinh sẽ không thấy đề này' : 'Học sinh thấy lại đề này', onclick: () => togglePublish(z) }),
+      el('button', { class: 'btn btn-danger btn-sm', text: 'Xóa đề', disabled: locked,
+        title: locked ? 'Đề đã có học sinh làm nên không xóa được. Có thể "Ẩn đề".' : 'Xóa đề',
+        onclick: () => deleteQuiz(z, () => ctx.rerender()) })));
+  return menu;
+}
+// Bấm ra ngoài thì đóng menu "⋯" đang mở.
+document.addEventListener('click', (e) => {
+  for (const m of document.querySelectorAll('details.more-menu[open]')) if (!m.contains(e.target)) m.open = false;
+});
 
 async function togglePublish(z) {
   const msg = z.published
     ? `Ẩn đề "${z.title}"? Học sinh sẽ không thấy đề này nữa. Bài đã làm vẫn được giữ.`
-    : `Hiện lại đề "${z.title}" cho học sinh luyện tập?`;
+    : `Hiện lại đề "${z.title}" cho học sinh?`;
   if (!await askConfirm(msg)) return;
   const { error } = await sb.from('quizzes').update({ published: !z.published }).eq('id', z.id);
   if (error) { toast(errMsg(error), 'error'); return; }
   toast(z.published ? 'Đã ẩn đề.' : 'Đã hiện đề.');
   ctx.rerender();
+}
+
+// ---------- Giao bài: chọn lớp, hạn nộp, thời gian làm ----------
+const p2 = (n) => String(n).padStart(2, '0');
+const toLocalInput = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const defaultDue = () => { const d = new Date(Date.now() + 7 * 864e5); d.setHours(21, 0, 0, 0); return toLocalInput(d); };
+
+// target: { quiz } — một đề luyện tập; hoặc { lesson, grade, count, limit } — bộ đề về nhà theo bài.
+function assignDialog(target) {
+  const grade = target.quiz?.grade ?? target.grade;
+  const active = ctx.state.classes.filter((c) => c.active);
+  if (!active.length) { toast('Thầy cô chưa được phân công lớp nào.', 'error'); return; }
+  const same = active.filter((c) => c.grade === grade);
+  const classes = [...same, ...active.filter((c) => c.grade !== grade)];
+  const preferred = same.find((c) => c.id === ctx.state.classId) ?? same[0] ?? classes[0];
+  const cls = el('select', {}, classes.map((c) => el('option', { value: String(c.id), selected: c === preferred,
+    text: c.grade === grade ? c.name : `${c.name} (khối ${c.grade})` })));
+  const isLesson = !!target.lesson;
+  const due = el('input', { type: 'datetime-local', value: defaultDue() });
+  const limit = el('input', { type: 'number', min: '1', max: '600', placeholder: 'Không giới hạn',
+    value: String((target.quiz?.time_limit_min ?? target.limit) || '') });
+  const btn = el('button', { class: 'btn btn-gold', type: 'button', text: 'Giao bài' });
+  const name = isLesson ? target.lesson : target.quiz.title;
+  const dlg = openDialog('Giao bài cho lớp', el('div', { class: 'form-grid' },
+    el('p', {}, el('b', { text: name }), el('br'), el('span', { class: 'muted small', text: isLesson
+      ? `Mỗi học sinh nhận ngẫu nhiên một trong ${target.count} đề tương đương.`
+      : 'Cả lớp làm cùng đề này. Bài hiện ở mục "Bài giáo viên giao" của học sinh.' })),
+    el('label', { class: 'field' }, 'Lớp', cls),
+    el('label', { class: 'field' }, isLesson ? 'Hạn nộp' : 'Hạn nộp (để trống nếu không hạn)', due),
+    el('label', { class: 'field' }, 'Thời gian làm (phút)', limit),
+    el('div', { class: 'row' }, btn, el('button', { class: 'btn btn-outline', type: 'button', text: 'Hủy', onclick: () => dlg.close() }))));
+
+  btn.addEventListener('click', async () => {
+    const c = active.find((x) => String(x.id) === cls.value);
+    const dueAt = due.value ? new Date(due.value).toISOString() : null;
+    if (isLesson && !dueAt) { toast('Chọn hạn nộp.', 'error'); return; }
+    if (dueAt && new Date(dueAt) <= new Date()) { toast('Hạn nộp phải sau thời điểm hiện tại.', 'error'); return; }
+    const lim = limit.value.trim() === '' ? null : Number(limit.value);
+    if (lim != null && !(Number.isInteger(lim) && lim >= 1 && lim <= 600)) { toast('Thời gian làm bài phải từ 1 đến 600 phút.', 'error'); return; }
+    btn.disabled = true; btn.textContent = 'Đang giao…';
+    const { data, error } = isLesson
+      ? await sb.rpc('assign_homework', { p_class: c.id, p_lesson: target.lesson, p_due: dueAt, p_time_limit: lim })
+      : await sb.rpc('assign_bank_quiz', { p_class: c.id, p_quiz: target.quiz.id, p_due: dueAt, p_time_limit: lim });
+    if (error) { toast(errMsg(error), 'error'); btn.disabled = false; btn.textContent = 'Giao bài'; return; }
+    dlg.close();
+    toast(isLesson
+      ? `Đã giao cho ${data.students} học sinh lớp ${c.name} (${Math.min(data.students, data.variants)} đề khác nhau).`
+      : `Đã giao cho lớp ${c.name}${dueAt ? `, hạn ${fmtDeadline(dueAt)}` : ''}.`);
+    ctx.rerender();
+  });
 }

@@ -4,9 +4,9 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm, copyBox, fmtDateTime,
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL } from '../portal/config.js';
-import { renderQuizTab } from './quiz.js?v=20261212a';
-import { renderBankTab } from './bank.js?v=20261212a';
-import { renderOnlineTab } from './online-results.js?v=20261212a';
+import { renderQuizTab } from './quiz.js?v=20261215a';
+import { renderBankTab } from './bank.js?v=20261215a';
+import { renderOnlineTab } from './online-results.js?v=20261215a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
 
 const app = $('#app');
@@ -108,8 +108,8 @@ function renderShell() {
   else if (state.tab === 'quiz') renderQuizTab(view, { state, classSelect, rerender: renderShell });
   else if (state.tab === 'online') renderOnlineTab(view, { state, isAdmin, rerender: renderShell });
   else if (state.tab === 'bank') {
-    if (!state.bankQuizId) renderClassTests(view);
     renderBankTab(view, { state, classSelect, rerender: renderShell, isAdmin });
+    if (!state.bankQuizId) renderClassTests(view);
   }
   else if (state.tab === 'videos') renderVideoAdmin(view, { state, rerender: renderShell });
   else if (state.tab === 'students') renderStudents(view);
@@ -442,13 +442,16 @@ async function renderClassTests(view) {
   if (!active.length) return;
   if (!active.some((c) => c.id === state.classId)) state.classId = active[0].id;
   const list = el('div', { class: 'list section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
-  view.append(el('div', { class: 'panel' },
-    el('h2', { text: 'Bài kiểm tra của lớp' }),
+  // Thu gọn mặc định, đặt cuối tab Ngân hàng đề cho đỡ rối.
+  const box = el('details', { class: 'panel class-tests section-gap', open: !!state.classTestsOpen,
+    ontoggle: (e) => { state.classTestsOpen = e.target.open; } },
+    el('summary', {}, el('h2', { text: 'Bài kiểm tra của lớp (tải file đề)' })),
     el('p', { class: 'muted small', text: 'Tạo bài kiểm tra hoặc bài tập (tải file đề) giao cho một lớp. Học sinh xem đề và gửi bài làm trên trang của em. Chấm điểm, nhận xét ở tab "Nhập kết quả" (bấm "Nhập điểm").' }),
     el('div', { class: 'row' },
       classSelect(renderShell),
       el('button', { class: 'btn btn-gold', onclick: () => newAssessment(), text: '+ Bài kiểm tra mới' })),
-    list));
+    list);
+  view.append(box);
 
   const { data, error } = await sb.from('assessments')
     .select('id, title, week_start, max_score, assessment_files(id)').eq('class_id', state.classId)

@@ -4,7 +4,7 @@ import {
   rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
 } from '../portal/quiz-common.js?v=20261212a';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261212a';
-import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261212a';
+import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261215a';
 
 let ctx; // { state, classSelect, rerender }
 let opts = {}; // { bank: true, back } khi mở từ Ngân hàng đề
@@ -77,7 +77,16 @@ async function renderList(view) {
     return;
   }
   const total = students?.length ?? 0;
-  box.replaceChildren(...quizzes.map((z) => {
+  // Thu hồi nhanh các bài đã quá hạn để học sinh đỡ rối mắt (bài đã làm vẫn giữ).
+  const expired = quizzes.filter((z) => z.published && z.due_at && new Date(z.due_at) < new Date());
+  const tools = expired.length ? el('div', { class: 'row' }, el('button', { class: 'btn btn-outline btn-sm',
+    text: `Thu hồi ${expired.length} bài đã quá hạn`, onclick: async () => {
+      if (!await askConfirm(`Thu hồi ${expired.length} bài đã quá hạn? Học sinh sẽ không thấy các bài này nữa. Bài đã làm và điểm vẫn được giữ.`)) return;
+      const { error: e2 } = await sb.from('quizzes').update({ published: false }).in('id', expired.map((z) => z.id));
+      if (e2) { toast(errMsg(e2), 'error'); return; }
+      toast('Đã thu hồi.'); ctx.rerender();
+    } })) : null;
+  box.replaceChildren(tools ?? '', ...quizzes.map((z) => {
     const nq = z.quiz_questions?.[0]?.count ?? 0;
     const done = (z.quiz_attempts || []).filter((a) => a.submitted_at).length;
     const meta = [

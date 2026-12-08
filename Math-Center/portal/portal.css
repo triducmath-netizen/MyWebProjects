@@ -343,3 +343,52 @@ body.portal { background: var(--tdm-paper); min-height: 100vh; display: flex; fl
   .video-item { flex-wrap: wrap; }
   .video-item-thumb { width: 100%; max-width: 320px; }
 }
+
+/* ---------- Ngân hàng đề (trang giáo viên) ---------- */
+.bank-head { display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.bank-head h2 { margin: 0; }
+.grade-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.grade-chips .chip { border: 1px solid var(--tdm-line); background: var(--tdm-white); color: var(--tdm-slate); border-radius: 999px; padding: 6px 14px; font: 600 .9rem var(--tdm-font); cursor: pointer; }
+.grade-chips .chip[aria-selected=true] { background: var(--tdm-navy); border-color: var(--tdm-navy); color: #fff; }
+.bank-filters .bank-search { flex: 2 1 260px; }
+.bank-filters > .field:not(.bank-search) { flex: 1 1 120px; }
+.bank-tools > p.small { margin: 10px 0 0; }
+.bank-group { background: var(--tdm-white); border: 1px solid var(--tdm-line); border-radius: 12px; margin-bottom: 10px; }
+.bank-group > summary { padding: 14px 18px; gap: 6px 14px; align-items: center; flex-wrap: wrap; font-weight: 400; }
+.bank-group > summary::-webkit-details-marker { display: none; }
+.bank-group[open] > summary { border-bottom: 1px solid var(--tdm-line); }
+.bank-group-title { font-weight: 700; color: var(--tdm-navy); flex: 1 1 auto; }
+.bank-sub { margin: 12px 18px 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--tdm-teal); }
+.bank-row { display: flex; gap: 8px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 9px 18px; border-top: 1px solid var(--tdm-paper); }
+.bank-row:hover { background: var(--tdm-paper); }
+.bank-main { display: flex; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; flex: 1 1 320px; min-width: 0; }
+.bank-main b { color: var(--tdm-navy); }
+.bank-row .acts { display: flex; gap: 6px; align-items: center; }
+.bank-row .btn-sm { padding: 5px 12px; font-size: .85rem; }
+.lv { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; background: rgba(31,122,122,.12); color: var(--tdm-teal); }
+.lv-kha { background: rgba(201,162,63,.2); color: #7a5f17; }
+.lv-gioi { background: rgba(179,38,30,.12); color: #8c1d17; }
+.bank-row .variants { flex-basis: 100%; }
+.bank-row .variants > summary { padding: 2px 0; font-size: .85rem; font-weight: 500; color: var(--tdm-teal); width: max-content; }
+.bank-row .variants > summary::before { content: '▸ '; }
+.bank-row .variants[open] > summary::before { content: '▾ '; }
+.variant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; padding: 8px 0 4px; }
+.variant { display: flex; align-items: center; gap: 2px; border: 1px solid var(--tdm-line); border-radius: 8px; padding: 2px 4px 2px 8px; background: var(--tdm-white); }
+.linklike { background: none; border: 0; padding: 4px 0; color: var(--tdm-navy); font: 500 .88rem var(--tdm-font); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; flex: 1; text-align: left; }
+.more-menu { position: relative; }
+.more-menu > summary { display: inline-flex; padding: 5px 12px; }
+.more-menu > summary::after, .bank-row .variants > summary::after { content: none !important; }
+details.revoked > summary { padding: 8px 0; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.more-pop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 6px; padding: 8px; background: var(--tdm-white); border: 1px solid var(--tdm-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); min-width: 120px; }
+.variant .more-menu > summary { padding: 0 6px; border: 0; }
+details.class-tests > summary { padding: 0; align-items: center; }
+details.class-tests > summary::-webkit-details-marker { display: none; }
+details.class-tests > summary h2 { display: inline; font-size: 1.05rem; }
+@media (max-width: 560px) {
+  .bank-group > summary, .bank-row { padding-left: 12px; padding-right: 12px; }
+  .bank-sub { margin-left: 12px; }
+  .bank-main { flex-basis: 100%; }
+  .bank-row .acts { width: 100%; }
+  .bank-row .acts .btn-gold { flex: 1; }
+}
