@@ -9,6 +9,7 @@ import { renderBankTab } from './bank.js?v=20261212a';
 import { renderOnlineTab } from './online-results.js?v=20261212a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
 import { renderWeeklyReportTab } from './weekly-report.js?v=20261216a';
+import { renderTeacherQA, teacherUnread } from '../portal/qa.js?v=20261216a';
 
 const app = $('#app');
 const top = $('#top-actions');
@@ -72,7 +73,7 @@ async function enter(user) {
   top.replaceChildren(
     el('span', { class: 'who', text: profile.full_name || user.email }),
     el('button', { class: 'btn btn-outline btn-sm', onclick: logout, text: 'Đăng xuất' }));
-  await Promise.all([loadClasses(), refreshTrialCount()]);
+  await Promise.all([loadClasses(), refreshTrialCount(), refreshQaCount()]);
   renderShell();
 }
 
@@ -89,7 +90,7 @@ async function loadClasses() {
 }
 
 function renderShell() {
-  const tabs = [['grades', 'Nhập kết quả'], ['quiz', 'Bài tập trực tuyến'], ['online', 'Kết quả trực tuyến'], ['report', 'Báo cáo tuần'], ['bank', 'Ngân hàng đề'], ['videos', 'Video bài giảng'], ['students', 'Học sinh & tài khoản']];
+  const tabs = [['grades', 'Nhập kết quả'], ['quiz', 'Bài tập trực tuyến'], ['online', 'Kết quả trực tuyến'], ['report', 'Báo cáo tuần'], ['bank', 'Ngân hàng đề'], ['videos', 'Video bài giảng'], ['qa', state.qaUnread ? `Hỏi đáp HS (${state.qaUnread} mới)` : 'Hỏi đáp HS'], ['students', 'Học sinh & tài khoản']];
   if (isAdmin()) tabs.push(['admin', 'Lớp & giáo viên'], ['trials', state.newTrials ? `Đăng ký học thử (${state.newTrials})` : 'Đăng ký học thử']);
   const view = el('div');
   app.replaceChildren(
@@ -97,7 +98,7 @@ function renderShell() {
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(state.tab === id), text: label,
         onclick: () => { state.tab = id; state.quizId = null; state.quizResultsId = null; state.homeworkId = null; state.bankQuizId = null; renderShell(); } }))),
     view);
-  if (!state.classes.length && !['admin', 'bank', 'trials', 'online', 'videos'].includes(state.tab)) {
+  if (!state.classes.length && !['admin', 'bank', 'trials', 'online', 'videos', 'qa'].includes(state.tab)) {
     view.append(el('div', { class: 'panel empty' },
       el('h2', { text: 'Bạn chưa được phân công lớp nào' }),
       el('p', { class: 'muted', text: isAdmin()
@@ -114,9 +115,20 @@ function renderShell() {
   }
   else if (state.tab === 'report') renderWeeklyReportTab(view, { state, classSelect });
   else if (state.tab === 'videos') renderVideoAdmin(view, { state, rerender: renderShell });
+  else if (state.tab === 'qa') renderTeacherQA(view, { state, isAdmin, onChange: updateQaTab });
   else if (state.tab === 'students') renderStudents(view);
   else if (state.tab === 'trials') renderTrials(view);
   else renderAdmin(view);
+}
+
+// Số câu hỏi của học sinh gửi cho mình mà chưa xem (nhãn trên tab "Hỏi đáp HS").
+async function refreshQaCount() {
+  state.qaUnread = await teacherUnread(state.user.id).catch(() => 0);
+}
+async function updateQaTab() {
+  await refreshQaCount();
+  const tab = [...app.querySelectorAll('.tabs .tab')].find((b) => b.textContent.startsWith('Hỏi đáp HS'));
+  if (tab) tab.textContent = state.qaUnread ? `Hỏi đáp HS (${state.qaUnread} mới)` : 'Hỏi đáp HS';
 }
 
 function classSelect(onchange, { includeInactive = false } = {}) {

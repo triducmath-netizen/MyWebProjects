@@ -7,6 +7,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 import { weekSelect, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261216a';
+import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
 
 const app = $('#app');
 // Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.
@@ -244,10 +245,19 @@ async function showStudent(students, s, tab = currentTab) {
 
   const videoTab = el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === 'video'), text: 'Video bài giảng',
     onclick: () => showStudent(students, s, 'video') });
+  // Hỏi đáp: nhãn "n mới" = số câu thầy cô đã trả lời mà em chưa xem.
+  const qaLabel = parentMode ? 'Hỏi đáp' : 'Hỏi bài thầy cô';
+  const qaTab = el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === 'qa'), text: qaLabel,
+    onclick: () => showStudent(students, s, 'qa') });
+  const showQaBadge = async () => {
+    const n = parentMode ? 0 : await studentUnread(s.id).catch(() => 0);
+    qaTab.replaceChildren(qaLabel, n ? el('span', { class: 'tab-new', text: `${n} mới` }) : '');
+  };
+  showQaBadge();
   const tabs = el('div', { class: 'tabs', role: 'tablist' },
     [['weekly', 'Bài giáo viên giao'], ['summary', 'Kết quả hằng tuần'], ['report', 'Phiếu điểm tuần'], ['quiz', parentMode ? 'Bài trực tuyến đã làm' : 'Luyện đề & bài trực tuyến']].map(([id, label]) =>
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(tab === id), text: label,
-        onclick: () => showStudent(students, s, id) })), videoTab);
+        onclick: () => showStudent(students, s, id) })), videoTab, qaTab);
 
   if (parentMode) {
     head.append(el('div', { class: 'acts' },
@@ -297,6 +307,7 @@ async function showStudent(students, s, tab = currentTab) {
     renderVideoTab(listBox, grade, data || { videos: [], seen: new Set(), fresh: [] }, () => showVideoBadge(data));
     return;
   }
+  if (tab === 'qa') { renderStudentQA(listBox, s, { readOnly: parentMode, onChange: showQaBadge }); return; }
   if (tab === 'quiz') { renderQuizList(listBox, s); return; }
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
   if (tab === 'report') { renderWeekReport(listBox, s); return; }
