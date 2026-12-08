@@ -13,14 +13,16 @@
 //   chuDe:   loạt video / chương (ví dụ "Câu chặn 10 · Xác suất", "Hàm số")
 //   moTa:    một câu giới thiệu (có thể bỏ trống "")
 //   ngay:    ngày đăng, dạng "ngày/tháng/năm"
+//   hienLuc: (không bắt buộc) giờ video công khai trên YouTube, dạng '2026-12-09T11:00:00+07:00' —
+//            trước giờ đó video tự ẩn khỏi web, đến giờ tự hiện (dùng khi video YouTube đang hẹn giờ).
 //   khoi:    (không bắt buộc) các khối lớp hợp với video, ví dụ [6] hoặc [11, 12] — trang học sinh & phụ huynh
 //            đưa video này lên đầu và gắn nhãn "Hợp với lớp …" cho đúng khối của con.
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng. Xoá dấu // ở đầu dòng mẫu để dòng đó có hiệu lực.
 window.VIDEO_BAI_GIANG = [
-  { youtube: 'https://youtu.be/bTkvB0QIpIs', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xếp bóng vào túi không trùng số: cách giải khác (đi theo vòng)', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Đi theo mũi tên quả → túi → quả: các quả khép thành vòng, không có vòng 1 quả; với 5 quả chỉ có kiểu vòng 5 hoặc vòng 2 + vòng 3 — đếm từng kiểu rồi cộng.', ngay: '10/12/2026' },
-  { youtube: 'https://youtu.be/FjW1YU9RcXs', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xếp 5 quả bóng vào 5 túi, không quả nào trùng số', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Chia trường hợp theo quả 1 và việc “đổi chéo”, đưa bài 5 quả về bài 3 quả và 4 quả; kèm bẫy nhân “mỗi quả bớt một túi”.', ngay: '10/12/2026' },
-  { youtube: 'https://youtu.be/F944zWQ3y4w', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Đếm số cách lên cầu thang 19 bậc (mỗi bước 1 hoặc 2 bậc)', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Nhìn bước chân cuối cùng để lập công thức truy hồi, lập bảng cộng dần và kiểm tra lại bằng tổ hợp; cẩn thận bẫy chỉ đếm tới bậc 19.', ngay: '09/12/2026' },
-  { youtube: 'https://youtu.be/YYmXIDUDuqM', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xác suất Robot trên mặt phẳng tọa độ', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Xác suất', moTa: 'Robot nhấn nút 8 lần, 6 lệnh ngẫu nhiên: gom theo số lần mỗi loại lệnh, lập phương trình rồi đếm số dãy lệnh bằng tổ hợp.', ngay: '09/12/2026' },
+  { youtube: 'https://youtu.be/bTkvB0QIpIs', hienLuc: '2026-12-10T18:00:00+07:00', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xếp bóng vào túi không trùng số: cách giải khác (đi theo vòng)', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Đi theo mũi tên quả → túi → quả: các quả khép thành vòng, không có vòng 1 quả; với 5 quả chỉ có kiểu vòng 5 hoặc vòng 2 + vòng 3 — đếm từng kiểu rồi cộng.', ngay: '10/12/2026' },
+  { youtube: 'https://youtu.be/FjW1YU9RcXs', hienLuc: '2026-12-10T11:00:00+07:00', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xếp 5 quả bóng vào 5 túi, không quả nào trùng số', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Chia trường hợp theo quả 1 và việc “đổi chéo”, đưa bài 5 quả về bài 3 quả và 4 quả; kèm bẫy nhân “mỗi quả bớt một túi”.', ngay: '10/12/2026' },
+  { youtube: 'https://youtu.be/F944zWQ3y4w', hienLuc: '2026-12-09T18:00:00+07:00', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Đếm số cách lên cầu thang 19 bậc (mỗi bước 1 hoặc 2 bậc)', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Tổ hợp', moTa: 'Nhìn bước chân cuối cùng để lập công thức truy hồi, lập bảng cộng dần và kiểm tra lại bằng tổ hợp; cẩn thận bẫy chỉ đếm tới bậc 19.', ngay: '09/12/2026' },
+  { youtube: 'https://youtu.be/YYmXIDUDuqM', hienLuc: '2026-12-09T11:00:00+07:00', tieuDe: 'Toán nâng cao 10 · 11 · 12 — Xác suất Robot trên mặt phẳng tọa độ', khoi: [10, 11, 12], chuDe: 'Toán nâng cao · Xác suất', moTa: 'Robot nhấn nút 8 lần, 6 lệnh ngẫu nhiên: gom theo số lần mỗi loại lệnh, lập phương trình rồi đếm số dãy lệnh bằng tổ hợp.', ngay: '09/12/2026' },
   { youtube: 'https://youtu.be/os7bXJWSHPg', tieuDe: 'Câu chặn 10 — Nguyên lí tô màu: xác suất ghép thẻ hình chữ thập', khoi: [10, 11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Nguyên lí tô màu (quy tắc nhân) và bài xác suất ghép 5 thẻ vào hình chữ thập: tô ô giữa trước, tách trường hợp hai ô đối diện cùng số.', ngay: '08/12/2026' },
   { youtube: 'https://youtu.be/c4ghEF8JmIA', tieuDe: 'Câu chặn 10 — Nguyên lí vết dầu loang: đếm đường đi đổi hướng đúng 4 lần', khoi: [10, 11, 12], chuDe: 'Câu chặn 10 · Quy tắc đếm', moTa: 'Đếm đường đi ngắn nhất trên lưới bằng nguyên lí vết dầu loang; bài học sinh giỏi lưới 10 × 8, đổi hướng đúng 4 lần: cắt đường thành 5 đoạn rồi đếm bằng tổ hợp.', ngay: '07/12/2026' },
   { youtube: 'https://youtu.be/KzW1uRcozjA', tieuDe: 'Câu chặn 10 — Xác suất đa giác đều 24 đỉnh: tổng bình phương chia hết cho 4', khoi: [11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Điền 1–24 vào 24 đỉnh đa giác đều: đa giác có đúng 6 hình vuông rời nhau, bình phương chia 4 chỉ dư 0 hoặc 1 — chỉ cần xét chẵn lẻ.', ngay: '03/12/2026' },
@@ -30,6 +32,11 @@ window.VIDEO_BAI_GIANG = [
   { file: 'video/cau-chan-10-cau-01.mp4', anh: 'video/cau-chan-10-cau-01.jpg', tieuDe: 'Câu chặn 10 — Xác suất tam giác cân trong đa giác đều 39 đỉnh', khoi: [11, 12], chuDe: 'Câu chặn 10 · Xác suất', moTa: 'Đếm tam giác cân theo đỉnh cân, trừ tam giác đều — ra xác suất chỉ trong vài bước.', ngay: '30/11/2026' },
   // { youtube: 'https://youtu.be/XXXXXXXXXXX', tieuDe: 'Phương pháp học Toán hiệu quả', chuDe: 'Phương pháp học', moTa: 'Một câu giới thiệu.', ngay: '30/11/2026' },
 ];
+
+// Ẩn video chưa tới giờ công khai (hienLuc) — đến giờ tự hiện, không cần sửa lại file.
+window.VIDEO_BAI_GIANG = window.VIDEO_BAI_GIANG.filter(function (v) {
+  return !v.hienLuc || Date.now() >= Date.parse(v.hienLuc);
+});
 
 // Link kênh YouTube của Trí Đức Math (để trống '' nếu chưa có) — hiện nút "Xem kênh YouTube".
 window.KENH_YOUTUBE = 'https://www.youtube.com/@triducmath';
