@@ -23,7 +23,7 @@ Khi chủ website xác nhận thêm thông tin, ghi bổ sung vào file này (k�
   - Lớp 8: Thứ 7 8h00–11h00 · Lớp 9: Thứ 7 15h00–18h00
   - Lớp 10: Thứ 4 18h30–20h30, Thứ 6 19h00–21h00
   - Lớp 11: Thứ 3 19h00–21h00, Thứ 7 19h00–21h00
-  - Lớp 12: Thứ 2 18h30–20h30, Thứ 5 19h00–21h00
+  - Lớp 12: Thứ 2 19h00–21h00, Thứ 5 19h00–21h00
 
 ## Công cụ trực tuyến (đã chạy trên website)
 - Cổng **Học sinh & Phụ huynh**: đăng nhập bằng mã học sinh; xem kết quả kiểm tra hằng tuần (điểm, nhận xét của giáo viên, ảnh đề và bài làm).
