@@ -1,0 +1,311 @@
+@topic Bài 20. Tỉ lệ thức
+@file bai-20-ti-le-thuc
+@slug bai20-ti-le-thuc
+@hinh bai-20
+@t1 Nhận biết tỉ lệ thức | Định nghĩa tỉ lệ thức
+@t2 Thay tỉ số bằng tỉ số giữa các số nguyên | Tỉ số của hai số hữu tỉ
+@t3 Lập tỉ lệ thức từ đẳng thức hoặc từ các số đã cho | Tính chất của tỉ lệ thức
+@t4 Tìm số chưa biết trong tỉ lệ thức | Tính chất tích chéo của tỉ lệ thức
+@t5 Bài toán thực tế dùng tỉ lệ thức | Vận dụng tỉ lệ thức vào thực tế
+@t6 Biến đổi và suy luận từ tỉ lệ thức | Biến đổi tỉ lệ thức
+
+## tb BDACBADC nhận biết tỉ lệ thức, tính chất của tỉ lệ thức, tìm số chưa biết và bài toán thực tế đơn giản.
+#NB t1 TD
+Q Đẳng thức nào sau đây là một tỉ lệ thức?
+* $[2|3] = [6|9]$
+- $2 · 9 = 3 · 6$
+- $2 + 9 = 5 + 6$
+- $[2|3] = [9|6]$
+V [2*9===3*6,false,false,2*6===3*9]
+E Tỉ lệ thức là đẳng thức của hai tỉ số. Vì $2 · 9 = 3 · 6$ nên $[2|3] = [6|9]$ là tỉ lệ thức. Ở @1 và @2 không có tỉ số nào; ở @3 hai tỉ số không bằng nhau.
+#NB t3 TD
+Q Cho tỉ lệ thức $[a|b] = [c|d]$. Đẳng thức nào sau đây đúng?
+* $ad = bc$
+- $ab = cd$
+- $ac = bd$
+- $a + d = b + c$
+V [1*6===2*3,1*2===3*6,1*3===2*6,1+6===2+3]
+E Nếu $[a|b] = [c|d]$ thì hai tích chéo bằng nhau: $ad = bc$.
+#NB t1 TD
+Q Tỉ số nào sau đây lập được tỉ lệ thức với tỉ số $2 : 5$?
+* $4 : 10$
+- $5 : 2$
+- $4 : 15$
+- $6 : 10$
+V [2*10===5*4,2*2===5*5,2*15===5*4,2*10===5*6]
+E Ta có $4 : 10 = [4|10] = [2|5]$ nên $2 : 5 = 4 : 10$ là tỉ lệ thức.
+#TH t2 TD
+Q Thay tỉ số $1,2 : 3,6$ bằng tỉ số giữa hai số nguyên, ta được
+* $1 : 3$
+- $3 : 1$
+- $1 : 30$
+- $2 : 3$
+V [1.2*3===3.6*1||Math.abs(1.2*3-3.6)<1e-9,false,Math.abs(1.2*30-3.6)<1e-9,Math.abs(1.2*3-7.2)<1e-9]
+E $1,2 : 3,6 = [1,2|3,6] = [12|36] = [1|3]$. Vậy tỉ số đã cho bằng $1 : 3$.
+#TH t3 TD
+Q Từ đẳng thức $3 · 8 = 4 · 6$ suy ra tỉ lệ thức nào sau đây?
+* $[3|4] = [6|8]$
+- $[3|8] = [4|6]$
+- $[3|4] = [8|6]$
+- $[6|3] = [4|8]$
+V [3*8===4*6,3*6===8*4,3*6===4*8,6*8===3*4]
+E Chia hai vế của $3 · 8 = 4 · 6$ cho $4 · 8$ ta được $[3|4] = [6|8]$. Các phương án còn lại có hai tích chéo không bằng nhau.
+#TH t4 TD
+Q Giá trị của $x$ trong tỉ lệ thức $[x|8] = [3|4]$ là
+* 6
+- 12
+- 4
+- 24
+V 8*3/4
+E Từ $[x|8] = [3|4]$ suy ra $x = [8 · 3|4] = 6$.
+#TH t4 TD
+Q Giá trị của $x$ trong tỉ lệ thức $[5|x] = [15|-12]$ là
+* $-4$
+- $4$
+- $-36$
+- $-20$
+V 5*(-12)/15
+E Từ $[5|x] = [15|-12]$ suy ra $x = [5 · (-12)|15] = -4$. Chọn @1 là do quên dấu trừ.
+#VD t5 MH,GQ
+Q Để pha nước muối sinh lí, cứ 2 lít nước tinh khiết cần 18 g muối. Nếu có 63 g muối thì cần bao nhiêu lít nước tinh khiết để pha đúng tỉ lệ trên?
+* 7 lít
+- 9 lít
+- 3,5 lít
+- 14 lít
+V 2*63/18
+E Gọi $x$ (lít) là lượng nước cần dùng. Ta có tỉ lệ thức $[2|18] = [x|63]$, suy ra $x = [2 · 63|18] = 7$ (lít).
+#TH t3 TD
+Q Cho tỉ lệ thức $[4|10] = [6|15]$.
++ Hai tích chéo $4 · 15$ và $10 · 6$ bằng nhau. || $4 · 15 = 60$ và $10 · 6 = 60$.
++ Tỉ lệ thức đã cho còn được viết là $4 : 10 = 6 : 15$. || Tỉ lệ thức $[a|b] = [c|d]$ còn được viết là $a : b = c : d$.
++ Từ tỉ lệ thức đã cho suy ra $[4|6] = [10|15]$. || Hai tích chéo $4 · 15 = 6 · 10 = 60$ nên đây là một tỉ lệ thức.
+- Từ tỉ lệ thức đã cho suy ra $[4|15] = [6|10]$. || Hai tích chéo $4 · 10 = 40$ và $15 · 6 = 90$ khác nhau.
+V [4*15===10*6,4*15===10*6,4*15===6*10,4*10===15*6]
+#TH t5 MH,TD
+Q Quốc kì Việt Nam có tỉ số giữa chiều rộng và chiều dài bằng $2 : 3$.
++ Lá cờ rộng 40 cm, dài 60 cm đúng tỉ lệ quy định. || $[40|60] = [2|3]$.
++ Lá cờ rộng 1 m, dài 1,5 m đúng tỉ lệ quy định. || $[1|1,5] = [10|15] = [2|3]$.
+- Lá cờ đúng tỉ lệ có chiều dài 90 cm thì chiều rộng là 135 cm. || Gọi $x$ (cm) là chiều rộng, ta có $[x|90] = [2|3]$ nên $x = [90 · 2|3] = 60$ (cm).
+- Nếu tăng gấp đôi chiều rộng và giữ nguyên chiều dài của một lá cờ đúng tỉ lệ thì được lá cờ mới vẫn đúng tỉ lệ. || Khi đó tỉ số giữa chiều rộng và chiều dài là $4 : 3$, khác $2 : 3$.
+V [40*3===60*2,1*3===1.5*2,90*2/3===135,4*3===3*2]
+#TH t4 TD
+Q Tìm $x$, biết $[x|1,5] = [4|3]$.
+A 2
+V 1.5*4/3
+E $x = [1,5 · 4|3] = 2$.
+#TH t4 TD
+Q Tìm $x$, biết $2 : x = 0,4 : 1,8$.
+A 9
+V 2*1.8/0.4
+E Từ tỉ lệ thức suy ra $0,4 · x = 2 · 1,8 = 3,6$. Do đó $x = 3,6 : 0,4 = 9$.
+#VD t5 MH,GQ
+Q Để gói 8 chiếc bánh chưng cần 3,6 kg gạo nếp. Hỏi để gói 30 chiếc bánh chưng cùng loại cần bao nhiêu kilôgam gạo nếp?
+A 13,5
+V 3.6*30/8
+E Gọi $x$ (kg) là khối lượng gạo nếp cần tìm. Ta có $[8|3,6] = [30|x]$, suy ra $x = [3,6 · 30|8] = 13,5$ (kg).
+#VD t5 MH,GQ
+Q Một mảnh vườn hình chữ nhật có chiều dài 40 m, chiều rộng 24 m. Lan vẽ mô phỏng mảnh vườn đúng tỉ lệ bằng một hình chữ nhật có chiều dài 25 cm. Hỏi chiều rộng của hình Lan vẽ bằng bao nhiêu xentimét?
+A 15
+V 24*25/40
+E Gọi $x$ (cm) là chiều rộng của hình vẽ. Vì vẽ đúng tỉ lệ nên $[x|25] = [24|40]$, suy ra $x = [25 · 24|40] = 15$ (cm).
+
+## kha CABDACDB lập tỉ lệ thức, tìm số chưa biết và vận dụng tỉ lệ thức vào các bài toán thực tế.
+#TH t1 TD
+Q Cặp tỉ số nào sau đây lập thành một tỉ lệ thức?
+* $0,5 : 1,25$ và $4 : 10$
+- $[3|5] : 6$ và $1 : 6$
+- $1,2 : 2$ và $5 : 3$
+- $[1|2] : [1|3]$ và $2 : 3$
+V [0.5*10===1.25*4,3*6===30*1,12*3===20*5,3*3===2*2]
+E $0,5 : 1,25 = [50|125] = [2|5]$ và $4 : 10 = [2|5]$ nên hai tỉ số này lập thành tỉ lệ thức. Các cặp còn lại không bằng nhau: $[3|5] : 6 = [1|10]$; $1,2 : 2 = [3|5]$; $[1|2] : [1|3] = [3|2]$.
+#TH t2 TD
+Q Thay tỉ số $[6|7] : [9|14]$ bằng tỉ số giữa hai số nguyên, ta được
+* $4 : 3$
+- $3 : 4$
+- $27 : 49$
+- $2 : 3$
+V [6*14*3===7*9*4,6*14*4===7*9*3,6*14*49===7*9*27,6*14*3===7*9*2]
+E $[6|7] : [9|14] = [6|7] · [14|9] = [84|63] = [4|3]$. Chọn @2 là do nhân hai phân số mà quên đảo ngược số chia.
+#TH t3 TD
+Q Từ bốn số 4; 6; 10; 15 (mỗi số dùng đúng một lần) có thể lập được bao nhiêu tỉ lệ thức dạng $[a|b] = [c|d]$ (không kể việc đổi chỗ hai vế)?
+* 4
+- 1
+- 2
+- 8
+V (()=>{const L=[4,6,10,15];let n=0;for(const a of L)for(const b of L)for(const c of L)for(const d of L)if(new Set([a,b,c,d]).size===4&&a*d===b*c)n++;return n/2})()
+E Trong bốn số đã cho chỉ có $4 · 15 = 6 · 10$ (cùng bằng 60). Từ đẳng thức này lập được 4 tỉ lệ thức: $[4|6] = [10|15]$; $[4|10] = [6|15]$; $[15|6] = [10|4]$; $[15|10] = [6|4]$.
+#TH t4 TD
+Q Số dương $x$ thoả mãn $[x|9] = [4|x]$ là
+* 6
+- 36
+- 18
+- 13
+V Math.sqrt(36)
+E Từ tỉ lệ thức suy ra $x · x = 9 · 4 = 36$. Vì $x > 0$ nên $x = 6$. Chọn @1 là do nhầm $x^2$ với $x$.
+#VD t4 TD,GQ
+Q Giá trị của $x$ thoả mãn $[x + 1|6] = [5|3]$ là
+* 9
+- 10
+- 11
+- 1,5
+V 5*6/3-1
+E Ta có $x + 1 = [6 · 5|3] = 10$. Do đó $x = 10 - 1 = 9$.
+#VD t3 TD
+Q Cho $3x = 4y$ với $x, y$ khác 0. Tỉ lệ thức nào sau đây đúng?
+* $[x|4] = [y|3]$
+- $[x|3] = [y|4]$
+- $[x|y] = [3|4]$
+- $[3|x] = [4|y]$
+V [4*3===4*3,4*4===3*3,4*4===3*3,3*3===4*4]
+E Chia cả hai vế của $3x = 4y$ cho 12 ta được $[x|4] = [y|3]$. Các phương án còn lại đều dẫn tới $4x = 3y$.
+#VD t5 MH,GQ
+Q Để cày xong một cánh đồng trong 10 ngày cần 12 máy cày. Muốn cày xong cánh đồng đó trong 8 ngày thì cần bao nhiêu máy cày (năng suất các máy như nhau)?
+* 15 máy
+- 10 máy
+- 18 máy
+- 14 máy
+V 12*10/8
+E Gọi $x$ là số máy cày cần tìm. Khối lượng công việc không đổi nên $x · 8 = 12 · 10$, tức là $[x|12] = [10|8]$. Suy ra $x = [12 · 10|8] = 15$ (máy).
+#VD t5 MH,GQ
+Q Trên bản đồ tỉ lệ $1 : 50\,000$, hai địa điểm cách nhau 6 cm. Khoảng cách trên thực tế giữa hai địa điểm đó là
+* 3 km
+- 30 km
+- 0,3 km
+- 12 km
+V 6*50000/100000
+E Gọi $x$ (cm) là khoảng cách thực tế, ta có $[6|x] = [1|50\,000]$ nên $x = 6 · 50\,000 = 300\,000$ (cm) $= 3$ (km).
+#VD t5 MH,GQ
+Q Một mảnh đất hình chữ nhật có chiều dài 45 m, chiều rộng 30 m. An vẽ mô phỏng mảnh đất bằng hình chữ nhật dài 18 cm, rộng 12 cm; Bình vẽ bằng hình chữ nhật dài 15 cm, rộng 9 cm.
++ Tỉ số giữa chiều rộng và chiều dài của mảnh đất là $2 : 3$. || $[30|45] = [2|3]$.
++ An vẽ đúng tỉ lệ thực tế. || $[12|18] = [2|3]$, bằng tỉ số giữa chiều rộng và chiều dài của mảnh đất.
+- Bình vẽ đúng tỉ lệ thực tế. || $[9|15] = [3|5]$, khác $[2|3]$.
++ Nếu giữ nguyên chiều rộng 9 cm thì Bình cần vẽ chiều dài 13,5 cm để đúng tỉ lệ. || Gọi $x$ (cm) là chiều dài cần vẽ, ta có $[9|x] = [2|3]$ nên $x = [9 · 3|2] = 13,5$ (cm).
+V [30*3===45*2,12*3===18*2,9*3===15*2,9*3/2===13.5]
+#VD t6 TD
+Q Cho hai số $x, y$ khác 0 thoả mãn $[x|y] = [5|7]$.
++ $7x = 5y$ || Hai tích chéo của một tỉ lệ thức bằng nhau.
++ $[x|5] = [y|7]$ || Từ $7x = 5y$, chia hai vế cho 35 ta được $[x|5] = [y|7]$.
+- Luôn có $[x|7] = [5|y]$. || Tỉ lệ thức này tương đương $xy = 35$, không phải lúc nào cũng đúng. Chẳng hạn $x = 10$, $y = 14$ thì $xy = 140$.
+- Nếu $x = 15$ thì $y = 20$. || $y = [7x|5] = [7 · 15|5] = 21$.
+V [7*10===5*14,10*7===14*5,10*14===7*5,7*15/5===20]
+#VD t4 TD,GQ
+Q Tìm $x$, biết $[2x - 3|4] = [9|6]$.
+A 4,5
+V (9*4/6+3)/2
+E $2x - 3 = [4 · 9|6] = 6$, suy ra $2x = 9$. Vậy $x = 4,5$.
+#VD t4 TD
+Q Tìm $x$, biết $[1|3] : x = [2|5] : 0,6$. Viết kết quả dưới dạng số thập phân.
+A 0,5
+V (1/3*0.6)/(2/5)
+E Từ tỉ lệ thức suy ra $[2|5] · x = [1|3] · 0,6 = 0,2$. Do đó $x = 0,2 : 0,4 = 0,5$.
+#VD t5 MH,GQ
+Q Để có màu sơn như ý, người thợ pha sơn trắng và sơn xanh theo tỉ lệ $5 : 2$ (theo thể tích). Hỏi với 12,5 lít sơn trắng thì cần pha bao nhiêu lít sơn xanh?
+A 5
+V 12.5*2/5
+E Gọi $x$ (lít) là lượng sơn xanh cần pha. Ta có $[12,5|x] = [5|2]$, suy ra $x = [12,5 · 2|5] = 5$ (lít).
+#VD t5 MH,GT
+Q Vào cùng một thời điểm, một cái cọc cao 1,5 m có bóng trên mặt đất dài 0,9 m và một cây có bóng trên mặt đất dài 5,4 m (hình vẽ). Biết rằng tỉ số giữa chiều cao và độ dài bóng của cây và của cọc bằng nhau. Hỏi cây cao bao nhiêu mét?
+F {p:{A:[0,3],B:[0,0],C:[1.8,0],D:[4.4,1.2],E:[4.4,0],F:[5.12,0]},sg:['A B','B C','A C','D E','E F','D F'],an:['A B C v','D E F v'],tx:[[-0.4,1.5,'?'],[0.9,-0.4,'5,4 m'],[3.8,0.6,'1,5 m'],[4.8,-0.4,'0,9 m'],[0,3.3,'cây'],[4.4,1.5,'cọc']]}
+A 9
+V 1.5*5.4/0.9
+E Gọi $x$ (m) là chiều cao của cây. Ta có $[x|5,4] = [1,5|0,9]$, suy ra $x = [5,4 · 1,5|0,9] = 9$ (m).
+
+## gioi ADCBDBAC biến đổi tỉ lệ thức, tìm số chưa biết và bài toán thực tế nâng cao.
+#VD t6 TD
+Q Cho tỉ lệ thức $[a|b] = [c|d]$ với $a, b, c, d$ là các số dương. Đẳng thức nào sau đây không suy ra được từ tỉ lệ thức đã cho?
+* $[a|d] = [b|c]$
+- $[a|c] = [b|d]$
+- $[b|a] = [d|c]$
+- $[d|b] = [c|a]$
+V [2*4!==6*3,2*6!==4*3,3*4!==2*6,6*2!==3*4]
+E Từ $[a|b] = [c|d]$ có $ad = bc$. Các đẳng thức ở @1, @2, @3 đều có hai tích chéo là $ad$ và $bc$ nên đúng. Còn $[a|d] = [b|c]$ tương đương $ac = bd$, không suy ra được; chẳng hạn $[2|3] = [4|6]$ nhưng $[2|6] \ne [3|4]$.
+#VD t4 TD,GQ
+Q Giá trị của $x$ lớn hơn 1 thoả mãn $[x - 1|4] = [9|x - 1]$ là
+* 7
+- 6
+- 37
+- 13
+V 1+Math.sqrt(36)
+E Ta có $(x - 1)^2 = 4 · 9 = 36$. Vì $x > 1$ nên $x - 1 = 6$, do đó $x = 7$. Chọn @1 là do quên cộng 1.
+#VD t3 TD,GQ
+Q Có bao nhiêu số $x$ sao cho từ bốn số 2; 6; 12; $x$ (mỗi số dùng đúng một lần) lập được một tỉ lệ thức?
+* 3
+- 1
+- 2
+- 4
+V new Set([6*12/2,2*12/6,2*6/12]).size
+E Từ bốn số lập được tỉ lệ thức khi tích của hai số này bằng tích của hai số còn lại. Xét số được nhân với $x$: $2x = 6 · 12$ thì $x = 36$; $6x = 2 · 12$ thì $x = 4$; $12x = 2 · 6$ thì $x = 1$. Vậy có 3 số $x$.
+#VD t6 TD,GQ
+Q Cho $[x|y] = [3|4]$ với $x, y$ khác 0. Giá trị của biểu thức $[2x + y|3x - y]$ là
+* 2
+- 5
+- 1
+- 0,5
+V (6+4)/(9-4)
+E Từ $[x|y] = [3|4]$ suy ra $[x|3] = [y|4]$. Đặt tỉ số chung là $k$ ($k \ne 0$) thì $x = 3k$, $y = 4k$. Biểu thức bằng $[6k + 4k|9k - 4k] = [10k|5k] = 2$.
+#VDC t6 TD,GQ
+Q Cho $[3x - y|x + y] = [3|4]$ với $y \ne 0$. Tỉ số $[x|y]$ bằng
+* $[7|9]$
+- $[9|7]$
+- $[3|4]$
+- $[7|15]$
+V [7/9,9/7,3/4,7/15].map(r=>Math.abs((3*r-1)/(r+1)-0.75)<1e-9)
+E Từ tỉ lệ thức suy ra $4(3x - y) = 3(x + y)$, tức là $12x - 4y = 3x + 3y$. Do đó $9x = 7y$, suy ra $[x|y] = [7|9]$. Chọn @1 là do lập ngược tỉ số.
+#VD t5 MH,GQ
+Q Khi xay xát, cứ 100 kg thóc thu được 65 kg gạo. Muốn thu được 1,3 tấn gạo thì cần xay bao nhiêu tấn thóc?
+* 2 tấn
+- 0,845 tấn
+- 1,95 tấn
+- 2,6 tấn
+V 1.3*100/65
+E Gọi $x$ (tấn) là khối lượng thóc cần xay. Ta có $[1,3|x] = [65|100]$, suy ra $x = [1,3 · 100|65] = 2$ (tấn). Chọn @1 là do lấy 65% của 1,3 tấn.
+#VD t4 TD
+Q Tất cả các giá trị của $x$ thoả mãn $[x|-2] = [-18|x]$ là
+* $x = 6$ hoặc $x = -6$
+- $x = 6$
+- $x = -6$
+- không có giá trị nào
+V [36===(-2)*(-18),false,false,false]
+E Ta có $x · x = (-2) · (-18) = 36$, tức là $x^2 = 36$. Suy ra $x = 6$ hoặc $x = -6$.
+#VDC t6 TD
+Q Cho tỉ lệ thức $[a|b] = [c|d]$ với $a, b, c, d$ là các số dương. Đẳng thức nào sau đây luôn đúng?
+* $[a + b|b] = [c + d|d]$
+- $[a + b|c] = [c + d|d]$
+- $[a|a + d] = [c|b + c]$
+- $[a + 1|b + 1] = [c + 1|d + 1]$
+V [3*6===2*9,3*6===3*9,1*5===7*3,2*7===3*4]
+E Cộng 1 vào hai vế của $[a|b] = [c|d]$ ta được $[a|b] + 1 = [c|d] + 1$, tức là $[a + b|b] = [c + d|d]$. Thử với $[1|2] = [3|6]$ thấy ba đẳng thức còn lại đều sai.
+#VD t6 TD,GQ
+Q Cho hai số $x, y$ khác 0 thoả mãn $[x|y] = [2|3]$.
++ $[x|2] = [y|3]$ || Từ $[x|y] = [2|3]$ có $3x = 2y$, chia hai vế cho 6 ta được $[x|2] = [y|3]$.
++ $[x + y|y] = [5|3]$ || $[x + y|y] = [x|y] + 1 = [2|3] + 1 = [5|3]$.
++ Nếu $x > 0$ và $xy = 54$ thì $x + y = 15$. || Đặt $x = 2k$, $y = 3k$ ($k > 0$) thì $6k^2 = 54$, $k^2 = 9$, $k = 3$. Khi đó $x = 6$, $y = 9$, tổng bằng 15.
+- Luôn có $[x + 1|y + 1] = [3|4]$. || Chẳng hạn $x = 4$, $y = 6$ thì $[x + 1|y + 1] = [5|7]$, khác $[3|4]$.
+V [4*3===6*2,(4+6)*3===6*5,2*Math.sqrt(54/6)+3*Math.sqrt(54/6)===15,(4+1)*4===(6+1)*3]
+#VD t5 MH,GQ
+Q Ở một vùng biển, cứ 20 kg nước biển chứa 0,7 kg muối.
++ Tỉ số giữa khối lượng muối và khối lượng nước biển là $7 : 200$. || $0,7 : 20 = 7 : 200$.
++ 50 kg nước biển chứa 1,75 kg muối. || Gọi $x$ (kg) là khối lượng muối, ta có $[x|50] = [7|200]$ nên $x = [50 · 7|200] = 1,75$ (kg).
+- Muốn có 21 kg muối cần 500 kg nước biển. || Khối lượng nước biển cần là $[21 · 200|7] = 600$ (kg).
++ Đổ thêm 15 kg nước ngọt (không chứa muối) vào 20 kg nước biển thì tỉ số giữa khối lượng muối và khối lượng nước thu được là $1 : 50$. || Lượng muối vẫn là 0,7 kg, khối lượng nước thu được là 35 kg. Tỉ số là $0,7 : 35 = 7 : 350 = 1 : 50$.
+V [0.7*200===7*20,50*7/200===1.75,21*200/7===500,Math.abs(0.7*50-35)<1e-9]
+#VD t4 TD,GQ
+Q Tìm $x$, biết $[x + 2|x - 3] = [3|2]$.
+A 13
+V 2*2+3*3
+E Từ tỉ lệ thức suy ra $2(x + 2) = 3(x - 3)$, tức là $2x + 4 = 3x - 9$. Do đó $x = 13$ (thoả mãn $x - 3 \ne 0$).
+#VDC t4 TD,GQ
+Q Tìm số dương $x$, biết $[2x + 1|3] = [27|2x + 1]$.
+A 4
+V (Math.sqrt(81)-1)/2
+E Ta có $(2x + 1)^2 = 3 · 27 = 81$. Vì $x > 0$ nên $2x + 1 = 9$, suy ra $x = 4$.
+#VDC t5 MH,GQ
+Q Ở lớp 7A, tỉ số giữa số học sinh nam và số học sinh nữ là $[4|5]$. Sau khi có thêm 2 học sinh nam chuyển đến thì tỉ số đó là $[9|10]$. Hỏi lúc đầu lớp 7A có bao nhiêu học sinh?
+A 36
+V (()=>{for(let k=1;k<50;k++)if((4*k+2)*10===5*k*9)return 9*k})()
+E Số học sinh nữ không đổi. Trước khi có học sinh mới, số nam bằng $[4|5]$ số nữ; sau đó bằng $[9|10]$ số nữ. Hai học sinh nam mới ứng với $[9|10] - [4|5] = [1|10]$ (số nữ). Số học sinh nữ là $2 : [1|10] = 20$, số nam lúc đầu là $20 · [4|5] = 16$. Vậy lúc đầu lớp có $20 + 16 = 36$ học sinh.
+#VDC t5 MH,GQ
+Q Màn hình một chiếc ti vi hình chữ nhật có tỉ số giữa chiều dài và chiều rộng là $16 : 9$. Biết chiều dài hơn chiều rộng 35 cm. Hỏi chiều dài của màn hình bằng bao nhiêu xentimét?
+A 80
+V 35/(16-9)*16
+E Gọi $x$ (cm) là chiều dài thì chiều rộng là $x - 35$ (cm). Ta có $[x|x - 35] = [16|9]$, suy ra $9x = 16(x - 35) = 16x - 560$. Do đó $7x = 560$, $x = 80$ (cm).

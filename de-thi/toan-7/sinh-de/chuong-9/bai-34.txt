@@ -1,0 +1,313 @@
+@topic Bài 34. Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác
+@file bai-34-ba-duong-trung-tuyen-phan-giac
+@slug bai34-ba-duong-trung-tuyen-phan-giac
+@hinh bai-34
+@t1 Nhận biết đường trung tuyến, đường phân giác, trọng tâm | Đường trung tuyến, đường phân giác của tam giác
+@t2 Tính độ dài nhờ tính chất trọng tâm | Tính chất ba đường trung tuyến
+@t3 Tính góc tạo bởi các đường phân giác | Tính chất ba đường phân giác
+@t4 Điểm cách đều ba cạnh, khoảng cách và diện tích | Giao điểm ba đường phân giác cách đều ba cạnh
+@t5 Trung tuyến, phân giác trong tam giác cân, tam giác đều | Tính chất của tam giác cân, tam giác đều
+@t6 Suy luận, so sánh, diện tích liên quan đến trọng tâm | Vận dụng tính chất trọng tâm
+
+## tb BDACACBD nhận biết trung tuyến, phân giác, trọng tâm và tính độ dài, tính góc đơn giản.
+#NB t1 GT
+Q Trong hình vẽ, đường trung tuyến xuất phát từ đỉnh A của tam giác ABC là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),H:k.Ha('s'),D:k.Da('s'),M:k.Ma('s')},sg:['A B','B M 1','M C 1','C A','A H','A D','A M'],an:['A H B v','B A D - 0.6','D A C - 0.68']}))(K([0.9,2.9],[0,0],[5.4,0]))
+* AM
+- AD
+- AH
+- BC
+V [mid(M,B,C),mid(D,B,C),mid(H,B,C),false]
+E Đường trung tuyến xuất phát từ A là đoạn thẳng nối A với trung điểm của BC. Vì $MB = MC$ nên AM là đường trung tuyến. AD là đường phân giác.
+#NB t2 TD
+Q Cho tam giác ABC có đường trung tuyến AM và trọng tâm G. Khẳng định nào sau đây đúng?
+* $GA = [2|3]AM$
+- $GA = [1|3]AM$
+- $GA = [1|2]AM$
+- $GA = [3|2]AM$
+E Trọng tâm cách mỗi đỉnh một khoảng bằng $[2|3]$ độ dài đường trung tuyến đi qua đỉnh ấy nên $GA = [2|3]AM$.
+#NB t4 TD
+Q Giao điểm của ba đường phân giác của một tam giác
+* cách đều ba cạnh của tam giác
+- cách đều ba đỉnh của tam giác
+- là trung điểm của một cạnh của tam giác
+- là trọng tâm của tam giác
+E Ba đường phân giác của một tam giác đồng quy tại một điểm, điểm này cách đều ba cạnh của tam giác đó.
+#TH t2 GT,TD
+Q Cho tam giác ABC có đường trung tuyến $AM = 9$ cm, G là trọng tâm (hình vẽ). Độ dài GA là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),M:k.Ma('s'),N:k.Mb('ne'),G:k.G('se')},sg:['A B','B M 1','M C 1','C N 2','N A 2','A M','B N']}))(K([1.4,3],[0,0],[5,0]))
+* 6 cm
+- 3 cm
+- 4,5 cm
+- 18 cm
+V 9*2/3
+E $GA = [2|3]AM = [2|3] · 9 = 6$ (cm). Số 3 cm là độ dài GM.
+#TH t2 TD
+Q Cho tam giác ABC có đường trung tuyến AM và trọng tâm G. Biết $GM = 2$ cm. Độ dài AM là
+* 6 cm
+- 4 cm
+- 3 cm
+- 8 cm
+V 2*3
+E $GM = [1|3]AM$ nên $AM = 3GM = 6$ (cm). Số 4 cm là độ dài GA.
+#TH t4 TD
+Q Ba đường phân giác của tam giác ABC cắt nhau tại I. Biết khoảng cách từ I đến BC bằng 3 cm. Khoảng cách từ I đến AB bằng
+* 3 cm
+- 6 cm
+- 1,5 cm
+- 9 cm
+V 3
+E Giao điểm ba đường phân giác cách đều ba cạnh của tam giác nên khoảng cách từ I đến AB cũng bằng 3 cm.
+#TH t3 TD
+Q Cho tam giác ABC có $<B> = 70°$, hai đường phân giác của góc A và góc C cắt nhau tại I. Số đo góc IBC là
+* 35°
+- 70°
+- 55°
+- 20°
+V 70/2
+E Ba đường phân giác đồng quy nên BI là đường phân giác của góc B. Vậy $<IBC> = 70° : 2 = 35°$.
+#TH t1 MH
+Q Một miếng bìa hình tam giác có thể đặt thăng bằng trên một giá nhọn tại điểm nào của miếng bìa?
+* Giao điểm ba đường trung tuyến
+- Giao điểm ba đường phân giác
+- Trung điểm của cạnh lớn nhất
+- Chân đường phân giác của góc lớn nhất
+E Miếng bìa hình tam giác đặt thăng bằng được trên giá nhọn tại trọng tâm, tức là giao điểm của ba đường trung tuyến.
+#TH t2 GT,TD
+Q Cho tam giác ABC có hai đường trung tuyến BN và CP cắt nhau tại G (hình vẽ). Biết $BN = 12$ cm, $CP = 9$ cm.
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),N:k.Mb('ne'),P:k.Mc('nw'),G:k.G('s')},sg:['A P 1','P B 1','B C','C N 2','N A 2','B N','C P']}))(K([1.9,3.2],[0,0],[5,0]))
++ $BG = 8$ cm || G là trọng tâm nên $BG = [2|3]BN = 8$ (cm).
++ $GP = 3$ cm || $GP = [1|3]CP = 3$ (cm).
+- $GN = 6$ cm || $GN = [1|3]BN = 4$ (cm).
++ Đường thẳng AG đi qua trung điểm của BC. || Ba đường trung tuyến đồng quy tại G nên đường thẳng AG chứa đường trung tuyến thứ ba.
+V [12*2/3===8,9/3===3,12/3===6,true]
+#TH t3 TD
+Q Cho tam giác ABC có $<A> = 80°$, $<B> = 60°$, ba đường phân giác cắt nhau tại I.
++ $<ACB> = 40°$ || $180° - 80° - 60° = 40°$.
++ $<IBC> = 30°$ || BI là tia phân giác của góc B nên $<IBC> = 60° : 2 = 30°$.
++ $<BIC> = 130°$ || $<ICB> = 20°$ nên $<BIC> = 180° - 30° - 20° = 130°$.
+- I cách đều ba đỉnh của tam giác ABC. || I cách đều ba cạnh của tam giác. Vì $<IBC> \ne <ICB>$ nên $IB \ne IC$.
+V [180-80-60===40,60/2===30,180-30-20===130,30===20]
+#TH t2 TD
+Q Cho tam giác ABC có đường trung tuyến AM và trọng tâm G. Biết $GA = 10$ cm. Tính độ dài AM (đơn vị: cm).
+A 15
+V 10*3/2
+E $GA = [2|3]AM$ nên $AM = [3|2]GA = [3|2] · 10 = 15$ (cm).
+#VD t3 TD,GQ
+Q Cho tam giác ABC có $<A> = 60°$, hai đường phân giác của góc B và góc C cắt nhau tại I. Tính số đo góc BIC (đơn vị: độ).
+A 120
+V 180-(180-60)/2
+E $<B> + <C> = 180° - 60° = 120°$ nên $<IBC> + <ICB> = 60°$. Vậy $<BIC> = 180° - 60° = 120°$.
+#TH t5 TD
+Q Cho tam giác ABC cân tại A có $<BAC> = 50°$, AM là đường trung tuyến. Tính số đo góc BAM (đơn vị: độ).
+A 25
+V 50/2
+E Tam giác ABC cân tại A nên $\triangle ABM = \triangle ACM$ (c.c.c), do đó AM cũng là đường phân giác. Vậy $<BAM> = 50° : 2 = 25°$.
+#VD t4 TD,GQ
+Q Ba đường phân giác của tam giác ABC cắt nhau tại I. Biết khoảng cách từ I đến AB bằng 4 cm và $BC = 10$ cm. Tính diện tích tam giác IBC (đơn vị: cm²).
+A 20
+V 10*4/2
+E I cách đều ba cạnh nên khoảng cách từ I đến BC cũng bằng 4 cm. Diện tích tam giác IBC là $[1|2] · 10 · 4 = 20$ (cm²).
+
+## kha ABDCBACD vận dụng tính chất trọng tâm, giao điểm ba đường phân giác để tính độ dài, số đo góc, diện tích.
+#TH t2 TD
+Q Cho tam giác ABC có đường trung tuyến AM và trọng tâm G. Khẳng định nào sau đây sai?
+* $GM = [1|2]AM$
+- $GA = 2GM$
+- $GM = [1|3]AM$
+- $AM = [3|2]GA$
+V [1/3!==1/2,2!==2,false,false]
+E G là trọng tâm nên $GA = [2|3]AM$, $GM = [1|3]AM$, suy ra $GA = 2GM$ và $AM = [3|2]GA$. Khẳng định $GM = [1|2]AM$ là sai.
+#TH t3 TD
+Q Cho tam giác ABC có $<A> = 70°$, $<B> = 50°$. Hai đường phân giác của góc A và góc B cắt nhau tại I. Số đo góc ACI là
+* 30°
+- 60°
+- 25°
+- 35°
+V (180-70-50)/2
+E $<C> = 180° - 70° - 50° = 60°$. Ba đường phân giác đồng quy nên CI là đường phân giác của góc C. Vậy $<ACI> = 30°$.
+#VD t3 GT,GQ
+Q Cho tam giác ABC có $<A> = 100°$, hai đường phân giác của góc B và góc C cắt nhau tại I (hình vẽ). Số đo góc BIC là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),I:k.I('n')},sg:['A B','B C','C A','B I','C I'],an:['A B I - 0.7','I B C - 0.8','B C I - 0.8','I C A - 0.8','I C A - 0.9','B C I - 0.9']}))(K([1.9,2.026],[0,0],[5,0]))
+* 140°
+- 130°
+- 80°
+- 100°
+V 180-(180-100)/2
+E $<B> + <C> = 180° - 100° = 80°$ nên $<IBC> + <ICB> = 40°$. Vậy $<BIC> = 180° - 40° = 140°$.
+#VD t3 TD,GQ
+Q Cho tam giác ABC có hai đường phân giác của góc B và góc C cắt nhau tại I. Biết $<BIC> = 125°$. Số đo góc A là
+* 70°
+- 55°
+- 110°
+- 65°
+V 180-2*(180-125)
+E $<IBC> + <ICB> = 180° - 125° = 55°$ nên $<B> + <C> = 110°$. Vậy $<A> = 180° - 110° = 70°$.
+#VD t5 TD
+Q Cho tam giác ABC có hai đường trung tuyến BM và CN bằng nhau. Khẳng định nào sau đây đúng?
+* Tam giác ABC cân tại A
+- Tam giác ABC cân tại B
+- Tam giác ABC cân tại C
+- Tam giác ABC vuông tại A
+E Gọi G là trọng tâm. Vì $BM = CN$ nên $GB = GC$ và $GM = GN$. Do đó $\triangle GNB = \triangle GMC$ (c.g.c), suy ra $NB = MC$. Mà $AB = 2NB$, $AC = 2MC$ nên $AB = AC$, tam giác ABC cân tại A.
+#VD t5 TD,GQ
+Q Cho tam giác ABC cân tại A có hai đường trung tuyến BM và CN cắt nhau tại G. Biết $BM = 12$ cm. Tổng $GB + GC$ bằng
+* 16 cm
+- 8 cm
+- 12 cm
+- 24 cm
+V 2*12*2/3
+E Tam giác ABC cân tại A nên $CN = BM = 12$ cm. Ta có $GB = GC = [2|3] · 12 = 8$ (cm). Vậy $GB + GC = 16$ cm.
+#VD t6 GT,GQ
+Q Cho tam giác ABC có diện tích 36 cm², trọng tâm G (hình vẽ). Diện tích tam giác GBC là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),M:k.Ma('s'),G:k.G('ne')},fill:['G B C'],sg:['A B','B M 1','M C 1','C A','A M','G B','G C']}))(K([1.6,3],[0,0],[5,0]))
+* 12 cm²
+- 18 cm²
+- 9 cm²
+- 6 cm²
+V 36/3
+E Vì $GM = [1|3]AM$ nên diện tích tam giác GBM bằng $[1|3]$ diện tích tam giác ABM, diện tích tam giác GCM bằng $[1|3]$ diện tích tam giác ACM. Vậy diện tích tam giác GBC bằng $[1|3] · 36 = 12$ (cm²).
+#VD t5 TD,GQ
+Q Cho tam giác đều ABC có đường trung tuyến dài 6 cm. Điểm cách đều ba cạnh của tam giác cách mỗi cạnh một khoảng bằng
+* 2 cm
+- 4 cm
+- 3 cm
+- 6 cm
+V 6/3
+E Trong tam giác đều, đường trung tuyến cũng là đường phân giác nên điểm cách đều ba cạnh là trọng tâm G. Trung tuyến AM cũng vuông góc với BC nên khoảng cách từ G đến BC là $GM = [1|3] · 6 = 2$ (cm).
+#VD t4 GT,GQ
+Q Cho tam giác ABC có $AB < AC$, hai đường phân giác của góc B và góc C cắt nhau tại I. Kẻ IH, IK, IL lần lượt vuông góc với BC, CA, AB (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),I:k.I('nnw'),H:k.Ia('s'),K:k.Ib('ne'),L:k.Ic('nw')},sg:['A B','B C','C A','I B','I C','I H','I K','I L'],an:['I H C v','I K A v','I L A v']}))(K([1.5,3.4],[0,0],[5.4,0]))
++ $IH = IK$ || CI là tia phân giác của góc C nên I cách đều hai cạnh CB và CA.
++ $AK = AL$ || $IL = IH = IK$ nên $\triangle AIK = \triangle AIL$ (cạnh huyền – cạnh góc vuông), suy ra $AK = AL$.
++ $<BIC> > 90°$ || $<IBC> + <ICB> = [1|2](<B> + <C>) < 90°$ nên $<BIC> > 90°$.
+- $HB = HC$ || Nếu $HB = HC$ thì $\triangle IHB = \triangle IHC$, suy ra $<IBC> = <ICB>$ nên $<B> = <C>$, trái với $AB < AC$.
+V [Math.abs(d(I,H)-d(I,K))<1e-6,Math.abs(d(A,K)-d(A,L))<1e-6,ang(B,I,C)>90,Math.abs(d(H,B)-d(H,C))<1e-6]
+#VD t6 TD,GQ
+Q Cho tam giác ABC có hai đường trung tuyến BM và CN cắt nhau tại G. Biết $<GBC> > <GCB>$.
++ $GB = [2|3]BM$ || G là trọng tâm của tam giác ABC.
++ $GC > GB$ || Trong tam giác GBC, GC đối diện với góc GBC, GB đối diện với góc GCB. Vì $<GBC> > <GCB>$ nên $GC > GB$.
+- $BM = CN$ || $GC > GB$ nên $[2|3]CN > [2|3]BM$, do đó $CN > BM$.
++ $GN > GM$ || $GN = [1|2]GC$, $GM = [1|2]GB$ và $GC > GB$ nên $GN > GM$.
+V [true,50>40,false,1>0.5]
+#VD t2 TD,GQ
+Q Cho tam giác ABC có trọng tâm G và $GA + GB + GC = 20$ cm. Tính tổng độ dài ba đường trung tuyến của tam giác ABC (đơn vị: cm).
+A 30
+V 20*3/2
+E GA, GB, GC lần lượt bằng $[2|3]$ các đường trung tuyến xuất phát từ A, B, C. Tổng ba đường trung tuyến là $20 : [2|3] = 30$ (cm).
+#VD t3 TD,GQ
+Q Cho tam giác ABC vuông tại A, hai đường phân giác của góc B và góc C cắt nhau tại I. Tính số đo góc BIC (đơn vị: độ).
+A 135
+V 180-90/2
+E $<B> + <C> = 90°$ nên $<IBC> + <ICB> = 45°$. Vậy $<BIC> = 180° - 45° = 135°$.
+#VD t4 TD,GQ
+Q Một tam giác có chu vi 24 cm. Giao điểm ba đường phân giác cách mỗi cạnh của tam giác 2 cm. Tính diện tích của tam giác đó (đơn vị: cm²).
+A 24
+V 24*2/2
+E Gọi I là giao điểm ba đường phân giác. Diện tích tam giác ABC bằng tổng diện tích các tam giác IAB, IBC, ICA: $[1|2] · 2 · (AB + BC + CA) = [1|2] · 2 · 24 = 24$ (cm²).
+#VD t2 TD,GQ
+Q Cho tam giác ABC có đường trung tuyến $AM = 12$ cm và trọng tâm G. Trên tia đối của tia MG lấy điểm D sao cho $MD = MG$. Tính độ dài AD (đơn vị: cm).
+A 16
+V 12+12/3
+E $MG = [1|3]AM = 4$ (cm) nên $MD = 4$ cm. Vì D thuộc tia đối của tia MG nên $AD = AM + MD = 12 + 4 = 16$ (cm).
+
+## gioi CADBABDC suy luận với trọng tâm, giao điểm ba đường phân giác và các bài toán nâng cao.
+#VD t1 GT,GQ
+Q Cho tam giác ABC, điểm D nằm trên cạnh BC sao cho $BD = 2DC$. Trên tia AC lấy điểm E sao cho C là trung điểm của AE (hình vẽ). Điểm D là
+F {p:{A:[1.6,2.8,'n!'],B:[0,0,'sw!'],E:[5.2,0,'se!'],C:[3.4,1.4,'ne!'],D:[2.2667,0.9333,'s!']},sg:['A C 1','C E 1','A B','B E','B C','A D'],dt:'D'}
+* trọng tâm của tam giác ABE
+- giao điểm ba đường phân giác của tam giác ABE
+- trung điểm của một cạnh của tam giác ABE
+- điểm cách đều ba đỉnh của tam giác ABE
+V [mid(C,A,E)&&Math.abs(d(B,D)-2*d(D,C))<0.001,false,false,false]
+E C là trung điểm của AE nên BC là đường trung tuyến của tam giác ABE. Điểm D thuộc BC và $BD = [2|3]BC$ nên D là trọng tâm của tam giác ABE.
+#VD t6 TD,GQ
+Q Cho tam giác ABC có hai đường trung tuyến BM và CN. Khẳng định nào sau đây luôn đúng?
+* $BM + CN > [3|2]BC$
+- $BM + CN < [3|2]BC$
+- $BM + CN = [3|2]BC$
+- $BM + CN < BC$
+E Gọi G là trọng tâm. Trong tam giác GBC: $GB + GC > BC$, tức là $[2|3]BM + [2|3]CN > BC$. Vậy $BM + CN > [3|2]BC$.
+#VDC t3 TD,GQ
+Q Cho tam giác ABC có $<A> = 80°$. Hai tia phân giác của hai góc ngoài tại đỉnh B và đỉnh C cắt nhau tại K (góc ngoài tại B là góc kề bù với góc B, cùng nằm trên nửa mặt phẳng bờ BC không chứa A). Số đo góc BKC là
+* 50°
+- 130°
+- 40°
+- 100°
+V 180-(360-(180-80))/2
+E Tổng hai góc ngoài tại B và C là $(180° - <B>) + (180° - <C>) = 360° - 100° = 260°$. Do đó $<KBC> + <KCB> = 130°$, suy ra $<BKC> = 180° - 130° = 50°$.
+#VD t4 GT,GQ
+Q Cho tam giác ABC có $AB = 7$ cm, $AC = 9$ cm, I là giao điểm ba đường phân giác. Qua I kẻ đường thẳng song song với BC, cắt AB tại D và cắt AC tại E (hình vẽ). Chu vi tam giác ADE là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),I:k.I('n'),D:k.on('B','A',k.I()[1]/3.2,'w'),E:k.on('C','A',k.I()[1]/3.2,'e')},sg:['A B','B C','C A','D E','I B','I C']}))(K([1.6,3.2],[0,0],[4.6,0]))
+* 16 cm
+- 8 cm
+- 18 cm
+- 12 cm
+V 7+9
+E DE song song với BC nên $<DIB> = <IBC>$ (so le trong), mà $<IBC> = <DBI>$ nên tam giác DBI cân tại D, $DI = DB$. Tương tự $EI = EC$. Chu vi tam giác ADE là $AD + DI + IE + EA = AD + DB + EC + EA = AB + AC = 16$ (cm).
+#VD t6 TD,GQ
+Q Cho tam giác ABC có diện tích 48 cm², M là trung điểm của BC, G là trọng tâm. Diện tích tam giác GMC là
+* 8 cm²
+- 16 cm²
+- 12 cm²
+- 24 cm²
+V 48/2/3
+E M là trung điểm của BC nên diện tích tam giác AMC bằng $[1|2] · 48 = 24$ (cm²). Vì $GM = [1|3]AM$ nên diện tích tam giác GMC bằng $[1|3] · 24 = 8$ (cm²).
+#VD t5 TD
+Q Cho tam giác ABC có đường trung tuyến AM đồng thời là đường phân giác. Khẳng định nào sau đây luôn đúng?
+* $AB = AC$
+- $BA = BC$
+- $CA = CB$
+- $<BAC> = 90°$
+E Trên tia đối của tia MA lấy E sao cho $ME = MA$. Ta có $\triangle BAM = \triangle CEM$ (c.g.c) nên $AB = EC$ và $<BAM> = <CEM>$. Mà $<BAM> = <CAM>$ nên tam giác CAE cân tại C, $CA = CE$. Vậy $AB = AC$.
+#VDC t4 TD,GQ
+Q Cho tam giác ABC vuông tại A có $AB = 6$ cm, $AC = 8$ cm, $BC = 10$ cm. Khoảng cách từ giao điểm ba đường phân giác đến mỗi cạnh của tam giác là
+* 2 cm
+- 2,4 cm
+- 4 cm
+- 1 cm
+V 6*8/(6+8+10)
+E Gọi khoảng cách cần tìm là $r$ (cm). Diện tích tam giác ABC là $[1|2] · 6 · 8 = 24$ (cm²), cũng bằng $[1|2] · r · (6 + 8 + 10) = 12r$. Vậy $r = 2$ (cm).
+#VDC t6 TD,GQ
+Q Gọi AM, BN, CP là ba đường trung tuyến của tam giác ABC. Khẳng định nào sau đây luôn đúng?
+* $AM + BN + CP < AB + BC + CA$
+- $AM + BN + CP > AB + BC + CA$
+- $AM + BN + CP = AB + BC + CA$
+- $AM + BN + CP < [AB + BC + CA|2]$
+E Lấy D trên tia đối của tia MA sao cho $MD = MA$ thì $CD = AB$ và $2AM = AD < AC + CD = AB + AC$. Tương tự $2BN < BA + BC$, $2CP < CA + CB$. Cộng lại và chia cho 2: $AM + BN + CP < AB + BC + CA$. Phương án @3 sai vì $GA + GB > AB$, ... dẫn đến $AM + BN + CP > [3|4](AB + BC + CA)$.
+#VD t5 TD,GQ
+Q Cho tam giác ABC cân tại A, hai đường trung tuyến BM và CN cắt nhau tại G.
++ $\triangle BMC = \triangle CNB$ || $MC = NB$ (cùng bằng nửa cạnh bên), $<MCB> = <NBC>$, BC chung nên hai tam giác bằng nhau (c.g.c).
++ $GB = GC$ || $BM = CN$ nên $[2|3]BM = [2|3]CN$.
++ Đường thẳng AG vuông góc với BC. || Đường thẳng AG chứa đường trung tuyến xuất phát từ đỉnh A của tam giác cân nên vuông góc với BC.
+- $GM = GB$ || $GM = [1|2]GB$.
+V [true,true,true,1/3===2/3]
+#VDC t3 GT,GQ
+Q Cho tam giác ABC có $<A> = 60°$, $AB < AC$, hai đường phân giác BD và CE cắt nhau tại I (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),I:k.I('s'),D:k.Db('ne'),E:k.Dc('nw')},sg:['A B','B C','C A','B D','C E'],an:['B A C 60° 0.45']}))(K([0.7206,2.9121],[0,0],[3.747,0]))
++ $<BIC> = 120°$ || $<IBC> + <ICB> = (180° - 60°) : 2 = 60°$ nên $<BIC> = 120°$.
++ $<BIE> = 60°$ || Góc BIE kề bù với góc BIC nên $<BIE> = 60°$.
++ $ID = IE$ || Kẻ tia phân giác IF của góc BIC (F thuộc BC), khi đó $<BIF> = <CIF> = 60°$. Ta có $\triangle BIE = \triangle BIF$ (g.c.g) và $\triangle CID = \triangle CIF$ (g.c.g) nên $IE = IF = ID$.
+- $BE + CD < BC$ || Từ hai cặp tam giác bằng nhau trên, $BE = BF$, $CD = CF$ nên $BE + CD = BF + CF = BC$.
+V [180-(180-60)/2===120,180-120===60,true,false]
+#VDC t2 TD,GQ
+Q Cho tam giác ABC có đường trung tuyến $AM = 6$ cm và $BC = 12$ cm. Tính số đo góc BAC (đơn vị: độ).
+A 90
+V 180/2
+E $MA = MB = MC = 6$ cm nên các tam giác MAB, MAC cân tại M. Do đó $<BAM> = <B>$, $<CAM> = <C>$, suy ra $<BAC> = <B> + <C>$. Mà tổng ba góc bằng $180°$ nên $<BAC> = 90°$.
+#VDC t2 GT,GQ
+Q Cho tam giác ABC có trọng tâm G với $GA = 8$ cm, $GB = 6$ cm, $GC = 10$ cm. Gọi M là trung điểm của BC, D là điểm trên tia đối của tia MG sao cho $MD = MG$ (hình vẽ). Tính chu vi tam giác GCD (đơn vị: cm).
+F (k=>({p:{A:k.A('n'),B:k.B('w'),C:k.C('e'),M:k.Ma('ne'),G:k.G('ne'),D:[2*k.Ma()[0]-k.G()[0],2*k.Ma()[1]-k.G()[1],'s!']},sg:['A B','B C','C A','A D','G B','G C','C D']}))(K([0.9,3],[0,0],[4.2,0]))
+A 24
+V 8+6+10
+E $GD = 2GM = GA = 8$ (cm). $\triangle BMG = \triangle CMD$ (c.g.c) nên $CD = GB = 6$ (cm). Chu vi tam giác GCD là $8 + 6 + 10 = 24$ (cm).
+#VDC t3 TD,GQ
+Q Cho tam giác ABC có hai đường phân giác của góc B và góc C cắt nhau tại I. Biết $<BIC> = 3 · <BAC>$. Tính số đo góc BAC (đơn vị: độ).
+A 36
+V 90/2.5
+E Ta có $<BIC> = 180° - [1|2](180° - <BAC>) = 90° + [1|2]<BAC>$. Theo đề bài $90° + [1|2]<BAC> = 3 · <BAC>$ nên $[5|2]<BAC> = 90°$. Vậy $<BAC> = 36°$.
+#VDC t6 TD,GQ
+Q Cho tam giác ABC có diện tích 60 cm², hai đường trung tuyến AM và BN cắt nhau tại G. Tính diện tích tứ giác MGNC (đơn vị: cm²).
+A 20
+V 60/2-60/6
+E Diện tích tam giác BNC bằng $[1|2] · 60 = 30$ (cm²). Diện tích tam giác GBM bằng $[1|3]$ diện tích tam giác ABM, tức là $[1|3] · 30 = 10$ (cm²). Diện tích tứ giác MGNC là $30 - 10 = 20$ (cm²).

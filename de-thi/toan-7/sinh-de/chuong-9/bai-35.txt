@@ -1,0 +1,311 @@
+@topic Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác
+@file bai-35-ba-duong-trung-truc-duong-cao
+@slug bai35-ba-duong-trung-truc-duong-cao
+@hinh bai-35
+@t1 Nhận biết đường trung trực, đường cao, trực tâm | Đường trung trực, đường cao của tam giác
+@t2 Điểm cách đều ba đỉnh của tam giác | Tính chất ba đường trung trực
+@t3 Trực tâm và các tam giác liên quan | Tính chất ba đường cao
+@t4 Tính số đo góc tạo bởi đường cao, đường trung trực | Đường cao, đường trung trực và tổng ba góc
+@t5 Các đường đặc biệt trong tam giác cân, tam giác đều | Tính chất của tam giác cân, tam giác đều
+@t6 Bài toán thực tế | Vận dụng sự đồng quy vào thực tế
+
+## tb CBADBACD nhận biết đường trung trực, đường cao, trực tâm và các tính chất cơ bản.
+#NB t2 TD
+Q Giao điểm của ba đường trung trực của một tam giác
+* cách đều ba đỉnh của tam giác
+- cách đều ba cạnh của tam giác
+- là trọng tâm của tam giác
+- luôn nằm trên một cạnh của tam giác
+E Ba đường trung trực của một tam giác đồng quy tại một điểm, điểm này cách đều ba đỉnh của tam giác.
+#NB t1 TD
+Q Trực tâm của một tam giác là giao điểm của
+* ba đường cao
+- ba đường trung tuyến
+- ba đường phân giác
+- ba đường trung trực
+E Điểm đồng quy của ba đường cao của một tam giác gọi là trực tâm của tam giác đó.
+#NB t1 GT
+Q Trong hình vẽ, đường cao xuất phát từ đỉnh A của tam giác ABC là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),H:k.Ha('s'),D:k.Da('s'),M:k.Ma('s')},sg:['A B','B M 1','M C 1','C A','A H','A D','A M'],an:['A H B v','B A D - 0.6','D A C - 0.68']}))(K([1,2.9],[0,0],[5.4,0]))
+* AH
+- AD
+- AM
+- AB
+V [ang(A,H,C)===90,ang(A,D,C)===90,ang(A,M,C)===90,ang(A,B,C)===90]
+E Đoạn thẳng AH kẻ từ đỉnh A và vuông góc với cạnh đối diện BC nên AH là đường cao.
+#TH t2 TD
+Q Gọi O là giao điểm ba đường trung trực của tam giác ABC. Biết $OA = 5$ cm. Độ dài OB là
+* 5 cm
+- 10 cm
+- 2,5 cm
+- 15 cm
+V 5
+E O cách đều ba đỉnh của tam giác ABC nên $OB = OA = 5$ cm.
+#TH t3 TD
+Q Cho tam giác ABC vuông tại A. Trực tâm của tam giác ABC là
+* điểm A
+- điểm B
+- điểm C
+- trung điểm của BC
+E Hai cạnh góc vuông AB, AC cũng là hai đường cao của tam giác, chúng cắt nhau tại A. Vậy trực tâm là điểm A.
+#TH t3 TD
+Q Trực tâm của tam giác nào sau đây nằm bên ngoài tam giác?
+* Tam giác có một góc tù
+- Tam giác đều
+- Tam giác vuông
+- Tam giác có ba góc nhọn
+E Trực tâm của tam giác nhọn (kể cả tam giác đều) nằm bên trong, của tam giác vuông trùng với đỉnh góc vuông, của tam giác tù nằm bên ngoài tam giác.
+#TH t5 TD
+Q Cho tam giác ABC cân tại A, đường cao AI. Biết $BC = 10$ cm. Độ dài BI là
+* 5 cm
+- 10 cm
+- 2,5 cm
+- 20 cm
+V 10/2
+E Trong tam giác cân tại A, đường cao AI đồng thời là đường trung tuyến nên $BI = BC : 2 = 5$ (cm).
+#VD t6 MH
+Q Ba ngôi nhà là ba đỉnh của một tam giác nhọn. Người ta muốn khoan một giếng nước cách đều ba ngôi nhà. Vị trí của giếng là giao điểm của
+* ba đường trung trực của tam giác
+- ba đường phân giác của tam giác
+- ba đường trung tuyến của tam giác
+- ba đường cao của tam giác
+E Điểm cách đều ba đỉnh của một tam giác là giao điểm ba đường trung trực của tam giác đó.
+#TH t3 GT,TD
+Q Cho tam giác nhọn ABC có $<ACB> = 70°$, các đường cao AD và BE cắt nhau tại H. Đường thẳng CH cắt AB tại F (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Ha('s'),E:k.Hb('e'),F:k.Hc('w'),H:k.H('ssw')},u:64,sg:['A B','B C','C A','A D','B E','C F'],an:['A D C v','B E A v']}))(K([2.7,3.2],[0,0],[3.865,0]))
++ H là trực tâm của tam giác ABC. || H là giao điểm của hai đường cao AD và BE.
++ $CF \perp AB$ || Ba đường cao đồng quy tại H nên đường thẳng CH chứa đường cao thứ ba.
+- Với mọi tam giác nhọn ABC ta có $HA = HB = HC$. || Trực tâm không phải lúc nào cũng cách đều ba đỉnh; điều này chỉ đúng khi tam giác ABC đều.
++ $<EBC> = 20°$ || Tam giác BEC vuông tại E nên $<EBC> = 90° - 70° = 20°$.
+V [true,Math.abs(ang(C,F,A)-90)<1e-3,Math.abs(d(H,A)-d(H,B))<1e-6,90-70===20]
+#TH t2 GT,TD
+Q Cho tam giác nhọn ABC có $AB < AC$, hai đường trung trực của BC và CA cắt nhau tại O (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),O:k.O('nw'),M:k.Ma('s'),N:k.Mb('ne')},sg:['A B','B M 1','M C 1','C N 2','N A 2','O M','O N','O A','O B','O C'],an:['O M C v','O N C v']}))(K([1.5,3.3],[0,0],[4.6,0]))
++ $OA = OB$ || O thuộc đường trung trực của BC nên $OB = OC$; O thuộc đường trung trực của CA nên $OA = OC$. Vậy $OA = OB$.
++ Tam giác OBC cân tại O. || Vì $OB = OC$.
++ O nằm trên đường trung trực của AB. || Vì $OA = OB$.
+- O cách đều ba cạnh của tam giác ABC. || O cách đều ba đỉnh. Điểm cách đều ba cạnh là giao điểm ba đường phân giác; vì $AB < AC$ nên O không phải điểm đó.
+V [Math.abs(d(O,A)-d(O,B))<1e-6,Math.abs(d(O,B)-d(O,C))<1e-6,Math.abs(d(O,A)-d(O,B))<1e-6,Math.abs(d(O,M)-d(O,N))<1e-3]
+#TH t4 TD
+Q Cho tam giác nhọn ABC có $<C> = 65°$, đường cao AD. Tính số đo góc DAC (đơn vị: độ).
+A 25
+V 90-65
+E Tam giác ADC vuông tại D nên $<DAC> = 90° - 65° = 25°$.
+#TH t2 TD
+Q Gọi O là giao điểm ba đường trung trực của tam giác nhọn ABC. Biết $<OBC> = 35°$. Tính số đo góc BOC (đơn vị: độ).
+A 110
+V 180-2*35
+E $OB = OC$ nên tam giác OBC cân tại O, $<OCB> = <OBC> = 35°$. Vậy $<BOC> = 180° - 2 · 35° = 110°$.
+#VD t4 TD,GQ
+Q Cho tam giác nhọn ABC có trực tâm H, $<HBC> = 25°$, $<HCB> = 35°$. Tính số đo góc BHC (đơn vị: độ).
+A 120
+V 180-25-35
+E Trong tam giác HBC: $<BHC> = 180° - 25° - 35° = 120°$.
+#TH t5 TD
+Q Cho tam giác ABC cân tại A có $<B> = 55°$, đường cao AI. Tính số đo góc IAC (đơn vị: độ).
+A 35
+V 90-55
+E Tam giác ABC cân tại A nên $<C> = <B> = 55°$. Tam giác AIC vuông tại I nên $<IAC> = 90° - 55° = 35°$.
+
+## kha DACBABDC vận dụng tính chất ba đường trung trực, ba đường cao để tính góc, độ dài.
+#TH t3 TD
+Q Cho H là trực tâm của tam giác ABC không vuông. Trực tâm của tam giác HBC là
+* điểm A
+- điểm B
+- điểm C
+- điểm H
+E Vì $AB \perp HC$ và $AC \perp HB$ nên BA, CA là các đường thẳng chứa đường cao của tam giác HBC. Chúng cắt nhau tại A nên A là trực tâm của tam giác HBC.
+#VD t4 GT,GQ
+Q Cho tam giác nhọn ABC có $<A> = 50°$, hai đường cao BD và CE cắt nhau tại H (hình vẽ). Số đo góc BHC là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Hb('ne'),E:k.Hc('nw'),H:k.H('s')},sg:['A B','B C','C A','B D','C E'],an:['B D A v','C E A v','B A C 50° 0.45']}))(K([1.5867,3.4026],[0,0],[3.1733,0]))
+* 130°
+- 50°
+- 100°
+- 40°
+V 180-50
+E Tam giác ABD vuông tại D nên $<ABD> = 90° - 50° = 40°$. Góc BHC là góc ngoài của tam giác BEH (vuông tại E) nên $<BHC> = 90° + <EBH> = 90° + 40° = 130°$.
+#VD t4 TD,GQ
+Q Cho tam giác ABC có $<A> = 110°$ và trực tâm H. Số đo góc BHC là
+* 70°
+- 110°
+- 20°
+- 140°
+V 180-110
+E Góc A tù nên H nằm ngoài tam giác. Gọi D, E là chân đường cao kẻ từ B và C (D thuộc đường thẳng AC, E thuộc đường thẳng AB). Khi đó A nằm giữa B, E nên góc kề bù với góc A là $<CAE> = 70°$, suy ra $<ACE> = 90° - 70° = 20°$. Tam giác HDC vuông tại D có $<HCD> = 20°$ nên $<BHC> = 70°$.
+#VD t2 TD,GQ
+Q Điểm O cách đều ba đỉnh của tam giác ABC và O nằm trên cạnh BC. Khẳng định nào sau đây đúng?
+* Tam giác ABC vuông tại A
+- Tam giác ABC cân tại A
+- Tam giác ABC vuông tại B
+- Tam giác ABC đều
+E $OA = OB = OC$ nên các tam giác OAB, OAC cân tại O: $<OAB> = <B>$, $<OAC> = <C>$. Do đó $<BAC> = <B> + <C>$, suy ra $<BAC> = 90°$.
+#TH t5 TD
+Q Cho tam giác đều ABC, G là trọng tâm. Khẳng định nào sau đây sai?
+* Khoảng cách từ G đến mỗi đỉnh bằng khoảng cách từ G đến mỗi cạnh
+- G là trực tâm của tam giác ABC
+- G cách đều ba đỉnh của tam giác ABC
+- G cách đều ba cạnh của tam giác ABC
+E Trong tam giác đều, trọng tâm, trực tâm, điểm cách đều ba đỉnh, điểm cách đều ba cạnh trùng nhau. Khoảng cách từ G đến mỗi đỉnh bằng $[2|3]$ đường trung tuyến, còn khoảng cách từ G đến mỗi cạnh bằng $[1|3]$ đường trung tuyến nên khẳng định đầu sai.
+#VD t6 MH,GQ
+Q Một chiếc đĩa cổ hình tròn bị vỡ, chỉ còn lại một mảnh có viền ngoài là một phần của đường tròn. Để tìm tâm của đường tròn đó, người ta lấy ba điểm A, B, C trên viền ngoài rồi tìm giao điểm của
+* đường trung trực của AB và đường trung trực của BC
+- đường phân giác của góc A và đường phân giác của góc B
+- đường trung tuyến kẻ từ A và đường trung tuyến kẻ từ B của tam giác ABC
+- đường cao kẻ từ A và đường cao kẻ từ B của tam giác ABC
+E Tâm đường tròn cách đều ba điểm A, B, C nên là giao điểm các đường trung trực của tam giác ABC.
+#VD t4 GT,GQ
+Q Cho tam giác nhọn ABC, O là giao điểm ba đường trung trực. Biết $<OAB> = 30°$, $<OBC> = 20°$ (hình vẽ). Số đo góc OCA là
+F {p:{O:[0,0,'ne!'],A:[0.3473,1.9696,'n!'],B:[-1.8794,-0.684,'sw!'],C:[1.8794,-0.684,'se!']},sg:['A B','B C','C A','O A 1','O B 1','O C 1'],an:['O A B 30° 0.55','O B C 20° 1.2'],u:60}
+* 40°
+- 50°
+- 30°
+- 20°
+V 90-30-20
+E Các tam giác OAB, OBC, OCA cân tại O. Gọi $<OCA> = <OAC> = x$. Tổng ba góc của tam giác ABC là $2 · 30° + 2 · 20° + 2x = 180°$ nên $x = 40°$.
+#VD t2 GT,GQ
+Q Cho tam giác ABC có $AB = 6$ cm, $BC = 10$ cm. Đường trung trực của AC cắt BC tại D (hình vẽ). Chu vi tam giác ABD là
+F (k=>{const M=k.Mb(),a=k.A(),c=k.C(),dx=c[0]-a[0],dy=c[1]-a[1],x=M[0]+M[1]*dy/dx;return {p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),M:k.Mb('ene'),D:[x,0,'sse!']},ln:['D M - 0.5 0.5'],sg:['A B','B C','A M 1','M C 1','A D'],an:['D M C v']}})(K([1.1,2.6],[0,0],[4.7,0]))
+* 16 cm
+- 26 cm
+- 13 cm
+- 22 cm
+V (Math.abs(d(D,A)-d(D,C))<1e-6)?16:0
+E D thuộc đường trung trực của AC nên $DA = DC$. Chu vi tam giác ABD là $AB + BD + DA = AB + BD + DC = AB + BC = 16$ (cm).
+#VD t5 TD,GQ
+Q Cho tam giác nhọn ABC cân tại A, hai đường cao BD và CE cắt nhau tại H.
++ $\triangle BDC = \triangle CEB$ || Hai tam giác vuông có BC chung, $<DCB> = <EBC>$ nên bằng nhau (cạnh huyền – góc nhọn).
++ $HB = HC$ || Từ $\triangle BDC = \triangle CEB$ có $<HBC> = <HCB>$ nên tam giác HBC cân tại H.
++ Đường thẳng AH là đường trung trực của BC. || $AB = AC$ và $HB = HC$ nên A, H cùng thuộc đường trung trực của BC.
+- H nằm trên cạnh BC. || Tam giác ABC nhọn nên trực tâm H nằm bên trong tam giác.
+V [true,true,true,false]
+#VD t4 TD,GQ
+Q Cho tam giác ABC có $<A> = 70°$, $<B> = 60°$ và trực tâm H.
++ $<HBC> = 40°$ || $<C> = 50°$. BH vuông góc với AC nên $<HBC> = 90° - 50° = 40°$.
++ $<HCB> = 30°$ || CH vuông góc với AB nên $<HCB> = 90° - 60° = 30°$.
++ $<BHC> = 110°$ || $180° - 40° - 30° = 110°$.
+- $<HAB> = 40°$ || AH vuông góc với BC nên $<HAB> = 90° - 60° = 30°$.
+V [90-50===40,90-60===30,180-40-30===110,90-60===40]
+#VD t2 TD,GQ
+Q Cho tam giác ABC vuông tại A có $BC = 14$ cm. Điểm O cách đều ba đỉnh của tam giác ABC. Tính độ dài OA (đơn vị: cm).
+A 7
+V 14/2
+E Lấy điểm M trên cạnh BC sao cho $<MAB> = <B>$, khi đó $<MAC> = 90° - <B> = <C>$ nên $MA = MB$ và $MA = MC$. Vậy M là trung điểm của BC và cách đều ba đỉnh, tức là O trùng M. Do đó $OA = OB = BC : 2 = 7$ (cm).
+#VD t2 GT,GQ
+Q Cho tam giác ABC cân tại A có $<A> = 40°$. Đường trung trực của AB cắt AC tại D (hình vẽ). Tính số đo góc DBC (đơn vị: độ).
+F {p:{A:[0,3.2,'n!'],B:[-1.1647,0,'sw!'],C:[1.1647,0,'se!'],M:[-0.5824,1.6,'wsw!'],D:[0.7601,1.1115,'ne!']},ln:['M D - 0.5 0.5'],sg:['A M 1','M B 1','B C','A C','B D'],an:['B M D v','B A C 40° 0.9'],u:56}
+A 30
+V Math.round(ang(D,B,C))
+E $<ABC> = (180° - 40°) : 2 = 70°$. D thuộc đường trung trực của AB nên $DA = DB$, tam giác DAB cân tại D, $<DBA> = <A> = 40°$. Vậy $<DBC> = 70° - 40° = 30°$.
+#VD t4 TD,GQ
+Q Cho tam giác nhọn ABC có $<BAC> = 65°$, O là giao điểm ba đường trung trực. Tính số đo góc BOC (đơn vị: độ).
+A 130
+V 2*65
+E Các tam giác OAB, OAC cân tại O nên $<OBA> = <OAB>$, $<OCA> = <OAC>$. Do đó $<OBA> + <OCA> = <BAC> = 65°$. Ta có $<ABC> + <ACB> = 115°$ nên $<OBC> + <OCB> = 115° - 65° = 50°$. Vậy $<BOC> = 180° - 50° = 130°$.
+#VD t6 MH,GQ
+Q Ba xã A, B, C là ba đỉnh của một tam giác vuông tại A, hai xã B và C cách nhau 26 km. Người ta đặt một trạm cứu hộ cách đều ba xã. Hỏi trạm cách mỗi xã bao nhiêu kilômét?
+A 13
+V 26/2
+E Trong tam giác vuông, điểm cách đều ba đỉnh là trung điểm của cạnh huyền. Vậy trạm cách mỗi xã $26 : 2 = 13$ (km).
+
+## gioi ACBDCADB suy luận với trực tâm, điểm cách đều ba đỉnh và các bài toán nâng cao.
+#VD t3 GT,GQ
+Q Cho ba điểm A, B, C thẳng hàng (A nằm giữa B và C), đường thẳng $d$ vuông góc với BC tại A. Điểm M thuộc $d$, M khác A. Đường thẳng qua B vuông góc với CM tại E cắt $d$ tại N (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{M:k.A('w'),B:k.B('sw'),C:k.C('se'),A:k.Ha('se'),N:k.H('nw'),E:k.Hb('e')},ln:['A M d 0.6 0.6'],sg:['B C','M B','M C','B E','C N'],an:['M A C v','B E M v']}))(K([1.6,3],[0,0],[4.2,0]))
+* CN vuông góc với BM
+- CN là đường phân giác của góc BCM
+- N là trọng tâm của tam giác BCM
+- N cách đều ba đỉnh B, C, M
+V [Math.abs((N[0]-C[0])*(M[0]-B[0])+(N[1]-C[1])*(M[1]-B[1]))<1e-6,Math.abs(ang(B,C,N)-ang(N,C,M))<1e-3,false,Math.abs(d(N,B)-d(N,C))<1e-3]
+E Trong tam giác BCM có MA và BE là hai đường cao, chúng cắt nhau tại N nên N là trực tâm. Do đó đường thẳng CN chứa đường cao thứ ba, tức là $CN \perp BM$.
+#VDC t3 GT,GQ
+Q Cho tam giác nhọn ABC có $<A> = 45°$, $BC = 8$ cm, các đường cao BD và CE cắt nhau tại H (hình vẽ). Độ dài AH là
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Hb('ne'),E:k.Hc('nw'),H:k.H('s')},sg:['A B','B C','C A','B D','C E','A H'],an:['B D A v','C E A v'],u:68}))(K([1.2,3.3698],[0,0],[2.8,0]))
+* 8 cm
+- 4 cm
+- 16 cm
+- 6 cm
+V 8
+E Tam giác AEC vuông tại E có $<A> = 45°$ nên vuông cân, $EA = EC$. Ta có $<EAH> = <ECB>$ (cùng phụ với góc ABC). Do đó $\triangle EAH = \triangle ECB$ (g.c.g), suy ra $AH = BC = 8$ cm.
+#VD t4 TD,GQ
+Q Cho tam giác nhọn ABC có trực tâm H và $<BHC> = 3 · <BAC>$. Số đo góc BAC là
+* 45°
+- 60°
+- 30°
+- 36°
+V 180/4
+E Gọi BD, CE là hai đường cao. $<ABD> = 90° - <A>$; góc BHC là góc ngoài của tam giác vuông BEH nên $<BHC> = 90° + 90° - <A> = 180° - <A>$. Theo đề bài $180° - <A> = 3 · <A>$ nên $<A> = 45°$.
+#VD t4 GT,GQ
+Q Cho tam giác ABC có $<C> = 35°$. Đường trung trực của AC cắt BC tại D. Biết AD là tia phân giác của góc BAC (hình vẽ). Số đo góc B là
+F {p:{A:[3.1553,2.2093,'n!'],C:[0,0,'sw!'],B:[3.7473,0,'se!'],D:[2.3512,0,'ssw!'],M:[1.5776,1.1047,'w!']},ln:['D M - 0.4 0.5'],sg:['C M 1','M A 1','A B','B C','A D'],an:['C M D v','A C B 35° 0.6','C A D - 0.6','D A B - 0.68']}
+* 75°
+- 70°
+- 35°
+- 105°
+V 180-35-70
+E D thuộc đường trung trực của AC nên $DA = DC$, suy ra $<DAC> = <C> = 35°$. AD là tia phân giác của góc BAC nên $<BAC> = 70°$. Vậy $<B> = 180° - 70° - 35° = 75°$.
+#VD t5 TD
+Q Cho tam giác ABC có đường cao AH đồng thời là đường trung tuyến. Khẳng định nào sau đây luôn đúng?
+* $AB = AC$
+- $BA = BC$
+- $<BAC> = 90°$
+- $AH = [1|2]BC$
+E $\triangle ABH = \triangle ACH$ (hai cạnh góc vuông bằng nhau: AH chung, $HB = HC$) nên $AB = AC$, tam giác ABC cân tại A.
+#VDC t3 GT,GQ
+Q Cho tam giác ABC vuông tại A, đường phân giác BD. Kẻ DE vuông góc với BC tại E. Gọi K là giao điểm của hai đường thẳng BA và DE (hình vẽ). Điểm D là
+F (k=>{const D=k.Db(),c=Math.hypot(3,2.2)  ,E=[0,0].map((_,i)=>[0,2.2][i]+([3,0][i]-[0,2.2][i])*2.2/c),s=(0-D[0])/(E[0]-D[0]);return {p:{A:k.A('w'),B:k.B('n'),C:k.C('e'),D:k.Db('se'),E:[...E,'ne!'],K:[0,D[1]+s*(E[1]-D[1]),'s!']},sg:['B K','B C','A C','B D','E K','K C'],an:['B A C v','D E B v','A B D - 0.7','D B C - 0.78']}})(K([0,0],[0,2.2],[3,0]))
+* trực tâm của tam giác BKC
+- trọng tâm của tam giác BKC
+- điểm cách đều ba đỉnh của tam giác BKC
+- điểm cách đều ba cạnh của tam giác BKC
+V [Math.abs(ang(K,E,B)-90)<1e-6,false,false,false]
+E CA vuông góc với BK, KE vuông góc với BC nên CA và KE là hai đường cao của tam giác BKC. Chúng cắt nhau tại D nên D là trực tâm của tam giác BKC.
+#VD t4 TD,GQ
+Q Cho tam giác nhọn ABC có $<BAC> = 70°$, O là điểm cách đều ba đỉnh của tam giác. Số đo góc OBC là
+* 20°
+- 40°
+- 70°
+- 35°
+V (180-140)/2
+E Các tam giác OAB, OAC cân tại O nên $<OBA> + <OCA> = <OAB> + <OAC> = 70°$. Mà $<ABC> + <ACB> = 110°$ nên $<OBC> + <OCB> = 40°$. Tam giác OBC cân tại O nên $<OBC> = 20°$.
+#VDC t5 TD
+Q Một tam giác có trực tâm đồng thời là điểm cách đều ba đỉnh. Tam giác đó là
+* tam giác đều
+- tam giác vuông
+- tam giác vuông cân
+- tam giác tù
+E Gọi điểm đó là H. Vì H cách đều B và C nên H thuộc đường trung trực của BC. Đường thẳng qua H vuông góc với BC là duy nhất nên đường cao kẻ từ A trùng với đường trung trực của BC, suy ra $AB = AC$. Tương tự $BA = BC$. Vậy tam giác đó đều.
+#VDC t2 GT,GQ
+Q Cho tam giác ABC có $<BAC> = 110°$, $BC = 20$ cm. Đường trung trực của AB cắt BC tại D, đường trung trực của AC cắt BC tại E (hình vẽ).
+F {p:{A:[2,1.5,'n!'],B:[0,0,'sw!'],C:[4.2982,0,'se!'],D:[1.5625,0,'s!'],E:[2.6596,0,'s!'],M:[1,0.75,'nw!'],N:[3.1491,0.75,'ne!']},sg:['A M 1','M B 1','A N 2','N C 2','B C','A D','A E','D M','E N'],an:['D M B v','E N C v']}
++ Tam giác ABD cân tại D. || D thuộc đường trung trực của AB nên $DA = DB$.
++ Chu vi tam giác ADE bằng 20 cm. || $DA = DB$, $EA = EC$ nên chu vi tam giác ADE là $DB + DE + EC = BC = 20$ (cm).
++ $<DAB> + <EAC> = 70°$ || $<DAB> = <B>$, $<EAC> = <C>$ và $<B> + <C> = 180° - 110° = 70°$.
+- $<DAE> = 70°$ || $<DAE> = <BAC> - (<DAB> + <EAC>) = 110° - 70° = 40°$.
+V [true,true,180-110===70,110-70===70]
+#VDC t2 TD,GQ
+Q Cho tam giác ABC vuông tại A có $AB < AC$. Đường trung trực của BC cắt AC tại D.
++ $DB = DC$ || D thuộc đường trung trực của BC.
++ Chu vi tam giác ABD bằng $AB + AC$. || $AB + AD + DB = AB + AD + DC = AB + AC$.
++ $AD < DC$ || Tam giác ABD vuông tại A nên $AD < DB$, mà $DB = DC$.
+- Nếu $<C> = 35°$ thì $<ABD> = 35°$. || $<DBC> = <C> = 35°$ và $<ABC> = 55°$ nên $<ABD> = 55° - 35° = 20°$.
+V [true,true,true,90-35-35===35]
+#VD t4 TD,GQ
+Q Cho tam giác nhọn ABC có $<BAC> = 52°$ và trực tâm H. Tính tổng số đo hai góc HBA và HCA (đơn vị: độ).
+A 76
+V 2*(90-52)
+E BH vuông góc với AC nên $<HBA> = 90° - 52° = 38°$. CH vuông góc với AB nên $<HCA> = 90° - 52° = 38°$. Tổng bằng $76°$.
+#VD t5 TD,GQ
+Q Cho tam giác nhọn ABC cân tại A có trực tâm H và $<HBC> = 25°$. Tính số đo góc BAC (đơn vị: độ).
+A 50
+V 180-2*(90-25)
+E BH vuông góc với AC nên $<C> = 90° - 25° = 65°$. Tam giác ABC cân tại A nên $<BAC> = 180° - 2 · 65° = 50°$.
+#VDC t4 TD,GQ
+Q Cho tam giác nhọn ABC, O là giao điểm ba đường trung trực. Biết $<OBC> = 15°$. Tính số đo góc BAC (đơn vị: độ).
+A 75
+V 90-15
+E Các tam giác OAB, OBC, OCA cân tại O. Tổng ba góc của tam giác ABC bằng $2(<OAB> + <OAC> + <OBC>) = 180°$ nên $<OAB> + <OAC> + 15° = 90°$. Vậy $<BAC> = 75°$.
+#VDC t6 MH,GQ
+Q Ba cột đèn A, B, C trong công viên không thẳng hàng. Người ta đặt tủ điện tại điểm O cách đều ba cột. Biết $BC = 10$ m và chu vi tam giác OBC là 34 m. Hỏi khoảng cách từ tủ điện đến cột đèn A là bao nhiêu mét?
+A 12
+V (34-10)/2
+E $OB + OC = 34 - 10 = 24$ (m) và $OB = OC$ nên $OB = 12$ m. Vì O cách đều ba điểm A, B, C nên $OA = 12$ m.
