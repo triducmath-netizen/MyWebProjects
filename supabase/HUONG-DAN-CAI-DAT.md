@@ -30,6 +30,21 @@ Làm **một lần duy nhất**, khoảng 20 phút. Các bước có đánh dấ
    - `20261127000000_admin_only_unlink.sql`: chỉ quản trị được gỡ liên kết phụ huynh – học sinh
    - `20261128000000_delete_class_guard.sql`: không xóa được lớp còn học sinh
    - `20261129000000_trial_signups.sql`: lưu đăng ký học thử từ trang chủ (khách chỉ gửi được, chỉ quản trị xem)
+   - `20261130000000_trial_status.sql`: trạng thái theo dõi đăng ký học thử (mới → đã gọi → đã học…) và ghi chú của quản trị
+   - `20261201000000_paper_quizzes.sql`: làm bài trên giấy — học sinh tải đề PDF để in, giáo viên chấm tay
+   - `20261202000000_word_uploads.sql`: kho file `tdm` nhận thêm file Word
+   - `20261203000000_students_see_class_tests.sql`: học sinh thấy đề của lớp ngay khi được giao, không phải chờ có điểm
+   - `20261204000000_student_submissions.sql`: học sinh nộp bài làm (ảnh/PDF) để giáo viên chấm
+   - `20261205000000_homework_by_lesson.sql`: bài tập về nhà theo bài học (Lớp → Chương → Bài, SGK Kết nối tri thức)
+   - `20261206000000_admin_only_retake.sql`: chỉ quản trị viên cho học sinh làm lại bài trực tuyến
+   - `20261209000000_parent_link_report.sql`: phụ huynh xem những tài khoản nào đang liên kết với con mình
+   - `20261209010000_parent_child_quiz_list.sql`: phụ huynh xem danh sách đề của con để biết bài nào chưa làm
+   - `20261210000000_grade_videos.sql`: video bài giảng theo khối lớp 6–12
+   - `20261211000000_student_questions.sql`: hỏi đáp — học sinh hỏi bài giáo viên
+   - `20261212000000_bank_assign.sql`: giao bài ngay từ ngân hàng đề
+   - `20261213000000_weekly_reports.sql`: báo cáo tuần — bảng điểm lớp, phiếu điểm từng học sinh, phân tích câu sai
+
+   > **Đặt tên migration mới:** các file trên mang số tới `20261213…`, lớn hơn ngày hiện tại. File mới phải mang số **lớn hơn file cuối cùng** (ví dụ `20261214000000_…`), không đặt theo ngày thật, để luôn chạy sau các file đã có.
 3. Mỗi file phải báo *Success. No rows returned*.
 
 ## Bước 3. Tắt tự đăng ký tài khoản
