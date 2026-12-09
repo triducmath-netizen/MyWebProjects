@@ -1,0 +1,320 @@
+@topic Bài 34. Đoạn thẳng. Độ dài đoạn thẳng
+@file bai-34-doan-thang-do-dai-doan-thang
+@slug bai34-doan-thang-do-dai-doan-thang
+@hinh bai-34
+@t1 Nhận biết đoạn thẳng | Khái niệm đoạn thẳng, đầu mút
+@t2 Đếm số đoạn thẳng | Đoạn thẳng, cách đếm đoạn thẳng
+@t3 Đo độ dài đoạn thẳng bằng thước | Đo độ dài đoạn thẳng, đơn vị độ dài
+@t4 So sánh độ dài hai đoạn thẳng | So sánh độ dài đoạn thẳng
+@t5 Tính độ dài đoạn thẳng | Hệ thức AB + BC = AC khi B nằm giữa A và C
+@t6 Bài toán thực tế về độ dài | Vận dụng độ dài đoạn thẳng
+
+## tb ACBDBADC khái niệm đoạn thẳng, đo và so sánh độ dài, tính độ dài đoạn thẳng.
+#NB t1 TD
+Q Đoạn thẳng AB là hình gồm
+* hai điểm A, B cùng với tất cả các điểm nằm giữa A và B
+- hai điểm A và B
+- tất cả các điểm nằm giữa A và B
+- tất cả các điểm thuộc đường thẳng AB
+E Theo định nghĩa, đoạn thẳng AB là hình gồm hai điểm A, B cùng với tất cả các điểm nằm giữa A và B. Phương án @2 thiếu hai đầu mút.
+#NB t3 CC,GT
+Q Đặt thước đo đoạn thẳng AB như hình vẽ. Độ dài đoạn thẳng AB là
+F {rul:{a:0,z:9,p:{A:0,B:6.5}}}
+* 6,5 cm
+- 6 cm
+- 7 cm
+- 65 cm
+V 6.5-0
+E Điểm A trùng vạch 0, điểm B ở chính giữa vạch 6 và vạch 7 nên $AB = 6,5$ cm.
+#NB t2 GT
+Q Trong hình vẽ có bao nhiêu đoạn thẳng có hai đầu mút là hai trong ba điểm A, B, C?
+F {p:{A:[0,0,'n'],B:[1.8,0,'n'],C:[4.4,0,'n']},sg:['A C']}
+* 3
+- 2
+- 1
+- 4
+V 3*2/2
+E Các đoạn thẳng là AB, BC và AC. Phương án @1 bỏ sót đoạn thẳng AC.
+#NB t4 TD
+Q Cho các đoạn thẳng có độ dài: $AB = 5$ cm, $CD = 7$ cm, $EF = 5$ cm. Khẳng định nào sau đây đúng?
+* $AB = EF$
+- $AB > CD$
+- $CD = EF$
+- $EF > CD$
+V [5===5,5>7,7===5,5>7]
+E Hai đoạn thẳng có cùng độ dài 5 cm là AB và EF nên $AB = EF$. Đoạn thẳng CD dài hơn cả hai đoạn thẳng kia.
+#NB t5 TD
+Q Nếu điểm M nằm giữa hai điểm A và B thì
+* $AM + MB = AB$
+- $AM + AB = MB$
+- $AB + MB = AM$
+- $AM = MB$
+E Khi M nằm giữa A và B, độ dài đoạn thẳng AB bằng tổng độ dài hai đoạn thẳng AM và MB. Phương án @3 chưa chắc đúng.
+#TH t5 TD
+Q Cho điểm M nằm giữa hai điểm A và B. Biết $AM = 3$ cm, $MB = 5$ cm. Độ dài đoạn thẳng AB là
+* 8 cm
+- 2 cm
+- 15 cm
+- 4 cm
+V 3+5
+E Vì M nằm giữa A và B nên $AB = AM + MB = 3 + 5 = 8$ (cm).
+#TH t5 TD
+Q Cho điểm B nằm giữa hai điểm A và C. Biết $AC = 9$ cm, $AB = 4$ cm. Độ dài đoạn thẳng BC là
+* 5 cm
+- 13 cm
+- 4,5 cm
+- 36 cm
+V 9-4
+E Vì B nằm giữa A và C nên $AB + BC = AC$. Do đó $BC = AC - AB = 9 - 4 = 5$ (cm). Phương án @1 sai vì cộng hai độ dài.
+#TH t6 MH
+Q Trên con đường thẳng từ nhà Lan đến trường có một hiệu sách. Nhà Lan cách trường 1,2 km và cách hiệu sách 0,5 km. Hiệu sách cách trường bao nhiêu kilômét?
+F {p:{N:[0,0],H:[2,0],T:[4.8,0]},sg:['N T'],tx:[[0,0.45,'Nhà Lan'],[2,0.45,'Hiệu sách'],[4.8,0.45,'Trường']],dt:'N H T',dm:['N T 1,2_km -1.1','N H 0,5_km -0.35']}
+* 0,7 km
+- 1,7 km
+- 0,6 km
+- 0,5 km
+V Math.round((1.2-0.5)*10)/10
+E Hiệu sách nằm giữa nhà Lan và trường nên khoảng cách từ hiệu sách đến trường là $1,2 - 0,5 = 0,7$ (km).
+#TH t3 CC,GT
+Q Đặt thước đo như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {rul:{a:0,z:10,p:{A:0,B:3,C:8}}}
++ $AB = 3$ cm || Điểm A ở vạch 0, điểm B ở vạch 3.
++ $BC = 5$ cm || Điểm B ở vạch 3, điểm C ở vạch 8 nên $BC = 8 - 3 = 5$ (cm).
+- $AB > BC$ || $AB = 3$ cm, $BC = 5$ cm nên $AB < BC$.
++ $AC = AB + BC$ || B nằm giữa A và C; $AB + BC = 3 + 5 = 8$ (cm) bằng độ dài AC.
+V [3-0===3,8-3===5,3>5,8===3+5]
+#TH t1 GT,TD
+Q Cho hình chữ nhật ABCD có $AB = 4$ cm, $BC = 3$ cm và đường chéo AC như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,2.7,'nw'],B:[3.6,2.7,'ne'],C:[3.6,0,'se'],D:[0,0,'sw']},sg:['A B','B C','C D','D A','A C'],tx:[[1.8,3.05,'4 cm'],[4.2,1.35,'3 cm']]}
++ Hình vẽ gồm 5 đoạn thẳng || Đó là AB, BC, CD, DA và AC (chưa nối BD).
++ $AB = CD$ || Hai cạnh đối của hình chữ nhật bằng nhau.
+- Điểm B thuộc đoạn thẳng AC || Điểm B không nằm giữa A và C và không trùng với A hoặc C.
++ Nếu đi từ A đến B rồi từ B đến C (theo các cạnh) thì quãng đường dài 7 cm || $AB + BC = 4 + 3 = 7$ (cm).
+V [4+1===5,Math.abs(d(A,B)-d(C,D))<1e-9,btw(B,A,C),4+3===7]
+#TH t3 CC
+Q Chiếc thước của Nam bị gãy mất phần đầu nên Nam đặt thước đo đoạn thẳng AB như hình vẽ. Đoạn thẳng AB dài bao nhiêu xentimét?
+F {rul:{a:1,z:10,p:{A:2,B:9}}}
+A 7
+V 9-2
+E Điểm A trùng vạch 2, điểm B trùng vạch 9 nên $AB = 9 - 2 = 7$ (cm).
+#TH t4 TD
+Q Cho $AB = 12$ cm và $CD = 95$ mm. Đoạn thẳng AB dài hơn đoạn thẳng CD bao nhiêu milimét?
+A 25
+V 12*10-95
+E Đổi $12$ cm $= 120$ mm. Đoạn thẳng AB dài hơn đoạn thẳng CD là $120 - 95 = 25$ (mm).
+#TH t2 GT,TD
+Q Trong hình vẽ có tất cả bao nhiêu đoạn thẳng có hai đầu mút là hai trong bốn điểm M, N, P, Q?
+F {p:{M:[0,0,'n'],N:[1.2,0,'n'],P:[2.8,0,'n'],Q:[4.6,0,'n']},sg:['M Q']}
+A 6
+V 4*3/2
+E Các đoạn thẳng là MN, MP, MQ, NP, NQ, PQ. Vậy có 6 đoạn thẳng.
+#VD t6 MH
+Q Mai dùng gang tay để đo chiều dài mặt bàn học thì được đúng 6 gang. Biết mỗi gang tay của Mai dài khoảng 18 cm. Mặt bàn dài khoảng bao nhiêu xentimét?
+A 108
+V 6*18
+E Chiều dài mặt bàn khoảng $6 · 18 = 108$ (cm).
+
+## kha DBACACBD đếm đoạn thẳng, tính độ dài khi có điểm nằm giữa, đo bằng thước và bài toán thực tế.
+#TH t2 GT,TD
+Q Cho tam giác ABC, điểm D nằm giữa B và C, điểm E nằm giữa A và D như hình vẽ. Trong hình có tất cả bao nhiêu đoạn thẳng?
+F {p:{A:[1.6,3,'n'],B:[0,0,'sw'],C:[4.4,0,'se'],D:[2.4,0,'s'],E:[2,1.5,'e']},sg:['A B','B C','C A','A D']}
+* 8
+- 5
+- 6
+- 7
+V 2+3+3
+E Các đoạn thẳng nằm trên BC: BD, DC, BC; nằm trên AD: AE, ED, AD; ngoài ra có AB và AC. Vậy có $3 + 3 + 2 = 8$ đoạn thẳng.
+#TH t5 TD
+Q Cho ba điểm A, B, C thẳng hàng. Biết $AB = 3$ cm, $BC = 4$ cm, $AC = 7$ cm. Điểm nào nằm giữa hai điểm còn lại?
+* Điểm B
+- Điểm A
+- Điểm C
+- Không có điểm nào
+V [3+4===7,3+7===4,7+4===3,3+4!==7]
+E Ta có $AB + BC = 3 + 4 = 7 = AC$ nên điểm B nằm giữa hai điểm A và C.
+#TH t4 TD
+Q Cho điểm K nằm giữa hai điểm M và N. Biết $MN = 10$ cm, $MK = 4$ cm. Khẳng định nào sau đây đúng?
+* $MK < KN$
+- $MK > KN$
+- $MK = KN$
+- $KN = 14$ cm
+V [4<10-4,4>10-4,4===10-4,10-4===14]
+E Vì K nằm giữa M và N nên $KN = MN - MK = 10 - 4 = 6$ (cm). Do $4 < 6$ nên $MK < KN$.
+#TH t5 TD
+Q Trên tia Ox lấy hai điểm A và B sao cho $OA = 3$ cm, $OB = 8$ cm. Độ dài đoạn thẳng AB là
+* 5 cm
+- 11 cm
+- 5,5 cm
+- 24 cm
+V 8-3
+E A và B cùng thuộc tia Ox và $OA < OB$ nên A nằm giữa O và B. Do đó $AB = OB - OA = 8 - 3 = 5$ (cm). Phương án @1 sai vì coi O nằm giữa A và B.
+#TH t5 TD
+Q Cho hai tia đối nhau Ox và Oy. Lấy điểm A thuộc tia Ox sao cho $OA = 3$ cm, điểm B thuộc tia Oy sao cho $OB = 5$ cm. Độ dài đoạn thẳng AB là
+* 8 cm
+- 2 cm
+- 4 cm
+- 15 cm
+V 3+5
+E A và B thuộc hai tia đối nhau gốc O nên O nằm giữa A và B. Do đó $AB = OA + OB = 3 + 5 = 8$ (cm).
+#TH t3 CC
+Q Việt dùng một chiếc thước bị gãy mất một đầu để đo chiếc bút chì: một đầu bút trùng với vạch 4 cm, đầu kia trùng với vạch 13,5 cm. Chiếc bút chì dài
+* 9,5 cm
+- 13,5 cm
+- 17,5 cm
+- 10,5 cm
+V 13.5-4
+E Chiều dài bút chì là $13,5 - 4 = 9,5$ (cm).
+#VD t5 GQ,TD
+Q Cho điểm C thuộc đoạn thẳng AB sao cho $CA = 2 · CB$. Biết $AB = 12$ cm, độ dài đoạn thẳng CB là
+* 4 cm
+- 6 cm
+- 8 cm
+- 3 cm
+V 12/(2+1)
+E Vì C nằm giữa A và B nên $AB = CA + CB = 2 · CB + CB = 3 · CB$. Do đó $CB = 12 : 3 = 4$ (cm). Phương án @2 là độ dài đoạn thẳng CA.
+#VD t6 MH,GQ
+Q Một hàng rào thẳng có 10 cọc, hai cọc liên tiếp cách nhau 2,5 m. Khoảng cách từ cọc đầu tiên đến cọc cuối cùng (bỏ qua độ dày của cọc) là
+* 22,5 m
+- 25 m
+- 27,5 m
+- 20 m
+V (10-1)*2.5
+E Từ cọc thứ nhất đến cọc thứ mười có $10 - 1 = 9$ khoảng cách. Vậy khoảng cách là $9 · 2,5 = 22,5$ (m). Phương án @1 sai vì tính 10 khoảng.
+#VD t5 TD
+Q Trên tia Ox lấy ba điểm A, B, C sao cho $OA = 2$ cm, $OB = 5$ cm, $OC = 9$ cm. Xét tính đúng sai của các khẳng định sau:
++ Điểm A nằm giữa hai điểm O và B || A và B cùng thuộc tia Ox và $OA < OB$.
++ $AB = 3$ cm || $AB = OB - OA = 5 - 2 = 3$ (cm).
+- $AB = BC$ || $BC = OC - OB = 9 - 5 = 4$ (cm), khác $AB = 3$ cm.
++ $AC = 7$ cm || $AC = OC - OA = 9 - 2 = 7$ (cm).
+V [2<5,5-2===3,5-2===9-5,9-2===7]
+#VD t6 MH,GQ
+Q Nhà Minh (N), công viên (C) và trường học (T) nằm trên một con đường thẳng như hình vẽ. Biết $NC = 600$ m, $NT = 1,5$ km. Xét tính đúng sai của các khẳng định sau:
+F {p:{N:[0,0,'n'],C:[2.2,0,'n'],T:[5.5,0,'n']},sg:['N T'],dm:['N C 600_m -0.35','N T 1,5_km -1.05']}
++ Công viên cách trường học 900 m || Đổi 1,5 km = 1500 m. C nằm giữa N và T nên $CT = 1500 - 600 = 900$ (m).
+- Công viên gần trường học hơn gần nhà Minh || $NC = 600$ m < $CT = 900$ m nên công viên gần nhà Minh hơn.
++ Nếu mỗi phút đi được 60 m thì Minh đi từ nhà đến công viên hết 10 phút || $600 : 60 = 10$ (phút).
++ Nếu Minh đi từ nhà đến trường rồi quay lại công viên thì quãng đường dài 2,4 km || $1500 + 900 = 2400$ (m) $= 2,4$ km.
+V [1500-600===900,1500-600<600,600/60===10,(1500+900)/1000===2.4]
+#VD t6 MH,TD
+Q Có 6 hòn đảo được biểu thị bởi 6 điểm A, B, C, D, E, F. Người ta đã xây hai cây cầu, biểu thị bởi hai đoạn thẳng AB và CD như hình vẽ. Mỗi cây cầu chỉ nối hai đảo. Phải xây thêm ít nhất bao nhiêu cây cầu nữa để có thể đi lại giữa 6 đảo bằng cầu?
+F {p:{A:[0,0.4,'w'],B:[1.6,1.2,'n'],C:[3.6,1.4,'n'],D:[4.4,0,'e'],E:[2.6,-0.9,'s'],F:[0.8,-1.2,'s']},sg:['A B','C D']}
+A 3
+V (6-1)-2
+E Hiện có 4 nhóm đảo chưa thông với nhau: nhóm A, B; nhóm C, D; đảo E; đảo F. Mỗi cây cầu mới nối nhiều nhất hai nhóm lại với nhau nên cần ít nhất $4 - 1 = 3$ cây cầu (chẳng hạn BC, DE, EF).
+#VD t2 TD,GQ
+Q Cho năm điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Có bao nhiêu đoạn thẳng có hai đầu mút là hai trong năm điểm đó?
+A 10
+V 5*4/2
+E Mỗi điểm nối với 4 điểm còn lại được 4 đoạn thẳng; có $5 · 4 = 20$ lượt, mỗi đoạn thẳng được tính 2 lần. Vậy có $20 : 2 = 10$ đoạn thẳng.
+#VD t5 GQ
+Q Cho điểm M nằm giữa hai điểm A và B. Biết $AB = 14$ cm và $MA - MB = 4$ cm. Tính độ dài đoạn thẳng MA (đơn vị: cm).
+A 9
+V (14+4)/2
+E Vì M nằm giữa A và B nên $MA + MB = 14$ cm. Hiệu $MA - MB = 4$ cm. Do đó $MA = (14 + 4) : 2 = 9$ (cm).
+#VD t6 MH,CC
+Q Hoa đo chiều dài một bức tường bằng thước thẳng dài 20 cm. Hoa đặt thước liên tiếp được 23 lần thì còn thừa một đoạn dài 8 cm. Chiều dài bức tường là bao nhiêu mét?
+A 4,68
+V (20*23+8)/100
+E Chiều dài bức tường là $20 · 23 + 8 = 468$ (cm) $= 4,68$ m.
+
+## gioi BDCABCDA đếm đoạn thẳng, xét các trường hợp vị trí điểm, tính độ dài nhiều bước và bài toán thực tế.
+#VD t2 GQ,TD
+Q Cho $n$ điểm phân biệt. Biết có tất cả 66 đoạn thẳng có hai đầu mút là hai trong $n$ điểm đó. Giá trị của $n$ là
+* 12
+- 11
+- 33
+- 13
+V [...Array(60).keys()].find(n=>n*(n-1)/2===66)
+E Số đoạn thẳng là $n · (n - 1) : 2 = 66$ nên $n · (n - 1) = 132 = 12 · 11$. Vậy $n = 12$.
+#VD t5 TD,GQ
+Q Cho ba điểm A, B, C thẳng hàng. Biết $AB = 5$ cm, $BC = 2$ cm. Độ dài đoạn thẳng AC có thể là
+* 3 cm hoặc 7 cm
+- chỉ 7 cm
+- chỉ 3 cm
+- 2,5 cm hoặc 10 cm
+V [5-2===3&&5+2===7,false,false,false]
+E Nếu B nằm giữa A và C thì $AC = AB + BC = 7$ cm. Nếu C nằm giữa A và B thì $AC = AB - BC = 3$ cm. Trường hợp A nằm giữa B và C không xảy ra vì $AB > BC$.
+#VD t5 TD
+Q Cho ba điểm M, N, P với $MN = 3$ cm, $NP = 4$ cm, $MP = 5$ cm. Khẳng định nào sau đây đúng?
+* Ba điểm M, N, P không thẳng hàng
+- Điểm N nằm giữa hai điểm M và P
+- Điểm P nằm giữa hai điểm M và N
+- Điểm M nằm giữa hai điểm N và P
+V [3+4!==5&&3+5!==4&&4+5!==3,3+4===5,4+5===3,3+5===4]
+E Nếu ba điểm thẳng hàng thì có một điểm nằm giữa hai điểm kia, khi đó một độ dài bằng tổng hai độ dài còn lại. Nhưng $3 + 4 ≠ 5$, $3 + 5 ≠ 4$, $4 + 5 ≠ 3$ nên ba điểm không thẳng hàng.
+#VD t5 GQ
+Q Cho đoạn thẳng AB dài 20 cm. Hai điểm C, D thuộc đoạn thẳng AB sao cho $AC = 13$ cm, $BD = 12$ cm. Độ dài đoạn thẳng CD là
+* 5 cm
+- 7 cm
+- 8 cm
+- 1 cm
+V 13-(20-12)
+E Ta có $AD = AB - BD = 20 - 12 = 8$ (cm). Vì $AD < AC$ nên D nằm giữa A và C. Do đó $CD = AC - AD = 13 - 8 = 5$ (cm).
+#VD t5 GQ
+Q Trên đoạn thẳng AB dài 30 cm lấy hai điểm C, D theo thứ tự A, C, D, B sao cho $AC = 2 · CD$ và $DB = 3 · CD$. Độ dài đoạn thẳng CD là
+* 5 cm
+- 6 cm
+- 10 cm
+- 15 cm
+V 30/(2+1+3)
+E Ta có $AB = AC + CD + DB = 2 · CD + CD + 3 · CD = 6 · CD$. Vậy $CD = 30 : 6 = 5$ (cm).
+#VD t2 TD,GT
+Q Cho hình chữ nhật ABCD có hai đường chéo cắt nhau tại O như hình vẽ. Trong hình có tất cả bao nhiêu đoạn thẳng?
+F {p:{A:[0,2.6,'nw'],B:[4,2.6,'ne'],C:[4,0,'se'],D:[0,0,'sw'],O:[2,1.3,'n']},sg:['A B','B C','C D','D A','A C','B D']}
+* 10
+- 6
+- 8
+- 12
+V 4+3+3
+E Bốn cạnh: AB, BC, CD, DA. Trên đường chéo AC: AO, OC, AC. Trên đường chéo BD: BO, OD, BD. Vậy có $4 + 3 + 3 = 10$ đoạn thẳng. Phương án @2 bỏ sót hai đường chéo AC, BD.
+#VD t6 MH,GQ
+Q Một con kiến bò dọc theo một thanh gỗ thẳng dài 120 cm từ đầu A đến đầu B. Cứ mỗi phút, kiến bò tới 15 cm rồi lùi lại 5 cm. Sau 8 phút, kiến cách đầu B
+* 40 cm
+- 80 cm
+- 0 cm
+- 60 cm
+V 120-8*(15-5)
+E Sau mỗi phút kiến tiến được $15 - 5 = 10$ (cm). Sau 8 phút kiến cách A là $8 · 10 = 80$ (cm), nên cách B là $120 - 80 = 40$ (cm).
+#VD t6 MH,GQ
+Q Người ta trồng cây ở cả hai bên một đoạn đường thẳng dài 240 m. Ở mỗi bên, hai cây liên tiếp cách nhau 8 m và hai đầu đường đều có cây. Số cây cần trồng là
+* 62
+- 60
+- 31
+- 30
+V (240/8+1)*2
+E Mỗi bên có $240 : 8 = 30$ khoảng cách nên có $30 + 1 = 31$ cây. Hai bên có $31 · 2 = 62$ cây. Phương án @1 quên cây ở đầu đường, phương án @2 chỉ tính một bên.
+#VDC t5 TD,GQ
+Q Cho đoạn thẳng AB dài 16 cm. Lấy điểm C nằm giữa A và B sao cho $AC = 6$ cm. Trên tia đối của tia BA lấy điểm D sao cho $BD = 4$ cm. Xét tính đúng sai của các khẳng định sau:
+P {A:[0,0],C:[6,0],B:[16,0],D:[20,0]}
++ $CB = 10$ cm || C nằm giữa A và B nên $CB = AB - AC = 16 - 6 = 10$ (cm).
++ $AD = 20$ cm || B nằm giữa A và D nên $AD = AB + BD = 16 + 4 = 20$ (cm).
+- $CD = 12$ cm || B nằm giữa C và D nên $CD = CB + BD = 10 + 4 = 14$ (cm).
++ $AC + BD = CB$ || $AC + BD = 6 + 4 = 10$ (cm) $= CB$.
+V [d(C,B)===10,d(A,D)===20,d(C,D)===12,d(A,C)+d(B,D)===d(C,B)]
+#VDC t2 TD,GQ
+Q Cho 8 điểm phân biệt. Nối từng cặp điểm với nhau bằng một đoạn thẳng. Xét tính đúng sai của các khẳng định sau:
++ Mỗi điểm là đầu mút của 7 đoạn thẳng || Mỗi điểm được nối với 7 điểm còn lại.
+- Có tất cả 56 đoạn thẳng || $8 · 7 = 56$ lượt nhưng mỗi đoạn thẳng được tính 2 lần nên chỉ có 28 đoạn thẳng.
++ Nếu tô đỏ một điểm thì có 21 đoạn thẳng không nhận điểm đỏ làm đầu mút || Có $28 - 7 = 21$ đoạn thẳng.
+- Nếu 8 điểm cùng nằm trên một đường thẳng thì số đoạn thẳng ít hơn 28 || Các đoạn thẳng có hai đầu mút khác nhau vẫn là những đoạn thẳng khác nhau, nên vẫn có đủ 28 đoạn thẳng.
+V [8-1===7,8*7/2===56,8*7/2-7===21,8*7/2<28]
+#VDC t5 GQ
+Q Bốn điểm A, B, C, D nằm trên một đường thẳng theo thứ tự đó. Biết $AC = 9$ cm, $BD = 11$ cm, $BC = 4$ cm. Tính độ dài đoạn thẳng AD (đơn vị: cm).
+A 16
+V 9+11-4
+E Ta có $AD = AC + CD$, mà $CD = BD - BC = 11 - 4 = 7$ (cm). Vậy $AD = 9 + 7 = 16$ (cm).
+#VDC t5 GQ
+Q Cho đoạn thẳng AB dài 24 cm. Điểm M thuộc đoạn thẳng AB sao cho $3 · MA = 5 · MB$. Tính độ dài đoạn thẳng MA (đơn vị: cm).
+A 15
+V [...Array(25).keys()].find(x=>3*x===5*(24-x))
+E Vì $3 · MA = 5 · MB$ nên $MA = \frac{5}{3} MB$, tức là nếu chia MB thành 3 phần bằng nhau thì MA gồm 5 phần như thế. Cả đoạn AB gồm $5 + 3 = 8$ phần, mỗi phần dài $24 : 8 = 3$ (cm). Vậy $MA = 5 · 3 = 15$ (cm).
+#VDC t6 MH,GQ
+Q Một tuyến tàu hoả có 7 ga. Mỗi loại vé ghi rõ ga đi và ga đến (vé từ ga A đến ga B khác vé từ ga B đến ga A). Ngành đường sắt cần in tất cả bao nhiêu loại vé?
+A 42
+V 7*6
+E Mỗi ga đi có thể chọn 6 ga đến. Vậy có $7 · 6 = 42$ loại vé. (Số đoạn đường nối hai ga là 21, mỗi đoạn có 2 loại vé.)
+#VDC t6 MH,GQ
+Q Một sợi dây dài 2,1 m được cắt thành ba đoạn. Đoạn thứ nhất dài hơn đoạn thứ hai 0,3 m, đoạn thứ hai dài hơn đoạn thứ ba 0,3 m. Đoạn thứ nhất dài bao nhiêu mét?
+A 1
+V Math.round((2.1/3+0.3)*1e6)/1e6
+E Đoạn thứ hai kém đoạn thứ nhất 0,3 m và hơn đoạn thứ ba 0,3 m nên đoạn thứ hai dài bằng $2,1 : 3 = 0,7$ (m). Vậy đoạn thứ nhất dài $0,7 + 0,3 = 1$ (m).

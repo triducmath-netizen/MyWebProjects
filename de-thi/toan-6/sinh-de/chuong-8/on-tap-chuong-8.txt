@@ -1,0 +1,325 @@
+@topic Ôn tập Chương VIII. Những hình hình học cơ bản
+@file on-tap-chuong-8
+@slug on-tap-chuong-8
+@hinh on-tap-chuong-8
+@t1 Quan hệ giữa điểm và đường thẳng, đếm đường thẳng | Điểm thuộc đường thẳng, ba điểm thẳng hàng
+@t2 Vị trí tương đối, giao điểm của các đường thẳng | Hai đường thẳng song song, cắt nhau, trùng nhau
+@t3 Điểm nằm giữa, tia và hai tia đối nhau | Điểm nằm giữa hai điểm, tia
+@t4 Tính và so sánh độ dài đoạn thẳng | Độ dài đoạn thẳng
+@t5 Bài toán về trung điểm | Trung điểm của đoạn thẳng
+@t6 Nhận biết, đếm góc, điểm trong của góc | Góc, điểm trong của góc
+@t7 Đo, phân loại và tính số đo góc | Số đo góc, các góc đặc biệt
+@t8 Bài toán thực tế tổng hợp | Vận dụng hình học cơ bản vào thực tế
+
+## tb DBCABDAC ôn tập điểm, đường thẳng, tia, đoạn thẳng, trung điểm và góc.
+#NB t1 GT
+Q Quan sát hình vẽ. Khẳng định nào sau đây đúng?
+F {p:{C:[0,0,'n'],D:[2.8,-0.7,'n'],A:[0.6,-1,'s'],B:[3.2,0.7,'n']},ln:['C D d 1 1.2']}
+* $C ∈ d$ và $A ∉ d$
+- $A ∈ d$ và $B ∈ d$
+- $C ∉ d$ và $D ∈ d$
+- $D ∈ d$ và $B ∈ d$
+V [col(C,D,C)&&!col(C,D,A),col(C,D,A)&&col(C,D,B),!col(C,D,C),col(C,D,B)]
+E Đường thẳng $d$ đi qua hai điểm C, D và không đi qua A, B. Vậy $C ∈ d$, $D ∈ d$, $A ∉ d$, $B ∉ d$.
+#NB t2 TD
+Q Hai đường thẳng có đúng một điểm chung là hai đường thẳng
+* cắt nhau
+- song song
+- trùng nhau
+- không có giao điểm
+E Hai đường thẳng có đúng một điểm chung là hai đường thẳng cắt nhau, điểm chung đó là giao điểm.
+#NB t3 GT
+Q Trong hình vẽ, hai tia nào sau đây là hai tia đối nhau?
+F {p:{M:[0,0,'n'],N:[1.8,0.45,'n'],P:[4,1,'n']},ln:['M P']}
+* NM và NP
+- MN và PN
+- MN và MP
+- PM và PN
+V [opp(N,M,P),d(M,P)===0,opp(M,N,P),opp(P,M,N)]
+E N nằm giữa M và P nên hai tia NM và NP chung gốc N, tạo thành đường thẳng MP, do đó đối nhau. Ở @1 hai tia khác gốc; ở @2 và @3 là hai cách gọi của cùng một tia.
+#TH t4 TD
+Q Cho điểm K nằm giữa hai điểm P và Q. Biết $PQ = 9$ cm, $PK = 3,5$ cm. Độ dài đoạn thẳng KQ là
+* 5,5 cm
+- 12,5 cm
+- 4,5 cm
+- 6,5 cm
+V 9-3.5
+E Vì K nằm giữa P và Q nên $KQ = PQ - PK = 9 - 3,5 = 5,5$ (cm).
+#NB t5 TD
+Q Cho I là trung điểm của đoạn thẳng EF, biết $EF = 14$ cm. Độ dài đoạn thẳng EI là
+* 7 cm
+- 14 cm
+- 28 cm
+- 3,5 cm
+V 14/2
+E I là trung điểm của đoạn thẳng EF nên $EI = \frac{EF}{2} = \frac{14}{2} = 7$ (cm).
+#NB t6 GT
+Q Trong hình vẽ, góc đỉnh N của tam giác MNP được viết là
+F {p:{M:[1.4,2.4,'n'],N:[0,0,'sw'],P:[4,0,'se']},sg:['M N','N P','P M'],an:['M N P']}
+* <MNP>
+- <NMP>
+- <MPN>
+- <NPM>
+E Tên góc viết bằng ba chữ thì chữ ở giữa là đỉnh. Góc đỉnh N có hai cạnh NM, NP nên viết là <MNP>.
+#NB t7 TD
+Q Góc có số đo 91° là
+* góc tù
+- góc nhọn
+- góc vuông
+- góc bẹt
+V [91>90&&91<180,91<90,91===90,91===180]
+E Vì $90° < 91° < 180°$ nên đó là góc tù.
+#TH t8 MH,GT
+Q Đồng hồ trong hình chỉ 9 giờ đúng. Góc tạo bởi kim giờ và kim phút có số đo là
+F {clk:[9,0]}
+* 90°
+- 45°
+- 180°
+- 120°
+V (12-9)*30
+E Lúc 9 giờ đúng, kim giờ chỉ số 9, kim phút chỉ số 12. Hai kim cách nhau 3 khoảng, mỗi khoảng ứng với góc 30° nên tạo thành góc 90°.
+#TH t5 GT,TD
+Q Cho ba điểm A, B, C như hình vẽ, biết $AB = BC = 4$ cm. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'n'],B:[2.4,0,'n'],C:[4.8,0,'n']},ln:['A C x,y 0.9 0.9'],dm:['A B 4_cm -0.4','B C 4_cm -0.4']}
++ Ba điểm A, B, C thẳng hàng || Ba điểm cùng thuộc đường thẳng xy.
++ B là trung điểm của đoạn thẳng AC || B nằm giữa A, C và $BA = BC$.
+- Hai tia AB và CB là hai tia đối nhau || Hai tia này không chung gốc.
++ $AC = 8$ cm || $AC = AB + BC = 4 + 4 = 8$ (cm).
+V [col(A,B,C),mid(B,A,C),d(A,C)===0,4+4===8]
+#TH t2 GT,TD
+Q Cho hình thang ABCD như hình vẽ trên lưới ô vuông. Xét tính đúng sai của các khẳng định sau:
+F {g:[-1,-1,8,4],u:40,p:{A:[2,3,'n'],B:[5,3,'n'],C:[7,0,'s'],D:[0,0,'s']},sg:['A B','B C','C D','D A']}
++ Đường thẳng AB song song với đường thẳng CD || Hai đường thẳng nằm dọc theo hai đường kẻ ngang của lưới.
++ Hình vẽ có 4 đoạn thẳng là các cạnh của hình thang || Đó là AB, BC, CD, DA.
+- Góc <DAB> là góc nhọn || Góc <DAB> lớn hơn góc vuông nên là góc tù.
++ Đường thẳng AD và đường thẳng BC cắt nhau || Khi kéo dài, hai đường thẳng này gặp nhau ở phía trên đoạn thẳng AB.
+V [par(A,B,C,D),4===4,ang(D,A,B)<90,!par(A,D,B,C)]
+#TH t1 TD
+Q Cho bốn điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong bốn điểm đó?
+A 6
+V 4*3/2
+E Gọi bốn điểm là A, B, C, D. Các đường thẳng là AB, AC, AD, BC, BD, CD. Vậy có 6 đường thẳng.
+#TH t7 CC,GT
+Q Dùng thước đo góc như hình vẽ. Góc <xOy> có số đo bao nhiêu độ?
+F {prot:[[180,'x'],[70,'y']]}
+A 110
+V 180-70
+E Tia Ox đi qua vạch 0 của vòng số bên ngoài nên đọc số đo ở vòng này: tia Oy đi qua vạch 110. Vậy góc <xOy> có số đo 110°.
+#TH t3 TD
+Q Trên đường thẳng xy lấy năm điểm phân biệt. Có tất cả bao nhiêu tia nằm trên xy và có gốc là một trong năm điểm đó?
+A 10
+V 5*2
+E Mỗi điểm là gốc của hai tia đối nhau trên đường thẳng xy. Vậy có $5 · 2 = 10$ tia.
+#VD t8 MH
+Q Một sợi dây dài 84 cm được gấp đôi, rồi gấp đôi thêm một lần nữa thành các phần bằng nhau. Mỗi phần dài bao nhiêu xentimét?
+A 21
+V 84/2/2
+E Gấp đôi lần thứ nhất, mỗi phần dài $84 : 2 = 42$ (cm). Gấp đôi lần thứ hai, mỗi phần dài $42 : 2 = 21$ (cm).
+
+## kha ACBDCADB ôn tập tổng hợp: đếm đường thẳng, tia, độ dài đoạn thẳng, trung điểm, góc và bài toán thực tế.
+#VD t1 TD,GQ
+Q Cho năm điểm A, B, C, D, E, trong đó A, B, C, D cùng thuộc đường thẳng $d$, điểm E không thuộc $d$. Có bao nhiêu đường thẳng đi qua ít nhất hai trong năm điểm đó?
+P {A:[0,0],B:[1,0],C:[3,0],D:[6,0],E:[2,3]}
+* 5
+- 10
+- 4
+- 8
+V lines([A,B,C,D,E])
+E Bốn điểm A, B, C, D cho 1 đường thẳng là $d$. Nối E với mỗi điểm A, B, C, D được 4 đường thẳng. Vậy có $1 + 4 = 5$ đường thẳng.
+#TH t2 GT
+Q Cho hình bình hành ABCD có hai đường chéo AC và BD như hình vẽ. Trong sáu đường thẳng AB, BC, CD, DA, AC, BD có bao nhiêu cặp đường thẳng song song?
+F {p:{A:[1.2,2.2,'nw'],B:[0,0,'sw'],C:[4,0,'se'],D:[5.2,2.2,'ne']},sg:['A B','B C','C D','D A','A C','B D']}
+* 2
+- 1
+- 3
+- 4
+V (()=>{const L=[[A,B],[B,C],[C,D],[D,A],[A,C],[B,D]];let n=0;L.forEach((u,i)=>L.forEach((v,j)=>{if(i<j&&par(u[0],u[1],v[0],v[1]))n++}));return n})()
+E Hai cặp cạnh đối của hình bình hành song song: AB và CD, BC và DA. Hai đường chéo cắt nhau và cắt các cạnh. Vậy có 2 cặp.
+#TH t3 TD
+Q Cho điểm M nằm giữa hai điểm N và P. Tia đối của tia MN là
+P {N:[0,0],M:[2,0],P:[5,0]}
+* tia MP
+- tia PM
+- tia NM
+- tia NP
+V [opp(M,N,P),d(M,P)===0,d(M,N)===0,d(M,N)===0]
+E Vì M nằm giữa N và P nên hai tia MN và MP chung gốc M và đối nhau. Các tia còn lại có gốc khác M.
+#VD t5 GQ
+Q Trên tia Ox lấy hai điểm A, B sao cho $OA = 2$ cm, $OB = 8$ cm. Gọi M là trung điểm của đoạn thẳng AB. Độ dài đoạn thẳng OM là
+* 5 cm
+- 3 cm
+- 4 cm
+- 6 cm
+V 2+(8-2)/2
+E $AB = OB - OA = 6$ (cm) nên $AM = 3$ (cm). Vậy $OM = OA + AM = 2 + 3 = 5$ (cm).
+#TH t4 TD
+Q Cho ba điểm phân biệt A, B, C thoả mãn $CA + CB = AB$. Khẳng định nào sau đây đúng?
+* Điểm C nằm giữa hai điểm A và B
+- Điểm A nằm giữa hai điểm B và C
+- Điểm B nằm giữa hai điểm A và C
+- C là trung điểm của đoạn thẳng AB
+E Nếu $CA + CB = AB$ thì điểm C nằm giữa hai điểm A và B. Phương án @3 chưa chắc đúng vì chưa biết $CA = CB$.
+#TH t6 GT,TD
+Q Trong hình vẽ, điểm nào nằm trong góc <BAC> nhưng nằm ngoài tam giác ABC?
+F {p:{A:[1.8,3,'n'],B:[0,0,'w'],C:[4.2,0,'e'],M:[2,1.2,'e'],N:[1.8,-0.9,'s'],P:[0,2,'w'],Q:[4.2,1.6,'e']},sg:['A B','B C','C A'],ry:['A B - 1','A C - 1']}
+* Điểm N
+- Điểm M
+- Điểm P
+- Điểm Q
+V [ins(N,B,A,C)&&!ins(N,A,B,C),ins(M,B,A,C)&&!ins(M,A,B,C),ins(P,B,A,C),ins(Q,B,A,C)]
+E Điểm N nằm giữa hai cạnh AB, AC kéo dài nên nằm trong góc <BAC>, đồng thời ở phía dưới BC nên nằm ngoài tam giác. Điểm M nằm trong tam giác; điểm P và Q nằm ngoài góc <BAC>.
+#TH t7 MH
+Q Lúc 10 giờ đúng, góc tạo bởi kim giờ và kim phút là
+* góc nhọn
+- góc vuông
+- góc tù
+- góc bẹt
+V [(12-10)*30<90,(12-10)*30===90,(12-10)*30>90,(12-10)*30===180]
+E Lúc 10 giờ, kim giờ chỉ số 10, kim phút chỉ số 12, góc giữa hai kim là $2 · 30° = 60° < 90°$ nên là góc nhọn.
+#VD t8 MH,GQ
+Q Nhà An và thư viện cách nhau 2,4 km trên một con đường thẳng, trường học nằm ở chính giữa. An đi bộ từ nhà đến trường với vận tốc 4 km/h. Thời gian An đi là
+* 18 phút
+- 36 phút
+- 12 phút
+- 30 phút
+V 2.4/2/4*60
+E Nhà An cách trường $2,4 : 2 = 1,2$ (km). Thời gian đi là $1,2 : 4 = 0,3$ (giờ) $= 18$ phút. Phương án @1 là thời gian đi từ nhà đến thư viện.
+#VD t5 TD,GQ
+Q Cho đoạn thẳng $AB = 10$ cm. Lấy điểm C nằm giữa A và B sao cho $AC = 4$ cm. Trên tia đối của tia AB lấy điểm D sao cho $AD = 4$ cm. Xét tính đúng sai của các khẳng định sau:
+P {D:[-4,0],A:[0,0],M:[3,0],C:[4,0],B:[10,0]}
++ $CB = 6$ cm || $CB = AB - AC = 10 - 4 = 6$ (cm).
++ A là trung điểm của đoạn thẳng CD || A nằm giữa C, D và $AC = AD = 4$ cm.
+- $DB = 6$ cm || A nằm giữa D và B nên $DB = DA + AB = 4 + 10 = 14$ (cm).
++ Nếu M là trung điểm của đoạn thẳng DB thì $AM = 3$ cm || $DM = 14 : 2 = 7$ (cm) nên $AM = DM - DA = 7 - 4 = 3$ (cm).
+V [d(C,B)===6,mid(A,C,D),d(D,B)===6,mid(M,D,B)&&d(A,M)===3]
+#VD t7 GT,GQ
+Q Cho góc bẹt <xOy>, góc <xOz> vuông và tia Om nằm trong góc <xOz> sao cho $<xOm> = 40°$ như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0,'s'],X:[-2.8,0],Y:[2.8,0],Z:[0,2.5],W:[-1.9151,1.607]},ln:['X Y x,y 0.3 0.3'],ry:['O Z z 0.3','O W m 0.3'],an:['Y O Z v','X O W 40° 0.75']}
++ Góc <yOz> là góc vuông || $<yOz> = 180° - 90° = 90°$.
++ $<mOz> = 50°$ || $<mOz> = 90° - 40° = 50°$.
+- Góc <yOm> là góc nhọn || $<yOm> = 180° - 40° = 140°$ nên là góc tù.
++ Điểm A thuộc tia Oz (A khác O) thì A nằm trong góc <yOm> || Tia Oz nằm giữa hai cạnh $Oy$ và $Om$ của góc <yOm>.
+V [ang(Y,O,Z)===90,Math.abs(ang(W,O,Z)-50)<0.01,ang(Y,O,W)<90,ins(Z,Y,O,W)]
+#VD t2 GQ
+Q Cho năm đường thẳng đôi một cắt nhau, trong đó không có ba đường thẳng nào cùng đi qua một điểm. Có tất cả bao nhiêu giao điểm?
+A 10
+V 5*4/2
+E Mỗi đường thẳng cắt 4 đường thẳng còn lại tại 4 điểm. Có $5 · 4 = 20$ lượt, mỗi giao điểm được tính 2 lần. Vậy có 10 giao điểm.
+#VD t4 GQ
+Q Cho điểm K nằm giữa hai điểm M và N. Biết $MN = 15$ cm và $KM = 2 · KN$. Tính độ dài đoạn thẳng KM (đơn vị: cm).
+A 10
+V 15*2/3
+E $MN = KM + KN = 3 · KN$ nên $KN = 15 : 3 = 5$ (cm). Vậy $KM = 2 · 5 = 10$ (cm).
+#VD t6 TD
+Q Cho sáu tia chung gốc, trong đó không có hai tia nào đối nhau. Có bao nhiêu góc có hai cạnh là hai trong sáu tia đó?
+A 15
+V 6*5/2
+E Mỗi tia tạo với 5 tia còn lại 5 góc. Có $6 · 5 = 30$ lượt, mỗi góc được tính 2 lần. Vậy có 15 góc.
+#VD t8 MH,GQ
+Q Một hàng cây thẳng có 15 cây, hai cây liên tiếp cách nhau 4 m. Khoảng cách từ cây đầu tiên đến cây ở chính giữa hàng là bao nhiêu mét?
+A 28
+V (8-1)*4
+E Cây chính giữa trong 15 cây là cây thứ 8. Từ cây thứ nhất đến cây thứ 8 có 7 khoảng nên khoảng cách là $7 · 4 = 28$ (m).
+
+## gioi BDACDBCA ôn tập nâng cao: đếm hình, xét trường hợp, tính toán nhiều bước và bài toán thực tế.
+#VD t1 GQ,TD
+Q Qua mỗi cặp điểm trong $n$ điểm phân biệt (không có ba điểm nào thẳng hàng) vẽ một đường thẳng, ta được 36 đường thẳng. Giá trị của $n$ là
+* 9
+- 8
+- 18
+- 12
+V [...Array(50).keys()].find(n=>n*(n-1)/2===36)
+E $n · (n - 1) : 2 = 36$ nên $n · (n - 1) = 72 = 9 · 8$. Vậy $n = 9$.
+#VDC t1 GQ,TD
+Q Cho 7 điểm phân biệt, trong đó có đúng 4 điểm cùng thuộc một đường thẳng, ngoài ra không có ba điểm nào khác thẳng hàng. Số đường thẳng đi qua ít nhất hai trong 7 điểm đó là
+* 16
+- 21
+- 15
+- 17
+V 7*6/2-4*3/2+1
+E Nếu không có ba điểm nào thẳng hàng thì có $7 · 6 : 2 = 21$ đường thẳng. Bốn điểm thẳng hàng chỉ cho 1 đường thẳng thay vì $4 · 3 : 2 = 6$. Vậy có $21 - 6 + 1 = 16$ đường thẳng.
+#VD t4 TD,GQ
+Q Cho ba điểm A, B, C thẳng hàng. Biết $AB = 7$ cm, $AC = 3$ cm. Độ dài đoạn thẳng BC có thể là
+* 4 cm hoặc 10 cm
+- chỉ 4 cm
+- chỉ 10 cm
+- 5 cm hoặc 10 cm
+V [7-3===4&&7+3===10,false,false,7-3===5]
+E Nếu B, C nằm cùng phía đối với A thì C nằm giữa A và B, $BC = 7 - 3 = 4$ (cm). Nếu B, C nằm khác phía đối với A thì $BC = 7 + 3 = 10$ (cm).
+#VD t5 GQ
+Q Gọi M là trung điểm của đoạn thẳng AB, N là trung điểm của đoạn thẳng MB. Biết $AN = 18$ cm, độ dài đoạn thẳng AB là
+* 24 cm
+- 27 cm
+- 36 cm
+- 12 cm
+V 18*4/3
+E $AN = AM + MN = \frac{AB}{2} + \frac{AB}{4} = \frac{3}{4} AB$. Vậy $AB = 18 : \frac{3}{4} = 24$ (cm).
+#VDC t6 GQ,TD
+Q Bốn đường thẳng phân biệt cùng đi qua điểm O. Không kể góc bẹt, số góc đỉnh O tạo bởi các tia nằm trên bốn đường thẳng đó là
+* 24
+- 28
+- 8
+- 12
+V 8*7/2-4
+E Bốn đường thẳng cho 8 tia gốc O, tạo thành $8 · 7 : 2 = 28$ góc, trong đó có 4 góc bẹt. Vậy có $28 - 4 = 24$ góc.
+#VDC t7 MH,GQ
+Q Đồng hồ trong hình chỉ 10 giờ 30 phút. Góc tạo bởi kim giờ và kim phút có số đo là
+F {clk:[10,30]}
+* 135°
+- 120°
+- 150°
+- 105°
+V 10*30+15-180
+E Kim phút chỉ số 6, kim giờ ở chính giữa số 10 và số 11. Từ số 6 đến số 10 là $4 · 30° = 120°$, thêm 15° nên góc giữa hai kim là 135°. Phương án @1 coi kim giờ chỉ đúng số 10.
+#VD t3 TD
+Q Cho ba điểm phân biệt A, B, C. Biết tia AB và tia AC là cùng một tia, điểm C không nằm giữa A và B. Khẳng định nào sau đây đúng?
+P {A:[0,0],B:[2,0],C:[5,0]}
+* Điểm B nằm giữa hai điểm A và C
+- Điểm A nằm giữa hai điểm B và C
+- Ba điểm A, B, C không thẳng hàng
+- Hai tia BA và BC trùng nhau
+V [btw(B,A,C),btw(A,B,C),!col(A,B,C),!opp(B,A,C)]
+E Tia AB và tia AC là cùng một tia nên ba điểm thẳng hàng và A không nằm giữa B và C. Điểm C cũng không nằm giữa A và B. Vậy B nằm giữa A và C; khi đó hai tia BA, BC đối nhau.
+#VD t8 MH,GQ
+Q Trên một đoạn đường thẳng dài 90 m, người ta dựng 7 cột đèn cách đều nhau, hai đầu đường đều có cột. Khoảng cách từ cột thứ hai đến cột thứ sáu là
+* 60 m
+- 75 m
+- 90 m
+- 45 m
+V 90/(7-1)*(6-2)
+E 7 cột tạo thành 6 khoảng, mỗi khoảng dài $90 : 6 = 15$ (m). Từ cột thứ hai đến cột thứ sáu có 4 khoảng nên khoảng cách là $4 · 15 = 60$ (m).
+#VDC t5 TD,GQ
+Q Trên tia Ox lấy hai điểm A, B sao cho $OA = 4$ cm, $OB = 10$ cm. Trên tia đối của tia Ox lấy điểm C sao cho $OC = 2$ cm. Gọi N là trung điểm của đoạn thẳng OA. Xét tính đúng sai của các khẳng định sau:
+P {C:[-2,0],O:[0,0],N:[2,0],A:[4,0],B:[10,0]}
++ $AB = 6$ cm || $AB = OB - OA = 10 - 4 = 6$ (cm).
++ A là trung điểm của đoạn thẳng BC || $AC = OA + OC = 6$ (cm) $= AB$ và A nằm giữa B, C.
++ O là trung điểm của đoạn thẳng CN || $ON = 4 : 2 = 2$ (cm) $= OC$ và O nằm giữa C, N.
+- $NB = 2 · AB$ || $NB = OB - ON = 10 - 2 = 8$ (cm), trong khi $2 · AB = 12$ cm.
+V [d(A,B)===6,mid(A,B,C),mid(O,C,N),d(N,B)===2*d(A,B)]
+#VDC t7 GQ,TD
+Q Cho góc bẹt <xOy> và tia Om sao cho $<yOm> = 3 · <xOm>$. Vẽ tia $On$ nằm trong góc <yOm> sao cho $<mOn> = 90°$. Xét tính đúng sai của các khẳng định sau:
++ $<xOm> = 45°$ || $<xOm> + <yOm> = 180°$ nên $4 · <xOm> = 180°$, $<xOm> = 45°$.
++ Góc <yOm> là góc tù || $<yOm> = 3 · 45° = 135°$.
+- $<yOn> = 55°$ || $<yOn> = <yOm> - <mOn> = 135° - 90° = 45°$.
++ $<xOn> = 135°$ || $<xOn> = <xOm> + <mOn> = 45° + 90° = 135°$.
+V [180/4===45,3*45>90,3*45-90===55,45+90===135]
+#VDC t2 GQ,TD
+Q Vẽ 5 đường thẳng phân biệt, trong đó có ba đường thẳng đôi một song song; hai đường thẳng còn lại cắt nhau và cùng cắt cả ba đường thẳng kia. Biết không có ba đường thẳng nào cùng đi qua một điểm. Có bao nhiêu giao điểm?
+A 7
+V 3*2+1
+E Mỗi đường trong hai đường thẳng còn lại cắt ba đường thẳng song song tại 3 điểm, được $2 · 3 = 6$ giao điểm. Hai đường thẳng đó cắt nhau tại 1 điểm nữa. Vậy có $6 + 1 = 7$ giao điểm.
+#VD t3 GQ
+Q Trên đường thẳng xy lấy một số điểm phân biệt. Nếu lấy thêm 5 điểm nữa thì có tất cả 26 tia nằm trên xy có gốc là các điểm đó. Hỏi ban đầu đã lấy bao nhiêu điểm?
+A 8
+V 26/2-5
+E Mỗi điểm là gốc của 2 tia nên lúc sau có $26 : 2 = 13$ điểm. Ban đầu có $13 - 5 = 8$ điểm.
+#VDC t5 GQ
+Q Cho đoạn thẳng $AB = 20$ cm, điểm C nằm giữa A và B sao cho $AC = 12$ cm. Gọi M, N lần lượt là trung điểm của AC và CB, P là trung điểm của MN. Tính độ dài đoạn thẳng PC (đơn vị: cm).
+A 1
+V Math.abs((12/2+12+(20-12)/2)/2-12)
+E $MC = 12 : 2 = 6$ (cm), $CN = (20 - 12) : 2 = 4$ (cm), $MN = 6 + 4 = 10$ (cm). $MP = 10 : 2 = 5$ (cm) < MC nên $PC = MC - MP = 6 - 5 = 1$ (cm).
+#VDC t8 MH,GQ
+Q Cứ 5 phút, kim phút của đồng hồ quay được một góc 30°. Sau bao nhiêu phút thì kim phút quay được một góc có số đo bằng $\frac{5}{6}$ số đo của góc bẹt?
+A 25
+V 180*5/6/30*5
+E Góc cần quay có số đo $\frac{5}{6} · 180° = 150°$. Vì $150 : 30 = 5$ nên thời gian quay là $5 · 5 = 25$ (phút).

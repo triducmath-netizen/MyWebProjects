@@ -1,0 +1,294 @@
+{
+  "grade": 9,
+  "topic": "Bài 20. Định lí Viète và ứng dụng",
+  "exams": [
+    {
+      "slug": "toan9-bai20-dinh-li-viete-gioi-01",
+      "title": "Bài 20. Định lí Viète và ứng dụng — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): điều kiện áp dụng định lí Viète, tìm tham số thỏa mãn hệ thức giữa hai nghiệm, dấu các nghiệm, biểu thức đối xứng bậc cao, nhẩm nghiệm với hệ số chứa căn, tìm hai số khi biết hiệu và tích, bài toán mảnh đất.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính tổng, tích hai nghiệm",
+          "kien_thuc": "Định lí Viète",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Phương trình nào sau đây có hai nghiệm và tổng, tích hai nghiệm của nó là hai số đối nhau?",
+          "options": [
+            "$x^2 + x + 1 = 0$",
+            "$x^2 - x + 1 = 0$",
+            "$x^2 + 2x + 2 = 0$",
+            "$x^2 - 3x - 3 = 0$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Phương trình D có $ac = -3 < 0$ nên có hai nghiệm, với $x_1 + x_2 = 3$ và $x_1x_2 = -3$ là hai số đối nhau. Phương án A và C có $\\frac{c}{a}$ và $-\\frac{b}{a}$ đối nhau nhưng $\\Delta = 1 - 4 < 0$ và $\\Delta' = 1 - 2 < 0$: vô nghiệm nên loại. Phương án B vô nghiệm. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Giá trị của $m$ để phương trình $x^2 - 2x + m = 0$ có hai nghiệm $x_1$, $x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$ là",
+          "options": [
+            "$-3$",
+            "$3$",
+            "$-7$",
+            "$7$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(() => { for (let m = -20; m <= 20; m++) { const D = 1 - m; if (D < 0) continue; const r1 = 1 + Math.sqrt(D), r2 = 1 - Math.sqrt(D); if (Math.abs(r1 * r1 + r2 * r2 - 10) < 1e-9) return m; } })()",
+          "explanation": "Điều kiện có nghiệm: $\\Delta' = 1 - m \\ge 0 \\Leftrightarrow m \\le 1$. Theo định lí Viète: $x_1 + x_2 = 2$, $x_1x_2 = m$. $x_1^2 + x_2^2 = 4 - 2m = 10 \\Leftrightarrow m = -3$ (thỏa mãn $m \\le 1$). Phương án B sai dấu ($4 + 2m = 10$) và cũng không thỏa mãn điều kiện có nghiệm. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho phương trình $x^2 - (m + 1)x + m = 0$ ($m$ là tham số). Phương trình có hai nghiệm phân biệt đều dương khi và chỉ khi",
+          "options": [
+            "$m > 0$",
+            "$m > 0$ và $m \\ne 1$",
+            "$m > 1$",
+            "$m \\ne 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$a + b + c = 1 - (m + 1) + m = 0$ nên phương trình có hai nghiệm $x_1 = 1$ và $x_2 = m$. Hai nghiệm phân biệt và đều dương khi $m > 0$ và $m \\ne 1$. Phương án A bỏ sót trường hợp $m = 1$ (khi đó nghiệm kép $x = 1$); phương án C bỏ sót các giá trị $0 < m < 1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hai số biết tổng và tích",
+          "kien_thuc": "Tìm hai số biết tổng và tích",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Hai số dương $u$, $v$ thỏa mãn $u^2 + v^2 = 34$ và $uv = 15$. Giá trị của $u + v$ là",
+          "options": [
+            "$64$",
+            "$-8$",
+            "$8$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "Math.sqrt(34 + 2 * 15)",
+          "explanation": "$(u + v)^2 = u^2 + v^2 + 2uv = 34 + 30 = 64$, mà $u + v > 0$ nên $u + v = 8$ (hai số là $3$ và $5$). Phương án A quên lấy căn; phương án B không thỏa mãn $u, v > 0$; phương án D tính $34 - 30$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị biểu thức đối xứng của hai nghiệm",
+          "kien_thuc": "Định lí Viète",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 - 4x + 1 = 0$. Giá trị của $x_1^3 + x_2^3$ là",
+          "options": [
+            "$52$",
+            "$64$",
+            "$76$",
+            "$60$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(() => { const r1 = 2 + Math.sqrt(3), r2 = 2 - Math.sqrt(3); return Math.round((r1 ** 3 + r2 ** 3) * 1e9) / 1e9; })()",
+          "explanation": "$\\Delta' = 3 > 0$. $x_1 + x_2 = 4$, $x_1x_2 = 1$. $x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2) = 64 - 12 = 52$. Phương án B quên trừ $3x_1x_2(x_1 + x_2)$; phương án C cộng thay vì trừ; phương án D trừ $x_1x_2(x_1 + x_2)$ mà quên hệ số $3$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Giá trị của $m$ để phương trình $x^2 + 5x + m = 0$ có hai nghiệm $x_1$, $x_2$ thỏa mãn $x_1 = 4x_2$ là",
+          "options": [
+            "$-4$",
+            "$4$",
+            "$5$",
+            "$-5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(() => { const x2 = -5 / 5, x1 = 4 * x2; return x1 * x2; })()",
+          "explanation": "Theo định lí Viète: $x_1 + x_2 = -5$, mà $x_1 = 4x_2$ nên $5x_2 = -5 \\Rightarrow x_2 = -1$, $x_1 = -4$. Khi đó $m = x_1x_2 = 4$. Kiểm tra: $\\Delta = 25 - 16 = 9 > 0$, thỏa mãn. Phương án A sai dấu tích; phương án D nhầm $m$ với tổng hai nghiệm. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị biểu thức đối xứng của hai nghiệm",
+          "kien_thuc": "Định lí Viète",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 - 3x - 5 = 0$. Giá trị của biểu thức $\\frac{x_1}{x_2} + \\frac{x_2}{x_1}$ là",
+          "options": [
+            "$3{,}8$",
+            "$-1{,}4$",
+            "$-3{,}8$",
+            "$1{,}8$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(() => { const D = 9 + 20; const r1 = (3 + Math.sqrt(D)) / 2, r2 = (3 - Math.sqrt(D)) / 2; return Math.round((r1 / r2 + r2 / r1) * 1e9) / 1e9; })()",
+          "explanation": "$ac < 0$ nên có hai nghiệm phân biệt, khác $0$. $x_1 + x_2 = 3$, $x_1x_2 = -5$. $\\frac{x_1}{x_2} + \\frac{x_2}{x_1} = \\frac{x_1^2 + x_2^2}{x_1x_2} = \\frac{9 + 10}{-5} = -\\frac{19}{5} = -3{,}8$. Phương án A quên dấu âm của mẫu; phương án B tính sai $x_1^2 + x_2^2 = 9 - 2 = 7$ nên được $\\frac{7}{-5} = -1{,}4$; phương án D quên số hạng $-2x_1x_2$ và dấu của mẫu: $\\frac{9}{5} = 1{,}8$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ứng dụng định lí Viète",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Một mảnh đất hình chữ nhật có chu vi $46$ m và độ dài đường chéo $17$ m (như hình bên). Diện tích của mảnh đất là (đơn vị: $\\text{m}^2$)",
+          "image": "hinh/bai-20/gioi-cau-08.svg",
+          "options": [
+            "$289$",
+            "$144$",
+            "$240$",
+            "$120$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(23 * 23 - 17 * 17) / 2",
+          "explanation": "Gọi hai kích thước là $x$, $y$ (m). Ta có $x + y = 23$ và $x^2 + y^2 = 17^2 = 289$. Suy ra $2xy = (x + y)^2 - (x^2 + y^2) = 529 - 289 = 240$, nên diện tích $xy = 120\\ (\\text{m}^2)$. (Hai kích thước là nghiệm của $t^2 - 23t + 120 = 0$: $15$ m và $8$ m.) Phương án C quên chia cho $2$; phương án A là bình phương đường chéo. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho phương trình $x^2 - 2(m + 1)x + 2m = 0$ ($m$ là tham số). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Phương trình luôn có hai nghiệm phân biệt với mọi giá trị của $m$.",
+            "Gọi $x_1$, $x_2$ là hai nghiệm của phương trình thì $x_1 + x_2 = 2m + 2$ và $x_1x_2 = 2m$.",
+            "Khi $m = 1$ thì $x_1^2 + x_2^2 = 8$.",
+            "Giá trị nhỏ nhất của biểu thức $x_1^2 + x_2^2$ bằng $3$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(() => { const roots = (m) => { const D = (m + 1) ** 2 - 2 * m; return [(m + 1) + Math.sqrt(D), (m + 1) - Math.sqrt(D)]; }; const q = (m) => { const [a, b] = roots(m); return a * a + b * b; }; let mn = Infinity; for (let m = -5; m <= 5; m += 0.001) mn = Math.min(mn, q(m)); const [r1, r2] = roots(3); return [[-5, -1, 0, 1, 7].every((m) => (m + 1) ** 2 - 2 * m > 0), Math.abs(r1 + r2 - 8) < 1e-9 && Math.abs(r1 * r2 - 6) < 1e-9, Math.abs(q(1) - 8) < 1e-9, Math.abs(mn - 3) < 1e-6]; })()",
+          "explanation": "a) Đúng. $\\Delta' = (m + 1)^2 - 2m = m^2 + 1 > 0$ với mọi $m$.\nb) Đúng. Theo định lí Viète: $x_1 + x_2 = 2(m + 1) = 2m + 2$, $x_1x_2 = 2m$.\nc) Sai. Khi $m = 1$: $x_1 + x_2 = 4$, $x_1x_2 = 2$, nên $x_1^2 + x_2^2 = 16 - 4 = 12$.\nd) Đúng. $x_1^2 + x_2^2 = (2m + 2)^2 - 4m = 4m^2 + 4m + 4 = 4\\left(m + \\frac{1}{2}\\right)^2 + 3 \\ge 3$, dấu \"$=$\" xảy ra khi $m = -\\frac{1}{2}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phân tích tam thức bậc hai thành nhân tử",
+          "kien_thuc": "Ứng dụng định lí Viète",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "prompt": "Cho phương trình $x^2 - (1 + \\sqrt{5})x + \\sqrt{5} = 0$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Phương trình có một nghiệm là $x = 1$.",
+            "Nghiệm còn lại của phương trình là $x = -\\sqrt{5}$.",
+            "$x^2 - (1 + \\sqrt{5})x + \\sqrt{5} = (x - 1)(x - \\sqrt{5})$ với mọi $x$.",
+            "Tổng bình phương hai nghiệm của phương trình bằng $6$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(() => { const s = Math.sqrt(5); const f = (x) => x * x - (1 + s) * x + s; return [Math.abs(f(1)) < 1e-12, Math.abs(f(-s)) < 1e-9, [-3, 0, 2, 7].every((x) => Math.abs(f(x) - (x - 1) * (x - s)) < 1e-9), Math.abs(1 + s * s - 6) < 1e-9]; })()",
+          "explanation": "a) Đúng. $a + b + c = 1 - (1 + \\sqrt{5}) + \\sqrt{5} = 0$ nên phương trình có nghiệm $x = 1$.\nb) Sai. Nghiệm còn lại là $x = \\frac{c}{a} = \\sqrt{5}$ (cũng có thể thấy từ $x_1 + x_2 = 1 + \\sqrt{5}$).\nc) Đúng. Đa thức bậc hai có hai nghiệm $x_1$, $x_2$ thì phân tích được thành $a(x - x_1)(x - x_2)$; ở đây $a = 1$, $x_1 = 1$, $x_2 = \\sqrt{5}$.\nd) Đúng. $1^2 + (\\sqrt{5})^2 = 1 + 5 = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Tìm $m$ để phương trình $x^2 - 6x + m = 0$ có hai nghiệm $x_1$, $x_2$ thỏa mãn $x_1 - x_2 = 4$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(() => { const x1 = (6 + 4) / 2, x2 = (6 - 4) / 2; return x1 * x2; })()",
+          "explanation": "Theo định lí Viète $x_1 + x_2 = 6$. Kết hợp $x_1 - x_2 = 4$ được $x_1 = 5$, $x_2 = 1$. Khi đó $m = x_1x_2 = 5$; kiểm tra $\\Delta' = 9 - 5 = 4 > 0$. Đáp số: $5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hai số biết tổng và tích",
+          "kien_thuc": "Tìm hai số biết tổng và tích",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Tìm hai số dương $u$ và $v$, biết $u - v = 3$ và $uv = 40$. Cho biết giá trị của $u + v$.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(() => { for (let v = 1; v < 100; v++) { const u = v + 3; if (u * v === 40) return u + v; } })()",
+          "explanation": "Đặt $t = -v$ thì $u + t = 3$ và $ut = -40$, nên $u$, $t$ là nghiệm của $x^2 - 3x - 40 = 0$, có nghiệm $8$ và $-5$. Vì $u, v > 0$ nên $u = 8$, $t = -5$, tức $v = 5$. Vậy $u + v = 13$. Đáp số: $13$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính giá trị biểu thức đối xứng của hai nghiệm",
+          "kien_thuc": "Định lí Viète",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 + x - 1 = 0$. Không giải phương trình, tính $x_1^4 + x_2^4$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(() => { const r1 = (-1 + Math.sqrt(5)) / 2, r2 = (-1 - Math.sqrt(5)) / 2; return Math.round((r1 ** 4 + r2 ** 4) * 1e9) / 1e9; })()",
+          "explanation": "$x_1 + x_2 = -1$, $x_1x_2 = -1$. $x_1^2 + x_2^2 = 1 + 2 = 3$. $x_1^4 + x_2^4 = (x_1^2 + x_2^2)^2 - 2(x_1x_2)^2 = 9 - 2 = 7$. Đáp số: $7$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số theo điều kiện về nghiệm",
+          "kien_thuc": "Định lí Viète và phương trình chứa tham số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu giá trị nguyên dương của $m$ để phương trình $x^2 - 5x + m = 0$ có hai nghiệm dương phân biệt?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "Array.from({ length: 30 }, (_, i) => i + 1).filter((m) => { const D = 25 - 4 * m; return D > 0 && (5 - Math.sqrt(D)) / 2 > 0; }).length",
+          "explanation": "Cần $\\Delta = 25 - 4m > 0 \\Leftrightarrow m < 6{,}25$; $x_1x_2 = m > 0$; $x_1 + x_2 = 5 > 0$ (luôn đúng). Vậy $0 < m < 6{,}25$, các số nguyên dương là $1, 2, 3, 4, 5, 6$: có $6$ giá trị. Đáp số: $6$."
+        }
+      ]
+    }
+  ]
+}
