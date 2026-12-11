@@ -53,11 +53,11 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
   const [{ data: students, error }, { data: attempts, error: e2 }, { data: overdue, error: e4 }] = await Promise.all([
     fetchAll(() => sb.from('students').select('id, code, full_name, class_id, created_at').order('full_name').order('id')),
     fetchAll(() => sb.from('quiz_attempts')
-      .select('id, quiz_id, student_id, started_at, submitted_at, score, max_score, mode, answers, detail, quizzes(id, title, class_id, homework_id, grade, topic, level)')
+      .select('id, quiz_id, student_id, started_at, submitted_at, score, max_score, mode, answers, detail, quizzes(id, title, class_id, homework_id, source_quiz_id, grade, topic, level)')
       .order('started_at', { ascending: false }).order('id', { ascending: false })),
     // Bài giáo viên giao đã quá hạn nộp — em nào không làm thì tính 0 điểm.
     fetchAll(() => sb.from('quizzes')
-      .select('id, title, class_id, student_id, homework_id, grade, topic, level, due_at, published')
+      .select('id, title, class_id, student_id, homework_id, source_quiz_id, grade, topic, level, due_at, published')
       .not('class_id', 'is', null).eq('published', true).lte('due_at', nowIso).order('id')),
   ]);
   if (error || e2 || e4) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error || e2 || e4) })); return; }
@@ -66,13 +66,17 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
   const myStudents = admin ? students : students.filter((s) => s.class_id != null && state.classes.some((c) => c.id === s.class_id));
   const byId = new Map(myStudents.map((s) => [s.id, s]));
   const tried = new Set(attempts.map((a) => `${a.quiz_id}:${a.student_id}`));
+  // Giao lại đề đã giao: em đã làm ở lần giao trước thì bản giao lại không tính "không nộp".
+  const sameExam = (z) => (z?.class_id == null ? null
+    : z.homework_id != null ? `L${z.grade}|${z.topic}` : z.source_quiz_id != null ? `S${z.source_quiz_id}` : null);
+  const triedExam = new Set(attempts.filter((a) => sameExam(a.quizzes)).map((a) => `${sameExam(a.quizzes)}:${a.student_id}`));
   const missedRows = [];
   for (const z of overdue) {
     // Bài về nhà: đề riêng của một em. Bài của lớp: các em đang ở lớp, có tài khoản trước hạn nộp.
     const who = z.student_id != null ? [byId.get(z.student_id)].filter(Boolean)
       : myStudents.filter((s) => s.class_id === z.class_id && (!s.created_at || new Date(s.created_at) < new Date(z.due_at)));
     for (const s of who) {
-      if (tried.has(`${z.id}:${s.id}`) || !isMissed(z, null)) continue;
+      if (tried.has(`${z.id}:${s.id}`) || triedExam.has(`${sameExam(z)}:${s.id}`) || !isMissed(z, null)) continue;
       missedRows.push({ id: `m${z.id}-${s.id}`, missed: true, quiz_id: z.id, student_id: s.id, quizzes: z });
     }
   }

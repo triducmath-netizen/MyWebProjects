@@ -452,7 +452,12 @@ async function renderResults(view, quizId) {
     sb.from('quiz_questions').select('*').eq('quiz_id', quizId).order('position').order('id'),
   ]);
   if (error) { view.append(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  const { data: students } = await sb.from('students').select('id, code, full_name').eq('class_id', z.class_id).order('full_name');
+  const [{ data: students }, { data: doneBefore }] = await Promise.all([
+    sb.from('students').select('id, code, full_name').eq('class_id', z.class_id).order('full_name'),
+    // Đề giao lại: em đã làm ở lần giao trước thì không làm lại bản này.
+    sb.rpc('quiz_done_elsewhere_students', { p_quiz: quizId }),
+  ]);
+  const before = new Set(doneBefore || []);
   const byStudent = new Map((attempts || []).map((a) => [a.student_id, a]));
   const done = (attempts || []).filter((a) => a.submitted_at);
   // Quá hạn mà không làm → hiện 0 điểm, nhưng KHÔNG tính vào điểm trung bình.
@@ -463,7 +468,8 @@ async function renderResults(view, quizId) {
   const rows = (students || []).map((s) => {
     const a = byStudent.get(s.id);
     let status;
-    if (isMissed(z, a)) status = el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })));
+    if (!a && before.has(s.id)) status = el('span', { class: 'badge', text: 'Đã làm ở lần giao trước' });
+    else if (isMissed(z, a)) status = el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })));
     else if (!a) status = el('span', { class: 'badge warn', text: 'Chưa làm' });
     else if (!a.submitted_at) status = el('span', { class: 'badge', text: 'Đang làm' });
     else {
@@ -477,7 +483,7 @@ async function renderResults(view, quizId) {
       el('td', {}, status),
       el('td', { class: 'small', text: a?.submitted_at ? fmtDateTime(a.submitted_at) : '' }),
       el('td', {}, el('div', { class: 'acts' },
-        !a ? el('button', { class: 'btn btn-outline btn-sm', text: 'Nhập điểm bài giấy',
+        !a && !before.has(s.id) ? el('button', { class: 'btn btn-outline btn-sm', text: 'Nhập điểm bài giấy',
           onclick: () => paperScoreDialog(z, s, a, maxPts) }) : null,
         a?.submitted_at && !manual ? el('button', { class: 'btn btn-outline btn-sm', text: 'Xem bài', onclick: () => showAttempt(s, a, questions) }) : null,
         // Điểm không sửa được; chỉ quản trị viên được xóa để làm lại / nhập lại.
@@ -499,7 +505,7 @@ async function renderResults(view, quizId) {
       el('h2', { text: `Kết quả: ${z.title}` }),
       el('p', { class: 'muted small', text: 'Học sinh làm trên giấy: chấm bài rồi bấm "Nhập điểm bài giấy" ở dòng của em đó. Điểm hiện ngay cho học sinh và phụ huynh. Điểm đã có thì không sửa được; chỉ quản trị viên được xóa để em làm lại.' }),
       el('div', { class: 'stats' },
-        el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Đã nộp' }), el('div', { class: 'v', text: `${done.length}/${students?.length ?? 0}` })),
+        el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Đã nộp' }), el('div', { class: 'v', text: `${done.length}/${(students?.length ?? 0) - (students || []).filter((s) => !byStudent.has(s.id) && before.has(s.id)).length}` })),
         el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Điểm TB (thang 10)' }), el('div', { class: 'v', text: avg == null ? '—' : fmtNum(Math.round(avg * 100) / 100) })),
         el('div', { class: 'stat' }, el('div', { class: 'k', text: 'Cao nhất (thang 10)' }), el('div', { class: 'v', text: on10.length ? fmtNum(Math.round(Math.max(...on10) * 100) / 100) : '—' })))),
     el('div', { class: 'table-wrap section-gap' }, el('table', { class: 'results-table' },
