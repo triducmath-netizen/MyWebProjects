@@ -4,7 +4,7 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
+import { renderQuizList, renderTeacherQuizzes, setReadOnly } from './quiz.js?v=20261219a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
 import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
@@ -312,9 +312,9 @@ async function showStudent(students, s, tab = currentTab) {
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
   if (tab === 'report') { renderWeekReport(listBox, s); return; }
 
-  // Bài tập về nhà theo bài học (mỗi em một đề riêng) — hiện trên cùng.
+  // Bài trực tuyến thầy cô giao (bài về nhà theo bài học, bài trắc nghiệm của lớp) — hiện trên cùng.
   const hwBox = el('div', { class: 'section-gap' });
-  const hwReady = renderHomeworkList(hwBox, listBox, s, () => showStudent(students, s, 'weekly'));
+  const hwReady = renderTeacherQuizzes(hwBox, listBox, s, () => showStudent(students, s, 'weekly'));
 
   // Bài kiểm tra của lớp (hiện ngay khi giáo viên giao, kể cả chưa chấm) + bài cũ đã có kết quả.
   const [res, cls] = await Promise.all([

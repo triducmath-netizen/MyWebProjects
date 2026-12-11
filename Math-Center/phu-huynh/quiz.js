@@ -42,7 +42,7 @@ async function loadAttempts(student) {
   return new Map((attempts || []).map((a) => [a.quiz_id, a]));
 }
 
-// Nút "← Danh sách bài": về danh sách đang mở (luyện đề, hoặc bài về nhà ở thẻ "Bài giáo viên giao").
+// Nút "← Danh sách bài": về danh sách đang mở (luyện đề, hoặc thẻ "Bài giáo viên giao").
 let listBack = null;
 function toList(box, student) { stopTaking(); if (listBack) listBack(); else renderQuizList(box, student); }
 
@@ -312,28 +312,36 @@ async function childTodoSection(student) {
   return section;
 }
 
-// Bài tập về nhà theo bài học (mỗi em một đề riêng), hiện ở thẻ "Bài giáo viên giao".
+// Thẻ "Bài giáo viên giao": bài tập về nhà theo bài học (mỗi em một đề riêng)
+// và bài trắc nghiệm trực tuyến thầy cô giao cho cả lớp.
 //   list: chỗ vẽ danh sách; box: chỗ vẽ trang làm bài / kết quả; onBack: vẽ lại thẻ.
-export async function renderHomeworkList(list, box, student, onBack) {
+export async function renderTeacherQuizzes(list, box, student, onBack) {
   const [{ data: quizzes, error }, byQuiz] = await Promise.all([
-    sb.from('quizzes').select(`${QUIZ_COLS}, homework_id, chapter`).not('homework_id', 'is', null).order('created_at', { ascending: false }),
+    sb.from('quizzes').select(`${QUIZ_COLS}, student_id, homework_id`).not('class_id', 'is', null).order('created_at', { ascending: false }),
     loadAttempts(student),
   ]);
   if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
+  // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem (bài đã làm vẫn giữ khi em chuyển lớp).
+  const mine = (z) => byQuiz.has(z.id) || (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
   // Phụ huynh: chỉ xem bài con đã nộp (và bài quá hạn không nộp — 0 điểm).
-  const shown = (quizzes || []).filter((z) => !readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id)));
-  if (!shown.length) { list.replaceChildren(); return; }
+  const shown = (quizzes || []).filter((z) => mine(z) && (!readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id))));
   const wrap = (z) => {
     const item = quizItem(box, student, z, byQuiz.get(z.id));
     item.addEventListener('click', () => { listBack = onBack; }, true);
     return item;
   };
+  const group = (title, note, items) => (items.length
+    ? [el('div', { class: 'section-gap' }, el('h2', { text: title }), el('p', { class: 'muted small', text: note }), el('div', { class: 'list' }, items.map(wrap)))]
+    : []);
   list.replaceChildren(
-    el('h2', { text: 'Bài tập về nhà' }),
-    el('p', { class: 'muted small', text: readOnly
+    ...group('Bài tập về nhà', readOnly
       ? 'Bài tập về nhà theo bài học con đã nộp (bài quá hạn không nộp tính 0 điểm). Bấm "Xem kết quả & lời giải" để xem bài làm.'
-      : 'Mỗi em một đề riêng theo bài vừa học. Làm trên web trước hạn nộp; nộp xong em xem được điểm và lời giải ngay.' }),
-    el('div', { class: 'list' }, shown.map(wrap)));
+      : 'Mỗi em một đề riêng theo bài vừa học. Làm trên web trước hạn nộp; nộp xong em xem được điểm và lời giải ngay.',
+    shown.filter((z) => z.homework_id != null)),
+    ...group('Bài trắc nghiệm của lớp', readOnly
+      ? 'Bài trắc nghiệm thầy cô giao cho lớp mà con đã nộp (bài quá hạn không nộp tính 0 điểm).'
+      : 'Bài trắc nghiệm thầy cô giao cho cả lớp. Mỗi bài làm được 1 lần.',
+    shown.filter((z) => z.homework_id == null)));
 }
 
 async function renderAssigned(body, box, student) {
