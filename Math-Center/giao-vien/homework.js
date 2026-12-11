@@ -2,7 +2,7 @@
 // Mỗi bài có một bộ đề tương đương trong ngân hàng; khi giao, máy chủ chọn ngẫu nhiên
 // cho mỗi học sinh một đề riêng (lớp ≤ số đề thì không em nào trùng đề).
 import { sb, el, fmtNum, toast, errMsg, fmtDateTime, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
-import { imageUrls, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT } from '../portal/quiz-common.js?v=20261212a';
+import { imageUrls, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT } from '../portal/quiz-common.js?v=20261221a';
 
 const p2 = (n) => String(n).padStart(2, '0');
 const toLocalInput = (ts) => {

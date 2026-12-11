@@ -5,7 +5,7 @@
 //     gắn nhãn câu hỏi bài trực tuyến, đánh dấu câu sai bài trực tuyến chấm tay;
 //   * lời nhận xét tuần (máy soạn sẵn, giáo viên sửa) và "Gửi phụ huynh" — phụ huynh chỉ thấy phiếu đã gửi.
 import { sb, el, errMsg, toast, openDialog, fmtNum, mondayOf, toISODate } from '../portal/common.js?v=20261212a';
-import { rich, KIND_LABEL } from '../portal/quiz-common.js?v=20261212a';
+import { rich, KIND_LABEL } from '../portal/quiz-common.js?v=20261221a';
 import {
   NANG_LUC, MUC_LABEL, suggestNangLuc, weekSelect, weekTitle, scoreOf, statusText, on10, weekAvg, classWeekAvg,
   classSheetHtml, studentSheetsHtml, printHtml, previewFrame, questionsOf,

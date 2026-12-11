@@ -4,7 +4,7 @@
 //   * Giáo viên khác: chỉ xem bài của học sinh các lớp mình.
 //   * Không ai sửa được điểm.
 import { sb, el, fmtNum, errMsg, fmtDateTime, openDialog, toast, askConfirm } from '../portal/common.js?v=20261212a';
-import { imageUrls, reviewQuestion, isMissed, MISSED_TEXT, fmtDeadline } from '../portal/quiz-common.js?v=20261212a';
+import { imageUrls, reviewQuestion, isMissed, MISSED_TEXT, fmtDeadline } from '../portal/quiz-common.js?v=20261221a';
 
 const LEVEL_NAME = { tb: 'Mức độ 1', kha: 'Mức độ 2', gioi: 'Mức độ 3' };
 const PAGE = 50;
