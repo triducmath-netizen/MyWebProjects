@@ -55,7 +55,9 @@ export async function imageUrls(paths) {
 
 export function qImage(path, urls, alt) {
   const url = path && urls.get(path);
-  return url ? el('img', { class: 'q-img', src: url, alt, loading: 'lazy' }) : null;
+  // Hình vừa đủ nhìn để thấy câu hỏi bên dưới; bấm vào hình để phóng to / thu nhỏ.
+  return url ? el('img', { class: 'q-img', src: url, alt, loading: 'lazy', title: 'Bấm để phóng to / thu nhỏ',
+    onclick: (e) => e.currentTarget.classList.toggle('big') }) : null;
 }
 
 export function isAnswered(q, a) {
