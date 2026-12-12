@@ -4,7 +4,7 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderTeacherQuizzes, setReadOnly } from './quiz.js?v=20261221a';
+import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds } from './quiz.js?v=20261222a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
 import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
@@ -369,14 +369,16 @@ function weekRange(iso) {
 const scoreText = (score, max) => score == null ? 'Chưa chấm' : `${fmtNum(score)} / ${fmtNum(max)}`;
 
 async function renderWeeklySummary(box, s) {
-  const [res, cls, att] = await Promise.all([
+  const [res, cls, att, hidden] = await Promise.all([
     sb.from('results').select('id, score, comment, assessments(id, title, week_start, max_score)').eq('student_id', s.id),
     s.class_id
       ? sb.from('assessments').select('id, title, week_start, max_score').eq('class_id', s.class_id)
       : Promise.resolve({ data: [] }),
-    sb.from('quiz_attempts').select('id, submitted_at, score, max_score, quizzes(title, class_id, topic)')
+    sb.from('quiz_attempts').select('id, quiz_id, submitted_at, score, max_score, quizzes(title, class_id, topic)')
       .eq('student_id', s.id).not('submitted_at', 'is', null),
+    assignedPracticeIds(s),
   ]);
+  const hiddenIds = new Set(hidden.map((h) => h.quiz_id));
   const error = res.error || cls.error || att.error;
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
 
@@ -396,6 +398,8 @@ async function renderWeeklySummary(box, s) {
   // Bài trắc nghiệm đã nộp: đề luyện tập (không thuộc lớp) → tự luyện; đề của lớp → giáo viên giao.
   for (const a of att.data) {
     if (!a.quizzes) continue;
+    // Đề luyện tập thầy cô đã giao cho lớp: bài làm đã chép sang bài giao, không tính hai lần.
+    if (a.quizzes.class_id == null && hiddenIds.has(a.quiz_id)) continue;
     const w = week(toISODate(mondayOf(new Date(a.submitted_at))));
     const item = { title: a.quizzes.title, score: a.score, max: a.max_score, when: a.submitted_at, order: new Date(a.submitted_at).getTime() };
     if (a.quizzes.class_id == null) w.practice.push({ ...item, topic: a.quizzes.topic });
