@@ -53,6 +53,32 @@ export async function assignedPracticeIds(student) {
   return error ? [] : (data || []);
 }
 
+// Cùng một đề giao hai lần (đề ngân hàng) hoặc cùng một bài về nhà: trang học sinh chỉ hiện một.
+// Giữ bản em đã làm (nộp sớm nhất), rồi bản đang làm dở; chưa làm bản nào thì giữ bản giao mới nhất.
+// quizzes: các bài của đúng một em; byQuiz: quiz_id → lượt làm. Trả về id các bản cần ẩn.
+export function duplicateQuizIds(quizzes, byQuiz) {
+  const keyOf = (z) => (z.class_id == null ? null
+    : z.homework_id != null ? `L|${z.grade}|${z.topic}` : z.source_quiz_id != null ? `S|${z.source_quiz_id}` : null);
+  const rank = (z) => { const a = byQuiz.get(z.id); return a?.submitted_at ? 2 : a ? 1 : 0; };
+  const better = (x, y) => {
+    if (rank(x) !== rank(y)) return rank(x) > rank(y);
+    if (rank(x) === 2) return new Date(byQuiz.get(x.id).submitted_at) < new Date(byQuiz.get(y.id).submitted_at);
+    const d = new Date(x.created_at || 0) - new Date(y.created_at || 0);
+    return d ? d > 0 : x.id > y.id;
+  };
+  const best = new Map();
+  const hidden = new Set();
+  for (const z of quizzes) {
+    const k = keyOf(z);
+    if (!k) continue;
+    const cur = best.get(k);
+    if (!cur) { best.set(k, z); continue; }
+    if (cur.id === z.id) continue;
+    if (better(z, cur)) { hidden.add(cur.id); best.set(k, z); } else hidden.add(z.id);
+  }
+  return hidden;
+}
+
 // Tab "Luyện đề & bài trực tuyến": chỉ còn luyện đề theo chuyên đề
 // (bài trắc nghiệm thầy cô giao cho lớp nằm ở tab "Bài giáo viên giao").
 export async function renderQuizList(box, student) {
@@ -188,10 +214,10 @@ async function renderChildAttempts(box, student) {
   box.replaceChildren(el('p', { class: 'muted', text: 'Đang tải…' }));
   const [{ data: allAttempts, error }, todo, { data: assignedList }, hidden] = await Promise.all([
     sb.from('quiz_attempts')
-      .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, grade, topic, level, due_at, show_key_after)')
+      .select('id, quiz_id, submitted_at, score, max_score, started_at, mode, quizzes(id, title, class_id, homework_id, source_quiz_id, grade, topic, level, due_at, show_key_after, created_at)')
       .eq('student_id', student.id).order('started_at', { ascending: false }),
     childTodoSection(student),
-    sb.rpc('child_quiz_list', { p_student: student.id }).select('id, title, class_id, student_id, homework_id, due_at'),
+    sb.rpc('child_quiz_list', { p_student: student.id }).select('id, title, class_id, student_id, homework_id, source_quiz_id, grade, topic, due_at, created_at'),
     assignedPracticeIds(student),
   ]);
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
@@ -199,12 +225,16 @@ async function renderChildAttempts(box, student) {
   const hiddenIds = new Set(hidden.map((h) => h.quiz_id));
   const attempts = (allAttempts || []).filter((a) => !(a.quizzes?.class_id == null && hiddenIds.has(a.quiz_id)));
   const tried = new Set((attempts || []).map((a) => a.quiz_id));
+  const ofChild = (assignedList || [])
+    .filter((z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id));
+  const twice = duplicateQuizIds([...ofChild, ...attempts.map((a) => a.quizzes).filter(Boolean)],
+    new Map(attempts.map((a) => [a.quiz_id, a])));
   // Bài thầy cô giao quá hạn mà con không làm → 0 điểm.
-  const missed = (assignedList || [])
-    .filter((z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id))
+  const missed = ofChild
+    .filter((z) => !twice.has(z.id))
     .filter((z) => isMissed(z, tried.has(z.id) ? true : null))
     .map((z) => ({ missed: true, quizzes: z, when: z.due_at }));
-  const done = [...(attempts || []).filter((a) => a.submitted_at && a.quizzes).map((a) => ({ ...a, when: a.submitted_at })), ...missed]
+  const done = [...(attempts || []).filter((a) => a.submitted_at && a.quizzes && !twice.has(a.quiz_id)).map((a) => ({ ...a, when: a.submitted_at })), ...missed]
     .sort((x, y) => new Date(y.when) - new Date(x.when));
   if (!done.length) {
     box.replaceChildren(el('div', { class: 'panel empty' },
@@ -249,7 +279,7 @@ async function renderChildAttempts(box, student) {
 async function childTodoSection(student) {
   const section = el('div', { class: 'section-gap' });
   const grade = student.classes?.grade ?? null;
-  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, grade, topic, level, sort_order, created_at';
+  const cols = 'id, title, opens_at, due_at, time_limit_min, question_count, class_id, student_id, homework_id, source_quiz_id, grade, topic, level, sort_order, created_at';
   // Phụ huynh liên kết bằng mã không đọc thẳng được đề chưa làm → lấy qua hàm child_quiz_list
   // (chỉ thông tin đề: tên, số câu, hạn nộp; không có câu hỏi, lời giải).
   const [{ data: list, error }, { data: attempts }, hidden] = await Promise.all([
@@ -280,7 +310,9 @@ async function childTodoSection(student) {
   // (1) Bài thầy cô giao. Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem.
   const mine = (z) => (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
   // Bài quá hạn không nộp đã hiện ở danh sách điểm (0 điểm), không nhắc lại ở đây.
-  const todoAssigned = (assigned.data || []).filter((z) => mine(z) && notDone(z) && !isMissed(z, byQuiz.get(z.id)));
+  const own = assigned.data.filter(mine);
+  const twice = duplicateQuizIds(own, byQuiz);
+  const todoAssigned = own.filter((z) => !twice.has(z.id) && notDone(z) && !isMissed(z, byQuiz.get(z.id)));
   section.append(
     el('h2', { text: 'Các bài tập trực tuyến chưa làm' }),
     el('p', { class: 'muted small', text: 'Phụ huynh chỉ xem được tên bài, số câu và hạn nộp; đề và lời giải chỉ con xem được khi làm bài.' }),
@@ -328,14 +360,16 @@ async function childTodoSection(student) {
 //   list: chỗ vẽ danh sách; box: chỗ vẽ trang làm bài / kết quả; onBack: vẽ lại thẻ.
 export async function renderTeacherQuizzes(list, box, student, onBack) {
   const [{ data: quizzes, error }, byQuiz] = await Promise.all([
-    sb.from('quizzes').select(`${QUIZ_COLS}, student_id, homework_id`).not('class_id', 'is', null).order('created_at', { ascending: false }),
+    sb.from('quizzes').select(`${QUIZ_COLS}, student_id, homework_id, source_quiz_id, created_at`).not('class_id', 'is', null).order('created_at', { ascending: false }),
     loadAttempts(student),
   ]);
   if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
   // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem (bài đã làm vẫn giữ khi em chuyển lớp).
   const mine = (z) => byQuiz.has(z.id) || (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
   // Phụ huynh: chỉ xem bài con đã nộp (và bài quá hạn không nộp — 0 điểm).
-  const shown = (quizzes || []).filter((z) => mine(z) && (!readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id))));
+  const own = (quizzes || []).filter(mine);
+  const twice = duplicateQuizIds(own, byQuiz);
+  const shown = own.filter((z) => !twice.has(z.id) && (!readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id))));
   const wrap = (z) => {
     const item = quizItem(box, student, z, byQuiz.get(z.id));
     item.addEventListener('click', () => { listBack = onBack; }, true);
