@@ -44,13 +44,28 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
   if (!pickState.lesson && inChapter.length) pickState.lesson = inChapter[0].lesson;
 
   const rerenderForm = () => { container.replaceChildren(); renderHomeworkPanel(container, ctx, openResults); };
+  // Lượt giao còn hiệu lực của một bài (chưa thu hồi, chưa quá hạn hoặc không đặt hạn):
+  // đang còn thì không giao thêm, không "Giao lại" lượt cũ.
+  const stillOpen = (h) => h.published && (!h.due_at || new Date(h.due_at) > new Date());
+  const openOf = (lesson) => (hws || []).find((h) => h.lesson === lesson && stillOpen(h));
+
   const chapterSel = el('select', { onchange: (e) => { pickState.chapter = e.target.value; pickState.lesson = ''; rerenderForm(); } },
     chapters.map((c) => el('option', { value: c, selected: c === pickState.chapter, text: c })));
-  const lessonSel = el('select', { onchange: (e) => { pickState.lesson = e.target.value; } },
+  const lessonSel = el('select', { onchange: (e) => { pickState.lesson = e.target.value; syncButton(); } },
     inChapter.map((l) => el('option', { value: l.lesson, selected: l.lesson === pickState.lesson, text: `${l.lesson} (${l.variant_count} đề)` })));
   const due = el('input', { type: 'datetime-local', value: defaultDue() });
   const limit = el('input', { type: 'number', min: '1', max: '600', placeholder: 'Không giới hạn' });
-  const btn = el('button', { class: 'btn btn-gold', text: 'Giao bài', disabled: !lessons?.length });
+  const btn = el('button', { class: 'btn btn-gold', text: 'Giao bài' });
+  const lockNote = el('p', { class: 'notice' });
+  function syncButton() {
+    const h = openOf(lessonSel.value);
+    btn.disabled = !lessons?.length || !!h;
+    btn.textContent = h ? 'Đã giao' : 'Giao bài';
+    lockNote.hidden = !h;
+    lockNote.textContent = h
+      ? `Lớp ${cls.name} đang còn bài này${h.due_at ? ` (hạn ${fmtDeadline(h.due_at)})` : ' (không đặt hạn)'}. Chỉ giao lại khi đã hết hạn hoặc đã thu hồi.`
+      : '';
+  }
 
   btn.addEventListener('click', async () => {
     const lesson = lessonSel.value;
@@ -62,6 +77,13 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
     if (lim != null && !(Number.isInteger(lim) && lim >= 1 && lim <= 600)) { toast('Thời gian làm bài phải từ 1 đến 600 phút.', 'error'); return; }
     if (!await askConfirm(`Giao "${lesson}" cho lớp ${cls.name}? Mỗi học sinh nhận ngẫu nhiên một đề riêng, hạn nộp ${fmtDeadline(dueAt)}.`)) return;
     btn.disabled = true; btn.textContent = 'Đang giao…';
+    // Kiểm tra lại ngay trước khi giao: trang có thể đã mở lâu, hoặc nơi khác vừa giao.
+    const { data: now, error: e0 } = await sb.from('homework').select('lesson, due_at, published')
+      .eq('class_id', cls.id).eq('lesson', lesson).eq('published', true);
+    if (e0 || (now || []).some(stillOpen)) {
+      toast(e0 ? errMsg(e0) : `Lớp ${cls.name} đã được giao bài này và bài còn hiệu lực.`, 'error');
+      ctx.rerender(); return;
+    }
     const { data, error: e3 } = await sb.rpc('assign_homework', { p_class: cls.id, p_lesson: lesson, p_due: dueAt, p_time_limit: lim });
     if (e3) { toast(errMsg(e3), 'error'); btn.disabled = false; btn.textContent = 'Giao bài'; return; }
     toast(`Đã giao bài cho ${data.students} học sinh (${Math.min(data.students, data.variants)} đề khác nhau).`);
@@ -78,7 +100,9 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
         el('label', { class: 'field' }, 'Hạn nộp', due),
         el('label', { class: 'field' }, 'Thời gian làm (phút)', limit),
         btn)
-      : el('p', { class: 'notice', text: `Toán ${cls.grade} chưa có bài nào có đề về nhà trong ngân hàng.` }));
+      : el('p', { class: 'notice', text: `Toán ${cls.grade} chưa có bài nào có đề về nhà trong ngân hàng.` }),
+    lockNote);
+  syncButton();
 
   // ----- Các lượt đã giao -----
   const total = await classSize(cls.id);
@@ -105,7 +129,9 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
           toast(`Đã giao thêm cho ${n} học sinh.`); ctx.rerender();
         } }) : null,
         el('button', { class: 'btn btn-outline btn-sm', text: 'Đổi hạn', onclick: () => editDialog(h, ctx) }),
-        el('button', { class: 'btn btn-outline btn-sm', text: h.published ? 'Thu hồi' : 'Giao lại', onclick: async () => {
+        el('button', { class: 'btn btn-outline btn-sm', text: h.published ? 'Thu hồi' : 'Giao lại',
+          disabled: !h.published && !!openOf(h.lesson),
+          title: !h.published && openOf(h.lesson) ? 'Lớp đang còn một lượt giao của bài này.' : null, onclick: async () => {
           if (h.published && !await askConfirm(`Thu hồi "${h.lesson}"? Học sinh chưa làm sẽ không thấy bài nữa. Bài đã làm vẫn được giữ.`)) return;
           const { error: e5 } = await sb.rpc('homework_set_published', { p_homework: h.id, p_published: !h.published });
           if (e5) { toast(errMsg(e5), 'error'); return; }

@@ -102,7 +102,8 @@ function quizItem(box, student, z, a) {
       el('div', { class: 'score' }, el('b', { text: fmtNum(a.score) }), el('span', { text: ` / ${fmtNum(a.max_score)}` })),
       el('button', { class: 'btn btn-outline btn-sm', text: 'Xem kết quả & lời giải', onclick: () => showResult(box, student, z, a.id) }));
   } else if (a) {
-    right = el('button', { class: 'btn btn-gold', text: 'Làm tiếp', onclick: () => begin(box, student, z) });
+    right = readOnly ? el('span', { class: 'badge', text: 'Đang làm dở' })
+      : el('button', { class: 'btn btn-gold', text: 'Làm tiếp', onclick: () => begin(box, student, z) });
   } else if (z.opens_at && new Date(z.opens_at) > now) {
     right = el('span', { class: 'badge warn', text: `Mở lúc ${fmtDeadline(z.opens_at)}` });
   } else if (isMissed(z, a, now)) {
@@ -111,6 +112,9 @@ function quizItem(box, student, z, a) {
       el('span', { class: 'badge warn', text: `${MISSED_TEXT} · hết hạn` }));
   } else if (z.due_at && new Date(z.due_at) <= now) {
     right = el('span', { class: 'badge warn', text: 'Đã hết hạn' });
+  } else if (readOnly) {
+    // Phụ huynh chỉ xem tên bài, số câu, hạn nộp — không làm bài, không tải đề.
+    right = el('span', { class: 'badge warn', text: 'Chưa làm' });
   } else {
     available = true;
     const practice = z.class_id == null;
@@ -128,7 +132,7 @@ function quizItem(box, student, z, a) {
     : null;
   return el('div', { class: 'item' },
     el('div', { class: 'meta' }, el('b', { text: z.title }), el('span', { class: 'muted small', text: info }),
-      a && !a.submitted_at ? el('span', { class: 'badge', text: 'Đang làm dở' }) : null,
+      a && !a.submitted_at && !readOnly ? el('span', { class: 'badge', text: 'Đang làm dở' }) : null,
       a?.submitted_at && MODE_NOTE[a.mode] ? el('span', { class: 'muted small', text: MODE_NOTE[a.mode] }) : null,
       hint ? el('span', { class: 'muted small', text: hint }) : null),
     right);
@@ -359,17 +363,22 @@ async function childTodoSection(student) {
 // và bài trắc nghiệm trực tuyến thầy cô giao cho cả lớp.
 //   list: chỗ vẽ danh sách; box: chỗ vẽ trang làm bài / kết quả; onBack: vẽ lại thẻ.
 export async function renderTeacherQuizzes(list, box, student, onBack) {
-  const [{ data: quizzes, error }, byQuiz] = await Promise.all([
-    sb.from('quizzes').select(`${QUIZ_COLS}, student_id, homework_id, source_quiz_id, created_at`).not('class_id', 'is', null).order('created_at', { ascending: false }),
+  const cols = `${QUIZ_COLS}, student_id, homework_id, source_quiz_id, created_at`;
+  const [direct, byQuiz, child] = await Promise.all([
+    sb.from('quizzes').select(cols).not('class_id', 'is', null).order('created_at', { ascending: false }),
     loadAttempts(student),
+    // Phụ huynh không đọc thẳng được đề con chưa làm → lấy thông tin đề qua child_quiz_list.
+    readOnly ? sb.rpc('child_quiz_list', { p_student: student.id }).select(cols) : Promise.resolve({ data: [] }),
   ]);
+  const error = direct.error || child.error;
   if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
+  const byId = new Map([...(child.data || []).filter((z) => z.class_id != null), ...(direct.data || [])].map((z) => [z.id, z]));
+  const quizzes = [...byId.values()].sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || '')));
   // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem (bài đã làm vẫn giữ khi em chuyển lớp).
   const mine = (z) => byQuiz.has(z.id) || (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
-  // Phụ huynh: chỉ xem bài con đã nộp (và bài quá hạn không nộp — 0 điểm).
-  const own = (quizzes || []).filter(mine);
+  const own = quizzes.filter(mine);
   const twice = duplicateQuizIds(own, byQuiz);
-  const shown = own.filter((z) => !twice.has(z.id) && (!readOnly || byQuiz.get(z.id)?.submitted_at || isMissed(z, byQuiz.get(z.id))));
+  const shown = own.filter((z) => !twice.has(z.id));
   const wrap = (z) => {
     const item = quizItem(box, student, z, byQuiz.get(z.id));
     item.addEventListener('click', () => { listBack = onBack; }, true);
@@ -380,11 +389,11 @@ export async function renderTeacherQuizzes(list, box, student, onBack) {
     : []);
   list.replaceChildren(
     ...group('Bài tập về nhà', readOnly
-      ? 'Bài tập về nhà theo bài học con đã nộp (bài quá hạn không nộp tính 0 điểm). Bấm "Xem kết quả & lời giải" để xem bài làm.'
+      ? 'Bài tập về nhà theo bài học thầy cô giao cho con. Bài đã nộp bấm "Xem kết quả & lời giải"; bài quá hạn không nộp tính 0 điểm.'
       : 'Mỗi em một đề riêng theo bài vừa học. Làm trên web trước hạn nộp; nộp xong em xem được điểm và lời giải ngay.',
     shown.filter((z) => z.homework_id != null)),
     ...group('Bài trắc nghiệm của lớp', readOnly
-      ? 'Bài trắc nghiệm thầy cô giao cho lớp mà con đã nộp (bài quá hạn không nộp tính 0 điểm).'
+      ? 'Bài trắc nghiệm thầy cô giao cho lớp của con. Bài đã nộp xem được điểm và lời giải; bài quá hạn không nộp tính 0 điểm.'
       : 'Bài trắc nghiệm thầy cô giao cho cả lớp. Mỗi bài làm được 1 lần.',
     shown.filter((z) => z.homework_id == null)));
 }
