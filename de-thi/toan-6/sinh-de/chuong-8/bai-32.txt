@@ -1,0 +1,322 @@
+@topic Bài 32. Điểm và đường thẳng
+@file bai-32-diem-va-duong-thang
+@slug bai32-diem-va-duong-thang
+@hinh bai-32
+@t1 Nhận biết điểm thuộc, không thuộc đường thẳng | Quan hệ điểm thuộc đường thẳng
+@t2 Gọi tên, đếm số đường thẳng đi qua hai điểm | Đường thẳng đi qua hai điểm phân biệt
+@t3 Nhận biết ba điểm thẳng hàng | Ba điểm thẳng hàng
+@t4 Xác định vị trí tương đối của hai đường thẳng | Hai đường thẳng song song, cắt nhau, trùng nhau
+@t5 Đếm số giao điểm của các đường thẳng | Hai đường thẳng cắt nhau, giao điểm
+@t6 Bài toán thực tế về điểm và đường thẳng | Vận dụng quan hệ giữa điểm và đường thẳng
+
+## tb CADBBDAC điểm thuộc đường thẳng, ba điểm thẳng hàng, hai đường thẳng song song, cắt nhau.
+#NB t1 GT
+Q Quan sát hình vẽ. Cách viết kí hiệu nào sau đây đúng?
+F {p:{A:[0,0,'s'],B:[3,0,'s'],M:[1.5,1,'n'],N:[2.2,-1,'e']},ln:['A B d 1 1.6']}
+* $A ∈ d$
+- $M ∈ d$
+- $B ∉ d$
+- $N ∈ d$
+V [col(A,B,A),col(A,B,M),!col(A,B,B),col(A,B,N)]
+E Trên hình, đường thẳng $d$ đi qua hai điểm A và B, không đi qua M và N. Do đó $A ∈ d$, $B ∈ d$, $M ∉ d$, $N ∉ d$.
+#NB t2 TD
+Q Có bao nhiêu đường thẳng đi qua hai điểm phân biệt cho trước?
+* Đúng một đường thẳng
+- Hai đường thẳng
+- Vô số đường thẳng
+- Không có đường thẳng nào
+E Có một đường thẳng và chỉ một đường thẳng đi qua hai điểm phân biệt. Phương án @3 nhầm với số đường thẳng đi qua một điểm.
+#NB t1 GT
+Q Kí hiệu $M ∉ a$ được diễn đạt bằng lời là
+* Điểm M không thuộc đường thẳng $a$
+- Điểm M nằm trên đường thẳng $a$
+- Đường thẳng $a$ đi qua điểm M
+- Điểm M thuộc đường thẳng $a$
+E Kí hiệu "∉" đọc là "không thuộc" nên $M ∉ a$ nghĩa là điểm M không thuộc đường thẳng $a$. Ba cách nói còn lại đều diễn đạt $M ∈ a$.
+#NB t3 GT,TD
+Q Bộ ba điểm nào trong hình vẽ là ba điểm thẳng hàng?
+F {p:{A:[0,0,'se'],B:[2,1,'n'],C:[4,2,'nw'],D:[0,2,'ne'],E:[4,0,'sw']},ln:['A C','D E']}
+* A, B, C
+- A, B, D
+- D, A, E
+- C, B, E
+V [col(A,B,C),col(A,B,D),col(D,A,E),col(C,B,E)]
+E Ba điểm thẳng hàng là ba điểm cùng thuộc một đường thẳng. Trên hình, A, B, C cùng thuộc một đường thẳng. Các bộ ba ở những phương án khác không có đường thẳng nào đi qua cả ba điểm.
+#NB t4 TD
+Q Hai đường thẳng không có điểm chung được gọi là hai đường thẳng
+* song song
+- cắt nhau
+- trùng nhau
+- đi qua hai điểm
+E Hai đường thẳng không có điểm chung là hai đường thẳng song song. Hai đường thẳng cắt nhau có đúng một điểm chung; hai đường thẳng trùng nhau có vô số điểm chung.
+#TH t2 GT
+Q Quan sát hình vẽ. Cách gọi nào sau đây KHÔNG phải là tên của đường thẳng $d$?
+F {p:{A:[0,0,'s'],B:[1.6,0,'s'],C:[3.6,0,'s'],D:[2.4,1.2,'e']},ln:['A C d']}
+* Đường thẳng AD
+- Đường thẳng AB
+- Đường thẳng CB
+- Đường thẳng AC
+V [!col(A,B,D),col(A,C,D),col(B,C,D),col(A,B,D)]
+E Đường thẳng $d$ đi qua A, B, C nên có thể gọi là đường thẳng AB, CB, AC. Điểm D không thuộc $d$ nên đường thẳng AD không phải là đường thẳng $d$.
+#TH t4 GT,TD
+Q Quan sát các đường thẳng trong hình vẽ trên lưới ô vuông. Khẳng định nào sau đây đúng?
+F {g:[0,0,7,4],p:{A:[0,1],B:[7,1],C:[0,3],D:[7,3],E:[1,0],F:[5,4]},ln:['A B a 0 0.5','C D b 0 0.5','E F c 0.4 0.5']}
+* $a // b$
+- $a // c$
+- Đường thẳng $a$ cắt đường thẳng $b$
+- Hai đường thẳng $b$ và $c$ không có điểm chung
+V [par(A,B,C,D),par(A,B,E,F),!par(A,B,C,D),par(C,D,E,F)]
+E Trên hình, $a$ và $b$ cùng nằm dọc theo đường kẻ ngang của lưới, không có điểm chung nên $a // b$. Đường thẳng $c$ cắt cả $a$ và $b$ nên ba khẳng định còn lại sai.
+#TH t6 MH,TD
+Q Để trồng một hàng cây thẳng, bác Hùng đóng hai cái cọc ở hai đầu, căng một sợi dây qua hai cọc rồi trồng cây dọc theo sợi dây. Cách làm này dựa vào kiến thức nào?
+* Có một và chỉ một đường thẳng đi qua hai điểm phân biệt
+- Hai đường thẳng song song thì không có điểm chung
+- Có vô số đường thẳng đi qua một điểm
+- Hai đường thẳng cắt nhau có đúng một điểm chung
+E Hai cái cọc là hình ảnh hai điểm phân biệt, sợi dây căng là hình ảnh đường thẳng duy nhất đi qua hai điểm đó. Vì thế các cây trồng dọc theo dây sẽ thẳng hàng.
+#TH t1 GT,TD
+Q Quan sát hình vẽ và xét tính đúng sai của các khẳng định sau:
+F {p:{P:[0,0,'n'],Q:[2.5,0,'se'],R:[3.5,1.5,'w']},ln:['P Q m 0.9 2.4','Q R n 1.4 0.9']}
++ $P ∈ m$ || Đường thẳng $m$ đi qua điểm P.
+- Điểm R thuộc đường thẳng $m$ || Điểm R nằm ngoài đường thẳng $m$, tức là $R ∉ m$.
++ Hai đường thẳng $m$ và $n$ cắt nhau tại điểm Q || $m$ và $n$ có đúng một điểm chung là Q.
+- Ba điểm P, Q, R thẳng hàng || Đường thẳng đi qua P và Q là $m$, mà $R ∉ m$ nên ba điểm P, Q, R không thẳng hàng.
+V [col(P,Q,P),col(P,Q,R),!par(P,Q,Q,R)&&!col(P,Q,R),col(P,Q,R)]
+#TH t4 TD,GT
+Q Cho hình chữ nhật ABCD như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,2.4,'nw'],B:[4,2.4,'ne'],C:[4,0,'se'],D:[0,0,'sw']},sg:['A B','B C','C D','D A','A C','B D']}
++ Đường thẳng AB và đường thẳng CD song song với nhau || Hai cạnh đối của hình chữ nhật song song với nhau.
++ Đường thẳng AB và đường thẳng BC cắt nhau tại điểm B || Hai đường thẳng phân biệt này có đúng một điểm chung là B.
+- Đường thẳng AD và đường thẳng BC có một điểm chung || AD và BC chứa hai cạnh đối của hình chữ nhật nên song song, không có điểm chung.
++ Đường thẳng AC và đường thẳng BD cắt nhau || Hai đường chéo của hình chữ nhật cắt nhau tại một điểm.
+V [par(A,B,C,D),!par(A,B,B,C)&&!col(A,B,C),!par(A,D,B,C),!par(A,C,B,D)]
+#NB t1 GT
+Q Trong hình vẽ có bao nhiêu điểm được đặt tên thuộc đường thẳng $d$?
+F {p:{A:[0,0,'s'],B:[1.5,0.5,'s'],C:[2,1.6,'n'],D:[3.6,1.2,'s'],E:[3,-0.2,'e']},ln:['A D d']}
+A 3
+V [A,B,C,D,E].filter(x=>col(A,D,x)).length
+E Đường thẳng $d$ đi qua ba điểm A, B, D; không đi qua C và E. Vậy có 3 điểm thuộc $d$.
+#TH t5 GT,TD
+Q Trong hình vẽ, đường thẳng $c$ cắt hai đường thẳng song song $a$ và $b$. Hỏi ba đường thẳng $a, b, c$ có tất cả bao nhiêu giao điểm?
+F {p:{A:[0,1.8],B:[4.5,1.8],C:[0,0],D:[4.5,0],E:[1.2,-0.4],F:[3.2,2.2]},ln:['A B a 0 0.4','C D b 0 0.4','E F c 0.4 0.4']}
+A 2
+V (par(A,B,C,D)?0:1)+(par(A,B,E,F)?0:1)+(par(C,D,E,F)?0:1)
+E $a // b$ nên $a$ và $b$ không có giao điểm. Đường thẳng $c$ cắt $a$ tại một điểm, cắt $b$ tại một điểm. Vậy có tất cả 2 giao điểm.
+#TH t2 TD
+Q Cho ba điểm A, B, C không thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong ba điểm đó?
+P {A:[0,0],B:[2,1],C:[3,5]}
+A 3
+V lines([A,B,C])
+E Có ba đường thẳng là AB, BC và CA. Vì ba điểm không thẳng hàng nên ba đường thẳng này phân biệt.
+#VD t3 TD,GT
+Q Trong hình vẽ, bốn điểm A, B, C, D cùng thuộc đường thẳng $d$. Có tất cả bao nhiêu bộ ba điểm thẳng hàng (không kể thứ tự các điểm)?
+F {p:{A:[0,0,'n'],B:[1.2,0,'n'],C:[3,0,'n'],D:[4.2,0,'n']},ln:['A D d']}
+A 4
+V trip([A,B,C,D])
+E Mọi bộ ba trong bốn điểm đều thẳng hàng. Các bộ ba đó là: A, B, C; A, B, D; A, C, D; B, C, D. Vậy có 4 bộ.
+
+## kha BCDAADCB đường thẳng đi qua hai điểm, ba điểm thẳng hàng, vị trí tương đối của hai đường thẳng và bài toán thực tế.
+#TH t1 GT
+Q Quan sát hình vẽ. Điểm nào vừa thuộc đường thẳng $a$ vừa thuộc đường thẳng $b$?
+F {p:{M:[0,0,'sse'],N:[1.5,2.6,'e'],P:[4,0,'ssw'],Q:[2,0,'s']},ln:['M N a 0.8 1.5','P N b 0.8 1.5','M P c']}
+* Điểm N
+- Điểm M
+- Điểm P
+- Điểm Q
+V [col(M,N,N)&&col(P,N,N),col(P,N,M),col(M,N,P),col(M,N,Q)]
+E Hai đường thẳng $a$ và $b$ cắt nhau tại N nên N là điểm thuộc cả hai đường thẳng. Điểm M chỉ thuộc $a$ và $c$; điểm P chỉ thuộc $b$ và $c$; điểm Q chỉ thuộc $c$.
+#TH t3 GT,CC
+Q Cho các điểm trên lưới ô vuông như hình vẽ. Dùng thước thẳng kiểm tra, bộ ba điểm nào sau đây thẳng hàng?
+F {g:[-1,-1,6,4],p:{A:[0,0,'s'],B:[2,1,'s'],C:[4,2,'s'],D:[3,3,'n'],E:[5,1,'s']}}
+* A, B, C
+- A, B, D
+- B, D, E
+- B, C, D
+V [col(A,B,C),col(A,B,D),col(B,D,E),col(B,C,D)]
+E Từ A đến B: sang phải 2 ô, lên 1 ô. Từ B đến C: cũng sang phải 2 ô, lên 1 ô. Vậy A, B, C cùng nằm trên một đường thẳng. Các bộ ba còn lại không thẳng hàng.
+#VD t2 TD,GQ
+Q Cho bốn điểm A, B, C, D, trong đó A, B, C thẳng hàng và D không thuộc đường thẳng AB. Có bao nhiêu đường thẳng đi qua ít nhất hai trong bốn điểm đó?
+P {A:[0,0],B:[2,0],C:[5,0],D:[1,3]}
+* 4
+- 6
+- 3
+- 5
+V lines([A,B,C,D])
+E Các đường thẳng AB, BC, AC trùng nhau nên chỉ tính là 1 đường thẳng. Ngoài ra có 3 đường thẳng DA, DB, DC. Vậy có $1 + 3 = 4$ đường thẳng. Phương án @1 sai vì tính AB, BC, AC là ba đường thẳng khác nhau.
+#TH t4 TD
+Q Hai đường thẳng phân biệt $a$ và $b$ cùng đi qua điểm O. Khẳng định nào sau đây đúng?
+* $a$ và $b$ cắt nhau tại O
+- $a$ và $b$ song song với nhau
+- $a$ và $b$ trùng nhau
+- $a$ và $b$ có vô số điểm chung
+E Hai đường thẳng phân biệt có nhiều nhất một điểm chung. Vì O là điểm chung nên $a$ và $b$ cắt nhau tại O.
+#TH t4 TD
+Q Hai đường thẳng phân biệt có nhiều nhất bao nhiêu điểm chung?
+* 1
+- 0
+- 2
+- 3
+V 1
+E Nếu hai đường thẳng có hai điểm chung phân biệt thì chúng trùng nhau, vì chỉ có một đường thẳng đi qua hai điểm phân biệt. Vậy hai đường thẳng phân biệt có nhiều nhất 1 điểm chung.
+#TH t4 TD
+Q Cho ba điểm phân biệt A, B, C thẳng hàng. Khẳng định nào sau đây đúng?
+* Đường thẳng AB và đường thẳng AC trùng nhau
+- Đường thẳng AB và đường thẳng AC song song
+- Đường thẳng AB và đường thẳng AC cắt nhau tại A
+- Đường thẳng AB và đường thẳng AC chỉ có một điểm chung
+E Ba điểm thẳng hàng cùng thuộc một đường thẳng, nên đường thẳng AB và đường thẳng AC là cùng một đường thẳng, tức là trùng nhau.
+#VD t3 TD
+Q Cho ba điểm phân biệt A, B, C thẳng hàng. Lấy điểm D thuộc đường thẳng AC sao cho bốn điểm A, B, C, D phân biệt. Khẳng định nào sau đây đúng?
+* Bốn điểm A, B, C, D cùng thuộc một đường thẳng
+- Ba điểm A, B, D không thẳng hàng
+- Hai đường thẳng AB và CD cắt nhau
+- Có hai đường thẳng khác nhau đi qua A và D
+E Vì A, B, C thẳng hàng nên B thuộc đường thẳng AC. Điểm D cũng thuộc đường thẳng AC. Vậy cả bốn điểm cùng thuộc đường thẳng AC; khi đó AB và CD trùng nhau chứ không cắt nhau.
+#VD t6 MH,GT
+Q Hình vẽ là sơ đồ bốn con phố trên lưới ô vuông: Hoa Mai ($a$), Hoa Đào ($b$), Hoa Sen ($c$) và Hoa Hồng ($d$). Coi mỗi con phố là một đường thẳng. Khẳng định nào sau đây đúng?
+F {g:[0,0,8,5],p:{A:[0,1],B:[8,1],C:[0,4],D:[8,4],E:[1,0],F:[6,5],G:[3,5],H:[7,0]},ln:['A B a 0 0.5','C D b 0 0.5','E F c 0.3 0.4','H G d 0.3 0.5']}
+* Phố Hoa Mai và phố Hoa Đào song song với nhau
+- Phố Hoa Sen và phố Hoa Hồng song song với nhau
+- Phố Hoa Mai và phố Hoa Sen không có ngã tư chung
+- Phố Hoa Đào và phố Hoa Hồng trùng nhau
+V [par(A,B,C,D),par(E,F,G,H),par(A,B,E,F),col(C,D,G)&&col(C,D,H)]
+E Hai phố $a$ và $b$ nằm dọc theo hai đường kẻ ngang của lưới nên song song với nhau. Phố $c$ và phố $d$ cắt nhau; phố $a$ cắt phố $c$; phố $b$ cắt phố $d$.
+#VD t3 GT,TD
+Q Trong hình vẽ, ba đường thẳng $m, n, p$ cùng đi qua điểm S; điểm A thuộc $m$, điểm B thuộc $p$, điểm C thuộc $n$ và ba điểm A, B, C cùng thuộc đường thẳng $t$. Xét tính đúng sai của các khẳng định sau:
+F {p:{S:[0,0,'n'],A:[3,1.5,'nw'],B:[3.3,0,'ne'],C:[3.6,-1.5,'sw']},ln:['A S m 1 2.4','B S p 1.2 2.4','C S n 1 2.4','A C t 0.9 0.9']}
+- Ba điểm S, A, C thẳng hàng || Đường thẳng đi qua S và A là $m$, mà $C ∉ m$ nên ba điểm này không thẳng hàng.
++ S là giao điểm của hai đường thẳng $m$ và $n$ || $m$ và $n$ cùng đi qua S và phân biệt nên cắt nhau tại S.
++ Trong bốn điểm S, A, B, C có đúng một bộ ba điểm thẳng hàng || Đó là bộ ba A, B, C cùng thuộc đường thẳng $t$.
+- Có 6 đường thẳng đi qua ít nhất hai trong bốn điểm S, A, B, C || Chỉ có 4 đường thẳng là $m, n, p, t$, vì AB, BC, AC đều là đường thẳng $t$.
+V [col(S,A,C),!col(S,A,C),trip([S,A,B,C])===1,lines([S,A,B,C])===6]
+#VD t4 GT,TD
+Q Trên lưới ô vuông vẽ sáu đường thẳng AB, BC, CA, DE, EF, FD như hình. Xét tính đúng sai của các khẳng định sau:
+F {g:[-1,-1,7,5],p:{A:[2,4,'e'],B:[0,0,'nw'],C:[6,0,'ne'],D:[3,0,'n'],E:[4,2,'n'],F:[1,2,'n']},ln:['A B','B C','C A','D E - 0.9 1.6','E F','F D - 1.1 0.9']}
++ Hai đường thẳng EF và BC song song với nhau || Cả hai đường thẳng cùng nằm dọc theo các đường kẻ ngang của lưới.
++ Hai đường thẳng DE và AC cắt nhau tại điểm E || Điểm E thuộc cả hai đường thẳng phân biệt này.
+- Hai đường thẳng DF và AB song song với nhau || Hai đường thẳng này có điểm chung là F nên cắt nhau.
++ Trong sáu đường thẳng trên có đúng ba cặp đường thẳng song song || Đó là EF và BC, DE và AB, DF và AC.
+V [par(E,F,B,C),col(A,E,C)&&!col(D,E,A),par(D,F,A,B),(()=>{const L=[[A,B],[B,C],[C,A],[D,E],[E,F],[F,D]];let n=0;L.forEach((u,i)=>L.forEach((v,j)=>{if(i<j&&par(u[0],u[1],v[0],v[1]))n++}));return n===3})()]
+#VD t2 TD,GQ
+Q Cho năm điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong năm điểm đó?
+A 10
+V 5*4/2
+E Qua mỗi điểm và 4 điểm còn lại có 4 đường thẳng. Với 5 điểm ta đếm được $5 · 4 = 20$ lượt, nhưng mỗi đường thẳng được đếm 2 lần. Vậy có $20 : 2 = 10$ đường thẳng.
+#VD t5 TD,GQ
+Q Cho bốn đường thẳng đôi một cắt nhau, trong đó không có ba đường thẳng nào cùng đi qua một điểm. Hỏi có tất cả bao nhiêu giao điểm?
+A 6
+V 4*3/2
+E Mỗi đường thẳng cắt 3 đường thẳng còn lại tại 3 điểm. Có $4 · 3 = 12$ lượt đếm, mỗi giao điểm được đếm 2 lần. Vậy có $12 : 2 = 6$ giao điểm.
+#VD t3 GT,TD
+Q Trong hình vẽ có tất cả bao nhiêu bộ ba điểm thẳng hàng (không kể thứ tự các điểm)?
+F {p:{A:[0,3.2,'e'],B:[0,0,'sw'],C:[3.2,0,'ne'],M:[0,1.6,'wsw'],N:[2.4,0,'sw'],P:[4.8,-1.6,'ne']},ln:['A B - 0.7 0.7','B C','A P - 0.7 0.6','M P - 0.8 0.6']}
+A 4
+V trip([A,B,C,M,N,P])
+E Hình có bốn đường thẳng, mỗi đường thẳng đi qua đúng ba điểm. Các bộ ba điểm thẳng hàng là: A, M, B; B, N, C; A, C, P; M, N, P. Vậy có 4 bộ.
+#VD t6 MH,GQ
+Q Trên sân trường có 6 cọc tiêu, trong đó không có ba cọc nào thẳng hàng. Cứ qua hai cọc, người ta kẻ một vạch vôi thẳng. Hỏi phải kẻ tất cả bao nhiêu vạch vôi?
+A 15
+V 6*5/2
+E Từ mỗi cọc kẻ được 5 vạch tới 5 cọc còn lại. Có $6 · 5 = 30$ lượt, mỗi vạch được tính 2 lần. Vậy phải kẻ $30 : 2 = 15$ vạch.
+
+## gioi DBACCBAD đếm đường thẳng, đếm giao điểm, suy luận về ba điểm thẳng hàng và vị trí của các đường thẳng.
+#VD t2 TD,GQ
+Q Cho 10 điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Qua mỗi cặp điểm vẽ một đường thẳng. Số đường thẳng vẽ được là
+* 45
+- 90
+- 100
+- 20
+V 10*9/2
+E Mỗi điểm nối với 9 điểm còn lại được 9 đường thẳng; có $10 · 9 = 90$ lượt, mỗi đường thẳng được tính 2 lần nên có $90 : 2 = 45$ đường thẳng. Phương án @1 quên chia cho 2.
+#VD t2 TD,GQ
+Q Cho 6 điểm phân biệt, trong đó có đúng 3 điểm cùng thuộc một đường thẳng, ngoài ra không có ba điểm nào khác thẳng hàng. Số đường thẳng đi qua ít nhất hai trong 6 điểm đó là
+* 13
+- 15
+- 12
+- 14
+V 6*5/2-3*2/2+1
+E Nếu không có ba điểm nào thẳng hàng thì có $6 · 5 : 2 = 15$ đường thẳng. Ba điểm thẳng hàng chỉ cho 1 đường thẳng thay vì 3 đường thẳng, nên số đường thẳng là $15 - 3 + 1 = 13$. Phương án @2 quên cộng lại đường thẳng chứa ba điểm thẳng hàng.
+#VD t5 TD,GQ
+Q Vẽ 5 đường thẳng phân biệt trong đó có đúng một cặp đường thẳng song song, các cặp còn lại đều cắt nhau và không có ba đường thẳng nào cùng đi qua một điểm. Số giao điểm là
+* 9
+- 10
+- 8
+- 20
+V 5*4/2-1
+E Có $5 · 4 : 2 = 10$ cặp đường thẳng. Một cặp song song nên không có giao điểm, 9 cặp còn lại mỗi cặp cho một giao điểm riêng. Vậy có 9 giao điểm.
+#VD t3 TD
+Q Cho đường thẳng $d$ và hai điểm phân biệt A, B không thuộc $d$. Trường hợp nào sau đây KHÔNG tìm được điểm C thuộc $d$ sao cho A, B, C thẳng hàng?
+* Đường thẳng AB song song với $d$
+- Đường thẳng AB cắt $d$
+- A và B nằm về hai phía của $d$
+- A và B nằm về cùng một phía của $d$, đường thẳng AB không song song với $d$
+E Điểm C phải vừa thuộc $d$ vừa thuộc đường thẳng AB, tức là điểm chung của hai đường thẳng. Không có điểm chung khi đường thẳng AB song song với $d$. Ở các trường hợp còn lại, AB cắt $d$ nên C là giao điểm.
+#VD t5 TD
+Q Ba đường thẳng phân biệt KHÔNG thể có số giao điểm là
+* 4
+- 0
+- 2
+- 3
+V 3*2/2+1
+E Ba đường thẳng có 3 cặp, mỗi cặp có nhiều nhất một giao điểm nên có nhiều nhất 3 giao điểm, không thể có 4. Các số 0 (ba đường thẳng song song), 2 (hai đường thẳng song song bị đường thứ ba cắt), 3 (đôi một cắt nhau tại ba điểm) đều xảy ra.
+#VD t2 GQ,TD
+Q Qua mỗi cặp điểm trong $n$ điểm phân biệt (không có ba điểm nào thẳng hàng) vẽ một đường thẳng, ta được tất cả 28 đường thẳng. Giá trị của $n$ là
+* 8
+- 7
+- 14
+- 9
+V [...Array(50).keys()].find(n=>n*(n-1)/2===28)
+E Số đường thẳng là $n · (n - 1) : 2 = 28$ nên $n · (n - 1) = 56 = 8 · 7$. Vậy $n = 8$.
+#VDC t2 TD,GT
+Q Cho sáu điểm trên lưới ô vuông như hình vẽ. Có bao nhiêu đường thẳng đi qua ít nhất hai trong sáu điểm đó?
+F {u:60,g:[-1,-1,3,2],p:{A:[0,1,'nw'],B:[1,1,'nw'],C:[2,1,'nw'],D:[0,0,'sw'],E:[1,0,'sw'],F:[2,0,'sw']}}
+* 11
+- 15
+- 9
+- 12
+V lines([A,B,C,D,E,F])
+E A, B, C thẳng hàng cho 1 đường thẳng; D, E, F thẳng hàng cho 1 đường thẳng. Nối mỗi điểm hàng trên với mỗi điểm hàng dưới được $3 · 3 = 9$ đường thẳng phân biệt. Vậy có $9 + 2 = 11$ đường thẳng.
+#VDC t6 MH,GT
+Q Bác Lâm trồng 7 cây ở các vị trí A, B, C, D, E, F, G như hình vẽ. Hỏi có bao nhiêu hàng, mỗi hàng gồm 3 cây thẳng hàng?
+F {p:{A:[3,5.2,'n'],B:[0,0,'sw'],C:[6,0,'se'],D:[3,0,'s'],E:[4.5,2.6,'e'],F:[1.5,2.6,'w'],G:[3,1.7333333333,'nne']},sg:['A B','B C','C A','A D','B E','C F']}
+* 6
+- 3
+- 7
+- 9
+V trip([A,B,C,D,E,F,G])
+E Ba hàng dọc theo ba cạnh: A, F, B; B, D, C; A, E, C. Ba hàng đi qua G: A, G, D; B, G, E; C, G, F. Vậy có 6 hàng.
+#VDC t2 TD,GQ
+Q Cho ba điểm phân biệt A, B, C cùng thuộc đường thẳng $d$. Hai điểm phân biệt D, E không thuộc $d$ sao cho đường thẳng DE không đi qua điểm nào trong ba điểm A, B, C. Xét tính đúng sai của các khẳng định sau:
++ Hai đường thẳng AB và BC trùng nhau || A, B, C cùng thuộc $d$ nên AB và BC đều là đường thẳng $d$.
+- Đường thẳng DE chắc chắn cắt đường thẳng $d$ || Có thể xảy ra trường hợp DE song song với $d$.
++ Có tất cả 8 đường thẳng đi qua ít nhất hai trong năm điểm A, B, C, D, E || Gồm đường thẳng $d$, đường thẳng DE và 6 đường thẳng DA, DB, DC, EA, EB, EC.
+- Có 4 đường thẳng đi qua A và ít nhất một điểm trong bốn điểm B, C, D, E || Chỉ có 3 đường thẳng là $d$, AD và AE.
+P {A:[0,0],B:[2,0],C:[5,0],D:[1,2],E:[4,2]}
+V [col(A,B,C),!par(D,E,A,B),lines([A,B,C,D,E])===8,lines([A,B,C,D,E])-lines([B,C,D,E])+1===4]
+#VDC t5 TD,GQ
+Q Vẽ bốn đường thẳng phân biệt trên một tờ giấy (coi tờ giấy rộng không giới hạn). Xét tính đúng sai của các khẳng định sau:
++ Nếu bốn đường thẳng đôi một cắt nhau và không có ba đường nào cùng đi qua một điểm thì có 6 giao điểm || Có $4 · 3 : 2 = 6$ cặp đường thẳng, mỗi cặp cho một giao điểm khác nhau.
+- Nếu bốn đường thẳng cùng đi qua điểm O thì có 4 giao điểm || Khi đó các đường thẳng chỉ cắt nhau tại đúng một điểm là O.
++ Có thể vẽ để bốn đường thẳng không có giao điểm nào || Vẽ bốn đường thẳng đôi một song song.
+- Nếu có ba đường thẳng đôi một song song và đường thẳng thứ tư cắt cả ba đường đó thì có 4 giao điểm || Đường thẳng thứ tư cắt ba đường thẳng song song tại 3 điểm, nên chỉ có 3 giao điểm.
+V [4*3/2===6,1===4,0===0,3*1===4]
+#VD t5 GQ,TD
+Q Cho 12 đường thẳng đôi một cắt nhau, trong đó không có ba đường thẳng nào cùng đi qua một điểm. Tính số giao điểm của chúng.
+A 66
+V 12*11/2
+E Mỗi đường thẳng cắt 11 đường thẳng còn lại tại 11 điểm. Có $12 · 11 = 132$ lượt, mỗi giao điểm được tính 2 lần. Vậy có $132 : 2 = 66$ giao điểm.
+#VDC t2 GQ,TD
+Q Cho 10 điểm phân biệt, trong đó có đúng 4 điểm cùng thuộc một đường thẳng, ngoài ra không có ba điểm nào khác thẳng hàng. Có bao nhiêu đường thẳng đi qua ít nhất hai trong 10 điểm đó?
+A 40
+V 10*9/2-4*3/2+1
+E Nếu không có ba điểm nào thẳng hàng thì có $10 · 9 : 2 = 45$ đường thẳng. Với 4 điểm thẳng hàng, $4 · 3 : 2 = 6$ đường thẳng chỉ còn là 1 đường thẳng. Vậy có $45 - 6 + 1 = 40$ đường thẳng.
+#VDC t2 GQ,TD
+Q Cho $n$ điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Qua mỗi cặp điểm vẽ một đường thẳng. Nếu thêm một điểm nữa (vẫn không có ba điểm nào thẳng hàng) thì số đường thẳng tăng thêm 9. Tìm $n$.
+A 9
+V [...Array(50).keys()].find(n=>(n+1)*n/2-n*(n-1)/2===9)
+E Điểm mới nối với mỗi điểm trong $n$ điểm cũ được một đường thẳng mới, nên số đường thẳng tăng thêm $n$. Theo đề bài, $n = 9$.
+#VDC t6 MH,GQ
+Q Một khu đô thị có 5 con phố song song với nhau theo hướng bắc – nam và 4 con phố song song với nhau theo hướng đông – tây, mỗi phố hướng này cắt mọi phố hướng kia. Người ta mở thêm một đại lộ thẳng cắt tất cả các phố trên nhưng không đi qua ngã tư nào có sẵn. Hỏi khi đó khu đô thị có tất cả bao nhiêu chỗ hai đường cắt nhau?
+A 29
+V 5*4+5+4
+E 5 phố bắc – nam cắt 4 phố đông – tây tại $5 · 4 = 20$ ngã tư. Đại lộ mới cắt $5 + 4 = 9$ con phố tại 9 chỗ mới. Vậy có $20 + 9 = 29$ chỗ.

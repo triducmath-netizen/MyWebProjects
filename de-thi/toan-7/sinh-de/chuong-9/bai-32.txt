@@ -1,0 +1,315 @@
+@topic Bài 32. Quan hệ giữa đường vuông góc và đường xiên
+@file bai-32-duong-vuong-goc-va-duong-xien
+@slug bai32-duong-vuong-goc-va-duong-xien
+@hinh bai-32
+@t1 Nhận biết đường vuông góc, đường xiên | Đường vuông góc, đường xiên
+@t2 So sánh đường vuông góc và đường xiên | Quan hệ giữa đường vuông góc và đường xiên
+@t3 Khoảng cách từ một điểm đến một đường thẳng | Khoảng cách từ một điểm đến một đường thẳng
+@t4 Bài toán thực tế về đường ngắn nhất | Vận dụng đường vuông góc và đường xiên
+@t5 So sánh các đường xiên, bài toán suy luận | Đường xiên và quan hệ góc – cạnh đối diện
+
+## tb ACDBADBC nhận biết đường vuông góc, đường xiên, khoảng cách và so sánh độ dài.
+#NB t1 GT
+Q Trong hình vẽ, đường vuông góc kẻ từ điểm A đến đường thẳng $d$ là
+F {p:{A:[1.2,2.2,'n'],H:[1.2,0,'s'],M:[2.6,0,'s'],N:[4,0,'s'],X:[0,0]},ln:['X N d 0.3 0.9'],sg:['A H','A M','A N'],an:['A H M v']}
+* AH
+- AM
+- AN
+- HM
+V [ang(A,H,M)===90,ang(A,M,N)===90,ang(A,N,M)===90,false]
+E AH vuông góc với $d$ tại H nên AH là đường vuông góc kẻ từ A đến $d$. Các đoạn AM, AN là đường xiên.
+#NB t3 GT
+Q Trong hình vẽ, khoảng cách từ điểm M đến đường thẳng $d$ là độ dài đoạn thẳng
+F {p:{M:[2.4,2.1,'n'],P:[0.6,0,'s'],K:[2.4,0,'s'],Q:[3.8,0,'s']},ln:['P Q d 0.6 0.9'],sg:['M P','M K','M Q'],an:['M K Q v']}
+* MK
+- MP
+- MQ
+- PQ
+V [ang(M,K,Q)===90,ang(M,P,Q)===90,ang(M,Q,P)===90,false]
+E MK vuông góc với $d$ tại K nên khoảng cách từ M đến $d$ là độ dài đoạn thẳng MK.
+#NB t2 TD
+Q Trong các đường xiên và đường vuông góc kẻ từ một điểm nằm ngoài một đường thẳng đến đường thẳng đó, đường ngắn nhất là
+* đường vuông góc
+- đường xiên
+- đường xiên tạo với đường thẳng đó góc nhỏ nhất
+- không xác định được
+E Theo định lí về quan hệ giữa đường vuông góc và đường xiên, đường vuông góc là đường ngắn nhất.
+#TH t2 TD
+Q Cho điểm A nằm ngoài đường thẳng $d$, H là chân đường vuông góc kẻ từ A đến $d$ và $AH = 4$ cm. Điểm M thuộc $d$, M khác H. Khẳng định nào sau đây đúng?
+* $AM > 4$ cm
+- $AM < 4$ cm
+- $AM = 4$ cm
+- $AM \le 4$ cm
+E AH là đường vuông góc, AM là đường xiên nên $AM > AH = 4$ cm.
+#TH t3 GT,TD
+Q Cho hình vuông ABCD có cạnh bằng 5 cm (hình vẽ). Khoảng cách từ điểm C đến đường thẳng AB là
+F {p:{A:[0,2.4,'nw!'],B:[0,0,'sw!'],C:[2.4,0,'se!'],D:[2.4,2.4,'ne!']},sg:['A B','B C','C D','D A'],an:['A B C v','B C D v','C D A v','D A B v'],tx:[[1.2,2.75,'5 cm']]}
+* 5 cm
+- 10 cm
+- 2,5 cm
+- 25 cm
+V 5
+E CB vuông góc với AB tại B nên khoảng cách từ C đến đường thẳng AB là $CB = 5$ cm.
+#TH t3 GT,TD
+Q Cho hình chữ nhật ABCD có $AB = 6$ cm, $BC = 4$ cm (hình vẽ). Khoảng cách từ điểm D đến đường thẳng BC là
+F {p:{A:[0,2,'nw!'],B:[3,2,'ne!'],C:[3,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A'],an:['A B C v','B C D v','C D A v','D A B v'],tx:[[1.5,2.35,'6 cm'],[3.5,1,'4 cm']]}
+* 6 cm
+- 4 cm
+- 5 cm
+- 10 cm
+V 6
+E DC vuông góc với BC tại C nên khoảng cách từ D đến đường thẳng BC là $DC = AB = 6$ cm.
+#NB t1 TD
+Q Từ một điểm A nằm ngoài đường thẳng $d$ có thể kẻ được bao nhiêu đường xiên đến đường thẳng $d$?
+* Vô số
+- Một
+- Hai
+- Không có
+E Với mỗi điểm M thuộc $d$ (khác chân đường vuông góc) ta có một đường xiên AM. Có vô số điểm M như vậy nên có vô số đường xiên.
+#VD t4 MH,GT
+Q Từ vị trí M bên lề đường, một người muốn đi thẳng sang lề đường bên kia theo một trong các đường MA, MB, MC, MD như hình vẽ, biết MB vuông góc với lề đường bên kia. Đường đi ngắn nhất là
+F {p:{M:[1.6,0,'s'],A:[0.3,2,'n'],B:[1.6,2,'n'],C:[2.7,2,'n'],D:[4.2,2,'n'],X:[0,0],Y:[4.6,0],Z:[0,2],W:[4.6,2]},ln:['X Y - 0.2 0.2','Z W - 0.2 0.2'],sg:['M A','M B','M C','M D'],an:['M B C v']}
+* MB
+- MA
+- MC
+- MD
+V [d(M,B)<d(M,A)&&d(M,B)<d(M,C),false,false,false]
+E MB là đường vuông góc, các đoạn MA, MC, MD là đường xiên kẻ từ M đến lề đường bên kia. Vậy MB ngắn nhất.
+#TH t2 GT,TD
+Q Cho hình vẽ, trong đó AH vuông góc với đường thẳng $d$ tại H; M nằm giữa H và N.
+F {p:{A:[0.8,2.2,'n'],H:[0.8,0,'s'],M:[2.1,0,'s'],N:[3.9,0,'s'],X:[0,0]},ln:['X N d 0.3 0.9'],sg:['A H','A M','A N'],an:['A H M v']}
++ AH là đường vuông góc kẻ từ A đến đường thẳng $d$. || Vì AH vuông góc với $d$ tại H.
++ AM là một đường xiên kẻ từ A đến đường thẳng $d$. || M thuộc $d$ và M khác H.
+- $AH > AM$ || Đường vuông góc ngắn hơn đường xiên nên $AH < AM$.
++ $AM < AN$ || Góc AMN là góc ngoài của tam giác AHM nên $<AMN> > 90°$. Tam giác AMN có góc tù AMN nên $AN > AM$.
+V [ang(A,H,M)===90,ang(A,M,H)<90,d(A,H)>d(A,M),d(A,M)<d(A,N)]
+#TH t3 TD
+Q Cho hình chữ nhật ABCD có $AB = 8$ cm, $AD = 5$ cm.
++ Khoảng cách từ A đến đường thẳng BC bằng 8 cm. || AB vuông góc với BC tại B nên khoảng cách là $AB = 8$ cm.
++ Khoảng cách từ A đến đường thẳng CD bằng 5 cm. || AD vuông góc với CD tại D nên khoảng cách là $AD = 5$ cm.
++ $AC > 8$ cm || AC là đường xiên, AB là đường vuông góc kẻ từ A đến BC nên $AC > AB = 8$ cm.
+- Khoảng cách từ B đến đường thẳng AC bằng 5 cm. || BC không vuông góc với AC nên BC là đường xiên kẻ từ B đến AC. Khoảng cách từ B đến AC nhỏ hơn $BC = 5$ cm.
+V [true,true,Math.hypot(8,5)>8,Math.abs(40/Math.hypot(8,5)-5)<1e-9]
+#NB t3 TD
+Q Cho điểm M nằm trên đường thẳng $d$. Khoảng cách từ M đến đường thẳng $d$ bằng bao nhiêu xentimét?
+A 0
+V 0
+E Khi điểm M nằm trên đường thẳng $d$, người ta coi khoảng cách từ M đến $d$ bằng 0.
+#TH t3 TD
+Q Hình vuông ABCD có chu vi 28 cm. Khoảng cách từ điểm A đến đường thẳng CD bằng bao nhiêu xentimét?
+A 7
+V 28/4
+E Cạnh hình vuông dài $28 : 4 = 7$ (cm). AD vuông góc với CD tại D nên khoảng cách từ A đến CD là $AD = 7$ cm.
+#TH t2 TD
+Q Khoảng cách từ điểm A đến đường thẳng $d$ bằng 6 cm. Gọi AM là một đường xiên kẻ từ A đến $d$, biết độ dài AM (theo xentimét) là một số tự nhiên. Độ dài nhỏ nhất của AM là bao nhiêu xentimét?
+A 7
+V 6+1
+E Đường xiên dài hơn đường vuông góc nên $AM > 6$ cm. Số tự nhiên nhỏ nhất lớn hơn 6 là 7.
+#VD t3 GQ,TD
+Q Tam giác ABC có diện tích 24 cm² và $BC = 8$ cm. Tính khoảng cách từ điểm A đến đường thẳng BC (đơn vị: cm).
+A 6
+V 2*24/8
+E Khoảng cách từ A đến BC là chiều cao ứng với cạnh BC, bằng $[2 · 24|8] = 6$ (cm).
+
+## kha DBCABACD so sánh đường vuông góc, đường xiên, tính khoảng cách và bài toán thực tế.
+#TH t3 GT,TD
+Q Cho tam giác ABC vuông tại A, M nằm giữa A và C (hình vẽ). Khoảng cách từ điểm C đến đường thẳng AB là độ dài đoạn thẳng
+F {p:{A:[0,0,'sw!'],B:[0,2.3,'nw!'],C:[3.8,0,'se!'],M:[1.9,0,'s!']},sg:['A B','B C','C A','B M'],an:['B A C v']}
+* CA
+- CB
+- CM
+- BM
+E CA vuông góc với AB tại A nên khoảng cách từ C đến đường thẳng AB là độ dài đoạn thẳng CA.
+#TH t2 TD
+Q Cho tam giác ABC cân tại A, điểm M thay đổi trên cạnh BC. Độ dài AM nhỏ nhất khi
+* M là trung điểm của BC
+- M trùng với B
+- M trùng với C
+- $MB = 2MC$
+E AM nhỏ nhất khi AM vuông góc với BC. Gọi H là chân đường vuông góc kẻ từ A, ta có $\triangle ABH = \triangle ACH$ (cạnh huyền – cạnh góc vuông) nên $HB = HC$. Vậy M là trung điểm của BC.
+#VD t5 GT,TD
+Q Cho tam giác nhọn ABC có $AB < AC$, AH vuông góc với BC tại H (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),H:k.Ha('s')},sg:['A B','B C','C A','A H'],an:['A H C v']}))(K([1.6,2.8],[0,0],[4.8,0]))
+* $HB < HC$
+- $HB > HC$
+- $HB = HC$
+- $AH > AB$
+V [d(H,B)<d(H,C),d(H,B)>d(H,C),false,d(A,H)>d(A,B)]
+E Nếu $HB = HC$ thì $AB = AC$; nếu $HB > HC$ thì đường xiên AB dài hơn AC (chân đường xiên càng xa H thì đường xiên càng dài). Cả hai đều trái với $AB < AC$. Vậy $HB < HC$.
+#VD t2 TD,GQ
+Q Cho hình vuông ABCD, điểm M thay đổi trên các cạnh của hình vuông. Độ dài AM lớn nhất khi M trùng với
+* điểm C
+- điểm B
+- điểm D
+- trung điểm của BC
+V [Math.hypot(1,1)>1&&Math.hypot(1,1)>Math.hypot(1,0.5),false,false,false]
+E Khi M thuộc cạnh BC (M khác B, C), góc AMC là góc ngoài của tam giác vuông ABM nên là góc tù, do đó $AM < AC$. Tương tự khi M thuộc cạnh CD. Khi M thuộc cạnh AB hoặc AD thì $AM \le AB < AC$. Vậy AM lớn nhất khi M trùng C.
+#TH t3 TD
+Q Cho hình vuông ABCD. Đỉnh nào khác A của hình vuông cách đều hai đường thẳng AB và AD?
+* C
+- B
+- D
+- Không có đỉnh nào
+E Khoảng cách từ C đến AB là CB, khoảng cách từ C đến AD là CD, mà $CB = CD$. Đỉnh B (hoặc D) nằm trên một đường thẳng nên khoảng cách đến đường thẳng đó bằng 0, còn khoảng cách đến đường thẳng kia khác 0.
+#VD t2 GT,TD
+Q Cho tam giác nhọn ABC, BD vuông góc với AC tại D, CE vuông góc với AB tại E (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Hb('ne'),E:k.Hc('nw')},sg:['A B','B C','C A','B D','C E'],an:['B D A v','C E A v']}))(K([1.8,3],[0,0],[4.4,0]))
+* $BD + CE < AB + AC$
+- $BD + CE = AB + AC$
+- $BD + CE > AB + AC$
+- $BD + CE = 2BC$
+V [d(B,D)+d(C,E)<d(A,B)+d(A,C),false,d(B,D)+d(C,E)>d(A,B)+d(A,C),false]
+E BD là đường vuông góc, BA là đường xiên kẻ từ B đến AC nên $BD < AB$. Tương tự $CE < AC$. Cộng lại ta được $BD + CE < AB + AC$. Phương án @3 sai vì $BD < BC$ và $CE < BC$.
+#VD t5 TD,GQ
+Q Cho điểm A nằm ngoài đường thẳng $d$, H là chân đường vuông góc kẻ từ A đến $d$. Hai điểm phân biệt M, N thuộc $d$ sao cho $AM = AN$. Khẳng định nào sau đây đúng?
+* H là trung điểm của MN
+- M nằm giữa H và N
+- N nằm giữa H và M
+- $HM > HN$
+E $\triangle AHM = \triangle AHN$ (cạnh huyền – cạnh góc vuông) nên $HM = HN$. Vì M, N phân biệt cùng thuộc $d$ nên H là trung điểm của MN.
+#VD t4 MH,TD
+Q Một chiếc thang thẳng dài 5 m dựa vào bức tường vuông góc với mặt đất phẳng, chân thang không sát tường. Khoảng cách từ đầu thang (điểm tựa vào tường) đến mặt đất có thể là
+* 4,8 m
+- 5 m
+- 5,2 m
+- 6 m
+V [4.8<5,5<5,5.2<5,6<5]
+E Chiếc thang là đường xiên, đoạn thẳng từ đầu thang thẳng xuống mặt đất là đường vuông góc nên khoảng cách cần tìm nhỏ hơn 5 m. Chỉ có 4,8 m thoả mãn.
+#VD t2 GT,GQ
+Q Cho tam giác ABC vuông tại A, M nằm giữa A và B, N nằm giữa A và C (hình vẽ).
+F {p:{A:[0,0,'sw!'],B:[4,0,'se!'],C:[0,3,'nw!'],M:[2,0,'s!'],N:[0,1.8,'w!']},sg:['A B','B C','C A','M N','N B'],an:['B A C v']}
++ BA là đường vuông góc kẻ từ B đến đường thẳng AC. || Vì BA vuông góc với AC tại A.
++ $NM < NB$ || Góc NMB là góc ngoài của tam giác vuông AMN tại M nên là góc tù. Tam giác NMB có $NB > NM$.
+- $NB > BC$ || Góc BNC là góc ngoài của tam giác vuông ABN nên là góc tù. Tam giác BNC có $BC > NB$.
++ $MN < BC$ || Vì $MN < NB$ và $NB < BC$.
+V [ang(B,A,C)===90,d(N,M)<d(N,B),d(N,B)>d(B,C),d(M,N)<d(B,C)]
+#VD t3 TD,GQ
+Q Cho tam giác ABC cân tại A có $AB = 10$ cm, $BC = 12$ cm, đường cao $AH = 8$ cm.
++ Khoảng cách từ A đến đường thẳng BC bằng 8 cm. || Khoảng cách từ A đến BC là độ dài đường vuông góc AH.
++ Với mọi điểm M nằm giữa B và C ta có $AM < 10$ cm. || Khi M trùng H thì $AM = 8$ cm. Nếu M nằm giữa H và C thì góc AMC tù nên $AM < AC = 10$ cm; tương tự khi M nằm giữa H và B.
+- Có điểm M trên cạnh BC để $AM = 7$ cm. || AH là ngắn nhất nên $AM \ge 8$ cm.
++ Khoảng cách từ B đến đường thẳng AC bằng 9,6 cm. || Diện tích tam giác ABC là $[1|2] · 12 · 8 = 48$ (cm²). Khoảng cách từ B đến AC là $[2 · 48|10] = 9,6$ (cm).
+V [Math.sqrt(100-36)===8,true,7>=8,12*8/10===9.6]
+#VD t5 TD,GQ
+Q Cho tam giác ABC có $AB = AC = 9$ cm, đường cao $AH = 6$ cm. Hỏi có bao nhiêu điểm M trên cạnh BC (kể cả hai đầu mút B, C) sao cho độ dài AM (theo xentimét) là số tự nhiên?
+A 7
+V 1+2*3
+E Ta có $6 \le AM \le 9$. Với $AM = 6$ có một điểm (M trùng H). Với mỗi giá trị 7; 8; 9 có hai điểm M nằm về hai phía của H (với giá trị 9 là B và C). Vậy có $1 + 2 · 3 = 7$ điểm.
+#VD t3 TD,GQ
+Q Cho tam giác ABC vuông tại A có $AB = 9$ cm, $AC = 12$ cm, $BC = 15$ cm. Tính khoảng cách từ điểm A đến đường thẳng BC (đơn vị: cm).
+A 7,2
+V 9*12/15
+E Diện tích tam giác ABC là $[1|2] · 9 · 12 = 54$ (cm²). Khoảng cách từ A đến BC là $[2 · 54|15] = 7,2$ (cm).
+#VD t3 TD,GQ
+Q Cho hình chữ nhật có chiều dài 8 cm, chiều rộng 5 cm. Điểm M nằm bên trong hình chữ nhật. Tính tổng các khoảng cách từ M đến bốn đường thẳng chứa bốn cạnh của hình chữ nhật (đơn vị: cm).
+A 13
+V 8+5
+E Tổng khoảng cách từ M đến hai cạnh dài (song song với nhau) bằng chiều rộng 5 cm. Tổng khoảng cách từ M đến hai cạnh ngắn bằng chiều dài 8 cm. Vậy tổng cần tìm là $5 + 8 = 13$ (cm).
+#VD t4 MH,GQ
+Q Nhà bạn An ở vị trí A cách một con đường thẳng 300 m. An đi bộ với vận tốc 75 m/phút. Hỏi An cần ít nhất bao nhiêu phút để đi từ nhà ra con đường đó?
+A 4
+V 300/75
+E Đường đi ngắn nhất từ A ra con đường là đường vuông góc, dài 300 m. Thời gian ít nhất là $300 : 75 = 4$ (phút).
+
+## gioi BACDADCB so sánh các đường xiên, bài toán khoảng cách và suy luận nâng cao.
+#VD t5 GT,TD
+Q Cho tam giác nhọn ABC có $AB < AC$, đường cao AH. Điểm M nằm giữa A và H (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),H:k.Ha('s'),M:[1.6,1.3,'ne!']},sg:['A B','B C','C A','A H','M B','M C'],an:['A H C v']}))(K([1.6,3],[0,0],[5,0]))
+* $MB < MC$
+- $MB > MC$
+- $MB = MC$
+- $MB = AB$
+V [d(M,B)<d(M,C),d(M,B)>d(M,C),false,false]
+E Vì $AB < AC$ nên $HB < HC$. Xét các đường xiên MB, MC kẻ từ M đến BC có chân đường vuông góc là H: đường xiên có chân xa H hơn thì dài hơn. Vậy $MB < MC$.
+#VD t2 TD,GQ
+Q Cho tam giác ABC có $AB < AC$, M là trung điểm của BC. Kẻ BE và CF vuông góc với đường thẳng AM (E, F thuộc đường thẳng AM). Khẳng định nào sau đây đúng?
+* $BE + CF < BC$
+- $BE + CF = BC$
+- $BE + CF > BC$
+- $BE < CF$
+E Vì $AB \ne AC$ nên AM không vuông góc với BC, do đó E, F khác M. Khi đó $BE < BM$ và $CF < CM$ (đường vuông góc ngắn hơn đường xiên), suy ra $BE + CF < BM + CM = BC$. Ngoài ra $\triangle BEM = \triangle CFM$ (cạnh huyền – góc nhọn) nên $BE = CF$, phương án @3 sai.
+#VDC t3 GT,GQ
+Q Cho tam giác ABC cân tại A có $AB = AC = 10$ cm, $BC = 12$ cm, chiều cao $AH = 8$ cm. Điểm D nằm giữa B và C, kẻ DE vuông góc với AB tại E, DF vuông góc với AC tại F (hình vẽ). Tổng $DE + DF$ bằng
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:[1.3,0,'s!'],E:k.foot([1.3,0],[0,0],[2.4,3.2],'nw'),F:k.foot([1.3,0],[4.8,0],[2.4,3.2],'ne')},sg:['A B','B C','C A','D E','D F'],an:['D E A v','D F A v']}))(K([2.4,3.2],[0,0],[4.8,0]))
+* 9,6 cm
+- 8 cm
+- 4,8 cm
+- 16 cm
+V Math.round(2.5*(d(D,E)+d(D,F))*1e6)/1e6
+E Diện tích tam giác ABC là $[1|2] · 12 · 8 = 48$ (cm²). Diện tích này bằng tổng diện tích hai tam giác ABD và ACD: $[1|2] · 10 · DE + [1|2] · 10 · DF = 5(DE + DF)$. Vậy $DE + DF = 48 : 5 = 9,6$ (cm).
+#VD t2 TD
+Q Cho tam giác ABC vuông tại A, đường cao AH. Khẳng định nào sau đây đúng?
+* $2AH < AB + AC$
+- $2AH > AB + AC$
+- $AH > AB$
+- $AH = BC$
+V [2*2.4<3+4,2*2.4>3+4,2.4>3,2.4===5]
+E AH là đường vuông góc, AB và AC là các đường xiên kẻ từ A đến BC nên $AH < AB$ và $AH < AC$. Cộng lại ta được $2AH < AB + AC$.
+#VD t3 GT,GQ
+Q Cho góc xOy bằng $70°$. Điểm M nằm trong góc đó, MH vuông góc với Ox tại H, MK vuông góc với Oy tại K và $MH = MK$ (hình vẽ). Số đo góc MOH là
+F {p:{O:[0,0,'sw!'],X:[4,0],Y:[1.37,3.76],M:[2.8,1.9606,'ne!'],H:[2.8,0,'s!'],K:[0.9576,2.6311,'nw!']},ry:['O X x 0.2','O Y y 0.1'],sg:['M H 1','M K 1','O M'],an:['M H O v','M K O v']}
+* 35°
+- 70°
+- 55°
+- 20°
+V 70/2
+E $\triangle OHM = \triangle OKM$ (cạnh huyền – cạnh góc vuông) nên $<MOH> = <MOK>$, tức là OM là tia phân giác của góc xOy. Vậy $<MOH> = 70° : 2 = 35°$. Số $55°$ là số đo góc OMH.
+#VD t5 TD,GQ
+Q Tam giác đều ABC có cạnh 6 cm, chiều cao AH thoả mãn $5$ cm $< AH < 6$ cm. Có bao nhiêu điểm M trên cạnh BC (kể cả hai đầu mút) sao cho độ dài AM (theo xentimét) là số tự nhiên?
+* 2
+- 1
+- 3
+- 4
+V (Math.sqrt(27)>5&&Math.sqrt(27)<6)?2:0
+E Ta có $AH \le AM \le 6$ nên $5 < AM \le 6$. Số tự nhiên duy nhất là 6, khi đó M trùng B hoặc M trùng C. Vậy có 2 điểm.
+#VD t2 TD
+Q Cho hình vuông ABCD có cạnh 5 cm. Điểm M thay đổi trên cạnh BC hoặc cạnh CD. Độ dài nhỏ nhất của đoạn thẳng AM là
+* 5 cm
+- 2,5 cm
+- 10 cm
+- 0 cm
+V 5
+E AB là đường vuông góc kẻ từ A đến BC nên khi M thuộc BC thì $AM \ge AB = 5$ cm. AD là đường vuông góc kẻ từ A đến CD nên khi M thuộc CD thì $AM \ge AD = 5$ cm. Vậy AM nhỏ nhất bằng 5 cm, khi M trùng B hoặc D.
+#VDC t2 TD,GQ
+Q Cho tam giác nhọn ABC có ba đường vuông góc AD, BE, CF kẻ từ các đỉnh đến cạnh đối diện. Khẳng định nào sau đây đúng?
+* $AD + BE + CF < AB + BC + CA$
+- $AD + BE + CF = AB + BC + CA$
+- $AD + BE + CF > AB + BC + CA$
+- $AD + BE + CF > 2(AB + BC + CA)$
+E Đường vuông góc ngắn hơn đường xiên nên $AD < AB$, $BE < BC$, $CF < CA$. Cộng theo vế ta được $AD + BE + CF < AB + BC + CA$.
+#VDC t3 GT,GQ
+Q Cho hình vẽ, trong đó AH vuông góc với MN tại H, $AH = 12$ cm, $HM = 5$ cm, $HN = 9$ cm, $AM = 13$ cm, $AN = 15$ cm.
+F {p:{A:[1.25,3,'n!'],M:[0,0,'sw!'],N:[3.5,0,'se!'],H:[1.25,0,'s!']},sg:['A M','M N','A N','A H'],an:['A H N v'],tx:[[0.6,-0.35,'5'],[2.4,-0.35,'9'],[1.6,1.1,'12'],[0.25,1.7,'13'],[2.75,1.7,'15']]}
++ $AM < AN$ || $13 < 15$, phù hợp với $HM < HN$.
++ $MN = 14$ cm || H nằm giữa M và N nên $MN = 5 + 9 = 14$ (cm).
++ Khoảng cách từ M đến đường thẳng AN bằng 11,2 cm. || Diện tích tam giác AMN là $[1|2] · 14 · 12 = 84$ (cm²). Khoảng cách từ M đến AN là $[2 · 84|15] = 11,2$ (cm).
+- $<AMN> < <ANM>$ || Góc AMN đối diện với AN, góc ANM đối diện với AM. Vì $AN > AM$ nên $<AMN> > <ANM>$.
+V [Math.hypot(5,12)<Math.hypot(9,12),5+9===14,Math.abs(14*12/15-11.2)<1e-9,15<13]
+#VDC t5 GT,GQ
+Q Cho tam giác ABC có $AB < AC$, tia phân giác của góc A cắt BC tại D. Kẻ BE, CF vuông góc với đường thẳng AD tại E, F (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('w'),C:k.C('e'),D:k.Da('ne'),E:k.foot([0,0],[0.2,2.6],k.Da(),'e'),F:k.foot([5,0],[0.2,2.6],k.Da(),'s')},sg:['A B','B C','C A','A F','B E','C F'],an:['B E A v','C F A v','B A D - 0.6','D A C - 0.68']}))(K([0.2,2.6],[0,0],[5,0]))
++ D cách đều hai đường thẳng AB và AC. || Kẻ DP vuông góc với AB, DQ vuông góc với AC. Ta có $\triangle APD = \triangle AQD$ (cạnh huyền – góc nhọn) nên $DP = DQ$.
++ $BE < BD$ || BE là đường vuông góc, BD là đường xiên kẻ từ B đến đường thẳng AD (AD không vuông góc với BC vì $AB \ne AC$).
++ $BE + CF < BC$ || $BE < BD$ và $CF < CD$ nên $BE + CF < BD + CD = BC$.
+- Hai tam giác ABD và ACD có diện tích bằng nhau. || Chiều cao kẻ từ D đến AB và AC bằng nhau nhưng $AB < AC$ nên diện tích tam giác ABD nhỏ hơn diện tích tam giác ACD.
+V [true,d(B,E)<d(B,D),d(B,E)+d(C,F)<d(B,C),Math.abs(d(D,B)-d(D,C))<1e-6]
+#VDC t3 TD,GQ
+Q Cho tam giác đều có chiều cao 9 cm. Điểm M nằm bên trong tam giác, khoảng cách từ M đến hai cạnh của tam giác lần lượt là 2 cm và 3 cm. Tính khoảng cách từ M đến cạnh còn lại (đơn vị: cm).
+A 4
+V 9-2-3
+E Gọi cạnh tam giác đều là $a$ và khoảng cách từ M đến ba cạnh là $x, y, z$. Nối M với ba đỉnh, diện tích tam giác bằng $[1|2]ax + [1|2]ay + [1|2]az = [1|2]a · 9$ nên $x + y + z = 9$. Vậy khoảng cách còn lại là $9 - 2 - 3 = 4$ (cm).
+#VDC t5 TD,GQ
+Q Khoảng cách từ điểm A đến đường thẳng $d$ là 5,5 cm. Hỏi có bao nhiêu điểm M trên $d$ sao cho độ dài AM (theo xentimét) là số tự nhiên không vượt quá 9?
+A 8
+V [6,7,8,9].length*2
+E Vì $AM \ge 5,5$ cm nên AM có thể bằng 6; 7; 8; 9 (cm). Với mỗi giá trị có đúng hai điểm M nằm về hai phía của chân đường vuông góc. Vậy có $4 · 2 = 8$ điểm.
+#VD t3 TD,GQ
+Q Cho hình chữ nhật ABCD có $AB = 4$ cm, $BC = 3$ cm, $AC = 5$ cm. Tính tổng khoảng cách từ B và từ D đến đường thẳng AC (đơn vị: cm).
+A 4,8
+V 2*3*4/5
+E Diện tích tam giác ABC là $[1|2] · 4 · 3 = 6$ (cm²) nên khoảng cách từ B đến AC là $[2 · 6|5] = 2,4$ (cm). Tương tự, khoảng cách từ D đến AC là 2,4 cm. Tổng bằng 4,8 cm.
+#VD t4 MH,GQ
+Q Một bể bơi hình chữ nhật rộng 15 m. Nam và Việt cùng xuất phát từ một điểm trên một cạnh dài, bơi thẳng sang cạnh dài đối diện với vận tốc 0,5 m/giây. Nam bơi theo đường ngắn nhất, Việt bơi theo một đường xiên dài 18 m. Hỏi Việt đến nơi chậm hơn Nam bao nhiêu giây?
+A 6
+V (18-15)/0.5
+E Đường ngắn nhất là đường vuông góc, dài 15 m. Việt bơi xa hơn Nam $18 - 15 = 3$ (m) nên chậm hơn $3 : 0,5 = 6$ (giây).

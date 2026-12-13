@@ -1,0 +1,319 @@
+@topic Bài 31. Quan hệ giữa góc và cạnh đối diện trong một tam giác
+@file bai-31-goc-va-canh-doi-dien
+@slug bai31-goc-va-canh-doi-dien
+@hinh bai-31
+@t1 So sánh các góc khi biết các cạnh của tam giác | Góc đối diện với cạnh lớn hơn
+@t2 So sánh các cạnh khi biết các góc của tam giác | Cạnh đối diện với góc lớn hơn
+@t3 Cạnh lớn nhất trong tam giác vuông, tam giác tù | Cạnh huyền, cạnh đối diện với góc tù
+@t4 Bài toán thực tế so sánh khoảng cách | Vận dụng quan hệ góc và cạnh đối diện
+@t5 Suy luận, so sánh đoạn thẳng và góc | Quan hệ góc và cạnh đối diện kết hợp tam giác bằng nhau
+
+## tb BACDBACD so sánh góc, so sánh cạnh trong một tam giác và nhận biết cạnh lớn nhất.
+#NB t1 GT,TD
+Q Cho tam giác ABC có $AC > AB$ (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[1.2,2.2,'n!'],B:[0,0,'sw!'],C:[4.6,0,'se!']},sg:['A B','B C','C A'],an:['A B C','A C B']}
+* $<B> > <C>$
+- $<B> < <C>$
+- $<B> = <C>$
+- $<A> = <C>$
+V [d(A,C)>d(A,B)&&ang(A,B,C)>ang(A,C,B),ang(A,B,C)<ang(A,C,B),ang(A,B,C)===ang(A,C,B),ang(B,A,C)===ang(A,C,B)]
+E Góc B đối diện với cạnh AC, góc C đối diện với cạnh AB. Vì $AC > AB$ nên $<B> > <C>$.
+#NB t2 TD
+Q Cho tam giác MNP có $<M> > <N>$. Khẳng định nào sau đây đúng?
+* $NP > MP$
+- $NP < MP$
+- $NP = MP$
+- $MN > NP$
+E Cạnh NP đối diện với góc M, cạnh MP đối diện với góc N. Vì $<M> > <N>$ nên $NP > MP$.
+#NB t3 GT,TD
+Q Cho tam giác ABC vuông tại A (hình vẽ). Cạnh lớn nhất của tam giác ABC là
+F {p:{A:[0,0,'sw!'],B:[0,2.4,'nw!'],C:[3.8,0,'se!']},sg:['A B','B C','C A'],an:['B A C v']}
+* BC
+- AB
+- AC
+- AB và AC
+V [d(B,C)>d(A,B)&&d(B,C)>d(A,C),d(A,B)>d(B,C),d(A,C)>d(B,C),false]
+E Trong tam giác vuông, góc vuông là góc lớn nhất nên cạnh huyền BC là cạnh lớn nhất.
+#TH t1 TD
+Q Cho tam giác ABC có $AB = 4$ cm, $BC = 6$ cm, $AC = 7$ cm. Sắp xếp các góc của tam giác theo thứ tự từ bé đến lớn ta được
+* $<C>; <A>; <B>$
+- $<A>; <B>; <C>$
+- $<B>; <A>; <C>$
+- $<C>; <B>; <A>$
+E Các góc đối diện với AB, BC, AC lần lượt là $<C>$, $<A>$, $<B>$. Vì $AB < BC < AC$ nên $<C> < <A> < <B>$.
+#TH t2 TD
+Q Cho tam giác ABC có $<A> = 70°$, $<B> = 50°$. Cạnh lớn nhất của tam giác ABC là
+* BC
+- AC
+- AB
+- BC và AC
+V [70>60&&70>50,50>70,60>70,false]
+E $<C> = 180° - 70° - 50° = 60°$. Góc lớn nhất là góc A nên cạnh đối diện BC là cạnh lớn nhất.
+#TH t3 TD
+Q Cho tam giác MNP có $<N> = 110°$. Cạnh lớn nhất của tam giác MNP là
+* MP
+- MN
+- NP
+- MN và NP
+E Góc N là góc tù nên là góc lớn nhất của tam giác. Cạnh đối diện với góc N là MP, do đó MP là cạnh lớn nhất.
+#TH t2 GT,TD
+Q Cho tam giác ABC như hình vẽ. Sắp xếp các cạnh theo thứ tự độ dài từ lớn đến bé ta được
+F {p:{A:[0.826,3.083,'n!'],B:[0,0,'sw!'],C:[4.5,0,'se!']},sg:['A B','B C','C A'],an:['A B C 75° 0.5','A C B 40° 0.7']}
+* $AC > BC > AB$
+- $BC > AC > AB$
+- $AB > BC > AC$
+- $AC > AB > BC$
+V [d(A,C)>d(B,C)&&d(B,C)>d(A,B),d(B,C)>d(A,C),d(A,B)>d(B,C),d(A,B)>d(B,C)]
+E $<A> = 180° - 75° - 40° = 65°$. Vì $<B> > <A> > <C>$ nên các cạnh đối diện thoả mãn $AC > BC > AB$.
+#VD t4 MH,GQ
+Q Trong một trận bóng đá, ba cầu thủ đứng thẳng hàng tại các vị trí A, B, C (B nằm giữa A và C), quả bóng ở vị trí D. Biết góc ACD là góc tù (hình vẽ). Cầu thủ ở vị trí nào gần quả bóng nhất?
+F {p:{A:[0,0,'sw'],B:[2.2,0,'s'],C:[4.2,0,'s'],D:[5.2,1.7,'ne']},sg:['A C','A D','B D','C D']}
+* Vị trí C
+- Vị trí A
+- Vị trí B
+- Ba vị trí cách đều quả bóng
+V [ang(A,C,D)>90&&d(C,D)<d(B,D)&&d(B,D)<d(A,D),false,false,false]
+E Tam giác BCD có góc BCD tù nên $BD > CD$. Tam giác ACD có góc ACD tù nên $AD > CD$. Vậy CD ngắn nhất, cầu thủ ở vị trí C gần bóng nhất.
+#TH t2 TD
+Q Cho tam giác ABC có $<A> = 60°$, $<B> = 80°$.
++ $<C> = 40°$ || $<C> = 180° - 60° - 80° = 40°$.
++ AC là cạnh lớn nhất của tam giác ABC. || AC đối diện với góc B, là góc lớn nhất ($80°$).
+- $AB > BC$ || AB đối diện với góc C ($40°$), BC đối diện với góc A ($60°$) nên $AB < BC$.
++ AB là cạnh nhỏ nhất của tam giác ABC. || AB đối diện với góc C, là góc nhỏ nhất ($40°$).
+V [180-60-80===40,80>60&&80>40,40>60,40<60&&40<80]
+#TH t3 TD
+Q Cho tam giác ABC vuông tại A, có $AB < AC$.
++ BC là cạnh lớn nhất của tam giác. || BC là cạnh huyền của tam giác vuông.
++ $<C> < <B>$ || Góc C đối diện với AB, góc B đối diện với AC. Vì $AB < AC$ nên $<C> < <B>$.
+- $<B> < 45°$ || Ta có $<B> + <C> = 90°$ và $<B> > <C>$ nên $<B> > 45°$.
++ Góc nhỏ nhất của tam giác là góc C. || $<C> < <B> < <A>$.
+V [5>4&&5>3,Math.atan2(3,4)<Math.atan2(4,3),Math.atan2(4,3)<Math.PI/4,true]
+#TH t2 TD
+Q Cho tam giác ABC có $<B> = 50°$, $<C> = 60°$. Góc đối diện với cạnh lớn nhất của tam giác ABC có số đo bằng bao nhiêu độ?
+A 70
+V Math.max(50,60,180-50-60)
+E $<A> = 180° - 50° - 60° = 70°$. Cạnh lớn nhất đối diện với góc lớn nhất, góc đó là góc A, bằng $70°$.
+#TH t3 TD
+Q Một tam giác cân có một góc bằng $96°$. Góc đối diện với cạnh bên của tam giác đó có số đo bằng bao nhiêu độ?
+A 42
+V (180-96)/2
+E Góc $96°$ là góc tù nên phải là góc ở đỉnh. Góc đối diện với cạnh bên là góc ở đáy, bằng $(180° - 96°) : 2 = 42°$.
+#TH t1 TD
+Q Tam giác ABC có $AB = 5$ cm, $AC = 6$ cm, $BC = 8$ cm. Biết góc lớn nhất của tam giác ABC có số đo $93°$ (đã làm tròn). Hỏi tổng số đo hai góc B và C bằng bao nhiêu độ?
+A 87
+V 180-93
+E BC là cạnh lớn nhất nên góc A lớn nhất, $<A> = 93°$. Vậy $<B> + <C> = 180° - 93° = 87°$.
+#VD t3 GT,GQ
+Q Cho tam giác ABC vuông tại A, điểm M nằm giữa A và C (hình vẽ). Độ dài của ba đoạn thẳng BA, BM, BC (theo một thứ tự nào đó) là 6,5 cm; 8 cm; 5 cm. Hỏi đoạn thẳng BM dài bao nhiêu xentimét?
+F {p:{A:[0,0,'sw!'],B:[0,2.5,'nw!'],C:[3.12,0,'se!'],M:[2.08,0,'s!']},sg:['A B','B C','C A','B M'],an:['B A C v']}
+A 6,5
+V [6.5,8,5].sort((a,b)=>a-b)[1]
+E Tam giác ABM vuông tại A nên $BA < BM$. Góc BMC là góc ngoài của tam giác ABM nên lớn hơn $90°$, do đó trong tam giác BMC, BC là cạnh lớn nhất, $BM < BC$. Vậy $BA < BM < BC$, suy ra $BM = 6,5$ cm.
+
+## kha CABDBDAC so sánh góc, cạnh có kết hợp tính số đo góc, tam giác cân và bài toán thực tế.
+#TH t2 TD
+Q Cho tam giác ABC cân tại A có $<A> = 50°$. Khẳng định nào sau đây đúng?
+* BC là cạnh nhỏ nhất
+- BC là cạnh lớn nhất
+- $AB < BC$
+- $AB = BC$
+V [50<65,50>65,65<50,false]
+E $<B> = <C> = (180° - 50°) : 2 = 65°$. Góc A nhỏ nhất nên BC là cạnh nhỏ nhất.
+#TH t2 TD
+Q Cho tam giác ABC có góc ngoài tại đỉnh A bằng $120°$ và $<B> = 70°$. Cạnh lớn nhất của tam giác ABC là
+* AC
+- BC
+- AB
+- AB và BC
+V [70>60&&70>50,60>70,50>70,false]
+E $<A> = 180° - 120° = 60°$, $<C> = 180° - 60° - 70° = 50°$. Góc B lớn nhất nên AC là cạnh lớn nhất.
+#VD t1 GT,TD
+Q Trong hình vẽ có $BC = DC$, điểm D nằm giữa A và C. Khẳng định nào sau đây đúng?
+F {p:{C:[2,3.2,'n!'],A:[-0.3,0,'sw!'],B:[3,0,'se!'],D:[0.0432,0.4775,'w!']},sg:['A D','D C 2','C B 2','A B'],dt:'D'}
+* $<A> < <B>$
+- $<A> = <B>$
+- $<A> > <B>$
+- $<A> = <C>$
+V [ang(B,A,C)<ang(A,B,C)&&Math.abs(d(C,D)-d(C,B))<0.001,false,ang(B,A,C)>ang(A,B,C),ang(B,A,C)===ang(A,C,B)]
+E D nằm giữa A và C nên $AC > DC = BC$. Trong tam giác ABC, góc B đối diện với AC, góc A đối diện với BC, do đó $<B> > <A>$.
+#VD t2 TD,GQ
+Q Tam giác ABC có số đo các góc A, B, C tỉ lệ với 2; 3; 4. Khẳng định nào sau đây đúng?
+* $BC < AC < AB$
+- $AB < AC < BC$
+- $AC < BC < AB$
+- $BC < AB < AC$
+V [2<3&&3<4,4<3,3<2,4<3]
+E $[<A>|2] = [<B>|3] = [<C>|4] = [180°|9] = 20°$ nên $<A> = 40°$, $<B> = 60°$, $<C> = 80°$. Vì $<A> < <B> < <C>$ nên $BC < AC < AB$.
+#VD t3 GT,GQ
+Q Cho tam giác ABC có $<A> = 100°$, điểm D nằm giữa A và B (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[0,0,'sw!'],B:[4.2,0,'se!'],C:[-0.4,2.27,'n!'],D:[2.2,0,'s!']},sg:['A B','A C','B C','C D'],an:['C A B 100° 0.4']}
+* $CA < CD < CB$
+- $CD < CA < CB$
+- $CB < CD < CA$
+- $CA < CB < CD$
+V [d(C,A)<d(C,D)&&d(C,D)<d(C,B),d(C,D)<d(C,A),d(C,B)<d(C,D),d(C,B)<d(C,D)]
+E Tam giác ACD có góc A tù nên $CD > CA$. Góc CDB là góc ngoài của tam giác ACD nên $<CDB> > <A>$, góc CDB cũng là góc tù. Trong tam giác CDB, cạnh CB lớn nhất nên $CB > CD$. Vậy $CA < CD < CB$.
+#TH t3 TD
+Q Khẳng định nào sau đây sai?
+* Trong một tam giác, cạnh đối diện với góc nhọn luôn là cạnh nhỏ nhất
+- Trong một tam giác vuông, cạnh huyền là cạnh lớn nhất
+- Trong một tam giác tù, cạnh đối diện với góc tù là cạnh lớn nhất
+- Trong một tam giác, góc đối diện với cạnh lớn hơn là góc lớn hơn
+E Một tam giác có ít nhất hai góc nhọn nên cạnh đối diện với góc nhọn chưa chắc là cạnh nhỏ nhất. Các khẳng định còn lại đều đúng.
+#VD t4 MH,GQ
+Q Ba địa điểm A, B, C là ba đỉnh của một tam giác có góc A tù, $AC = 300$ m. Người ta đặt một chiếc loa tại điểm D nằm giữa A và B (hình vẽ). Bán kính nghe rõ của loa là 300 m. Hỏi tại C có nghe rõ tiếng loa không?
+F {p:{A:[0,0,'sw'],B:[3.8,0,'se'],C:[-0.8,2.2,'n'],D:[1.8,0,'s']},sg:['A B','A C','B C','C D'],tx:[[-1.2,1.1,'300 m']]}
+* Không, vì $CD > 300$ m
+- Có, vì $CD < 300$ m
+- Có, vì $CD = 300$ m
+- Không, vì $CD < 300$ m
+V [d(C,D)>d(C,A)&&ang(C,A,B)>90,false,false,false]
+E Tam giác ACD có góc A tù nên CD là cạnh lớn nhất, do đó $CD > AC = 300$ m. Vậy tại C không nghe rõ tiếng loa.
+#VD t5 GT,TD
+Q Cho tam giác ABC có $AB < AC$, đường phân giác của góc A cắt BC tại D (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Da('s')},sg:['A B','B C','C A','A D'],an:['B A D - 0.6','D A C - 0.68']}))(K([1.2,2.8],[0,0],[5,0]))
+* $<ADB> < <ADC>$
+- $<ADB> = <ADC>$
+- $<ADB> > <ADC>$
+- $<ADB> = <ABD>$
+V [ang(A,D,B)<ang(A,D,C),ang(A,D,B)===ang(A,D,C),ang(A,D,B)>ang(A,D,C),Math.abs(ang(A,D,B)-ang(A,B,D))<0.01]
+E Vì $AB < AC$ nên $<C> < <B>$. Theo tính chất góc ngoài, $<ADB> = <C> + <DAC>$ và $<ADC> = <B> + <BAD>$. Mà $<BAD> = <DAC>$ nên $<ADB> < <ADC>$. Phương án @3 không phải lúc nào cũng xảy ra.
+#VD t5 TD,GQ
+Q Cho tam giác ABC có $<A> = 70°$, $<C> = 50°$. Tia phân giác của góc B cắt AC tại D.
++ $AC > AB$ || $<B> = 180° - 70° - 50° = 60°$. Vì $<B> > <C>$ nên $AC > AB$.
++ BC là cạnh lớn nhất của tam giác ABC. || Góc A là góc lớn nhất ($70°$) nên BC lớn nhất.
++ $<BDC> = 100°$ || $<ABD> = <DBC> = 30°$. Góc BDC là góc ngoài của tam giác ABD nên $<BDC> = 70° + 30° = 100°$.
+- $BD > BC$ || Tam giác BDC có $<BDC> = 100°$ là góc tù nên BC là cạnh lớn nhất, $BC > BD$.
+V [60>50,70>60&&70>50,70+30===100,50>100]
+#VD t4 MH,GT
+Q Ba bạn Mai, Việt, Hà lần lượt đi từ A, B, C đến trường ở D theo các đường thẳng AD, BD, CD. Biết ba điểm A, B, C thẳng hàng, B nằm giữa A và C, $<ACD> = 100°$ (hình vẽ).
+F {p:{A:[0,0,'sw'],B:[2,0,'s'],C:[3.8,0,'s'],D:[4.2,2.2685,'ne']},sg:['A C','A D','B D','C D'],an:['A C D 100° 0.45']}
++ $<BCD> = 100°$ || B nằm trên tia CA nên góc BCD chính là góc ACD.
++ Bạn Việt đi xa hơn bạn Hà. || Tam giác BCD có góc BCD tù nên $BD > CD$.
+- Góc ABD là góc nhọn. || Góc ABD là góc ngoài của tam giác BCD nên $<ABD> > <BCD> = 100°$, góc ABD là góc tù.
++ Bạn Mai đi xa nhất. || Tam giác ABD có góc ABD tù nên $AD > BD$, mà $BD > CD$. Vậy AD dài nhất.
+V [Math.abs(ang(B,C,D)-100)<0.01,d(B,D)>d(C,D),ang(A,B,D)<90,d(A,D)>d(B,D)&&d(A,D)>d(C,D)]
+#VD t2 TD,GQ
+Q Cho tam giác ABC cân tại A có $AB > BC$. Biết số đo góc A (theo độ) là một số tự nhiên. Số đo góc A lớn nhất có thể là bao nhiêu độ?
+A 59
+V (()=>{let m=0;for(let a=1;a<180;a++)if((180-a)/2>a)m=a;return m})()
+E Trong tam giác ABC, $AB > BC$ nên $<C> > <A>$. Mà $<C> = (180° - <A>) : 2$ nên $180° - <A> > 2 · <A>$, suy ra $<A> < 60°$. Số đo lớn nhất là $59°$.
+#VD t2 TD,GQ
+Q Cho tam giác ABC có $<B> = 2 · <A>$ và $<C> = <A> + 20°$. Góc đối diện với cạnh lớn nhất của tam giác ABC có số đo bằng bao nhiêu độ?
+A 80
+V Math.max(40,2*40,40+20)
+E Ta có $<A> + 2 · <A> + <A> + 20° = 180°$ nên $4 · <A> = 160°$, $<A> = 40°$. Suy ra $<B> = 80°$, $<C> = 60°$. Cạnh lớn nhất đối diện với góc B, bằng $80°$.
+#VD t1 TD
+Q Cho tam giác ABC có $AB = 4$ cm, $AC = 5$ cm, $BC = 7$ cm. Số đo ba góc của tam giác (làm tròn đến độ, theo một thứ tự nào đó) là $44°$, $102°$, $34°$. Hỏi góc B có số đo bằng bao nhiêu độ?
+A 44
+V Math.round(Math.acos((16+49-25)/56)*180/Math.PI)
+E Vì $AB < AC < BC$ nên $<C> < <B> < <A>$. Vậy $<C> = 34°$, $<B> = 44°$, $<A> = 102°$.
+#VD t3 MH,GQ
+Q Cho tam giác ABC có góc A tù, $CA = 300$ m, $CB = 304$ m. Điểm D nằm giữa A và B. Biết độ dài CD (theo mét) là một số tự nhiên. Hỏi độ dài CD có thể nhận bao nhiêu giá trị?
+A 3
+V (()=>{let n=0;for(let x=1;x<400;x++)if(x>300&&x<304)n++;return n})()
+E Tam giác ACD có góc A tù nên $CD > CA$. Góc CDB lớn hơn góc A (góc ngoài của tam giác ACD) nên là góc tù, do đó $CB > CD$. Vậy $300 < CD < 304$, CD có thể bằng 301; 302; 303 (m), tức là có 3 giá trị.
+
+## gioi ADBCBCAD suy luận so sánh cạnh và góc trong các hình phức hợp, bài toán nâng cao.
+#VD t5 GT,GQ
+Q Cho tam giác ABC có $AB < AC$, M là trung điểm của BC (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),M:k.Ma('s')},sg:['A B','B M 1','M C 1','C A','A M']}))(K([1.3,2.7],[0,0],[5,0]))
+* $<BAM> > <CAM>$
+- $<BAM> < <CAM>$
+- $<BAM> = <CAM>$
+- $<BAM> = <ABM>$
+V [ang(B,A,M)>ang(C,A,M),ang(B,A,M)<ang(C,A,M),false,Math.abs(ang(B,A,M)-ang(A,B,M))<0.01]
+E Trên tia đối của tia MA lấy điểm D sao cho $MD = MA$. Khi đó $\triangle ABM = \triangle DCM$ (c.g.c) nên $CD = AB$ và $<BAM> = <CDM>$. Vì $CD = AB < AC$ nên trong tam giác ACD có $<CAD> < <CDA>$, tức là $<CAM> < <BAM>$.
+#VD t5 GT,GQ
+Q Cho tam giác ABC vuông tại A, tia phân giác của góc B cắt AC tại D (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('sw'),B:k.B('nw'),C:k.C('se'),D:k.Db('s')},sg:['A B','B C','C A','B D'],an:['B A C v','A B D - 0.7','D B C - 0.78']}))(K([0,0],[0,2.6],[4,0]))
+* $DA < DC$
+- $DA = DC$
+- $DA > DC$
+- $DA = DB$
+V [d(D,A)<d(D,C),false,d(D,A)>d(D,C),Math.abs(d(D,A)-d(D,B))<0.01]
+E Kẻ DH vuông góc với BC tại H. Ta có $\triangle ABD = \triangle HBD$ (cạnh huyền – góc nhọn) nên $DA = DH$. Tam giác DHC vuông tại H nên $DH < DC$. Vậy $DA < DC$. Phương án @3 sai vì tam giác ABD vuông tại A có DB là cạnh huyền.
+#VD t5 TD,GQ
+Q Cho tam giác ABC cân tại A. Trên tia đối của tia CB lấy điểm D. Khẳng định nào sau đây đúng?
+* $AD > AB$
+- $AD < AB$
+- $AD = AB$
+- $<ADC> > <ACB>$
+E Góc C ở đáy của tam giác cân là góc nhọn nên $<ACD> = 180° - <ACB>$ là góc tù. Tam giác ACD có cạnh AD lớn nhất nên $AD > AC = AB$. Phương án @3 sai vì $<ACB>$ là góc ngoài của tam giác ACD nên $<ACB> > <ADC>$.
+#VD t3 GT,GQ
+Q Cho tam giác ABC có góc A tù, D nằm giữa A và B, E nằm giữa A và C (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[1.8,1.7,'n!'],B:[0,0,'sw!'],C:[4.8,0,'se!'],D:[0.72,0.68,'w!'],E:[3.2,0.907,'ne!']},sg:['A B','B C','C A','D E','B E']}
+* $DE < BE < BC$
+- $BE < DE < BC$
+- $BC < BE < DE$
+- $DE < BC < BE$
+V [d(D,E)<d(B,E)&&d(B,E)<d(B,C)&&ang(B,A,C)>90,d(B,E)<d(D,E),d(B,C)<d(B,E),d(B,C)<d(B,E)]
+E Góc BDE là góc ngoài của tam giác ADE nên $<BDE> > <A>$, góc BDE tù. Tam giác BDE có $BE > DE$. Tương tự, góc BEC là góc ngoài của tam giác ABE nên là góc tù, tam giác BEC có $BC > BE$. Vậy $DE < BE < BC$.
+#VDC t5 GT,GQ
+Q Cho tam giác ABC có $AB > AC$. Trên đường thẳng BC lấy các điểm D và E sao cho B nằm giữa D và C, C nằm giữa B và E, $BD = BA$, $CE = CA$ (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[1.9,1.6,'n!'],B:[0,0,'s!'],C:[2.6,0,'s!'],D:[-2.484,0,'sw!'],E:[4.3464,0,'se!']},sg:['D B 1','B C','C E 2','A B 1','A C 2','A D','A E']}
+* $AD > AE$
+- $AD < AE$
+- $AD = AE$
+- $<ADE> > <AED>$
+V [d(A,D)>d(A,E)&&Math.abs(d(B,D)-d(B,A))<0.001&&Math.abs(d(C,E)-d(C,A))<0.001,false,false,ang(A,D,E)>ang(A,E,D)]
+E Tam giác ABD cân tại B nên $<ADE> = [1|2]<ABC>$ (góc ABC là góc ngoài). Tương tự $<AED> = [1|2]<ACB>$. Vì $AB > AC$ nên $<ACB> > <ABC>$, do đó $<AED> > <ADE>$. Trong tam giác ADE suy ra $AD > AE$.
+#VD t3 TD
+Q Cho tam giác ABC có $<B> = <A> + <C>$. Cạnh lớn nhất của tam giác ABC là
+* AC
+- AB
+- BC
+- AB và BC
+E Ta có $<A> + <B> + <C> = 180°$ và $<A> + <C> = <B>$ nên $2 · <B> = 180°$, $<B> = 90°$. Tam giác ABC vuông tại B nên cạnh huyền AC là cạnh lớn nhất.
+#VD t2 GT,GQ
+Q Cho hình vẽ với số đo các góc đã ghi. Trong các đoạn thẳng AB, BC, CA, CD, DA, đoạn thẳng dài nhất là
+F {p:{A:[0,0,'w!'],C:[3.6,0,'e!'],B:[1.4675,-2.5416,'s!'],D:[2.2081,3.8245,'n!']},sg:['A B','B C','C A','C D','D A'],an:['B A C 60° 0.45','A C B 50° 0.5','D A C 60° 0.45','A C D 70° 0.45']}
+* DA
+- CA
+- CD
+- BC
+V [d(A,D)>d(A,C)&&d(A,D)>d(C,D)&&d(A,D)>d(B,C)&&d(A,D)>d(A,B),false,false,false]
+E Tam giác ABC có $<B> = 180° - 60° - 50° = 70°$ là góc lớn nhất nên CA lớn hơn AB và BC. Tam giác ACD có $<D> = 180° - 60° - 70° = 50°$; góc ACD lớn nhất ($70°$) nên DA lớn hơn CA và CD. Vậy DA dài nhất.
+#VDC t1 TD
+Q Khẳng định nào sau đây đúng với mọi tam giác?
+* Góc đối diện với cạnh nhỏ nhất không vượt quá $60°$
+- Góc đối diện với cạnh lớn nhất luôn lớn hơn $60°$
+- Góc đối diện với cạnh lớn nhất luôn là góc tù
+- Góc đối diện với cạnh nhỏ nhất luôn nhỏ hơn $45°$
+E Góc đối diện với cạnh nhỏ nhất là góc nhỏ nhất. Nếu góc này lớn hơn $60°$ thì tổng ba góc lớn hơn $180°$, vô lí. Vậy góc đó không vượt quá $60°$. Tam giác đều (ba góc $60°$) cho thấy ba khẳng định còn lại sai.
+#VD t5 TD,GQ
+Q Cho tam giác ABC vuông tại A có $<C> = 30°$. Tia phân giác của góc B cắt AC tại D.
++ $<ABC> = 60°$ || $<ABC> = 90° - 30° = 60°$.
++ $BD = DC$ || $<DBC> = 60° : 2 = 30° = <C>$ nên tam giác BDC cân tại D.
++ $DA < DC$ || Tam giác ABD vuông tại A nên $DA < DB$, mà $DB = DC$.
+- $BD > BC$ || Tam giác BDC có $<BDC> = 180° - 30° - 30° = 120°$ là góc tù nên $BC > BD$.
+V [90-30===60,60/2===30,Math.sin(Math.PI/6)<1,30>120]
+#VDC t5 GT,GQ
+Q Cho tam giác ABC có $AB < AC$, tia phân giác của góc A cắt BC tại D. Trên cạnh AC lấy điểm E sao cho $AE = AB$ (hình vẽ).
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Da('s'),E:k.on('A','C',Math.hypot(1.2,2.9)/Math.hypot(3.8,2.9),'ne')},sg:['A B 1','B C','A E 1','E C','A D','D E'],an:['B A D - 0.7','D A C - 0.78']}))(K([1.2,2.9],[0,0],[5,0]))
++ $\triangle ABD = \triangle AED$ || $AB = AE$, $<BAD> = <EAD>$, AD chung nên hai tam giác bằng nhau (c.g.c).
++ $DB = DE$ || Hai cạnh tương ứng của hai tam giác bằng nhau ABD và AED.
++ $<B> > <C>$ || Vì $AC > AB$.
+- $DC < DB$ || $<DEC> = 180° - <AED> = 180° - <B> = <BAC> + <C> > <C>$. Trong tam giác DEC suy ra $DC > DE = DB$.
+V [Math.abs(d(A,B)-d(A,E))<1e-6,Math.abs(d(D,B)-d(D,E))<1e-6,ang(A,B,C)>ang(A,C,B),d(D,C)<d(D,B)]
+#VDC t2 TD,GQ
+Q Cho tam giác ABC có $<A> = 2 · <B>$ và AB là cạnh lớn hơn hai cạnh còn lại. Biết số đo góc B (theo độ) là một số tự nhiên. Số đo góc B lớn nhất có thể là bao nhiêu độ?
+A 35
+V (()=>{let m=0;for(let b=1;b<60;b++){const c=180-3*b;if(c>2*b)m=b}return m})()
+E AB lớn nhất nên góc C lớn nhất: $<C> > <A>$. Ta có $<C> = 180° - 3 · <B>$ nên $180° - 3 · <B> > 2 · <B>$, suy ra $<B> < 36°$. Số đo lớn nhất là $35°$ (khi đó $<A> = 70°$, $<C> = 75°$).
+#VD t2 TD,GQ
+Q Cho tam giác ABC có $AB < BC < AC$. Biết $<A> - <C> = <B> - <A>$ và $<C> = 47°$. Hỏi góc lớn nhất của tam giác ABC có số đo bằng bao nhiêu độ?
+A 73
+V 180-60-47
+E Vì $<A> - <C> = <B> - <A>$ nên $<B> + <C> = 2 · <A>$. Do đó $3 · <A> = 180°$, $<A> = 60°$. AC là cạnh lớn nhất nên góc B lớn nhất: $<B> = 180° - 60° - 47° = 73°$.
+#VDC t1 TD,GQ
+Q Một tam giác có ba cạnh với độ dài đôi một khác nhau và số đo ba góc (theo độ) là các số tự nhiên. Hỏi góc đối diện với cạnh nhỏ nhất có số đo lớn nhất bằng bao nhiêu độ?
+A 59
+V (()=>{let m=0;for(let a=1;a<60;a++)for(let b=a+1;b<180;b++){const c=180-a-b;if(c>b)m=Math.max(m,a)}return m})()
+E Ba cạnh khác nhau nên ba góc khác nhau: $<A> < <B> < <C>$. Khi đó $3 · <A> < 180°$ nên $<A> < 60°$, số đo tự nhiên lớn nhất là $59°$. Giá trị này đạt được khi ba góc là $59°; 60°; 61°$.
+#VD t5 GT,GQ
+Q Cho tam giác ABC có $<A> = 40°$, $<C> = 70°$. Trên cạnh AC lấy điểm D sao cho $BD = BC$ (hình vẽ). Tính số đo góc ABD (đơn vị: độ).
+F {p:{A:[0,0,'sw!'],C:[4.6,0,'se!'],B:[3.5238,2.9568,'n!'],D:[2.4476,0,'s!']},sg:['A D','D C','A B','B C 1','B D 1'],an:['B A C 40° 0.6','A C B 70° 0.4']}
+A 30
+V Math.round(ang(A,B,D))
+E Tam giác BCD cân tại B nên $<BDC> = <C> = 70°$. Góc BDC là góc ngoài của tam giác ABD nên $<BDC> = <A> + <ABD>$. Vậy $<ABD> = 70° - 40° = 30°$.

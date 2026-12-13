@@ -43,8 +43,12 @@ Làm **một lần duy nhất**, khoảng 20 phút. Các bước có đánh dấ
    - `20261211000000_student_questions.sql`: hỏi đáp — học sinh hỏi bài giáo viên
    - `20261212000000_bank_assign.sql`: giao bài ngay từ ngân hàng đề
    - `20261213000000_weekly_reports.sql`: báo cáo tuần — bảng điểm lớp, phiếu điểm từng học sinh, phân tích câu sai
+   - `20261214000000_reassign_skip_done.sql`: giao lại đề đã giao — em đã làm rồi thì không làm lại, không tính "không nộp"
+   - `20261215000000_bank_assign_carry_practice.sql`: giao đề luyện tập cho lớp — em đã làm ở tab Luyện đề thì tính là đã làm, dùng điểm cũ
+   - `20261216000000_hide_assigned_practice.sql`: đề luyện tập đã giao cho lớp thì ẩn khỏi tab Luyện đề của học sinh lớp đó
+   - `20261217000000_reassign_once.sql`: ngân hàng đề — không giao trùng khi bản giao còn hiệu lực, giao lại chỉ tính một lần
 
-   > **Đặt tên migration mới:** các file trên mang số tới `20261213…`, lớn hơn ngày hiện tại. File mới phải mang số **lớn hơn file cuối cùng** (ví dụ `20261214000000_…`), không đặt theo ngày thật, để luôn chạy sau các file đã có.
+   > **Đặt tên migration mới:** các file trên mang số tới `20261217…`, có thể lớn hơn ngày hiện tại. File mới phải mang số **lớn hơn file cuối cùng** (ví dụ `20261218000000_…`), không đặt theo ngày thật, để luôn chạy sau các file đã có.
 3. Mỗi file phải báo *Success. No rows returned*.
 
 ## Bước 3. Tắt tự đăng ký tài khoản

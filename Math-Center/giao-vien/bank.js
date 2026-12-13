@@ -3,8 +3,8 @@
 // Giáo viên: xem, sửa, giao đề. Chỉ quản trị viên: ẩn/hiện, xóa đề.
 // Quyền được kiểm tra trên máy chủ (RLS); giao diện chỉ ẩn nút cho gọn.
 import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
-import { fmtDeadline } from '../portal/quiz-common.js?v=20261212a';
-import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261215a';
+import { fmtDeadline } from '../portal/quiz-common.js?v=20261221a';
+import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261224c';
 
 export const LEVELS = [['tb', 'Mức độ 1'], ['kha', 'Mức độ 2'], ['gioi', 'Mức độ 3']];
 export const levelName = (lv) => LEVELS.find((l) => l[0] === lv)?.[1] ?? lv;
@@ -70,7 +70,7 @@ async function renderList(view) {
       el('label', { class: 'field bank-search' }, 'Tìm kiếm', search),
       pick('Loại đề', 'kind', KINDS),
       pick('Mức độ', 'level', LEVELS)),
-    el('p', { class: 'muted small', text: 'Bấm tên chương để mở. "Giao bài" chép đề thành bài của lớp — theo dõi kết quả ở tab "Bài tập trực tuyến". Đề về nhà theo bài: mỗi học sinh nhận ngẫu nhiên một đề riêng.' }));
+    el('p', { class: 'muted small', text: 'Bấm tên chương để mở. "Giao bài" chép đề thành bài của lớp — theo dõi kết quả ở tab "Bài tập trực tuyến". Đề về nhà theo bài: mỗi học sinh nhận ngẫu nhiên một đề riêng. Bài đang còn hạn thì không giao lại được.' }));
 
   // ----- Gom nhóm Chương → (luyện tập | về nhà theo bài) -----
   // Đề luyện tập chuyên đề không ghi chương: khớp theo tên chương của đề về nhà cùng khối.
@@ -111,21 +111,43 @@ async function renderList(view) {
   draw();
 }
 
-// Bài đã giao cho các lớp thầy cô dạy (để hiện "Đã giao: 6A").
+// Bài đã giao cho các lớp thầy cô dạy: để hiện "Đã giao: 6A" và khóa nút "Giao bài".
+// out.quiz / out.lesson: tên lớp đã giao (chưa thu hồi). out.open*: lớp đang còn hiệu lực
+// (chưa quá hạn hoặc không đặt hạn) — khóa → hạn nộp; các lớp này không giao lại được.
 async function loadAssigned(classes) {
-  const out = { quiz: new Map(), lesson: new Map() };
+  const out = { quiz: new Map(), lesson: new Map(), openQuiz: new Map(), openLesson: new Map() };
   if (!classes.length) return out;
   const ids = classes.map((c) => c.id);
   const name = new Map(classes.map((c) => [c.id, c.name]));
   const add = (map, k, cls) => { if (!map.has(k)) map.set(k, new Set()); map.get(k).add(name.get(cls)); };
-  const [{ data: qz }, { data: hw }] = await Promise.all([
-    sb.from('quizzes').select('source_quiz_id, class_id').in('class_id', ids).is('homework_id', null)
+  const addOpen = (map, k, r) => {
+    if (r.due_at && new Date(r.due_at) <= new Date()) return;
+    if (!map.has(k)) map.set(k, new Map());
+    map.get(k).set(r.class_id, r.due_at);
+  };
+  const [{ data: qz, error: e1 }, { data: hw, error: e2 }] = await Promise.all([
+    sb.from('quizzes').select('source_quiz_id, class_id, due_at').in('class_id', ids).is('homework_id', null)
       .eq('published', true).not('source_quiz_id', 'is', null),
-    sb.from('homework').select('grade, lesson, class_id').in('class_id', ids).eq('published', true),
+    sb.from('homework').select('grade, lesson, class_id, due_at').in('class_id', ids).eq('published', true),
   ]);
-  for (const r of qz || []) add(out.quiz, r.source_quiz_id, r.class_id);
-  for (const r of hw || []) add(out.lesson, `${r.grade}|${r.lesson}`, r.class_id);
+  for (const r of qz || []) { add(out.quiz, r.source_quiz_id, r.class_id); addOpen(out.openQuiz, r.source_quiz_id, r); }
+  for (const r of hw || []) {
+    const k = `${r.grade}|${r.lesson}`;
+    add(out.lesson, k, r.class_id);
+    addOpen(out.openLesson, k, r);
+  }
+  out.error = e1 || e2 || null;
   return out;
+}
+
+// Nút "Giao bài" mất tác dụng khi mọi lớp cùng khối (không có thì mọi lớp) đang còn bài này.
+function assignButton(grade, open, onclick) {
+  const active = ctx.state.classes.filter((c) => c.active);
+  const same = active.filter((c) => c.grade === grade);
+  const targets = same.length ? same : active;
+  const locked = targets.length > 0 && targets.every((c) => open?.has(c.id));
+  return el('button', { class: 'btn btn-gold btn-sm', text: locked ? 'Đã giao' : 'Giao bài', disabled: locked,
+    title: locked ? 'Bài còn hiệu lực. Chỉ giao lại khi đã hết hạn hoặc đã thu hồi.' : 'Giao bài cho lớp', onclick });
 }
 
 function groupBlock(g, forceOpen, assigned) {
@@ -144,19 +166,22 @@ function groupBlock(g, forceOpen, assigned) {
   const singles = [...g.practice, ...g.review].sort((a, b) => vnSort(a.topic, b.topic) || byLevel(a, b));
   if (singles.length) {
     if (g.lessons.size) det.append(el('h4', { class: 'bank-sub', text: 'Luyện tập chuyên đề' }));
-    det.append(...singles.map((z) => quizRow(z, assigned.quiz.get(z.id))));
+    det.append(...singles.map((z) => quizRow(z, assigned.quiz.get(z.id), assigned.openQuiz.get(z.id))));
   }
   if (g.lessons.size) {
     det.append(el('h4', { class: 'bank-sub', text: 'Về nhà theo bài · mỗi học sinh nhận ngẫu nhiên một đề' }));
     const lessons = [...g.lessons.entries()].sort((a, b) => (a[1][0].lesson_no ?? 9999) - (b[1][0].lesson_no ?? 9999) || vnSort(a[0], b[0]));
-    det.append(...lessons.map(([lesson, vs]) => lessonRow(lesson, vs.sort(byLevel), assigned.lesson.get(`${vs[0].grade}|${lesson}`))));
+    det.append(...lessons.map(([lesson, vs]) => {
+      const k = `${vs[0].grade}|${lesson}`;
+      return lessonRow(lesson, vs.sort(byLevel), assigned.lesson.get(k), assigned.openLesson.get(k));
+    }));
   }
   return det;
 }
 
 const givenBadge = (set) => (set?.size ? el('span', { class: 'badge', text: `Đã giao: ${[...set].sort(vnSort).join(', ')}` }) : null);
 
-function quizRow(z, given) {
+function quizRow(z, given, open) {
   const meta = [`${z.question_count} câu`, z.time_limit_min ? `${z.time_limit_min} phút` : null,
     z.submitted_count ? `${z.submitted_count} lượt luyện` : null].filter(Boolean).join(' · ');
   const canAssign = z.published && z.question_count > 0;
@@ -168,12 +193,12 @@ function quizRow(z, given) {
       z.published ? null : el('span', { class: 'badge warn', text: 'Đang ẩn' }),
       givenBadge(given)),
     el('div', { class: 'acts' },
-      canAssign ? el('button', { class: 'btn btn-gold btn-sm', text: 'Giao bài', onclick: () => assignDialog({ quiz: z }) }) : null,
+      canAssign ? assignButton(z.grade, open, () => assignDialog({ quiz: z }, open)) : null,
       el('button', { class: 'btn btn-outline btn-sm', text: 'Xem / sửa', onclick: () => openQuiz(z) }),
       adminMenu(z)));
 }
 
-function lessonRow(lesson, variants, given) {
+function lessonRow(lesson, variants, given, open) {
   const pub = variants.filter((v) => v.published);
   const nq = variants[0]?.question_count ?? 0;
   const list = el('div', { class: 'variant-grid' }, variants.map((v, i) => el('div', { class: 'variant' },
@@ -186,8 +211,8 @@ function lessonRow(lesson, variants, given) {
       el('span', { class: 'muted small', text: `${pub.length} đề tương đương · ${nq} câu/đề` }),
       givenBadge(given)),
     el('div', { class: 'acts' },
-      pub.length ? el('button', { class: 'btn btn-gold btn-sm', text: 'Giao bài',
-        onclick: () => assignDialog({ lesson, grade: variants[0].grade, count: pub.length, limit: variants[0].time_limit_min }) }) : null),
+      pub.length ? assignButton(variants[0].grade, open,
+        () => assignDialog({ lesson, grade: variants[0].grade, count: pub.length, limit: variants[0].time_limit_min }, open)) : null),
     more);
 }
 
@@ -229,15 +254,18 @@ const toLocalInput = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.g
 const defaultDue = () => { const d = new Date(Date.now() + 7 * 864e5); d.setHours(21, 0, 0, 0); return toLocalInput(d); };
 
 // target: { quiz } — một đề luyện tập; hoặc { lesson, grade, count, limit } — bộ đề về nhà theo bài.
-function assignDialog(target) {
+function assignDialog(target, open = new Map()) {
   const grade = target.quiz?.grade ?? target.grade;
   const active = ctx.state.classes.filter((c) => c.active);
   if (!active.length) { toast('Thầy cô chưa được phân công lớp nào.', 'error'); return; }
   const same = active.filter((c) => c.grade === grade);
   const classes = [...same, ...active.filter((c) => c.grade !== grade)];
-  const preferred = same.find((c) => c.id === ctx.state.classId) ?? same[0] ?? classes[0];
-  const cls = el('select', {}, classes.map((c) => el('option', { value: String(c.id), selected: c === preferred,
-    text: c.grade === grade ? c.name : `${c.name} (khối ${c.grade})` })));
+  const free = classes.filter((c) => !open.has(c.id));
+  if (!free.length) { toast('Các lớp đều đang còn bài này. Chỉ giao lại khi đã hết hạn hoặc đã thu hồi.', 'error'); return; }
+  const preferred = free.find((c) => c.id === ctx.state.classId && c.grade === grade) ?? free[0];
+  const openNote = (c) => (!open.has(c.id) ? '' : open.get(c.id) ? ` — đã giao, hạn ${fmtDeadline(open.get(c.id))}` : ' — đã giao, không hạn');
+  const cls = el('select', {}, classes.map((c) => el('option', { value: String(c.id), selected: c === preferred, disabled: open.has(c.id),
+    text: (c.grade === grade ? c.name : `${c.name} (khối ${c.grade})`) + openNote(c) })));
   const isLesson = !!target.lesson;
   const due = el('input', { type: 'datetime-local', value: defaultDue() });
   const limit = el('input', { type: 'number', min: '1', max: '600', placeholder: 'Không giới hạn',
@@ -261,6 +289,13 @@ function assignDialog(target) {
     const lim = limit.value.trim() === '' ? null : Number(limit.value);
     if (lim != null && !(Number.isInteger(lim) && lim >= 1 && lim <= 600)) { toast('Thời gian làm bài phải từ 1 đến 600 phút.', 'error'); return; }
     btn.disabled = true; btn.textContent = 'Đang giao…';
+    // Kiểm tra lại ngay trước khi giao: trang có thể đã mở lâu, hoặc nơi khác vừa giao.
+    const now = await loadAssigned([c]);
+    const stillOpen = isLesson ? now.openLesson.get(`${grade}|${target.lesson}`) : now.openQuiz.get(target.quiz.id);
+    if (now.error || stillOpen?.has(c.id)) {
+      toast(now.error ? errMsg(now.error) : `Lớp ${c.name} đã được giao bài này và bài còn hiệu lực.`, 'error');
+      dlg.close(); ctx.rerender(); return;
+    }
     const { data, error } = isLesson
       ? await sb.rpc('assign_homework', { p_class: c.id, p_lesson: target.lesson, p_due: dueAt, p_time_limit: lim })
       : await sb.rpc('assign_bank_quiz', { p_class: c.id, p_quiz: target.quiz.id, p_due: dueAt, p_time_limit: lim });

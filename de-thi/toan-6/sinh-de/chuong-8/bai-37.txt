@@ -1,0 +1,323 @@
+@topic Bài 37. Số đo góc
+@file bai-37-so-do-goc
+@slug bai37-so-do-goc
+@hinh bai-37
+@t1 Đọc số đo góc bằng thước đo góc | Đo góc, thước đo góc
+@t2 Phân loại góc nhọn, vuông, tù, bẹt | Các góc đặc biệt
+@t3 So sánh hai góc | So sánh số đo góc
+@t4 Tính số đo góc | Số đo góc, góc vuông, góc bẹt
+@t5 Bài toán thực tế về số đo góc | Vận dụng số đo góc vào thực tế
+
+## tb BADCDACB đọc số đo góc, nhận biết góc nhọn, góc vuông, góc tù, góc bẹt.
+#NB t1 CC,GT
+Q Dùng thước đo góc như hình vẽ. Số đo của góc <xOy> là
+F {prot:[[0,'x'],[60,'y']]}
+* 60°
+- 120°
+- 30°
+- 70°
+V 60-0
+E Tia Ox đi qua vạch 0 của vòng số bên trong nên đọc số đo ở vòng này: tia Oy đi qua vạch 60. Vậy <xOy> có số đo 60°. Phương án @1 sai vì đọc nhầm vòng số.
+#NB t2 TD
+Q Góc vuông có số đo bằng
+* 90°
+- 45°
+- 100°
+- 180°
+V 180/2
+E Góc vuông là góc có số đo bằng 90°. Góc có số đo 180° là góc bẹt.
+#NB t2 TD
+Q Góc có số đo 125° là
+* góc tù
+- góc nhọn
+- góc vuông
+- góc bẹt
+V [125>90&&125<180,125<90,125===90,125===180]
+E Vì $90° < 125° < 180°$ nên góc có số đo 125° là góc tù.
+#NB t2 TD
+Q Trong các số đo sau, số đo nào là số đo của một góc nhọn?
+* 35°
+- 90°
+- 120°
+- 180°
+V [35<90,90<90,120<90,180<90]
+E Góc nhọn có số đo lớn hơn 0° và nhỏ hơn 90°. Chỉ có 35° thoả mãn.
+#TH t3 TD
+Q Sắp xếp các góc sau theo thứ tự số đo từ bé đến lớn: góc tù, góc vuông, góc bẹt, góc nhọn.
+* góc nhọn, góc vuông, góc tù, góc bẹt
+- góc vuông, góc nhọn, góc tù, góc bẹt
+- góc nhọn, góc tù, góc vuông, góc bẹt
+- góc bẹt, góc tù, góc vuông, góc nhọn
+E Góc nhọn nhỏ hơn 90°, góc vuông bằng 90°, góc tù lớn hơn 90° và nhỏ hơn 180°, góc bẹt bằng 180°. Phương án @3 sắp xếp từ lớn đến bé.
+#TH t5 MH,GT
+Q Đồng hồ trong hình chỉ 3 giờ đúng. Góc tạo bởi kim giờ và kim phút là
+F {clk:[3,0]}
+* góc vuông
+- góc nhọn
+- góc tù
+- góc bẹt
+V [3*30===90,3*30<90,3*30>90,3*30===180]
+E Lúc 3 giờ đúng, kim phút chỉ số 12, kim giờ chỉ số 3. Hai kim tạo thành góc 90°, là góc vuông.
+#TH t3 TD
+Q Cho $<A> = 70°$, $<B> = 110°$, $<C> = 70°$. Khẳng định nào sau đây đúng?
+* $<A> = <C>$
+- $<A> > <B>$
+- $<B> < <C>$
+- $<A> = <B>$
+V [70===70,70>110,110<70,70===110]
+E Hai góc có số đo bằng nhau thì bằng nhau: <A> và <C> cùng có số đo 70°. Góc <B> lớn hơn hai góc kia.
+#TH t5 MH
+Q Khi dựng thang dựa vào tường, góc an toàn giữa thang và mặt đất khoảng 75°. Góc đó là
+* góc nhọn
+- góc vuông
+- góc tù
+- góc bẹt
+V [75<90,75===90,75>90,75===180]
+E Vì $75° < 90°$ nên góc giữa thang và mặt đất là góc nhọn.
+#TH t2 GT,TD
+Q Cho hình vẽ, trong đó O thuộc đường thẳng xy, góc <xOz> có kí hiệu góc vuông, tia Ot nằm trong góc <yOz>. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0,'s'],X:[-2.6,0],Y:[2.6,0],Z:[0,2.4],W:[1.6,1.6]},ln:['X Y x,y 0.3 0.3'],ry:['O Z z 0.3','O W t 0.4'],an:['X O Z v']}
++ Góc <xOz> là góc vuông || Trên hình góc <xOz> có kí hiệu góc vuông, số đo bằng 90°.
++ Số đo góc <xOy> bằng 180° || Ox và Oy là hai tia đối nhau nên <xOy> là góc bẹt.
+- Góc <yOt> là góc tù || Góc <yOt> nhỏ hơn góc vuông <yOz> nên là góc nhọn.
++ Góc <xOt> là góc tù || Góc <xOt> lớn hơn góc vuông <xOz> và nhỏ hơn góc bẹt <xOy>.
+V [ang(X,O,Z)===90,ang(X,O,Y)===180,ang(Y,O,W)>90,ang(X,O,W)>90&&ang(X,O,W)<180]
+#TH t1 CC,GT
+Q Dùng thước đo góc như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {prot:[[0,'x'],[50,'y'],[130,'z']]}
++ $<xOy> = 50°$ || Tia Ox đi qua vạch 0, tia Oy đi qua vạch 50 (vòng số bên trong).
++ $<xOz> = 130°$ || Tia Oz đi qua vạch 130 của vòng số bên trong.
+- Góc <xOz> là góc nhọn || Góc <xOz> có số đo 130°, lớn hơn 90° nên là góc tù.
++ $<yOz> = 80°$ || Số đo góc <yOz> bằng hiệu hai số đo trên thước: $130° - 50° = 80°$.
+V [50-0===50,130-0===130,130<90,130-50===80]
+#TH t1 CC,GT
+Q Dùng thước đo góc như hình vẽ. Góc <mOn> có số đo bao nhiêu độ?
+F {prot:[[180,'m'],[140,'n']]}
+A 40
+V 180-140
+E Tia $Om$ đi qua vạch 0 của vòng số bên ngoài nên đọc số đo ở vòng này: tia $On$ đi qua vạch 40. Vậy góc <mOn> có số đo 40°.
+#TH t2 TD
+Q Trong các góc có số đo 15°; 90°; 89°; 91°; 135°; 180°; 45° có bao nhiêu góc nhọn?
+A 3
+V [15,90,89,91,135,180,45].filter(x=>x<90).length
+E Các góc nhọn (nhỏ hơn 90°) là 15°; 89°; 45°. Vậy có 3 góc nhọn.
+#TH t5 MH
+Q Lúc 4 giờ đúng, góc tạo bởi kim giờ và kim phút có số đo bao nhiêu độ?
+F {clk:[4,0]}
+A 120
+V 4*30
+E Từ số 12 đến số 6 là góc bẹt 180°, gồm 6 khoảng bằng nhau nên mỗi khoảng giữa hai số liên tiếp ứng với góc $180° : 6 = 30°$. Lúc 4 giờ, hai kim cách nhau 4 khoảng nên góc giữa chúng là $4 · 30° = 120°$.
+#VD t4 TD
+Q Cho góc bẹt <xOy>, tia Oz sao cho $<xOz> = 65°$ như hình vẽ. Góc <zOy> có số đo bao nhiêu độ?
+F {p:{O:[0,0,'s'],X:[-2.8,0],Y:[2.8,0],Z:[-1.1,2.36]},ln:['X Y x,y 0.3 0.3'],ry:['O Z z 0.2'],an:['X O Z 65°']}
+A 115
+V 180-65
+E Tia Oz chia góc bẹt <xOy> thành hai góc <xOz> và <zOy>. Vậy $<zOy> = 180° - 65° = 115°$.
+
+## kha CBADACDB đo góc, phân loại và so sánh góc, tính số đo góc, góc giữa hai kim đồng hồ.
+#TH t1 CC,GT
+Q Dùng thước đo góc như hình vẽ. Số đo của góc <aOb> là
+F {prot:[[35,'a'],[155,'b']]}
+* 120°
+- 155°
+- 190°
+- 35°
+V 155-35
+E Đọc theo vòng số bên trong, tia $Oa$ đi qua vạch 35, tia $Ob$ đi qua vạch 155. Vậy $<aOb> = 155° - 35° = 120°$. Phương án @1 quên rằng tia $Oa$ không đi qua vạch 0.
+#TH t2 TD
+Q Trong các góc có số đo 90°; 100°; 179°; 180°; 45°; 120° có bao nhiêu góc tù?
+* 3
+- 4
+- 2
+- 5
+V [90,100,179,180,45,120].filter(x=>x>90&&x<180).length
+E Góc tù có số đo lớn hơn 90° và nhỏ hơn 180°. Các góc tù là 100°; 179°; 120°. Phương án @1 tính nhầm cả góc bẹt 180°.
+#TH t5 MH
+Q Lúc 2 giờ đúng, góc tạo bởi kim giờ và kim phút có số đo là
+* 60°
+- 20°
+- 30°
+- 120°
+V 2*30
+E Hai số liên tiếp trên mặt đồng hồ ứng với góc 30°. Lúc 2 giờ đúng, hai kim cách nhau 2 khoảng nên góc giữa chúng là $2 · 30° = 60°$.
+#VD t4 TD,GQ
+Q Cho hình vuông MNPQ và số đo các góc ghi như trên hình. Số đo của góc <AMC> là
+F {p:{M:[0,0,'sw'],N:[0,3.4,'nw'],P:[3.4,3.4,'ne'],Q:[3.4,0,'se'],A:[1.1047,3.4,'n'],C:[3.4,2.1246,'e']},sg:['M N','N P','P Q','Q M','M A','M C'],an:['N M A 18° 1.75','Q M C 32° 0.7']}
+* 40°
+- 50°
+- 58°
+- 72°
+V 90-18-32
+E Góc <NMQ> của hình vuông là góc vuông, được chia thành ba góc <NMA>, <AMC>, <CMQ>. Vậy $<AMC> = 90° - 18° - 32° = 40°$.
+#VD t4 TD
+Q Cho tam giác đều ABC có $<ABC> = 60°$. Điểm D nằm trong góc <ABC> sao cho $<DBC> = 25°$. Số đo của góc <ABD> là
+F {p:{A:[2,3.464,'n'],B:[0,0,'sw'],C:[4,0,'se'],D:[2,0.9326,'e']},sg:['A B','B C','C A','B D'],an:['C B D 25° 0.8']}
+* 35°
+- 85°
+- 25°
+- 45°
+V 60-25
+E Tia BD chia góc <ABC> thành hai góc <ABD> và <DBC>. Vậy $<ABD> = 60° - 25° = 35°$. Phương án @1 sai vì cộng hai số đo.
+#TH t2 TD
+Q Số đo của góc <A> bằng $\frac{2}{3}$ số đo của góc bẹt. Khẳng định nào sau đây đúng?
+* <A> là góc tù, có số đo 120°
+- <A> là góc nhọn, có số đo 60°
+- <A> là góc vuông, có số đo 90°
+- <A> là góc tù, có số đo 150°
+V [Math.round(180*2/3)===120,Math.round(180*2/3)===60,Math.round(180*2/3)===90,Math.round(180*2/3)===150]
+E Góc bẹt có số đo 180° nên $<A> = \frac{2}{3} · 180° = 120°$. Vì $90° < 120° < 180°$ nên <A> là góc tù.
+#TH t2 TD
+Q Khẳng định nào sau đây SAI?
+* Góc lớn hơn góc vuông là góc tù
+- Góc nhỏ hơn góc vuông là góc nhọn
+- Góc tù nhỏ hơn góc bẹt
+- Góc nhọn nhỏ hơn góc tù
+E Góc lớn hơn góc vuông có thể là góc bẹt (180°) chứ không chỉ là góc tù. Góc tù phải lớn hơn góc vuông và nhỏ hơn góc bẹt.
+#TH t5 MH
+Q Một nửa chiếc bánh pizza hình tròn có góc ở tâm là góc bẹt, được cắt thành 4 miếng có góc ở tâm bằng nhau. Góc ở tâm của mỗi miếng bánh là
+* 45°
+- 40°
+- 30°
+- 60°
+V 180/4
+E Góc bẹt 180° được chia thành 4 góc bằng nhau nên mỗi góc có số đo $180° : 4 = 45°$.
+#VD t5 MH,TD
+Q Xét góc tạo bởi kim giờ và kim phút của đồng hồ ở các thời điểm giờ đúng. Xét tính đúng sai của các khẳng định sau:
++ Lúc 1 giờ, hai kim tạo thành góc nhọn || Góc giữa hai kim là 30°, nhỏ hơn 90°.
++ Lúc 9 giờ, hai kim tạo thành góc vuông || Kim giờ chỉ số 9, kim phút chỉ số 12, cách nhau 3 khoảng nên góc là $3 · 30° = 90°$.
++ Lúc 5 giờ, góc giữa hai kim có số đo 150° || Hai kim cách nhau 5 khoảng nên góc là $5 · 30° = 150°$.
+- Lúc 8 giờ, góc giữa hai kim có số đo 240° || Số đo góc không vượt quá 180°. Hai kim cách nhau 4 khoảng (từ số 8 đến số 12) nên góc là $4 · 30° = 120°$.
+V [30<90,(12-9)*30===90,5*30===150,(12-8)*30===240]
+#VD t4 TD,GQ
+Q Cho góc bẹt <xOy>. Trên cùng một phía của đường thẳng xy vẽ hai tia Oz, Ot sao cho $<xOz> = 50°$, $<zOt> = 70°$ và tia Ot nằm trong góc <zOy> như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0,'s'],X:[-2.8,0],Y:[2.8,0],Z:[-1.6712,1.9917],W:[1.3,2.2517]},ln:['X Y x,y 0.3 0.3'],ry:['O Z z 0.2','O W t 0.2'],an:['X O Z 50°','Z O W 70° 0.45']}
++ $<zOy> = 130°$ || $<zOy> = 180° - 50° = 130°$.
+- Góc <zOy> là góc nhọn || $<zOy> = 130° > 90°$ nên là góc tù.
++ $<tOy> = 60°$ || Góc bẹt gồm ba góc <xOz>, <zOt>, <tOy> nên $<tOy> = 180° - 50° - 70° = 60°$.
++ $<xOt> = 120°$ || $<xOt> = <xOz> + <zOt> = 50° + 70° = 120°$.
+V [180-50===130,180-50<90,180-50-70===60,50+70===120&&Math.abs(ang(X,O,W)-120)<0.1]
+#VD t4 TD
+Q Cho $<xOy> = 140°$. Vẽ tia Om nằm trong góc <xOy> sao cho $<xOm> = 55°$. Góc <mOy> có số đo bao nhiêu độ?
+A 85
+V 140-55
+E Tia Om chia góc <xOy> thành hai góc <xOm> và <mOy> nên $<mOy> = 140° - 55° = 85°$.
+#TH t5 MH
+Q Lúc 7 giờ đúng, góc tạo bởi kim giờ và kim phút có số đo bao nhiêu độ?
+F {clk:[7,0]}
+A 150
+V (12-7)*30
+E Từ số 7 đến số 12 có 5 khoảng, mỗi khoảng ứng với góc 30°. Góc giữa hai kim là $5 · 30° = 150°$. (Không lấy $7 · 30° = 210°$ vì số đo góc không vượt quá 180°.)
+#VD t4 GQ
+Q Một góc bẹt được chia thành ba góc. Góc thứ hai lớn hơn góc thứ nhất 20°, góc thứ ba lớn hơn góc thứ hai 20°. Góc thứ nhất có số đo bao nhiêu độ?
+A 40
+V (180-20-40)/3
+E Góc thứ ba lớn hơn góc thứ nhất $20° + 20° = 40°$. Ba lần góc thứ nhất là $180° - 20° - 40° = 120°$. Vậy góc thứ nhất có số đo $120° : 3 = 40°$.
+#VD t5 MH,GQ
+Q Một tia sáng SI chiếu tới gương phẳng xy tại điểm I rồi phản xạ theo tia IR như hình vẽ. Biết $\widehat{xIS} = \widehat{yIR} = 35°$. Góc <SIR> có số đo bao nhiêu độ?
+F {p:{I:[0,0,'s'],X:[-3,0],Y:[3,0],S:[-2.6,1.8205,'n'],R:[2.6,1.8205,'n']},ln:['X Y x,y 0.3 0.3'],sg:['I S','I R'],an:['X I S 35° 0.8','Y I R 35° 0.8']}
+A 110
+V 180-35*2
+E Góc bẹt <xIy> được chia thành ba góc: $\widehat{xIS}$, <SIR>, $\widehat{RIy}$. Vậy $<SIR> = 180° - 35° - 35° = 110°$.
+
+## gioi DCBAABCD tính số đo góc nhiều bước, đếm góc theo loại và bài toán kim đồng hồ.
+#VD t4 GQ
+Q Cho $<xOy> = 150°$. Vẽ tia OM nằm trong góc <xOy> sao cho $<xOM> = 2 · <MOy>$. Số đo của góc <MOy> là
+* 50°
+- 75°
+- 100°
+- 60°
+V 150/3
+E $<xOy> = <xOM> + <MOy> = 3 · <MOy>$ nên $<MOy> = 150° : 3 = 50°$. Phương án @2 là số đo góc <xOM>.
+#VDC t5 MH,GQ
+Q Đồng hồ trong hình chỉ 3 giờ 30 phút. Góc tạo bởi kim giờ và kim phút có số đo là
+F {clk:[3,30]}
+* 75°
+- 90°
+- 60°
+- 105°
+V 180-(90+15)
+E Lúc 3 giờ 30 phút, kim phút chỉ số 6, kim giờ ở chính giữa số 3 và số 4. Từ kim giờ đến số 4 là 15°, từ số 4 đến số 6 là $2 · 30° = 60°$. Vậy góc giữa hai kim là $15° + 60° = 75°$. Phương án @1 sai vì coi kim giờ vẫn chỉ đúng số 3.
+#VDC t4 TD,GT
+Q Cho góc vuông <xOy>. Vẽ 5 tia gốc O chia góc <xOy> thành 6 góc bằng nhau. Trong hình có bao nhiêu góc đỉnh O có số đo 45°?
+* 4
+- 3
+- 5
+- 6
+V (()=>{let n=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)if((j-i)*15===45)n++;return n})()
+E Mỗi góc nhỏ có số đo $90° : 6 = 15°$. Góc 45° gồm 3 góc nhỏ liên tiếp. Đánh số các góc nhỏ từ 1 đến 6, ta có các nhóm 1–2–3; 2–3–4; 3–4–5; 4–5–6. Vậy có 4 góc.
+#VDC t2 GT,TD
+Q Trong hình vẽ, năm tia $Oa, Ob, Oc, Od, Oe$ chia góc bẹt <xOy> thành sáu góc bằng nhau. Có bao nhiêu góc tù đỉnh O?
+F {p:{O:[0,0,'s'],X:[-2.8,0],Y:[2.8,0],A:[-2.4249,1.4],B:[-1.4,2.4249],C:[0,2.8],D:[1.4,2.4249],E:[2.4249,1.4]},ln:['X Y x,y 0.3 0.3'],ry:['O A a 0.1','O B b 0.1','O C c 0.1','O D d 0.1','O E e 0.1']}
+* 5
+- 4
+- 6
+- 2
+V (()=>{let n=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++){const g=(j-i)*30;if(g>90&&g<180)n++}return n})()
+E Mỗi góc nhỏ có số đo $180° : 6 = 30°$. Góc tù gồm 4 hoặc 5 góc nhỏ liên tiếp. Góc 120° (4 góc nhỏ): <xOd>, <aOe>, <bOy>; góc 150° (5 góc nhỏ): <xOe>, <aOy>. Vậy có 5 góc tù.
+#VD t2 GQ
+Q Tổng số đo của hai góc <A> và <B> bằng 150°, biết số đo góc <A> gấp 4 lần số đo góc <B>. Khẳng định nào sau đây đúng?
+* <A> là góc tù, <B> là góc nhọn
+- <A> và <B> đều là góc nhọn
+- <A> là góc vuông, <B> là góc nhọn
+- <A> và <B> đều là góc tù
+V [150/5*4>90&&150/5<90,150/5*4<90,150/5*4===90,150/5>90]
+E $<B> = 150° : (4 + 1) = 30°$, $<A> = 4 · 30° = 120°$. Vậy <A> là góc tù, <B> là góc nhọn.
+#VDC t4 GQ,GT
+Q Cho góc bẹt <xOy>. Trên cùng một phía của đường thẳng xy vẽ hai tia Oz, Ot sao cho $<xOz> = 130°$, $<yOt> = 110°$ như hình vẽ. Số đo của góc <zOt> là
+F {p:{O:[0,0,'s'],X:[-2.8,0],Y:[2.8,0],Z:[1.7998,2.1449],W:[-0.9577,2.6311]},ln:['X Y x,y 0.3 0.3'],ry:['O Z z 0.1','O W t 0.1'],an:['X O Z - 0.55','Y O W - 0.8']}
+* 60°
+- 20°
+- 120°
+- 70°
+V 130+110-180
+E $<xOt> = 180° - <yOt> = 180° - 110° = 70°$. Tia Ot nằm trong góc <xOz> nên $<zOt> = <xOz> - <xOt> = 130° - 70° = 60°$.
+#VD t5 MH,GQ
+Q Cứ 5 phút, kim phút của đồng hồ quay được một góc 30°. Từ 8 giờ đến 8 giờ 20 phút, kim phút quay được một góc có số đo là
+* 120°
+- 100°
+- 20°
+- 60°
+V 20/5*30
+E 20 phút gấp $20 : 5 = 4$ lần 5 phút nên kim phút quay được $4 · 30° = 120°$.
+#VD t2 TD
+Q Cho góc nhọn <xOy>. Gọi Oz là tia đối của tia Ox. Góc <yOz> là
+* góc tù
+- góc nhọn
+- góc vuông
+- góc bẹt
+E Góc <xOz> là góc bẹt, được tia Oy chia thành hai góc <xOy> và <yOz>. Do đó $<yOz> = 180° - <xOy>$. Vì $0° < <xOy> < 90°$ nên $90° < <yOz> < 180°$, tức là góc tù.
+#VDC t5 MH,GQ
+Q Lúc 1 giờ 30 phút chiều, bạn Minh nhìn đồng hồ treo tường như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {clk:[1,30]}
++ Kim phút chỉ đúng số 6 || 30 phút ứng với số 6 trên mặt đồng hồ.
+- Kim giờ chỉ đúng số 1 || Kim giờ ở chính giữa số 1 và số 2.
++ Góc tạo bởi kim giờ và kim phút có số đo 135° || Từ kim giờ đến số 2 là 15°, từ số 2 đến số 6 là $4 · 30° = 120°$. Tổng là 135°.
++ Đến 2 giờ đúng, góc giữa hai kim nhỏ hơn góc lúc 1 giờ 30 phút là 75° || Lúc 2 giờ đúng góc giữa hai kim là 60°; $135° - 60° = 75°$.
+V [30/5===6,1.5===1,180-45===135,(180-45)-60===75]
+#VDC t4 GQ,TD
+Q Cho góc bẹt <AOB> và tia OC sao cho $<AOC> = 2 · <COB>$. Vẽ tia OD nằm trong góc <AOC> sao cho $<COD> = 90°$. Xét tính đúng sai của các khẳng định sau:
++ $<COB> = 60°$ || $<AOC> + <COB> = 180°$ nên $3 · <COB> = 180°$, $<COB> = 60°$.
++ Góc <AOC> là góc tù || $<AOC> = 2 · 60° = 120°$.
++ $<AOD> = 30°$ || $<AOD> = <AOC> - <COD> = 120° - 90° = 30°$.
+- $<BOD> = 120°$ || $<BOD> = 180° - <AOD> = 180° - 30° = 150°$.
+V [180/3===60,180/3*2>90,180/3*2-90===30,180-30===120]
+#VDC t5 MH,GQ
+Q Lúc 4 giờ 20 phút, góc tạo bởi kim giờ và kim phút có số đo bao nhiêu độ? (Biết trong 1 giờ, kim giờ quay được 30°.)
+A 10
+V Math.abs(4*30+20/60*30-20*6)
+E Lúc 4 giờ 20 phút, kim phút chỉ đúng số 4. Sau 20 phút (bằng $\frac{1}{3}$ giờ), kim giờ đi quá số 4 một góc $30° · \frac{1}{3} = 10°$. Vậy góc giữa hai kim là 10°.
+#VDC t2 GQ,TD
+Q Cho $<xOy> = 120°$. Vẽ 7 tia gốc O chia góc <xOy> thành 8 góc bằng nhau. Trong hình có bao nhiêu góc vuông đỉnh O?
+A 3
+V (()=>{let n=0;for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)if((j-i)*15===90)n++;return n})()
+E Mỗi góc nhỏ có số đo $120° : 8 = 15°$. Góc vuông gồm $90 : 15 = 6$ góc nhỏ liên tiếp. Trong 8 góc nhỏ có các nhóm: từ 1 đến 6, từ 2 đến 7, từ 3 đến 8. Vậy có 3 góc vuông.
+#VDC t4 GQ
+Q Một góc bẹt được chia thành ba góc. Góc thứ hai bằng 1,5 lần góc thứ nhất, góc thứ ba gấp đôi góc thứ nhất. Góc lớn nhất trong ba góc đó có số đo bao nhiêu độ?
+A 80
+V 180/(1+1.5+2)*2
+E Ba góc gấp góc thứ nhất $1 + 1,5 + 2 = 4,5$ lần nên góc thứ nhất có số đo $180° : 4,5 = 40°$. Góc lớn nhất là góc thứ ba, có số đo $2 · 40° = 80°$.
+#VDC t5 MH,TD
+Q Xét các thời điểm 1 giờ, 2 giờ, 3 giờ, ..., 12 giờ (giờ đúng). Có bao nhiêu thời điểm mà góc tạo bởi kim giờ và kim phút là góc tù?
+A 4
+V [1,2,3,4,5,6,7,8,9,10,11,12].filter(h=>{const g=Math.min(h*30,360-h*30);return g>90&&g<180}).length
+E Góc giữa hai kim là 120° lúc 4 giờ và 8 giờ; 150° lúc 5 giờ và 7 giờ. Vậy có 4 thời điểm góc giữa hai kim là góc tù.

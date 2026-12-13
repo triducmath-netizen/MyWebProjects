@@ -9,6 +9,8 @@
 //   hienLuc: (không bắt buộc) giờ bắt đầu hiện tin, dạng '2026-12-09T11:00:00+07:00' — trước giờ đó tin tự ẩn
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: Chinh phục câu chặn 10 — Câu 8, 9, 10', hienLuc: '2026-12-11T11:00:00+07:00', moTa: 'Bát giác đều quay 90°, tô màu bảng 2 × 4 dùng đủ 4 màu và bảng đèn trang trí 2 × 5 — kèm cái bẫy hay gặp. Video lên dần 11–12/12.', ngay: '11/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
+  { tieuDe: 'Video mới: Chinh phục câu chặn 10 — Câu 11: ghế khách mời', moTa: 'Chọn 3 ghế trong hàng 25 ghế: đếm biến cố đối, dán khối ghế, nhớ trừ phần giao.', ngay: '09/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: 4 bài Toán nâng cao 10 · 11 · 12 — tổ hợp và xác suất', hienLuc: '2026-12-09T11:00:00+07:00', moTa: 'Robot trên mặt phẳng tọa độ, cầu thang 19 bậc và bài xếp bóng vào túi (2 cách giải) — kèm bẫy hay gặp và bài tập tương tự. Video lên dần 09–10/12.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí tô màu', moTa: 'Ghép 5 thẻ vào hình chữ thập: tô ô kề nhiều nhất trước, kèm cái bẫy hai ô đối diện có thể cùng số.', ngay: '08/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Câu chặn 10 — Nguyên lí vết dầu loang', moTa: 'Đi từ A đến C trên lưới 10 × 8, đổi hướng đúng 4 lần — cắt đường thành 5 đoạn là đếm gọn, kèm cái bẫy quên trường hợp đi lên trước.', ngay: '07/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },

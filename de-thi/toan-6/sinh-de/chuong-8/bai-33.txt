@@ -1,0 +1,324 @@
+@topic Bài 33. Điểm nằm giữa hai điểm. Tia
+@file bai-33-diem-nam-giua-hai-diem-tia
+@slug bai33-diem-nam-giua-hai-diem-tia
+@hinh bai-33
+@t1 Nhận biết điểm nằm giữa hai điểm | Điểm nằm giữa hai điểm
+@t2 Nhận biết hai điểm nằm cùng phía, khác phía | Vị trí cùng phía, khác phía đối với một điểm
+@t3 Nhận biết, gọi tên tia | Khái niệm tia, gốc của tia
+@t4 Nhận biết hai tia đối nhau | Hai tia đối nhau
+@t5 Đếm số tia | Tia, cách đếm tia trên đường thẳng
+@t6 Bài toán thực tế về thứ tự các điểm thẳng hàng | Vận dụng điểm nằm giữa hai điểm
+
+## tb BDACCABD điểm nằm giữa hai điểm, hai điểm cùng phía, khác phía, tia và hai tia đối nhau.
+#NB t1 GT
+Q Quan sát hình vẽ. Khẳng định nào sau đây đúng?
+F {p:{P:[0,0,'n'],Q:[1.5,0.5,'n'],R:[3.9,1.3,'n']},ln:['P R d 0.9 1.1']}
+* Điểm Q nằm giữa hai điểm P và R
+- Điểm P nằm giữa hai điểm Q và R
+- Điểm R nằm giữa hai điểm P và Q
+- Không có điểm nào nằm giữa hai điểm còn lại
+V [btw(Q,P,R),btw(P,Q,R),btw(R,P,Q),!btw(Q,P,R)]
+E Ba điểm P, Q, R cùng thuộc đường thẳng $d$ và theo thứ tự P, Q, R nên Q nằm giữa P và R.
+#NB t2 GT
+Q Cho ba điểm A, B, C cùng thuộc đường thẳng $d$ như hình vẽ. Khẳng định nào sau đây đúng?
+F {p:{A:[0,0,'n'],B:[2.4,0,'n'],C:[3.8,0,'n']},ln:['A C d 0.9 1.2']}
+* Hai điểm A và B nằm cùng phía đối với điểm C
+- Hai điểm A và C nằm cùng phía đối với điểm B
+- Hai điểm B và C nằm khác phía đối với điểm A
+- Điểm C nằm giữa hai điểm A và B
+V [!btw(C,A,B),!btw(B,A,C),btw(A,B,C),btw(C,A,B)]
+E Trên hình, B nằm giữa A và C. Do đó A và B nằm cùng phía đối với C; A và C nằm khác phía đối với B; B và C nằm cùng phía đối với A.
+#NB t3 TD
+Q Gốc của tia Ox là
+* điểm O
+- điểm $x$
+- cả O và $x$
+- một điểm bất kì trên tia Ox
+E Khi viết tên tia, gốc được viết trước. Tia Ox có gốc là điểm O; chữ $x$ chỉ để đánh dấu phía của tia.
+#NB t4 GT
+Q Cho hình vẽ. Tia đối của tia Ox là
+F {p:{O:[0,0,'s'],X:[-2,0],Y:[2,0]},ln:['X Y x,y 0.3 0.3']}
+* tia Oy
+- tia $yO$
+- tia $xO$
+- tia $xy$
+E Điểm O nằm trên đường thẳng xy chia đường thẳng thành hai tia đối nhau là Ox và Oy. Vậy tia đối của tia Ox là tia Oy.
+#TH t3 GT
+Q Cho điểm B thuộc tia Am như hình vẽ (B khác A). Tia Am còn được gọi là
+F {p:{A:[0,0,'s'],B:[2,0.5,'s'],M:[4,1]},ry:['A M m 0.3']}
+* tia AB
+- tia BA
+- tia $mA$
+- tia Bm
+E Tia Am có gốc A và đi qua điểm B nên còn được gọi là tia AB. Tia BA và tia Bm có gốc là B nên khác tia Am.
+#TH t5 GT,TD
+Q Trên đường thẳng xy lấy hai điểm A và B như hình vẽ. Có tất cả bao nhiêu tia gốc A hoặc gốc B nằm trên đường thẳng xy?
+F {p:{A:[0,0,'n'],B:[2.2,0,'n']},ln:['A B x,y 1.6 1.6']}
+* 4
+- 2
+- 3
+- 6
+V 2*2
+E Mỗi điểm trên đường thẳng là gốc chung của hai tia đối nhau. Với hai điểm A, B có $2 · 2 = 4$ tia: Ax, Ay, Bx, By.
+#TH t4 TD
+Q Hai tia đối nhau là hai tia
+* chung gốc và tạo thành một đường thẳng
+- chung gốc
+- cùng nằm trên một đường thẳng
+- không có điểm chung
+E Điểm O trên đường thẳng xy chia đường thẳng thành hai tia đối nhau Ox, Oy: chúng chung gốc O và tạo thành đường thẳng xy. Nếu chỉ chung gốc (phương án @1) hoặc chỉ cùng nằm trên một đường thẳng (phương án @2) thì chưa đủ.
+#TH t6 MH
+Q Khi xảy ra nhật thực, Mặt Trời, Mặt Trăng, Trái Đất gần như thẳng hàng và Mặt Trăng che ánh sáng từ Mặt Trời chiếu xuống Trái Đất. Khi đó
+* Mặt Trăng nằm giữa Mặt Trời và Trái Đất
+- Trái Đất nằm giữa Mặt Trời và Mặt Trăng
+- Mặt Trời nằm giữa Trái Đất và Mặt Trăng
+- Mặt Trời và Trái Đất nằm cùng phía đối với Mặt Trăng
+E Mặt Trăng che được ánh sáng Mặt Trời chiếu xuống Trái Đất nên Mặt Trăng ở giữa Mặt Trời và Trái Đất. Phương án @1 là trường hợp nguyệt thực.
+#TH t1 GT,TD
+Q Quan sát hình vẽ và xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'n'],B:[1.6,0,'n'],C:[4,0,'n']},ln:['A C x,y 1.2 1.2']}
++ Điểm B nằm giữa hai điểm A và C || Ba điểm nằm trên đường thẳng xy theo thứ tự A, B, C.
++ Hai tia BA và BC là hai tia đối nhau || Hai tia chung gốc B và tạo thành đường thẳng xy.
+- Hai tia AB và CB là hai tia đối nhau || Hai tia này có gốc khác nhau (A và C) nên không đối nhau.
++ Điểm C thuộc tia AB || Tia AB có gốc A, đi qua B và kéo dài mãi về phía B nên đi qua C.
+V [btw(B,A,C),opp(B,A,C),d(A,C)===0,ray(C,A,B)]
+#TH t4 GT,TD
+Q Trên đường thẳng xy lấy các điểm M, O, N; điểm K không thuộc xy như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{M:[-2,0,'s'],O:[0,0,'s'],N:[1.8,0,'s'],K:[1.2,1.4,'nw']},ln:['M N x,y 1.2 1.2'],ry:['O K - 0.6']}
++ Hai tia Ox và Oy là hai tia đối nhau || Điểm O chia đường thẳng xy thành hai tia đối nhau Ox và Oy.
+- Điểm M thuộc tia Oy || Điểm M thuộc tia Ox.
++ Hai điểm M và N nằm khác phía đối với điểm O || Điểm O nằm giữa M và N.
+- Hai tia OK và ON là hai tia đối nhau || Hai tia này chung gốc O nhưng không tạo thành một đường thẳng.
+V [opp(O,M,N),ray(M,O,N),btw(O,M,N),opp(O,K,N)]
+#NB t1 GT
+Q Trong hình vẽ, có bao nhiêu điểm được đặt tên nằm giữa hai điểm A và E?
+F {p:{A:[0,0,'n'],B:[1,0,'n'],C:[2.6,0,'n'],D:[3.5,0,'n'],E:[4.6,0,'n']},ln:['A E d 0.8 1']}
+A 3
+V [A,B,C,D,E].filter(x=>btw(x,A,E)).length
+E Các điểm nằm giữa A và E là B, C, D. Vậy có 3 điểm.
+#TH t5 TD
+Q Trên đường thẳng xy lấy ba điểm phân biệt A, B, C. Có tất cả bao nhiêu tia gốc A, gốc B hoặc gốc C nằm trên đường thẳng xy?
+A 6
+V 3*2
+E Mỗi điểm là gốc của hai tia đối nhau nằm trên đường thẳng xy. Với 3 điểm có $3 · 2 = 6$ tia.
+#TH t4 GT
+Q Hai đường thẳng $ab$ và $cd$ cắt nhau tại O như hình vẽ. Trong các tia $Oa, Ob, Oc, Od$ có bao nhiêu cặp tia đối nhau?
+F {p:{O:[0,0,'s'],X:[2.4,1],Y:[-2.4,-1],Z:[-2,1.2],W:[2,-1.2]},ln:['Y X a,b 0.1 0.1','Z W c,d 0.1 0.1']}
+A 2
+V [[X,Y],[X,Z],[X,W],[Y,Z],[Y,W],[Z,W]].filter(([u,v])=>opp(O,u,v)).length
+E Có 2 cặp tia đối nhau: $Oa$ và $Ob$ (cùng nằm trên đường thẳng $ab$); $Oc$ và $Od$ (cùng nằm trên đường thẳng $cd$).
+#VD t3 GT,TD
+Q Trong hình vẽ, ngoài điểm A, có bao nhiêu điểm được đặt tên thuộc tia AB?
+F {p:{C:[0,0,'n'],A:[1.2,0,'n'],B:[2.2,0,'n'],D:[3.6,0,'n'],E:[4.6,0,'n']},ln:['C E x,y 0.9 0.9']}
+A 3
+V [B,C,D,E].filter(x=>ray(x,A,B)).length
+E Tia AB có gốc A và chạy về phía B, đi qua các điểm B, D, E. Điểm C nằm ở phía bên kia của A nên không thuộc tia AB. Vậy có 3 điểm.
+
+## kha CADBDBCA điểm nằm giữa hai điểm, tia, hai tia đối nhau, đếm tia và bài toán thực tế.
+#TH t2 GT
+Q Cho bốn điểm A, C, B, D cùng thuộc đường thẳng xy như hình vẽ. Khẳng định nào sau đây SAI?
+F {p:{A:[0,0,'n'],C:[1.2,0,'n'],B:[2.8,0,'n'],D:[4.2,0,'n']},ln:['A D x,y 1 1']}
+* Hai điểm A và D nằm cùng phía đối với điểm B
+- Điểm C nằm giữa hai điểm A và B
+- Hai điểm C và B nằm cùng phía đối với điểm D
+- Hai điểm A và B nằm khác phía đối với điểm C
+V [btw(B,A,D),!btw(C,A,B),btw(D,C,B),!btw(C,A,B)]
+E Điểm B nằm giữa A và D nên A và D nằm khác phía đối với B. Khẳng định "cùng phía" là sai; các khẳng định còn lại đều đúng.
+#TH t4 TD
+Q Nếu điểm O nằm giữa hai điểm M và N thì
+* hai tia OM và ON đối nhau
+- hai tia MO và NO đối nhau
+- hai tia OM và NM đối nhau
+- hai điểm M và O nằm khác phía đối với N
+E O nằm giữa M và N nên hai tia OM, ON chung gốc O và tạo thành đường thẳng MN, do đó đối nhau. Ở phương án @1 và @2 hai tia khác gốc; ở phương án @3, M và O nằm cùng phía đối với N.
+#TH t4 TD
+Q Cho hai điểm phân biệt A, B. Điểm M thuộc tia đối của tia AB và M khác A. Khẳng định nào sau đây đúng?
+P {M:[-2,0],A:[0,0],B:[3,0]}
+* Điểm A nằm giữa hai điểm M và B
+- Điểm M nằm giữa hai điểm A và B
+- Điểm B nằm giữa hai điểm A và M
+- Điểm M thuộc tia AB
+V [btw(A,M,B),btw(M,A,B),btw(B,A,M),ray(M,A,B)]
+E Hai tia AM và AB đối nhau nên A nằm giữa M và B.
+#TH t5 TD
+Q Trên đường thẳng xy lấy bốn điểm phân biệt. Có tất cả bao nhiêu tia nằm trên xy và có gốc là một trong bốn điểm đó?
+* 8
+- 4
+- 10
+- 12
+V 4*2
+E Mỗi điểm là gốc của 2 tia trên đường thẳng xy. Với 4 điểm có $4 · 2 = 8$ tia.
+#TH t3 TD
+Q Cho ba điểm A, B, C thẳng hàng theo thứ tự đó. Tia CB còn có tên gọi khác là
+P {A:[0,0],B:[2,0],C:[5,0]}
+* tia CA
+- tia BC
+- tia AC
+- tia BA
+V [ray(A,C,B),d(B,C)===0,d(A,C)===0,d(B,C)===0]
+E Tia CB có gốc C và đi qua B, A. Vậy tia CB còn gọi là tia CA. Ba tia còn lại có gốc khác C.
+#TH t1 GT
+Q Cho hình bình hành ABCD có hai đường chéo cắt nhau tại O như hình vẽ. Điểm O nằm giữa hai điểm nào sau đây?
+F {p:{A:[1.2,2.2,'nw'],B:[0,0,'sw'],C:[4,0,'se'],D:[5.2,2.2,'ne'],O:[2.6,1.1,'n']},sg:['A B','B C','C D','D A','A C','B D']}
+* A và C
+- A và B
+- B và C
+- C và D
+V [btw(O,A,C),btw(O,A,B),btw(O,B,C),btw(O,C,D)]
+E Điểm O thuộc đường chéo AC và nằm giữa A và C. (O cũng nằm giữa B và D.) Điểm O không thuộc các cạnh của hình bình hành.
+#VD t4 TD
+Q Cho điểm C nằm trên tia Ax, điểm B nằm trên tia $Cx$; ba điểm A, B, C phân biệt. Khẳng định nào sau đây SAI?
+P {A:[0,0],C:[2,0],B:[5,0]}
+* Hai tia CB và BC là hai tia đối nhau
+- Hai tia CA và $Cx$ là hai tia đối nhau
+- Điểm A nằm trên tia BC
+- Điểm C vừa nằm trên tia AB vừa nằm trên tia BA
+V [d(B,C)>0,!opp(C,A,B),!ray(A,B,C),!(ray(C,A,B)&&ray(C,B,A))]
+E Thứ tự các điểm trên tia Ax là A, C, B. Hai tia CB và BC có gốc khác nhau nên không phải là hai tia đối nhau. Ba khẳng định còn lại đều đúng.
+#VD t6 MH,TD
+Q Bốn bạn An, Bình, Chi, Dũng đứng thành một hàng thẳng. Biết An đứng giữa Bình và Chi, Chi đứng giữa An và Dũng. Thứ tự các bạn trong hàng (từ một đầu hàng) là
+* Bình, An, Chi, Dũng
+- An, Bình, Chi, Dũng
+- Bình, Chi, An, Dũng
+- Dũng, An, Chi, Bình
+E An đứng giữa Bình và Chi nên có thứ tự Bình, An, Chi. Chi đứng giữa An và Dũng nên Dũng đứng ở phía sau Chi. Vậy thứ tự là Bình, An, Chi, Dũng.
+#VD t3 GT,TD
+Q Ba đường thẳng đôi một cắt nhau tại A, B, C như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[1.6,2.4,'e'],B:[0,0,'nw'],C:[3.4,0,'ne']},ln:['A B','B C','A C']}
+- Tia AB và tia BA là cùng một tia || Hai tia này có gốc khác nhau: A và B.
++ Nếu M nằm trên tia đối của tia AB thì M thuộc tia BA || Tia BA có gốc B, đi qua A và chứa toàn bộ tia đối của tia AB.
++ Hai tia AB và CB chỉ có một điểm chung là B || Hai tia nằm trên hai đường thẳng cắt nhau tại B và đều đi qua B.
+- Trong hình có tất cả 6 tia gốc A, gốc B hoặc gốc C nằm trên ba đường thẳng đã vẽ || Mỗi điểm thuộc hai đường thẳng nên là gốc của 4 tia. Vậy có $3 · 4 = 12$ tia.
+V [d(A,B)===0,ray([2*A[0]-B[0],2*A[1]-B[1]],B,A),!col(A,B,C)&&ray(B,A,B)&&ray(B,C,B),3*2*2===6]
+#VD t1 TD
+Q Cho điểm O nằm giữa hai điểm A và B, điểm M nằm giữa hai điểm O và B. Xét tính đúng sai của các khẳng định sau:
+P {A:[0,0],O:[3,0],M:[5,0],B:[9,0]}
++ Điểm O nằm giữa hai điểm A và M || Thứ tự các điểm trên đường thẳng là A, O, M, B.
++ Hai tia MO và MB là hai tia đối nhau || M nằm giữa O và B nên hai tia MO, MB đối nhau.
+- Tia OA và tia BA là cùng một tia || Hai tia này có gốc khác nhau là O và B.
++ Hai điểm A và M nằm cùng phía đối với điểm B || B nằm ở một đầu, A và M ở về cùng một phía của B.
+V [btw(O,A,M),opp(M,O,B),d(O,B)===0,!btw(B,A,M)]
+#TH t2 GT
+Q Trong hình vẽ, có bao nhiêu điểm được đặt tên nằm khác phía với điểm A đối với điểm C?
+F {p:{A:[0,0,'n'],B:[1,0,'n'],C:[2.2,0,'n'],D:[3.4,0,'n'],E:[4.4,0,'n'],F:[5.2,0,'n']},ln:['A F d 0.8 1.1']}
+A 3
+V [B,D,E,F].filter(x=>btw(C,A,x)).length
+E Điểm nằm khác phía với A đối với C là điểm X sao cho C nằm giữa A và X. Đó là D, E, F. Vậy có 3 điểm.
+#VD t5 GQ,TD
+Q Trên đường thẳng xy lấy một số điểm phân biệt. Biết có tất cả 14 tia nằm trên xy có gốc là các điểm đã lấy. Hỏi đã lấy bao nhiêu điểm?
+A 7
+V 14/2
+E Mỗi điểm là gốc của 2 tia trên đường thẳng xy. Số điểm đã lấy là $14 : 2 = 7$.
+#VD t5 TD
+Q Bốn đường thẳng phân biệt cùng đi qua điểm O. Có tất cả bao nhiêu tia gốc O nằm trên bốn đường thẳng đó?
+A 8
+V 4*2
+E Điểm O chia mỗi đường thẳng thành 2 tia đối nhau gốc O. Với 4 đường thẳng có $4 · 2 = 8$ tia.
+#VD t6 MH
+Q Một hàng có 12 cây thẳng hàng, đánh số từ 1 đến 12 theo thứ tự. Hỏi có bao nhiêu cây nằm giữa cây số 3 và cây số 10?
+A 6
+V 10-3-1
+E Các cây nằm giữa cây số 3 và cây số 10 là các cây số 4, 5, 6, 7, 8, 9. Vậy có $10 - 3 - 1 = 6$ cây.
+
+## gioi BCADDACB suy luận về thứ tự các điểm, hai tia đối nhau, đếm số tia và bài toán xếp hàng.
+#VD t1 TD
+Q Cho bốn điểm phân biệt A, B, C, D cùng thuộc một đường thẳng. Biết B nằm giữa A và C, C nằm giữa B và D. Khẳng định nào sau đây đúng?
+P {A:[0,0],B:[1,0],C:[3,0],D:[6,0]}
+* Điểm B nằm giữa hai điểm A và D
+- Hai điểm A và D nằm cùng phía đối với điểm C
+- Điểm D nằm giữa hai điểm A và C
+- Hai tia BA và CD là hai tia đối nhau
+V [btw(B,A,D),!btw(C,A,D),btw(D,A,C),d(B,C)===0]
+E Thứ tự các điểm trên đường thẳng là A, B, C, D nên B nằm giữa A và D. Phương án @3 sai vì hai tia BA và CD khác gốc.
+#VD t5 TD,GQ
+Q Cho bốn điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Có bao nhiêu tia có gốc là một trong bốn điểm và đi qua một trong ba điểm còn lại?
+* 12
+- 6
+- 8
+- 24
+V 4*3
+E Từ mỗi điểm vẽ được 3 tia đi qua 3 điểm còn lại. Vì không có ba điểm nào thẳng hàng nên các tia này khác nhau. Vậy có $4 · 3 = 12$ tia. Phương án @1 sai vì coi hai tia như AB và BA là một.
+#VD t1 TD
+Q Cho ba điểm phân biệt A, B, C thẳng hàng. Biết tia BA và tia BC là cùng một tia, điểm A không nằm giữa hai điểm B và C. Khẳng định nào sau đây đúng?
+P {B:[0,0],C:[2,0],A:[5,0]}
+* Điểm C nằm giữa hai điểm A và B
+- Điểm B nằm giữa hai điểm A và C
+- Điểm A nằm giữa hai điểm B và C
+- Hai điểm A và C nằm khác phía đối với điểm B
+V [btw(C,A,B),btw(B,A,C),btw(A,B,C),btw(B,A,C)]
+E Tia BA và tia BC là cùng một tia nên A và C nằm cùng phía đối với B, do đó B không nằm giữa A và C. Điểm A cũng không nằm giữa B và C. Vậy C nằm giữa A và B.
+#VD t1 TD,GQ
+Q Cho năm điểm phân biệt cùng thuộc một đường thẳng. Cứ chọn ra ba điểm thì có đúng một điểm nằm giữa hai điểm kia. Hỏi có bao nhiêu cách chọn ra ba điểm trong năm điểm đó (không kể thứ tự)?
+* 10
+- 5
+- 6
+- 20
+V 5*4*3/6
+E Gọi năm điểm là A, B, C, D, E. Mỗi lần chọn ra ba điểm tương ứng với một lần bỏ lại hai điểm. Số cách chọn hai điểm bỏ lại là $5 · 4 : 2 = 10$. Vậy có 10 cách chọn.
+#VD t4 TD
+Q Trên một đường thẳng cho bốn điểm phân biệt A, B, C, D sao cho hai tia CA và CB đối nhau, hai tia BC và BD đối nhau. Khẳng định nào sau đây đúng?
+P {A:[0,0],C:[2,0],B:[5,0],D:[7,0]}
+* Điểm B nằm giữa hai điểm C và D
+- Điểm D nằm giữa hai điểm A và B
+- Điểm A nằm giữa hai điểm C và D
+- Điểm C nằm giữa hai điểm B và D
+V [btw(B,C,D),btw(D,A,B),btw(A,C,D),btw(C,B,D)]
+E Hai tia CA, CB đối nhau nên C nằm giữa A và B. Hai tia BC, BD đối nhau nên B nằm giữa C và D. Thứ tự các điểm là A, C, B, D.
+#VD t3 TD
+Q Cho hai điểm phân biệt A và B. Phần chung của tia AB và tia BA gồm
+* hai điểm A, B và tất cả các điểm nằm giữa A và B
+- chỉ hai điểm A và B
+- chỉ các điểm nằm giữa A và B
+- tất cả các điểm của đường thẳng AB
+E Tia AB gồm điểm A và các điểm nằm cùng phía với B đối với A; tia BA gồm điểm B và các điểm nằm cùng phía với A đối với B. Phần chung của hai tia là A, B và tất cả các điểm nằm giữa A và B.
+#VDC t5 TD,GT
+Q Ba đường thẳng đôi một cắt nhau tại A, B, C; điểm M nằm giữa B và C như hình vẽ. Trên ba đường thẳng đó có tất cả bao nhiêu tia có gốc là A, B, C hoặc M?
+F {p:{A:[1.6,2.4,'e'],B:[0,0,'nw'],C:[3.6,0,'ne'],M:[1.9,0,'s']},ln:['A B','B C','A C']}
+* 14
+- 12
+- 16
+- 8
+V 3*4+2
+E Mỗi điểm A, B, C thuộc hai đường thẳng nên là gốc của 4 tia. Điểm M chỉ thuộc đường thẳng BC nên là gốc của 2 tia. Vậy có $3 · 4 + 2 = 14$ tia. Phương án @2 sai vì tính M cũng là gốc của 4 tia.
+#VD t6 MH,TD
+Q Trên một tuyến đường thẳng có bốn bến xe buýt P, Q, R, S. Bến Q nằm giữa P và R; bến S nằm giữa P và R nhưng không nằm giữa P và Q. Một xe buýt đi từ P đến R sẽ lần lượt qua các bến theo thứ tự
+* P, Q, S, R
+- P, S, Q, R
+- P, Q, R, S
+- S, P, Q, R
+E Cả Q và S đều nằm giữa P và R. Vì S không nằm giữa P và Q nên S nằm giữa Q và R. Thứ tự các bến là P, Q, S, R.
+#VDC t4 TD
+Q Trên đường thẳng xy lấy điểm O. Lấy điểm A thuộc tia Ox (A khác O); lấy hai điểm B, C thuộc tia Oy sao cho B nằm giữa O và C. Xét tính đúng sai của các khẳng định sau:
+P {A:[-3,0],O:[0,0],B:[2,0],C:[5,0]}
++ Điểm O nằm giữa hai điểm A và C || A và C thuộc hai tia đối nhau Ox, Oy và đều khác O.
++ Tia BO và tia BA là cùng một tia || Thứ tự các điểm là A, O, B, C nên A và O nằm cùng phía đối với B.
+- Hai tia OA và CB là hai tia đối nhau || Hai tia này không chung gốc.
++ Điểm C thuộc tia đối của tia BA || B nằm giữa A và C nên hai tia BA và BC đối nhau; điểm C thuộc tia BC.
+V [btw(O,A,C),ray(A,B,O),d(O,C)===0,opp(B,A,C)]
+#VDC t5 GQ,TD
+Q Trên đường thẳng xy lấy $n$ điểm phân biệt. Gọi T là số tia nằm trên xy có gốc là các điểm đã lấy. Xét tính đúng sai của các khẳng định sau:
++ Nếu $n = 1$ thì $T = 2$ || Một điểm trên đường thẳng là gốc của hai tia đối nhau.
++ Nếu $n = 5$ thì $T = 10$ || $T = 2 · 5 = 10$.
+- Có thể chọn $n$ để $T = 15$ || $T = 2n$ luôn là số chẵn nên không thể bằng 15.
+- Nếu lấy thêm 3 điểm nữa thì số tia tăng thêm 3 || Mỗi điểm mới là gốc của 2 tia nên số tia tăng thêm $3 · 2 = 6$.
+V [2*1===2,2*5===10,15%2===0,3*2===3]
+#VDC t5 GQ,TD
+Q Cho bốn đường thẳng đôi một cắt nhau, trong đó không có ba đường thẳng nào cùng đi qua một điểm. Có tất cả bao nhiêu tia nằm trên bốn đường thẳng đó và có gốc là giao điểm của hai đường thẳng?
+A 24
+V 4*3/2*4
+E Số giao điểm là $4 · 3 : 2 = 6$. Mỗi giao điểm thuộc đúng hai đường thẳng nên là gốc của 4 tia. Vậy có $6 · 4 = 24$ tia.
+#VDC t5 GQ
+Q Trên đường thẳng xy lấy một số điểm phân biệt rồi đếm số tia trên xy có gốc là các điểm đó. Sau khi lấy thêm 6 điểm nữa thì số tia gấp 3 lần ban đầu. Hỏi ban đầu đã lấy bao nhiêu điểm?
+A 3
+V [...Array(30).keys()].find(n=>n>0&&2*(n+6)===3*2*n)
+E Mỗi điểm là gốc của 2 tia nên số tia gấp 3 lần nghĩa là số điểm gấp 3 lần. Số điểm tăng thêm 6 bằng 2 lần số điểm ban đầu. Vậy ban đầu có $6 : 2 = 3$ điểm.
+#VDC t6 MH,GQ
+Q Trên một hàng cây thẳng có ba cây A, B, C. Giữa cây A và cây B có 5 cây, giữa cây B và cây C có 8 cây. Biết A và C nằm cùng phía đối với B. Hỏi có bao nhiêu cây nằm giữa cây A và cây C?
+A 2
+V 8-5-1
+E A và C nằm cùng phía đối với B, từ B đến A có ít cây hơn nên A nằm giữa B và C. Trong 8 cây nằm giữa B và C có 5 cây nằm giữa A và B, cây A và các cây nằm giữa A và C. Vậy có $8 - 5 - 1 = 2$ cây.
+#VDC t6 GQ,TD
+Q Bốn bạn A, B, C, D xếp thành một hàng ngang sao cho B luôn đứng giữa A và C (không nhất thiết đứng liền nhau). Có bao nhiêu cách xếp?
+A 8
+V (()=>{let n=0;for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)if(a!==b&&b!==c&&a!==c&&(a-b)*(c-b)<0)n++;return n})()
+E Ba bạn A, B, C đứng theo thứ tự A, B, C hoặc C, B, A (2 cách). Với mỗi thứ tự đó, bạn D có 4 chỗ để đứng: đầu hàng, cuối hàng hoặc một trong hai khoảng ở giữa. Vậy có $2 · 4 = 8$ cách.

@@ -4,7 +4,7 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderHomeworkList, setReadOnly } from './quiz.js?v=20261212a';
+import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds, duplicateQuizIds } from './quiz.js?v=20261224b';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
 import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
@@ -316,9 +316,9 @@ async function showStudent(students, s, tab = currentTab) {
   if (tab === 'summary') { renderWeeklySummary(listBox, s); return; }
   if (tab === 'report') { renderWeekReport(listBox, s); return; }
 
-  // Bài tập về nhà theo bài học (mỗi em một đề riêng) — hiện trên cùng.
+  // Bài trực tuyến thầy cô giao (bài về nhà theo bài học, bài trắc nghiệm của lớp) — hiện trên cùng.
   const hwBox = el('div', { class: 'section-gap' });
-  const hwReady = renderHomeworkList(hwBox, listBox, s, () => showStudent(students, s, 'weekly'));
+  const hwReady = renderTeacherQuizzes(hwBox, listBox, s, () => showStudent(students, s, 'weekly'));
 
   // Bài kiểm tra của lớp (hiện ngay khi giáo viên giao, kể cả chưa chấm) + bài cũ đã có kết quả.
   const [res, cls] = await Promise.all([
@@ -373,14 +373,16 @@ function weekRange(iso) {
 const scoreText = (score, max) => score == null ? 'Chưa chấm' : `${fmtNum(score)} / ${fmtNum(max)}`;
 
 async function renderWeeklySummary(box, s) {
-  const [res, cls, att] = await Promise.all([
+  const [res, cls, att, hidden] = await Promise.all([
     sb.from('results').select('id, score, comment, assessments(id, title, week_start, max_score)').eq('student_id', s.id),
     s.class_id
       ? sb.from('assessments').select('id, title, week_start, max_score').eq('class_id', s.class_id)
       : Promise.resolve({ data: [] }),
-    sb.from('quiz_attempts').select('id, submitted_at, score, max_score, quizzes(title, class_id, topic)')
+    sb.from('quiz_attempts').select('id, quiz_id, submitted_at, score, max_score, quizzes(id, title, class_id, homework_id, source_quiz_id, grade, topic, created_at)')
       .eq('student_id', s.id).not('submitted_at', 'is', null),
+    assignedPracticeIds(s),
   ]);
+  const hiddenIds = new Set(hidden.map((h) => h.quiz_id));
   const error = res.error || cls.error || att.error;
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
 
@@ -398,8 +400,11 @@ async function renderWeeklySummary(box, s) {
     if (!seen.has(a.id)) week(a.week_start).teacher.push({ title: a.title, score: null, max: a.max_score, comment: null, order: a.id });
   }
   // Bài trắc nghiệm đã nộp: đề luyện tập (không thuộc lớp) → tự luyện; đề của lớp → giáo viên giao.
+  const twice = duplicateQuizIds(att.data.map((a) => a.quizzes).filter(Boolean), new Map(att.data.map((a) => [a.quiz_id, a])));
   for (const a of att.data) {
-    if (!a.quizzes) continue;
+    if (!a.quizzes || twice.has(a.quiz_id)) continue;
+    // Đề luyện tập thầy cô đã giao cho lớp: bài làm đã chép sang bài giao, không tính hai lần.
+    if (a.quizzes.class_id == null && hiddenIds.has(a.quiz_id)) continue;
     const w = week(toISODate(mondayOf(new Date(a.submitted_at))));
     const item = { title: a.quizzes.title, score: a.score, max: a.max_score, when: a.submitted_at, order: new Date(a.submitted_at).getTime() };
     if (a.quizzes.class_id == null) w.practice.push({ ...item, topic: a.quizzes.topic });
@@ -433,6 +438,25 @@ async function renderWeeklySummary(box, s) {
   }));
 }
 
+// Phiếu tuần của một em: cùng đề / cùng bài về nhà giao hai lần trong tuần thì chỉ giữ một dòng
+// (bản em đã làm; chưa làm bản nào thì bản sau cùng).
+function onceEach(data, studentId) {
+  const mine = new Map(data.scores.filter((x) => x.student_id === studentId).map((x) => [x.key, x]));
+  const exam = (i) => {
+    if (i.kind === 'homework') return `L|${i.topic}`;
+    const source = i.kind === 'online' ? data.scores.find((x) => x.key === i.key)?.source_quiz_id : null;
+    return source != null ? `S|${source}` : i.key;
+  };
+  const keep = new Map();
+  for (const i of data.items) {
+    const k = exam(i);
+    const cur = keep.get(k);
+    if (!cur || mine.get(cur.key)?.status !== 'done') keep.set(k, i);
+  }
+  const keys = new Set([...keep.values()].map((i) => i.key));
+  return { ...data, items: data.items.filter((i) => keys.has(i.key)), scores: data.scores.filter((x) => keys.has(x.key)) };
+}
+
 // ---------- Phiếu điểm tuần ----------
 // Phiếu giáo viên gửi phụ huynh: điểm từng bài so với trung bình lớp, câu sai, kiến thức và năng lực cần bổ sung.
 // Chỉ hiện các tuần giáo viên đã bấm "Gửi phụ huynh".
@@ -454,7 +478,7 @@ async function renderWeekReport(box, s) {
   const { data, error } = await sb.rpc('student_week_report', { p_student: s.id, p_week: reportWeek });
   if (error) { out.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
   if (data.not_sent || !data.class) { out.replaceChildren(el('p', { class: 'muted', text: 'Thầy cô chưa gửi phiếu điểm tuần này.' })); return; }
-  const html = studentSheetsHtml(data, [s.id]);
+  const html = studentSheetsHtml(onceEach(data, s.id), [s.id]);
   out.replaceChildren(
     el('div', { class: 'row' }, el('button', { class: 'btn btn-gold btn-sm', text: 'In / lưu PDF', onclick: () => printHtml(html) })),
     el('div', { class: 'section-gap' }, previewFrame(html)));

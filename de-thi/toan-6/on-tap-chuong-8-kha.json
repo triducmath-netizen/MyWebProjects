@@ -1,0 +1,293 @@
+{
+  "grade": 6,
+  "topic": "Ôn tập Chương VIII. Những hình hình học cơ bản",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-chuong-8-kha-01",
+      "title": "Ôn tập Chương VIII. Những hình hình học cơ bản — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): ôn tập tổng hợp: đếm đường thẳng, tia, độ dài đoạn thẳng, trung điểm, góc và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Quan hệ giữa điểm và đường thẳng, đếm đường thẳng",
+          "kien_thuc": "Điểm thuộc đường thẳng, ba điểm thẳng hàng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho năm điểm $A$, $B$, $C$, $D$, $E$, trong đó $A$, $B$, $C$, $D$ cùng thuộc đường thẳng $d$, điểm $E$ không thuộc $d$. Có bao nhiêu đường thẳng đi qua ít nhất hai trong năm điểm đó?",
+          "options": [
+            "5",
+            "10",
+            "4",
+            "8"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const A=[0,0],B=[1,0],C=[3,0],D=[6,0],E=[2,3];return lines([A,B,C,D,E])})()",
+          "explanation": "Bốn điểm $A$, $B$, $C$, $D$ cho 1 đường thẳng là $d$. Nối $E$ với mỗi điểm $A$, $B$, $C$, $D$ được 4 đường thẳng. Vậy có $1 + 4 = 5$ đường thẳng. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Vị trí tương đối, giao điểm của các đường thẳng",
+          "kien_thuc": "Hai đường thẳng song song, cắt nhau, trùng nhau",
+          "nang_luc": [
+            "GT"
+          ],
+          "prompt": "Cho hình bình hành $ABCD$ có hai đường chéo $AC$ và $BD$ như hình vẽ. Trong sáu đường thẳng $AB$, $BC$, $CD$, $DA$, $AC$, $BD$ có bao nhiêu cặp đường thẳng song song?",
+          "image": "hinh/on-tap-chuong-8/kha-cau-02.svg",
+          "options": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const A=[1.2,2.2],B=[0,0],C=[4,0],D=[5.2,2.2];return (()=>{const L=[[A,B],[B,C],[C,D],[D,A],[A,C],[B,D]];let n=0;L.forEach((u,i)=>L.forEach((v,j)=>{if(i<j&&par(u[0],u[1],v[0],v[1]))n++}));return n})()})()",
+          "explanation": "Hai cặp cạnh đối của hình bình hành song song: $AB$ và $CD$, $BC$ và $DA$. Hai đường chéo cắt nhau và cắt các cạnh. Vậy có 2 cặp. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Điểm nằm giữa, tia và hai tia đối nhau",
+          "kien_thuc": "Điểm nằm giữa hai điểm, tia",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Cho điểm $M$ nằm giữa hai điểm $N$ và $P$. Tia đối của tia $MN$ là",
+          "options": [
+            "tia $PM$",
+            "tia $MP$",
+            "tia $NM$",
+            "tia $NP$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Vì $M$ nằm giữa $N$ và $P$ nên hai tia $MN$ và $MP$ chung gốc $M$ và đối nhau. Các tia còn lại có gốc khác $M$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán về trung điểm",
+          "kien_thuc": "Trung điểm của đoạn thẳng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Trên tia $Ox$ lấy hai điểm $A$, $B$ sao cho $OA = 2$ cm, $OB = 8$ cm. Gọi $M$ là trung điểm của đoạn thẳng $AB$. Độ dài đoạn thẳng $OM$ là",
+          "options": [
+            "3 cm",
+            "4 cm",
+            "6 cm",
+            "5 cm"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$AB = OB - OA = 6$ (cm) nên $AM = 3$ (cm). Vậy $OM = OA + AM = 2 + 3 = 5$ (cm). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính và so sánh độ dài đoạn thẳng",
+          "kien_thuc": "Độ dài đoạn thẳng",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Cho ba điểm phân biệt $A$, $B$, $C$ thoả mãn $CA + CB = AB$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Điểm $A$ nằm giữa hai điểm $B$ và $C$",
+            "Điểm $B$ nằm giữa hai điểm $A$ và $C$",
+            "Điểm $C$ nằm giữa hai điểm $A$ và $B$",
+            "$C$ là trung điểm của đoạn thẳng $AB$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Nếu $CA + CB = AB$ thì điểm $C$ nằm giữa hai điểm $A$ và $B$. Phương án D chưa chắc đúng vì chưa biết $CA = CB$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết, đếm góc, điểm trong của góc",
+          "kien_thuc": "Góc, điểm trong của góc",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "prompt": "Trong hình vẽ, điểm nào nằm trong góc $\\widehat{BAC}$ nhưng nằm ngoài tam giác $ABC$?",
+          "image": "hinh/on-tap-chuong-8/kha-cau-06.svg",
+          "options": [
+            "Điểm $N$",
+            "Điểm $M$",
+            "Điểm $P$",
+            "Điểm $Q$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Điểm $N$ nằm giữa hai cạnh $AB$, $AC$ kéo dài nên nằm trong góc $\\widehat{BAC}$, đồng thời ở phía dưới $BC$ nên nằm ngoài tam giác. Điểm $M$ nằm trong tam giác; điểm $P$ và $Q$ nằm ngoài góc $\\widehat{BAC}$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đo, phân loại và tính số đo góc",
+          "kien_thuc": "Số đo góc, các góc đặc biệt",
+          "nang_luc": [
+            "MH"
+          ],
+          "prompt": "Lúc 10 giờ đúng, góc tạo bởi kim giờ và kim phút là",
+          "options": [
+            "góc vuông",
+            "góc tù",
+            "góc bẹt",
+            "góc nhọn"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Lúc 10 giờ, kim giờ chỉ số 10, kim phút chỉ số 12, góc giữa hai kim là $2 \\cdot  30^\\circ = 60^\\circ < 90^\\circ$ nên là góc nhọn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế tổng hợp",
+          "kien_thuc": "Vận dụng hình học cơ bản vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Nhà An và thư viện cách nhau 2,4 km trên một con đường thẳng, trường học nằm ở chính giữa. An đi bộ từ nhà đến trường với vận tốc 4 km/h. Thời gian An đi là",
+          "options": [
+            "36 phút",
+            "18 phút",
+            "12 phút",
+            "30 phút"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Nhà An cách trường $2{,}4 : 2 = 1{,}2$ (km). Thời gian đi là $1{,}2 : 4 = 0{,}3$ (giờ) $= 18$ phút. Phương án A là thời gian đi từ nhà đến thư viện. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán về trung điểm",
+          "kien_thuc": "Trung điểm của đoạn thẳng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho đoạn thẳng $AB = 10$ cm. Lấy điểm $C$ nằm giữa $A$ và $B$ sao cho $AC = 4$ cm. Trên tia đối của tia $AB$ lấy điểm $D$ sao cho $AD = 4$ cm. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$CB = 6$ cm",
+            "$A$ là trung điểm của đoạn thẳng $CD$",
+            "$DB = 6$ cm",
+            "Nếu $M$ là trung điểm của đoạn thẳng $DB$ thì $AM = 3$ cm"
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const D=[-4,0],A=[0,0],M=[3,0],C=[4,0],B=[10,0];return [d(C,B)===6,mid(A,C,D),d(D,B)===6,mid(M,D,B)&&d(A,M)===3]})()",
+          "explanation": "a) Đúng. $CB = AB - AC = 10 - 4 = 6$ (cm).\nb) Đúng. $A$ nằm giữa $C$, $D$ và $AC = AD = 4$ cm.\nc) Sai. $A$ nằm giữa $D$ và $B$ nên $DB = DA + AB = 4 + 10 = 14$ (cm).\nd) Đúng. $DM = 14 : 2 = 7$ (cm) nên $AM = DM - DA = 7 - 4 = 3$ (cm)."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đo, phân loại và tính số đo góc",
+          "kien_thuc": "Số đo góc, các góc đặc biệt",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "prompt": "Cho góc bẹt $\\widehat{xOy}$, góc $\\widehat{xOz}$ vuông và tia $Om$ nằm trong góc $\\widehat{xOz}$ sao cho $\\widehat{xOm} = 40^\\circ$ như hình vẽ. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-8/kha-cau-10.svg",
+          "options": [
+            "Góc $\\widehat{yOz}$ là góc vuông",
+            "$\\widehat{mOz} = 50^\\circ$",
+            "Góc $\\widehat{yOm}$ là góc nhọn",
+            "Điểm $A$ thuộc tia $Oz$ ($A$ khác $O$) thì $A$ nằm trong góc $\\widehat{yOm}$"
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const O=[0,0],Y=[2.8,0],Z=[0,2.5],W=[-1.9151,1.607];return [ang(Y,O,Z)===90,Math.abs(ang(W,O,Z)-50)<0.01,ang(Y,O,W)<90,ins(Z,Y,O,W)]})()",
+          "explanation": "a) Đúng. $\\widehat{yOz} = 180^\\circ - 90^\\circ = 90^\\circ$.\nb) Đúng. $\\widehat{mOz} = 90^\\circ - 40^\\circ = 50^\\circ$.\nc) Sai. $\\widehat{yOm} = 180^\\circ - 40^\\circ = 140^\\circ$ nên là góc tù.\nd) Đúng. Tia $Oz$ nằm giữa hai cạnh $Oy$ và $Om$ của góc $\\widehat{yOm}$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Vị trí tương đối, giao điểm của các đường thẳng",
+          "kien_thuc": "Hai đường thẳng song song, cắt nhau, trùng nhau",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Cho năm đường thẳng đôi một cắt nhau, trong đó không có ba đường thẳng nào cùng đi qua một điểm. Có tất cả bao nhiêu giao điểm?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "5*4/2",
+          "explanation": "Mỗi đường thẳng cắt 4 đường thẳng còn lại tại 4 điểm. Có $5 \\cdot  4 = 20$ lượt, mỗi giao điểm được tính 2 lần. Vậy có 10 giao điểm."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính và so sánh độ dài đoạn thẳng",
+          "kien_thuc": "Độ dài đoạn thẳng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Cho điểm $K$ nằm giữa hai điểm $M$ và $N$. Biết $MN = 15$ cm và $KM = 2 \\cdot  KN$. Tính độ dài đoạn thẳng $KM$ (đơn vị: cm).",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "15*2/3",
+          "explanation": "$MN = KM + KN = 3 \\cdot  KN$ nên $KN = 15 : 3 = 5$ (cm). Vậy $KM = 2 \\cdot  5 = 10$ (cm)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Nhận biết, đếm góc, điểm trong của góc",
+          "kien_thuc": "Góc, điểm trong của góc",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Cho sáu tia chung gốc, trong đó không có hai tia nào đối nhau. Có bao nhiêu góc có hai cạnh là hai trong sáu tia đó?",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "6*5/2",
+          "explanation": "Mỗi tia tạo với 5 tia còn lại 5 góc. Có $6 \\cdot  5 = 30$ lượt, mỗi góc được tính 2 lần. Vậy có 15 góc."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế tổng hợp",
+          "kien_thuc": "Vận dụng hình học cơ bản vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Một hàng cây thẳng có 15 cây, hai cây liên tiếp cách nhau 4 m. Khoảng cách từ cây đầu tiên đến cây ở chính giữa hàng là bao nhiêu mét?",
+          "answer": [
+            "28"
+          ],
+          "points": 0.5,
+          "verify": "(8-1)*4",
+          "explanation": "Cây chính giữa trong 15 cây là cây thứ 8. Từ cây thứ nhất đến cây thứ 8 có 7 khoảng nên khoảng cách là $7 \\cdot  4 = 28$ (m)."
+        }
+      ]
+    }
+  ]
+}

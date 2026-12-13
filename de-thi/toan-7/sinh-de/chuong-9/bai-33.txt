@@ -1,0 +1,309 @@
+@topic Bài 33. Quan hệ giữa ba cạnh của một tam giác
+@file bai-33-quan-he-ba-canh-tam-giac
+@slug bai33-quan-he-ba-canh-tam-giac
+@hinh bai-33
+@t1 Kiểm tra ba độ dài có là ba cạnh của tam giác | Bất đẳng thức tam giác
+@t2 Tìm độ dài cạnh của tam giác | Bất đẳng thức tam giác và hệ quả
+@t3 Tam giác cân, chu vi tam giác | Bất đẳng thức tam giác trong tam giác cân
+@t4 So sánh, chứng minh bất đẳng thức về độ dài | Vận dụng bất đẳng thức tam giác để chứng minh
+@t5 Bài toán thực tế | Vận dụng bất đẳng thức tam giác vào thực tế
+
+## tb CABDBDAC nhận biết bất đẳng thức tam giác, kiểm tra ba độ dài và tìm cạnh của tam giác.
+#NB t1 TD
+Q Với mọi tam giác ABC, bất đẳng thức nào sau đây đúng?
+* $AB + BC > AC$
+- $AB + BC < AC$
+- $AB - BC > AC$
+- $AB > BC + AC$
+E Trong một tam giác, độ dài một cạnh bất kì luôn nhỏ hơn tổng độ dài hai cạnh còn lại nên $AC < AB + BC$.
+#NB t1 TD
+Q Bộ ba độ dài nào sau đây là độ dài ba cạnh của một tam giác?
+* 3 cm; 4 cm; 6 cm
+- 2 cm; 3 cm; 5 cm
+- 1 cm; 2 cm; 4 cm
+- 3 cm; 6 cm; 10 cm
+V [3+4>6,2+3>5,1+2>4,3+6>10]
+E So sánh độ dài lớn nhất với tổng hai độ dài còn lại: $6 < 3 + 4$ nên bộ 3 cm; 4 cm; 6 cm thoả mãn. Các bộ còn lại không thoả mãn vì $5 = 2 + 3$; $4 > 1 + 2$; $10 > 3 + 6$.
+#NB t1 TD
+Q Bộ ba độ dài nào sau đây không thể là độ dài ba cạnh của một tam giác?
+* 4 cm; 5 cm; 10 cm
+- 5 cm; 5 cm; 5 cm
+- 3 cm; 4 cm; 5 cm
+- 6 cm; 7 cm; 8 cm
+V [4+5<=10,5+5<=5,3+4<=5,6+7<=8]
+E Vì $4 + 5 = 9 < 10$ nên 4 cm; 5 cm; 10 cm không thể là độ dài ba cạnh của một tam giác.
+#NB t2 TD
+Q Một tam giác có độ dài ba cạnh là $a, b, c$ với $b > c$. Khẳng định nào sau đây đúng?
+* $b - c < a < b + c$
+- $a < b - c$
+- $a > b + c$
+- $a = b + c$
+E Độ dài một cạnh luôn lớn hơn hiệu và nhỏ hơn tổng độ dài hai cạnh còn lại: $b - c < a < b + c$.
+#TH t2 TD
+Q Cho tam giác ABC có $AB = 3$ cm, $BC = 7$ cm. Độ dài cạnh AC có thể là
+* 6 cm
+- 4 cm
+- 10 cm
+- 3 cm
+V [6,4,10,3].map(x=>x>4&&x<10)
+E $BC - AB < AC < BC + AB$ nên $4 < AC < 10$ (cm). Trong các phương án chỉ có 6 cm thoả mãn.
+#TH t2 TD
+Q Cho tam giác ABC có $AB = 1$ cm, $BC = 7$ cm và độ dài cạnh CA (theo xentimét) là số nguyên. Độ dài cạnh CA là
+* 7 cm
+- 6 cm
+- 8 cm
+- 5 cm
+V [7,6,8,5].map(x=>x>6&&x<8)
+E $7 - 1 < CA < 7 + 1$ nên $6 < CA < 8$. Vì CA là số nguyên nên $CA = 7$ cm.
+#TH t3 TD
+Q Một tam giác cân có độ dài hai cạnh là 3 cm và 8 cm. Chu vi của tam giác đó là
+* 19 cm
+- 14 cm
+- 11 cm
+- 22 cm
+V 8+8+3
+E Cạnh thứ ba bằng 3 cm hoặc 8 cm. Vì $3 + 3 < 8$ nên cạnh thứ ba không thể là 3 cm. Vậy ba cạnh là 8 cm; 8 cm; 3 cm, chu vi là 19 cm.
+#VD t5 MH,TD
+Q Trạm biến áp A và khu dân cư B ở hai bên bờ sông (hình vẽ). Người ta dựng cột điện C để kéo dây từ A qua C rồi đến B. Tổng độ dài dây dẫn $CA + CB$ ngắn nhất khi
+F {p:{A:[0.4,2.4,'nw'],B:[4.4,0,'se'],C:[3.5,1,'ssw'],X:[-0.4,1.2],Y:[5.2,1.2],Z:[-0.4,1.9],W:[5.2,1.9]},fill:['X Y W Z'],sg:['A C','C B'],tx:[[0.3,1.55,'sông']]}
+* C nằm trên đoạn thẳng AB
+- C trùng với chân đường vuông góc kẻ từ A xuống bờ sông
+- C trùng với chân đường vuông góc kẻ từ B lên bờ sông
+- $CA = CB$ và C không nằm trên đoạn thẳng AB
+E Nếu C không nằm trên đoạn thẳng AB thì $CA + CB > AB$. Nếu C nằm trên đoạn thẳng AB thì $CA + CB = AB$. Vậy tổng ngắn nhất khi C nằm trên đoạn thẳng AB.
+#TH t2 TD
+Q Cho tam giác ABC có $AB = 4$ cm, $AC = 9$ cm.
++ $BC < 13$ cm || $BC < AB + AC = 13$ (cm).
++ $BC > 5$ cm || $BC > AC - AB = 5$ (cm).
+- BC có thể bằng 5 cm. || BC phải lớn hơn 5 cm.
++ Nếu độ dài BC (theo xentimét) là số nguyên thì BC có thể nhận 7 giá trị. || $5 < BC < 13$ nên BC có thể bằng 6; 7; 8; 9; 10; 11; 12.
+V [4+9===13,9-4===5,5>5,13-5-1===7]
+#TH t1 MH,TD
+Q Có bốn thanh tre với độ dài 2 dm; 3 dm; 4 dm; 6 dm.
++ Ba thanh 2 dm; 3 dm; 4 dm ghép được thành một tam giác. || $4 < 2 + 3$.
+- Ba thanh 2 dm; 3 dm; 6 dm ghép được thành một tam giác. || $6 > 2 + 3$.
++ Ba thanh 3 dm; 4 dm; 6 dm ghép được thành một tam giác. || $6 < 3 + 4$.
+- Ba thanh 2 dm; 4 dm; 6 dm ghép được thành một tam giác. || $6 = 2 + 4$, không thoả mãn bất đẳng thức tam giác.
+V [2+3>4,2+3>6,3+4>6,2+4>6]
+#TH t2 TD
+Q Một tam giác có độ dài hai cạnh là 2 cm và 6 cm, độ dài cạnh còn lại (theo xentimét) là số nguyên. Độ dài lớn nhất của cạnh còn lại là bao nhiêu xentimét?
+A 7
+V 2+6-1
+E Gọi $x$ (cm) là độ dài cạnh còn lại, ta có $4 < x < 8$. Số nguyên lớn nhất thoả mãn là 7.
+#TH t3 TD
+Q Một tam giác cân có độ dài hai cạnh là 4 cm và 9 cm. Tính chu vi của tam giác đó (đơn vị: cm).
+A 22
+V 9+9+4
+E Vì $4 + 4 < 9$ nên cạnh bên không thể là 4 cm. Ba cạnh là 9 cm; 9 cm; 4 cm, chu vi bằng 22 cm.
+#VD t2 TD
+Q Độ dài hai cạnh của một tam giác là 8 cm và 2 cm. Biết độ dài cạnh còn lại (theo xentimét) là một số tự nhiên chẵn. Tính độ dài cạnh còn lại (đơn vị: cm).
+A 8
+V [7,8,9].filter(x=>x%2===0)[0]
+E Gọi $x$ (cm) là độ dài cạnh còn lại, ta có $6 < x < 10$. Vì $x$ là số tự nhiên chẵn nên $x = 8$.
+#VD t3 TD,GQ
+Q Một tam giác có độ dài hai cạnh là 5 cm và 9 cm, độ dài cạnh còn lại (theo xentimét) là số nguyên. Tính chu vi nhỏ nhất của tam giác đó (đơn vị: cm).
+A 19
+V 5+9+(9-5+1)
+E Cạnh còn lại lớn hơn $9 - 5 = 4$ (cm) nên nhỏ nhất bằng 5 cm. Chu vi nhỏ nhất là $5 + 9 + 5 = 19$ (cm).
+
+## kha ADCABCDB tìm cạnh, chu vi tam giác, so sánh các tổng độ dài và bài toán thực tế.
+#TH t1 TD
+Q Bộ ba độ dài nào sau đây là độ dài ba cạnh của một tam giác?
+* 2,5 cm; 3,5 cm; 5 cm
+- 1,5 cm; 2,4 cm; 4 cm
+- 2 cm; 3,3 cm; 5,3 cm
+- 0,5 cm; 1 cm; 1,5 cm
+V [2.5+3.5>5,1.5+2.4>4,20+33>53,0.5+1>1.5]
+E $5 < 2,5 + 3,5 = 6$ nên bộ đầu thoả mãn. Các bộ còn lại không thoả mãn: $4 > 1,5 + 2,4$; $5,3 = 2 + 3,3$; $1,5 = 0,5 + 1$.
+#TH t2 TD
+Q Cho tam giác ABC có $AB = 3$ cm, $BC = 7$ cm, trong đó BC dài hơn hai cạnh còn lại. Độ dài CA (theo xentimét) là số nguyên. Có bao nhiêu giá trị của CA?
+* 2
+- 1
+- 5
+- 3
+V [1,2,3,4,5,6,7,8,9,10].filter(x=>x>4&&x<10&&x<7).length
+E Ta có $4 < CA < 10$ và $CA < BC = 7$ nên CA có thể bằng 5 cm hoặc 6 cm. Có 2 giá trị.
+#VD t3 TD,GQ
+Q Một tam giác có độ dài hai cạnh là 5 cm và 8 cm. Chu vi của tam giác đó
+* lớn hơn 16 cm và nhỏ hơn 26 cm
+- lớn hơn 13 cm và nhỏ hơn 26 cm, có thể bằng 14 cm
+- lớn hơn 16 cm và nhỏ hơn 29 cm, có thể bằng 28 cm
+- luôn bằng 26 cm
+V [5+8+3===16&&5+8+13===26,false,false,false]
+E Gọi $x$ (cm) là độ dài cạnh còn lại, $3 < x < 13$. Chu vi bằng $13 + x$ nên $16 < 13 + x < 26$.
+#VD t4 GT,TD
+Q Cho điểm M nằm bên trong tam giác ABC (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[0,0,'sw!'],B:[4.4,0,'se!'],C:[1.4,3.1,'n!'],M:[1.7,1,'n!'],N:[2.80399,1.64941,'ne!']},sg:['A B','B C','C A','A N','M B']}
+* $MA + MB < CA + CB$
+- $MA + MB = CA + CB$
+- $MA + MB > CA + CB$
+- $MA + MB < AB$
+V [d(M,A)+d(M,B)<d(C,A)+d(C,B)&&Math.abs(d(B,N)+d(N,C)-d(B,C))<0.01,false,false,d(M,A)+d(M,B)<d(A,B)]
+E Gọi N là giao điểm của đường thẳng AM và cạnh BC. Trong tam giác MNB: $MB < MN + NB$ nên $MA + MB < NA + NB$. Trong tam giác ACN: $NA < CA + CN$ nên $NA + NB < CA + CB$. Vậy $MA + MB < CA + CB$.
+#VD t4 TD,GQ
+Q Cho tam giác ABC, điểm D nằm giữa B và C. Khẳng định nào sau đây luôn đúng?
+* $2AD < AB + BC + CA$
+- $2AD > AB + BC + CA$
+- $2AD = AB + AC$
+- $AD > AB + BD$
+E Trong tam giác ABD: $AD < AB + BD$. Trong tam giác ACD: $AD < AC + CD$. Cộng lại: $2AD < AB + AC + BD + CD = AB + BC + CA$.
+#VD t3 TD,GQ
+Q Một tam giác cân có chu vi 20 cm và một cạnh dài 5 cm. Độ dài ba cạnh của tam giác đó là
+* 7,5 cm; 7,5 cm; 5 cm
+- 5 cm; 5 cm; 10 cm
+- 8 cm; 7 cm; 5 cm
+- 6 cm; 9 cm; 5 cm
+V [7.5+5>7.5,5+5>10,8===7,6===9]
+E Nếu cạnh bên dài 5 cm thì cạnh đáy dài $20 - 5 - 5 = 10$ (cm), không thoả mãn vì $10 = 5 + 5$. Vậy cạnh đáy dài 5 cm, mỗi cạnh bên dài $(20 - 5) : 2 = 7,5$ (cm).
+#VD t5 MH,TD
+Q Ba thành phố A, B, C là ba đỉnh của một tam giác, $AC = 30$ km, $AB = 70$ km. Đặt tại C một máy phát sóng có bán kính hoạt động 40 km. Hỏi thành phố B có nhận được tín hiệu không?
+* Không, vì $BC > 40$ km
+- Có, vì $BC < 40$ km
+- Có, vì $BC = 40$ km
+- Không, vì $BC > 100$ km
+V [70-30===40,false,false,false]
+E Trong tam giác ABC: $BC > AB - AC = 70 - 30 = 40$ (km). Vậy B nằm ngoài bán kính hoạt động của máy phát nên không nhận được tín hiệu. Phương án @3 sai vì $BC < AB + AC = 100$ km.
+#VD t1 TD
+Q Từ bốn đoạn thẳng có độ dài 2 cm; 4 cm; 5 cm; 8 cm, có thể chọn được bao nhiêu bộ ba đoạn thẳng là ba cạnh của một tam giác?
+* 2
+- 1
+- 3
+- 4
+V [[2,4,5],[2,4,8],[2,5,8],[4,5,8]].filter(t=>t[0]+t[1]>t[2]).length
+E Có bốn bộ ba: 2; 4; 5 (thoả mãn vì $5 < 2 + 4$); 2; 4; 8 (không); 2; 5; 8 (không); 4; 5; 8 (thoả mãn vì $8 < 4 + 5$). Vậy có 2 bộ.
+#VD t4 GT,GQ
+Q Cho tam giác ABC có $AB = 4$ cm, $AC = 6$ cm, M là trung điểm của BC. Trên tia đối của tia MA lấy điểm D sao cho $MD = MA$ (hình vẽ).
+F {p:{A:[1.4,2.1,'n!'],B:[0,0,'w!'],C:[4.2,0,'e!'],M:[2.1,0,'ne!'],D:[2.8,-2.1,'s!']},sg:['A B','B M 1','M C 1','C A','A M 2','M D 2','C D']}
++ $\triangle ABM = \triangle DCM$ || $MB = MC$, $MA = MD$, $<AMB> = <DMC>$ (đối đỉnh) nên hai tam giác bằng nhau (c.g.c).
++ $CD = 4$ cm || $\triangle ABM = \triangle DCM$ nên $CD = AB = 4$ cm.
++ $AD < 10$ cm || Trong tam giác ACD: $AD < AC + CD = 6 + 4 = 10$ (cm).
+- $AM > 5$ cm || $AD = 2AM$ và $AD < 10$ cm nên $AM < 5$ cm.
+V [Math.abs(d(A,M)-d(M,D))<1e-9,Math.abs(d(A,B)-d(C,D))<1e-9,6+4===10,10/2>5]
+#VD t2 TD,GQ
+Q Cho tam giác ABC có $AB = 5$ cm, $BC = 9$ cm và độ dài AC (theo xentimét) là số nguyên.
++ Độ dài nhỏ nhất của AC là 5 cm. || $AC > 9 - 5 = 4$ (cm) nên nhỏ nhất là 5 cm.
++ Độ dài lớn nhất của AC là 13 cm. || $AC < 9 + 5 = 14$ (cm) nên lớn nhất là 13 cm.
++ AC có thể nhận 9 giá trị. || Từ 5 đến 13 có $13 - 5 + 1 = 9$ số nguyên.
+- Chu vi lớn nhất của tam giác ABC là 28 cm. || Chu vi lớn nhất là $5 + 9 + 13 = 27$ (cm).
+V [9-5+1===5,9+5-1===13,13-5+1===9,5+9+13===28]
+#VD t2 TD
+Q Độ dài hai cạnh của một tam giác là 3 cm và 11 cm. Biết độ dài cạnh còn lại (theo xentimét) là bình phương của một số tự nhiên. Tính độ dài cạnh còn lại (đơn vị: cm).
+A 9
+V [1,4,9,16].filter(x=>x>8&&x<14)[0]
+E Gọi $x$ (cm) là độ dài cạnh còn lại, ta có $8 < x < 14$. Vì $x$ là bình phương của một số tự nhiên nên $x = 9$.
+#TH t2 TD
+Q Một tam giác có độ dài hai cạnh là 6 cm và 10 cm. Hỏi độ dài cạnh còn lại có thể nhận bao nhiêu giá trị là số nguyên (theo xentimét)?
+A 11
+V 16-4-1
+E Gọi $x$ (cm) là độ dài cạnh còn lại, ta có $4 < x < 16$. Các số nguyên thoả mãn là 5; 6; ...; 15, gồm 11 giá trị.
+#VD t3 TD,GQ
+Q Một tam giác cân có chu vi 25 cm và một cạnh dài 6 cm. Tính độ dài cạnh bên của tam giác đó (đơn vị: cm).
+A 9,5
+V (25-6)/2
+E Nếu cạnh bên dài 6 cm thì cạnh đáy dài $25 - 12 = 13$ (cm), không thoả mãn vì $13 > 6 + 6$. Vậy cạnh đáy dài 6 cm, cạnh bên dài $(25 - 6) : 2 = 9,5$ (cm).
+#VD t5 MH,GQ
+Q Hai địa điểm A và B cách nhau 850 m. Người ta dựng một cột điện C để kéo dây điện thẳng từ A đến C rồi từ C đến B. Biết giá dây điện là 40 nghìn đồng một mét. Hỏi số tiền mua dây điện ít nhất là bao nhiêu triệu đồng?
+A 34
+V 850*40/1000
+E Ta có $CA + CB \ge AB = 850$ m, dấu bằng xảy ra khi C nằm trên đoạn thẳng AB. Số tiền ít nhất là $850 · 40 = 34\,000$ (nghìn đồng) $= 34$ (triệu đồng).
+
+## gioi DBACBDCA chứng minh bất đẳng thức về độ dài, đếm tam giác và bài toán thực tế nâng cao.
+#VD t4 TD,GQ
+Q Cho tam giác ABC, M là trung điểm của BC. Khẳng định nào sau đây luôn đúng?
+* $AM > [AB + AC - BC|2]$
+- $AM > [AB + AC|2]$
+- $AM = [BC|2]$
+- $AM > [AB + BC + CA|2]$
+E Trong tam giác ABM: $AM > AB - BM$. Trong tam giác ACM: $AM > AC - CM$. Cộng lại: $2AM > AB + AC - BC$. Hai phương án @1, @3 sai vì $AM < [AB + AC|2]$.
+#VD t4 TD,GQ
+Q Cho điểm O nằm bên trong tam giác ABC có chu vi bằng $P$. Khẳng định nào sau đây đúng?
+* $[P|2] < OA + OB + OC < P$
+- $OA + OB + OC < [P|2]$
+- $OA + OB + OC > P$
+- $OA + OB + OC = [P|2]$
+E Ta có $OA + OB > AB$, $OB + OC > BC$, $OC + OA > CA$. Cộng lại: $2(OA + OB + OC) > P$. Mặt khác $OA + OB < CA + CB$, $OB + OC < AB + AC$, $OC + OA < BC + BA$. Cộng lại: $2(OA + OB + OC) < 2P$. Vậy $[P|2] < OA + OB + OC < P$.
+#VDC t4 GT,GQ
+Q Cho hai đoạn thẳng AC và BD cắt nhau tại điểm O nằm giữa A, C và nằm giữa B, D (hình vẽ). Khẳng định nào sau đây đúng?
+F {p:{A:[0.6,2.4,'nw!'],B:[0,0,'sw!'],C:[4.2,-0.3,'se!'],D:[3.4,2.6,'ne!'],O:[1.8816,1.4388,'n!']},sg:['A B','C D','A C','B D']}
+* $AC + BD > AB + CD$
+- $AC + BD < AB + CD$
+- $AC + BD = AB + CD$
+- $AC + BD < AB$
+V [d(A,C)+d(B,D)>d(A,B)+d(C,D)&&Math.abs(d(A,O)+d(O,C)-d(A,C))<0.01&&Math.abs(d(B,O)+d(O,D)-d(B,D))<0.01,false,false,false]
+E Trong tam giác OAB: $OA + OB > AB$. Trong tam giác OCD: $OC + OD > CD$. Cộng lại: $(OA + OC) + (OB + OD) > AB + CD$, tức là $AC + BD > AB + CD$.
+#VD t2 TD,GQ
+Q Ba cạnh của một tam giác có độ dài 4 cm; $x$ cm; $2x$ cm với $x$ là số nguyên. Có bao nhiêu giá trị của $x$?
+* 2
+- 1
+- 3
+- 4
+V [1,2,3,4,5,6,7,8].filter(x=>4+x>2*x&&3*x>4).length
+E Ta cần $2x < 4 + x$ và $4 < x + 2x$. Suy ra $x < 4$ và $3x > 4$. Vì $x$ là số nguyên nên $x = 2$ hoặc $x = 3$. Có 2 giá trị.
+#VDC t3 TD,GQ
+Q Có bao nhiêu tam giác (không kể thứ tự các cạnh) có chu vi 12 cm và độ dài ba cạnh (theo xentimét) là số nguyên?
+* 3
+- 2
+- 4
+- 5
+V (()=>{let n=0;for(let a=1;a<12;a++)for(let b=a;b<12;b++){const c=12-a-b;if(c>=b&&a+b>c)n++}return n})()
+E Cạnh lớn nhất nhỏ hơn nửa chu vi là 6 cm và không nhỏ hơn $12 : 3 = 4$ (cm) nên bằng 4 cm hoặc 5 cm. Nếu bằng 4 cm: 4; 4; 4. Nếu bằng 5 cm, hai cạnh kia có tổng 7 cm: 5; 2 hoặc 4; 3. Vậy có 3 tam giác.
+#VD t5 GT,MH
+Q Hai khu vườn A và B nằm cùng một phía của con kênh $d$. Gọi B' là điểm sao cho $d$ là đường trung trực của BB' (hình vẽ). Đặt máy bơm tại điểm C trên $d$ để dẫn nước đến A và B. Giá trị nhỏ nhất của $CA + CB$ bằng độ dài đoạn thẳng
+F {p:{A:[0,1.2,'nw'],B:[4,2,'ne'],"B'":[4,-2,'se'],C:[1,0,'s'],H:[4,0],X:[-0.6,0],Y:[5,0]},ln:['X Y d 0.1 0.2'],sg:['A C','C B',"C B'",'B H 1',"H B' 1"],an:['Y H B v']}
+* $AB'$
+- $AB$
+- $BB'$
+- $2AB$
+E Vì $d$ là đường trung trực của $BB'$ nên $CB = CB'$. Do đó $CA + CB = CA + CB' \ge AB'$. Dấu bằng xảy ra khi C là giao điểm của $d$ và đoạn thẳng $AB'$. Vậy giá trị nhỏ nhất là $AB'$.
+#VD t3 TD
+Q Một tam giác có chu vi 20 cm và độ dài ba cạnh (theo xentimét) là số nguyên. Cạnh lớn nhất của tam giác dài nhiều nhất là
+* 9 cm
+- 10 cm
+- 8 cm
+- 7 cm
+V 20/2-1
+E Gọi cạnh lớn nhất là $a$ (cm). Ta có $a < 20 - a$ nên $a < 10$. Vậy $a$ lớn nhất bằng 9, chẳng hạn ba cạnh 9 cm; 9 cm; 2 cm.
+#VDC t4 GT,GQ
+Q Cho tam giác ABC có $AB < AC$, AD là đường phân giác của góc A. Điểm M nằm giữa A và D (hình vẽ). Khẳng định nào sau đây đúng?
+F (k=>({p:{A:k.A('n'),B:k.B('sw'),C:k.C('se'),D:k.Da('s'),M:[1.2+0.5*(k.Da()[0]-1.2),1.4,'ne!']},sg:['A B','B C','C A','A D','M B','M C'],an:['B A D - 0.5','D A C - 0.57']}))(K([1.2,2.8],[0,0],[5,0]))
+* $MC - MB < AC - AB$
+- $MC - MB = AC - AB$
+- $MC - MB > AC - AB$
+- $MC < MB$
+V [d(M,C)-d(M,B)<d(A,C)-d(A,B),false,false,d(M,C)<d(M,B)]
+E Trên cạnh AC lấy E sao cho $AE = AB$. Khi đó $\triangle ABM = \triangle AEM$ (c.g.c) nên $MB = ME$. Trong tam giác MEC: $MC - ME < EC$. Mà $EC = AC - AE = AC - AB$. Vậy $MC - MB < AC - AB$.
+#VDC t1 TD,GQ
+Q Xét tính đúng, sai của các khẳng định sau.
++ Có tam giác mà độ dài ba cạnh tỉ lệ với 2; 3; 4. || Ba cạnh là $2k; 3k; 4k$ ($k > 0$) thoả mãn $4k < 2k + 3k$.
+- Có tam giác mà độ dài ba cạnh tỉ lệ với 1; 2; 3. || Ba cạnh là $k; 2k; 3k$ có $3k = k + 2k$, không thoả mãn bất đẳng thức tam giác.
++ Một tam giác có chu vi 30 cm thì mỗi cạnh đều nhỏ hơn 15 cm. || Mỗi cạnh nhỏ hơn tổng hai cạnh còn lại nên nhỏ hơn nửa chu vi.
++ Nếu $a, b, c$ là độ dài ba cạnh của một tam giác thì $a + 1$, $b + 1$, $c + 1$ cũng là độ dài ba cạnh của một tam giác. || Giả sử $a$ lớn nhất. Vì $a < b + c$ nên $a + 1 < b + c + 1 < (b + 1) + (c + 1)$.
+V [2+3>4,1+2>3,true,true]
+#VDC t5 GT,GQ
+Q Hai điểm A và B nằm về hai phía của đường thẳng $d$, đoạn thẳng AB dài 10 cm và cắt $d$ tại I. Điểm M thay đổi trên $d$ (hình vẽ).
+F {p:{A:[1,1.8,'n'],B:[4,-1.2,'s'],M:[1.4,0,'ssw'],I:[2.8,0,'ne'],X:[0,0],Y:[5,0]},ln:['X Y d 0.1 0.2'],sg:['A B','A M','M B']}
++ $MA + MB \ge 10$ cm với mọi vị trí của M. || Nếu M trùng I thì $MA + MB = AB$; nếu M khác I thì $MA + MB > AB$ (bất đẳng thức tam giác).
+- $MA + MB = 10$ cm với mọi vị trí của M. || Khi M khác I, ba điểm A, M, B tạo thành tam giác nên $MA + MB > 10$ cm.
++ $MA + MB$ nhỏ nhất khi M trùng I. || Khi đó $MA + MB = AB = 10$ cm, là giá trị nhỏ nhất.
+- Nếu M khác I và $MA = 4$ cm thì MB có thể bằng 6 cm. || Trong tam giác MAB: $MB > AB - MA = 10 - 4 = 6$ (cm).
+V [true,Math.abs(d(M,A)+d(M,B)-d(A,B))<1e-6,Math.abs(d(I,A)+d(I,B)-d(A,B))<1e-6,6>10-4]
+#VDC t3 TD,GQ
+Q Có bao nhiêu tam giác cân (kể cả tam giác đều) có chu vi 15 cm và độ dài các cạnh (theo xentimét) là số nguyên?
+A 4
+V (()=>{let n=0;for(let b=1;b<8;b++){const a=15-2*b;if(a>0&&a<2*b)n++}return n})()
+E Gọi cạnh bên là $b$, cạnh đáy là $a$ (cm): $a = 15 - 2b$ và $a < 2b$. Suy ra $15 - 2b < 2b$, tức là $4b > 15$, $b \ge 4$; đồng thời $a > 0$ nên $b \le 7$. Vậy $b$ nhận các giá trị 4; 5; 6; 7, có 4 tam giác.
+#VDC t4 TD,GQ
+Q Cho tam giác ABC có $AB = 8$ cm, $AC = 5$ cm, M là trung điểm của BC. Biết độ dài AM (theo xentimét) là số nguyên. Hỏi AM có thể nhận bao nhiêu giá trị?
+A 5
+V [1,2,3,4,5,6,7,8].filter(x=>2*x>3&&2*x<13).length
+E Trên tia đối của tia MA lấy D sao cho $MD = MA$. Ta có $\triangle ABM = \triangle DCM$ nên $CD = AB = 8$ cm. Trong tam giác ACD: $8 - 5 < AD < 8 + 5$, tức là $3 < 2AM < 13$, hay $1,5 < AM < 6,5$. Vậy AM có thể bằng 2; 3; 4; 5; 6 (cm), gồm 5 giá trị.
+#VD t5 MH,GQ
+Q Một sợi dây thép dài 140 cm được uốn thành một tam giác cân có một cạnh dài 30 cm. Hỏi cạnh dài nhất của tam giác đó dài bao nhiêu xentimét?
+A 55
+V (140-30)/2
+E Nếu cạnh bên dài 30 cm thì cạnh đáy dài $140 - 60 = 80$ (cm), không thoả mãn vì $80 > 30 + 30$. Vậy cạnh đáy dài 30 cm, mỗi cạnh bên dài $(140 - 30) : 2 = 55$ (cm). Cạnh dài nhất là 55 cm.
+#VD t2 TD,GQ
+Q Một tam giác có độ dài hai cạnh là 4 cm và 9 cm, độ dài cạnh còn lại (theo xentimét) là số nguyên. Biết chu vi tam giác (theo xentimét) là bội của 10. Tính độ dài cạnh còn lại (đơn vị: cm).
+A 7
+V [6,7,8,9,10,11,12].filter(x=>(13+x)%10===0)[0]
+E Gọi $x$ (cm) là độ dài cạnh còn lại: $5 < x < 13$. Chu vi bằng $13 + x$, nằm giữa 18 và 26. Bội của 10 trong khoảng này là 20, do đó $x = 7$.
