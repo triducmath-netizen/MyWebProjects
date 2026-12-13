@@ -4,7 +4,7 @@ import {
   rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
 } from '../portal/quiz-common.js?v=20261221a';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261221a';
-import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261223a';
+import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261224c';
 
 let ctx; // { state, classSelect, rerender }
 let opts = {}; // { bank: true, back } khi mở từ Ngân hàng đề

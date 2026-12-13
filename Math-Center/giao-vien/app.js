@@ -4,8 +4,8 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm, copyBox, fmtDateTime,
 } from '../portal/common.js?v=20261212a';
 import { SUPABASE_URL } from '../portal/config.js';
-import { renderQuizTab } from './quiz.js?v=20261223a';
-import { renderBankTab } from './bank.js?v=20261223a';
+import { renderQuizTab } from './quiz.js?v=20261224c';
+import { renderBankTab } from './bank.js?v=20261224c';
 import { renderOnlineTab } from './online-results.js?v=20261223a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
 import { renderWeeklyReportTab, editAssessmentItems } from './weekly-report.js?v=20261221a';
