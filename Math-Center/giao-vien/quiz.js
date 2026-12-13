@@ -4,7 +4,7 @@ import {
   rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
 } from '../portal/quiz-common.js?v=20261221a';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261221a';
-import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261221a';
+import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261223a';
 
 let ctx; // { state, classSelect, rerender }
 let opts = {}; // { bank: true, back } khi mở từ Ngân hàng đề
@@ -452,12 +452,15 @@ async function renderResults(view, quizId) {
     sb.from('quiz_questions').select('*').eq('quiz_id', quizId).order('position').order('id'),
   ]);
   if (error) { view.append(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  const [{ data: students }, { data: doneBefore }] = await Promise.all([
+  const [{ data: students }, { data: doneBefore }, { data: replacedPairs }] = await Promise.all([
     sb.from('students').select('id, code, full_name').eq('class_id', z.class_id).order('full_name'),
     // Đề giao lại: em đã làm ở lần giao trước thì không làm lại bản này.
     sb.rpc('quiz_done_elsewhere_students', { p_quiz: quizId }),
+    // Đã quá hạn và giao lại: em chưa làm chỉ tính ở bản mới.
+    sb.rpc('quiz_replaced_pairs', { p_quizzes: [quizId] }),
   ]);
   const before = new Set(doneBefore || []);
+  const replaced = new Set((replacedPairs || []).map((p) => p.student_id));
   const byStudent = new Map((attempts || []).map((a) => [a.student_id, a]));
   const done = (attempts || []).filter((a) => a.submitted_at);
   // Quá hạn mà không làm → hiện 0 điểm, nhưng KHÔNG tính vào điểm trung bình.
@@ -469,6 +472,7 @@ async function renderResults(view, quizId) {
     const a = byStudent.get(s.id);
     let status;
     if (!a && before.has(s.id)) status = el('span', { class: 'badge', text: 'Đã làm ở lần giao trước' });
+    else if (!a && replaced.has(s.id)) status = el('span', { class: 'badge', text: 'Đã giao lại' });
     else if (isMissed(z, a)) status = el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })));
     else if (!a) status = el('span', { class: 'badge warn', text: 'Chưa làm' });
     else if (!a.submitted_at) status = el('span', { class: 'badge', text: 'Đang làm' });
@@ -483,7 +487,7 @@ async function renderResults(view, quizId) {
       el('td', {}, status),
       el('td', { class: 'small', text: a?.submitted_at ? fmtDateTime(a.submitted_at) : '' }),
       el('td', {}, el('div', { class: 'acts' },
-        !a && !before.has(s.id) ? el('button', { class: 'btn btn-outline btn-sm', text: 'Nhập điểm bài giấy',
+        !a && !before.has(s.id) && !replaced.has(s.id) ? el('button', { class: 'btn btn-outline btn-sm', text: 'Nhập điểm bài giấy',
           onclick: () => paperScoreDialog(z, s, a, maxPts) }) : null,
         a?.submitted_at && !manual ? el('button', { class: 'btn btn-outline btn-sm', text: 'Xem bài', onclick: () => showAttempt(s, a, questions) }) : null,
         // Điểm không sửa được; chỉ quản trị viên được xóa để làm lại / nhập lại.

@@ -163,15 +163,18 @@ export async function renderHomeworkResults(view, homeworkId, ctx, back) {
   const { data: copies } = await sb.from('quizzes').select('id, student_id, sort_order').eq('homework_id', homeworkId);
   const ids = (copies || []).map((z) => z.id);
   await Promise.all(ids.map((id) => sb.rpc('finalize_expired_attempts', { p_quiz: id })));
-  const [{ data: attempts }, { data: students }] = await Promise.all([
+  const [{ data: attempts }, { data: students }, { data: replacedPairs }] = await Promise.all([
     ids.length ? sb.from('quiz_attempts').select('*').in('quiz_id', ids) : Promise.resolve({ data: [] }),
     sb.from('students').select('id, code, full_name').in('id', (copies || []).map((z) => z.student_id)).order('full_name'),
+    sb.rpc('quiz_replaced_pairs', { p_quizzes: ids }),
   ]);
+  // Đã quá hạn và giao lại: em chưa làm chỉ tính ở lượt mới.
+  const replaced = new Set((replacedPairs || []).map((p) => p.quiz_id));
   const copyOf = new Map((copies || []).map((z) => [z.student_id, z]));
   const attemptOf = new Map((attempts || []).map((a) => [a.quiz_id, a]));
   const done = (attempts || []).filter((a) => a.submitted_at);
   // Quá hạn mà không làm → hiện 0 điểm, nhưng KHÔNG tính vào điểm trung bình.
-  const missedOf = (z) => !!z && isMissed({ class_id: h.class_id, published: h.published, due_at: h.due_at }, attemptOf.get(z.id));
+  const missedOf = (z) => !!z && !replaced.has(z.id) && isMissed({ class_id: h.class_id, published: h.published, due_at: h.due_at }, attemptOf.get(z.id));
   const on10 = done.map((a) => (Number(a.score) / Number(a.max_score || 1)) * 10);
   const avg = on10.length ? on10.reduce((s, x) => s + x, 0) / on10.length : null;
 
@@ -179,6 +182,7 @@ export async function renderHomeworkResults(view, homeworkId, ctx, back) {
     const z = copyOf.get(s.id);
     const a = z && attemptOf.get(z.id);
     const status = missedOf(z) ? el('div', {}, el('b', { text: '0 / 10' }), el('div', {}, el('span', { class: 'badge warn', text: MISSED_TEXT })))
+      : !a && z && replaced.has(z.id) ? el('span', { class: 'badge', text: 'Đã giao lại' })
       : !a ? el('span', { class: 'badge warn', text: 'Chưa làm' })
       : !a.submitted_at ? el('span', { class: 'badge', text: 'Đang làm' })
         : el('b', { text: `${fmtNum(a.score)} / ${fmtNum(a.max_score)}` });

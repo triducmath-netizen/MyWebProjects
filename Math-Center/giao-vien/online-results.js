@@ -70,13 +70,16 @@ export async function renderOnlineTab(view, { state, isAdmin, rerender }) {
   const sameExam = (z) => (z?.class_id == null ? null
     : z.homework_id != null ? `L${z.grade}|${z.topic}` : z.source_quiz_id != null ? `S${z.source_quiz_id}` : null);
   const triedExam = new Set(attempts.filter((a) => sameExam(a.quizzes)).map((a) => `${sameExam(a.quizzes)}:${a.student_id}`));
+  // Đã quá hạn và giao lại: em chưa làm chỉ tính ở bản mới.
+  const { data: replacedPairs } = await sb.rpc('quiz_replaced_pairs', { p_quizzes: overdue.map((z) => z.id) });
+  const replaced = new Set((replacedPairs || []).map((p) => `${p.quiz_id}:${p.student_id}`));
   const missedRows = [];
   for (const z of overdue) {
     // Bài về nhà: đề riêng của một em. Bài của lớp: các em đang ở lớp, có tài khoản trước hạn nộp.
     const who = z.student_id != null ? [byId.get(z.student_id)].filter(Boolean)
       : myStudents.filter((s) => s.class_id === z.class_id && (!s.created_at || new Date(s.created_at) < new Date(z.due_at)));
     for (const s of who) {
-      if (tried.has(`${z.id}:${s.id}`) || triedExam.has(`${sameExam(z)}:${s.id}`) || !isMissed(z, null)) continue;
+      if (tried.has(`${z.id}:${s.id}`) || triedExam.has(`${sameExam(z)}:${s.id}`) || replaced.has(`${z.id}:${s.id}`) || !isMissed(z, null)) continue;
       missedRows.push({ id: `m${z.id}-${s.id}`, missed: true, quiz_id: z.id, student_id: s.id, quizzes: z });
     }
   }

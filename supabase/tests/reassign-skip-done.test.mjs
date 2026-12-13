@@ -75,8 +75,24 @@ const assign = (quiz) => as('t1', `select public.assign_bank_quiz(1, ${quiz}, '$
 // Lần giao 1: em A làm xong, em B chưa làm.
 const C1 = await assign(P);
 await as('s1', 'select public.start_quiz($1)', [C1]);
+const blocked = (r, e) => !!e && /còn hiệu lực/.test(e.message);
+await expect('Đang còn hạn: không giao trùng được', () => assign(P), blocked);
+// Cho bản giao 1 quá hạn.
+await db.query("update public.quizzes set due_at = now() - interval '1 second' where id = $1", [C1]);
+await expect('Quá hạn, chưa giao lại: em B vẫn thấy bản cũ (không nộp)', () => as('s2', 'select id from public.quizzes where id = $1', [C1]), rows(1));
 // Lần giao 2 (giao lại cùng đề).
 const C2 = await assign(P);
+await expect('Giao lại rồi: không giao thêm lần nữa khi còn hạn', () => assign(P), blocked);
+await expect('Em B: bản cũ chưa làm không còn hiện', () => as('s2', 'select id from public.quizzes where id = $1', [C1]), rows(0));
+await expect('Phụ huynh em B: danh sách không có bản cũ', () => as('s2', 'select id from public.child_quiz_list(2) where id = $1', [C1]), rows(0));
+await expect('GV: biết bản cũ của em B đã được thay', () => as('t1', 'select public.quiz_replaced_pairs($1::bigint[]) as r', [[C1]]),
+  (r, e) => !e && r.rows[0].r.length === 1 && Number(r.rows[0].r[0].student_id) === 2);
+await expect('GV lớp khác: không xem được cặp đã thay', () => as('t2', 'select public.quiz_replaced_pairs($1::bigint[]) as r', [[C1]]),
+  (r, e) => !e && r.rows[0].r.length === 0);
+await expect('GV: danh sách "đã làm lần trước" của bản cũ không gồm em bị thay', () => as('t1', 'select public.quiz_done_elsewhere_students($1) as id', [C1]), rows(0));
+await expect('Báo cáo tuần: em B không còn dòng "không nộp" của bản cũ', () => as('t1', 'select public.class_week_report(1, now()::date) as r'),
+  (r, e) => !e && !r.rows[0].r.scores.some((x) => x.key === `q${C1}` && Number(x.student_id) === 2)
+    && r.rows[0].r.scores.some((x) => x.key === `q${C1}` && Number(x.student_id) === 1));
 await expect('Em A (đã làm): không thấy bản giao lại', () => as('s1', 'select id from public.quizzes where id = $1', [C2]), rows(0));
 await expect('Em A: vẫn thấy bản đã làm', () => as('s1', 'select id from public.quizzes where id = $1', [C1]), rows(1));
 await expect('Em A: không bắt đầu được bản giao lại', () => as('s1', 'select public.start_quiz($1)', [C2]),
@@ -104,6 +120,19 @@ await expect('Em B: có đề ở lượt giao lại', () => db.query('select id
 await expect('Báo cáo tuần: em A không có dòng ở bản giao lại, em B có', () => as('t1', 'select public.class_week_report(1, $1::date) as r', [due]),
   (r, e) => { if (e) return false; const sc = r.rows[0].r.scores.filter((x) => x.key === `q${C2}`);
     return !sc.some((x) => Number(x.student_id) === 1) && sc.some((x) => Number(x.student_id) === 2); });
+
+// Thu hồi thì được giao lại.
+await db.query('update public.quizzes set published = false where id = $1', [C2]);
+await expect('Đã thu hồi: giao lại được', () => assign(P), (r, e) => !e);
+
+// Bài về nhà: quá hạn rồi giao lại → em chưa làm chỉ còn đề mới.
+const old = (await db.query('select id from public.quizzes where homework_id = $1 and student_id = 2', [H2.homework_id])).rows[0].id;
+await db.query("update public.quizzes set due_at = now() - interval '1 second' where homework_id in ($1, $2)", [H1.homework_id, H2.homework_id]);
+const H3 = (await as('t1', `select public.assign_homework(1, 'Số nguyên', '${due}', 45) as r`)).rows[0].r;
+await expect('Về nhà giao lại: em B chỉ thấy đề của lượt mới', () => as('s2', 'select homework_id from public.quizzes where homework_id is not null'),
+  (r, e) => !e && r.rows.length === 1 && Number(r.rows[0].homework_id) === Number(H3.homework_id));
+await expect('Về nhà giao lại: GV biết đề cũ đã được thay', () => as('t1', 'select public.quiz_replaced_pairs($1::bigint[]) as r', [[old]]),
+  (r, e) => !e && r.rows[0].r.length === 1);
 
 console.log(`\n${pass} đạt, ${fail} lỗi`);
 process.exit(fail ? 1 : 0);
