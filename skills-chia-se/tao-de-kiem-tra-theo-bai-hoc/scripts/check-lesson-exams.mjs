@@ -1,19 +1,37 @@
 #!/usr/bin/env node
-// Kiểm tra file đề kiểm tra theo bài (22 câu, thang THPT 2025) trước khi tải lên.
-//   node <SKILL>/scripts/check-lesson-exams.mjs [--partial] [--matrix ma-tran.md] de-thi/toan-12/theo-bai/bai-12-tich-phan.json
+// Kiểm tra đề theo bài trước khi tải lên. Khuôn từ 16/12/2026: mỗi bài 3 đề (mức độ 1, 2, 3), 45 phút, 8–2–4 câu.
+//   node <SKILL>/scripts/check-lesson-exams.mjs [--partial] [--matrix ma-tran.md] de-thi/toan-8/bai-33-*.json
 // Thoát với mã 1 nếu có lỗi. Cảnh báo (WARN) không chặn tải lên.
-//   --partial        : chưa đủ 20 đề của bài (từng đề vẫn phải đạt).
+//   --partial        : chưa đủ 3 đề của bài (từng đề vẫn phải đạt).
+//   --bo-20-de       : bộ kiểu cũ (20 đề tương đương, 90 phút, 12–4–6 câu, trong theo-bai/) — chỉ dùng khi sửa bộ đã có.
 //   --matrix <file>  : ghi ma trận đề (mức độ, cờ thực tế) cho giáo viên ra file Markdown.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-import { loadCatalog, findLesson } from './tien-do.mjs';
+import { loadCatalog, findTopic } from './tien-do.mjs';
 
 const require = createRequire(import.meta.url);
 
-export const FORMAT = {
+export const FORMAT_3 = {
+  time_limit_min: 45,
+  parts: { mcq: { count: 8, points: 0.5 }, tf: { count: 2, points: 2 }, short: { count: 4, points: 0.5 } },
+  total: 10,
+  examsPerLesson: 3,
+  minPractical: 2,      // câu thực tế ≥ 20% số điểm…
+  minPracticalCount: 3, // …và ≥ 20% số câu (3/14)
+  maxCalc: 2,
+};
+const LEVEL_NO = { tb: 1, kha: 2, gioi: 3 };
+// Mỗi mức: [điều kiện đạt, lời báo]. c = số câu theo NB/TH/VD/VDC.
+const LEVEL_RULES = {
+  tb: [(c) => c.NB >= 3 && c.NB + c.TH >= 10 && c.VDC === 0, 'mức độ 1 cần NB ≥ 3, NB + TH ≥ 10, không có VDC'],
+  kha: [(c) => c.NB <= 2 && c.TH >= 4 && c.VD + c.VDC >= 5 && c.VDC <= 1, 'mức độ 2 cần NB ≤ 2, TH ≥ 4, VD + VDC ≥ 5, VDC ≤ 1'],
+  gioi: [(c) => c.NB === 0 && c.VD + c.VDC >= 9 && c.VDC >= 1, 'mức độ 3 cần NB = 0, VD + VDC ≥ 9, VDC ≥ 1'],
+};
+// Bộ 20 đề kiểu cũ (--bo-20-de)
+export const FORMAT_20 = {
   time_limit_min: 90,
   parts: { mcq: { count: 12, points: 0.25 }, tf: { count: 4, points: 1 }, short: { count: 6, points: 0.5 } },
   total: 10,
@@ -97,7 +115,8 @@ const ANTI_CALC = /(?<![\p{L}\\])[abmk](?![\p{L}(])|f\(x\)(?!\s*=)|hình|bảng|
 
 const BIG_NUMBER = /(?<![\d.,])\d{5,}(?![\d])|\d{1,3}(?:[ .]\d{3}){2,}/; // ≥ 5 chữ số liền: dễ phải bấm máy
 
-export function checkFiles(paths, { partial = false } = {}) {
+export function checkFiles(paths, { partial = false, bo20 = false } = {}) {
+  const FORMAT = bo20 ? FORMAT_20 : FORMAT_3;
   const errors = [];
   const warns = [];
   const exams = [];
@@ -112,12 +131,14 @@ export function checkFiles(paths, { partial = false } = {}) {
     const where = (s) => `${p} › ${s}`;
     const baseDir = dirname(resolve(p));
     if (!Number.isInteger(doc.grade) || doc.grade < 6 || doc.grade > 12) errors.push(where('grade phải là số nguyên 6–12'));
-    if (typeof doc.topic !== 'string' || !/^Bài \d+\. \S/.test(doc.topic)) errors.push(where('topic phải có dạng "Bài <số>. <tên bài đúng SGK>"'));
+    const isReview = (bo20 ? /^Ôn tập chương [IVXL]+$/ : /^Ôn tập Chương [IVXL]+\. \S/).test(doc.topic ?? '');
+    if (typeof doc.topic !== 'string' || !(/^Bài \d+\. \S/.test(doc.topic) || isReview)) errors.push(where('topic phải có dạng "Bài <số>. <tên bài đúng SGK>" hoặc "Ôn tập Chương <số La Mã>. <tên chương>"'));
     if (typeof doc.chapter !== 'string' || !/^Chương [IVXL]+\. \S/.test(doc.chapter)) errors.push(where('chapter phải có dạng "Chương <số La Mã>. <tên chương đúng SGK>"'));
-    const lessonNo = Number(/^Bài (\d+)\./.exec(doc.topic ?? '')?.[1]) || null;
     // Tên chương, tên bài phải khớp nguyên văn mục lục SGK (tai-lieu/muc-luc-sgk.json).
-    const sgk = lessonNo && findLesson(catalog, doc.grade, lessonNo);
-    if (lessonNo && !sgk) errors.push(where(`không có Toán ${doc.grade} Bài ${lessonNo} trong mục lục SGK`));
+    // "Ôn tập chương IV" mang số của bài cuối chương (để web xếp ngay sau bài đó).
+    const sgk = typeof doc.topic === 'string' ? findTopic(catalog, doc.grade, doc.topic) : null;
+    const lessonNo = sgk?.no ?? (Number(/^Bài (\d+)\./.exec(doc.topic ?? '')?.[1]) || null);
+    if ((lessonNo || isReview) && !sgk) errors.push(where(`không có Toán ${doc.grade} · ${doc.topic} trong mục lục SGK`));
     else if (sgk) {
       if (doc.topic !== sgk.lesson) errors.push(where(`topic phải đúng nguyên văn SGK: "${sgk.lesson}"`));
       if (doc.chapter !== sgk.chapter) errors.push(where(`chapter phải đúng nguyên văn SGK: "${sgk.chapter}"`));
@@ -129,7 +150,8 @@ export function checkFiles(paths, { partial = false } = {}) {
 
     for (const e of doc.exams) {
       const at = (s) => where(`${e.slug ?? e.title ?? '?'} › ${s}`);
-      const exam = { ...e, grade: doc.grade, topic: doc.topic, chapter: doc.chapter, lesson_no: lessonNo,
+      if (!bo20 && !(e.level in LEVEL_NO)) errors.push(at('mỗi đề phải ghi level: tb | kha | gioi'));
+      const exam = { ...e, grade: doc.grade, topic: doc.topic, chapter: doc.chapter, lesson_no: lessonNo, lesson_key: sgk?.key ?? null,
         level: e.level ?? doc.level ?? 'kha', _file: p, _dir: baseDir };
       exams.push(exam);
       lessons.get(lessonKey).push(exam);
@@ -137,6 +159,12 @@ export function checkFiles(paths, { partial = false } = {}) {
       else if (slugs.has(e.slug)) errors.push(at(`slug trùng với ${slugs.get(e.slug)}`));
       else slugs.set(e.slug, p);
       if (!e.title?.trim()) errors.push(at('thiếu title'));
+      for (const t of [e.title, e.description]) if (t && /Trung bình|Khá|Giỏi|\b(?:NB|TH|VDC?)\b/.test(t)) errors.push(at('title / description chỉ ghi "mức độ 1/2/3", không ghi Trung bình/Khá/Giỏi hay NB/TH/VD'));
+      if (!bo20 && LEVEL_NO[e.level]) {
+        const n = LEVEL_NO[e.level];
+        if (e.title !== `${doc.topic} — Đề ${n}`) errors.push(at(`title phải là "${doc.topic} — Đề ${n}"`));
+        if (!String(e.description ?? '').startsWith(`Đề luyện tập mức độ ${n} (`)) errors.push(at(`description phải bắt đầu bằng "Đề luyện tập mức độ ${n} (…): "`));
+      }
       if (!['tb', 'kha', 'gioi'].includes(exam.level)) errors.push(at('level phải là tb | kha | gioi'));
       if (e.time_limit_min !== FORMAT.time_limit_min) errors.push(at(`time_limit_min phải là ${FORMAT.time_limit_min}`));
       if (!Array.isArray(e.questions)) { errors.push(at('thiếu questions')); continue; }
@@ -147,23 +175,31 @@ export function checkFiles(paths, { partial = false } = {}) {
         if (n !== FORMAT.parts[k].count) errors.push(at(`phần ${k}: cần ${FORMAT.parts[k].count} câu, đang có ${n}`));
       }
       const sorted = [...kinds].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-      if (kinds.join() !== sorted.join()) errors.push(at('thứ tự câu phải là: 12 trắc nghiệm → 4 đúng/sai → 6 trả lời ngắn'));
+      if (kinds.join() !== sorted.join()) errors.push(at('thứ tự câu phải là: trắc nghiệm → đúng/sai → trả lời ngắn'));
       const total = e.questions.reduce((s, q) => s + (Number(q.points) || 0), 0);
       if (Math.abs(total - FORMAT.total) > 1e-9) errors.push(at(`tổng điểm ${total}, phải là ${FORMAT.total}`));
 
       const mcqAnswers = [];
       const tfPatterns = [];
-      const levelCount = { NB: 0, TH: 0, VD: 0 };
+      const levelCount = { NB: 0, TH: 0, VD: 0, VDC: 0 };
       let practical = 0;
+      let practicalCount = 0;
       let calcCount = 0;
 
       e.questions.forEach((q, i) => {
         const qa = (s) => at(`câu ${i + 1} (${q.kind}) › ${s}`);
         if (FORMAT.parts[q.kind] && q.points !== FORMAT.parts[q.kind].points) errors.push(qa(`points phải là ${FORMAT.parts[q.kind].points}`));
-        if (!['NB', 'TH', 'VD'].includes(q.muc)) errors.push(qa('muc phải là NB | TH | VD'));
+        // Nhãn cho phiếu điểm tuần
+        for (const k of ['dang', 'kien_thuc']) {
+          if (typeof q[k] !== 'string' || !q[k].trim()) (bo20 ? warns : errors).push(qa(`thiếu nhãn ${k}`));
+          else if (q[k].includes('|')) errors.push(qa(`nhãn ${k} không được chứa "|"`));
+        }
+        const nl = Array.isArray(q.nang_luc) ? q.nang_luc : [];
+        if (!nl.length || nl.length > 3 || nl.some((c) => !['TD', 'MH', 'GQ', 'GT', 'CC'].includes(c))) (bo20 ? warns : errors).push(qa('nang_luc phải là 1–3 mã trong TD, MH, GQ, GT, CC'));
+        if (!(bo20 ? ['NB', 'TH', 'VD'] : ['NB', 'TH', 'VD', 'VDC']).includes(q.muc)) errors.push(qa(`muc phải là NB | TH | VD${bo20 ? '' : ' | VDC'}`));
         else levelCount[q.muc]++;
         if (typeof q.thuc_te !== 'boolean') errors.push(qa('thuc_te phải là true/false'));
-        else if (q.thuc_te) practical += Number(q.points) || 0;
+        else if (q.thuc_te) { practical += Number(q.points) || 0; practicalCount++; }
         if (typeof q.bam_may !== 'boolean') errors.push(qa('bam_may phải là true/false (câu nhập thẳng vào máy tính có ra đáp án không)'));
         else if (q.bam_may) {
           calcCount++;
@@ -184,7 +220,7 @@ export function checkFiles(paths, { partial = false } = {}) {
           let figKey = '';
           if (q.image) { try { figKey = createHash('md5').update(readFileSync(resolve(baseDir, String(q.image)))).digest('hex'); } catch { figKey = String(q.image); } }
           const key = norm(q.prompt) + '|' + norm((q.options || []).join('|')) + '|' + figKey;
-          if (prompts.has(key)) errors.push(qa(`trùng nguyên văn câu trong ${prompts.get(key)} — các đề tương đương phải đổi số liệu`));
+          if (prompts.has(key)) errors.push(qa(`trùng nguyên văn câu trong ${prompts.get(key)} — mỗi câu phải khác nhau thật sự`));
           else prompts.set(key, `${e.slug} câu ${i + 1}`);
         }
         if (!q.explanation?.trim() || q.explanation.trim().length < 20) errors.push(qa('lời giải chi tiết quá ngắn hoặc thiếu'));
@@ -211,7 +247,7 @@ export function checkFiles(paths, { partial = false } = {}) {
           } catch (err) { errors.push(qa(`${label}: ${err.message}`)); }
         }
         if (!q.image && NEEDS_FIGURE.test(q.prompt ?? '')) errors.push(qa('câu nhắc tới hình / bảng biến thiên nhưng chưa có "image"'));
-        else if (!q.image && SHOULD_FIGURE.test(q.prompt ?? '')) warns.push(qa('câu có đối tượng hình học / đồ thị — nên có hình vẽ'));
+        else if (!q.image && !q.ly_do_khong_hinh && SHOULD_FIGURE.test(q.prompt ?? '')) warns.push(qa('câu có đối tượng hình học / đồ thị — vẽ hình, hoặc ghi "ly_do_khong_hinh" (chỉ khi hình làm lộ đáp án hay không giúp gì)'));
 
         if (q.kind === 'mcq' || q.kind === 'tf') {
           if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => typeof o !== 'string' || !o.trim())) errors.push(qa('cần đúng 4 options không rỗng'));
@@ -264,23 +300,33 @@ export function checkFiles(paths, { partial = false } = {}) {
 
       exam._levels = levelCount;
       exam._practical = practical;
-      for (const [lv, [lo, hi]] of Object.entries(FORMAT.levels)) {
+      exam._practicalCount = practicalCount;
+      if (!bo20 && LEVEL_RULES[e.level] && !LEVEL_RULES[e.level][0](levelCount)) errors.push(at(`mức độ câu lệch (NB ${levelCount.NB}, TH ${levelCount.TH}, VD ${levelCount.VD}, VDC ${levelCount.VDC}): ${LEVEL_RULES[e.level][1]}`));
+      for (const [lv, [lo, hi]] of Object.entries(FORMAT.levels ?? {})) {
         if (levelCount[lv] < lo || levelCount[lv] > hi) errors.push(at(`số câu ${lv} = ${levelCount[lv]}, cần ${lo}–${hi} (tỉ lệ NB:TH:VD ≈ 4:3:3)`));
       }
       exam._calc = calcCount;
       if (calcCount > FORMAT.maxCalc) errors.push(at(`${calcCount} câu bấm máy ra ngay, tối đa ${FORMAT.maxCalc}`));
       if (practical + 1e-9 < FORMAT.minPractical) errors.push(at(`câu thực tế mới được ${practical} điểm, cần ít nhất ${FORMAT.minPractical} điểm (20%)`));
-      if (mcqAnswers.length === 12) {
+      if (practicalCount < (FORMAT.minPracticalCount ?? 0)) errors.push(at(`mới có ${practicalCount} câu thực tế, cần ít nhất ${FORMAT.minPracticalCount}/14 câu (20%)`));
+      if (mcqAnswers.length === FORMAT.parts.mcq.count) {
         const counts = [0, 1, 2, 3].map((k) => mcqAnswers.filter((x) => x === k).length);
-        if (Math.max(...counts) > 5 || Math.min(...counts) < 1) errors.push(at(`đáp án trắc nghiệm phân bố lệch (${counts.join('/')} cho A/B/C/D)`));
+        if (Math.max(...counts) > (bo20 ? 5 : 3) || Math.min(...counts) < 1) errors.push(at(`đáp án trắc nghiệm phân bố lệch (${counts.join('/')} cho A/B/C/D)`));
       }
-      if (tfPatterns.length === 4 && new Set(tfPatterns).size === 1) warns.push(at(`4 câu Đúng/Sai cùng mẫu đáp án ${tfPatterns[0]} — nên đổi`));
+      if (tfPatterns.length > 1 && new Set(tfPatterns).size === 1) warns.push(at(`các câu Đúng/Sai cùng mẫu đáp án ${tfPatterns[0]} — nên đổi`));
     }
   }
 
-  // Mỗi bài: đủ 20 đề, các đề tương đương (cùng dạng, mức độ, cờ thực tế ở từng vị trí câu).
+  // Bộ 3 đề: đúng một đề cho mỗi mức độ. Bộ 20 đề kiểu cũ: các đề tương đương (cùng dạng, mức độ, cờ thực tế ở từng vị trí câu).
   for (const [k, list] of lessons) {
     if (!partial && list.length !== FORMAT.examsPerLesson) errors.push(`${k}: cần đúng ${FORMAT.examsPerLesson} đề, đang có ${list.length}`);
+    if (!bo20) {
+      for (const lv of Object.keys(LEVEL_NO)) {
+        const n = list.filter((x) => x.level === lv).length;
+        if (n > 1 || (!partial && n < 1)) errors.push(`${k}: cần đúng 1 đề mức độ ${LEVEL_NO[lv]}, đang có ${n}`);
+      }
+      continue;
+    }
     const ref = list.find((x) => Array.isArray(x.questions));
     for (const x of list) {
       if (x === ref || !Array.isArray(x.questions) || x.questions.length !== ref.questions.length) continue;
@@ -297,8 +343,25 @@ export function checkFiles(paths, { partial = false } = {}) {
 }
 
 // Ma trận đề cho giáo viên (Markdown).
-export function matrixMarkdown(lessons) {
+export function matrixMarkdown(lessons, { bo20 = false } = {}) {
   const lines = [];
+  if (!bo20) {
+    const phan = { mcq: 'I', tf: 'II', short: 'III' }, dau = (b) => (b ? '✓' : '');
+    for (const [k, list0] of lessons) {
+      const list = [...list0].sort((a, b) => LEVEL_NO[a.level] - LEVEL_NO[b.level]);
+      lines.push(`# Ma trận đề — ${k}`, '', '3 đề (mức độ 1, 2, 3) · 14 câu/đề · 45 phút · thang điểm 10', '', '| Đề | NB | TH | VD | VDC | Câu thực tế | Điểm thực tế | Câu bấm máy | Số hình | Đáp án trắc nghiệm |', '|---|---|---|---|---|---|---|---|---|---|');
+      for (const x of list) {
+        const qs = x.questions || [], c = x._levels ?? {};
+        lines.push(`| Mức độ ${LEVEL_NO[x.level]} | ${c.NB} | ${c.TH} | ${c.VD} | ${c.VDC} | ${x._practicalCount} | ${String(x._practical).replace('.', ',')} | ${x._calc} | ${qs.filter((q) => q.image).length} | ${qs.filter((q) => q.kind === 'mcq').map((q) => LETTERS[q.answer] ?? '?').join('')} |`);
+      }
+      for (const x of list) {
+        lines.push('', `## Mức độ ${LEVEL_NO[x.level]}`, '', '| Câu | Phần | Mức | Dạng bài | Thực tế | Bấm máy | Hình |', '|---|---|---|---|---|---|---|');
+        (x.questions || []).forEach((q, i) => lines.push(`| ${i + 1} | ${phan[q.kind] ?? '?'} | ${q.muc} | ${q.dang ?? ''} | ${dau(q.thuc_te)} | ${dau(q.bam_may)} | ${dau(q.image)} |`));
+      }
+      lines.push('');
+    }
+    return lines.join('\n');
+  }
   for (const [k, list] of lessons) {
     lines.push(`# Ma trận đề — ${k}`, '', `${list.length} đề · 22 câu/đề · 90 phút · thang điểm THPT 2025`, '');
     const ref = list[0];
@@ -322,17 +385,18 @@ export function matrixMarkdown(lessons) {
 if (process.argv[1]?.endsWith('check-lesson-exams.mjs')) {
   const args = process.argv.slice(2);
   const partial = args.includes('--partial');
+  const bo20 = args.includes('--bo-20-de');
   const mi = args.indexOf('--matrix');
   const matrixPath = mi >= 0 ? args[mi + 1] : null;
-  const files = args.filter((a, i) => a !== '--partial' && (mi < 0 || (i !== mi && i !== mi + 1)));
-  if (!files.length) { console.error('Cách dùng: node check-lesson-exams.mjs [--partial] [--matrix ma-tran.md] <file.json> [...]'); process.exit(2); }
+  const files = args.filter((a, i) => a !== '--partial' && a !== '--bo-20-de' && (mi < 0 || (i !== mi && i !== mi + 1)));
+  if (!files.length) { console.error('Cách dùng: node check-lesson-exams.mjs [--partial] [--bo-20-de] [--matrix ma-tran.md] <file.json> [...]'); process.exit(2); }
   if (!katex) console.log('WARN  chưa cài katex — không dựng thử công thức (chạy npm install trong thư mục skill)');
   if (!Resvg) console.log('WARN  chưa cài @resvg/resvg-js — không kiểm tra được hình SVG');
-  const { errors, warns, exams, lessons } = checkFiles(files, { partial });
+  const { errors, warns, exams, lessons } = checkFiles(files, { partial, bo20 });
   for (const w of warns) console.log(`WARN  ${w}`);
   for (const e of errors) console.log(`LỖI   ${e}`);
   for (const [k, list] of lessons) console.log(`${k}: ${list.length} đề`);
-  if (matrixPath) { writeFileSync(matrixPath, matrixMarkdown(lessons), 'utf8'); console.log(`Đã ghi ma trận đề: ${matrixPath}`); }
+  if (matrixPath) { writeFileSync(matrixPath, matrixMarkdown(lessons, { bo20 }), 'utf8'); console.log(`Đã ghi ma trận đề: ${matrixPath}`); }
   console.log(`\n${exams.length} đề, ${exams.reduce((s, e) => s + (e.questions?.length || 0), 0)} câu — ${errors.length} lỗi, ${warns.length} cảnh báo`);
   process.exit(errors.length ? 1 : 0);
 }

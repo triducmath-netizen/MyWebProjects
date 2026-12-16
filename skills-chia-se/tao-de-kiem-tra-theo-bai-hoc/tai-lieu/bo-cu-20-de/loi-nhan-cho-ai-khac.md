@@ -15,7 +15,7 @@ Nhiệm vụ: soạn **các đề số <7> đến <11>**, tương đương với
 Yêu cầu bắt buộc:
 - Trả về **một khối JSON duy nhất**, cùng dạng với đề gốc: giữ nguyên `grade`, `chapter`, `topic`, `level`; mảng `exams` chỉ gồm các đề được giao.
 - Mỗi đề: `slug` = `<toan12-bai12-tich-phan>-<nn>` (nn là số đề có 2 chữ số), `title` = `<Bài 12. Tích phân> — Đề <n>`, `sort_order` = n, `time_limit_min` = 90.
-- Ở **mỗi vị trí câu** (câu 1 đến 22), giữ đúng như đề gốc: `kind`, `muc`, `thuc_te`, `points`, có hình hay không. Chỉ đổi số liệu, hệ số, hàm số cùng dạng, bối cảnh thực tế cùng loại. Không chép nguyên văn câu của đề gốc.
+- Ở **mỗi vị trí câu** (câu 1 đến 22), giữ đúng như đề gốc: `kind`, `muc`, `dang`, `kien_thuc`, `nang_luc`, `thuc_te`, `points`, có hình hay không. Chỉ đổi số liệu, hệ số, hàm số cùng dạng, bối cảnh thực tế cùng loại. Không chép nguyên văn câu của đề gốc.
 - Không dùng kiến thức của các bài sau bài này. Số liệu đẹp, làm bằng tay được, không cần máy tính.
 - **Chống bấm máy** (quy tắc mục 4): học sinh có máy Casio fx-580VN X (tính được tích phân số, đạo hàm tại điểm, giải phương trình, bảng giá trị, thử phương án). Không ra câu mà nhập thẳng đề vào máy là ra đáp án; dùng tham số, hàm ẩn, đọc hình, mô hình hoá, suy luận. Giữ nguyên trường `bam_may` của đề gốc ở từng vị trí câu.
 - Phần III (`short`): đáp số là **một số** (nguyên hoặc thập phân hữu hạn, tối đa 4 ký tự), không phải biểu thức.

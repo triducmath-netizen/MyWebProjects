@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Tải đề kiểm tra theo bài lên ngân hàng đề triducmath.vn (sau khi đã kiểm tra).
-//   node <SKILL>/scripts/upload-lesson-exams.mjs [--partial] de-thi/toan-12/theo-bai/bai-12-tich-phan.json
+// Tải đề theo bài lên ngân hàng đề triducmath.vn (sau khi đã kiểm tra).
+//   node <SKILL>/scripts/upload-lesson-exams.mjs [--partial] de-thi/toan-8/bai-33-*-{tb,kha,gioi}.json
+// Bộ 3 đề vào ngân hàng luyện tập (giáo viên chọn mức độ để giao, học sinh tự luyện).
+//   --bo-20-de : bộ kiểu cũ (20 đề tương đương), vào phần bài về nhà chia ngẫu nhiên.
 // Hình SVG được đổi sang PNG rồi gửi kèm (hàm máy chủ import-exams lưu vào kho ảnh).
 //
 // Thông tin kết nối đọc theo thứ tự ưu tiên (không bao giờ in ra màn hình):
@@ -35,10 +37,11 @@ if (!env.SUPABASE_URL || !env.EXAM_IMPORT_TOKEN) {
 }
 
 const partial = process.argv.includes('--partial');
-const files = process.argv.slice(2).filter((a) => a !== '--partial');
-if (!files.length) { console.error('Cách dùng: node upload-lesson-exams.mjs [--partial] <file.json> [...]'); process.exit(2); }
+const bo20 = process.argv.includes('--bo-20-de');
+const files = process.argv.slice(2).filter((a) => a !== '--partial' && a !== '--bo-20-de');
+if (!files.length) { console.error('Cách dùng: node upload-lesson-exams.mjs [--partial] [--bo-20-de] <file.json> [...]'); process.exit(2); }
 
-const { errors, exams, lessons } = checkFiles(files, { partial });
+const { errors, exams, lessons } = checkFiles(files, { partial, bo20 });
 if (errors.length) {
   for (const e of errors) console.log(`LỖI   ${e}`);
   console.error(`\nKhông tải lên: còn ${errors.length} lỗi. Chạy scripts/check-lesson-exams.mjs để xem chi tiết.`);
@@ -47,13 +50,14 @@ if (errors.length) {
 
 const png64 = (dir, rel) => (rel ? figureToPng(resolve(dir, rel)).toString('base64') : undefined);
 
-// Chỉ gửi phần dữ liệu web dùng (bỏ verify, muc, thuc_te — các trường này chỉ để kiểm tra nội bộ).
+// Chỉ gửi phần dữ liệu web dùng (bỏ verify, thuc_te, bam_may — chỉ để kiểm tra nội bộ).
+// Nhãn muc / dang / kien_thuc / nang_luc gửi kèm cho phiếu điểm tuần.
 const payload = exams.map((e) => ({
   slug: e.slug, title: e.title, grade: e.grade, topic: e.topic, level: e.level,
-  usage: 'homework', chapter: e.chapter, lesson_no: e.lesson_no ?? undefined,
+  usage: bo20 ? 'homework' : 'practice', chapter: e.chapter, lesson_no: e.lesson_no ?? undefined,
   time_limit_min: e.time_limit_min, description: e.description ?? null, sort_order: e.sort_order ?? 0,
   questions: e.questions.map((q) => ({
-    kind: q.kind, prompt: q.prompt, options: q.kind === 'short' ? undefined : q.options,
+    kind: q.kind, muc: q.muc, dang: q.dang, kien_thuc: q.kien_thuc, nang_luc: q.nang_luc, prompt: q.prompt, options: q.kind === 'short' ? undefined : q.options,
     points: q.points, answer: q.answer, explanation: q.explanation,
     image_png: png64(e._dir, q.image), explanation_image_png: png64(e._dir, q.explanation_image),
   })),
@@ -104,7 +108,7 @@ if (imageMissing) console.error(`${imageMissing} đề bị mất hình trên we
 if (!partial && !fail && !imageMissing) {
   for (const list of lessons.values()) {
     const e = list[0];
-    markDone(e.grade, e.lesson_no, { so_de: list.length, file: e._file.split('\\').join('/') });
+    markDone(e.grade, e.lesson_key ?? e.lesson_no, { so_de: list.length, file: e._file.split('\\').join('/') });
     console.log(`Đã ghi tiến độ: Toán ${e.grade} · ${e.topic} — đã có đề.`);
   }
 }

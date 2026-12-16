@@ -1,0 +1,11 @@
+# Toán 8 · Ôn tập chương V. Dữ liệu và biểu đồ (Luyện tập chung + Bài tập cuối chương V) — phạm vi
+
+Nguồn: PDF SGK thầy Đức gửi (SGK KNTT Toán 8 tập một, tr. 93–110), đọc 04/12/2026. Bài 18 xem `toan-8-bai-18.md`.
+
+- Bài 18: thu thập trực tiếp/gián tiếp, tính đại diện; số liệu rời rạc/liên tục, dữ liệu không là số (sắp/không sắp thứ tự); giá trị không hợp lí.
+- Bài 19. Biểu diễn dữ liệu bằng bảng, biểu đồ: chuyển bảng ↔ biểu đồ; chọn biểu đồ: tranh hay cột (nhiều biểu tượng quá thì dùng cột; số không nguyên thì không dùng tranh); cột hay đoạn thẳng (thay đổi theo thời gian → đoạn thẳng; ít thời điểm vẫn dùng được cột); cột kép (so sánh hai tập dữ liệu) hay quạt tròn (tỉ lệ các phần trong tổng thể). Ví dụ: vé bóng đá, cân nặng thai nhi, tuổi thọ Đông Nam Á, bão, cỡ áo nam/nữ (Bảng 5.2), sách đọc 350/500/150 trên 1 000, mật độ dân số; BT 5.4–5.9 (biểu đồ tranh mỗi biểu tượng 3 bạn, đánh giá khách sạn, huy chương Mỹ–Nhật, giấy vụn 8A–8D, SEA Games, quạt loại quả 200 kg).
+- Bài 20. Phân tích số liệu dựa vào biểu đồ: gốc trục đứng khác 0 thì tỉ lệ chiều cao cột ≠ tỉ lệ số liệu (Ví dụ 1, LT1 món ăn 972/987/955); trục ngang chia không đều thì không dựa vào độ dốc (GDP, thất nghiệp); hai biểu đồ cùng dữ liệu khác thang đo (5.11); đọc quạt + tổng số → số lượng (cấu trúc dân số, GDP 0,4 nghìn tỉ USD); hai đường trên cùng biểu đồ (giờ ban ngày Canberra/Moscow, gió Nha Trang/Hà Nội); BT 5.10 (phế liệu, gốc 200), 5.12 (tỉ lệ đất rừng %), 5.13, 5.14 (cột kép thị phần).
+- Luyện tập chung: phiếu hỏi được chọn nhiều phương án → tổng lựa chọn > số người, không dùng quạt mà dùng cột; xu thế hai dãy số liệu trên biểu đồ đoạn thẳng. BT 5.15–5.18.
+- Bài tập cuối chương: 5.19–5.23 trắc nghiệm (số liệu liên tục, phương pháp quan sát, gốc trục ≠ 0, quạt cho tỉ lệ, đoạn thẳng cho thời gian); 5.24 (hai biểu đồ cùng dữ liệu khác gốc), 5.25–5.26 (dự đoán đội vô địch A–E, lập bảng), 5.27 (CLB Thể thao/Nghệ thuật 8A–8D → cột kép, quạt).
+- Không dùng: số trung bình, xác suất (Chương VIII), góc ở tâm quạt tròn. Dùng tỉ số phần trăm, phân số (lớp 6–7).
+- Chống bấm máy: dữ liệu nằm trên hình (đọc biểu đồ), câu chọn biểu đồ/nhận xét; phép tính còn lại chỉ cộng trừ, phần trăm số đẹp → mọi câu `bam_may: false`.
