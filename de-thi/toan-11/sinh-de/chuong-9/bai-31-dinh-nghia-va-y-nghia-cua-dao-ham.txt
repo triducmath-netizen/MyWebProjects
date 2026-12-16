@@ -1,0 +1,331 @@
+@chapter Chương IX. Đạo hàm
+@topic Bài 31. Định nghĩa và ý nghĩa của đạo hàm
+@file bai-31-dinh-nghia-va-y-nghia-cua-dao-ham
+@slug bai31-dinh-nghia-va-y-nghia-cua-dao-ham
+@hinh bai-31
+@t1 Tính đạo hàm tại một điểm bằng định nghĩa | Định nghĩa đạo hàm của hàm số tại một điểm
+@t2 Tìm đạo hàm trên một khoảng của hàm số đơn giản | Đạo hàm trên một khoảng, đạo hàm của hàm số bậc hai, y = x³, y = 1/x bằng định nghĩa
+@t3 Tìm hệ số góc của tiếp tuyến, tiếp điểm | Ý nghĩa hình học của đạo hàm
+@t4 Viết phương trình tiếp tuyến | Phương trình tiếp tuyến của đồ thị hàm số tại một điểm
+@t5 Đọc đồ thị và tiếp tuyến trên hình | Hệ số góc của tiếp tuyến qua đồ thị
+@t6 Vận tốc tức thời, tốc độ thay đổi tức thời | Ý nghĩa vật lí của đạo hàm trong bài toán thực tiễn
+
+## tb BDACCABD định nghĩa đạo hàm tại một điểm, đạo hàm của hàm số bậc hai, hệ số góc và phương trình tiếp tuyến của parabol, vận tốc tức thời của quả bóng rơi và vật ném lên.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và $x_0 ∈ (a; b)$. Đạo hàm của hàm số tại điểm $x_0$ (nếu tồn tại) là giới hạn hữu hạn nào sau đây?
+* $\lim\limits_{x → x_0} \dfrac{f(x) - f(x_0)}{x - x_0}$
+- $\lim\limits_{x → x_0} \dfrac{f(x) + f(x_0)}{x - x_0}$
+- $\lim\limits_{x → 0} \dfrac{f(x) - f(x_0)}{x - x_0}$
+- $\lim\limits_{x → x_0} \dfrac{f(x) - f(x_0)}{x + x_0}$
+E Theo định nghĩa, $f'(x_0) = \lim\limits_{x → x_0} \dfrac{f(x) - f(x_0)}{x - x_0}$ nếu giới hạn này tồn tại và hữu hạn. Phương án @2 dùng tổng thay cho hiệu; phương án @3 cho $x$ dần tới $0$ thay vì dần tới $x_0$.
+#NB t2 TD
+Q Đạo hàm của hàm số $y = 5x^2$ trên $ℝ$ là
+* $y' = 10x$
+- $y' = 5x$
+- $y' = 10x^2$
+- $y' = 2x$
+V (D=>[x=>10*x,x=>5*x,x=>10*x*x,x=>2*x].map(g=>[-1.5,0.5,2].every(x=>Math.abs(g(x)-D(x=>5*x*x,x))<1e-6)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Với hằng số $c$ ta có $\left(cx^2\right)' = 2cx$. Do đó $y' = 2 \cdot 5x = 10x$. Phương án @2 quên nhân $2$; phương án @3 giữ nguyên số mũ $2$.
+#NB t6 TD
+Q Một vật chuyển động thẳng có phương trình $s = s(t)$ ($s$ tính bằng mét, $t$ tính bằng giây). Vận tốc tức thời của vật tại thời điểm $t_0$ là
+* $v(t_0) = s'(t_0)$
+- $v(t_0) = s(t_0)$
+- $v(t_0) = \dfrac{s(t_0)}{t_0}$
+- $v(t_0) = \dfrac{s(t_0) - s(0)}{t_0}$
+E Nếu phương trình chuyển động là $s = s(t)$ thì vận tốc tức thời tại thời điểm $t_0$ là $v(t_0) = s'(t_0)$. Phương án @4 là vận tốc trung bình trong khoảng thời gian từ $0$ đến $t_0$.
+#NB t3 TD bm
+Q Hệ số góc của tiếp tuyến của parabol $y = x^2$ tại điểm có hoành độ $x_0 = 3$ là
+F {ax:[-3.6,4.2,-1,10.6],u:30,xt:[3],yt:[9],fn:['x*x'],p:{M:[3,9,'e'],Mx:[3,0],My:[0,9]},ds:['M Mx','M My']}
+* $6$
+- $9$
+- $3$
+- $2$
+V rd((D=>D(x=>x*x,3))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5),6)
+E Hệ số góc của tiếp tuyến tại điểm có hoành độ $x_0$ là $k = y'(x_0)$. Vì $y' = 2x$ nên $k = 2 \cdot 3 = 6$. Phương án @2 là tung độ $y(3) = 9$ của tiếp điểm.
+#TH t1 TD
+Q Khi tính đạo hàm của hàm số $f(x) = x^2 + x$ tại điểm $x_0 = 1$ bằng định nghĩa, với $x ≠ 1$, tỉ số $\dfrac{f(x) - f(1)}{x - 1}$ sau khi rút gọn bằng
+* $x + 2$
+- $x + 1$
+- $x - 2$
+- $2x + 1$
+V (f=>[x=>x+2,x=>x+1,x=>x-2,x=>2*x+1].map(g=>[-3,0,2.5,7].every(x=>ok(g(x),(f(x)-f(1))/(x-1)))))(x=>x*x+x)
+E Ta có $f(1) = 2$ nên $f(x) - f(1) = x^2 + x - 2 = (x - 1)(x + 2)$. Với $x ≠ 1$: $\dfrac{f(x) - f(1)}{x - 1} = x + 2$. Từ đó $f'(1) = \lim\limits_{x → 1} (x + 2) = 3$. Phương án @2 do phân tích sai $x^2 + x - 2 = (x - 1)(x + 1)$; phương án @4 là đạo hàm $f'(x)$ chứ không phải tỉ số.
+#TH t4 TD
+Q Phương trình tiếp tuyến của parabol $y = 2x^2$ tại điểm có hoành độ $x_0 = 1$ là
+F {ax:[-2.4,2.6,-1,5.4],u:50,xt:[1],yt:[2],fn:['2*x*x'],p:{A:[1,2,'e'],Ax:[1,0],Ay:[0,2]},ds:['A Ax','A Ay']}
+* $y = 4x - 2$
+- $y = 4x + 2$
+- $y = 4x - 4$
+- $y = 2x$
+V (D=>(f=>[[4,-2],[4,2],[4,-4],[2,0]].map(([a,b])=>ok(a+b,f(1))&&Math.abs(a-D(f,1))<1e-6))(x=>2*x*x))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Ta có $y' = 4x$ nên hệ số góc $k = y'(1) = 4$; tung độ tiếp điểm $y_0 = 2 \cdot 1^2 = 2$. Phương trình tiếp tuyến: $y - 2 = 4(x - 1)$ hay $y = 4x - 2$. Phương án @3 quên cộng $y_0$; phương án @4 lấy nhầm $y_0 = 2$ làm hệ số góc.
+#TH t5 GT
+Q Cho hàm số $y = f(x)$ có đồ thị $(C)$ như hình bên. Đường thẳng $d$ đi qua hai điểm $A(1; 1)$ và $B(0; -1)$ là tiếp tuyến của $(C)$ tại điểm $A$. Giá trị của $f'(1)$ là
+F {ax:[-2.2,3.2,-2.4,4.6],u:46,xt:[1],yt:[1,-1],fn:['x*x'],lw:['2 -1 -1 d'],p:{A:[1,1,'nw'],B:[0,-1,'e'],Ax:[1,0],Ay:[0,1]},ds:['A Ax','A Ay'],tx:[[-1.9,3.9,'(C)',{it:true}]]}
+* $2$
+- $1$
+- $-1$
+- $\dfrac{1}{2}$
+V (1-(-1))/(1-0)
+E $f'(1)$ là hệ số góc của tiếp tuyến $d$ tại $A$. Đường thẳng $d$ đi qua $A(1; 1)$ và $B(0; -1)$ nên có hệ số góc $k = \dfrac{1 - (-1)}{1 - 0} = 2$. Vậy $f'(1) = 2$. Phương án @2 lấy nhầm tung độ của $A$; phương án @4 lấy nghịch đảo của hệ số góc.
+#TH t6 MH tt
+Q Một quả bóng được thả rơi tự do, quãng đường rơi được sau $t$ giây là $s(t) = 4,9t^2$ (m). Vận tốc tức thời của quả bóng tại thời điểm $t = 2$ giây là
+* $19,6$ m/s
+- $9,8$ m/s
+- $39,2$ m/s
+- $4,9$ m/s
+V rd((D=>D(t=>4.9*t*t,2))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5),6)
+E Vận tốc tức thời là $v(t) = s'(t) = 2 \cdot 4,9t = 9,8t$ (m/s). Tại $t = 2$: $v(2) = 19,6$ m/s. Phương án @2 là vận tốc tại $t = 1$; phương án @3 nhân nhầm $s'(t) = 19,6t$.
+#TH t2 TD
+Q Cho hàm số $f(x) = x^2 - 4x + 3$. Xét tính đúng sai của các khẳng định sau:
+M ý b, d tính được bằng máy nhưng ý a, c phải phân tích và lấy giới hạn theo định nghĩa
++ $f(x) - f(1) = (x - 1)(x - 3)$. || $f(1) = 0$ nên $f(x) - f(1) = x^2 - 4x + 3 = (x - 1)(x - 3)$.
+- $f'(1) = 2$. || $f'(1) = \lim\limits_{x → 1} \dfrac{(x - 1)(x - 3)}{x - 1} = \lim\limits_{x → 1} (x - 3) = -2$.
++ $f'(x) = 2x - 4$ với mọi $x ∈ ℝ$. || Với $x_0$ bất kì: $f(x) - f(x_0) = (x - x_0)(x + x_0) - 4(x - x_0) = (x - x_0)(x + x_0 - 4)$, nên $f'(x_0) = \lim\limits_{x → x_0} (x + x_0 - 4) = 2x_0 - 4$.
+- Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $2$ có hệ số góc dương. || Hệ số góc là $f'(2) = 2 \cdot 2 - 4 = 0$, không dương (tiếp tuyến song song với trục hoành).
+V (D=>(f=>[[-2,0.5,4].every(x=>ok(f(x)-f(1),(x-1)*(x-3))),Math.abs(D(f,1)-2)<1e-6,[-1,0,3].every(x=>Math.abs(D(f,x)-(2*x-4))<1e-6),D(f,2)>1e-6])(x=>x*x-4*x+3))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+#TH t6 MH,GQ tt
+Q Một vật được ném thẳng đứng lên trên từ mặt đất. Độ cao của vật sau $t$ giây là $h(t) = 19,6t - 4,9t^2$ (m). Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của vật tại thời điểm $t$ là $v(t) = 19,6 - 9,8t$ (m/s). || $v(t) = h'(t) = 19,6 - 2 \cdot 4,9t = 19,6 - 9,8t$.
++ Tại thời điểm $t = 1$ giây, vận tốc của vật là $9,8$ m/s. || $v(1) = 19,6 - 9,8 = 9,8$ (m/s).
+- Vật đạt độ cao lớn nhất tại thời điểm $t = 4$ giây. || Vật lên cao nhất khi vận tốc bằng $0$: $19,6 - 9,8t = 0 \Leftrightarrow t = 2$ (giây). Thời điểm $t = 4$ là lúc vật chạm đất vì $h(4) = 78,4 - 78,4 = 0$.
+- Khi chạm đất, vận tốc của vật có độ lớn $9,8$ m/s. || Vật chạm đất khi $h(t) = 0$, $t > 0$, tức $t = 4$. Khi đó $v(4) = 19,6 - 39,2 = -19,6$ (m/s), độ lớn $19,6$ m/s.
+V (D=>(h=>[[0.5,1,3].every(t=>Math.abs(D(h,t)-(19.6-9.8*t))<1e-6),Math.abs(D(h,1)-9.8)<1e-6,Math.abs(D(h,4))<1e-6,Math.abs(Math.abs(D(h,4))-9.8)<1e-6])(t=>19.6*t-4.9*t*t))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+#TH t3 TD
+Q Tiếp tuyến của parabol $y = x^2 - 2x + 5$ tại điểm $M$ có hệ số góc bằng $4$. Tìm hoành độ của điểm $M$.
+N tiếp điểm chưa biết, hình không giúp thêm
+A 3
+V ints(x=>2*x-2===4)[0]
+E Ta có $y' = 2x - 2$. Hệ số góc của tiếp tuyến tại $M(x_0; y_0)$ là $y'(x_0) = 2x_0 - 2 = 4$, suy ra $x_0 = 3$.
+#TH t4 TD
+Q Tiếp tuyến của parabol $y = -x^2 + 4x$ tại điểm có hoành độ $x_0 = 1$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
+N câu chỉ cần lập phương trình tiếp tuyến
+A 1
+V (f=>f(1)-(-2*1+4)*1)(x=>-x*x+4*x)
+E Ta có $y' = -2x + 4$, $y'(1) = 2$ và $y(1) = 3$. Tiếp tuyến: $y - 3 = 2(x - 1)$ hay $y = 2x + 1$. Cho $x = 0$ được $y = 1$.
+#VD t6 MH,GQ tt
+Q Một quả bóng được thả rơi tự do từ độ cao $44,1$ m so với mặt đất. Quãng đường rơi được sau $t$ giây là $s(t) = 4,9t^2$ (m). Bỏ qua sức cản của không khí. Vận tốc của quả bóng (m/s) khi chạm đất bằng bao nhiêu?
+A 29,4
+V rd(9.8*Math.sqrt(44.1/4.9),6)
+E Quả bóng chạm đất khi $4,9t^2 = 44,1 \Leftrightarrow t^2 = 9 \Leftrightarrow t = 3$ (giây). Vận tốc $v(t) = s'(t) = 9,8t$, nên khi chạm đất $v(3) = 29,4$ m/s.
+#TH t1 TD
+Q Cho hàm số $f(x) = 3x^2 + 1$. Với $x ≠ 2$, ta có $\dfrac{f(x) - f(2)}{x - 2} = ax + b$ ($a$, $b$ là các hằng số). Tính $a + b$.
+A 9
+V (f=>{const a=(f(5)-f(2))/3-(f(4)-f(2))/2,b=(f(4)-f(2))/2-4*a;return a+b})(x=>3*x*x+1)
+E $f(x) - f(2) = 3x^2 - 12 = 3(x - 2)(x + 2)$. Với $x ≠ 2$: $\dfrac{f(x) - f(2)}{x - 2} = 3x + 6$. Vậy $a = 3$, $b = 6$ và $a + b = 9$ (từ đó $f'(2) = 12$).
+
+## kha CABDBDCA giới hạn liên quan đến đạo hàm, đạo hàm của y = x³, tiếp điểm, tiếp tuyến song song, vuông góc, đi qua một điểm, đọc tiếp tuyến trên đồ thị, cường độ dòng điện, ô tô phanh, độ dốc mặt cầu.
+#NB t2 TD
+Q Đạo hàm của hàm số $y = x^3$ trên $ℝ$ là
+* $y' = 3x^2$
+- $y' = x^2$
+- $y' = 3x$
+- $y' = 3x^3$
+V (D=>[x=>3*x*x,x=>x*x,x=>3*x,x=>3*x**3].map(g=>[-1.5,0.5,2].every(x=>Math.abs(g(x)-D(x=>x**3,x))<1e-6)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Với $x_0$ bất kì: $\dfrac{x^3 - x_0^3}{x - x_0} = x^2 + x x_0 + x_0^2 \to 3x_0^2$ khi $x → x_0$. Vậy $y' = 3x^2$. Phương án @3 hạ bậc sai: $x^3$ phải thành $3x^2$.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x_0 = 1$ và $f'(1) = 3$. Giới hạn $\lim\limits_{x → 1} \dfrac{f(x) - f(1)}{x^2 - 1}$ bằng
+* $\dfrac{3}{2}$
+- $3$
+- $6$
+- $\dfrac{3}{4}$
+V (L=>[1.5,3,6,0.75].map(v=>ok(v,L)))((f=>rd((f(1+1e-6)-f(1))/((1+1e-6)**2-1),4))(x=>3*x))
+E Với $x ≠ \pm 1$: $\dfrac{f(x) - f(1)}{x^2 - 1} = \dfrac{f(x) - f(1)}{x - 1} \cdot \dfrac{1}{x + 1}$. Khi $x → 1$, thừa số thứ nhất dần tới $f'(1) = 3$, thừa số thứ hai dần tới $\dfrac{1}{2}$. Giới hạn bằng $\dfrac{3}{2}$. Phương án @2 quên thừa số $\dfrac{1}{x + 1}$; phương án @3 nhân thay vì chia cho $2$.
+#TH t3 TD
+Q Tiếp tuyến của parabol $y = x^2 - 4x + 1$ song song với đường thẳng $y = 2x + 5$ có tiếp điểm là
+F {ax:[-3.4,6,-4,8.6],u:34,xt:[2],yt:[5,1],fn:[{f:'x*x-4*x+1',a:-1.2,b:5.2},{f:'2*x+5',a:-3.4,b:1.8,c:'#c62828'}],tx:[[4.6,7,'(P)',{it:true}],[-2.4,4.6,'y = 2x + 5',{c:'#c62828'}]]}
+* $(3; -2)$
+- $(3; 2)$
+- $(1; -2)$
+- $(2; -3)$
+V (f=>[[3,-2],[3,2],[1,-2],[2,-3]].map(([x,y])=>ok(2*x-4,2)&&ok(f(x),y)))(x=>x*x-4*x+1)
+E Tiếp tuyến song song với đường thẳng $y = 2x + 5$ nên có hệ số góc $2$ (và không trùng đường thẳng đó). Ta có $y' = 2x - 4 = 2 \Leftrightarrow x = 3$, $y(3) = 9 - 12 + 1 = -2$. Tiếp tuyến tại $(3; -2)$ là $y = 2x - 8$, khác $y = 2x + 5$. Phương án @2 tính sai dấu tung độ; phương án @3 giải nhầm $2x - 4 = -2$.
+#VD t4 TD,GQ
+Q Tiếp tuyến của parabol $y = x^2 - 2x - 3$ tại tiếp điểm có tung độ bằng $0$ và hoành độ dương có phương trình là
+F {ax:[-2.6,4.6,-4.6,5.4],u:40,xt:[-1,3],yt:[-3],fn:[{f:'x*x-2*x-3',a:-2.1,b:4.1}]}
+* $y = 4x - 12$
+- $y = -4x - 4$
+- $y = 4x + 12$
+- $y = 4x - 3$
+V (D=>(f=>[[4,-12],[-4,-4],[4,12],[4,-3]].map(([a,b])=>ok(a*3+b,0)&&Math.abs(a-D(f,3))<1e-6))(x=>x*x-2*x-3))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Tung độ bằng $0$: $x^2 - 2x - 3 = 0 \Leftrightarrow x = -1$ hoặc $x = 3$; hoành độ dương nên tiếp điểm là $(3; 0)$. Ta có $y' = 2x - 2$, $y'(3) = 4$. Tiếp tuyến: $y = 4(x - 3) = 4x - 12$. Phương án @2 là tiếp tuyến tại điểm $(-1; 0)$ có hoành độ âm; phương án @3 sai dấu khi khai triển.
+#TH t5 GT,TD
+Q Cho hàm số $y = f(x)$ có đồ thị $(C)$ và hai tiếp tuyến của $(C)$ tại hai điểm $A$, $B$ có hoành độ lần lượt là $1$ và $3$ như hình bên. Khẳng định nào sau đây đúng?
+F {ax:[-1.2,5,-1.5,5.6],u:44,xt:[1,3],yt:[],fn:['-x*x+4*x'],lw:['2 -1 1','-2 -1 9'],p:{A:[1,3,'w'],B:[3,3,'e'],Ax:[1,0],Bx:[3,0]},ds:['A Ax','B Bx'],tx:[[3.5,-1,'(C)',{it:true}]]}
+* $f'(1) > 0 > f'(3)$
+- $f'(1) < 0 < f'(3)$
+- $f'(1) = f'(3)$
+- $f'(1) > f'(3) > 0$
+V (D=>(f=>(a,b)=>[a>0&&0>b,a<0&&0<b,ok(a,b),a>b&&b>0])(0)(D(x=>-x*x+4*x,1),D(x=>-x*x+4*x,3)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E $f'(1)$ và $f'(3)$ lần lượt là hệ số góc của tiếp tuyến tại $A$ và tại $B$. Trên hình, tiếp tuyến tại $A$ đi lên từ trái sang phải nên $f'(1) > 0$; tiếp tuyến tại $B$ đi xuống nên $f'(3) < 0$. Vậy $f'(1) > 0 > f'(3)$. Phương án @3 sai vì hai tiếp tuyến không song song.
+#VD t6 MH,GQ tt
+Q Điện lượng truyền trong dây dẫn sau $t$ giây là $Q(t) = t^2 + 3t$ (culông). Cường độ dòng điện tức thời là đạo hàm của điện lượng theo thời gian. Cường độ dòng điện tức thời tại thời điểm $t = 2$ giây là
+* $7$ ampe
+- $10$ ampe
+- $5$ ampe
+- $4$ ampe
+V rd((D=>D(t=>t*t+3*t,2))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5),6)
+E Cường độ tức thời $I(t) = Q'(t) = 2t + 3$. Tại $t = 2$: $I(2) = 7$ (ampe). Phương án @2 là điện lượng $Q(2) = 10$; phương án @3 là cường độ trung bình $\dfrac{Q(2) - Q(0)}{2} = 5$ trong $2$ giây đầu.
+#VD t3 TD,GQ
+Q Trên parabol $y = x^2$, tiếp tuyến tại điểm $M$ vuông góc với đường thẳng $y = -\dfrac{1}{4}x + 1$. Hoành độ của điểm $M$ là
+F {ax:[-3.4,4.4,-1.6,6.4],u:42,xt:[],yt:[1],fn:['x*x',{f:'-x/4+1',c:'#c62828'}],tx:[[2.7,4,'y = x²',{it:true}]]}
+* $2$
+- $-\dfrac{1}{8}$
+- $\dfrac{1}{2}$
+- $-2$
+V ints(x=>ok(2*x*(-1/4),-1))[0]
+E Hai đường thẳng vuông góc thì tích hai hệ số góc bằng $-1$, nên tiếp tuyến có hệ số góc $k = 4$. Ta có $y' = 2x = 4 \Leftrightarrow x = 2$. Phương án @2 lấy $k = -\dfrac{1}{4}$ (nhầm song song); phương án @4 lấy $k = -4$.
+#TH t2 TD
+Q Cho hàm số $f(x) = ax^2 + b$ ($a$, $b$ là hằng số) thỏa mãn $f'(1) = 4$ và $f(1) = 5$. Khẳng định nào sau đây đúng?
+* $a = 2$, $b = 3$
+- $a = 4$, $b = 1$
+- $a = 2$, $b = 5$
+- $a = 1$, $b = 4$
+V [[2,3],[4,1],[2,5],[1,4]].map(([a,b])=>ok(2*a,4)&&ok(a+b,5))
+E Ta có $f'(x) = 2ax$ nên $f'(1) = 2a = 4$, suy ra $a = 2$. Từ $f(1) = a + b = 5$ được $b = 3$. Phương án @2 quên nhân $2$ khi tính đạo hàm.
+#VD t4 TD,GQ
+Q Cho parabol $(P)$: $y = x^2 - 2x + 2$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-1.6,3.8,-1,5.6],u:52,xt:[2],yt:[1,2],fn:['x*x-2*x+2'],p:{A:[1,0,'s']},tx:[[3.2,3.2,'(P)',{it:true}]]}
++ Đạo hàm của hàm số là $y' = 2x - 2$. || $\left(x^2\right)' = 2x$, đạo hàm của $-2x + 2$ là $-2$, nên $y' = 2x - 2$ (có thể kiểm lại bằng định nghĩa).
+- Tiếp tuyến của $(P)$ tại điểm có hoành độ $0$ có phương trình $y = 2x + 2$. || $y(0) = 2$, $y'(0) = -2$ nên tiếp tuyến là $y = -2x + 2$.
++ Tiếp tuyến của $(P)$ tại đỉnh của $(P)$ song song với trục hoành. || Đỉnh có hoành độ $x = 1$ và $y'(1) = 0$ nên tiếp tuyến tại đỉnh là $y = 1$, song song với trục hoành.
++ Có đúng hai tiếp tuyến của $(P)$ đi qua điểm $A(1; 0)$. || Tiếp tuyến tại điểm có hoành độ $x_0$: $y = (2x_0 - 2)(x - x_0) + x_0^2 - 2x_0 + 2$. Đi qua $A(1; 0)$: $0 = -2(x_0 - 1)^2 + (x_0 - 1)^2 + 1$, tức $(x_0 - 1)^2 = 1$, có hai giá trị $x_0 = 0$, $x_0 = 2$, cho hai tiếp tuyến $y = -2x + 2$ và $y = 2x - 2$.
+V (D=>(f=>[[-1,0.5,3].every(x=>Math.abs(D(f,x)-(2*x-2))<1e-6),Math.abs(D(f,0)-2)<1e-6&&ok(f(0),2),Math.abs(D(f,1))<1e-6,(()=>{let n=0;for(let i=-400;i<=400;i++){const x0=i/100;if(Math.abs((2*x0-2)*(1-x0)+f(x0))<1e-9)n++}return n===2})()])(x=>x*x-2*x+2))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+#VD t6 MH,GQ tt
+Q Một ô tô đang chạy thì người lái đạp phanh. Từ lúc đạp phanh, quãng đường ô tô đi được sau $t$ giây là $s(t) = 20t - 2t^2$ (m), với $0 ≤ t ≤ 5$. Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của ô tô tại lúc bắt đầu đạp phanh là $20$ m/s. || $v(t) = s'(t) = 20 - 4t$, nên $v(0) = 20$ m/s.
+- Sau $2$ giây kể từ lúc đạp phanh, vận tốc của ô tô là $16$ m/s. || $v(2) = 20 - 8 = 12$ (m/s).
++ Ô tô dừng hẳn sau $5$ giây kể từ lúc đạp phanh. || Ô tô dừng khi $v(t) = 20 - 4t = 0 \Leftrightarrow t = 5$ (giây).
+- Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi được $25$ m. || Quãng đường là $s(5) = 100 - 50 = 50$ (m).
+V (D=>(s=>[Math.abs(D(s,0)-20)<1e-6,Math.abs(D(s,2)-16)<1e-6,Math.abs(D(s,5))<1e-6,ok(s(5),25)])(t=>20*t-2*t*t))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+#VD t1 TD
+Q Cho hàm số $f(x) = ax^2 - x$ ($a$ là hằng số). Biết $\lim\limits_{x → 2} \dfrac{f(x) - f(2)}{x - 2} = 6$. Tìm $a$.
+A 1,75
+V (7)/4
+E Giới hạn đã cho chính là $f'(2)$. Ta có $f(x) - f(2) = a\left(x^2 - 4\right) - (x - 2) = (x - 2)(ax + 2a - 1)$, nên $f'(2) = \lim\limits_{x → 2} (ax + 2a - 1) = 4a - 1$. Từ $4a - 1 = 6$ suy ra $a = \dfrac{7}{4} = 1,75$.
+#VD t4 TD,GQ
+Q Tiếp tuyến của parabol $y = x^2$ tại điểm có hoành độ $2$ cắt trục hoành và trục tung lần lượt tại $A$ và $B$. Tính diện tích tam giác $OAB$ ($O$ là gốc toạ độ).
+N đề cho đủ dữ kiện bằng toạ độ, hình gợi ý đáp số
+A 2
+V (k=>{const b=4-2*k;return Math.abs(-b/k*b)/2})(4)
+E $y' = 2x$, $y'(2) = 4$, $y(2) = 4$. Tiếp tuyến: $y = 4(x - 2) + 4 = 4x - 4$. Cho $y = 0$ được $A(1; 0)$; cho $x = 0$ được $B(0; -4)$. Diện tích $S_{OAB} = \dfrac{1}{2} \cdot OA \cdot OB = \dfrac{1}{2} \cdot 1 \cdot 4 = 2$.
+#TH t3 TD,MH tt
+Q Một chiếc cầu có mặt cắt dạng parabol $y = -\dfrac{x^2}{400}$, trong đó gốc toạ độ đặt tại đỉnh cầu, trục $Ox$ nằm ngang, $x$ và $y$ tính bằng mét. Độ dốc của mặt cầu tại một điểm là hệ số góc của tiếp tuyến tại điểm đó. Tính độ dốc của mặt cầu tại điểm có hoành độ $x = -40$.
+N mặt cắt cho bằng công thức, hình không cần thiết
+A 0,2
+V rd(-2*(-40)/400,6)
+E Ta có $y = -\dfrac{1}{400}x^2$ nên $y' = -\dfrac{2x}{400} = -\dfrac{x}{200}$. Tại $x = -40$: $y'(-40) = \dfrac{40}{200} = 0,2$.
+#TH t3 TD
+Q Có bao nhiêu điểm có hoành độ là số nguyên thuộc đoạn $[0; 10]$ trên parabol $y = x^2 - 6x + 1$ mà tiếp tuyến tại đó có hệ số góc dương?
+N vẽ parabol sẽ thấy ngay đỉnh tại x = 3, lộ đáp án
+A 7
+V cnt(x=>2*x-6>0,0,10)
+E Hệ số góc của tiếp tuyến tại điểm có hoành độ $x$ là $y' = 2x - 6$. Điều kiện $2x - 6 > 0 \Leftrightarrow x > 3$. Các số nguyên thuộc $[0; 10]$ lớn hơn $3$ là $4; 5; \ldots; 10$, có $7$ số.
+
+## gioi DBCAADCB giới hạn dạng đạo hàm, đạo hàm của y = 1/x bằng định nghĩa, tiếp tuyến đi qua một điểm, tiếp tuyến của hypebol, đọc tiếp tuyến trên đồ thị, chi phí biên, đường ray tàu lượn, độ dốc cầu vượt.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x_0 = 1$ và $f'(1) = 2$. Giới hạn $\lim\limits_{h → 0} \dfrac{f(1 + 2h) - f(1)}{h}$ bằng
+* $4$
+- $2$
+- $1$
+- $8$
+V (f=>rd((f(1+2e-6)-f(1))/1e-6,4))(x=>2*x)
+E Đặt $k = 2h$, khi $h → 0$ thì $k → 0$ và $\dfrac{f(1 + 2h) - f(1)}{h} = 2 \cdot \dfrac{f(1 + k) - f(1)}{k} → 2f'(1) = 4$. Phương án @2 quên hệ số $2$; phương án @3 chia thay vì nhân.
+#VD t2 TD
+Q Dùng định nghĩa, đạo hàm của hàm số $y = \dfrac{1}{x}$ tại điểm $x_0 ≠ 0$ là
+* $-\dfrac{1}{x_0^2}$
+- $\dfrac{1}{x_0^2}$
+- $-\dfrac{1}{x_0}$
+- $\dfrac{1}{2x_0}$
+V (D=>[x=>-1/x/x,x=>1/x/x,x=>-1/x,x=>1/2/x].map(g=>[-2,0.5,3].every(x=>Math.abs(g(x)-D(t=>1/t,x))<1e-5)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Với $x ≠ x_0$: $\dfrac{\dfrac{1}{x} - \dfrac{1}{x_0}}{x - x_0} = \dfrac{x_0 - x}{x x_0 (x - x_0)} = -\dfrac{1}{x x_0}$. Khi $x → x_0$, giới hạn bằng $-\dfrac{1}{x_0^2}$. Phương án @2 sai dấu vì viết $x - x_0$ thay cho $x_0 - x$ ở tử.
+#VD t3 TD,GQ
+Q Tiếp tuyến của parabol $y = x^2 + 2x$ tại điểm $M$ song song với đường phân giác $y = x$ của góc phần tư thứ nhất. Toạ độ của điểm $M$ là
+F {ax:[-3.4,2.6,-1.8,4.6],u:50,xt:[-2,1],yt:[3],fn:[{f:'x*x+2*x',a:-3.4,b:1.3},{f:'x',c:'#c62828'}],tx:[[-3.2,1.8,'(P)',{it:true}],[2.1,3.1,'y = x',{c:'#c62828'}]]}
+* $\left(-\dfrac{1}{2}; -\dfrac{3}{4}\right)$
+- $\left(-\dfrac{1}{2}; \dfrac{3}{4}\right)$
+- $\left(\dfrac{1}{2}; \dfrac{5}{4}\right)$
+- $(0; 0)$
+V (f=>[[-0.5,-0.75],[-0.5,0.75],[0.5,1.25],[0,0]].map(([x,y])=>ok(2*x+2,1)&&ok(f(x),y)&&!ok(y,x)))(x=>x*x+2*x)
+E Tiếp tuyến song song với $y = x$ nên có hệ số góc $1$: $y' = 2x + 2 = 1 \Leftrightarrow x = -\dfrac{1}{2}$, $y\left(-\dfrac{1}{2}\right) = \dfrac{1}{4} - 1 = -\dfrac{3}{4}$. Tiếp tuyến $y = x - \dfrac{1}{4}$ không trùng $y = x$. Phương án @3 giải nhầm $2x + 2 = 3$; phương án @4 có hệ số góc $y'(0) = 2$.
+#VD t4 TD,GQ
+Q Các tiếp tuyến của parabol $(P)$: $y = x^2$ đi qua điểm $A(1; -3)$ là
+F {ax:[-3,3.4,-3.8,6],u:40,xt:[1],yt:[-3],fn:['x*x'],p:{A:[1,-3,'e'],Ax:[1,0],Ay:[0,-3]},ds:['A Ax','A Ay'],tx:[[2.3,3,'(P)',{it:true}]]}
+* $y = 6x - 9$ và $y = -2x - 1$
+- $y = 6x - 9$ và $y = 2x - 5$
+- $y = 2x - 5$
+- $y = -6x + 3$ và $y = 2x - 5$
+V [[[6,-9],[-2,-1]],[[6,-9],[2,-5]],[[2,-5]],[[-6,3],[2,-5]]].map(L=>L.every(([a,b])=>ok(a*1+b,-3)&&ok(b,-a*a/4))&&L.length===2)
+E Tiếp tuyến tại điểm có hoành độ $x_0$: $y = 2x_0(x - x_0) + x_0^2 = 2x_0 x - x_0^2$. Đi qua $A(1; -3)$: $-3 = 2x_0 - x_0^2 \Leftrightarrow x_0^2 - 2x_0 - 3 = 0 \Leftrightarrow x_0 = 3$ hoặc $x_0 = -1$. Ta được $y = 6x - 9$ và $y = -2x - 1$. Phương án @3 lấy hệ số góc $y'(1) = 2$ tại điểm có hoành độ $1$, nhưng $A$ không thuộc $(P)$.
+#VD t5 GT,TD
+Q Cho hàm số $y = f(x)$ có đồ thị $(C)$ như hình bên. Đường thẳng $d$ là tiếp tuyến của $(C)$ tại điểm $A(2; 2)$ và $d$ đi qua điểm $B(1; 0)$. Giới hạn $\lim\limits_{x → 2} \dfrac{f(x) - 2}{x - 2}$ bằng
+F {ax:[-2.4,3.6,-2.6,4.6],u:44,xt:[2],yt:[2],fn:['x*x/2'],lw:['2 -1 -2 d'],p:{A:[2,2,'nw'],B:[1,0,'se'],Ax:[2,0],Ay:[0,2]},ds:['A Ax','A Ay'],tx:[[-2.1,3.7,'(C)',{it:true}]]}
+* $2$
+- $1$
+- $0$
+- $4$
+V (2-0)/(2-1)
+E Vì $A(2; 2) ∈ (C)$ nên $f(2) = 2$, giới hạn đã cho là $f'(2)$, bằng hệ số góc của tiếp tuyến $d$. Đường thẳng $d$ đi qua $A(2; 2)$ và $B(1; 0)$ nên $k = \dfrac{2 - 0}{2 - 1} = 2$. Phương án @2 nhầm với hoành độ của $B$; phương án @3 thay $x = 2$ trực tiếp vào tử số.
+#VD t6 MH,GQ tt
+Q Tổng chi phí để một xưởng sản xuất $x$ sản phẩm là $C(x) = 0,02x^2 + 10x + 500$ (nghìn đồng). Chi phí biên tại mức sản xuất $x$ là $C'(x)$, dùng để ước tính chi phí làm thêm một sản phẩm. Chi phí biên tại mức sản xuất $x = 100$ là
+* $14$ nghìn đồng
+- $17$ nghìn đồng
+- $4$ nghìn đồng
+- $10$ nghìn đồng
+V rd((D=>D(x=>0.02*x*x+10*x+500,100))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5),6)
+E $C'(x) = 0,04x + 10$ nên $C'(100) = 4 + 10 = 14$ (nghìn đồng). Phương án @2 là chi phí trung bình $\dfrac{C(100)}{100} = 17$; phương án @3 quên đạo hàm của $10x$.
+#VDC t4 TD,GQ
+Q Tiếp tuyến tại một điểm bất kì của đồ thị hàm số $y = \dfrac{2}{x}$ cùng với hai trục toạ độ tạo thành một tam giác. Diện tích của tam giác đó
+F {ax:[-4.4,4.4,-4.4,4.4],u:40,xt:[1,2],yt:[1,2],fn:[{f:'2/x',a:0.46,b:4.4},{f:'2/x',a:-4.4,b:-0.46}],tx:[[3.2,1.3,'y = 2/x',{it:true}]]}
+* luôn bằng $4$
+- luôn bằng $2$
+- luôn bằng $8$
+- thay đổi theo vị trí của tiếp điểm
+V [0.5,1,3,-2].map(t=>{const k=-2/t/t,b=2/t-k*t;return Math.abs(b*(-b/k))/2}).every(S=>ok(S,4))?[true,false,false,false]:[false,false,false,true]
+E Tính bằng định nghĩa (tương tự hàm số $y = \dfrac{1}{x}$), ta có $y' = -\dfrac{2}{x^2}$. Tiếp tuyến tại $M\left(x_0; \dfrac{2}{x_0}\right)$: $y = -\dfrac{2}{x_0^2}(x - x_0) + \dfrac{2}{x_0} = -\dfrac{2}{x_0^2}x + \dfrac{4}{x_0}$. Tiếp tuyến cắt $Ox$ tại $(2x_0; 0)$, cắt $Oy$ tại $\left(0; \dfrac{4}{x_0}\right)$. Diện tích tam giác $S = \dfrac{1}{2} \cdot |2x_0| \cdot \left|\dfrac{4}{x_0}\right| = 4$, không phụ thuộc $x_0$. Phương án @2 quên rằng các giao điểm là $2x_0$ và $\dfrac{4}{x_0}$ (gấp đôi toạ độ tiếp điểm).
+#VD t6 MH tt
+Q Một quả bóng được thả rơi tự do từ độ cao $122,5$ m. Quãng đường rơi được sau $t$ giây là $s(t) = 4,9t^2$ (m). Bỏ qua sức cản của không khí. Vận tốc của quả bóng khi chạm đất là
+* $49$ m/s
+- $24,5$ m/s
+- $9,8$ m/s
+- $98$ m/s
+V rd(9.8*Math.sqrt(122.5/4.9),6)
+E Quả bóng chạm đất khi $4,9t^2 = 122,5 \Leftrightarrow t^2 = 25 \Leftrightarrow t = 5$ (giây). Vận tốc $v(t) = s'(t) = 9,8t$ nên khi chạm đất $v(5) = 49$ m/s. Phương án @2 là vận tốc trung bình $\dfrac{122,5}{5} = 24,5$ m/s.
+#VD t4 TD,GQ
+Q Cho parabol $(P)$: $y = x^2 - 4x + 3$ và đường thẳng $d$: $y = 2x - 6$. Xét tính đúng sai của các khẳng định sau:
+N vẽ d cùng (P) sẽ thấy ngay d tiếp xúc (P), lộ ý b
++ Đạo hàm của hàm số $y = x^2 - 4x + 3$ là $y' = 2x - 4$. || Tính bằng định nghĩa: $\dfrac{f(x) - f(x_0)}{x - x_0} = x + x_0 - 4 → 2x_0 - 4$.
++ Đường thẳng $d$ là tiếp tuyến của $(P)$. || $y'(3) = 2$ và $y(3) = 0$, nên tiếp tuyến tại điểm có hoành độ $3$ là $y = 2(x - 3) = 2x - 6$, chính là $d$.
+- Tiếp tuyến của $(P)$ tại giao điểm của $(P)$ với trục tung là $y = 4x + 3$. || Giao điểm với trục tung là $(0; 3)$, $y'(0) = -4$, nên tiếp tuyến là $y = -4x + 3$.
+- Có hai tiếp tuyến của $(P)$ song song với $d$. || Tiếp tuyến song song với $d$ phải có hệ số góc $2$: $2x - 4 = 2 \Leftrightarrow x = 3$, chỉ có một tiếp điểm, và tiếp tuyến tại đó trùng $d$. Không có tiếp tuyến nào song song với $d$.
+V (D=>(f=>[[-1,2,5].every(x=>Math.abs(D(f,x)-(2*x-4))<1e-6),Math.abs(D(f,3)-2)<1e-6&&ok(f(3),2*3-6),Math.abs(D(f,0)-4)<1e-6,false])(x=>x*x-4*x+3))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+#VD t6 MH,GQ tt
+Q Một kĩ sư thiết kế một đoạn đường ray tàu lượn có mặt cắt là một cung parabol $y = ax^2 + bx + c$, nối với đoạn dốc lên $L_1$ tại $P$ và đoạn dốc xuống $L_2$ tại $Q$. $L_1$, $L_2$ là các tiếp tuyến của parabol tại $P$, $Q$, có hệ số góc lần lượt là $0,4$ và $-0,6$ (hình bên). Gốc toạ độ đặt tại $P$, $x$ và $y$ tính bằng mét, khoảng cách theo phương ngang giữa $P$ và $Q$ là $50$ m. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-8,64,-13,9],u:7,xt:[[50,'50']],yt:[],fn:[{f:'-0.01*x*x+0.4*x',a:-1,b:52},{f:'0.4*x',a:-8,b:0,dash:true,c:'#c62828'},{f:'-0.6*x+25',a:50,b:60,dash:true,c:'#c62828'}],p:{P:[0,0,'nw'],Q:[50,-5,'s']},tx:[[-6,-4.6,'L₁',{it:true}],[58.5,-7.5,'L₂',{it:true}]]}
++ $c = 0$. || Parabol đi qua gốc toạ độ $P(0; 0)$ nên $c = 0$.
+- $b = -0,6$. || $y' = 2ax + b$, hệ số góc tại $P$ là $y'(0) = b = 0,4$.
++ $a = -0,01$. || Hệ số góc tại $Q$ ($x = 50$): $100a + 0,4 = -0,6$, suy ra $a = -0,01$.
++ Điểm $Q$ thấp hơn điểm $P$ là $5$ m. || $y(50) = -0,01 \cdot 2500 + 0,4 \cdot 50 = -25 + 20 = -5$, nên $Q$ thấp hơn $P$ là $5$ m.
+V ((b,a)=>[true,ok(b,-0.6),ok(a,-0.01),ok(a*2500+b*50,-5)])(0.4,(-0.6-0.4)/100)
+#VD t3 MH,GQ tt
+Q Một chiếc cầu vượt có mặt cắt dạng parabol $y = -ax^2$ ($a > 0$), với gốc toạ độ đặt tại đỉnh cầu, hai chân cầu ứng với $x = -100$ và $x = 100$ ($x$, $y$ tính bằng mét). Độ dốc tại mỗi điểm của mặt cầu là hệ số góc của tiếp tuyến tại điểm đó, và phải có giá trị tuyệt đối không vượt quá $0,1$. Chiều cao lớn nhất (m) có thể có từ đỉnh cầu đến mặt đường là bao nhiêu?
+N mặt cắt cho bằng công thức, hình không cần thiết
+A 5
+V (a=>a*100*100)(0.1/(2*100))
+E Ta có $y' = -2ax$. Với $-100 ≤ x ≤ 100$: $|y'| = 2a|x| ≤ 200a$, giá trị lớn nhất $200a$ đạt tại hai chân cầu. Điều kiện $200a ≤ 0,1 \Leftrightarrow a ≤ 0,0005$. Chiều cao từ đỉnh cầu đến mặt đường là $|y(100)| = 10\,000a ≤ 5$. Vậy chiều cao lớn nhất là $5$ m.
+#VD t1 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x = 2$, $f(2) = 3$ và $f'(2) = 5$. Tính $\lim\limits_{x → 2} \dfrac{x f(x) - 2f(2)}{x - 2}$.
+A 13
+V 2*5+3
+E Ta có $x f(x) - 2f(2) = x\left[f(x) - f(2)\right] + (x - 2)f(2)$. Do đó $\dfrac{x f(x) - 2f(2)}{x - 2} = x \cdot \dfrac{f(x) - f(2)}{x - 2} + f(2) → 2 \cdot 5 + 3 = 13$ khi $x → 2$.
+#VD t4 TD,GQ
+Q Có bao nhiêu tiếp tuyến của parabol $y = x^2 - 2x$ đi qua điểm $M(2; -1)$?
+N câu đếm tiếp tuyến bằng lập luận, hình làm lộ đáp án
+A 2
+V (()=>{let n=0;for(let i=-600;i<=600;i++){const x0=i/100;if(Math.abs((2*x0-2)*(2-x0)+x0*x0-2*x0+1)<1e-9)n++}return n})()
+E Tiếp tuyến tại điểm có hoành độ $x_0$: $y = (2x_0 - 2)(x - x_0) + x_0^2 - 2x_0$. Đi qua $M(2; -1)$: $-1 = (2x_0 - 2)(2 - x_0) + x_0^2 - 2x_0 = -x_0^2 + 4x_0 - 4$, tức $x_0^2 - 4x_0 + 3 = 0 \Leftrightarrow x_0 = 1$ hoặc $x_0 = 3$. Hai tiếp điểm khác nhau cho hai tiếp tuyến $y = -1$ và $y = 4x - 9$. Có $2$ tiếp tuyến.
+#VD t2 TD
+Q Cho hàm số $f(x) = ax^2 + bx + c$ có đạo hàm $f'(x) = 6x - 4$ với mọi $x$, và đồ thị của $f$ đi qua điểm $(1; 2)$. Tìm $c$.
+A 3
+V 2-(6/2)-(-4)
+E Bằng định nghĩa, đạo hàm của $f(x) = ax^2 + bx + c$ là $f'(x) = 2ax + b$. So sánh với $6x - 4$: $a = 3$, $b = -4$. Đồ thị đi qua $(1; 2)$ nên $a + b + c = 2$, suy ra $c = 2 - 3 + 4 = 3$.

@@ -1,0 +1,311 @@
+@chapter Chương IX. Đạo hàm
+@topic Bài 33. Đạo hàm cấp hai
+@file bai-33-dao-ham-cap-hai
+@slug bai33-dao-ham-cap-hai
+@hinh bai-33
+@t1 Tính đạo hàm cấp hai của hàm đa thức, phân thức | Khái niệm đạo hàm cấp hai
+@t2 Đạo hàm cấp hai của hàm số lượng giác | Đạo hàm cấp hai của các hàm số lượng giác
+@t3 Đạo hàm cấp hai của hàm số mũ, lôgarit | Đạo hàm cấp hai của các hàm số mũ, lôgarit
+@t4 Tìm tham số, chứng minh đẳng thức có đạo hàm cấp hai | Vận dụng đạo hàm cấp hai vào bài toán tìm hệ số, đẳng thức
+@t5 Tính gia tốc tức thời | Ý nghĩa cơ học của đạo hàm cấp hai
+@t6 Bài toán thực tế về chuyển động, dao động | Vận dụng đạo hàm cấp hai vào bài toán thực tiễn
+
+## tb DABCCBAD khái niệm đạo hàm cấp hai, đạo hàm cấp hai của hàm đa thức, phân thức, lượng giác, mũ, lôgarit, tìm hệ số, gia tốc tức thời, con lắc lò xo.
+#NB t1 TD
+Q Đạo hàm cấp hai của hàm số $y = x^4$ là
+* $y'' = 12x^2$
+- $y'' = 4x^3$
+- $y'' = 12x^3$
+- $y'' = 24x$
+E $y' = 4x^3$, $y'' = \left(4x^3\right)' = 12x^2$. Phương án @2 mới là đạo hàm cấp một; phương án @4 là đạo hàm của $12x^2$.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $y' = f'(x)$ tại mọi điểm thuộc khoảng $(a; b)$ và $y'$ có đạo hàm tại $x$. Đạo hàm cấp hai của hàm số $y = f(x)$ tại $x$ là
+* đạo hàm của hàm số $y' = f'(x)$ tại $x$
+- bình phương của $f'(x)$
+- tích $f(x) \cdot f'(x)$
+- giá trị $f'\left(f(x)\right)$
+E Theo định nghĩa, đạo hàm cấp hai của $y = f(x)$ là đạo hàm của $y'$, kí hiệu $y''$ hoặc $f''(x)$. Phương án @2 nhầm $f''(x)$ với $\left[f'(x)\right]^2$.
+#NB t5 TD
+Q Một chuyển động có phương trình $s = f(t)$. Gia tốc tức thời của chuyển động tại thời điểm $t$ là
+* $a(t) = f''(t)$
+- $a(t) = f'(t)$
+- $a(t) = \dfrac{f(t)}{t^2}$
+- $a(t) = \dfrac{f'(t)}{t}$
+E Ý nghĩa cơ học của đạo hàm cấp hai: gia tốc tức thời $a(t) = v'(t) = f''(t)$. Phương án @2 là vận tốc tức thời.
+#NB t2 TD
+Q Đạo hàm cấp hai của hàm số $y = \sin x$ là
+* $y'' = -\sin x$
+- $y'' = \sin x$
+- $y'' = \cos x$
+- $y'' = -\cos x$
+E $y' = \cos x$, $y'' = (\cos x)' = -\sin x$. Phương án @3 mới là đạo hàm cấp một.
+#TH t1 TD
+Q Đạo hàm cấp hai của hàm số $y = x^3 - 3x^2 + 2x$ là
+* $y'' = 6x - 6$
+- $y'' = 3x^2 - 6x + 2$
+- $y'' = 6x - 3$
+- $y'' = 6x$
+V (g=>[x=>6*x-6,x=>3*x*x-6*x+2,x=>6*x-3,x=>6*x].map(h=>[-1,0.5,2].every(x=>ok(h(x),g(x)))))(x=>6*x-6)
+E $y' = 3x^2 - 6x + 2$, $y'' = 6x - 6$. Phương án @2 là đạo hàm cấp một; phương án @3 quên nhân $2$ khi lấy đạo hàm của $3x^2$ ở bước hai.
+#TH t3 TD
+Q Đạo hàm cấp hai của hàm số $y = e^{2x}$ là
+* $y'' = 4e^{2x}$
+- $y'' = 2e^{2x}$
+- $y'' = e^{2x}$
+- $y'' = 4xe^{2x}$
+V (D2=>[x=>4*Math.exp(2*x),x=>2*Math.exp(2*x),x=>Math.exp(2*x),x=>4*x*Math.exp(2*x)].map(g=>[-1,0.3,1].every(x=>Math.abs(g(x)-D2(t=>Math.exp(2*t),x))<1e-3)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = 2e^{2x}$, $y'' = 2 \cdot 2e^{2x} = 4e^{2x}$. Phương án @2 là đạo hàm cấp một; phương án @3 quên nhân với đạo hàm của $2x$.
+#TH t4 TD
+Q Cho hàm số $f(x) = x^3 + ax^2$ ($a$ là hằng số). Biết $f''(1) = 10$. Giá trị của $a$ là
+* $2$
+- $4$
+- $5$
+- $3$
+V (10-6)/2
+E $f'(x) = 3x^2 + 2ax$, $f''(x) = 6x + 2a$. Từ $f''(1) = 6 + 2a = 10$ suy ra $a = 2$. Phương án @2 quên hệ số $2$ trong $2a$; phương án @3 lấy $2a = 10$.
+#TH t5 MH tt
+Q Một vật chuyển động thẳng có phương trình $s(t) = t^3 + 2t^2$, trong đó $s$ tính bằng mét và $t$ tính bằng giây. Gia tốc của vật tại thời điểm $t = 2$ giây là
+* $16$ m/s$^2$
+- $20$ m/s$^2$
+- $12$ m/s$^2$
+- $10$ m/s$^2$
+V 6*2+4
+E $v(t) = s'(t) = 3t^2 + 4t$, $a(t) = v'(t) = 6t + 4$. Tại $t = 2$: $a(2) = 16$ m/s$^2$. Phương án @2 là vận tốc $v(2) = 20$ m/s; phương án @3 quên đạo hàm của $2t^2$.
+#TH t1 TD
+Q Cho hàm số $f(x) = \dfrac{1}{x}$ với $x ≠ 0$. Xét tính đúng sai của các khẳng định sau:
+M máy tính chỉ tính đạo hàm cấp một tại một điểm; giá trị đạo hàm cấp hai phải tự lập công thức f''(x) rồi mới thay số, các ý khác cần lập luận
++ $f'(x) = -\dfrac{1}{x^2}$. || Theo bảng đạo hàm, $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$.
+- $f''(x) = -\dfrac{2}{x^3}$. || $f''(x) = \left(-x^{-2}\right)' = 2x^{-3} = \dfrac{2}{x^3}$.
++ $f''(1) = 2$. || $f''(1) = \dfrac{2}{1^3} = 2$.
+- $f''(x) > 0$ với mọi $x ≠ 0$. || Với $x < 0$ thì $x^3 < 0$ nên $f''(x) = \dfrac{2}{x^3} < 0$; chẳng hạn $f''(-1) = -2$.
+V (g=>[true,[-2,0.5,3].every(x=>ok(g(x),-2/x**3)),ok(g(1),2),[-3,-1,1,2].every(x=>g(x)>0)])(x=>2/x**3)
+#TH t6 MH,GQ tt
+Q Một vật gắn với con lắc lò xo dao động theo phương trình $x(t) = 4\cos (πt)$, trong đó $x$ tính bằng centimét và $t$ tính bằng giây (bỏ qua ma sát và sức cản không khí). Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của vật là $v(t) = -4π\sin (πt)$ (cm/s). || $v(t) = x'(t) = -4 \cdot (πt)' \sin (πt) = -4π\sin (πt)$.
++ Gia tốc của vật là $a(t) = -4π^2\cos (πt)$ (cm/s$^2$). || $a(t) = v'(t) = -4π \cdot π\cos (πt) = -4π^2\cos (πt)$.
+- Tại thời điểm $t = 1$ giây, gia tốc của vật bằng $-4π^2$ cm/s$^2$. || $a(1) = -4π^2\cos π = 4π^2$ (cm/s$^2$).
++ $a(t) = -π^2 x(t)$ với mọi $t$. || $a(t) = -4π^2\cos (πt) = -π^2 \cdot 4\cos (πt) = -π^2 x(t)$.
+M ý c chỉ thay số sau khi tự lập a(t) = x''(t); các ý còn lại cần biến đổi biểu thức
+V (x=>(a=>[true,[0.2,0.7].every(t=>ok(a(t),-4*Math.PI**2*Math.cos(Math.PI*t))),ok(a(1),-4*Math.PI**2),[0.1,0.9,1.6].every(t=>ok(a(t),-(Math.PI**2)*x(t)))])(t=>-4*Math.PI**2*Math.cos(Math.PI*t)))(t=>4*Math.cos(Math.PI*t))
+#TH t4 TD
+Q Cho hàm số $f(x) = ax^3 + bx$ ($a$, $b$ là hằng số) thỏa mãn $f''(1) = 12$ và $f'(0) = 3$. Tính $a + b$.
+A 5
+V (12/6)+3
+E $f'(x) = 3ax^2 + b$, $f''(x) = 6ax$. Từ $f''(1) = 6a = 12$ được $a = 2$; từ $f'(0) = b = 3$. Vậy $a + b = 5$.
+#TH t3 TD
+Q Đạo hàm cấp hai của hàm số $y = \ln (2x + 3)$ trên khoảng $\left(-\dfrac{3}{2}; +∞\right)$ có dạng $y'' = \dfrac{k}{(2x + 3)^2}$. Tìm $k$.
+A -4
+V (D2=>rd(D2(x=>Math.log(2*x+3),0)*9,3))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = \dfrac{2}{2x + 3} = 2(2x + 3)^{-1}$, $y'' = 2 \cdot (-1)(2x + 3)^{-2} \cdot 2 = -\dfrac{4}{(2x + 3)^2}$. Vậy $k = -4$.
+#TH t2 TD
+Q Hàm số $y = \cos 3x$ thỏa mãn đẳng thức $y'' + ky = 0$ với mọi $x ∈ ℝ$. Tìm $k$.
+A 9
+V (D2=>rd(-D2(x=>Math.cos(3*x),0.4)/Math.cos(1.2),3))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = -3\sin 3x$, $y'' = -9\cos 3x = -9y$. Do đó $y'' + 9y = 0$ với mọi $x$, nên $k = 9$.
+#VD t5 MH,GQ tt
+Q Một vật chuyển động thẳng có phương trình $s(t) = t^3 - 3t^2 + 5t$, trong đó $s$ tính bằng mét và $t > 0$ tính bằng giây. Tính gia tốc (m/s$^2$) của vật tại thời điểm vận tốc của vật bằng $5$ m/s.
+A 6
+V (t=>6*t-6)(ints(t=>3*t*t-6*t+5===5,1,20)[0])
+E $v(t) = s'(t) = 3t^2 - 6t + 5$, $a(t) = v'(t) = 6t - 6$. $v(t) = 5 \Leftrightarrow 3t^2 - 6t = 0 \Leftrightarrow t = 0$ hoặc $t = 2$; vì $t > 0$ nên $t = 2$. Khi đó $a(2) = 12 - 6 = 6$ (m/s$^2$).
+
+## kha CADBBDAC đạo hàm cấp hai của phân thức, hàm lượng giác, x·e^{2x}, ln(x + 1), tìm hệ số của đa thức, đánh giá |f''(x)|, gia tốc khi vật đứng yên, dao động của hạt trên dây.
+#NB t2 TD
+Q Đạo hàm cấp hai của hàm số $y = \cos 2x$ là
+* $y'' = -4\cos 2x$
+- $y'' = 4\cos 2x$
+- $y'' = -2\sin 2x$
+- $y'' = -2\cos 2x$
+E $y' = -2\sin 2x$, $y'' = -2 \cdot 2\cos 2x = -4\cos 2x$. Phương án @3 là đạo hàm cấp một; phương án @4 quên nhân với đạo hàm của $2x$ ở bước hai.
+#TH t1 TD
+Q Đạo hàm cấp hai của hàm số $y = \dfrac{2x + 1}{x - 1}$ (với $x ≠ 1$) là
+* $y'' = \dfrac{6}{(x - 1)^3}$
+- $y'' = -\dfrac{6}{(x - 1)^3}$
+- $y'' = \dfrac{6}{(x - 1)^4}$
+- $y'' = \dfrac{3}{(x - 1)^3}$
+V (D2=>[x=>6/(x-1)**3,x=>-6/(x-1)**3,x=>6/(x-1)**4,x=>3/(x-1)**3].map(g=>[-1,0.5,3].every(x=>Math.abs(g(x)-D2(t=>(2*t+1)/(t-1),x))<1e-2)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = \dfrac{2(x - 1) - (2x + 1)}{(x - 1)^2} = -\dfrac{3}{(x - 1)^2} = -3(x - 1)^{-2}$, nên $y'' = 6(x - 1)^{-3} = \dfrac{6}{(x - 1)^3}$. Phương án @2 sai dấu; phương án @3 sai số mũ ở mẫu.
+#TH t3 TD
+Q Đạo hàm cấp hai của hàm số $y = xe^{2x}$ là
+* $y'' = 4(x + 1)e^{2x}$
+- $y'' = (4x + 2)e^{2x}$
+- $y'' = 4xe^{2x}$
+- $y'' = 2(x + 1)e^{2x}$
+V (D2=>[x=>4*(x+1)*Math.exp(2*x),x=>(4*x+2)*Math.exp(2*x),x=>4*x*Math.exp(2*x),x=>2*(x+1)*Math.exp(2*x)].map(g=>[-1,0.3,1].every(x=>Math.abs(g(x)-D2(t=>t*Math.exp(2*t),x))<1e-3)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = e^{2x} + 2xe^{2x} = (1 + 2x)e^{2x}$, $y'' = 2e^{2x} + (1 + 2x) \cdot 2e^{2x} = (4x + 4)e^{2x} = 4(x + 1)e^{2x}$. Phương án @2 quên đạo hàm của thừa số $1 + 2x$; phương án @3 chỉ lấy đạo hàm thừa số $e^{2x}$ hai lần.
+#VD t4 TD,GQ
+Q Cho hàm số $P(x) = ax^2 + bx + 3$ ($a$, $b$ là hằng số) thỏa mãn $P'(2) = 0$ và $P''(2) = 4$. Khẳng định nào sau đây đúng?
+* $a = 2$, $b = -8$
+- $a = 4$, $b = -16$
+- $a = 2$, $b = 8$
+- $a = 2$, $b = -4$
+V [[2,-8],[4,-16],[2,8],[2,-4]].map(([a,b])=>ok(2*a,4)&&ok(4*a+b,0))
+E $P'(x) = 2ax + b$, $P''(x) = 2a$. Từ $P''(2) = 2a = 4$ được $a = 2$; từ $P'(2) = 4a + b = 0$ được $b = -8$. Phương án @2 lấy nhầm $P''(x) = a$; phương án @4 dùng $P'(2) = 2a + b$.
+#TH t5 TD
+Q Một vật dao động theo phương trình $x(t) = 4\cos \left(2πt + \dfrac{π}{3}\right)$ ($x$ tính bằng centimét, $t$ tính bằng giây). Gia tốc tức thời của vật tại thời điểm $t$ là
+* $a(t) = -16π^2\cos \left(2πt + \dfrac{π}{3}\right)$
+- $a(t) = -8π\sin \left(2πt + \dfrac{π}{3}\right)$
+- $a(t) = 16π^2\cos \left(2πt + \dfrac{π}{3}\right)$
+- $a(t) = -4π^2\cos \left(2πt + \dfrac{π}{3}\right)$
+V (D2=>[t=>-16*Math.PI**2*Math.cos(2*Math.PI*t+Math.PI/3),t=>-8*Math.PI*Math.sin(2*Math.PI*t+Math.PI/3),t=>16*Math.PI**2*Math.cos(2*Math.PI*t+Math.PI/3),t=>-4*Math.PI**2*Math.cos(2*Math.PI*t+Math.PI/3)].map(g=>[0.1,0.4,0.9].every(t=>Math.abs(g(t)-D2(u=>4*Math.cos(2*Math.PI*u+Math.PI/3),t))<1e-2)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $v(t) = x'(t) = -8π\sin \left(2πt + \dfrac{π}{3}\right)$, $a(t) = v'(t) = -16π^2\cos \left(2πt + \dfrac{π}{3}\right)$. Phương án @2 là vận tốc; phương án @3 sai dấu; phương án @4 quên nhân hệ số $4$ của biên độ.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = 2\sin^2 \left(x + \dfrac{π}{4}\right)$. Khẳng định nào sau đây đúng?
+M máy tính chỉ tính đạo hàm cấp một tại một điểm; giá trị đạo hàm cấp hai phải tự lập công thức f''(x) rồi mới thay số, các ý khác cần lập luận
+* $\left|f''(x)\right| ≤ 4$ với mọi $x ∈ ℝ$
+- $\left|f''(x)\right| ≤ 2$ với mọi $x ∈ ℝ$
+- $f''(x) = 4\cos 2x$ với mọi $x ∈ ℝ$
+- $f''(0) = 4$
+V (D2=>(g=>[[...Array(700)].every((_,i)=>Math.abs(g(i/100))<=4+1e-3),[...Array(700)].every((_,i)=>Math.abs(g(i/100))<=2+1e-3),[0.3,1].every(x=>Math.abs(g(x)-4*Math.cos(2*x))<1e-2),Math.abs(g(0)-4)<1e-2])(x=>D2(t=>2*Math.sin(t+Math.PI/4)**2,x)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $f(x) = 1 - \cos \left(2x + \dfrac{π}{2}\right) = 1 + \sin 2x$. Do đó $f'(x) = 2\cos 2x$, $f''(x) = -4\sin 2x$, và $\left|f''(x)\right| = 4\left|\sin 2x\right| ≤ 4$. Phương án @2 sai vì $f''\left(\dfrac{π}{4}\right) = -4$; phương án @4 sai vì $f''(0) = 0$.
+#VD t6 MH,GQ tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = t^3 - 9t^2 + 24t$, trong đó $s$ tính bằng mét và $t ≥ 0$ tính bằng giây. Gia tốc của vật tại thời điểm vật đứng yên lần đầu tiên là
+* $-6$ m/s$^2$
+- $6$ m/s$^2$
+- $0$ m/s$^2$
+- $12$ m/s$^2$
+V (t=>6*t-18)(ints(t=>3*t*t-18*t+24===0,0,20)[0])
+E $v(t) = 3t^2 - 18t + 24 = 3(t - 2)(t - 4)$; vật đứng yên khi $v(t) = 0$, lần đầu tiên tại $t = 2$. $a(t) = 6t - 18$, nên $a(2) = -6$ (m/s$^2$). Phương án @2 là gia tốc tại thời điểm đứng yên lần thứ hai $t = 4$; phương án @3 nhầm gia tốc bằng $0$ khi vật đứng yên.
+#VD t3 TD,GQ
+Q Cho hàm số $y = \ln (x + 1)$ với $x > -1$. Khẳng định nào sau đây đúng?
+* $y'' + \left(y'\right)^2 = 0$
+- $y'' - \left(y'\right)^2 = 0$
+- $y'' + y' = 0$
+- $y'' \cdot y' = 1$
+V (([a,b])=>[ok(b+a*a,0),ok(b-a*a,0),ok(b+a,0),ok(a*b,1)])([1/(1+1),-1/(1+1)**2])
+E $y' = \dfrac{1}{x + 1}$, $y'' = -\dfrac{1}{(x + 1)^2}$. Do đó $y'' + \left(y'\right)^2 = -\dfrac{1}{(x + 1)^2} + \dfrac{1}{(x + 1)^2} = 0$. Phương án @2 sai dấu của $y''$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = x^3 - 3x^2 + 4$. Xét tính đúng sai của các khẳng định sau:
++ $f''(x) = 6x - 6$. || $f'(x) = 3x^2 - 6x$, $f''(x) = 6x - 6$.
+- $f''(x) > 0$ với mọi $x > 0$. || $f''(x) > 0 \Leftrightarrow x > 1$; chẳng hạn $f''\left(\dfrac{1}{2}\right) = -3 < 0$.
++ $f'(x) + f''(x) = 3x^2 - 6$ với mọi $x$. || $3x^2 - 6x + 6x - 6 = 3x^2 - 6$.
++ Phương trình $f''(x) = f'(x)$ có hai nghiệm phân biệt. || $6x - 6 = 3x^2 - 6x \Leftrightarrow x^2 - 4x + 2 = 0$, có $\Delta' = 2 > 0$ nên có hai nghiệm phân biệt $x = 2 \pm \sqrt{2}$.
+V ((f1,f2)=>[[-1,2].every(x=>ok(f2(x),6*x-6)),[0.2,0.5,2].every(x=>f2(x)>0),[-2,1,3].every(x=>ok(f1(x)+f2(x),3*x*x-6)),rts(3,-12,6).length===2])(x=>3*x*x-6*x,x=>6*x-6)
+#VD t6 MH,GQ tt
+Q Một hạt trên dây rung chuyển động theo phương trình $s(t) = 8 + 2\sin \left(πt + \dfrac{π}{6}\right)$, trong đó $s$ tính bằng centimét và $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của hạt là $v(t) = 2π\cos \left(πt + \dfrac{π}{6}\right)$ (cm/s). || $v(t) = s'(t) = 2π\cos \left(πt + \dfrac{π}{6}\right)$.
+- Gia tốc của hạt là $a(t) = 2π^2\sin \left(πt + \dfrac{π}{6}\right)$ (cm/s$^2$). || $a(t) = v'(t) = -2π^2\sin \left(πt + \dfrac{π}{6}\right)$.
+- Tại thời điểm $t = \dfrac{1}{3}$ giây, gia tốc của hạt bằng $0$. || $a\left(\dfrac{1}{3}\right) = -2π^2\sin \dfrac{π}{2} = -2π^2$ (cm/s$^2$).
++ Độ lớn gia tốc của hạt không vượt quá $2π^2$ cm/s$^2$. || $\left|a(t)\right| = 2π^2\left|\sin \left(πt + \dfrac{π}{6}\right)\right| ≤ 2π^2$.
+M ý c chỉ thay số sau khi tự lập a(t) = s''(t); các ý khác cần biến đổi và đánh giá
+V (a=>[true,[0.2,0.9].every(t=>ok(a(t),2*Math.PI**2*Math.sin(Math.PI*t+Math.PI/6))),Math.abs(a(1/3))<1e-9,[...Array(400)].every((_,i)=>Math.abs(a(i/100))<=2*Math.PI**2+1e-9)])(t=>-2*Math.PI**2*Math.sin(Math.PI*t+Math.PI/6))
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \left(x^2 + a\right)e^x$ ($a$ là hằng số) thỏa mãn $f''(0) = 5$. Tìm $a$.
+A 3
+V 5-2
+E $f'(x) = 2xe^x + \left(x^2 + a\right)e^x = \left(x^2 + 2x + a\right)e^x$, $f''(x) = (2x + 2)e^x + \left(x^2 + 2x + a\right)e^x = \left(x^2 + 4x + 2 + a\right)e^x$. Do đó $f''(0) = 2 + a = 5$, suy ra $a = 3$.
+#VD t1 TD,GQ
+Q Cho hàm số $f(x) = x^3 - 3mx^2 + 2$ ($m$ là tham số). Có bao nhiêu giá trị nguyên của $m$ thuộc đoạn $[-5; 5]$ để $f''(x) > 0$ với mọi $x > 1$?
+A 7
+V cnt(m=>[1.0001,1.5,3,100].every(x=>6*x-6*m>0),-5,5)
+E $f'(x) = 3x^2 - 6mx$, $f''(x) = 6x - 6m$. $f''(x) > 0 \Leftrightarrow x > m$. Để $f''(x) > 0$ với mọi $x > 1$ thì khoảng $(1; +∞)$ phải nằm trong $(m; +∞)$, tức $m ≤ 1$. Các số nguyên $m ∈ [-5; 1]$ có $7$ số.
+#TH t2 TD
+Q Đạo hàm cấp hai của hàm số $y = \sin^2 x$ có dạng $y'' = a\cos 2x$. Tìm $a$.
+A 2
+V (D2=>rd(D2(x=>Math.sin(x)**2,0.3)/Math.cos(0.6),3))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y' = 2\sin x\cos x = \sin 2x$, $y'' = 2\cos 2x$. Vậy $a = 2$.
+#TH t5 MH tt
+Q Một vật chuyển động thẳng có phương trình $s(t) = 3t^2 + 0,25t^4$, trong đó $s$ tính bằng mét và $t$ tính bằng giây. Tính gia tốc (m/s$^2$) của vật tại thời điểm $t = 2$ giây.
+A 18
+V 6+3*2*2
+E $v(t) = s'(t) = 6t + t^3$, $a(t) = v'(t) = 6 + 3t^2$. Tại $t = 2$: $a(2) = 6 + 12 = 18$ (m/s$^2$).
+
+## gioi BCADDBCA đạo hàm cấp hai của phân thức, sin⁴x + cos⁴x, eˣsin x, hàm ẩn, tìm hệ số, điều kiện f''(x) ≥ 0, so sánh f' và f'', gia tốc và vận tốc của chuyển động, con lắc lò xo.
+#TH t1 TD
+Q Đạo hàm cấp hai của hàm số $y = \dfrac{1}{2x - 1}$ (với $x ≠ \dfrac{1}{2}$) là
+* $y'' = \dfrac{8}{(2x - 1)^3}$
+- $y'' = -\dfrac{8}{(2x - 1)^3}$
+- $y'' = \dfrac{4}{(2x - 1)^3}$
+- $y'' = \dfrac{2}{(2x - 1)^3}$
+V (D2=>[x=>8/(2*x-1)**3,x=>-8/(2*x-1)**3,x=>4/(2*x-1)**3,x=>2/(2*x-1)**3].map(g=>[-1,1,2].every(x=>Math.abs(g(x)-D2(t=>1/(2*t-1),x))<1e-2)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $y = (2x - 1)^{-1}$, $y' = -2(2x - 1)^{-2}$, $y'' = -2 \cdot (-2)(2x - 1)^{-3} \cdot 2 = \dfrac{8}{(2x - 1)^3}$. Phương án @3 chỉ nhân đạo hàm $2$ của $2x - 1$ một lần; phương án @2 sai dấu.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = \sin^4 x + \cos^4 x$. Đạo hàm cấp hai của $f(x)$ là
+* $f''(x) = -4\cos 4x$
+- $f''(x) = 4\cos 4x$
+- $f''(x) = -16\cos 4x$
+- $f''(x) = -\cos 4x$
+V (D2=>[x=>-4*Math.cos(4*x),x=>4*Math.cos(4*x),x=>-16*Math.cos(4*x),x=>-Math.cos(4*x)].map(g=>[0.2,0.7,1.3].every(x=>Math.abs(g(x)-D2(t=>Math.sin(t)**4+Math.cos(t)**4,x))<1e-2)))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $f(x) = \left(\sin^2 x + \cos^2 x\right)^2 - 2\sin^2 x\cos^2 x = 1 - \dfrac{1}{2}\sin^2 2x = 1 - \dfrac{1 - \cos 4x}{4} = \dfrac{3}{4} + \dfrac{1}{4}\cos 4x$. Do đó $f'(x) = -\sin 4x$, $f''(x) = -4\cos 4x$. Phương án @3 quên hệ số $\dfrac{1}{4}$.
+#VD t3 TD,GQ
+Q Cho hàm số $y = e^x\sin x$. Khẳng định nào sau đây đúng với mọi $x ∈ ℝ$?
+* $y'' - 2y' + 2y = 0$
+- $y'' + 2y' + 2y = 0$
+- $y'' - 2y = 0$
+- $y'' + y = 0$
+V (x=>(([y,y1,y2])=>[ok(y2-2*y1+2*y,0),ok(y2+2*y1+2*y,0),ok(y2-2*y,0),ok(y2+y,0)])([Math.exp(x)*Math.sin(x),Math.exp(x)*(Math.sin(x)+Math.cos(x)),2*Math.exp(x)*Math.cos(x)]))(0.7)
+E $y' = e^x\sin x + e^x\cos x = e^x(\sin x + \cos x)$, $y'' = e^x(\sin x + \cos x) + e^x(\cos x - \sin x) = 2e^x\cos x$. Khi đó $y'' - 2y' + 2y = 2e^x\cos x - 2e^x\sin x - 2e^x\cos x + 2e^x\sin x = 0$. Các đẳng thức còn lại không đúng, chẳng hạn tại $x = 0$: $y = 0$, $y' = 1$, $y'' = 2$ cho $y'' + 2y' + 2y = 4$, $y'' - 2y = 2$, $y'' + y = 2$.
+#VD t4 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm cấp hai trên $ℝ$, thỏa mãn $f(1) = 2$ và $f'(x) = x^2 f(x)$ với mọi $x$. Giá trị của $f''(1)$ là
+* $6$
+- $4$
+- $2$
+- $8$
+V (f1=>(d1=>2*1*f1+1*1*d1)(1*1*f1))(2)
+E Lấy đạo hàm hai vế của $f'(x) = x^2 f(x)$: $f''(x) = 2xf(x) + x^2 f'(x)$. Ta có $f'(1) = 1 \cdot f(1) = 2$, nên $f''(1) = 2 \cdot 1 \cdot 2 + 1 \cdot 2 = 6$. Phương án @2 quên số hạng $x^2 f'(x)$; phương án @3 chỉ tính $f'(1)$.
+#VD t5 MH,GQ tt
+Q Một vật chuyển động thẳng có phương trình $s(t) = t^3 - 3t^2 + 4t$, trong đó $s$ tính bằng mét và $t$ tính bằng giây. Vận tốc của vật tại thời điểm gia tốc bằng $0$ là
+* $1$ m/s
+- $4$ m/s
+- $0$ m/s
+- $2$ m/s
+V (t=>3*t*t-6*t+4)((6)/6)
+E $v(t) = 3t^2 - 6t + 4$, $a(t) = 6t - 6$. $a(t) = 0 \Leftrightarrow t = 1$, khi đó $v(1) = 3 - 6 + 4 = 1$ (m/s). Phương án @2 là vận tốc ban đầu $v(0)$; phương án @4 là quãng đường $s(1) = 2$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = x^3 + bx^2 + cx + d$ ($b$, $c$, $d$ là hằng số) thỏa mãn $f''(1) = 0$, $f'(1) = -3$ và $f(1) = 0$. Giá trị của $f(2)$ là
+* $-2$
+- $-5$
+- $2$
+- $6$
+V (b=>(c=>(d=>8+4*b+2*c+d)(-1-b-c))(-3-3-2*b))(-3)
+E $f'(x) = 3x^2 + 2bx + c$, $f''(x) = 6x + 2b$. $f''(1) = 6 + 2b = 0 \Rightarrow b = -3$; $f'(1) = 3 + 2b + c = -3 \Rightarrow c = 0$; $f(1) = 1 + b + c + d = 0 \Rightarrow d = 2$. Vậy $f(x) = x^3 - 3x^2 + 2$ và $f(2) = 8 - 12 + 2 = -2$. Phương án @2 do tính nhầm $f''(1) = 6 + b$, dẫn tới $b = -6$, $c = 6$, $d = -1$.
+#VDC t1 TD,GQ
+Q Cho hàm số $f(x) = \dfrac{x^4}{12} - \dfrac{mx^3}{3} + 2x^2$ ($m$ là tham số). Có bao nhiêu giá trị nguyên của $m$ để $f''(x) ≥ 0$ với mọi $x ∈ ℝ$?
+* $5$
+- $3$
+- $4$
+- Vô số
+V cnt(m=>m*m-4<=0)===5?[true,false,false,false]:[false,false,false,true]
+E $f'(x) = \dfrac{x^3}{3} - mx^2 + 4x$, $f''(x) = x^2 - 2mx + 4$. $f''(x) ≥ 0$ với mọi $x$ khi $\Delta' = m^2 - 4 ≤ 0 \Leftrightarrow -2 ≤ m ≤ 2$. Có $5$ giá trị nguyên $m ∈ \{-2; -1; 0; 1; 2\}$. Phương án @2 bỏ hai giá trị $m = \pm 2$ (khi đó $f''(x) = (x \mp 2)^2 ≥ 0$ vẫn thỏa mãn).
+#VD t6 MH,GQ tt
+Q Một vật gắn với con lắc lò xo dao động theo phương trình $x(t) = 3\cos \dfrac{πt}{2}$, trong đó $x$ là li độ tính bằng centimét và $t$ tính bằng giây. Tại thời điểm vật có li độ $x = 1,5$ cm, gia tốc của vật bằng
+* $-\dfrac{3π^2}{8}$ cm/s$^2$
+- $\dfrac{3π^2}{8}$ cm/s$^2$
+- $-\dfrac{3π}{4}$ cm/s$^2$
+- $-\dfrac{3π^2}{2}$ cm/s$^2$
+V (a=>[-3*Math.PI**2/8,3*Math.PI**2/8,-3*Math.PI/4,-3*Math.PI**2/2].map(v=>ok(v,a)))(-(Math.PI**2)/4*3*Math.cos(Math.PI*(2/3)/2))
+E $v(t) = -\dfrac{3π}{2}\sin \dfrac{πt}{2}$, $a(t) = -\dfrac{3π^2}{4}\cos \dfrac{πt}{2} = -\dfrac{π^2}{4}x(t)$. Khi $x = 1,5$: $a = -\dfrac{π^2}{4} \cdot 1,5 = -\dfrac{3π^2}{8}$ (cm/s$^2$). Phương án @2 sai dấu; phương án @4 quên hệ số $\dfrac{1}{4}$ do $\left(\dfrac{π}{2}\right)^2 = \dfrac{π^2}{4}$.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \ln \left(x^2 + 1\right)$. Xét tính đúng sai của các khẳng định sau:
+M máy tính chỉ tính đạo hàm cấp một tại một điểm; giá trị đạo hàm cấp hai phải tự lập công thức f''(x) rồi mới thay số, các ý khác cần lập luận
++ $f'(x) = \dfrac{2x}{x^2 + 1}$. || $\left(\ln u\right)' = \dfrac{u'}{u}$ với $u = x^2 + 1$.
++ $f''(x) = \dfrac{2\left(1 - x^2\right)}{\left(x^2 + 1\right)^2}$. || $f''(x) = \dfrac{2\left(x^2 + 1\right) - 2x \cdot 2x}{\left(x^2 + 1\right)^2} = \dfrac{2 - 2x^2}{\left(x^2 + 1\right)^2}$.
+- $f''(x) > 0$ với mọi $x ∈ ℝ$. || $f''(x) > 0 \Leftrightarrow 1 - x^2 > 0 \Leftrightarrow -1 < x < 1$; chẳng hạn $f''(2) = -\dfrac{6}{25} < 0$.
+- $f''(0) = 0$. || $f''(0) = \dfrac{2}{1} = 2$.
+V (g=>[true,[-2,0.5,3].every(x=>ok(g(x),2*(1-x*x)/(x*x+1)**2)),[-3,-0.5,0,2].every(x=>g(x)>0),ok(g(0),0)])(x=>2*(1-x*x)/(x*x+1)**2)
+#VD t6 MH,GQ tt
+Q Một chất điểm chuyển động thẳng có phương trình $s(t) = -t^3 + 6t^2 + 15t$, trong đó $s$ tính bằng mét và $t$ tính bằng giây, $0 ≤ t ≤ 5$. Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của chất điểm là $v(t) = -3t^2 + 12t + 15$ (m/s). || $v(t) = s'(t) = -3t^2 + 12t + 15$.
++ Gia tốc của chất điểm bằng $0$ tại thời điểm $t = 2$ giây. || $a(t) = v'(t) = -6t + 12 = 0 \Leftrightarrow t = 2$.
+- Vận tốc lớn nhất của chất điểm trong $5$ giây đầu là $15$ m/s. || $v(t) = 27 - 3(t - 2)^2 ≤ 27$, dấu bằng tại $t = 2$; vận tốc lớn nhất là $27$ m/s.
++ Trong khoảng thời gian từ $t = 2$ đến $t = 5$ giây, chất điểm chuyển động chậm dần. || Trên $(2; 5)$: $v(t) = -3(t + 1)(t - 5) > 0$ và $a(t) = -6t + 12 < 0$, vận tốc và gia tốc trái dấu nên chất điểm chuyển động chậm dần (vận tốc giảm từ $27$ m/s về $0$).
+V (v=>[[1,3].every(t=>ok(v(t),-3*t*t+12*t+15)),ok(-6*2+12,0),ok(Math.max(...[...Array(501)].map((_,i)=>v(i/100))),15),[2.1,3,4.9].every(t=>v(t)>0&&-6*t+12<0)])(t=>-3*t*t+12*t+15)
+#VD t2 TD,GQ
+Q Hàm số $y = 5\sin (ωx)$ với $ω > 0$ thỏa mãn $y'' = -9y$ với mọi $x ∈ ℝ$. Tìm $ω$.
+A 3
+V Math.sqrt(9)
+E $y' = 5ω\cos (ωx)$, $y'' = -5ω^2\sin (ωx) = -ω^2 y$. Từ $-ω^2 y = -9y$ với mọi $x$ (và $y$ không đồng nhất bằng $0$) suy ra $ω^2 = 9$; vì $ω > 0$ nên $ω = 3$.
+#VD t1 TD,GQ
+Q Cho hàm số $f(x) = x^3 - 3x^2$. Có bao nhiêu số nguyên $x$ thuộc đoạn $[-5; 5]$ thỏa mãn $f''(x) < f'(x)$?
+A 8
+V cnt(x=>6*x-6<3*x*x-6*x,-5,5)
+E $f'(x) = 3x^2 - 6x$, $f''(x) = 6x - 6$. $f''(x) < f'(x) \Leftrightarrow 3x^2 - 12x + 6 > 0 \Leftrightarrow x^2 - 4x + 2 > 0 \Leftrightarrow x < 2 - \sqrt{2}$ hoặc $x > 2 + \sqrt{2}$. Vì $2 - \sqrt{2} \approx 0,59$ và $2 + \sqrt{2} \approx 3,41$, các số nguyên thỏa mãn trong $[-5; 5]$ là $-5; -4; -3; -2; -1; 0; 4; 5$, có $8$ số.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = \cos^2 x$. Tìm giá trị lớn nhất của $f''(x)$ trên $ℝ$.
+A 2
+V rd(Math.max(...[...Array(3142)].map((_,i)=>-2*Math.cos(2*i/1000))),3)
+E $f(x) = \dfrac{1 + \cos 2x}{2}$, $f'(x) = -\sin 2x$, $f''(x) = -2\cos 2x$. Vì $-\cos 2x ≤ 1$ nên $f''(x) ≤ 2$, dấu bằng khi $x = \dfrac{π}{2}$. Giá trị lớn nhất là $2$.
+#VD t6 MH,GQ tt
+Q Một vật chuyển động thẳng có phương trình $s(t) = \dfrac{1}{3}t^3 - 2t^2 + 3t$, trong đó $s$ tính bằng mét và $t ≥ 0$ tính bằng giây. Tính gia tốc (m/s$^2$) của vật tại thời điểm vật đứng yên lần thứ hai.
+A 2
+V (t=>2*t-4)(ints(t=>t*t-4*t+3===0,0,20)[1])
+E $v(t) = t^2 - 4t + 3 = (t - 1)(t - 3)$, vật đứng yên khi $v(t) = 0$: lần thứ nhất tại $t = 1$, lần thứ hai tại $t = 3$. $a(t) = 2t - 4$, nên $a(3) = 2$ (m/s$^2$).
