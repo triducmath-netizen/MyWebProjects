@@ -1,0 +1,311 @@
+@chapter Chương VI. Hàm số mũ và hàm số lôgarit
+@topic Bài 19. Lôgarit
+@file bai-19-logarit
+@slug bai19-logarit
+@hinh bai-19
+@t1 Khái niệm lôgarit, điều kiện để lôgarit có nghĩa | Định nghĩa lôgarit và các tính chất suy ra từ định nghĩa
+@t2 Vận dụng quy tắc tính lôgarit | Lôgarit của một tích, một thương, một lũy thừa
+@t3 Vận dụng công thức đổi cơ số | Công thức đổi cơ số của lôgarit
+@t4 Biểu diễn một lôgarit theo các lôgarit cho trước | Kết hợp quy tắc tính lôgarit và công thức đổi cơ số
+@t5 Lôgarit thập phân, lôgarit tự nhiên | Lôgarit thập phân, số $e$ và lôgarit tự nhiên
+@t6 Bài toán thực tế về mức cường độ âm, độ pH, lãi kép | Vận dụng lôgarit vào bài toán thực tiễn
+
+## tb DACBBDAC khái niệm lôgarit, quy tắc tính lôgarit, đổi cơ số, lôgarit thập phân và lôgarit tự nhiên, độ pH, mức cường độ âm, lãi kép.
+#NB t1 TD
+Q Cho $a$ là số thực dương khác $1$ và $M$ là số thực dương. Khi đó $\alpha = \log_a M$ tương đương với
+* $a^{\alpha} = M$
+- $M^{\alpha} = a$
+- $\alpha^a = M$
+- $a^M = \alpha$
+V (a=>(k=>(M=>[a**k===M,M**k===a,k**a===M,a**M===k])(a**k))(3))(2)
+E Theo định nghĩa, $\log_a M$ là số thực $\alpha$ sao cho $a^{\alpha} = M$. Phương án @2 đổi chỗ cơ số và số lấy lôgarit; phương án @4 đổi chỗ số mũ và giá trị lũy thừa.
+#NB t1 TD
+Q Biểu thức nào sau đây có nghĩa?
+* $\log_{\frac{1}{2}} 5$
+- $\log_1 5$
+- $\log_3 (-9)$
+- $\log_{-2} 4$
+V [[0.5,5],[1,5],[3,-9],[-2,4]].map(([a,M])=>a>0&&a!==1&&M>0)
+E $\log_a M$ có nghĩa khi $a > 0$, $a ≠ 1$ và $M > 0$. Chỉ có $\log_{\frac{1}{2}} 5$ thỏa mãn. Phương án @2 có cơ số bằng $1$; phương án @3 lấy lôgarit của số âm; phương án @4 có cơ số âm.
+#NB t2 TD
+Q Với $a$ là số thực dương khác $1$ và $M$, $N$ là các số thực dương tùy ý, khẳng định nào sau đây đúng?
+* $\log_a (MN) = \log_a M + \log_a N$
+- $\log_a (MN) = \log_a M \cdot \log_a N$
+- $\log_a (M + N) = \log_a M + \log_a N$
+- $\log_a (M + N) = \log_a M \cdot \log_a N$
+V (l=>[ok(l(40),l(8)+l(5)),ok(l(40),l(8)*l(5)),ok(l(13),l(8)+l(5)),ok(l(13),l(8)*l(5))])(Math.log2)
+E Lôgarit của một tích bằng tổng các lôgarit: $\log_a (MN) = \log_a M + \log_a N$. Các phương án khác nhầm tổng thành tích hoặc nhầm $MN$ thành $M + N$.
+#NB t5 TD
+Q Với $x$ là số thực dương, biểu thức $\ln \left(e^3 x\right)$ bằng
+* $3 + \ln x$
+- $3\ln x$
+- $e^3 + \ln x$
+- $3 + x$
+V (x=>[3+Math.log(x),3*Math.log(x),Math.exp(3)+Math.log(x),3+x].map(v=>ok(v,Math.log(Math.exp(3)*x))))(2)
+E $\ln \left(e^3 x\right) = \ln e^3 + \ln x = 3 + \ln x$. Phương án @2 nhầm lôgarit của tích thành tích; phương án @3 quên $\ln e^3 = 3$.
+#TH t2 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$. Giá trị của $\log_a \left(a^2\sqrt{b}\right)$ bằng
+* $2 + \dfrac{1}{2}\log_a b$
+- $2 + 2\log_a b$
+- $2 \cdot \dfrac{1}{2}\log_a b$
+- $\dfrac{1}{2} + 2\log_a b$
+V (l=>[2+l(5)/2,2+2*l(5),l(5),0.5+2*l(5)].map(v=>ok(v,l(9*Math.sqrt(5)))))(x=>Math.log(x)/Math.log(3))
+E $\log_a \left(a^2\sqrt{b}\right) = \log_a a^2 + \log_a b^{\frac{1}{2}} = 2 + \dfrac{1}{2}\log_a b$. Phương án @3 nhầm lôgarit của tích thành tích các lôgarit; phương án @2 viết sai $\sqrt{b} = b^2$.
+#TH t3 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$. Biểu thức $\log_{a^3} b^6$ bằng
+* $2\log_a b$
+- $18\log_a b$
+- $3\log_a b$
+- $\dfrac{1}{2}\log_a b$
+V (l=>[2,18,3,0.5].map(k=>ok(k*l(5,2),l(5**6,8))))((x,a)=>Math.log(x)/Math.log(a))
+E $\log_{a^3} b^6 = \dfrac{1}{3}\log_a b^6 = \dfrac{1}{3} \cdot 6\log_a b = 2\log_a b$. Phương án @2 đưa số mũ $3$ của cơ số ra ngoài thành nhân với $3$ thay vì chia cho $3$.
+#TH t6 MH,TD tt
+Q Độ pH của một dung dịch được xác định bởi công thức $\text{pH} = -\log [H^+]$, trong đó $[H^+]$ là nồng độ ion hydrogen (mol/lít). Một mẫu nước mưa có độ pH bằng $5$. Nồng độ ion hydrogen của mẫu nước mưa đó là
+* $10^{-5}$ mol/lít
+- $10^5$ mol/lít
+- $5^{-10}$ mol/lít
+- $-5$ mol/lít
+V [1e-5,1e5,5**-10,-5].map(h=>h>0&&ok(-Math.log10(h),5))
+E Ta có $-\log [H^+] = 5$, tức $\log [H^+] = -5$, nên $[H^+] = 10^{-5}$ (mol/lít). Phương án @2 quên dấu trừ trong công thức; phương án @3 đổi chỗ cơ số và số mũ.
+#TH t4 TD
+Q Đặt $\log_2 3 = a$. Khi đó $\log_2 12$ tính theo $a$ bằng
+* $a + 2$
+- $2a$
+- $4a$
+- $a + 4$
+V (a=>[a+2,2*a,4*a,a+4].map(v=>ok(v,Math.log2(12))))(Math.log2(3))
+E $\log_2 12 = \log_2 (4 \cdot 3) = \log_2 4 + \log_2 3 = 2 + a$. Phương án @4 quên tính $\log_2 4 = 2$; phương án @2 và @3 nhầm lôgarit của tích thành tích.
+#TH t2 TD,GQ
+Q Cho hai số thực dương $a$, $b$ khác $1$ thỏa mãn $\log_a b = 3$. Xét tính đúng sai của các khẳng định sau:
++ $b = a^3$. || Theo định nghĩa lôgarit, $\log_a b = 3$ khi và chỉ khi $b = a^3$.
+- $\log_a (ab) = 3$. || $\log_a (ab) = \log_a a + \log_a b = 1 + 3 = 4$.
++ $\log_a \dfrac{b^2}{a} = 5$. || $\log_a \dfrac{b^2}{a} = 2\log_a b - \log_a a = 6 - 1 = 5$.
+- $\log_b a = -3$. || $\log_b a = \dfrac{1}{\log_a b} = \dfrac{1}{3}$.
+V (l=>[8===2**3,ok(l(16,2),3),ok(l(32,2),5),ok(l(2,8),-3)])((x,a)=>Math.log(x)/Math.log(a))
+#TH t6 MH,GQ tt
+Q Mức cường độ âm $L$ (đơn vị dB) của âm thanh có cường độ $I$ ($\text{W/m}^2$) được tính theo công thức $L = 10\log \dfrac{I}{I_0}$, trong đó $I_0 = 10^{-12}$ $\text{W/m}^2$. Xét tính đúng sai của các khẳng định sau:
++ Âm thanh có cường độ bằng $I_0$ thì có mức cường độ âm bằng $0$ dB. || $L = 10\log \dfrac{I_0}{I_0} = 10\log 1 = 0$ (dB).
++ Cuộc trò chuyện có cường độ âm $10^{-6}$ $\text{W/m}^2$ thì có mức cường độ âm bằng $60$ dB. || $L = 10\log \dfrac{10^{-6}}{10^{-12}} = 10\log 10^6 = 60$ (dB).
+- Khi cường độ âm tăng gấp $10$ lần thì mức cường độ âm cũng tăng gấp $10$ lần. || $10\log \dfrac{10I}{I_0} = 10\left(1 + \log \dfrac{I}{I_0}\right) = 10 + L$: mức cường độ âm chỉ tăng thêm $10$ dB.
++ Âm thanh có mức cường độ âm $80$ dB thì có cường độ $10^{-4}$ $\text{W/m}^2$. || $10\log \dfrac{I}{I_0} = 80$ nên $\dfrac{I}{I_0} = 10^8$, suy ra $I = 10^8 \cdot 10^{-12} = 10^{-4}$ ($\text{W/m}^2$).
+V (L=>[ok(L(1e-12),0),ok(L(1e-6),60),ok(L(1e-5),10*L(1e-6)),ok(L(1e-4),80)])(I=>rd(10*Math.log10(I/1e-12),6))
+#TH t2 TD
+Q Cho hai số thực dương $x$, $y$ thỏa mãn $\log_2 x = 5$ và $\log_2 y = 2$. Tính $\log_2 \dfrac{x^2}{y^3}$.
+A 4
+V Math.log2(32**2/4**3)
+E $\log_2 \dfrac{x^2}{y^3} = \log_2 x^2 - \log_2 y^3 = 2\log_2 x - 3\log_2 y = 2 \cdot 5 - 3 \cdot 2 = 4$.
+#TH t3 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$ và $\log_a b = 2$. Tính $\log_{\sqrt{a}} (ab)$.
+A 6
+V (a=>rd(Math.log(a*a**2)/Math.log(Math.sqrt(a)),6))(3)
+E Vì $\sqrt{a} = a^{\frac{1}{2}}$ nên $\log_{\sqrt{a}} (ab) = 2\log_a (ab) = 2\left(\log_a a + \log_a b\right) = 2(1 + 2) = 6$.
+#TH t1 TD
+Q Tìm số thực dương $a$ khác $1$, biết $\log_a 64 = 3$.
+A 4
+V ints(a=>a>1&&a**3===64)[0]
+E Theo định nghĩa, $\log_a 64 = 3$ nghĩa là $a^3 = 64 = 4^3$. Vậy $a = 4$ (thỏa mãn $a > 0$, $a ≠ 1$).
+#VD t6 MH,GQ,CC tt
+Q Cô Mai gửi tiết kiệm $100$ triệu đồng theo thể thức lãi kép, kì hạn $12$ tháng, lãi suất không đổi $7\%$ một năm. Hỏi sau ít nhất bao nhiêu năm thì số tiền cô Mai có được (cả vốn lẫn lãi) không ít hơn $200$ triệu đồng?
+A 11
+V (()=>{let n=0,p=100;while(p<200){p*=1.07;n++}return n})()
+E Sau $n$ năm, số tiền cô Mai có là $A = 100 \cdot (1,07)^n$ (triệu đồng). Với $A = 200$ thì $(1,07)^n = 2$, tức $n = \log_{1,07} 2 \approx 10,24$. Số năm gửi phải là số nguyên và số tiền tăng theo $n$, nên cần ít nhất $11$ năm.
+
+## kha BCADCABD tính chất và quy tắc tính lôgarit, đổi cơ số, biểu diễn lôgarit theo lôgarit cho trước, độ pH, lãi kép liên tục, áp suất khí quyển, mức cường độ âm.
+#NB t1 TD
+Q Với $a$ là số thực dương khác $1$, khẳng định nào sau đây đúng?
+* $a^{\log_a 5} = 5$
+- $a^{\log_a 5} = \log_a 5$
+- $\log_a 1 = 1$
+- $\log_a a = 0$
+V (l=>[ok(3**l(5),5),ok(3**l(5),l(5)),ok(l(1),1),ok(l(3),0)])(x=>Math.log(x)/Math.log(3))
+E Từ định nghĩa lôgarit: $a^{\log_a M} = M$ nên $a^{\log_a 5} = 5$. Ngoài ra $\log_a 1 = 0$ và $\log_a a = 1$, nên phương án @3 và @4 đổi nhầm hai kết quả này.
+#TH t2 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$. Biểu thức $\log_a \dfrac{a^3}{\sqrt{b}}$ bằng
+* $3 - \dfrac{1}{2}\log_a b$
+- $3 + \dfrac{1}{2}\log_a b$
+- $3 - 2\log_a b$
+- $\dfrac{6}{\log_a b}$
+V (l=>[3-l(5)/2,3+l(5)/2,3-2*l(5),6/l(5)].map(v=>ok(v,l(8/Math.sqrt(5)))))(Math.log2)
+E $\log_a \dfrac{a^3}{\sqrt{b}} = \log_a a^3 - \log_a b^{\frac{1}{2}} = 3 - \dfrac{1}{2}\log_a b$. Phương án @4 nhầm lôgarit của một thương thành thương hai lôgarit; phương án @2 sai dấu.
+#TH t3 TD
+Q Với $a$ là số thực dương, tích $\log_2 9 \cdot \log_3 a$ bằng
+* $2\log_2 a$
+- $\log_2 a$
+- $\log_6 (9a)$
+- $\dfrac{1}{2}\log_2 a$
+V (a=>(p=>[2*Math.log2(a),Math.log2(a),Math.log(9*a)/Math.log(6),Math.log2(a)/2].map(v=>ok(v,p)))(Math.log2(9)*Math.log(a)/Math.log(3)))(5)
+E $\log_2 9 = \log_2 3^2 = 2\log_2 3$ nên $\log_2 9 \cdot \log_3 a = 2 \cdot \log_2 3 \cdot \log_3 a = 2\log_2 a$ (vì theo công thức đổi cơ số $\log_3 a = \dfrac{\log_2 a}{\log_2 3}$). Phương án @2 quên hệ số $2$.
+#VD t4 TD,GQ
+Q Đặt $a = \log_2 3$, $b = \log_2 5$. Khi đó $\log_{12} 45$ tính theo $a$ và $b$ bằng
+* $\dfrac{2a + b}{a + 2}$
+- $\dfrac{a + 2b}{a + 2}$
+- $\dfrac{2a + b}{2a + 1}$
+- $\dfrac{2ab}{a + 2}$
+V ((a,b)=>[(2*a+b)/(a+2),(a+2*b)/(a+2),(2*a+b)/(2*a+1),2*a*b/(a+2)].map(v=>ok(v,Math.log(45)/Math.log(12))))(Math.log2(3),Math.log2(5))
+E $\log_{12} 45 = \dfrac{\log_2 45}{\log_2 12}$, trong đó $\log_2 45 = \log_2 \left(3^2 \cdot 5\right) = 2a + b$ và $\log_2 12 = \log_2 \left(2^2 \cdot 3\right) = 2 + a$. Vậy $\log_{12} 45 = \dfrac{2a + b}{a + 2}$. Phương án @3 phân tích nhầm $12 = 2 \cdot 3^2$; phương án @4 nhầm lôgarit của tích thành tích.
+#TH t2 TD
+Q Với $a$, $b$ là các số thực dương, biểu thức $2\log_3 a - \log_{\frac{1}{3}} b$ bằng
+* $\log_3 \left(a^2 b\right)$
+- $\log_3 \dfrac{a^2}{b}$
+- $\log_3 (2ab)$
+- $\log_3 \left(a^2 + b\right)$
+V (l=>(p=>[l(4*5),l(4/5),l(20),l(9)].map((v,i)=>i===2?ok(l(2*7*5),2*l(7)+l(5)):ok(v,p)))(2*l(2)-Math.log(5)/Math.log(1/3)))(x=>Math.log(x)/Math.log(3))
+E Vì $\dfrac{1}{3} = 3^{-1}$ nên $\log_{\frac{1}{3}} b = -\log_3 b$. Do đó biểu thức bằng $2\log_3 a + \log_3 b = \log_3 a^2 + \log_3 b = \log_3 \left(a^2 b\right)$. Phương án @2 coi $\log_{\frac{1}{3}} b = \log_3 b$.
+#VD t5 MH,TD tt
+Q Độ pH của một dung dịch được xác định bởi công thức $\text{pH} = -\log [H^+]$, trong đó $[H^+]$ là nồng độ ion hydrogen (mol/lít). Nước cam có độ pH bằng $3$, nước dừa có độ pH bằng $5$. Nồng độ ion hydrogen của nước cam gấp bao nhiêu lần nồng độ ion hydrogen của nước dừa?
+* $100$
+- $2$
+- $20$
+- $\dfrac{5}{3}$
+V rd(10**-3/10**-5,6)
+E Từ công thức, $[H^+] = 10^{-\text{pH}}$. Nước cam có $[H^+] = 10^{-3}$, nước dừa có $[H^+] = 10^{-5}$. Tỉ số là $\dfrac{10^{-3}}{10^{-5}} = 10^2 = 100$ (lần). Phương án @2 lấy hiệu hai độ pH; phương án @4 lấy tỉ số hai độ pH.
+#VD t3 TD,GQ
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$, $ab ≠ 1$ và $\log_a b = 2$. Giá trị của $\log_{ab} \left(a^2 b^3\right)$ bằng
+* $\dfrac{8}{3}$
+- $\dfrac{3}{8}$
+- $4$
+- $\dfrac{5}{3}$
+V (p=>[8/3,3/8,4,5/3].map(v=>ok(v,p)))(Math.log(2**2*4**3)/Math.log(2*4))
+E Đổi về cơ số $a$: $\log_{ab} \left(a^2 b^3\right) = \dfrac{\log_a \left(a^2 b^3\right)}{\log_a (ab)} = \dfrac{2 + 3\log_a b}{1 + \log_a b} = \dfrac{2 + 6}{1 + 2} = \dfrac{8}{3}$. Phương án @2 lấy nghịch đảo công thức đổi cơ số.
+#VD t6 MH,TD tt
+Q Với số vốn ban đầu $P$, theo thể thức lãi kép liên tục với lãi suất hằng năm không đổi $r$ thì sau $t$ năm số tiền thu được (cả vốn lẫn lãi) là $A = Pe^{rt}$. Thời gian (tính theo năm) để số tiền thu được gấp ba lần số vốn ban đầu là
+* $t = \dfrac{\ln 3}{r}$
+- $t = r\ln 3$
+- $t = \dfrac{3}{r}$
+- $t = \dfrac{3\ln 2}{r}$
+V (r=>[Math.log(3)/r,r*Math.log(3),3/r,3*Math.log(2)/r].map(t=>ok(Math.exp(r*t),3)))(0.05)
+E Ta cần $Pe^{rt} = 3P$, tức $e^{rt} = 3$. Theo định nghĩa lôgarit tự nhiên, $rt = \ln 3$ nên $t = \dfrac{\ln 3}{r}$. Phương án @4 nhầm $\ln 3$ với $3\ln 2 = \ln 8$.
+#VD t4 TD,GQ
+Q Đặt $\log 2 = a$ và $\log 3 = b$. Xét tính đúng sai của các khẳng định sau:
++ $\log 6 = a + b$. || $\log 6 = \log (2 \cdot 3) = \log 2 + \log 3 = a + b$.
++ $\log 5 = 1 - a$. || $\log 5 = \log \dfrac{10}{2} = \log 10 - \log 2 = 1 - a$.
++ $\log_2 9 = \dfrac{2b}{a}$. || $\log_2 9 = \dfrac{\log 9}{\log 2} = \dfrac{2\log 3}{\log 2} = \dfrac{2b}{a}$.
+- $\log 15 = 1 - a - b$. || $\log 15 = \log 3 + \log 5 = b + 1 - a = 1 - a + b$.
+V ((a,b)=>[ok(Math.log10(6),a+b),ok(Math.log10(5),1-a),ok(Math.log2(9),2*b/a),ok(Math.log10(15),1-a-b)])(Math.log10(2),Math.log10(3))
+#VD t6 MH,GQ tt
+Q Độ cao $h$ (km) so với mực nước biển và áp suất không khí $p$ (pascan) tại độ cao đó liên hệ với nhau bởi công thức $h = 15,5 \cdot (5 - \log p)$. Xét tính đúng sai của các khẳng định sau:
++ Tại mực nước biển, áp suất không khí là $10^5$ pascan. || Với $h = 0$ thì $\log p = 5$, suy ra $p = 10^5$ (pascan).
+- Ở độ cao $15,5$ km, áp suất không khí là $1\,000$ pascan. || Với $h = 15,5$ thì $5 - \log p = 1$, $\log p = 4$, suy ra $p = 10^4$ (pascan).
+- Khi áp suất không khí giảm đi một nửa thì độ cao tăng gấp đôi. || Nếu áp suất giảm từ $p$ xuống $\dfrac{p}{2}$ thì độ cao tăng thêm $15,5\log 2 \approx 4,67$ (km), không phải tăng gấp đôi.
++ Khi áp suất không khí giảm còn $\dfrac{1}{10}$ giá trị ban đầu thì độ cao tăng thêm $15,5$ km. || $15,5\left(5 - \log \dfrac{p}{10}\right) = 15,5(5 - \log p + 1) = h + 15,5$ (km).
+V (h=>[ok(h(1e5),0),ok(h(1000),15.5),ok(h(4e4/2),2*h(4e4)),ok(h(400),h(4000)+15.5)])(p=>15.5*(5-Math.log10(p)))
+#VD t2 TD,GQ
+Q Cho hai số thực dương $x$, $y$ thỏa mãn $\log_2 x + \log_4 y = 4$. Tính giá trị của biểu thức $x^2 y$.
+A 256
+V ((x)=>(y=>rd(x*x*y,4))(4**(4-Math.log2(x))))(2)
+E Vì $\log_4 y = \dfrac{1}{2}\log_2 y$ nên $\log_2 x + \dfrac{1}{2}\log_2 y = 4$. Nhân hai vế với $2$: $2\log_2 x + \log_2 y = 8$, tức $\log_2 \left(x^2 y\right) = 8$. Vậy $x^2 y = 2^8 = 256$.
+#VD t3 TD,GQ
+Q Tìm số nguyên $n ≥ 2$ sao cho $\log_2 3 \cdot \log_3 4 \cdot \log_4 5 \cdots \log_n (n + 1) = 6$.
+A 63
+V (()=>{let p=1;for(let n=2;n<200;n++){p*=Math.log(n+1)/Math.log(n);if(ok(p,6))return n}})()
+E Áp dụng công thức $\log_a b \cdot \log_b c = \log_a c$ liên tiếp, vế trái bằng $\log_2 (n + 1)$. Do đó $\log_2 (n + 1) = 6$, tức $n + 1 = 2^6 = 64$ và $n = 63$.
+#TH t1 TD
+Q Cho số thực dương $a$ khác $1$ thỏa mãn $\log_a 2 = 3$. Tính $a^9$.
+A 8
+V rd((2**(1/3))**9,6)
+E Theo định nghĩa lôgarit, $\log_a 2 = 3$ nghĩa là $a^3 = 2$. Vậy $a^9 = \left(a^3\right)^3 = 2^3 = 8$.
+#VD t6 MH,GQ,CC tt
+Q Mức cường độ âm $L$ (dB) của âm thanh có cường độ $I$ ($\text{W/m}^2$) được tính theo công thức $L = 10\log \dfrac{I}{I_0}$, trong đó $I_0 = 10^{-12}$ $\text{W/m}^2$. Trong một xưởng may, mỗi chiếc máy khi hoạt động riêng lẻ gây ra mức cường độ âm $60$ dB. Biết cường độ âm do nhiều máy cùng hoạt động gây ra bằng tổng cường độ âm của từng máy. Hỏi có thể cho nhiều nhất bao nhiêu máy cùng hoạt động để mức cường độ âm không vượt quá $75$ dB?
+A 31
+V (()=>{let n=1;while(60+10*Math.log10(n+1)<=75)n++;return n})()
+E Gọi $I$ là cường độ âm của một máy: $10\log \dfrac{I}{I_0} = 60$. Khi $n$ máy cùng hoạt động, cường độ âm là $nI$ và $L = 10\log \dfrac{nI}{I_0} = 10\log n + 60$. Khi $L = 75$ thì $\log n = 1,5$, tức $n = 10^{1,5} \approx 31,6$. Vì $L$ tăng khi số máy tăng và $n$ là số nguyên nên cho nhiều nhất $31$ máy cùng hoạt động.
+
+## gioi ADCBDBCA điều kiện có nghĩa của lôgarit, biểu diễn và biến đổi lôgarit phức hợp, giá trị nhỏ nhất, lôgarit là số hữu tỉ, độ pH khi pha loãng, so sánh hai thể thức lãi kép, mức cường độ âm theo khoảng cách.
+#TH t1 TD
+Q Tất cả các giá trị thực của $x$ để biểu thức $\log_{x - 1} (5 - x)$ có nghĩa là
+* $1 < x < 5$ và $x ≠ 2$
+- $1 < x < 5$
+- $x < 5$ và $x ≠ 2$
+- $x > 1$ và $x ≠ 2$
+V (D=>[x=>x>1&&x<5&&x!==2,x=>x>1&&x<5,x=>x<5&&x!==2,x=>x>1&&x!==2].map(f=>[...Array(81)].every((_,i)=>f(i/10-1)===D(i/10-1))))(x=>x-1>0&&x-1!==1&&5-x>0)
+E Cơ số phải dương và khác $1$: $x - 1 > 0$ và $x - 1 ≠ 1$, tức $x > 1$ và $x ≠ 2$. Số lấy lôgarit phải dương: $5 - x > 0$, tức $x < 5$. Vậy $1 < x < 5$ và $x ≠ 2$. Phương án @2 quên điều kiện cơ số khác $1$.
+#VD t3 TD,GQ
+Q Cho hai số thực dương $a$, $b$ phân biệt với $a ≠ 1$ và $\log_a b = 3$. Giá trị của $\log_{\frac{b}{a}} \left(a^2\sqrt{b}\right)$ bằng
+* $\dfrac{7}{4}$
+- $\dfrac{7}{2}$
+- $\dfrac{7}{8}$
+- $4$
+V (p=>[7/4,7/2,7/8,4].map(v=>ok(v,p)))(Math.log(4*Math.sqrt(8))/Math.log(4))
+E $\log_{\frac{b}{a}} \left(a^2\sqrt{b}\right) = \dfrac{\log_a \left(a^2\sqrt{b}\right)}{\log_a \frac{b}{a}} = \dfrac{2 + \frac{1}{2} \cdot 3}{3 - 1} = \dfrac{7}{4}$. Phương án @3 tính mẫu là $3 + 1 = 4$; phương án @2 quên chia cho mẫu; phương án @4 viết nhầm $\sqrt{b} = b^2$ ở tử.
+#VD t4 TD,GQ
+Q Đặt $a = \log_2 3$, $b = \log_3 7$. Khi đó $\log_{14} 63$ tính theo $a$ và $b$ bằng
+* $\dfrac{2a + ab}{1 + ab}$
+- $\dfrac{2 + ab}{1 + ab}$
+- $\dfrac{2a + b}{1 + b}$
+- $\dfrac{2a + ab}{a + b}$
+V ((a,b)=>[(2*a+a*b)/(1+a*b),(2+a*b)/(1+a*b),(2*a+b)/(1+b),(2*a+a*b)/(a+b)].map(v=>ok(v,Math.log(63)/Math.log(14))))(Math.log2(3),Math.log(7)/Math.log(3))
+E $\log_2 7 = \log_2 3 \cdot \log_3 7 = ab$. Do đó $\log_{14} 63 = \dfrac{\log_2 \left(3^2 \cdot 7\right)}{\log_2 (2 \cdot 7)} = \dfrac{2a + ab}{1 + ab}$. Phương án @3 coi nhầm $\log_2 7 = b$.
+#VD t2 TD,GQ
+Q Cho hai số thực dương $a$, $b$ thỏa mãn $a^2 + b^2 = 7ab$. Khẳng định nào sau đây đúng?
+* $\log \dfrac{a + b}{3} = \dfrac{1}{2}(\log a + \log b)$
+- $\log (a + b) = \dfrac{3}{2}(\log a + \log b)$
+- $\log \dfrac{a + b}{3} = \log a + \log b$
+- $\log \dfrac{a + b}{7} = \dfrac{1}{2}(\log a + \log b)$
+V ((a,b,l)=>[ok(l((a+b)/3),(l(a)+l(b))/2),ok(l(a+b),1.5*(l(a)+l(b))),ok(l((a+b)/3),l(a)+l(b)),ok(l((a+b)/7),(l(a)+l(b))/2)])(2*(7+Math.sqrt(45))/2,2,Math.log10)
+E Cộng $2ab$ vào hai vế: $(a + b)^2 = 9ab$, tức $\left(\dfrac{a + b}{3}\right)^2 = ab$. Lấy lôgarit thập phân hai vế (các số đều dương): $2\log \dfrac{a + b}{3} = \log a + \log b$, suy ra $\log \dfrac{a + b}{3} = \dfrac{1}{2}(\log a + \log b)$. Phương án @3 quên nhân $2$ ở vế trái.
+#VD t5 TD,GQ
+Q Cho số nguyên dương $n$ thỏa mãn $\ln \dfrac{1}{2} + \ln \dfrac{2}{3} + \ln \dfrac{3}{4} + \cdots + \ln \dfrac{n}{n + 1} = -5\ln 2$. Giá trị của $n$ là
+* $31$
+- $32$
+- $10$
+- $9$
+V (()=>{let s=0;for(let n=1;n<200;n++){s+=Math.log(n/(n+1));if(ok(s,-5*Math.log(2)))return n}})()
+E Vế trái bằng $\ln \left(\dfrac{1}{2} \cdot \dfrac{2}{3} \cdot \dfrac{3}{4} \cdots \dfrac{n}{n + 1}\right) = \ln \dfrac{1}{n + 1} = -\ln (n + 1)$. Vế phải bằng $-\ln 2^5 = -\ln 32$. Do đó $n + 1 = 32$, tức $n = 31$. Phương án @2 quên trừ $1$; phương án @4 nhầm $5\ln 2 = \ln 10$ nên $n + 1 = 10$.
+#VD t3 TD,GQ
+Q Với hai số thực $a > 1$ và $b > 1$ thay đổi, giá trị nhỏ nhất của biểu thức $\log_a b + 4\log_b a$ bằng
+* $4$
+- $2$
+- $5$
+- $8$
+V Math.min(...[...Array(1000)].map((_,i)=>{const t=(i+1)/100;return t+4/t}))
+E Đặt $t = \log_a b$. Vì $a > 1$, $b > 1$ nên $t > 0$ và $\log_b a = \dfrac{1}{t}$. Theo bất đẳng thức Cauchy, $t + \dfrac{4}{t} ≥ 2\sqrt{t \cdot \dfrac{4}{t}} = 4$, dấu bằng xảy ra khi $t = 2$, tức $b = a^2$. Phương án @3 là giá trị khi $a = b$.
+#VD t6 MH,GQ tt
+Q Độ pH của một dung dịch được xác định bởi công thức $\text{pH} = -\log [H^+]$, trong đó $[H^+]$ là nồng độ ion hydrogen (mol/lít). Một dung dịch acid có độ pH bằng $x$ với $0 < x < 4$. Người ta pha loãng dung dịch bằng nước cất để thể tích tăng gấp $100$ lần. Giả sử lượng ion hydrogen không đổi khi pha loãng, độ pH của dung dịch mới là
+* $x + 2$
+- $x - 2$
+- $100x$
+- $\dfrac{x}{100}$
+V (x=>[x+2,x-2,100*x,x/100].map(v=>ok(v,-Math.log10(10**-x/100))))(1.5)
+E Nồng độ ion hydrogen ban đầu là $10^{-x}$. Khi thể tích tăng $100$ lần mà lượng ion không đổi, nồng độ giảm $100$ lần, còn $\dfrac{10^{-x}}{100} = 10^{-x - 2}$. Độ pH mới là $-\log 10^{-x - 2} = x + 2$. Phương án @2 sai dấu: pha loãng làm tính acid giảm nên độ pH phải tăng.
+#TH t3 TD
+Q Với $x$ là số thực dương khác $1$, biểu thức $\dfrac{1}{\log_2 x} + \dfrac{1}{\log_3 x} + \dfrac{1}{\log_4 x}$ bằng
+* $\log_x 24$
+- $\log_x 9$
+- $\log_{24} x$
+- $\dfrac{3}{\log_{24} x}$
+V (x=>(p=>[Math.log(24)/Math.log(x),Math.log(9)/Math.log(x),Math.log(x)/Math.log(24),3*Math.log(24)/Math.log(x)].map(v=>ok(v,p)))(Math.log(2)/Math.log(x)+Math.log(3)/Math.log(x)+Math.log(4)/Math.log(x)))(5)
+E Với $x > 0$, $x ≠ 1$ thì $\dfrac{1}{\log_a x} = \log_x a$. Do đó biểu thức bằng $\log_x 2 + \log_x 3 + \log_x 4 = \log_x (2 \cdot 3 \cdot 4) = \log_x 24$. Phương án @2 cộng $2 + 3 + 4$ thay vì nhân.
+#VD t4 TD,GQ
+Q Cho các số thực dương $x$, $y$, $z$ thỏa mãn $2^x = 3^y = 6^z$. Đặt $t = 2^x$. Xét tính đúng sai của các khẳng định sau:
++ $x = \log_2 t$. || $2^x = t$ nên theo định nghĩa lôgarit $x = \log_2 t$.
++ $\dfrac{1}{x} = \log_t 2$. || Vì $x > 0$ nên $t = 2^x > 1$, do đó $\dfrac{1}{x} = \dfrac{1}{\log_2 t} = \log_t 2$.
+- $\dfrac{1}{z} = \dfrac{1}{x} \cdot \dfrac{1}{y}$. || $\dfrac{1}{z} = \log_t 6 = \log_t 2 + \log_t 3 = \dfrac{1}{x} + \dfrac{1}{y}$: là tổng, không phải tích.
++ $z = \dfrac{xy}{x + y}$. || Từ $\dfrac{1}{z} = \dfrac{1}{x} + \dfrac{1}{y} = \dfrac{x + y}{xy}$ suy ra $z = \dfrac{xy}{x + y}$.
+V (t=>((x,y,z)=>[ok(2**x,t),ok(1/x,Math.log(2)/Math.log(t)),ok(1/z,1/x/y),ok(z,x*y/(x+y))])(Math.log2(t),Math.log(t)/Math.log(3),Math.log(t)/Math.log(6)))(10)
+#VD t6 MH,GQ,CC tt
+Q Với số vốn $100$ triệu đồng và lãi suất không đổi $6\%$ một năm, người gửi tiền có thể chọn một trong hai thể thức: thể thức I tính lãi kép kì hạn $12$ tháng; thể thức II tính lãi kép liên tục, sau $t$ năm thu được $A = Pe^{rt}$ với $P$ là số vốn, $r$ là lãi suất năm. Xét tính đúng sai của các khẳng định sau:
++ Theo thể thức I, sau $1$ năm người gửi thu được $106$ triệu đồng. || $100 \cdot (1 + 0,06) = 106$ (triệu đồng).
+- Theo thể thức II, sau $t$ năm người gửi thu được $100 \cdot (0,06e)^t$ triệu đồng. || $A = 100 \cdot e^{0,06t}$ (triệu đồng); $e^{0,06t}$ khác $(0,06e)^t$.
++ Theo thể thức II, thời gian để số tiền thu được gấp đôi số vốn là $\dfrac{\ln 2}{0,06}$ năm. || $e^{0,06t} = 2$ khi và chỉ khi $0,06t = \ln 2$, tức $t = \dfrac{\ln 2}{0,06} \approx 11,6$ (năm).
+- Theo thể thức I, cần gửi ít nhất $11$ năm để số tiền thu được không ít hơn hai lần số vốn. || $(1,06)^n = 2$ khi $n = \log_{1,06} 2 \approx 11,9$ nên cần ít nhất $12$ năm.
+V [ok(100*1.06,106),ok(Math.exp(0.06),0.06*Math.E),ok(Math.exp(0.06*Math.log(2)/0.06),2),1.06**11>=2]
+#VD t3 TD,GQ
+Q Cho các số thực dương $a$, $b$, $x$ đều khác $1$ và $ab ≠ 1$. Biết $\log_a x = 4$ và $\log_b x = 12$. Tính $\log_{ab} x$.
+A 3
+V (x=>(a=>(b=>rd(Math.log(x)/Math.log(a*b),6))(x**(1/12)))(x**(1/4)))(7)
+E $\log_x a = \dfrac{1}{4}$ và $\log_x b = \dfrac{1}{12}$ nên $\log_x (ab) = \dfrac{1}{4} + \dfrac{1}{12} = \dfrac{1}{3}$. Vậy $\log_{ab} x = \dfrac{1}{\log_x (ab)} = 3$.
+#VDC t1 TD,GQ
+Q Có bao nhiêu số nguyên dương $n$ không vượt quá $2\,000$ sao cho $\log_8 n$ là số hữu tỉ?
+A 11
+V (()=>{let c=0;for(let n=1;n<=2000;n++){let m=n;while(m%2===0)m/=2;if(m===1)c++}return c})()
+E Với $n = 1$ thì $\log_8 1 = 0$ là số hữu tỉ. Xét $n ≥ 2$, khi đó $\log_8 n > 0$. Giả sử $\log_8 n = \dfrac{p}{q}$ với $p$, $q$ là các số nguyên dương. Suy ra $n = 8^{\frac{p}{q}}$, tức $n^q = 8^p = 2^{3p}$. Vậy $n$ chỉ có ước nguyên tố là $2$, do đó $n = 2^k$ với $k$ là số tự nhiên. Ngược lại, nếu $n = 2^k$ thì $\log_8 n = \dfrac{k}{3}$ là số hữu tỉ. Vì $2^{10} = 1\,024 ≤ 2\,000 < 2^{11}$ nên $k ∈ \{0; 1; 2; \ldots; 10\}$, có $11$ số $n$ thỏa mãn.
+#VD t2 TD,GQ
+Q Cho hai số thực dương $a$, $b$ thỏa mãn $\log_8 a + \log_4 b^2 = 5$ và $\log_4 a^2 + \log_8 b = 7$. Tính $\log_2 (ab)$.
+A 9
+V (()=>{const D=1/9-1,x=(5/3-7)/D,y=(7/3-5)/D;return rd(x+y,6)})()
+E Ta có $\log_8 a = \dfrac{1}{3}\log_2 a$, $\log_4 b^2 = \log_2 b$, $\log_4 a^2 = \log_2 a$, $\log_8 b = \dfrac{1}{3}\log_2 b$. Đặt $u = \log_2 a$, $v = \log_2 b$: $\dfrac{1}{3}u + v = 5$ và $u + \dfrac{1}{3}v = 7$. Cộng theo vế: $\dfrac{4}{3}(u + v) = 12$, suy ra $u + v = 9$. Vậy $\log_2 (ab) = u + v = 9$.
+#VD t6 MH,GQ tt
+Q Mức cường độ âm $L$ (dB) của âm thanh có cường độ $I$ ($\text{W/m}^2$) được tính theo công thức $L = 10\log \dfrac{I}{I_0}$, trong đó $I_0 = 10^{-12}$ $\text{W/m}^2$. Cường độ âm do một chiếc loa gây ra tỉ lệ nghịch với bình phương khoảng cách đến loa. Tại vị trí cách loa $10$ m, mức cường độ âm đo được là $70$ dB. Tính mức cường độ âm (đơn vị: dB) tại vị trí cách loa $100$ m.
+A 50
+V rd(70+10*Math.log10((10/100)**2),6)
+E Khoảng cách tăng $10$ lần nên cường độ âm giảm $10^2 = 100$ lần. Gọi $I$ là cường độ âm tại vị trí cách loa $10$ m thì tại vị trí cách loa $100$ m, cường độ âm là $\dfrac{I}{100}$. Mức cường độ âm tại đó là $10\log \dfrac{I}{100I_0} = 10\log \dfrac{I}{I_0} - 10\log 100 = 70 - 20 = 50$ (dB).

@@ -1,0 +1,322 @@
+@chapter Chương VIII. Các quy tắc tính xác suất
+@topic Ôn tập Chương VIII. Các quy tắc tính xác suất
+@file on-tap-chuong-8
+@slug on-tap-chuong-8
+@hinh on-tap-chuong-8
+@t1 Nhận biết và biểu diễn biến cố hợp, giao, xung khắc, độc lập | Biến cố hợp, biến cố giao, biến cố xung khắc, biến cố độc lập
+@t2 Đếm số phần tử của biến cố hợp, biến cố giao | Biến cố hợp, biến cố giao là tập con của không gian mẫu
+@t3 Vận dụng công thức cộng xác suất | Công thức cộng xác suất
+@t4 Vận dụng công thức nhân xác suất | Công thức nhân xác suất cho hai biến cố độc lập
+@t5 Kết hợp công thức cộng và công thức nhân xác suất | Các quy tắc tính xác suất
+@t6 Bài toán thực tế về xác suất | Vận dụng các quy tắc tính xác suất vào thực tiễn
+
+## tb ACDBCDBA ôn khái niệm biến cố hợp, giao, xung khắc, độc lập, công thức cộng và công thức nhân, bài toán đoàn du lịch, hai chuyến bay và trình độ ngoại ngữ của nhân viên.
+#NB t1 TD
+Q Cho hai biến cố $A$ và $B$. Biến cố $AB$ là biến cố
+* “Cả $A$ và $B$ đều xảy ra”
+- “$A$ hoặc $B$ xảy ra”
+- “Chỉ có một trong hai biến cố $A$, $B$ xảy ra”
+- “Cả $A$ và $B$ đều không xảy ra”
+N câu thuần lý thuyết
+E $AB$ là kí hiệu biến cố giao của $A$ và $B$, tức là biến cố “Cả $A$ và $B$ đều xảy ra”.
+#NB t3 TD
+Q Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = 0,25$ và $P(B) = 0,35$. Giá trị của $P(A \cup B)$ bằng
+* $0,6$
+- $0,0875$
+- $0,1$
+- $0,4$
+V rd(0.25+0.35,6)
+N chỉ áp dụng công thức, không cần hình
+E $A$ và $B$ xung khắc nên $P(A \cup B) = P(A) + P(B) = 0,25 + 0,35 = 0,6$.
+#NB t4 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,6$ và $P(B) = 0,7$. Giá trị của $P(AB)$ bằng
+* $0,42$
+- $0,88$
+- $0,12$
+- $0,1$
+V rd(0.6*0.7,6)
+N chỉ áp dụng công thức, không cần hình
+E $A$ và $B$ độc lập nên $P(AB) = P(A) \cdot P(B) = 0,6 \cdot 0,7 = 0,42$.
+#TH t2 TD
+Q Một hộp đựng $16$ tấm thẻ cùng loại được đánh số từ $1$ đến $16$. Rút ngẫu nhiên một tấm thẻ. Gọi $A$ là biến cố “Rút được thẻ ghi số lẻ nhỏ hơn $10$”, $B$ là biến cố “Rút được thẻ ghi số không nhỏ hơn $6$ và không lớn hơn $12$”. Số phần tử của $A \cup B$ là
+* $10$
+- $12$
+- $2$
+- $8$
+V dem(day(1,16),k=>(k%2===1&&k<10)||(k>=6&&k<=12))
+E $A = \{1; 3; 5; 7; 9\}$, $B = \{6; 7; 8; 9; 10; 11; 12\}$, $AB = \{7; 9\}$. Vậy $A \cup B$ có $5 + 7 - 2 = 10$ phần tử. Phương án @2 đã đếm $7$ và $9$ hai lần.
+#TH t1 TD
+Q Gieo một đồng xu cân đối, đồng chất liên tiếp hai lần. Xét biến cố $A$: “Có ít nhất một lần xuất hiện mặt ngửa”. Biến cố nào sau đây xung khắc với $A$?
+* “Cả hai lần đều xuất hiện mặt sấp”
+- “Có đúng một lần xuất hiện mặt sấp”
+- “Cả hai lần đều xuất hiện mặt ngửa”
+- “Lần thứ nhất xuất hiện mặt sấp”
+N câu xét tập hợp kết quả, không cần hình
+V (X=>[([a,b])=>!a&&!b,([a,b])=>a+b===1,([a,b])=>a+b===2,([a,b])=>!a].map(f=>!X.some(x=>f(x)&&x[0]+x[1]>0)))([[0,0],[0,1],[1,0],[1,1]])
+E Biến cố “Cả hai lần đều xuất hiện mặt sấp” là biến cố đối của $A$ nên không thể đồng thời xảy ra với $A$. Các biến cố còn lại đều có thể đồng thời xảy ra với $A$, chẳng hạn lần thứ nhất sấp và lần thứ hai ngửa.
+#NB t1 TD
+Q Hai biến cố $A$ và $B$ xung khắc khi và chỉ khi
+* $A \cap B = \varnothing$
+- $A \cup B = \Omega$
+- $A = B$
+- $P(AB) = P(A) \cdot P(B)$
+N câu thuần lý thuyết
+E $A$ và $B$ xung khắc khi và chỉ khi chúng không đồng thời xảy ra, tức là $A \cap B = \varnothing$.
+#TH t3 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,55$, $P(B) = 0,5$ và $P(AB) = 0,25$. Giá trị của $P(A \cup B)$ bằng
+* $0,8$
+- $1,05$
+- $0,275$
+- $0,2$
+V rd(0.55+0.5-0.25,6)
+N chỉ áp dụng công thức, không cần hình
+E $P(A \cup B) = P(A) + P(B) - P(AB) = 0,55 + 0,5 - 0,25 = 0,8$. Phương án @2 quên trừ $P(AB)$ và lớn hơn $1$, vô lí.
+#TH t6 MH,GQ tt
+Q Một đoàn khách du lịch có $40$ người, trong đó có $9$ người đến từ Huế và $7$ người đến từ Đà Nẵng. Chọn ngẫu nhiên một người trong đoàn. Xác suất để người được chọn đến từ Huế hoặc đến từ Đà Nẵng bằng
+* $\dfrac{2}{5}$
+- $\dfrac{3}{5}$
+- $\dfrac{9}{40}$
+- $\dfrac{7}{40}$
+V [2/5,3/5,9/40,7/40].map(v=>ok(v,(9+7)/40))
+E Gọi $A$, $B$ là biến cố người được chọn đến từ Huế, từ Đà Nẵng. $A$ và $B$ xung khắc nên $P(A \cup B) = \dfrac{9}{40} + \dfrac{7}{40} = \dfrac{16}{40} = \dfrac{2}{5}$.
+#TH t5 TD,GQ
+Q Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Xét hai biến cố $A$: “Lần thứ nhất xuất hiện mặt có số chấm không vượt quá $2$” và $B$: “Lần thứ hai xuất hiện mặt có số chấm lẻ”. Xét tính đúng sai của các khẳng định sau:
++ $A$ và $B$ là hai biến cố độc lập. || Kết quả của lần gieo này không ảnh hưởng tới lần gieo kia.
++ $P(A) = \dfrac{1}{3}$. || $P(A) = \dfrac{2}{6} = \dfrac{1}{3}$.
++ $P(AB) = \dfrac{1}{6}$. || $P(AB) = P(A) \cdot P(B) = \dfrac{1}{3} \cdot \dfrac{1}{2} = \dfrac{1}{6}$.
+- $P(A \cup B) = \dfrac{5}{6}$. || $P(A \cup B) = \dfrac{1}{3} + \dfrac{1}{2} - \dfrac{1}{6} = \dfrac{2}{3}$.
+V (X=>{const A=([a])=>a<=2,B=([a,b])=>b%2===1;return [ok(xs(X,x=>A(x)&&B(x)),xs(X,A)*xs(X,B)),ok(xs(X,A),1/3),ok(xs(X,x=>A(x)&&B(x)),1/6),ok(xs(X,x=>A(x)||B(x)),5/6)]})(xx())
+#TH t6 MH,GQ tt
+Q Hai chuyến bay của hai hãng hàng không X và Y hoạt động độc lập với nhau. Xác suất để chuyến bay của hãng X và hãng Y khởi hành đúng giờ tương ứng là $0,95$ và $0,9$. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để cả hai chuyến bay khởi hành đúng giờ bằng $0,855$. || $0,95 \cdot 0,9 = 0,855$.
++ Xác suất để chuyến bay của hãng X đúng giờ còn chuyến bay của hãng Y không đúng giờ bằng $0,095$. || $0,95 \cdot 0,1 = 0,095$.
+- Xác suất để cả hai chuyến bay đều không khởi hành đúng giờ bằng $0,05$. || $0,05 \cdot 0,1 = 0,005$.
++ Xác suất để có ít nhất một chuyến bay khởi hành đúng giờ bằng $0,995$. || $1 - 0,005 = 0,995$.
+V [ok(0.95*0.9,0.855),ok(0.95*0.1,0.095),ok(0.05*0.1,0.05),ok(1-0.05*0.1,0.995)]
+#TH t3 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,7$, $P(B) = 0,45$ và $P(A \cup B) = 0,95$. Tính $P(AB)$.
+A 0,2
+V rd(0.7+0.45-0.95,6)
+E $P(AB) = P(A) + P(B) - P(A \cup B) = 0,7 + 0,45 - 0,95 = 0,2$.
+#TH t4 TD
+Q Túi I có $3$ viên bi màu xanh và $1$ viên bi màu đỏ; túi II có $2$ viên bi màu xanh và $3$ viên bi màu đỏ. Các viên bi có cùng kích thước và khối lượng. Từ mỗi túi, lấy ngẫu nhiên một viên bi. Tính xác suất để hai viên bi lấy ra đều màu xanh.
+A 0,3
+V rd(3/4*2/5,6)
+E Hai biến cố lấy được bi xanh từ túi I và từ túi II độc lập, có xác suất lần lượt bằng $\dfrac{3}{4}$ và $\dfrac{2}{5}$. Vậy xác suất cần tìm bằng $\dfrac{3}{4} \cdot \dfrac{2}{5} = 0,3$.
+#TH t2 TD
+Q Một hộp đựng $50$ tấm thẻ cùng loại được đánh số từ $1$ đến $50$. Rút ngẫu nhiên một tấm thẻ. Xét hai biến cố $A$: “Số ghi trên thẻ chia hết cho $3$” và $B$: “Số ghi trên thẻ chia hết cho $4$”. Biến cố $AB$ có bao nhiêu phần tử?
+A 4
+V dem(day(1,50),k=>k%12===0)
+E $AB$ xảy ra khi số ghi trên thẻ chia hết cho cả $3$ và $4$, tức là chia hết cho $12$. $AB = \{12; 24; 36; 48\}$ có $4$ phần tử.
+#VD t6 MH,GQ tt
+Q Một công ty có $60$ nhân viên, trong đó có $35$ người thành thạo tiếng Anh, $20$ người thành thạo tiếng Nhật và $10$ người thành thạo cả hai thứ tiếng. Chọn ngẫu nhiên một nhân viên của công ty. Tính xác suất để người được chọn không thành thạo thứ tiếng nào trong hai thứ tiếng đó.
+A 0,25
+V (60-(35+20-10))/60
+E Gọi $A$, $B$ là biến cố người được chọn thành thạo tiếng Anh, tiếng Nhật. $P(A \cup B) = \dfrac{35 + 20 - 10}{60} = \dfrac{45}{60} = 0,75$. Xác suất cần tìm bằng $1 - 0,75 = 0,25$.
+
+## kha DABCBDCA kết hợp công thức cộng, công thức nhân, tổ hợp và biến cố đối, lấy bi không hoàn lại, bài toán sở thích thể thao, hai thí sinh dự thi và người dùng ứng dụng.
+#NB t4 TD
+Q Cho hai biến cố độc lập $A$ và $B$. Xác suất để cả $A$ và $B$ đều không xảy ra bằng
+* $[1 - P(A)] \cdot [1 - P(B)]$
+- $1 - P(A) \cdot P(B)$
+- $1 - P(A) - P(B)$
+- $[1 - P(A)] + [1 - P(B)]$
+N câu thuần lý thuyết
+E $\overline{A}$ và $\overline{B}$ độc lập nên $P(\overline{A}\,\overline{B}) = P(\overline{A}) \cdot P(\overline{B}) = [1 - P(A)] \cdot [1 - P(B)]$. Phương án @2 là xác suất để $A$ và $B$ không đồng thời xảy ra.
+#TH t1 TD
+Q Hai học sinh An và Bình cùng làm một bài kiểm tra. Xét hai biến cố $A$: “Cả hai bạn đều đạt điểm giỏi” và $B$: “Cả hai bạn đều không đạt điểm giỏi”. Khẳng định nào sau đây đúng?
+* $A$ và $B$ xung khắc nhưng không phải là hai biến cố đối nhau
+- $A$ và $B$ là hai biến cố đối nhau
+- $A$ và $B$ không xung khắc
+- $A \cup B$ là biến cố chắc chắn
+N câu thuần lý thuyết
+V (X=>{const A=x=>x===2,B=x=>x===0,k=!X.some(x=>A(x)&&B(x)),u=X.every(x=>A(x)||B(x));return [k&&!u,k&&u,!k,u]})([0,1,1,2])
+E $A$ và $B$ không thể đồng thời xảy ra nên xung khắc. Tuy nhiên có thể xảy ra trường hợp chỉ một bạn đạt điểm giỏi, khi đó cả $A$ và $B$ đều không xảy ra, nên $B$ không phải là biến cố đối của $A$.
+#VD t3 TD,GQ
+Q Một hộp đựng $7$ quả cầu màu trắng và $5$ quả cầu màu đen, có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời hai quả cầu. Xác suất để hai quả cầu lấy ra có cùng màu bằng
+* $\dfrac{31}{66}$
+- $\dfrac{35}{66}$
+- $\dfrac{7}{22}$
+- $\dfrac{5}{33}$
+V [31/66,35/66,7/22,5/33].map(v=>ok(v,(ck(7,2)+ck(5,2))/ck(12,2)))
+E $n(\Omega) = C_{12}^2 = 66$. Hai biến cố “Cả hai quả màu trắng” và “Cả hai quả màu đen” xung khắc nên xác suất cần tìm bằng $\dfrac{C_7^2}{66} + \dfrac{C_5^2}{66} = \dfrac{21 + 10}{66} = \dfrac{31}{66}$. Phương án @2 là xác suất hai quả khác màu.
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,6$ và $P(A \cup B) = 0,88$. Giá trị của $P(B)$ bằng
+* $0,7$
+- $0,28$
+- $0,3$
+- $0,48$
+V rd((0.88-0.6)/0.4,6)
+N chỉ áp dụng công thức, không cần hình
+E Đặt $P(B) = x$. Ta có $0,88 = 0,6 + x - 0,6x$, suy ra $0,4x = 0,28$, $x = 0,7$. Phương án @2 nhầm $A$ và $B$ xung khắc.
+#TH t4 TD
+Q Cho hai biến cố độc lập $A$ và $B$ có sơ đồ hình cây như hình bên. Giá trị của $P(A\overline{B})$ bằng
+F {cay:['0,9','0,1','0,6','0,4','0,6','0,4']}
+* $0,36$
+- $0,54$
+- $0,06$
+- $0,04$
+V rd(0.9*0.4,6)
+E Theo sơ đồ hình cây, $P(A) = 0,9$, $P(\overline{B}) = 0,4$ nên $P(A\overline{B}) = 0,9 \cdot 0,4 = 0,36$. Phương án @2 là giá trị của $P(AB)$.
+#VD t2 TD,GQ
+Q Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xét hai biến cố $A$: “Tổng số chấm xuất hiện không lớn hơn $5$” và $B$: “Có ít nhất một con xúc xắc xuất hiện mặt $2$ chấm”. Số phần tử của $A \cup B$ là
+* $16$
+- $21$
+- $5$
+- $17$
+V dem(xx(),([a,b])=>a+b<=5||a===2||b===2)
+E $A$ có $1 + 2 + 3 + 4 = 10$ phần tử, $B$ có $11$ phần tử. $AB = \{(1; 2); (2; 1); (2; 2); (2; 3); (3; 2)\}$ có $5$ phần tử. Vậy $A \cup B$ có $10 + 11 - 5 = 16$ phần tử.
+#TH t3 TD
+Q Chọn ngẫu nhiên một số nguyên dương không vượt quá $40$. Xác suất để số được chọn chia hết cho $4$ hoặc chia hết cho $6$ bằng
+* $\dfrac{13}{40}$
+- $\dfrac{2}{5}$
+- $\dfrac{3}{40}$
+- $\dfrac{3}{8}$
+V [13/40,2/5,3/40,3/8].map(v=>ok(v,xs(day(1,40),k=>k%4===0||k%6===0)))
+E Có $10$ số chia hết cho $4$, $6$ số chia hết cho $6$, $3$ số chia hết cho cả $4$ và $6$ ($12$, $24$, $36$). Xác suất cần tìm bằng $\dfrac{10 + 6 - 3}{40} = \dfrac{13}{40}$. Phương án @4 do chỉ trừ số $24$.
+#VD t6 MH,GQ tt
+Q Một lớp có $40$ học sinh, trong đó có $24$ học sinh thích bóng chuyền, $17$ học sinh thích bóng rổ, $28$ học sinh thích ít nhất một trong hai môn đó. Chọn ngẫu nhiên một học sinh trong lớp. Xác suất để chọn được học sinh thích bóng chuyền nhưng không thích bóng rổ bằng
+* $\dfrac{11}{40}$
+- $\dfrac{3}{5}$
+- $\dfrac{1}{10}$
+- $\dfrac{13}{40}$
+V [11/40,3/5,1/10,13/40].map(v=>ok(v,(24-(24+17-28))/40))
+E Số học sinh thích cả hai môn là $24 + 17 - 28 = 13$. Số học sinh thích bóng chuyền nhưng không thích bóng rổ là $24 - 13 = 11$. Xác suất cần tìm bằng $\dfrac{11}{40}$. Phương án @4 là xác suất để học sinh đó thích cả hai môn.
+#VD t5 TD,GQ
+Q Một hộp đựng $4$ viên bi màu đỏ và $6$ viên bi màu xanh, có cùng kích thước và khối lượng. Lấy ngẫu nhiên lần lượt hai viên bi, viên bi lấy lần đầu không trả lại vào hộp. Xét hai biến cố $A$: “Lần thứ nhất lấy được bi đỏ” và $B$: “Lần thứ hai lấy được bi xanh”. Xét tính đúng sai của các khẳng định sau:
++ Nếu $A$ xảy ra thì $P(B) = \dfrac{2}{3}$. || Khi đó hộp còn $9$ viên bi, trong đó có $6$ viên màu xanh nên $P(B) = \dfrac{6}{9} = \dfrac{2}{3}$.
++ $A$ và $B$ là hai biến cố không độc lập. || Nếu $A$ không xảy ra thì $P(B) = \dfrac{5}{9} \ne \dfrac{2}{3}$.
++ $P(AB) = \dfrac{4}{15}$. || Có $10 \cdot 9 = 90$ cách lấy lần lượt hai viên bi, trong đó có $4 \cdot 6 = 24$ cách để $AB$ xảy ra nên $P(AB) = \dfrac{24}{90} = \dfrac{4}{15}$.
+- Xác suất để hai viên bi lấy ra có cùng màu bằng $\dfrac{8}{15}$. || Có $4 \cdot 3 + 6 \cdot 5 = 42$ cách lấy hai viên cùng màu nên xác suất bằng $\dfrac{42}{90} = \dfrac{7}{15}$.
+V (X=>{const A=([a])=>a<=4,B=([a,b])=>b>4;return [ok(xs(X.filter(A),B),2/3),!ok(xs(X.filter(A),B),xs(X.filter(x=>!A(x)),B)),ok(xs(X,x=>A(x)&&B(x)),4/15),ok(xs(X,([a,b])=>(a<=4)===(b<=4)),8/15)]})(day(0,99).map(k=>[k%10+1,Math.floor(k/10)+1]).filter(([a,b])=>a!==b))
+#VD t6 MH,GQ tt
+Q Hai thí sinh Lan và Huy dự thi vào hai trường khác nhau, kết quả thi của hai bạn độc lập với nhau. Xác suất để Lan và Huy thi đỗ tương ứng là $0,8$ và $0,6$. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để cả hai bạn đều thi đỗ bằng $0,48$. || $0,8 \cdot 0,6 = 0,48$.
++ Xác suất để có đúng một bạn thi đỗ bằng $0,44$. || $0,8 \cdot 0,4 + 0,2 \cdot 0,6 = 0,32 + 0,12 = 0,44$.
+- Xác suất để cả hai bạn đều không thi đỗ bằng $0,12$. || $0,2 \cdot 0,4 = 0,08$.
++ Xác suất để có ít nhất một bạn thi đỗ bằng $0,92$. || $1 - 0,08 = 0,92$.
+V [ok(0.8*0.6,0.48),ok(0.8*0.4+0.2*0.6,0.44),ok(0.2*0.4,0.12),ok(1-0.2*0.4,0.92)]
+#VD t3 TD,GQ
+Q Một hộp đựng $6$ tấm thẻ cùng loại được đánh số từ $1$ đến $6$. Rút ngẫu nhiên đồng thời hai tấm thẻ. Tính xác suất để hai số ghi trên hai thẻ đều là số chẵn hoặc có tổng bằng $7$.
+A 0,4
+V xs(cap(day(1,6)),([a,b])=>(a%2===0&&b%2===0)||a+b===7)
+E $n(\Omega) = C_6^2 = 15$. Gọi $A$: “Hai số đều chẵn”, $n(A) = C_3^2 = 3$; $B$: “Tổng hai số bằng $7$”, $B$ gồm $\{1; 6\}$, $\{2; 5\}$, $\{3; 4\}$ nên $n(B) = 3$. Tổng hai số chẵn là số chẵn nên $A$ và $B$ xung khắc. Vậy $P(A \cup B) = \dfrac{3 + 3}{15} = 0,4$.
+#TH t4 TD
+Q Gieo một đồng xu cân đối, đồng chất và rút ngẫu nhiên một tấm thẻ từ hộp đựng $10$ tấm thẻ cùng loại được đánh số từ $1$ đến $10$. Tính xác suất để đồng xu xuất hiện mặt ngửa và số ghi trên thẻ chia hết cho $3$.
+A 0,15
+V rd(0.5*xs(day(1,10),k=>k%3===0),6)
+E Hai biến cố độc lập, có xác suất lần lượt bằng $\dfrac{1}{2}$ và $\dfrac{3}{10}$ (các số $3$, $6$, $9$). Xác suất cần tìm bằng $\dfrac{1}{2} \cdot \dfrac{3}{10} = 0,15$.
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 2P(B)$ và $P(AB) = 0,32$. Tính $P(A \cup B)$.
+A 0,88
+V (b=>rd(3*b-0.32,6))(Math.sqrt(0.16))
+E Đặt $P(B) = x$ ($x ≥ 0$) thì $P(A) = 2x$. $A$ và $B$ độc lập nên $2x^2 = 0,32$, suy ra $x = 0,4$. Do đó $P(A) = 0,8$, $P(B) = 0,4$ và $P(A \cup B) = 0,8 + 0,4 - 0,32 = 0,88$.
+#VD t6 MH,GQ tt
+Q Khảo sát $1000$ người dùng điện thoại cho thấy $62\%$ dùng ứng dụng X, $45\%$ dùng ứng dụng Y và $12\%$ không dùng ứng dụng nào trong hai ứng dụng này. Có bao nhiêu người trong cuộc khảo sát dùng cả hai ứng dụng?
+A 190
+V rd((62+45-(100-12))*10,6)
+E Chọn ngẫu nhiên một người trong cuộc khảo sát. Gọi $A$, $B$ là biến cố người đó dùng ứng dụng X, ứng dụng Y. $P(A \cup B) = 1 - 0,12 = 0,88$ nên $P(AB) = 0,62 + 0,45 - 0,88 = 0,19$. Vậy số người dùng cả hai ứng dụng là $0,19 \cdot 1000 = 190$.
+
+## gioi BADCCBDA biểu diễn biến cố phức hợp, lập số, kiểm tra tính độc lập, giá trị lớn nhất, bài toán ném bóng rổ, khảo sát mua sắm trực tuyến và kiểm tra lỗi sản phẩm.
+#TH t1 TD
+Q Cho hai biến cố $A$ và $B$. Biến cố “Có đúng một trong hai biến cố $A$, $B$ xảy ra” là biến cố giao của hai biến cố nào sau đây?
+* $A \cup B$ và $\overline{AB}$
+- $A \cup B$ và $AB$
+- $\overline{A}$ và $\overline{B}$
+- $\overline{A \cup B}$ và $\overline{AB}$
+N câu thuần lý thuyết
+V [(a,b)=>(a||b)&&!(a&&b),(a,b)=>(a||b)&&(a&&b),(a,b)=>!a&&!b,(a,b)=>!(a||b)&&!(a&&b)].map(f=>[[0,0],[0,1],[1,0],[1,1]].every(([a,b])=>!!f(a,b)===(a+b===1)))
+E Có đúng một biến cố xảy ra nghĩa là có ít nhất một biến cố xảy ra ($A \cup B$) và hai biến cố không đồng thời xảy ra ($\overline{AB}$). Vậy đó là biến cố giao của $A \cup B$ và $\overline{AB}$.
+#VD t3 TD,GQ
+Q Từ các chữ số $0; 1; 2; 3; 4; 5$ lập các số tự nhiên có ba chữ số đôi một khác nhau. Chọn ngẫu nhiên một số trong các số lập được. Xác suất để số được chọn chia hết cho $5$ bằng
+* $\dfrac{9}{25}$
+- $\dfrac{2}{5}$
+- $\dfrac{1}{5}$
+- $\dfrac{4}{25}$
+V (X=>[9/25,2/5,1/5,4/25].map(v=>ok(v,xs(X,n=>n%5===0))))(day(100,555).filter(n=>{const s=String(n).split('').map(Number);return s.every(c=>c<=5)&&s[0]!==s[1]&&s[1]!==s[2]&&s[0]!==s[2]}))
+E Số các số lập được là $5 \cdot 5 \cdot 4 = 100$. Gọi $A$: “Chữ số tận cùng là $0$”, $n(A) = 5 \cdot 4 = 20$; $B$: “Chữ số tận cùng là $5$”, $n(B) = 4 \cdot 4 = 16$ (chữ số hàng trăm khác $0$ và khác $5$). $A$ và $B$ xung khắc nên xác suất cần tìm bằng $\dfrac{20 + 16}{100} = \dfrac{9}{25}$. Phương án @2 do quên điều kiện chữ số hàng trăm khác $0$.
+#VD t5 TD,GQ
+Q Hộp I có $4$ quả bóng màu trắng và $2$ quả bóng màu đen; hộp II có $3$ quả bóng màu trắng và $6$ quả bóng màu đen. Các quả bóng có cùng kích thước và khối lượng. Từ mỗi hộp, lấy ngẫu nhiên một quả bóng. Xác suất để hai quả bóng lấy ra có cùng màu bằng
+* $\dfrac{4}{9}$
+- $\dfrac{5}{9}$
+- $\dfrac{2}{9}$
+- $\dfrac{1}{3}$
+V [4/9,5/9,2/9,1/3].map(v=>ok(v,4/6*3/9+2/6*6/9))
+E Xác suất để cả hai quả màu trắng bằng $\dfrac{4}{6} \cdot \dfrac{3}{9} = \dfrac{2}{9}$; cả hai quả màu đen bằng $\dfrac{2}{6} \cdot \dfrac{6}{9} = \dfrac{2}{9}$. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\dfrac{2}{9} + \dfrac{2}{9} = \dfrac{4}{9}$.
+#VD t4 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(\overline{B}) = 0,6$ và $P(\overline{A}B) = 0,28$. Giá trị của $P(A)$ bằng
+* $0,3$
+- $0,7$
+- $0,12$
+- $0,4$
+V rd(1-0.28/0.4,6)
+N chỉ áp dụng công thức, không cần hình
+E $P(B) = 1 - 0,6 = 0,4$. $\overline{A}$ và $B$ độc lập nên $P(\overline{A}) = \dfrac{0,28}{0,4} = 0,7$. Vậy $P(A) = 0,3$. Phương án @2 là giá trị của $P(\overline{A})$.
+#VD t2 TD,GQ
+Q Một hộp đựng $100$ tấm thẻ cùng loại được đánh số từ $1$ đến $100$. Rút ngẫu nhiên một tấm thẻ. Xét hai biến cố $A$: “Số ghi trên thẻ chia hết cho $2$” và $B$: “Số ghi trên thẻ chia hết cho $5$”. Số phần tử của biến cố $\overline{A}\,\overline{B}$ là
+* $40$
+- $60$
+- $30$
+- $90$
+V dem(day(1,100),k=>k%2>0&&k%5>0)
+E $n(A) = 50$, $n(B) = 20$, $n(AB) = 10$ nên $n(A \cup B) = 60$. $\overline{A}\,\overline{B}$ là biến cố đối của $A \cup B$ nên có $100 - 60 = 40$ phần tử. Phương án @4 là số phần tử của $\overline{AB}$.
+#VD t4 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,4$ và $P(B) = 0,5$. Xác suất để $A$ và $B$ không đồng thời xảy ra bằng
+* $0,8$
+- $0,3$
+- $0,1$
+- $0,5$
+V rd(1-0.4*0.5,6)
+N chỉ áp dụng công thức, không cần hình
+E Biến cố đã cho là biến cố đối của $AB$. $P(AB) = 0,4 \cdot 0,5 = 0,2$ nên $P(\overline{AB}) = 1 - 0,2 = 0,8$. Phương án @2 là xác suất để cả hai biến cố đều không xảy ra.
+#TH t5 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,5$, $P(B) = 0,4$ và $P(A \cup B) = 0,75$. Khẳng định nào sau đây đúng?
+* $A$ và $B$ không độc lập và không xung khắc
+- $A$ và $B$ độc lập
+- $A$ và $B$ xung khắc
+- $P(AB) = 0,2$
+N câu thuần lý thuyết
+V (x=>[!ok(x,0.2)&&x>0.001,ok(x,0.2),ok(x,0),ok(x,0.2)])(0.5+0.4-0.75)
+E $P(AB) = 0,5 + 0,4 - 0,75 = 0,15$. Vì $P(AB) \ne 0$ nên $A$ và $B$ không xung khắc; vì $P(A) \cdot P(B) = 0,2 \ne 0,15$ nên $A$ và $B$ không độc lập.
+#VD t6 MH,GQ tt
+Q Một vận động viên bóng rổ ném hai quả bóng vào rổ một cách độc lập, xác suất ném trúng ở mỗi lần ném như nhau. Biết xác suất để có ít nhất một quả trúng rổ bằng $0,91$. Xác suất để vận động viên đó ném trúng cả hai quả bằng
+* $0,49$
+- $0,7$
+- $0,09$
+- $0,42$
+V rd((1-Math.sqrt(1-0.91))**2,6)
+E Gọi $p$ là xác suất ném trúng ở mỗi lần. Xác suất để cả hai quả đều trượt bằng $(1 - p)^2 = 1 - 0,91 = 0,09$ nên $1 - p = 0,3$, $p = 0,7$. Vậy xác suất ném trúng cả hai quả bằng $0,7 \cdot 0,7 = 0,49$. Phương án @4 là xác suất có đúng một quả trúng.
+#VD t3 TD,GQ
+Q Chọn ngẫu nhiên đồng thời hai học sinh từ một nhóm có $6$ nam và $4$ nữ. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để chọn được hai học sinh nam bằng $\dfrac{1}{3}$. || $\dfrac{C_6^2}{C_{10}^2} = \dfrac{15}{45} = \dfrac{1}{3}$.
++ Xác suất để hai học sinh được chọn cùng giới tính bằng $\dfrac{7}{15}$. || $\dfrac{C_6^2 + C_4^2}{45} = \dfrac{21}{45} = \dfrac{7}{15}$.
++ Xác suất để có ít nhất một học sinh nữ bằng $\dfrac{2}{3}$. || Biến cố đối của “hai học sinh nam”: $1 - \dfrac{1}{3} = \dfrac{2}{3}$.
+- Xác suất để hai học sinh được chọn cùng giới tính hoặc có ít nhất một học sinh nữ bằng $\dfrac{14}{15}$. || Hai học sinh nam thì cùng giới tính, các trường hợp còn lại đều có ít nhất một nữ nên biến cố này là chắc chắn, xác suất bằng $1$. Kiểm tra: $\dfrac{21}{45} + \dfrac{30}{45} - \dfrac{6}{45} = 1$.
+V (X=>{const g=k=>k<=6;return [ok(xs(X,([a,b])=>g(a)&&g(b)),1/3),ok(xs(X,([a,b])=>g(a)===g(b)),7/15),ok(xs(X,([a,b])=>!g(a)||!g(b)),2/3),ok(xs(X,([a,b])=>g(a)===g(b)||!g(a)||!g(b)),14/15)]})(cap(day(1,10)))
+#VD t6 MH,GQ tt
+Q Khảo sát $500$ khách hàng gồm $300$ nữ và $200$ nam về việc mua sắm trực tuyến: có $180$ khách nữ và $120$ khách nam từng mua sắm trực tuyến. Chọn ngẫu nhiên một khách hàng trong số đó. Xét hai biến cố $A$: “Khách hàng được chọn là nữ” và $B$: “Khách hàng được chọn từng mua sắm trực tuyến”. Xét tính đúng sai của các khẳng định sau:
++ $P(B) = 0,6$. || $P(B) = \dfrac{180 + 120}{500} = 0,6$.
++ $P(AB) = 0,36$. || $P(AB) = \dfrac{180}{500} = 0,36$.
+- Xác suất để khách hàng được chọn từng mua sắm trực tuyến thay đổi tuỳ theo khách hàng đó là nữ hay nam. || Tỉ lệ ở nhóm nữ là $\dfrac{180}{300} = 0,6$, ở nhóm nam là $\dfrac{120}{200} = 0,6$, bằng nhau.
++ Xác suất để khách hàng được chọn là nam hoặc từng mua sắm trực tuyến bằng $0,76$. || $\dfrac{200}{500} + \dfrac{300}{500} - \dfrac{120}{500} = \dfrac{380}{500} = 0,76$.
+V [ok(300/500,0.6),ok(180/500,0.36),!ok(180/300,120/200),ok((200+300-120)/500,0.76)]
+#VD t3 TD,GQ
+Q Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Tính xác suất để tổng số chấm ở hai lần gieo là số chẵn hoặc số chấm ở lần gieo thứ nhất lớn hơn $3$.
+A 0,75
+V xs(xx(),([a,b])=>(a+b)%2===0||a>3)
+E Gọi $A$: “Tổng số chấm là số chẵn”, $n(A) = 18$; $B$: “Lần thứ nhất có số chấm lớn hơn $3$”, $n(B) = 3 \cdot 6 = 18$. Với mỗi kết quả $4$, $5$, $6$ của lần thứ nhất có $3$ kết quả của lần thứ hai để tổng chẵn nên $n(AB) = 9$. Vậy $P(A \cup B) = \dfrac{18 + 18 - 9}{36} = \dfrac{27}{36} = 0,75$.
+#VDC t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ thay đổi nhưng luôn có $P(A \cup B) = 0,64$. Tìm giá trị lớn nhất của $P(A) + P(B)$.
+A 0,8
+V rd(Math.max(...day(0,64).map(k=>{const u=1-k/100;return 2-u-0.36/u})),6)
+E Đặt $x = P(\overline{A})$, $y = P(\overline{B})$. $\overline{A}$ và $\overline{B}$ độc lập nên $xy = P(\overline{A}\,\overline{B}) = 1 - 0,64 = 0,36$. Theo bất đẳng thức Cô-si, $x + y ≥ 2\sqrt{xy} = 1,2$. Do đó $P(A) + P(B) = 2 - (x + y) ≤ 0,8$, dấu bằng xảy ra khi $x = y = 0,6$, tức là $P(A) = P(B) = 0,4$. Vậy giá trị lớn nhất bằng $0,8$.
+#VD t2 TD,GQ
+Q Một hộp đựng $4$ viên bi màu đỏ, $3$ viên bi màu xanh và $2$ viên bi màu vàng. Lấy ngẫu nhiên đồng thời hai viên bi. Xét hai biến cố $A$: “Hai viên bi lấy ra cùng màu” và $B$: “Không có viên bi nào màu đỏ”. Biến cố $A \cup B$ có bao nhiêu phần tử?
+A 16
+V (c=>dem(cap(day(1,9)),([a,b])=>c(a)===c(b)||(c(a)>0&&c(b)>0)))(k=>k<=4?0:k<=7?1:2)
+E $n(A) = C_4^2 + C_3^2 + C_2^2 = 6 + 3 + 1 = 10$. $n(B) = C_5^2 = 10$. $AB$ xảy ra khi hai viên cùng màu xanh hoặc cùng màu vàng nên $n(AB) = 3 + 1 = 4$. Vậy $n(A \cup B) = 10 + 10 - 4 = 16$.
+#VD t6 MH,GQ tt
+Q Một sản phẩm bị lỗi được kiểm tra qua hai khâu độc lập với nhau: khâu thứ nhất dùng máy quét, khâu thứ hai do nhân viên kiểm tra. Xác suất để mỗi khâu phát hiện được lỗi của sản phẩm tương ứng là $90\%$ và $85\%$. Xác suất để sản phẩm lỗi đó bị phát hiện ở ít nhất một khâu bằng bao nhiêu phần trăm?
+A 98,5
+V rd((1-0.1*0.15)*100,6)
+E Xác suất để cả hai khâu đều không phát hiện được lỗi bằng $0,1 \cdot 0,15 = 0,015$. Vậy xác suất để sản phẩm bị phát hiện lỗi ở ít nhất một khâu bằng $1 - 0,015 = 0,985 = 98,5\%$.

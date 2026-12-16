@@ -1,0 +1,345 @@
+@chapter Chương VII. Quan hệ vuông góc trong không gian
+@topic Bài 23. Đường thẳng vuông góc với mặt phẳng
+@file bai-23-duong-thang-vuong-goc-voi-mat
+@slug bai23-duong-thang-vuong-goc-voi-mat-phang
+@hinh bai-23
+@t1 Nhận biết đường thẳng vuông góc với mặt phẳng | Định nghĩa, điều kiện để đường thẳng vuông góc với mặt phẳng
+@t2 Liên hệ giữa quan hệ song song và quan hệ vuông góc | Liên hệ giữa quan hệ song song và quan hệ vuông góc của đường thẳng và mặt phẳng
+@t3 Xác định đường thẳng vuông góc với mặt phẳng trong hình chóp | Đường thẳng vuông góc với mặt phẳng trong hình chóp
+@t4 Xác định đường thẳng vuông góc với mặt phẳng trong hình hộp, tứ diện | Đường thẳng vuông góc với mặt phẳng trong hình hộp, tứ diện
+@t5 Tính độ dài, diện tích nhờ quan hệ vuông góc | Vận dụng đường thẳng vuông góc với mặt phẳng để tính toán
+@t6 Bài toán thực tế về đường thẳng vuông góc với mặt phẳng | Vận dụng đường thẳng vuông góc với mặt phẳng vào thực tiễn
+
+## tb BADCCABD điều kiện đường thẳng vuông góc với mặt phẳng, liên hệ song song – vuông góc, hình chóp có cạnh bên vuông góc với đáy, hình lập phương, bài toán dây dọi, cột cờ và cột ăng-ten.
+#NB t1 TD
+Q Trong không gian, đường thẳng $d$ vuông góc với mặt phẳng $(P)$ nếu $d$ vuông góc với
+* hai đường thẳng cắt nhau cùng thuộc mặt phẳng $(P)$
+- một đường thẳng thuộc mặt phẳng $(P)$
+- hai đường thẳng song song cùng thuộc mặt phẳng $(P)$
+- hai đường thẳng bất kì thuộc mặt phẳng $(P)$
+N câu thuần lý thuyết
+E Theo điều kiện để đường thẳng vuông góc với mặt phẳng: nếu một đường thẳng vuông góc với hai đường thẳng cắt nhau thuộc cùng một mặt phẳng thì nó vuông góc với mặt phẳng đó. Phương án @4 sai vì hai đường thẳng bất kì có thể song song với nhau.
+#NB t2 TD
+Q Trong không gian, cho đường thẳng $a$ vuông góc với mặt phẳng $(P)$ và đường thẳng $b$ song song với $a$. Khẳng định nào sau đây đúng?
+* $b \perp (P)$
+- $b$ song song với $(P)$
+- $b$ nằm trong $(P)$
+- $b$ không cắt $(P)$
+N câu thuần lý thuyết
+E Nếu đường thẳng $a$ vuông góc với mặt phẳng $(P)$ thì các đường thẳng song song với $a$ cũng vuông góc với $(P)$. Vậy $b \perp (P)$.
+#NB t3 GT,TD
+Q Cho hình chóp $S.ABCD$ có $SA \perp (ABCD)$ (hình bên). Đường thẳng $SA$ vuông góc với đường thẳng nào sau đây?
+F {m:['sa4',2.8,3.4,2.9],u:46,an:['S A D v']}
+* $BC$
+- $SB$
+- $SC$
+- $SD$
+V (S=>[[[1,0,0],[1,2,0]],[S,[1,0,0]],[S,[1,2,0]],[S,[0,2,0]]].map(([X,Y])=>gdd([0,0,0],S,X,Y)===90))([0,0,1])
+E $SA \perp (ABCD)$ nên $SA$ vuông góc với mọi đường thẳng nằm trong mặt phẳng $(ABCD)$, trong đó có $BC$. Các đường thẳng $SB$, $SC$, $SD$ cùng với $SA$ tạo thành góc nhọn tại $S$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Đường thẳng $AA'$ vuông góc với mặt phẳng nào sau đây?
+F {m:['hop',3,3,3],u:44,sg:["A A' 0 #c62828"]}
+* $(A'B'C'D')$
+- $(ABB'A')$
+- $(BDD'B')$
+- $(A'BD)$
+V (a=>[[[1,0,0],[0,0,0],[0,1,0]],[[1,0,1],[0,0,1],[0,0,0]],[[0,0,1],[1,1,1],[0,0,0]],[[1,0,0],[0,0,1],[1,1,1]]].map(p=>gdm(a,[1,0,0],...p)===90))([1,0,1])
+E Các mặt $ABB'A'$ và $ADD'A'$ là hình vuông nên $AA' \perp A'B'$ và $AA' \perp A'D'$. Hai đường thẳng $A'B'$, $A'D'$ cắt nhau nên $AA' \perp (A'B'C'D')$. Phương án @2 là mặt phẳng chứa $AA'$, phương án @3 là mặt phẳng song song với $AA'$.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \perp (ABCD)$ (hình bên). Đường thẳng $BC$ vuông góc với mặt phẳng nào sau đây?
+F {m:['sa4',2.4,3.6,2.8],u:46,an:['S A D v','A B C v']}
+* $(SAB)$
+- $(SAC)$
+- $(SCD)$
+- $(SBD)$
+V ((A,B,C,D,S)=>[[S,A,B],[S,A,C],[S,C,D],[S,B,D]].map(p=>gdm(B,C,...p)===90))([0,0,0],[2,0,0],[2,3,0],[0,3,0],[0,0,2.5])
+E $ABCD$ là hình chữ nhật nên $BC \perp AB$. Vì $SA \perp (ABCD)$ nên $BC \perp SA$. Hai đường thẳng $AB$ và $SA$ cắt nhau trong mặt phẳng $(SAB)$, do đó $BC \perp (SAB)$.
+#NB t1 TD
+Q Trong không gian, cho điểm $O$ và đường thẳng $\Delta$. Có bao nhiêu mặt phẳng đi qua $O$ và vuông góc với $\Delta$?
+* $1$
+- $0$
+- $2$
+- Vô số
+N câu thuần lý thuyết
+E Theo tính chất, có đúng một mặt phẳng đi qua một điểm cho trước và vuông góc với một đường thẳng cho trước.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$ và $SA = SC$, $SB = SD$ (hình bên). Khẳng định nào sau đây đúng?
+F {p3:{O:[0,0,0,'s!'],A:[1.5,-1.2,0,'w!'],B:[1.5,2,0,'se!'],C:[-1.5,1.2,0,'e!'],D:[-1.5,-2,0,'s!'],S:[0,0,2.9,'n!']},kx:0.55,ky:0.35,u:50,sg:['S A','S B','S C','A B','B C'],ds:['S D','A D','D C','A C','B D','S O']}
+* $SO \perp (ABCD)$
+- $SA \perp (ABCD)$
+- $SO \perp (SBD)$
+- $BC \perp (SAB)$
+V ((A,B,C,D,S)=>[gdm(S,[0,0,0],A,B,C)===90,gdm(S,A,A,B,C)===90,gdm(S,[0,0,0],S,B,D)===90,gdm(B,C,S,A,B)===90])([3,0,0],[0,2,0],[-3,0,0],[0,-2,0],[0,0,2])
+E $O$ là trung điểm của $AC$ và $BD$. Tam giác $SAC$ cân tại $S$ nên $SO \perp AC$; tam giác $SBD$ cân tại $S$ nên $SO \perp BD$. Vì $AC$ và $BD$ cắt nhau trong $(ABCD)$ nên $SO \perp (ABCD)$. Phương án @3 sai vì $SO$ nằm trong $(SBD)$.
+#TH t6 MH,TD tt
+Q Người thợ xây thả một dây dọi (sợi dây căng bởi quả nặng, luôn vuông góc với mặt sàn nằm ngang) bên cạnh một chiếc cột thẳng và thấy cột song song với dây dọi. Khi đó người thợ có thể kết luận
+* cột vuông góc với mặt sàn
+- cột song song với mặt sàn
+- cột vuông góc với đúng một đường thẳng trên mặt sàn
+- cột chỉ vuông góc với các đường thẳng trên mặt sàn đi qua chân cột
+E Dây dọi vuông góc với mặt sàn và cột song song với dây dọi nên cột cũng vuông góc với mặt sàn. Phương án @4 sai vì khi đó cột vuông góc với mọi đường thẳng nằm trên mặt sàn, kể cả đường thẳng không đi qua chân cột.
+#TH t3 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$ và tam giác $ABC$ vuông tại $B$. Kẻ $AH \perp SB$ ($H$ thuộc $SB$) (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa3',[1.92,1.44],4,3],u:50,kx:0.3,ky:0.6,p3:{H:['S','B',0.61,'e']},sg:['A H 0 #1565c0'],an:['S A C v','A B C v','A H S v']}
++ $BC \perp SA$. || $SA \perp (ABC)$ mà $BC$ nằm trong $(ABC)$ nên $SA \perp BC$.
+- $AB \perp (SBC)$. || Nếu $AB \perp (SBC)$ thì $AB \perp SB$, nhưng tam giác $SAB$ vuông tại $A$ nên góc $SBA$ nhọn.
++ $BC \perp (SAB)$. || $BC \perp SA$, $BC \perp AB$ và hai đường thẳng $SA$, $AB$ cắt nhau.
++ $AH \perp (SBC)$. || $BC \perp (SAB)$ nên $BC \perp AH$; lại có $AH \perp SB$ và $SB$, $BC$ cắt nhau, do đó $AH \perp (SBC)$.
+V ((A,B,C,S)=>{const H=td(S,B,9/(9+5.76));return [gdd(B,C,S,A)===90,gdm(A,B,S,B,C)===90,gdm(B,C,S,A,B)===90,gdm(A,H,S,B,C)===90]})([0,0,0],[1.92,1.44,0],[0,4,0],[0,0,3])
+#TH t6 MH,GQ tt
+Q Một cột cờ $AB$ dựng vuông góc với mặt sân phẳng tại điểm $B$, cột cao $AB = 12$ m. Trên mặt sân có hai điểm $C$, $D$ sao cho đường thẳng $CD$ không đi qua $B$, trong đó $BC = 5$ m. Người ta căng một sợi dây thẳng từ đỉnh cột $A$ đến điểm $C$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{B:[0,0,0,'nw!'],A:[0,0,4,'n!'],C:[0,1.67,0,'ne'],D:[1.5,0.9,0,'se'],e:[2.2,-1.2,0],f:[2.2,3,0],g:[-1,2.6,0],h:[-1,-1.6,0]},fill:['e f g h'],u:48,sg:['A B','A C 0 #1565c0','B C','C D','B D']}
++ $AB \perp BD$. || Cột vuông góc với mặt sân nên vuông góc với mọi đường thẳng nằm trên mặt sân, trong đó có $BD$.
+- Sợi dây $AC$ dài $17$ m. || $AB \perp BC$ nên tam giác $ABC$ vuông tại $B$ và $AC = \sqrt{12^2 + 5^2} = 13$ (m).
++ $AB \perp CD$. || $CD$ nằm trên mặt sân nên $AB \perp CD$, dù đường thẳng $CD$ không đi qua chân cột.
+- Sợi dây $AC$ vuông góc với mặt sân. || Qua điểm $A$ chỉ có một đường thẳng vuông góc với mặt sân, đó là $AB$. Vậy $AC$ không vuông góc với mặt sân.
+V ((B,A,C,D)=>[gdd(A,B,B,D)===90,kcd(A,C)===17,gdd(A,B,C,D)===90,gdm(A,C,B,C,D)===90])([0,0,0],[0,0,12],[0,5,0],[6,3,0])
+#TH t5 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $SA = 12$, $AB = 3$, $BC = 4$ (hình bên). Tính độ dài cạnh $SC$.
+F {m:['sa3',[1.2,0.9],2.5,6],u:44,kx:0.2,ky:0.6,an:['S A C v','A B C v']}
+A 13
+V kcd([0,0,12],[0,5,0])
+E Tam giác $ABC$ vuông tại $B$ nên $AC = \sqrt{3^2 + 4^2} = 5$. Vì $SA \perp (ABC)$ nên $SA \perp AC$. Tam giác $SAC$ vuông tại $A$ nên $SC = \sqrt{12^2 + 5^2} = 13$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Có bao nhiêu mặt phẳng chứa một mặt của hình lập phương và vuông góc với đường thẳng $AB$?
+F {m:['hop',3,3,3],u:44,sg:['A B 0 #c62828']}
+A 2
+V (P=>{const q=[];for(const i of [0,1,2])for(const t of [0,1])q.push(P.filter(p=>p[i]===t).slice(0,3));return q.filter(p=>gdm([0,0,0],[1,0,0],...p)===90).length})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))
+E $AB \perp AD$ và $AB \perp AA'$ nên $AB \perp (ADD'A')$. Mặt phẳng $(BCC'B')$ song song với $(ADD'A')$ nên $AB \perp (BCC'B')$. Bốn mặt còn lại chứa $AB$ hoặc song song với $AB$. Vậy có $2$ mặt phẳng.
+#TH t5 TD
+Q Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OA = 12$, $OB = 6$, $OC = 8$. Gọi $M$ là trung điểm của $BC$ (hình bên). Tính độ dài đoạn thẳng $AM$.
+F {p3:{O:[0,0,0,'nw!'],A:[0,0,4.8,'n!'],B:[2.4,0,0,'w!'],C:[0,3.2,0,'e!'],M:['B','C',0.5,'se']},m:['tu0'],u:44,sg:['A B','A C','B C','A M 0 #1565c0'],ds:['O A','O B','O C','O M'],an:['A O C v']}
+A 13
+V kcd([0,0,12],td([6,0,0],[0,8,0]))
+E $OA \perp OB$, $OA \perp OC$ nên $OA \perp (OBC)$, suy ra $OA \perp OM$. Tam giác $OBC$ vuông tại $O$ có $BC = \sqrt{6^2 + 8^2} = 10$ nên $OM = \dfrac{BC}{2} = 5$. Vậy $AM = \sqrt{OA^2 + OM^2} = \sqrt{144 + 25} = 13$.
+#VD t6 MH,GQ tt
+Q Một cột ăng-ten $AH$ cao $12$ m dựng vuông góc với mặt đất phẳng tại $H$. Cột được giữ bởi ba sợi dây cáp căng thẳng $AB$, $AC$, $AD$ cùng dài $13$ m, với $B$, $C$, $D$ là ba điểm trên mặt đất tạo thành một tam giác đều (hình bên). Tính độ dài (đơn vị: mét, làm tròn kết quả đến hàng phần mười) của cạnh tam giác đều đó.
+F {p3:{H:[0,0,0,'sw'],A:[0,0,4.32,'n!'],B:[0,-1.8,0,'w!'],C:[1.56,0.9,0,'s!'],D:[-1.56,0.9,0,'e!']},u:48,kx:0.2,ky:0.5,sg:['A B 0 #1565c0','A C 0 #1565c0','A D 0 #1565c0','B C','C D'],ds:['B D','A H','H B','H C','H D']}
+A 8,7
+V rd(5*Math.sqrt(3),1)
+E Vì $AH$ vuông góc với mặt đất nên các tam giác $AHB$, $AHC$, $AHD$ vuông tại $H$, suy ra $HB = HC = HD = \sqrt{13^2 - 12^2} = 5$ (m). Do đó $H$ là tâm đường tròn ngoại tiếp tam giác đều $BCD$ với bán kính $5$ m. Cạnh của tam giác đều bằng $5\sqrt{3} ≈ 8,7$ (m).
+
+## kha ABDCBCDA tính chất đường thẳng vuông góc với mặt phẳng, hình chóp có đáy là hình chữ nhật, hình vuông, hình lập phương, tứ diện, bài toán chân bàn, cột đèn và hàng rào.
+#NB t2 TD
+Q Trong không gian, cho hai đường thẳng phân biệt $a$, $b$ và hai mặt phẳng phân biệt $(P)$, $(Q)$. Khẳng định nào sau đây sai?
+* Nếu $a$ song song với $(P)$ và $b \perp a$ thì $b \perp (P)$.
+- Nếu $a \perp (P)$ và $b$ song song với $(P)$ thì $a \perp b$.
+- Nếu $a \perp (P)$ và $b \perp (P)$ thì $a$ song song với $b$.
+- Nếu $a \perp (P)$ và $(P)$ song song với $(Q)$ thì $a \perp (Q)$.
+N câu thuần lý thuyết
+E Khẳng định ở phương án @1 sai: $b$ vuông góc với $a$ vẫn có thể nằm trong $(P)$ hoặc song song với $(P)$. Ba khẳng định còn lại là các tính chất về liên hệ giữa quan hệ song song và quan hệ vuông góc.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA \perp (ABCD)$ (hình bên). Khẳng định nào sau đây sai?
+F {m:['sa4',3,3,2.9],u:48,ds:['A C','B D'],an:['S A D v']}
+* $AC \perp (SBD)$
+- $BC \perp (SAB)$
+- $CD \perp (SAD)$
+- $BD \perp (SAC)$
+V ((A,B,C,D,S)=>[gdm(A,C,S,B,D)!==90,gdm(B,C,S,A,B)!==90,gdm(C,D,S,A,D)!==90,gdm(B,D,S,A,C)!==90])([0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1])
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$; $CD \perp AD$, $CD \perp SA$ nên $CD \perp (SAD)$; $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$. Còn $AC \perp (SBD)$ là sai: nếu đúng thì $AC$ vuông góc với $SO$ ($O$ là giao điểm của $AC$ và $BD$), nhưng tam giác $SAO$ vuông tại $A$ nên góc $SOA$ nhọn.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \perp (ABCD)$. Kẻ $AH \perp SB$, $AK \perp SD$ ($H$ thuộc $SB$, $K$ thuộc $SD$) (hình bên). Đường thẳng $SC$ vuông góc với mặt phẳng nào sau đây?
+F {m:['sa4',2.4,3.4,3],u:50,p3:{A:'s!',H:['S','B',0.61,'w'],K:['S','D',0.438,'ne']},ds:['A H','A K'],an:['A H S v','A K S v']}
+* $(AHK)$
+- $(SBD)$
+- $(ABK)$
+- $(AHD)$
+V ((A,B,C,D,S)=>{const H=td(S,B,9/(9+5.76)),K=td(S,D,9/(9+11.56));return [[A,H,K],[S,B,D],[A,B,K],[A,H,D]].map(p=>gdm(S,C,...p)===90)})([0,0,0],[2.4,0,0],[2.4,3.4,0],[0,3.4,0],[0,0,3])
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp AH$. Lại có $AH \perp SB$ nên $AH \perp (SBC)$, do đó $AH \perp SC$. Tương tự, $AK \perp (SCD)$ nên $AK \perp SC$. Hai đường thẳng $AH$, $AK$ cắt nhau nên $SC \perp (AHK)$.
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, $SA \perp (ABC)$ và $SA = a$. Gọi $M$ là trung điểm của $BC$ (hình bên). Độ dài đoạn thẳng $SM$ bằng
+F {m:['sa3',[2.77,1.6],3.2,3.2],u:48,kx:0.35,ky:0.45,p3:{M:['B','C',0.5,'se']},sg:['S M 0 #1565c0'],ds:['A M'],an:['S A C v']}
+* $\dfrac{a\sqrt{7}}{2}$
+- $\dfrac{a\sqrt{5}}{2}$
+- $a\sqrt{2}$
+- $\dfrac{a\sqrt{3}}{2}$
+V (d=>[Math.sqrt(7)/2,Math.sqrt(5)/2,Math.SQRT2,Math.sqrt(3)/2].map(v=>ok(v,d)))(kcd([0,0,1],td([1,0,0],[0.5,Math.sqrt(3)/2,0])))
+E Tam giác $ABC$ đều cạnh $a$ nên $AM = \dfrac{a\sqrt{3}}{2}$. Vì $SA \perp (ABC)$ nên $SA \perp AM$. Tam giác $SAM$ vuông tại $A$ nên $SM = \sqrt{a^2 + \dfrac{3a^2}{4}} = \dfrac{a\sqrt{7}}{2}$. Phương án @3 là độ dài của $SB$, phương án @4 là độ dài của $AM$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Đường thẳng $BD$ vuông góc với mặt phẳng nào sau đây?
+F {m:['hop',3,3,3],u:46,sg:['B D 0 #c62828']}
+* $(ACC'A')$
+- $(ABB'A')$
+- $(AB'D')$
+- $(CDD'C')$
+V ((A,B,C,D,a,b,c,d)=>[[A,C,a],[A,B,a],[A,b,d],[C,D,d]].map(p=>gdm(B,D,...p)===90))([1,0,1],[0,0,1],[0,1,1],[1,1,1],[1,0,0],[0,0,0],[0,1,0],[1,1,0])
+E $ABCD$ là hình vuông nên $BD \perp AC$. $AA' \perp (ABCD)$ nên $BD \perp AA'$. Do đó $BD \perp (ACC'A')$. Phương án @3 sai vì $BD$ song song với $B'D'$ nên $BD$ song song với $(AB'D')$.
+#VD t4 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Đường thẳng $AC'$ vuông góc với mặt phẳng nào sau đây?
+F {m:['hop',3,3,3],u:46,ds:["A C'"]}
+* $(A'BD)$
+- $(BDD'B')$
+- $(A'BC)$
+- $(ABCD)$
+V ((A,B,C,D,a,b,c,d)=>[[a,B,D],[B,D,d],[a,B,C],[A,B,C]].map(p=>gdm(A,c,...p)===90))([1,0,1],[0,0,1],[0,1,1],[1,1,1],[1,0,0],[0,0,0],[0,1,0],[1,1,0])
+E $BD \perp AC$ và $BD \perp CC'$ nên $BD \perp (ACC'A')$, suy ra $BD \perp AC'$. Tương tự, $A'B \perp AB'$ và $A'B \perp B'C'$ nên $A'B \perp (AB'C')$, suy ra $A'B \perp AC'$. Hai đường thẳng $BD$ và $A'B$ cắt nhau nên $AC' \perp (A'BD)$.
+#VD t1 TD
+Q Cho tứ diện $ABCD$ có $AB = AC$, $DB = DC$. Gọi $M$ là trung điểm của $BC$ (hình bên). Khẳng định nào sau đây luôn đúng?
+F {m:['tu',[0.7,2,3.2],[0,0,0],[3,1.2,0],[0.28,4,0]],u:48,p3:{M:['B','C',0.5,'sw']},sg:['A M'],ds:['D M']}
+* $BC \perp (ADM)$
+- $AM \perp (BCD)$
+- $DM \perp (ABC)$
+- $BC \perp (ABD)$
+V ((A,B,C,D)=>{const M=td(B,C);return [gdm(B,C,A,D,M)===90,gdm(A,M,B,C,D)===90,gdm(D,M,A,B,C)===90,gdm(B,C,A,B,D)===90]})([1,0,2],[0,-1,0],[0,1,0],[3,0,0])
+E Tam giác $ABC$ cân tại $A$ có $M$ là trung điểm của $BC$ nên $AM \perp BC$. Tam giác $DBC$ cân tại $D$ nên $DM \perp BC$. Hai đường thẳng $AM$, $DM$ cắt nhau nên $BC \perp (ADM)$. Phương án @2 và phương án @3 chỉ đúng khi có thêm điều kiện $AM \perp DM$.
+#TH t6 MH,TD tt
+Q Để kiểm tra một chân bàn thẳng có vuông góc với mặt bàn phẳng hay không, người thợ áp một cạnh góc vuông của ê ke vào chân bàn và xem cạnh góc vuông còn lại có nằm sát mặt bàn hay không. Người thợ cần làm như vậy ít nhất bao nhiêu lần, với các vị trí ê ke theo những phương khác nhau trên mặt bàn, để khẳng định được chân bàn vuông góc với mặt bàn?
+* $2$
+- $1$
+- $3$
+- $4$
+V 2
+E Mỗi lần kiểm tra cho biết chân bàn vuông góc với một đường thẳng trên mặt bàn. Chân bàn vuông góc với mặt bàn khi nó vuông góc với hai đường thẳng cắt nhau trên mặt bàn, nên cần ít nhất $2$ lần. Phương án @2 chưa đủ vì vuông góc với một đường thẳng chưa suy ra vuông góc với mặt phẳng.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tâm $O$ và $SA = SB = SC = SD = a$. Gọi $M$ là trung điểm của $BC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['deu4',3.4,2.4,1],u:50,p3:{M:['B','C',0.5,'se']},sg:['S M'],ds:['O M']}
++ $SO \perp (ABCD)$. || Các tam giác $SAC$, $SBD$ cân tại $S$ và $O$ là trung điểm của $AC$, $BD$ nên $SO \perp AC$, $SO \perp BD$.
++ $AC \perp (SBD)$. || $AC \perp BD$ (hai đường chéo của hình vuông) và $AC \perp SO$.
+- $SO = \dfrac{a}{2}$. || $SO = \sqrt{SA^2 - OA^2} = \sqrt{a^2 - \dfrac{a^2}{2}} = \dfrac{a\sqrt{2}}{2}$.
++ $BC \perp (SOM)$. || $SM \perp BC$ (tam giác $SBC$ cân tại $S$) và $SO \perp BC$ (vì $SO \perp (ABCD)$).
+V ((A,B,C,D,S,O)=>[gdm(S,O,A,B,C)===90,gdm(A,C,S,B,D)===90,ok(kcd(S,O),0.5),gdm(B,C,S,O,td(B,C))===90])([1,0,0],[1,1,0],[0,1,0],[0,0,0],[0.5,0.5,Math.SQRT1_2],[0.5,0.5,0])
+#VD t6 MH,GQ tt
+Q Một cột đèn $AH$ cao $8$ m dựng vuông góc với mặt đất phẳng tại $H$. Cột được giữ bởi hai dây neo căng thẳng $AB$, $AC$ với $B$, $C$ nằm trên mặt đất, $HB = HC = 6$ m và $HB \perp HC$. Gọi $M$ là trung điểm của $BC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['tu0'],p3:{H:[0,0,0,'nw!'],A:[0,0,3.6,'n!'],B:[2.7,0,0,'w!'],C:[0,2.7,0,'e!'],M:['B','C',0.5,'se']},u:50,sg:['A B 0 #1565c0','A C 0 #1565c0','B C'],ds:['A H','H B','H C','H M','A M'],an:['A H C v']}
+- Mỗi dây neo dài $14$ m. || $AH \perp HB$ nên $AB = \sqrt{8^2 + 6^2} = 10$ (m); tương tự $AC = 10$ m.
++ $AH \perp BC$. || $AH$ vuông góc với mặt đất và $BC$ nằm trên mặt đất.
++ $BC \perp (AHM)$. || Tam giác $HBC$ cân tại $H$ nên $HM \perp BC$; lại có $AH \perp BC$ nên $BC \perp (AHM)$.
+- Đường thẳng $AM$ vuông góc với mặt đất. || Qua $A$ chỉ có một đường thẳng vuông góc với mặt đất là $AH$, nên $AM$ không vuông góc với mặt đất.
+V ((H,A,B,C)=>{const M=td(B,C);return [kcd(A,B)===14,gdd(A,H,B,C)===90,gdm(B,C,A,H,M)===90,gdm(A,M,H,B,C)===90]})([0,0,0],[0,0,8],[6,0,0],[0,6,0])
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $SA \perp (ABCD)$, $SA = 4$, $AD = 3$, $CD = 6$ (hình bên). Tính diện tích tam giác $SCD$.
+F {m:['sa4',3.9,1.95,2.6],u:56,kx:0.4,ky:0.35,an:['S A D v']}
+A 15
+V kdt([0,0,4],[6,3,0],[0,3,0])*6/2
+E $CD \perp AD$ và $CD \perp SA$ (vì $SA \perp (ABCD)$) nên $CD \perp (SAD)$, suy ra $CD \perp SD$. Tam giác $SAD$ vuông tại $A$ nên $SD = \sqrt{4^2 + 3^2} = 5$. Vậy diện tích tam giác $SCD$ bằng $\dfrac{1}{2} \cdot SD \cdot CD = \dfrac{1}{2} \cdot 5 \cdot 6 = 15$.
+#TH t1 TD
+Q Cho tứ diện $SABC$ có $SA \perp (ABC)$ và tam giác $ABC$ vuông tại $B$ (hình bên). Tứ diện có bao nhiêu mặt là tam giác vuông?
+F {m:['sa3',[2,1.4],4.26,2.8],u:48,an:['S A C v','A B C v']}
+A 4
+V (P=>{let n=0;for(const [a,b,c] of [[0,1,2],[0,1,3],[0,2,3],[1,2,3]])if([[a,b,c],[b,a,c],[c,a,b]].some(([o,x,y])=>gdd(P[o],P[x],P[o],P[y])===90))n++;return n})([[0,0,0],[2,1.4,0],[0,(4+1.96)/1.4,0],[0,0,2.8]])
+E $SA \perp (ABC)$ nên $SA \perp AB$, $SA \perp AC$: các tam giác $SAB$, $SAC$ vuông tại $A$. Tam giác $ABC$ vuông tại $B$. Lại có $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp SB$ và tam giác $SBC$ vuông tại $B$. Vậy cả $4$ mặt đều là tam giác vuông.
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $SA = 20$, $AB = 15$, $AC = 20$. Kẻ $AH \perp SB$ ($H$ thuộc $SB$) (hình bên). Tính độ dài đoạn thẳng $HC$.
+F {m:['sa3',[1.59,1.8],3.2,3.2],u:54,kx:0.2,ky:0.6,p3:{H:['S','B',0.64,'ne']},sg:['A H 0 #1565c0','H C 0 #1565c0'],an:['S A C v','A B C v','A H S v']}
+A 16
+V (by=>{const bx=Math.sqrt(225-by*by),S=[0,0,20],B=[bx,by,0];return rd(kcd(td(S,B,400/625),[0,20,0]),6)})(225/20)
+E Tam giác $SAB$ vuông tại $A$: $SB = \sqrt{20^2 + 15^2} = 25$, $AH = \dfrac{SA \cdot AB}{SB} = \dfrac{20 \cdot 15}{25} = 12$. $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp AH$. Kết hợp $AH \perp SB$ ta có $AH \perp (SBC)$, do đó $AH \perp HC$. Vậy $HC = \sqrt{AC^2 - AH^2} = \sqrt{20^2 - 12^2} = 16$.
+#VD t6 MH,GQ tt
+Q Một cột $AH$ cao $6$ m dựng vuông góc với mặt đất phẳng tại $H$. Trên mặt đất có một hàng rào chạy theo đường thẳng $d$; điểm $K$ thuộc $d$ sao cho $HK \perp d$ và $HK = 8$ m. Người ta căng một dây đèn thẳng từ đỉnh cột $A$ đến cọc rào $C$ thuộc $d$, biết $KC = 7,5$ m (hình bên). Tính độ dài (đơn vị: mét) của dây đèn $AC$.
+F {p3:{H:[0,0,0,'w!'],A:[0,0,2.4,'n!'],K:[0,3.2,0,'e!'],C:[3,3.2,0,'se!'],m:[-0.8,3.2,0],d:[3.7,3.2,0,'w!']},u:54,sg:['A H','H K','m C','C d','A K','A C 0 #1565c0'],an:['A H K v','H K C v']}
+A 12,5
+V rd(Math.sqrt(36+64+7.5**2),6)
+E $AH$ vuông góc với mặt đất nên $AH \perp d$; lại có $HK \perp d$ nên $d \perp (AHK)$, suy ra $d \perp AK$, tức $KC \perp AK$. Tam giác $AHK$ vuông tại $H$: $AK = \sqrt{6^2 + 8^2} = 10$ (m). Tam giác $AKC$ vuông tại $K$: $AC = \sqrt{10^2 + 7,5^2} = 12,5$ (m).
+
+## gioi CABDDBCA đếm khẳng định đúng, hình chóp có đáy là hình thang vuông, mặt phẳng đi qua một điểm và vuông góc với một đường thẳng, tứ diện vuông, bài toán cột thu sóng, mái che và tấm bạt.
+#TH t1 TD
+Q Trong không gian, xét các khẳng định sau: (1) Đường thẳng vuông góc với hai đường thẳng phân biệt thuộc một mặt phẳng thì vuông góc với mặt phẳng đó; (2) Nếu $a \perp (P)$ và $b$ song song với $(P)$ thì $a \perp b$; (3) Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau; (4) Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau. Số khẳng định đúng là
+* $3$
+- $2$
+- $1$
+- $4$
+V [false,true,true,true].filter(Boolean).length
+N câu thuần lý thuyết
+E Khẳng định (1) sai vì hai đường thẳng phân biệt đó có thể song song với nhau. Các khẳng định (2), (3), (4) là các tính chất về liên hệ giữa quan hệ song song và quan hệ vuông góc nên đúng. Vậy có $3$ khẳng định đúng.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có $SA \perp (ABCD)$, đáy $ABCD$ là hình thang vuông tại $A$ và $D$ với $AD = CD = a$, $AB = 2a$ (hình bên). Đường thẳng nào sau đây vuông góc với mặt phẳng $(SAC)$?
+F {p3:{A:[0,0,0,'nw!'],B:[0,4,0,'e!'],D:[2,0,0,'w!'],C:[2,2,0,'s!'],S:[0,0,2.8,'n!']},u:50,sg:['S D','S C','S B','D C','C B'],ds:['S A','A D','A B','A C'],an:['S A B v']}
+* $BC$
+- $BD$
+- $CD$
+- $SB$
+V ((A,B,C,D,S)=>[[B,C],[B,D],[C,D],[S,B]].map(([X,Y])=>gdm(X,Y,S,A,C)===90))([0,0,0],[0,2,0],[1,1,0],[1,0,0],[0,0,1.5])
+E Gọi $E$ là trung điểm của $AB$. Tứ giác $AECD$ là hình vuông cạnh $a$ nên $CE = a = \dfrac{AB}{2}$, suy ra tam giác $ABC$ vuông tại $C$, tức $BC \perp AC$. Lại có $BC \perp SA$ nên $BC \perp (SAC)$. Phương án @2 do nhầm rằng hai đường chéo của hình thang vuông góc với nhau.
+#VD t4 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Mặt phẳng $(P)$ đi qua trung điểm của đoạn thẳng $AC'$ và vuông góc với $AC'$. Mặt phẳng $(P)$ cắt các mặt của hình lập phương theo các đoạn thẳng tạo thành hình nào sau đây?
+F {m:['hop',3,3,3],u:46,ds:["A C'"]}
+* Lục giác đều
+- Tam giác đều
+- Hình vuông
+- Ngũ giác
+V (P=>{let n=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(ok(kcd(P[i],P[j]),1)){const s=P[i][0]+P[i][1]+P[i][2]-1.5,t=P[j][0]+P[j][1]+P[j][2]-1.5;if(s*t<0)n++}return [6,3,4,5].map(k=>k===n)})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))
+E Gọi $O$ là trung điểm của $AC'$ và $a$ là cạnh hình lập phương. Với $M$ là trung điểm của $BC$, ta có $MA = MC' = \dfrac{a\sqrt{5}}{2}$ nên $MO \perp AC'$, do đó $M$ thuộc $(P)$. Tương tự, trung điểm của các cạnh $CD$, $DD'$, $A'D'$, $A'B'$, $BB'$ đều thuộc $(P)$. Sáu điểm này là các đỉnh của một lục giác có các cạnh cùng bằng $\dfrac{a\sqrt{2}}{2}$ và cùng cách $O$ một khoảng $\dfrac{a\sqrt{2}}{2}$, tức là lục giác đều.
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, $SA = a\sqrt{2}$, tam giác $ABC$ vuông cân tại $B$ và $AB = a$. Mặt phẳng đi qua $A$, vuông góc với $SC$ cắt $SB$, $SC$ lần lượt tại $H$, $K$ (hình bên). Diện tích tam giác $AHK$ bằng
+F {m:['sa3',[1.9,1.9],3.8,3.8],u:50,kx:0.15,ky:0.6,p3:{H:['S','B',0.6667,'e'],K:['S','C',0.5,'ne']},sg:['A H 0 #1565c0','H K 0 #1565c0'],ds:['A K'],an:['S A C v','A K S v']}
+* $\dfrac{a^2\sqrt{2}}{6}$
+- $\dfrac{a^2\sqrt{2}}{3}$
+- $\dfrac{a^2\sqrt{6}}{6}$
+- $\dfrac{a^2\sqrt{3}}{6}$
+V ((A,B,C,S)=>{const K=td(S,C),H=td(S,B,2/3);if(gdm(S,C,A,H,K)!==90)return [0,0,0,0];const s=kdt(A,H,K)*kcd(H,K)/2;return [Math.SQRT2/6,Math.SQRT2/3,Math.sqrt(6)/6,Math.sqrt(3)/6].map(v=>ok(v,s))})([0,0,0],[1,0,0],[1,1,0],[0,0,Math.SQRT2])
+E $AC = a\sqrt{2} = SA$ nên tam giác $SAC$ vuông cân tại $A$; $AK \perp SC$ nên $AK = \dfrac{SC}{2} = a$. $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp AH$; $SC \perp (AHK)$ nên $SC \perp AH$. Do đó $AH \perp (SBC)$, suy ra $AH \perp SB$ và $AH \perp HK$. Ta có $AH = \dfrac{SA \cdot AB}{SB} = \dfrac{a\sqrt{2} \cdot a}{a\sqrt{3}} = \dfrac{a\sqrt{6}}{3}$, $HK = \sqrt{AK^2 - AH^2} = \dfrac{a\sqrt{3}}{3}$. Vậy diện tích bằng $\dfrac{1}{2} \cdot \dfrac{a\sqrt{6}}{3} \cdot \dfrac{a\sqrt{3}}{3} = \dfrac{a^2\sqrt{2}}{6}$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tam giác $SAB$ đều và $SC = a\sqrt{2}$. Gọi $H$, $K$ lần lượt là trung điểm của $AB$, $AD$ (hình bên). Đường thẳng $CK$ vuông góc với mặt phẳng nào sau đây?
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[3.2,0,0,'w!'],C:[3.2,3.2,0,'se!'],D:[0,3.2,0,'e!'],S:[1.6,0,2.77,'n!'],H:['A','B',0.5,'w'],K:['A','D',0.5,'n']},u:50,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D','S H','H D','C K']}
+* $(SDH)$
+- $(SAC)$
+- $(SBD)$
+- $(SAD)$
+V ((A,B,C,D,S)=>{const H=td(A,B),K=td(A,D);if(!ok(kcd(S,C),Math.SQRT2)||!ok(kcd(S,A),1))return [0,0,0,0];return [[S,D,H],[S,A,C],[S,B,D],[S,A,D]].map(p=>gdm(C,K,...p)===90)})([0,0,0],[1,0,0],[1,1,0],[0,1,0],[0.5,0,Math.sqrt(3)/2])
+E $SB^2 + BC^2 = 2a^2 = SC^2$ nên $BC \perp SB$. Kết hợp $BC \perp AB$ suy ra $BC \perp (SAB)$, do đó $BC \perp SH$. Tam giác $SAB$ đều nên $SH \perp AB$. Vậy $SH \perp (ABCD)$, suy ra $SH \perp CK$. Hai tam giác vuông $ADH$ và $DCK$ bằng nhau nên $\widehat{ADH} = \widehat{DCK}$, suy ra $\widehat{ADH} + \widehat{DKC} = 90°$, tức $CK \perp DH$. Do đó $CK \perp (SDH)$.
+#VD t5 TD,GQ
+Q Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc và $OA = OB = OC = a$. Điểm $H$ thuộc mặt phẳng $(ABC)$ sao cho $OH \perp (ABC)$ (hình bên). Độ dài đoạn thẳng $OH$ bằng
+F {m:['tu0'],p3:{O:[0,0,0,'nw!'],A:[0,0,3.2,'n!'],B:[3.2,0,0,'w!'],C:[0,3.2,0,'e!'],M:['B','C',0.5,'se'],H:['A','M',0.6667,'e']},u:54,sg:['A B','A C','B C','A M'],ds:['O A','O B','O C','O M','O H']}
+* $\dfrac{a\sqrt{3}}{3}$
+- $\dfrac{a\sqrt{2}}{2}$
+- $\dfrac{a\sqrt{3}}{2}$
+- $\dfrac{a\sqrt{6}}{3}$
+V (d=>[Math.sqrt(3)/3,Math.SQRT1_2,Math.sqrt(3)/2,Math.sqrt(6)/3].map(v=>ok(v,d)))(kdm([0,0,0],[1,0,0],[0,1,0],[0,0,1]))
+E Gọi $M$ là giao điểm của $AH$ và $BC$. $OA \perp (OBC)$ nên $OA \perp BC$; $OH \perp (ABC)$ nên $OH \perp BC$. Do đó $BC \perp (OAM)$, suy ra $BC \perp OM$ và $OM = \dfrac{BC}{2} = \dfrac{a\sqrt{2}}{2}$. Tam giác $OAM$ vuông tại $O$ có đường cao $OH$ nên $\dfrac{1}{OH^2} = \dfrac{1}{OA^2} + \dfrac{1}{OM^2} = \dfrac{1}{a^2} + \dfrac{2}{a^2} = \dfrac{3}{a^2}$. Vậy $OH = \dfrac{a\sqrt{3}}{3}$. Phương án @2 là độ dài của $OM$, phương án @4 là độ dài của $AH$.
+#TH t2 TD
+Q Trong không gian, cho hai mặt phẳng song song $(P)$ và $(Q)$, đường thẳng $a$ vuông góc với $(P)$, đường thẳng $b$ nằm trong $(Q)$ và đường thẳng $c$ song song với $a$. Khẳng định nào sau đây đúng?
+* $b \perp c$
+- $b \perp (P)$
+- $c$ song song với $(Q)$
+- $b$ song song với $c$
+N câu thuần lý thuyết
+E $c$ song song với $a$ và $a \perp (P)$ nên $c \perp (P)$. Vì $(P)$ song song với $(Q)$ nên $c \perp (Q)$. Mà $b$ nằm trong $(Q)$ nên $c \perp b$.
+#VD t6 MH,GQ tt
+Q Một cột thu sóng $SO$ dựng vuông góc với mặt đất phẳng tại $O$. Ba dây cáp căng thẳng $SA$, $SB$, $SC$ cùng dài $13$ m nối đỉnh cột với ba điểm $A$, $B$, $C$ trên mặt đất (hình bên). Biết $AB = 6$ m, $AC = 8$ m và $\widehat{BAC} = 90°$. Chiều cao $SO$ của cột bằng
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[2.1,0,0,'w!'],C:[0,2.8,0,'e!'],O:['B','C',0.5,'s'],S:[1.05,1.4,4.2,'n!']},u:46,sg:['S B 0 #1565c0','S C 0 #1565c0','B C','S O'],ds:['S A','A B','A C','O A'],an:['B A C v']}
+* $12$ m
+- $\sqrt{105}$ m
+- $\sqrt{133}$ m
+- $\sqrt{69}$ m
+V [12,Math.sqrt(105),Math.sqrt(133),Math.sqrt(69)].map(v=>ok(v,Math.sqrt(169-25)))
+E $SO$ vuông góc với mặt đất nên các tam giác $SOA$, $SOB$, $SOC$ vuông tại $O$, có $SO$ chung và $SA = SB = SC$, suy ra $OA = OB = OC$. Vậy $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$ vuông tại $A$, tức là trung điểm của $BC$. $BC = \sqrt{6^2 + 8^2} = 10$ (m) nên $OA = 5$ m. Do đó $SO = \sqrt{13^2 - 5^2} = 12$ (m). Phương án @4 nhầm bán kính với đường kính.
+#VD t4 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $G$ là giao điểm của đường thẳng $AC'$ và mặt phẳng $(A'BD)$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['hop',3.2,3.2,3.2],u:48,kx:0.4,ky:0.35,p3:{G:['A',"C'",0.3333,'e']},sg:['B D 0 #1565c0',"A' D 0 #1565c0"],ds:["A' B","A C'"]}
++ $AC' \perp BD$. || $BD \perp AC$ và $BD \perp CC'$ nên $BD \perp (ACC'A')$, suy ra $BD \perp AC'$.
++ $AC' \perp (A'BD)$. || Tương tự $AC' \perp A'B$. Hai đường thẳng $BD$, $A'B$ cắt nhau nên $AC' \perp (A'BD)$.
+- $G$ là trung điểm của $AC'$. || Gọi $O$ là giao điểm của $AC$ và $BD$ thì $G$ là giao điểm của $A'O$ và $AC'$ trong mặt phẳng $(ACC'A')$. Vì $AO$ song song với $A'C'$ và $AO = \dfrac{A'C'}{2}$ nên $\dfrac{AG}{GC'} = \dfrac{1}{2}$, tức $AG = \dfrac{1}{3}AC'$.
++ Tam giác $A'BD$ có diện tích bằng $\dfrac{a^2\sqrt{3}}{2}$. || Tam giác $A'BD$ đều cạnh $a\sqrt{2}$ nên có diện tích $\dfrac{(a\sqrt{2})^2\sqrt{3}}{4} = \dfrac{a^2\sqrt{3}}{2}$.
+V ((A,B,D,a,c)=>[gdd(A,c,B,D)===90,gdm(A,c,a,B,D)===90,kdm(td(A,c),a,B,D)<1e-9,ok(kdt(a,B,D)*kcd(B,D)/2,Math.sqrt(3)/2)])([1,0,1],[0,0,1],[1,1,1],[1,0,0],[0,1,0])
+#VD t6 MH,GQ tt
+Q Một mái che có khung gồm cột $SO$ cao $4$ m dựng vuông góc với mặt đất phẳng và bốn dây căng thẳng $SA$, $SB$, $SC$, $SD$, trong đó $ABCD$ là hình chữ nhật tâm $O$ trên mặt đất với $AB = 8$ m, $BC = 6$ m. Gọi $M$ là trung điểm của $AB$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['tu0'],p3:{A:[3,0,0,'w!'],B:[3,4,0,'se!'],C:[0,4,0,'e!'],D:[0,0,0,'s!'],O:[1.5,2,0,'ne!'],S:[1.5,2,2,'n!'],M:['A','B',0.5,'s']},kx:0.5,ky:0.25,u:54,sg:['S A','S B','S C','A B','B C','S M'],ds:['S D','A D','D C','A C','B D','S O','O M']}
+- $AC \perp (SBD)$. || Hình chữ nhật $ABCD$ có $AB ≠ BC$ nên không là hình vuông, $AC$ không vuông góc với $BD$. Do đó $AC$ không vuông góc với $(SBD)$.
++ Bốn dây $SA$, $SB$, $SC$, $SD$ dài bằng nhau. || $OA = OB = OC = OD = 5$ m nên bốn tam giác vuông tại $O$ là $SOA$, $SOB$, $SOC$, $SOD$ bằng nhau.
++ $AB \perp (SOM)$. || $OM$ là đường trung bình của tam giác $ABC$ nên $OM$ song song với $BC$, suy ra $AB \perp OM$; lại có $AB \perp SO$.
+- $SM = \sqrt{41}$ m. || $OM = \dfrac{BC}{2} = 3$ m và $SO \perp OM$ nên $SM = \sqrt{4^2 + 3^2} = 5$ (m). Giá trị $\sqrt{41}$ m là độ dài của mỗi dây căng.
+V ((A,B,C,D,S,O)=>[gdm(A,C,S,B,D)===90,[B,C,D].every(X=>ok(kcd(S,X),kcd(S,A))),gdm(A,B,S,O,td(A,B))===90,ok(kcd(S,td(A,B)),Math.sqrt(41))])([6,0,0],[6,8,0],[0,8,0],[0,0,0],[3,4,4],[3,4,0])
+#VD t5 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB \perp (BCD)$, $BC \perp CD$, $AB = 12$, $BC = 3$, $CD = 4$. Gọi $M$ là trung điểm của $AD$ (hình bên). Tính $BM + CM$.
+F {m:['tu0'],p3:{B:[0,0,0,'w!'],A:[0,0,4.8,'n!'],C:[0.96,0.72,0,'s!'],D:[0,2,0,'e!'],M:['A','D',0.5,'ne']},kx:0.2,ky:0.6,u:50,sg:['A B','A C','A D','B C','C D','C M 0 #1565c0'],ds:['B D','B M'],an:['B C D v']}
+A 13
+V (([A,B,C,D])=>rd(kcd(B,td(A,D))+kcd(C,td(A,D)),6))([[0,0,12],[0,0,0],[3,0,0],[3,4,0]])
+E Tam giác $BCD$ vuông tại $C$ nên $BD = 5$. $AB \perp (BCD)$ nên $AB \perp BD$, $AD = \sqrt{12^2 + 5^2} = 13$. Tam giác $ABD$ vuông tại $B$ nên $BM = \dfrac{AD}{2} = 6,5$. Lại có $CD \perp BC$, $CD \perp AB$ nên $CD \perp (ABC)$, suy ra $CD \perp AC$. Tam giác $ACD$ vuông tại $C$ nên $CM = \dfrac{AD}{2} = 6,5$. Vậy $BM + CM = 13$.
+#VDC t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, $AC = 6$, $SA \perp (ABCD)$ và $SA = 4$. Điểm $M$ di chuyển trên đoạn thẳng $AO$ ($M$ khác $A$ và $O$). Mặt phẳng đi qua $M$ và vuông góc với $AC$ cắt hình chóp theo ngũ giác $EFPQR$ (hình bên). Tính diện tích lớn nhất của ngũ giác đó.
+F {m:['sa4',3.4,3.4,3.2],u:62,kx:0.4,ky:0.5,p3:{O:['A','C',0.5,'s'],M:['A','C',0.28,'e'],E:['A','B',0.56,'w'],F:['A','D',0.56,'se'],P:['S','D',0.56,'ne'],Q:['S','C',0.28,'ne'],R:['S','B',0.56,'w']},ds:['A C','B D','E F','F P','R E','Q M'],sg:['P Q 0 #1565c0','Q R 0 #1565c0']}
+A 8
+V (()=>{let m=0;for(let i=1;i<3000;i++){const x=i/1000,h=4*(1-x/3),q=4*(1-x/6);m=Math.max(m,2*x*h+x*(q-h))}return rd(m,4)})()
+E Mặt phẳng cắt song song với $BD$ và $SA$ (vì $AC \perp BD$, $AC \perp SA$). Đặt $AM = x$ ($0 < x < 3$). Khi đó $EF$ song song với $BD$ và $EF = 2x$; $RE$, $PF$, $QM$ cùng song song với $SA$. Theo định lí Thalès, $RE = PF = 4\left(1 - \dfrac{x}{3}\right)$, $QM = 4\left(1 - \dfrac{x}{6}\right)$. Ngũ giác $EFPQR$ gồm hình chữ nhật $EFPR$ và tam giác $PQR$ có đáy $PR = 2x$, chiều cao $QM - RE = \dfrac{2x}{3}$. Diện tích bằng $8x\left(1 - \dfrac{x}{3}\right) + \dfrac{2x^2}{3} = 8x - 2x^2 = 8 - 2(x - 2)^2 ≤ 8$. Dấu bằng xảy ra khi $x = 2$, thỏa mãn điều kiện. Vậy diện tích lớn nhất bằng $8$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $SA \perp (ABCD)$ và $AD = 4$. Điểm $M$ thuộc cạnh $CD$ sao cho $CD = 4CM$ (hình bên). Biết $BM \perp SC$, tính độ dài cạnh $AB$.
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[0,4.4,0,'e!'],C:[2.2,4.4,0,'se!'],D:[2.2,0,0,'w!'],S:[0,0,2.7,'n!'],M:['C','D',0.25,'s']},u:50,sg:['S D','S C','S B','D C','C B'],ds:['S A','A D','A B','A C','B M'],an:['S A B v']}
+A 8
+V (()=>{for(let x=1;x<20;x+=0.5)if(gdd([x,0,0],[0.75*x,4,0],[0,0,3],[x,4,0])===90)return x})()
+E $SA \perp (ABCD)$ nên $BM \perp SA$. Kết hợp $BM \perp SC$ suy ra $BM \perp (SAC)$, do đó $BM \perp AC$. Khi đó $\widehat{CBM} = \widehat{BAC}$ (cùng phụ với góc $ACB$), nên $\dfrac{CM}{BC} = \dfrac{BC}{AB}$, tức $CM \cdot AB = BC^2 = 16$. Vì $CM = \dfrac{CD}{4} = \dfrac{AB}{4}$ nên $\dfrac{AB^2}{4} = 16$, suy ra $AB = 8$.
+#VD t6 MH,GQ tt
+Q Một cột $AB$ cao $12$ m dựng vuông góc với mặt đất phẳng tại $B$. Trên mặt đất đóng hai cọc $C$, $D$ sao cho $BC = 5$ m, $CD = 4$ m và $BC \perp CD$. Người ta căng một tấm bạt che nắng phẳng có dạng hình tam giác $ACD$ (hình bên). Tính diện tích (đơn vị: $\text{m}^2$) của tấm bạt.
+F {p3:{B:[0,0,0,'w!'],A:[0,0,4.8,'n!'],C:[0,2,0,'ne!'],D:[1.6,2,0,'e!']},u:50,ky:0.6,fill:['A C D'],sg:['A B','B C','C D','A C 0 #1565c0','A D 0 #1565c0'],ds:['B D'],an:['A B C v']}
+A 26
+V 13*4/2
+E $AB$ vuông góc với mặt đất nên $CD \perp AB$; lại có $CD \perp BC$ nên $CD \perp (ABC)$, suy ra $CD \perp AC$. Tam giác $ABC$ vuông tại $B$ nên $AC = \sqrt{12^2 + 5^2} = 13$ (m). Vậy diện tích tấm bạt bằng $\dfrac{1}{2} \cdot AC \cdot CD = \dfrac{1}{2} \cdot 13 \cdot 4 = 26$ ($\text{m}^2$).

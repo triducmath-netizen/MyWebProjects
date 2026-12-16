@@ -1,0 +1,333 @@
+{
+  "grade": 11,
+  "chapter": "Chương VIII. Các quy tắc tính xác suất",
+  "topic": "Bài 29. Công thức cộng xác suất",
+  "exams": [
+    {
+      "slug": "toan11-bai29-cong-thuc-cong-xac-suat-gioi-01",
+      "title": "Bài 29. Công thức cộng xác suất — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm cặp biến cố xung khắc, công thức cộng kết hợp hoán vị, tổ hợp và biến cố đối, xác suất lớn nhất và nhỏ nhất, bài toán giải chạy, khảo sát sức khoẻ và phiếu trúng thưởng.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết hai biến cố xung khắc",
+          "kien_thuc": "Biến cố xung khắc",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu xét tập hợp kết quả, không cần hình",
+          "prompt": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xét các biến cố $A$: “Tổng số chấm không nhỏ hơn $9$”, $B$: “Có ít nhất một con xuất hiện mặt $1$ chấm”, $C$: “Hai con xuất hiện số chấm bằng nhau”. Trong các cặp biến cố $A$ và $B$; $B$ và $C$; $A$ và $C$, những cặp biến cố xung khắc là",
+          "options": [
+            "chỉ cặp $B$ và $C$",
+            "chỉ cặp $A$ và $C$",
+            "chỉ cặp $A$ và $B$",
+            "cặp $A$ và $B$, cặp $A$ và $C$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Nếu có một con xuất hiện mặt $1$ chấm thì tổng không vượt quá $1 + 6 = 7$ nên $A$ và $B$ xung khắc. $B$ và $C$ cùng xảy ra với kết quả $(1; 1)$; $A$ và $C$ cùng xảy ra với kết quả $(5; 5)$ hoặc $(6; 6)$. Vậy chỉ có cặp $A$ và $B$ xung khắc. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Kết hợp công thức cộng với tổ hợp, biến cố đối",
+          "kien_thuc": "Công thức cộng xác suất, phương pháp tổ hợp, biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $10$ tấm thẻ cùng loại được đánh số từ $1$ đến $10$. Rút ngẫu nhiên đồng thời ba tấm thẻ. Xác suất để tổng ba số ghi trên ba thẻ là số chẵn bằng",
+          "options": [
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{5}{12}$",
+            "$\\dfrac{1}{12}$",
+            "$\\dfrac{7}{12}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tổng ba số chẵn khi cả ba số đều chẵn (biến cố $A$) hoặc có một số chẵn và hai số lẻ (biến cố $B$). $A$ và $B$ xung khắc. $n(\\Omega) = C_{10}^3 = 120$, $n(A) = C_5^3 = 10$, $n(B) = 5 \\cdot C_5^2 = 50$. Vậy xác suất cần tìm bằng $\\dfrac{10 + 50}{120} = \\dfrac{1}{2}$. Phương án B thiếu trường hợp cả ba số đều chẵn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm xác suất của một biến cố từ công thức cộng",
+          "kien_thuc": "Vận dụng công thức cộng để tìm xác suất chưa biết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố $A$ và $B$ với $P(A) = 2P(B)$, $P(AB) = 0{,}1$ và $P(A \\cup B) = 0{,}8$. Giá trị của $P(A)$ bằng",
+          "options": [
+            "$0{,}3$",
+            "$0{,}6$",
+            "$0{,}7$",
+            "$0{,}5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(2*(0.8+0.1)/3,6)})()",
+          "explanation": "Đặt $P(B) = x$ thì $P(A) = 2x$. Ta có $0{,}8 = 2x + x - 0{,}1$, suy ra $3x = 0{,}9$, $x = 0{,}3$. Vậy $P(A) = 0{,}6$. Phương án A là giá trị của $P(B)$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất của biến cố hợp của hai biến cố bất kì",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xác suất để tổng số chấm chia hết cho $3$ hoặc có ít nhất một con xuất hiện mặt $6$ chấm bằng",
+          "options": [
+            "$\\dfrac{23}{36}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{4}{9}$",
+            "$\\dfrac{5}{9}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi $A$: “Tổng số chấm chia hết cho $3$”, $n(A) = 2 + 5 + 4 + 1 = 12$ (tổng bằng $3$, $6$, $9$, $12$). $B$: “Có ít nhất một con xuất hiện mặt $6$ chấm”, $n(B) = 11$. $AB = \\{(3; 6); (6; 3); (6; 6)\\}$. Vậy $P(A \\cup B) = \\dfrac{12 + 11 - 3}{36} = \\dfrac{20}{36} = \\dfrac{5}{9}$. Phương án A quên trừ $P(AB)$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Kết hợp công thức cộng với tổ hợp, biến cố đối",
+          "kien_thuc": "Công thức cộng xác suất, phương pháp tổ hợp, biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xếp ngẫu nhiên năm bạn An, Bình, Chi, Dũng, Hà thành một hàng ngang. Xác suất để An đứng ở vị trí đầu tiên bên trái hoặc Bình đứng ở vị trí cuối cùng bên phải bằng",
+          "options": [
+            "$\\dfrac{2}{5}$",
+            "$\\dfrac{7}{20}$",
+            "$\\dfrac{1}{20}$",
+            "$\\dfrac{3}{10}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Có $5! = 120$ cách xếp. Gọi $A$: “An đứng đầu tiên”, $B$: “Bình đứng cuối cùng”. $n(A) = n(B) = 4! = 24$, $n(AB) = 3! = 6$. Vậy $P(A \\cup B) = \\dfrac{24 + 24 - 6}{120} = \\dfrac{42}{120} = \\dfrac{7}{20}$. Phương án A quên trừ trường hợp cả hai cùng xảy ra. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất của biến cố hợp của hai biến cố bất kì",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố $A$ và $B$ với $P(\\overline{A}) = 0{,}4$, $P(\\overline{B}) = 0{,}5$ và $P(AB) = 0{,}35$. Giá trị của $P(\\overline{A}\\,\\overline{B})$ bằng",
+          "options": [
+            "$0{,}75$",
+            "$0{,}2$",
+            "$0{,}65$",
+            "$0{,}25$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-(0.6+0.5-0.35),6)})()",
+          "explanation": "$P(A) = 0{,}6$, $P(B) = 0{,}5$ nên $P(A \\cup B) = 0{,}6 + 0{,}5 - 0{,}35 = 0{,}75$. $\\overline{A}\\,\\overline{B}$ là biến cố đối của $A \\cup B$ nên $P(\\overline{A}\\,\\overline{B}) = 1 - 0{,}75 = 0{,}25$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất của biến cố hợp của hai biến cố xung khắc",
+          "kien_thuc": "Công thức cộng xác suất cho hai biến cố xung khắc",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = \\dfrac{1}{3}$ và $P(B) = \\dfrac{1}{4}$. Xác suất để cả $A$ và $B$ đều không xảy ra bằng",
+          "options": [
+            "$\\dfrac{5}{12}$",
+            "$\\dfrac{7}{12}$",
+            "$\\dfrac{1}{2}$",
+            "$1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$A$ và $B$ xung khắc nên $P(A \\cup B) = \\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{7}{12}$. Xác suất để cả hai biến cố đều không xảy ra bằng $1 - \\dfrac{7}{12} = \\dfrac{5}{12}$. Phương án D nhầm xung khắc với không thể cùng không xảy ra. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức cộng xác suất",
+          "kien_thuc": "Vận dụng công thức cộng xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một giải chạy có $80$ người tham gia, gồm $45$ nam và $35$ nữ; có $30$ người dưới $18$ tuổi; có $20$ người tham gia là nữ từ $18$ tuổi trở lên. Chọn ngẫu nhiên một người tham gia giải chạy. Xác suất để người được chọn là nam hoặc dưới $18$ tuổi bằng",
+          "options": [
+            "$\\dfrac{15}{16}$",
+            "$\\dfrac{1}{4}$",
+            "$\\dfrac{3}{4}$",
+            "$\\dfrac{9}{16}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số nữ dưới $18$ tuổi là $35 - 20 = 15$ nên số nam dưới $18$ tuổi là $30 - 15 = 15$. Gọi $A$: “Người được chọn là nam”, $B$: “Người được chọn dưới $18$ tuổi”. $P(A \\cup B) = \\dfrac{45 + 30 - 15}{80} = \\dfrac{60}{80} = \\dfrac{3}{4}$. Phương án A quên trừ số nam dưới $18$ tuổi. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Kết hợp công thức cộng với tổ hợp, biến cố đối",
+          "kien_thuc": "Công thức cộng xác suất, phương pháp tổ hợp, biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $6$ viên bi màu xanh, $5$ viên bi màu đỏ và $4$ viên bi màu vàng, có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời hai viên bi. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Xác suất để hai viên bi lấy ra cùng màu bằng $\\dfrac{31}{105}$.",
+            "Xác suất để hai viên bi lấy ra khác màu bằng $\\dfrac{74}{105}$.",
+            "Xác suất để có ít nhất một viên bi màu xanh bằng $\\dfrac{3}{5}$.",
+            "Xác suất để hai viên bi cùng màu hoặc có ít nhất một viên bi màu xanh bằng $\\dfrac{17}{21}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),cap=(X)=>{const r=[];X.forEach((x,i)=>X.slice(i+1).forEach(y=>r.push([x,y])));return r},xs=(X,f)=>X.filter(f).length/X.length,ok=(a,b)=>Math.abs(a-b)<1e-9;return ((c,X)=>[ok(xs(X,([a,b])=>c(a)===c(b)),31/105),ok(xs(X,([a,b])=>c(a)!==c(b)),74/105),ok(xs(X,([a,b])=>!c(a)||!c(b)),3/5),ok(xs(X,([a,b])=>c(a)===c(b)||!c(a)||!c(b)),17/21)])(k=>k<=6?0:k<=11?1:2,cap(day(1,15)))})()",
+          "explanation": "a) Đúng. $\\dfrac{C_6^2 + C_5^2 + C_4^2}{C_{15}^2} = \\dfrac{15 + 10 + 6}{105} = \\dfrac{31}{105}$.\nb) Đúng. Biến cố đối của “cùng màu”: $1 - \\dfrac{31}{105} = \\dfrac{74}{105}$.\nc) Sai. Xác suất bằng $1 - \\dfrac{C_9^2}{C_{15}^2} = 1 - \\dfrac{36}{105} = \\dfrac{23}{35}$.\nd) Đúng. Hai biến cố cùng xảy ra khi cả hai viên đều màu xanh. Xác suất bằng $\\dfrac{31}{105} + \\dfrac{69}{105} - \\dfrac{15}{105} = \\dfrac{85}{105} = \\dfrac{17}{21}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức cộng xác suất",
+          "kien_thuc": "Vận dụng công thức cộng xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Thống kê sức khoẻ của những người trên $50$ tuổi ở một khu vực cho thấy $12\\%$ mắc bệnh tiểu đường, $20\\%$ mắc bệnh huyết áp và $75\\%$ không mắc bệnh nào trong hai bệnh đó. Chọn ngẫu nhiên một người trên $50$ tuổi ở khu vực này. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Xác suất để người đó mắc ít nhất một trong hai bệnh bằng $0{,}25$.",
+            "Xác suất để người đó mắc cả hai bệnh bằng $0{,}07$.",
+            "Xác suất để người đó chỉ mắc bệnh tiểu đường, không mắc bệnh huyết áp bằng $0{,}12$.",
+            "Nếu khu vực có $2000$ người trên $50$ tuổi thì có $500$ người mắc đúng một trong hai bệnh."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (b=>[ok(1-0.75,0.25),ok(b,0.07),ok(0.12-b,0.12),ok((0.25-b)*2000,500)])(0.12+0.2-0.25)})()",
+          "explanation": "a) Đúng. Xác suất bằng $1 - 0{,}75 = 0{,}25$.\nb) Đúng. Xác suất bằng $0{,}12 + 0{,}2 - 0{,}25 = 0{,}07$.\nc) Sai. Xác suất bằng $0{,}12 - 0{,}07 = 0{,}05$.\nd) Sai. Tỉ lệ mắc đúng một bệnh là $0{,}25 - 0{,}07 = 0{,}18$ nên có $0{,}18 \\cdot 2000 = 360$ người."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính xác suất của biến cố hợp của hai biến cố bất kì",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên một số nguyên dương không vượt quá $240$. Tính xác suất để số được chọn không chia hết cho $5$ và cũng không chia hết cho $8$.",
+          "answer": [
+            "0,7",
+            "0.7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),xs=(X,f)=>X.filter(f).length/X.length;return xs(day(1,240),k=>k%5>0&&k%8>0)})()",
+          "explanation": "Gọi $A$, $B$ là biến cố số được chọn chia hết cho $5$, chia hết cho $8$. $n(A) = 48$, $n(B) = 30$, $n(AB) = 6$ (chia hết cho $40$). $P(A \\cup B) = \\dfrac{48 + 30 - 6}{240} = \\dfrac{72}{240} = 0{,}3$. Xác suất cần tìm bằng $1 - 0{,}3 = 0{,}7$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm xác suất của một biến cố từ công thức cộng",
+          "kien_thuc": "Vận dụng công thức cộng để tìm xác suất chưa biết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai biến cố $A$ và $B$ thay đổi nhưng luôn có $P(A) = 0{,}7$ và $P(B) = 0{,}6$. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất có thể có của $P(AB)$. Tính $M + m$.",
+          "answer": [
+            "0,9",
+            "0.9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(Math.min(0.7,0.6)+(0.7+0.6-1),6)})()",
+          "explanation": "$AB$ là tập con của $B$ nên $P(AB) \\le  P(B) = 0{,}6$, dấu bằng xảy ra khi $B$ là tập con của $A$. Mặt khác $P(AB) = P(A) + P(B) - P(A \\cup B) = 1{,}3 - P(A \\cup B) \\ge  1{,}3 - 1 = 0{,}3$, dấu bằng xảy ra khi $A \\cup B$ là biến cố chắc chắn. Vậy $M = 0{,}6$, $m = 0{,}3$ và $M + m = 0{,}9$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Kết hợp công thức cộng với tổ hợp, biến cố đối",
+          "kien_thuc": "Công thức cộng xác suất, phương pháp tổ hợp, biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5$ lập các số tự nhiên có ba chữ số đôi một khác nhau. Chọn ngẫu nhiên một số trong các số lập được. Tính xác suất để số được chọn là số chẵn hoặc chia hết cho $5$.",
+          "answer": [
+            "0,6",
+            "0.6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),xs=(X,f)=>X.filter(f).length/X.length;return xs(day(111,555).filter(n=>{const s=String(n).split('').map(Number);return s.every(c=>c>=1&&c<=5)&&s[0]!==s[1]&&s[1]!==s[2]&&s[0]!==s[2]}),n=>n%2===0||n%5===0)})()",
+          "explanation": "Có $A_5^3 = 60$ số. Số chẵn có chữ số tận cùng là $2$ hoặc $4$: $2 \\cdot A_4^2 = 24$ số. Số chia hết cho $5$ có chữ số tận cùng là $5$: $A_4^2 = 12$ số. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\\dfrac{24}{60} + \\dfrac{12}{60} = 0{,}6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức cộng xác suất",
+          "kien_thuc": "Vận dụng công thức cộng xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một chương trình bốc thăm có $100$ phiếu được đánh số từ $1$ đến $100$. Khách hàng nhận được quà nếu phiếu bốc được ghi số chia hết cho $4$ hoặc ghi số chính phương. Một khách hàng bốc ngẫu nhiên một phiếu. Tính xác suất để khách hàng đó nhận được quà.",
+          "answer": [
+            "0,3",
+            "0.3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),xs=(X,f)=>X.filter(f).length/X.length;return xs(day(1,100),k=>k%4===0||Math.sqrt(k)%1===0)})()",
+          "explanation": "Có $25$ số chia hết cho $4$ và $10$ số chính phương từ $1$ đến $100$. Các số chính phương chia hết cho $4$ là $4; 16; 36; 64; 100$, có $5$ số. Xác suất cần tìm bằng $\\dfrac{25 + 10 - 5}{100} = 0{,}3$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+@chapter Chương VI. Hàm số mũ và hàm số lôgarit
+@topic Bài 21. Phương trình, bất phương trình mũ và lôgarit
+@file bai-21-phuong-trinh-bat-phuong-trinh-mu
+@slug bai21-phuong-trinh-bat-phuong-trinh-mu-logarit
+@hinh bai-21
+@t1 Giải phương trình mũ | Phương trình mũ cơ bản, đưa về cùng cơ số, lấy lôgarit hai vế
+@t2 Giải phương trình lôgarit | Phương trình lôgarit cơ bản, đưa về cùng cơ số, đối chiếu điều kiện
+@t3 Giải bất phương trình mũ | Bất phương trình mũ, chiều của bất đẳng thức theo cơ số
+@t4 Giải bất phương trình lôgarit | Bất phương trình lôgarit, điều kiện xác định
+@t5 Số nghiệm, tập nghiệm theo tham số hoặc đồ thị | Minh hoạ nghiệm bằng đồ thị, biện luận theo tham số
+@t6 Bài toán thực tế dẫn đến phương trình, bất phương trình mũ và lôgarit | Mô hình hoá bằng phương trình, bất phương trình mũ và lôgarit
+
+## tb BACDDBCA phương trình và bất phương trình mũ, lôgarit cơ bản, đưa về cùng cơ số, đọc nghiệm trên đồ thị, bài toán khấu hao, vi khuẩn, tiết kiệm.
+#NB t1 TD bm
+Q Nghiệm của phương trình $2^{x - 1} = 8$ là
+* $x = 4$
+- $x = 3$
+- $x = 5$
+- $x = 2$
+V [4,3,5,2].map(x=>2**(x-1)===8)
+E $2^{x - 1} = 8 = 2^3$ nên $x - 1 = 3$, suy ra $x = 4$. Phương án @2 quên cộng $1$; phương án @4 chuyển vế sai dấu.
+#NB t2 TD
+Q Cho $a$ là số thực dương khác $1$ và $b$ là số thực tùy ý. Phương trình $\log_a x = b$ có nghiệm duy nhất là
+* $x = a^b$
+- $x = b^a$
+- $x = \log_a b$
+- $x = ab$
+V [2**3,3**2,Math.log2(3),6].map(x=>ok(Math.log2(x),3))
+E Theo định nghĩa lôgarit, $\log_a x = b$ khi và chỉ khi $x = a^b$. Phương án @2 đổi chỗ cơ số và số mũ; phương án @3 là nghiệm của phương trình mũ $a^x = b$ (khi $b > 0$).
+#NB t3 TD
+Q Với $a > 1$ và $b > 0$, nghiệm của bất phương trình $a^x > b$ là
+* $x > \log_a b$
+- $x < \log_a b$
+- $x > \log_b a$
+- $x > \dfrac{b}{a}$
+V (T=>[x=>x>Math.log2(5),x=>x<Math.log2(5),x=>x>Math.log(2)/Math.log(5),x=>x>2.5].map(f=>[0,1,2,2.31,2.33,2.4,3].every(x=>f(x)===T(x))))(x=>2**x>5)
+E Ta có $a^x > b = a^{\log_a b}$. Vì $a > 1$ nên bất phương trình tương đương với $x > \log_a b$. Phương án @2 là nghiệm khi $0 < a < 1$.
+#NB t5 TD
+Q Tất cả các giá trị thực của $m$ để phương trình $3^x = m$ có nghiệm là
+* $m > 0$
+- $m ≥ 0$
+- $m ≠ 0$
+- $m ≥ 1$
+E Phương trình mũ cơ bản $a^x = b$ có nghiệm khi và chỉ khi $b > 0$, vì $3^x > 0$ với mọi $x$ và nhận mọi giá trị dương. Vậy $m > 0$. Phương án @2 sai vì $3^x = 0$ vô nghiệm.
+#TH t3 TD
+Q Cho số thực $a$ thỏa mãn $0 < a < 1$. Tập nghiệm của bất phương trình $a^{x + 1} > a^4$ là
+* $(-∞; 3)$
+- $(3; +∞)$
+- $(-∞; 5)$
+- $(0; 3)$
+V (T=>[x=>x<3,x=>x>3,x=>x<5,x=>x>0&&x<3].map(f=>[-2,1,2.9,3,4,6].every(x=>f(x)===T(x))))(x=>0.5**(x+1)>0.5**4)
+E Vì $0 < a < 1$ nên $a^{x + 1} > a^4$ khi và chỉ khi $x + 1 < 4$, tức $x < 3$. Tập nghiệm là $(-∞; 3)$. Phương án @2 quên đổi chiều bất đẳng thức; phương án @3 chuyển vế sai dấu.
+#TH t4 TD
+Q Cho số thực $a > 1$. Tập nghiệm của bất phương trình $\log_a (x - 1) < \log_a 5$ là
+* $(1; 6)$
+- $(-∞; 6)$
+- $(6; +∞)$
+- $(0; 6)$
+V (T=>[x=>x>1&&x<6,x=>x<6,x=>x>6,x=>x>0&&x<6].map(f=>[-1,0.5,1,2,5.9,6,7].every(x=>f(x)===T(x))))(x=>x>1&&Math.log2(x-1)<Math.log2(5))
+E Điều kiện: $x - 1 > 0$, tức $x > 1$. Vì $a > 1$ nên bất phương trình trở thành $x - 1 < 5$, tức $x < 6$. Kết hợp điều kiện, tập nghiệm là $(1; 6)$. Phương án @2 quên điều kiện; phương án @4 lấy điều kiện sai là $x > 0$.
+#TH t5 GT,TD
+Q Hình bên vẽ đồ thị của hàm số $y = a^x$ và đường thẳng $y = 4$. Dựa vào hình, tập nghiệm của bất phương trình $a^x ≤ 4$ là
+F {ax:[-3.2,3.6,-0.8,5.4],u:42,xt:[-2],yt:[[1,'1','r']],fn:['0.5**x'],p:{L:[-3,4],R:[3.3,4],A:[-2,4],Ax:[-2,0]},sg:['L R 0 #c62828'],ds:['A Ax'],tx:[[2.6,4.35,'y = 4',{it:true}],[1.6,0.85,'y = aˣ',{it:true}]]}
+* $[-2; +∞)$
+- $(-∞; -2]$
+- $(-2; +∞)$
+- $[4; +∞)$
+V (T=>[x=>x>=-2,x=>x<=-2,x=>x>-2,x=>x>=4].map(f=>[-3,-2,-1,0,4,5].every(x=>f(x)===T(x))))(x=>0.5**x<=4)
+E Đồ thị $y = a^x$ cắt đường thẳng $y = 4$ tại điểm có hoành độ $-2$. Phần đồ thị không nằm phía trên đường thẳng $y = 4$ ứng với $x ≥ -2$. Vậy tập nghiệm là $[-2; +∞)$. Phương án @2 là tập nghiệm của $a^x ≥ 4$; phương án @3 bỏ sót trường hợp dấu bằng.
+#TH t6 MH,TD tt
+Q Giá trị của một chiếc ô tô sau $t$ năm sử dụng được mô hình hoá bằng công thức $V(t) = 600 \cdot (0,9)^t$ (triệu đồng). Theo mô hình này, thời gian để giá trị chiếc ô tô còn lại $300$ triệu đồng là
+* $t = \log_{0,9} 0,5$
+- $t = \log_{0,5} 0,9$
+- $t = \log_{0,9} 2$
+- $t = \dfrac{0,5}{0,9}$
+V [Math.log(0.5)/Math.log(0.9),Math.log(0.9)/Math.log(0.5),Math.log(2)/Math.log(0.9),5/9].map(t=>Math.abs(600*0.9**t-300)<1e-6)
+E Ta có $600 \cdot (0,9)^t = 300$, tức $(0,9)^t = 0,5$, suy ra $t = \log_{0,9} 0,5$. Phương án @2 đổi chỗ cơ số và số lấy lôgarit; phương án @3 lấy tỉ số ngược $\dfrac{600}{300}$.
+#TH t2 TD,GQ
+Q Xét phương trình $\log_2 (x + 1) + \log_2 (x - 1) = 3$. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện xác định của phương trình là $x > 1$. || Cần $x + 1 > 0$ và $x - 1 > 0$, tức $x > -1$ và $x > 1$, hay $x > 1$.
+- Với điều kiện xác định, phương trình trở thành $x^2 - 1 = 3$. || $\log_2 \left(x^2 - 1\right) = 3$ khi và chỉ khi $x^2 - 1 = 2^3 = 8$.
++ $x = 3$ là một nghiệm của phương trình. || $\log_2 4 + \log_2 2 = 2 + 1 = 3$.
+- Phương trình có hai nghiệm phân biệt. || $x^2 = 9$ cho $x = 3$ hoặc $x = -3$, nhưng $x = -3$ không thỏa mãn điều kiện $x > 1$. Phương trình có nghiệm duy nhất $x = 3$.
+M các ý xét điều kiện, phép biến đổi tương đương và nghiệm ngoại lai
+V [[-2,0,1,1.5].map(x=>x+1>0&&x-1>0).join()==='false,false,false,true',2**3===3,Math.log2(4)+Math.log2(2)===3,cnt(x=>x>1&&(x+1)*(x-1)===8)===2]
+#TH t6 MH,GQ tt
+Q Số lượng vi khuẩn trong một mẻ nuôi cấy sau $t$ giờ được ước tính bằng công thức $N(t) = 500 \cdot 2^t$ (con). Xét tính đúng sai của các khẳng định sau:
++ Số lượng vi khuẩn ban đầu là $500$ con. || $N(0) = 500 \cdot 2^0 = 500$ (con).
++ Sau $3$ giờ, số lượng vi khuẩn là $4\,000$ con. || $N(3) = 500 \cdot 2^3 = 4\,000$ (con).
++ Thời điểm số lượng vi khuẩn đạt $8\,000$ con là nghiệm của phương trình $2^t = 16$. || $500 \cdot 2^t = 8\,000$ tương đương với $2^t = 16$.
+- Phải sau hơn $10$ giờ thì số lượng vi khuẩn mới vượt quá $100$ nghìn con. || $500 \cdot 2^t > 100\,000$ tương đương với $2^t > 200$, tức $t > \log_2 200 \approx 7,6$ (giờ). Chỉ cần sau khoảng $7,6$ giờ.
+M cần mô hình hoá từ tình huống, có ý yêu cầu lập phương trình
+V (N=>[N(0)===500,N(3)===4000,8000/500===16,N(10)<=100000])(t=>500*2**t)
+#TH t1 TD
+Q Phương trình $2^{x^2 - 3x} = 16$ có hai nghiệm phân biệt $x_1$, $x_2$. Tính $x_1^2 + x_2^2$.
+A 17
+V rts(1,-3,-4).reduce((s,x)=>s+x*x,0)
+E $2^{x^2 - 3x} = 2^4$ khi và chỉ khi $x^2 - 3x = 4$, tức $x^2 - 3x - 4 = 0$. Hai nghiệm là $-1$ và $4$. Vậy $x_1^2 + x_2^2 = 1 + 16 = 17$.
+#TH t4 TD
+Q Bất phương trình $\log_{0,5} (x - 2) ≥ -3$ có bao nhiêu nghiệm nguyên?
+A 8
+V cnt(x=>x>2&&Math.log(x-2)/Math.log(0.5)>=-3-1e-9)
+E Điều kiện: $x > 2$. Vì cơ số $0,5 < 1$ nên bất phương trình tương đương với $x - 2 ≤ (0,5)^{-3} = 8$, tức $x ≤ 10$. Kết hợp điều kiện: $2 < x ≤ 10$. Các nghiệm nguyên là $3; 4; \ldots; 10$, có $8$ nghiệm.
+#TH t5 TD
+Q Có bao nhiêu số nguyên $m$ thuộc đoạn $[-5; 5]$ để phương trình $5^x = 4 - m$ có nghiệm?
+A 9
+V cnt(m=>m>=-5&&m<=5&&4-m>0)
+E Phương trình có nghiệm khi và chỉ khi $4 - m > 0$, tức $m < 4$. Kết hợp $m ∈ [-5; 5]$ và $m$ nguyên, ta có $m ∈ \{-5; -4; \ldots; 3\}$, gồm $9$ số.
+#VD t6 MH,GQ,CC tt
+Q Bác Bình gửi tiết kiệm $200$ triệu đồng theo thể thức lãi kép, kì hạn $12$ tháng, lãi suất không đổi $8\%$ một năm. Hỏi bác Bình phải gửi ít nhất bao nhiêu năm để số tiền thu được (cả vốn lẫn lãi) không ít hơn $300$ triệu đồng?
+A 6
+V (()=>{let n=0,p=200;while(p<300){p*=1.08;n++}return n})()
+E Sau $n$ năm, số tiền thu được là $200 \cdot (1,08)^n$ (triệu đồng). Ta cần $200 \cdot (1,08)^n ≥ 300$, tức $(1,08)^n ≥ 1,5$, hay $n ≥ \log_{1,08} 1,5 \approx 5,27$. Vì $n$ là số nguyên nên bác Bình phải gửi ít nhất $6$ năm.
+
+## kha DCABACDB lấy lôgarit hai vế, đưa về cùng cơ số, đối chiếu điều kiện, biện luận theo tham số, đọc nghiệm trên đồ thị, bài toán nguội dần, áp suất khí quyển, khấu hao.
+#NB t2 TD
+Q Điều kiện xác định của phương trình $\log_3 (x - 1) = \log_3 (5 - x)$ là
+* $1 < x < 5$
+- $x > 1$
+- $x < 5$
+- $x = 3$
+V (T=>[x=>x>1&&x<5,x=>x>1,x=>x<5,x=>x===3].map(f=>[0,1,2,3,5,6].every(x=>f(x)===T(x))))(x=>x-1>0&&5-x>0)
+E Các biểu thức trong lôgarit phải dương: $x - 1 > 0$ và $5 - x > 0$, tức $1 < x < 5$. Phương án @4 là nghiệm của phương trình, không phải điều kiện xác định.
+#TH t1 TD
+Q Đặt $a = \log_2 3$. Nghiệm của phương trình $2^x = 3^{x - 1}$ tính theo $a$ là
+* $x = \dfrac{a}{a - 1}$
+- $x = \dfrac{a}{a + 1}$
+- $x = \dfrac{a}{1 - a}$
+- $x = \dfrac{1}{a - 1}$
+V (a=>[a/(a-1),a/(a+1),a/(1-a),1/(a-1)].map(x=>Math.abs(2**x-3**(x-1))<1e-6))(Math.log2(3))
+E Lấy lôgarit cơ số $2$ hai vế: $x = (x - 1)\log_2 3 = a(x - 1)$. Suy ra $(a - 1)x = a$, tức $x = \dfrac{a}{a - 1}$ (vì $a ≠ 1$). Phương án @3 sai dấu khi chuyển vế; phương án @4 quên nhân $a$ với $-1$ trong ngoặc.
+#TH t3 TD
+Q Cho số thực $a$ thỏa mãn $0 < a < 1$. Tập nghiệm của bất phương trình $a^{x^2 - 3x} ≥ a^4$ là
+* $[-1; 4]$
+- $(-∞; -1] \cup [4; +∞)$
+- $[-4; 1]$
+- $(-1; 4)$
+V (T=>[x=>x>=-1&&x<=4,x=>x<=-1||x>=4,x=>x>=-4&&x<=1,x=>x>-1&&x<4].map(f=>[-5,-3,-1,0,2,4,5].every(x=>f(x)===T(x))))(x=>0.5**(x*x-3*x)>=0.5**4)
+E Vì $0 < a < 1$ nên bất phương trình tương đương với $x^2 - 3x ≤ 4$, tức $x^2 - 3x - 4 ≤ 0$, suy ra $-1 ≤ x ≤ 4$. Phương án @2 quên đổi chiều bất đẳng thức; phương án @4 bỏ sót dấu bằng.
+#VD t5 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để phương trình $\log_2 \left(x^2 - 2x + m\right) = 3$ có hai nghiệm phân biệt là
+* $m < 9$
+- $m < 1$
+- $m > 9$
+- $m < 4$
+V (T=>[m=>m<9,m=>m<1,m=>m>9,m=>m<4].map(f=>[-3,0,2,5,8.9,9,10].every(m=>f(m)===T(m))))(m=>1-(m-8)>0)
+E Phương trình tương đương với $x^2 - 2x + m = 2^3 = 8$ (khi đó biểu thức trong lôgarit bằng $8 > 0$ nên thỏa mãn điều kiện), tức $x^2 - 2x + m - 8 = 0$. Phương trình có hai nghiệm phân biệt khi $\Delta' = 1 - (m - 8) = 9 - m > 0$, hay $m < 9$. Phương án @2 chỉ xét $x^2 - 2x + m = 0$; phương án @4 viết nhầm $2^3$ thành $3$.
+#VD t4 TD,GQ
+Q Cho số thực $a$ thỏa mãn $0 < a < 1$. Tập nghiệm của bất phương trình $\log_a (x - 1) > \log_a (2x - 5)$ là
+* $(4; +∞)$
+- $\left(\dfrac{5}{2}; 4\right)$
+- $(1; 4)$
+- $\left(\dfrac{5}{2}; +∞\right)$
+V (T=>[x=>x>4,x=>x>2.5&&x<4,x=>x>1&&x<4,x=>x>2.5].map(f=>[0,1.5,2.5,3,3.9,4.1,9].every(x=>f(x)===T(x))))(x=>x>2.5&&Math.log(x-1)/Math.log(0.5)>Math.log(2*x-5)/Math.log(0.5))
+E Điều kiện: $x - 1 > 0$ và $2x - 5 > 0$, tức $x > \dfrac{5}{2}$. Vì $0 < a < 1$ nên bất phương trình trở thành $x - 1 < 2x - 5$, tức $x > 4$. Kết hợp điều kiện ta được $x > 4$. Phương án @2 quên đổi chiều bất đẳng thức; phương án @4 chỉ là điều kiện xác định.
+#TH t5 GT,TD
+Q Hình bên vẽ đồ thị của hàm số $y = \log_a x$. Dựa vào hình, tập nghiệm của bất phương trình $\log_a x < 1$ là
+F {ax:[-1,7.4,-2,3],u:42,xt:[1,3],yt:[1],fn:[{f:'Math.log(x)/Math.log(3)',a:0.12,b:7}],p:{A:[3,1],Ax:[3,0],Ay:[0,1]},ds:['A Ax','A Ay']}
+* $(0; 3)$
+- $(-∞; 3)$
+- $(3; +∞)$
+- $(1; 3)$
+V (T=>[x=>x>0&&x<3,x=>x<3,x=>x>3,x=>x>1&&x<3].map(f=>[-1,0,0.5,2,3,4].every(x=>f(x)===T(x))))(x=>x>0&&Math.log(x)/Math.log(3)<1-1e-12)
+E Đồ thị đi lên và đi qua điểm $(3; 1)$. Phần đồ thị nằm phía dưới đường thẳng $y = 1$ ứng với $0 < x < 3$ (hàm số chỉ xác định khi $x > 0$). Vậy tập nghiệm là $(0; 3)$. Phương án @2 quên điều kiện $x > 0$; phương án @4 chỉ lấy phần đồ thị nằm phía trên trục hoành.
+#VD t2 TD,GQ
+Q Nghiệm của phương trình $\log_3 x + \log_9 x = m$ ($m$ là tham số thực) là
+* $x = 3^{\frac{2m}{3}}$
+- $x = 3^{\frac{3m}{2}}$
+- $x = 3^{\frac{m}{3}}$
+- $x = 3^{\frac{m}{2}}$
+V (m=>[2*m/3,3*m/2,m/3,m/2].map(k=>ok(k+k/2,m)))(5)
+E Với $x > 0$, $\log_9 x = \dfrac{1}{2}\log_3 x$ nên phương trình trở thành $\dfrac{3}{2}\log_3 x = m$, tức $\log_3 x = \dfrac{2m}{3}$, suy ra $x = 3^{\frac{2m}{3}}$. Phương án @2 nhân với $\dfrac{3}{2}$ thay vì chia; phương án @3 đổi sai $\log_9 x = 2\log_3 x$.
+#VD t6 MH,TD tt
+Q Nhiệt độ của một ấm nước sau khi tắt bếp $t$ phút được cho bởi công thức $T = 20 + 80e^{-0,2t}$ ($^\circ\text{C}$). Thời gian để nhiệt độ của nước giảm còn $40^\circ\text{C}$ là
+* $10\ln 2$ phút
+- $5\ln 2$ phút
+- $0,4\ln 2$ phút
+- $5\ln 40$ phút
+V [10*Math.log(2),5*Math.log(2),0.4*Math.log(2),5*Math.log(40)].map(t=>Math.abs(20+80*Math.exp(-0.2*t)-40)<1e-9)
+E Ta có $20 + 80e^{-0,2t} = 40$, tức $e^{-0,2t} = \dfrac{1}{4}$, suy ra $-0,2t = \ln \dfrac{1}{4} = -2\ln 2$. Vậy $t = \dfrac{2\ln 2}{0,2} = 10\ln 2$ (phút). Phương án @3 nhân với $0,2$ thay vì chia; phương án @2 tính nhầm $\ln 4 = \ln 2$.
+#VD t5 TD,GQ
+Q Xét phương trình $3^{x^2 - 4x + m} = 27$ với $m$ là tham số thực. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 3$, phương trình có hai nghiệm là $0$ và $4$. || $3^{x^2 - 4x + m} = 3^3$ tương đương với $x^2 - 4x + m - 3 = 0$. Với $m = 3$: $x^2 - 4x = 0$, suy ra $x = 0$ hoặc $x = 4$.
++ Khi $m = 7$, phương trình có nghiệm duy nhất. || Với $m = 7$: $x^2 - 4x + 4 = 0$ có nghiệm duy nhất $x = 2$.
++ Phương trình có hai nghiệm phân biệt khi và chỉ khi $m < 7$. || $\Delta' = 4 - (m - 3) = 7 - m > 0$ khi và chỉ khi $m < 7$.
+- Với mọi $m < 7$, phương trình có hai nghiệm trái dấu. || Hai nghiệm trái dấu khi tích $m - 3 < 0$, tức $m < 3$. Chẳng hạn $m = 6$: $x^2 - 4x + 3 = 0$ có hai nghiệm dương $1$ và $3$.
+V (R=>[eq(R(3),[0,4]),eq(R(7),[2]),[-5,0,6.9,7,8].every(m=>(R(m).length===2)===(m<7)),[-5,0,4,6].every(m=>R(m)[0]*R(m)[1]<0)])(m=>rts(1,-4,m-3))
+#VD t6 MH,GQ tt
+Q Áp suất khí quyển $p$ (kPa) và độ cao $h$ (km) so với mực nước biển liên hệ với nhau bởi công thức $\ln \left(\dfrac{p}{100}\right) = -\dfrac{h}{7}$. Xét tính đúng sai của các khẳng định sau:
++ Áp suất khí quyển ở mực nước biển là $100$ kPa. || Với $h = 0$: $\ln \dfrac{p}{100} = 0$ nên $p = 100$ (kPa).
+- $p = 100e^{-7h}$. || Từ công thức suy ra $\dfrac{p}{100} = e^{-\frac{h}{7}}$, tức $p = 100e^{-\frac{h}{7}}$.
++ Ở độ cao trên $7$ km, áp suất khí quyển nhỏ hơn $\dfrac{100}{e}$ kPa. || Với $h > 7$ thì $-\dfrac{h}{7} < -1$ nên $p = 100e^{-\frac{h}{7}} < 100e^{-1} = \dfrac{100}{e}$.
++ Độ cao mà áp suất khí quyển bằng $50$ kPa là $7\ln 2$ km. || $\ln \dfrac{50}{100} = -\ln 2 = -\dfrac{h}{7}$ nên $h = 7\ln 2 \approx 4,85$ (km).
+V (p=>[p(0)===100,ok(p(1),100*Math.exp(-7)),[7.1,9,20].every(h=>p(h)<100/Math.E),ok(p(7*Math.log(2)),50)])(h=>100*Math.exp(-h/7))
+#TH t3 TD
+Q Bất phương trình $2^{x^2 - 4x} < 32$ có bao nhiêu nghiệm nguyên?
+A 5
+V cnt(x=>x*x-4*x<5)
+E $2^{x^2 - 4x} < 2^5$. Vì $2 > 1$ nên $x^2 - 4x < 5$, tức $x^2 - 4x - 5 < 0$, suy ra $-1 < x < 5$. Các nghiệm nguyên là $0; 1; 2; 3; 4$, có $5$ nghiệm.
+#VD t4 TD,GQ
+Q Tính tổng các nghiệm nguyên của bất phương trình $\log_2 (x - 1) + \log_2 (x + 1) ≤ 3$.
+A 5
+V ints(x=>x>1&&x*x-1<=8).reduce((s,x)=>s+x,0)
+M cần đặt điều kiện, biến đổi rồi liệt kê nghiệm nguyên
+E Điều kiện: $x > 1$. Bất phương trình trở thành $\log_2 \left(x^2 - 1\right) ≤ 3$, tức $x^2 - 1 ≤ 8$, hay $-3 ≤ x ≤ 3$. Kết hợp điều kiện: $1 < x ≤ 3$. Các nghiệm nguyên là $2$ và $3$, có tổng bằng $5$.
+#VD t2 TD,GQ
+Q Biết phương trình $\log_3 \left(x^2 - mx + 5\right) = 2$ có hai nghiệm phân biệt $x_1$, $x_2$ thỏa mãn $x_1^2 + x_2^2 = 17$ và $m > 0$. Tìm $m$.
+A 3
+V ints(m=>m>0&&ok(rts(1,-m,-4).reduce((s,x)=>s+x*x,0),17))[0]
+E Phương trình tương đương với $x^2 - mx + 5 = 9$, tức $x^2 - mx - 4 = 0$. Vì $-4 < 0$ nên phương trình luôn có hai nghiệm phân biệt. Theo định lí Viète, $x_1 + x_2 = m$, $x_1x_2 = -4$. Khi đó $x_1^2 + x_2^2 = m^2 + 8 = 17$, suy ra $m^2 = 9$. Vì $m > 0$ nên $m = 3$.
+#VD t6 MH,GQ,CC tt
+Q Một chiếc máy tính được mua với giá $20$ triệu đồng. Biết rằng sau mỗi năm sử dụng, giá trị của máy giảm $20\%$ so với năm liền trước. Hỏi sau ít nhất bao nhiêu năm (làm tròn lên đến hàng đơn vị) thì giá trị của máy còn lại dưới $5$ triệu đồng?
+A 7
+V (()=>{let n=0,p=20;while(p>=5){p*=0.8;n++}return n})()
+E Sau $n$ năm, giá trị của máy là $20 \cdot (0,8)^n$ (triệu đồng). Ta cần $20 \cdot (0,8)^n < 5$, tức $(0,8)^n < 0,25$. Vì cơ số $0,8 < 1$ nên $n > \log_{0,8} 0,25 \approx 6,2$. Vậy cần ít nhất $7$ năm.
+
+## gioi BDACBCAD bất phương trình chứa tham số, lôgarit lồng nhau, lấy lôgarit hai vế, số nghiệm qua đồ thị, đếm nghiệm nguyên theo tham số, bài toán mua nhà, lượng caffeine, diện tích bèo.
+#TH t3 TD
+Q Cho hai số thực dương $a$, $b$ thỏa mãn $ab = 1$ và $a > 1$. Tập nghiệm của bất phương trình $b^{x - 1} ≥ a^{x - 3}$ là
+* $(-∞; 2]$
+- $[2; +∞)$
+- $(-∞; 1]$
+- $(-∞; -2]$
+V (T=>[x=>x<=2,x=>x>=2,x=>x<=1,x=>x<=-2].map(f=>[-3,0,1.5,1.9,2.1,4].every(x=>f(x)===T(x))))(x=>0.5**(x-1)>=2**(x-3))
+E Vì $b = \dfrac{1}{a} = a^{-1}$ nên $b^{x - 1} = a^{1 - x}$. Bất phương trình trở thành $a^{1 - x} ≥ a^{x - 3}$. Với $a > 1$: $1 - x ≥ x - 3$, tức $x ≤ 2$. Phương án @2 xét sai chiều bất đẳng thức.
+#VD t5 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để phương trình $\log_3 (x + 2) = \log_3 (mx)$ có nghiệm là
+* $m < 0$ hoặc $m > 1$
+- $m > 1$
+- $m ≠ 1$
+- $m > 0$
+V (T=>[m=>m<0||m>1,m=>m>1,m=>m!==1,m=>m>0].map(f=>[-3,-0.5,0,0.5,1,1.5,4].every(m=>f(m)===T(m))))(m=>m!==1&&2/(m-1)>-2)
+E Phương trình tương đương với $x + 2 > 0$ và $mx = x + 2$, tức $x > -2$ và $(m - 1)x = 2$. Với $m = 1$: vô nghiệm. Với $m ≠ 1$: $x = \dfrac{2}{m - 1}$, cần $\dfrac{2}{m - 1} > -2$, tức $\dfrac{1}{m - 1} + 1 > 0$ hay $\dfrac{m}{m - 1} > 0$, suy ra $m < 0$ hoặc $m > 1$. Phương án @3 quên điều kiện $x + 2 > 0$.
+#VD t4 TD,GQ
+Q Cho số thực $a$ thỏa mãn $0 < a < 1$. Tập nghiệm của bất phương trình $\log_a \left(\log_3 x\right) > 0$ là
+* $(1; 3)$
+- $(0; 3)$
+- $(3; +∞)$
+- $(0; 1)$
+V (T=>[x=>x>1&&x<3,x=>x>0&&x<3,x=>x>3,x=>x>0&&x<1].map(f=>[0.5,1,2,2.9,3.1,9].every(x=>f(x)===T(x))))(x=>{const y=Math.log(x)/Math.log(3);return y>0&&Math.log(y)/Math.log(0.5)>0})
+E Điều kiện: $x > 0$ và $\log_3 x > 0$, tức $x > 1$. Vì $0 < a < 1$ nên $\log_a \left(\log_3 x\right) > 0 = \log_a 1$ tương đương với $\log_3 x < 1$, tức $x < 3$. Vậy tập nghiệm là $(1; 3)$. Phương án @2 quên điều kiện $\log_3 x > 0$; phương án @3 quên đổi chiều bất đẳng thức.
+#VD t1 TD,GQ
+Q Phương trình $2^{x^2 - 4} = 3^{x - 2}$ có tổng các nghiệm bằng
+* $\log_2 3$
+- $\log_2 3 - 2$
+- $\log_2 3 + 4$
+- $\log_3 2$
+V (a=>(f=>[a,a-2,a+4,1/a].map(s=>ok(s,2+(a-2))&&f(2)&&f(a-2)))(x=>Math.abs(2**(x*x-4)-3**(x-2))<1e-9))(Math.log2(3))
+E Lấy lôgarit cơ số $2$ hai vế: $x^2 - 4 = (x - 2)\log_2 3$, tức $(x - 2)\left(x + 2 - \log_2 3\right) = 0$. Phương trình có hai nghiệm $x = 2$ và $x = \log_2 3 - 2$, tổng bằng $\log_2 3$. Phương án @2 bỏ sót nghiệm $x = 2$ do chia hai vế cho $x - 2$.
+#VD t5 GT,TD
+Q Hình bên vẽ đồ thị của hàm số $y = \left|2^x - 2\right|$, trong đó đường thẳng nét đứt $y = 2$ là đường mà đồ thị càng tiến gần khi $x → -∞$. Tất cả các giá trị thực của $m$ để phương trình $\left|2^x - 2\right| = m$ có hai nghiệm phân biệt là
+F {ax:[-4.2,3.4,-0.9,4.6],u:42,xt:[1],yt:[[1,'1'],[2,'2','r']],fn:['Math.abs(2**x-2)'],p:{L:[-4,2],R:[3,2]},ds:['L R']}
+* $0 < m < 2$
+- $m > 0$
+- $0 ≤ m < 2$
+- $m ≥ 2$
+V (T=>[m=>m>0&&m<2,m=>m>0,m=>m>=0&&m<2,m=>m>=2].map(f=>[-1,0,0.5,1.9,2,3].every(m=>f(m)===T(m))))(m=>(2+m>0?1:0)+(2-m>0&&m!==0?1:0)===2&&m>0)
+E Số nghiệm của phương trình bằng số giao điểm của đồ thị với đường thẳng $y = m$. Khi $0 < m < 2$, đường thẳng cắt đồ thị tại hai điểm phân biệt. Khi $m = 0$ chỉ có một điểm chung $(1; 0)$; khi $m ≥ 2$ chỉ có một giao điểm (ở nhánh bên phải); khi $m < 0$ không có giao điểm. Vậy $0 < m < 2$.
+#TH t2 TD
+Q Số nghiệm của phương trình $\log_2 \left(x^2\right) = 2\log_2 (3x - 4)$ là
+* $1$
+- $2$
+- $0$
+- $3$
+V cnt(k=>(x=>3*x-4>0&&x!==0&&Math.abs(x)===3*x-4)(k/4),-400,400)
+M cần xét điều kiện xác định, máy chỉ dò được từng nghiệm
+E Điều kiện: $x ≠ 0$ và $3x - 4 > 0$, tức $x > \dfrac{4}{3}$. Phương trình trở thành $x^2 = (3x - 4)^2$, tức $x = 3x - 4$ hoặc $x = -3x + 4$, suy ra $x = 2$ hoặc $x = 1$. Chỉ $x = 2$ thỏa mãn điều kiện nên phương trình có $1$ nghiệm. Phương án @2 quên đối chiếu điều kiện.
+#VD t3 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để bất phương trình $3^{x^2 - 2mx} ≥ \left(\dfrac{1}{3}\right)^{m + 6}$ nghiệm đúng với mọi số thực $x$ là
+* $-2 ≤ m ≤ 3$
+- $-3 ≤ m ≤ 2$
+- $m ≤ -2$ hoặc $m ≥ 3$
+- $-2 < m < 3$
+V (T=>[m=>m>=-2&&m<=3,m=>m>=-3&&m<=2,m=>m<=-2||m>=3,m=>m>-2&&m<3].map(f=>[-4,-2.5,-2,0,2.5,3,4].every(m=>f(m)===T(m))))(m=>m*m-m-6<=0)
+E Bất phương trình tương đương với $x^2 - 2mx ≥ -(m + 6)$, tức $x^2 - 2mx + m + 6 ≥ 0$. Điều này đúng với mọi $x$ khi và chỉ khi $\Delta' = m^2 - m - 6 ≤ 0$, tức $-2 ≤ m ≤ 3$. Phương án @4 bỏ sót trường hợp $\Delta' = 0$.
+#VD t6 MH,GQ tt
+Q Gia đình anh Phong có $1$ tỉ đồng gửi tiết kiệm theo thể thức lãi kép, kì hạn $12$ tháng với lãi suất $8\%$ một năm, để dành mua một căn hộ hiện có giá $2$ tỉ đồng. Biết giá căn hộ tăng $5\%$ mỗi năm. Coi thời gian $t$ (năm) là số thực dương, số tiền tiết kiệm bằng giá căn hộ khi
+* $t = \log_{\frac{1,08}{1,05}} 2$
+- $t = \log_{1,03} 2$
+- $t = \log_{1,08} 2$
+- $t = \log_{\frac{1,05}{1,08}} 2$
+V [1.08/1.05,1.03,1.08,1.05/1.08].map(b=>Math.abs(1.08**(Math.log(2)/Math.log(b))/(2*1.05**(Math.log(2)/Math.log(b)))-1)<1e-9)
+E Sau $t$ năm, số tiền tiết kiệm là $(1,08)^t$ tỉ đồng, giá căn hộ là $2 \cdot (1,05)^t$ tỉ đồng. Hai số bằng nhau khi $(1,08)^t = 2 \cdot (1,05)^t$, tức $\left(\dfrac{1,08}{1,05}\right)^t = 2$, suy ra $t = \log_{\frac{1,08}{1,05}} 2$. Phương án @2 lấy hiệu hai lãi suất; phương án @3 quên rằng giá căn hộ cũng tăng.
+#VD t4 TD,GQ
+Q Xét bất phương trình $\log_{0,5} (x - 1) ≥ \log_{0,5} (7 - x)$. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện xác định của bất phương trình là $1 < x < 7$. || Cần $x - 1 > 0$ và $7 - x > 0$, tức $1 < x < 7$.
++ $x = 2$ là một nghiệm của bất phương trình. || Với $x = 2$: $\log_{0,5} 1 = 0$ và $\log_{0,5} 5 < 0$ nên bất đẳng thức đúng.
+- Tập nghiệm của bất phương trình là $(-∞; 4]$. || Vì $0,5 < 1$ nên $x - 1 ≤ 7 - x$, tức $x ≤ 4$. Kết hợp điều kiện, tập nghiệm là $(1; 4]$.
++ Bất phương trình có đúng $3$ nghiệm nguyên. || Các số nguyên thuộc $(1; 4]$ là $2; 3; 4$.
+M các ý xét điều kiện, chiều bất đẳng thức, kết hợp điều kiện
+V (T=>[[0,1,2,6,7].map(x=>x>1&&x<7).join()==='false,false,true,true,false',T(2),T(0),cnt(T)===3])(x=>x>1&&x<7&&x-1<=7-x)
+#VD t6 MH,GQ,CC tt
+Q Một người uống một cốc cà phê chứa $100$ mg caffeine. Biết cứ sau mỗi giờ, lượng caffeine trong cơ thể người đó giảm $15\%$ so với đầu giờ đó, nên sau $t$ giờ còn lại $C(t) = 100 \cdot (0,85)^t$ (mg). Xét tính đúng sai của các khẳng định sau:
++ Sau $2$ giờ, lượng caffeine còn lại là $72,25$ mg. || $C(2) = 100 \cdot (0,85)^2 = 72,25$ (mg).
+- Thời điểm lượng caffeine còn lại một nửa là nghiệm của phương trình $(0,85)^t = 2$. || $100 \cdot (0,85)^t = 50$ tương đương với $(0,85)^t = 0,5$.
++ Sau $5$ giờ, lượng caffeine còn lại ít hơn một nửa lượng ban đầu. || $\log_{0,85} 0,5 \approx 4,27 < 5$ nên sau $5$ giờ lượng còn lại ít hơn $50$ mg.
+- Sau $8$ giờ, lượng caffeine còn lại ít hơn $25$ mg. || $C(t) < 25$ tương đương với $(0,85)^t < 0,25$, tức $t > \log_{0,85} 0,25 \approx 8,53$. Sau $8$ giờ lượng còn lại vẫn nhiều hơn $25$ mg.
+V (C=>[ok(C(2),72.25),C(Math.log(2)/Math.log(0.85))===50,C(5)<50,C(8)<25])(t=>100*0.85**t)
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên $m$ thuộc đoạn $[-12; 12]$ để bất phương trình $\log_2 \left(x^2 + 2x + m\right) > 2$ nghiệm đúng với mọi số thực $x$?
+A 7
+V cnt(m=>m>=-12&&m<=12&&1-(m-4)<0)
+E Bất phương trình tương đương với $x^2 + 2x + m > 4$ (khi đó biểu thức trong lôgarit dương), tức $x^2 + 2x + m - 4 > 0$. Điều này đúng với mọi $x$ khi $\Delta' = 1 - (m - 4) = 5 - m < 0$, tức $m > 5$. Các số nguyên $m$ thỏa mãn là $6; 7; \ldots; 12$, có $7$ số.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên dương $m$ để bất phương trình $\left(2^x - 2\right)\left(2^x - m\right) < 0$ có đúng $3$ nghiệm nguyên?
+A 16
+V [...Array(300)].filter((_,i)=>cnt(x=>(2**x-2)*(2**x-(i+1))<0,-30,30)===3).length
+E Với $m = 2$: bất phương trình trở thành $\left(2^x - 2\right)^2 < 0$, vô nghiệm. Với $m = 1$: $1 < 2^x < 2$, tức $0 < x < 1$, không có nghiệm nguyên. Với $m ≥ 3$: $2 < 2^x < m$, tức $1 < x < \log_2 m$. Để có đúng $3$ nghiệm nguyên là $2; 3; 4$ thì $4 < \log_2 m ≤ 5$, tức $16 < m ≤ 32$. Các số nguyên $m$ là $17; 18; \ldots; 32$, có $16$ số.
+#VD t2 TD,GQ
+Q Cho hai số thực $x$, $y$ thỏa mãn đồng thời $2^x \cdot 4^y = 32$ và $\log_2 (x + y) = 2$. Tính $x^2 + y^2$.
+A 10
+V (()=>{const y=5-4,x=4-y;return 2**x*4**y===32&&Math.log2(x+y)===2?x*x+y*y:NaN})()
+E $2^x \cdot 4^y = 2^{x + 2y} = 2^5$ nên $x + 2y = 5$. Từ $\log_2 (x + y) = 2$ suy ra $x + y = 4$. Giải hệ ta được $y = 1$, $x = 3$ (thỏa mãn $x + y > 0$). Vậy $x^2 + y^2 = 9 + 1 = 10$.
+#VD t6 MH,GQ tt
+Q Một loại bèo được thả trên mặt hồ và ban đầu phủ kín $3\%$ diện tích mặt hồ. Biết rằng cứ sau mỗi tuần, diện tích mặt hồ bị bèo phủ tăng gấp đôi cho đến khi phủ kín mặt hồ. Hỏi sau ít nhất bao nhiêu tuần (kết quả là số nguyên) thì bèo phủ hơn $90\%$ diện tích mặt hồ?
+A 5
+V (()=>{let n=0,s=3;while(s<=90){s*=2;n++}return n})()
+E Sau $n$ tuần, phần diện tích mặt hồ bị bèo phủ là $3\% \cdot 2^n$. Ta cần $3 \cdot 2^n > 90$, tức $2^n > 30$, hay $n > \log_2 30 \approx 4,9$. Vì $n$ là số nguyên nên $n ≥ 5$ ($3\% \cdot 2^5 = 96\%$, chưa phủ kín hồ). Vậy sau ít nhất $5$ tuần.

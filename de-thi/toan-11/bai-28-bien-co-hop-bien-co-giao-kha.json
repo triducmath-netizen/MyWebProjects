@@ -1,0 +1,327 @@
+{
+  "grade": 11,
+  "chapter": "Chương VIII. Các quy tắc tính xác suất",
+  "topic": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập",
+  "exams": [
+    {
+      "slug": "toan11-bai28-bien-co-hop-bien-co-giao-kha-01",
+      "title": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): biểu diễn biến cố, đếm số phần tử của biến cố hợp và giao, xét tính độc lập khi lấy bi có trả lại và không trả lại, bài toán bắn súng, đoàn du lịch, khảo sát xe đạp và chuồng thỏ.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Biểu diễn biến cố qua biến cố hợp, giao, đối",
+          "kien_thuc": "Biểu diễn biến cố theo các biến cố cho trước",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu thuần lý thuyết",
+          "prompt": "Cho hai biến cố $A$ và $B$. Biến cố $\\overline{A}\\,\\overline{B}$ xảy ra khi và chỉ khi",
+          "options": [
+            "$A$ không xảy ra hoặc $B$ không xảy ra",
+            "có đúng một trong hai biến cố $A$, $B$ xảy ra",
+            "$A$ và $B$ không đồng thời xảy ra",
+            "cả $A$ và $B$ đều không xảy ra"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$\\overline{A}\\,\\overline{B}$ là biến cố giao của $\\overline{A}$ và $\\overline{B}$ nên xảy ra khi và chỉ khi cả $\\overline{A}$ và $\\overline{B}$ đều xảy ra, tức là cả $A$ và $B$ đều không xảy ra. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số phần tử của biến cố hợp, biến cố giao",
+          "kien_thuc": "Biến cố hợp, biến cố giao là tập con của không gian mẫu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xét hai biến cố $A$: “Tổng số chấm xuất hiện chia hết cho $5$” và $B$: “Hai con xúc xắc xuất hiện số chấm bằng nhau”. Số phần tử của $A \\cup B$ là",
+          "options": [
+            "$13$",
+            "$12$",
+            "$11$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const xx=()=>{const r=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)r.push([a,b]);return r},dem=(X,f)=>X.filter(f).length;return dem(xx(),([a,b])=>(a+b)%5===0||a===b)})()",
+          "explanation": "Tổng bằng $5$ có $4$ kết quả, tổng bằng $10$ có $3$ kết quả nên $A$ có $7$ phần tử. $B$ có $6$ phần tử. $A \\cap B = \\{(5; 5)\\}$ có $1$ phần tử. Vậy $A \\cup B$ có $7 + 6 - 1 = 12$ phần tử. Phương án A đã đếm $(5; 5)$ hai lần. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biểu diễn biến cố qua biến cố hợp, giao, đối",
+          "kien_thuc": "Biểu diễn biến cố theo các biến cố cho trước",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai xạ thủ mỗi người bắn một viên đạn vào bia. Xét hai biến cố $M$: “Xạ thủ thứ nhất bắn trúng bia” và $N$: “Xạ thủ thứ hai bắn trúng bia”. Biến cố “Có đúng một xạ thủ bắn trúng bia” được biểu diễn là",
+          "options": [
+            "$M \\cup N$",
+            "$\\overline{M} \\cup \\overline{N}$",
+            "$M\\overline{N} \\cup \\overline{M}N$",
+            "$\\overline{MN}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Biến cố xảy ra khi và chỉ khi xạ thủ thứ nhất bắn trúng và xạ thủ thứ hai bắn trượt (biến cố $M\\overline{N}$) hoặc xạ thủ thứ nhất bắn trượt và xạ thủ thứ hai bắn trúng (biến cố $\\overline{M}N$). Phương án A còn gồm cả trường hợp hai người cùng bắn trúng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét tính độc lập của hai biến cố",
+          "kien_thuc": "Biến cố độc lập",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu xét xác suất, không cần hình",
+          "prompt": "Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Xét biến cố $A$: “Lần thứ nhất xuất hiện mặt $6$ chấm”. Biến cố nào sau đây độc lập với biến cố $A$?",
+          "options": [
+            "“Lần thứ hai xuất hiện mặt có số chấm chẵn”",
+            "“Tổng số chấm ở hai lần gieo bằng $8$”",
+            "“Tổng số chấm ở hai lần gieo không nhỏ hơn $10$”",
+            "“Cả hai lần gieo đều xuất hiện mặt $6$ chấm”"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Kết quả lần gieo thứ nhất không ảnh hưởng tới lần gieo thứ hai nên dù $A$ xảy ra hay không, xác suất để lần thứ hai xuất hiện mặt có số chấm chẵn vẫn bằng $\\dfrac{1}{2}$. Với các biến cố còn lại, xác suất thay đổi: chẳng hạn nếu $A$ xảy ra thì xác suất để tổng số chấm bằng $8$ là $\\dfrac{1}{6}$, còn nếu $A$ không xảy ra thì xác suất đó là $\\dfrac{4}{30} = \\dfrac{2}{15}$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết và mô tả biến cố giao",
+          "kien_thuc": "Biến cố giao",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $20$ tấm thẻ cùng loại được đánh số từ $1$ đến $20$. Rút ngẫu nhiên một tấm thẻ. Xét hai biến cố $A$: “Số ghi trên thẻ là ước của $20$” và $B$: “Số ghi trên thẻ là ước của $12$”. Biến cố $AB$ là tập hợp nào sau đây?",
+          "options": [
+            "$\\{2; 4\\}$",
+            "$\\{1; 2; 3; 4; 6; 12\\}$",
+            "$\\{1; 2; 4\\}$",
+            "$\\{1; 2; 3; 4; 5; 6; 10; 12; 20\\}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$A = \\{1; 2; 4; 5; 10; 20\\}$, $B = \\{1; 2; 3; 4; 6; 12\\}$ nên $AB = \\{1; 2; 4\\}$. Phương án D là $A \\cup B$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số phần tử của biến cố hợp, biến cố giao",
+          "kien_thuc": "Biến cố hợp, biến cố giao là tập con của không gian mẫu",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xét hai biến cố $A$: “Số được chọn chia hết cho $4$” và $B$: “Số được chọn chia hết cho $6$”. Số phần tử của biến cố $A \\cup B$ là",
+          "options": [
+            "$37$",
+            "$8$",
+            "$33$",
+            "$29$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(X,f)=>X.filter(f).length;return dem(day(10,99),k=>k%4===0||k%6===0)})()",
+          "explanation": "Các số có hai chữ số chia hết cho $4$: $12; 16; \\ldots; 96$ có $22$ số. Các số chia hết cho $6$: $12; 18; \\ldots; 96$ có $15$ số. Các số chia hết cho cả $4$ và $6$ là các số chia hết cho $12$: $12; 24; \\ldots; 96$ có $8$ số. Vậy $A \\cup B$ có $22 + 15 - 8 = 29$ phần tử. Phương án C nhầm số chia hết cho cả $4$ và $6$ là số chia hết cho $24$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Biểu diễn biến cố qua biến cố hợp, giao, đối",
+          "kien_thuc": "Biểu diễn biến cố theo các biến cố cho trước",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu chuyển kí hiệu thành lời",
+          "prompt": "Một hộp đựng các quả cầu màu đỏ và các quả cầu màu xanh. Lấy ngẫu nhiên đồng thời hai quả cầu. Xét hai biến cố $A$: “Hai quả cầu lấy ra đều màu đỏ” và $B$: “Hai quả cầu lấy ra đều màu xanh”. Biến cố $A \\cup B$ là biến cố",
+          "options": [
+            "“Hai quả cầu lấy ra khác màu”",
+            "“Hai quả cầu lấy ra có cùng màu”",
+            "“Có ít nhất một quả cầu màu đỏ”",
+            "“Có không quá một quả cầu màu xanh”"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$A \\cup B$ xảy ra khi hai quả cầu đều màu đỏ hoặc đều màu xanh, tức là hai quả cầu có cùng màu. Phương án A là biến cố đối của $A \\cup B$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về biến cố",
+          "kien_thuc": "Vận dụng biến cố hợp, biến cố giao vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đoàn du lịch có $45$ người, trong đó có $28$ người nói được tiếng Anh, $14$ người nói được tiếng Pháp và $10$ người không nói được thứ tiếng nào trong hai thứ tiếng đó. Chọn ngẫu nhiên một người trong đoàn. Số kết quả thuận lợi cho biến cố “Người được chọn nói được cả tiếng Anh và tiếng Pháp” là",
+          "options": [
+            "$7$",
+            "$35$",
+            "$3$",
+            "$17$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "28+14-(45-10)",
+          "explanation": "Gọi $A$, $B$ lần lượt là biến cố người được chọn nói được tiếng Anh, tiếng Pháp. $A \\cup B$ có $45 - 10 = 35$ phần tử. Do $35 = 28 + 14 - n(AB)$ nên $n(AB) = 42 - 35 = 7$. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Xét tính độc lập của hai biến cố",
+          "kien_thuc": "Biến cố độc lập",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $6$ viên bi màu đỏ và $4$ viên bi màu vàng, có cùng kích thước và khối lượng. Bạn An lấy ngẫu nhiên một viên bi và không trả lại vào hộp, sau đó bạn Bình lấy ngẫu nhiên một viên bi từ hộp đó. Xét hai biến cố $A$: “An lấy được viên bi màu đỏ” và $B$: “Bình lấy được viên bi màu vàng”. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Nếu $A$ xảy ra thì $P(B) = \\dfrac{4}{9}$.",
+            "Nếu $A$ không xảy ra thì $P(B) = \\dfrac{1}{3}$.",
+            "Hai biến cố $A$ và $B$ độc lập.",
+            "Nếu An trả lại viên bi vào hộp trước khi Bình lấy thì $A$ và $B$ là hai biến cố độc lập."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(4/(10-1),4/9),ok((4-1)/(10-1),1/3),ok(4/9,3/9),ok(4/10,4/10)]})()",
+          "explanation": "a) Đúng. Khi đó hộp còn $9$ viên bi, trong đó có $4$ viên màu vàng.\nb) Đúng. Khi đó An đã lấy một viên màu vàng, hộp còn $9$ viên bi với $3$ viên màu vàng nên $P(B) = \\dfrac{3}{9} = \\dfrac{1}{3}$.\nc) Sai. Xác suất của $B$ thay đổi tuỳ theo $A$ xảy ra hay không ($\\dfrac{4}{9} \\ne \\dfrac{1}{3}$) nên $A$ và $B$ không độc lập.\nd) Đúng. Khi đó $P(B) = \\dfrac{4}{10}$ dù $A$ xảy ra hay không; $A$ xảy ra trước nên $P(A)$ cũng không phụ thuộc vào $B$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về biến cố",
+          "kien_thuc": "Vận dụng biến cố hợp, biến cố giao vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khảo sát $40$ học sinh lớp 11A về phương tiện đi học: có $25$ bạn có xe đạp, $18$ bạn có xe đạp điện và $10$ bạn có cả hai loại xe. Chọn ngẫu nhiên một học sinh của lớp. Xét hai biến cố $A$: “Học sinh được chọn có xe đạp” và $B$: “Học sinh được chọn có xe đạp điện”. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Biến cố $A \\cup B$ có $33$ phần tử.",
+            "Biến cố “Học sinh được chọn chỉ có xe đạp, không có xe đạp điện” có $15$ phần tử.",
+            "Biến cố $\\overline{A}\\,\\overline{B}$ có $8$ phần tử.",
+            "Biến cố “Học sinh được chọn có đúng một trong hai loại xe” có $22$ phần tử."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "[25+18-10===33,25-10===15,40-33===8,25-10+18-10===22]",
+          "explanation": "a) Đúng. $n(A \\cup B) = 25 + 18 - 10 = 33$.\nb) Đúng. Đó là biến cố $A\\overline{B}$, có $25 - 10 = 15$ phần tử.\nc) Sai. $\\overline{A}\\,\\overline{B}$ là biến cố đối của $A \\cup B$ nên có $40 - 33 = 7$ phần tử.\nd) Sai. $n(A\\overline{B}) + n(\\overline{A}B) = 15 + (18 - 10) = 23$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số phần tử của biến cố hợp, biến cố giao",
+          "kien_thuc": "Biến cố hợp, biến cố giao là tập con của không gian mẫu",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một đồng xu cân đối, đồng chất liên tiếp ba lần. Xét hai biến cố $A$: “Có ít nhất hai lần xuất hiện mặt ngửa” và $B$: “Lần gieo đầu tiên xuất hiện mặt ngửa”. Biến cố $A \\cup B$ có bao nhiêu phần tử?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(X,f)=>X.filter(f).length;return dem(day(0,7),k=>(k%2+(k>>1)%2+(k>>2))>=2||k>>2===1)})()",
+          "explanation": "Kí hiệu $S$ là mặt sấp, $N$ là mặt ngửa. $A = \\{NNN; NNS; NSN; SNN\\}$, $B = \\{NNN; NNS; NSN; NSS\\}$. Vậy $A \\cup B = \\{NNN; NNS; NSN; SNN; NSS\\}$ có $5$ phần tử."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Nhận biết và mô tả biến cố giao",
+          "kien_thuc": "Biến cố giao",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên đồng thời hai học sinh từ một nhóm có $5$ nam và $4$ nữ. Xét hai biến cố $A$: “Có ít nhất một học sinh nam” và $B$: “Có ít nhất một học sinh nữ”. Biến cố $AB$ có bao nhiêu phần tử?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),cap=(X)=>{const r=[];X.forEach((x,i)=>X.slice(i+1).forEach(y=>r.push([x,y])));return r},dem=(X,f)=>X.filter(f).length;return dem(cap(day(1,9)),([a,b])=>(a<=5||b<=5)&&(a>5||b>5))})()",
+          "explanation": "$AB$ xảy ra khi trong hai học sinh được chọn có cả nam và nữ, tức là có đúng một nam và một nữ. Số phần tử của $AB$ là $5 \\cdot 4 = 20$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xét tính độc lập của hai biến cố",
+          "kien_thuc": "Biến cố độc lập",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $n$ viên bi cùng kích thước và khối lượng, trong đó có $6$ viên màu đỏ. An lấy ngẫu nhiên một viên bi và không trả lại vào hộp, sau đó Bình lấy ngẫu nhiên một viên bi từ hộp đó. Biết rằng nếu An đã lấy được viên bi màu đỏ thì xác suất để Bình cũng lấy được viên bi màu đỏ bằng $\\dfrac{1}{3}$. Tìm $n$.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),ok=(a,b)=>Math.abs(a-b)<1e-9;return day(7,60).find(n=>ok(5/(n-1),1/3))})()",
+          "explanation": "Nếu An lấy được viên bi màu đỏ thì hộp còn $n - 1$ viên bi, trong đó có $5$ viên màu đỏ. Xác suất để Bình lấy được viên bi màu đỏ là $\\dfrac{5}{n - 1}$. Từ $\\dfrac{5}{n - 1} = \\dfrac{1}{3}$ suy ra $n - 1 = 15$, $n = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về biến cố",
+          "kien_thuc": "Vận dụng biến cố hợp, biến cố giao vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một trại nuôi thỏ có hai chuồng. Chuồng $I$ có $6$ con thỏ trắng và $4$ con thỏ nâu; chuồng $II$ có $5$ con thỏ trắng và $6$ con thỏ nâu. Người ta bắt ngẫu nhiên một con thỏ ở chuồng $I$ để bán rồi dồn các con thỏ còn lại của chuồng $I$ vào chuồng $II$, sau đó bắt ngẫu nhiên một con thỏ ở chuồng $II$. Nếu con thỏ đã bán là thỏ nâu thì xác suất để con thỏ bắt được ở chuồng $II$ là thỏ trắng bằng bao nhiêu?",
+          "answer": [
+            "0,55",
+            "0.55"
+          ],
+          "points": 0.5,
+          "verify": "(6+5)/(6+4-1+5+6)",
+          "explanation": "Nếu con thỏ đã bán là thỏ nâu thì chuồng $I$ còn $6$ con trắng và $3$ con nâu. Sau khi dồn, chuồng $II$ có $5 + 6 = 11$ con trắng và $6 + 3 = 9$ con nâu, tổng cộng $20$ con. Xác suất cần tìm bằng $\\dfrac{11}{20} = 0{,}55$."
+        }
+      ]
+    }
+  ]
+}

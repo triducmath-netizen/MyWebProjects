@@ -1,0 +1,315 @@
+@chapter Chương VI. Hàm số mũ và hàm số lôgarit
+@topic Ôn tập Chương VI. Hàm số mũ và hàm số lôgarit
+@file on-tap-chuong-6
+@slug on-tap-chuong-6
+@hinh on-tap-6
+@t1 Biến đổi biểu thức chứa lũy thừa | Lũy thừa với số mũ nguyên, hữu tỉ, thực
+@t2 Biến đổi biểu thức chứa lôgarit | Quy tắc tính lôgarit, đổi cơ số
+@t3 Tính chất của hàm số mũ, hàm số lôgarit | Tập xác định, tập giá trị, tính đồng biến – nghịch biến
+@t4 Đọc đồ thị hàm số mũ, hàm số lôgarit | Dạng đồ thị hàm số mũ, hàm số lôgarit theo cơ số
+@t5 Phương trình, bất phương trình mũ và lôgarit | Đưa về cùng cơ số, đối chiếu điều kiện, biện luận theo tham số
+@t6 Bài toán thực tế về mũ và lôgarit | Vận dụng hàm số mũ, hàm số lôgarit vào bài toán thực tiễn
+
+## tb ABDCCDAB lũy thừa, lôgarit, hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit, bài toán lạm phát, vi khuẩn, độ pH.
+#NB t1 TD
+Q Cho hai số thực dương $x$, $y$ và hai số thực $\alpha$, $\beta$ tùy ý. Khẳng định nào sau đây sai?
+* $x^{\alpha} \cdot y^{\beta} = (xy)^{\alpha + \beta}$
+- $x^{\alpha} \cdot x^{\beta} = x^{\alpha + \beta}$
+- $\left(x^{\alpha}\right)^{\beta} = x^{\alpha\beta}$
+- $\dfrac{x^{\alpha}}{y^{\alpha}} = \left(\dfrac{x}{y}\right)^{\alpha}$
+V ((x,y,a,b)=>[!ok(x**a*y**b,(x*y)**(a+b)),!ok(x**a*x**b,x**(a+b)),!ok((x**a)**b,x**(a*b)),!ok(x**a/y**a,(x/y)**a)])(2,3,2,1)
+E Chỉ cộng số mũ khi nhân hai lũy thừa cùng cơ số, nên khẳng định ở phương án @1 sai. Chẳng hạn $2^2 \cdot 3^1 = 12$ trong khi $(2 \cdot 3)^{2 + 1} = 216$. Ba khẳng định còn lại là các tính chất của lũy thừa với số mũ thực.
+#NB t2 TD
+Q Cho các số thực dương $a$, $b$, $x$ với $a ≠ 1$, $b ≠ 1$. Khẳng định nào sau đây đúng?
+* $\log_a b \cdot \log_b x = \log_a x$
+- $\log_a b \cdot \log_b x = \log_a (bx)$
+- $\log_a b + \log_b x = \log_a x$
+- $\log_a b \cdot \log_b x = \log_b a$
+V ((l,a,b,x)=>(p=>[ok(p,l(x)/l(a)),ok(p,l(b*x)/l(a)),ok(l(b)/l(a)+l(x)/l(b),l(x)/l(a)),ok(p,l(a)/l(b))])(l(b)/l(a)*l(x)/l(b)))(Math.log,2,3,7)
+E Theo công thức đổi cơ số, $\log_b x = \dfrac{\log_a x}{\log_a b}$ nên $\log_a b \cdot \log_b x = \log_a x$. Phương án @2 nhầm tích hai lôgarit với lôgarit của một tích.
+#NB t3 TD
+Q Hàm số nào sau đây nghịch biến trên tập xác định của nó?
+* $y = \log_{0,5} x$
+- $y = \left(\sqrt{3}\right)^x$
+- $y = \ln x$
+- $y = \log x$
+V [x=>Math.log(x)/Math.log(0.5),x=>Math.sqrt(3)**x,x=>Math.log(x),x=>Math.log10(x)].map(f=>f(1)>f(2)&&f(2)>f(5))
+E Hàm số $y = \log_a x$ nghịch biến trên $(0; +∞)$ khi $0 < a < 1$. Vì $0 < 0,5 < 1$ nên $y = \log_{0,5} x$ nghịch biến. Ba hàm số còn lại có cơ số $\sqrt{3}$, $e$, $10$ đều lớn hơn $1$ nên đồng biến.
+#TH t1 TD
+Q Với $x$ là số thực dương, biểu thức $\sqrt[3]{x} \cdot x^{\frac{1}{6}}$ bằng
+* $\sqrt{x}$
+- $\sqrt[18]{x}$
+- $\sqrt[9]{x^2}$
+- $x^2$
+V (x=>[x**0.5,x**(1/18),x**(2/9),x*x].map(v=>ok(v,Math.cbrt(x)*x**(1/6))))(2)
+E $\sqrt[3]{x} \cdot x^{\frac{1}{6}} = x^{\frac{1}{3} + \frac{1}{6}} = x^{\frac{1}{2}} = \sqrt{x}$. Phương án @2 do nhân hai số mũ; phương án @3 do cộng tử với tử, mẫu với mẫu.
+#TH t2 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$. Biểu thức $\log_a \dfrac{b^4}{a}$ bằng
+* $4\log_a b - 1$
+- $4\log_a b + 1$
+- $4\log_a b$
+- $\dfrac{1}{4}\log_a b - 1$
+V (l=>[4*l(5)-1,4*l(5)+1,4*l(5),l(5)/4-1].map(v=>ok(v,l(625/2))))(Math.log2)
+E $\log_a \dfrac{b^4}{a} = \log_a b^4 - \log_a a = 4\log_a b - 1$. Phương án @2 sai dấu; phương án @3 nhầm $\log_a a = 0$.
+#TH t4 GT,TD
+Q Hình bên vẽ đồ thị của hai hàm số $y = a^x$ và $y = \log_b x$. Khẳng định nào sau đây đúng?
+F {ax:[-3.4,5.2,-2.2,4.2],u:42,xt:[1],yt:[[1,'1','r']],fn:[{f:'0.55**x'},{f:'Math.log(x)/Math.log(2)',a:0.22,b:5,c:'#c62828'}],tx:[[-1.35,3.6,'y = aˣ',{it:true}],[4.1,2.75,'y = log',{it:true}],[4.83,2.6,'b',{it:true,size:13}],[5.08,2.75,'x',{it:true}]]}
+* $0 < a < 1$ và $b > 1$
+- $a > 1$ và $b > 1$
+- $0 < a < 1$ và $0 < b < 1$
+- $a > 1$ và $0 < b < 1$
+V ((a,b)=>[a<1&&b>1,a>1&&b>1,a<1&&b<1,a>1&&b<1])(0.55,2)
+E Đồ thị hàm số $y = a^x$ (đi qua điểm $(0; 1)$) đi xuống từ trái sang phải nên $0 < a < 1$. Đồ thị hàm số $y = \log_b x$ (đi qua điểm $(1; 0)$) đi lên từ trái sang phải nên $b > 1$.
+#TH t3 TD
+Q Tập xác định của hàm số $y = \ln (2x - 8)$ là
+* $(4; +∞)$
+- $[4; +∞)$
+- $(-∞; 4)$
+- $ℝ \setminus \{4\}$
+V (T=>[x=>x>4,x=>x>=4,x=>x<4,x=>x!==4].map(f=>[0,3.9,4,4.1,9].every(x=>f(x)===T(x))))(x=>2*x-8>0)
+E Hàm số xác định khi $2x - 8 > 0$, tức $x > 4$. Tập xác định là $(4; +∞)$. Phương án @2 sai vì tại $x = 4$ biểu thức trong lôgarit bằng $0$.
+#TH t6 MH tt
+Q Lạm phát làm giảm sức mua của tiền. Nếu tỉ lệ lạm phát trung bình là $r\%$ một năm thì số tiền $P$ ban đầu sau $n$ năm chỉ còn giá trị $A = P \cdot \left(1 - \dfrac{r}{100}\right)^n$. Với tỉ lệ lạm phát $5\%$ một năm, sức mua của $100$ triệu đồng sau $n$ năm còn lại (triệu đồng) là
+* $100 \cdot (0,95)^n$
+- $100 \cdot (1,05)^n$
+- $100 \cdot (0,05)^n$
+- $100 \cdot (0,5)^n$
+V (n=>[0.95,1.05,0.05,0.5].map(q=>ok(100*q**n,100*(1-5/100)**n)))(3)
+E Thay $P = 100$, $r = 5$ vào công thức: $A = 100 \cdot \left(1 - \dfrac{5}{100}\right)^n = 100 \cdot (0,95)^n$. Phương án @2 là công thức lãi kép, làm số tiền tăng; phương án @4 đổi sai $5\%$ thành $0,5$.
+#TH t3 TD
+Q Cho hàm số $f(x) = \log_2 (x - 1)$. Xét tính đúng sai của các khẳng định sau:
++ Tập xác định của hàm số là $(1; +∞)$. || Hàm số xác định khi $x - 1 > 0$, tức $x > 1$.
++ $f(9) = 3$. || $f(9) = \log_2 8 = 3$.
+- Hàm số nghịch biến trên tập xác định của nó. || Khi $x$ tăng trên $(1; +∞)$ thì $x - 1$ tăng, mà cơ số $2 > 1$ nên $f(x)$ tăng. Hàm số đồng biến.
+- Đồ thị của hàm số cắt trục hoành tại điểm có hoành độ bằng $1$. || $f(x) = 0$ khi $x - 1 = 1$, tức $x = 2$. Tại $x = 1$ hàm số không xác định.
+V (f=>[!isFinite(f(1))&&isFinite(f(1.01)),f(9)===3,f(3)>f(5),f(1)===0])(x=>Math.log2(x-1))
+#VD t6 MH,GQ tt
+Q Một mẻ vi khuẩn tăng trưởng theo quy luật $N(t) = N_0 e^{rt}$, trong đó $N_0$ là số lượng vi khuẩn ban đầu, $N(t)$ là số lượng vi khuẩn sau $t$ giờ và $r$ là tỉ lệ tăng trưởng mỗi giờ. Ban đầu có $500$ con và sau $1$ giờ có $800$ con. Xét tính đúng sai của các khẳng định sau:
++ $e^r = 1,6$. || $N(1) = 500e^r = 800$ nên $e^r = \dfrac{800}{500} = 1,6$.
+- $r = \dfrac{\ln 8}{\ln 5}$. || $r = \ln 1,6 = \ln \dfrac{8}{5} = \ln 8 - \ln 5$, không phải $\dfrac{\ln 8}{\ln 5}$.
++ Sau $2$ giờ, số lượng vi khuẩn là $1\,280$ con. || $N(2) = 500e^{2r} = 500 \cdot (1,6)^2 = 1\,280$ (con).
++ Thời gian để số lượng vi khuẩn tăng gấp đôi so với ban đầu là $\dfrac{\ln 2}{r}$ giờ. || $e^{rt} = 2$ khi và chỉ khi $rt = \ln 2$, tức $t = \dfrac{\ln 2}{r}$.
+V (r=>[ok(Math.exp(r),1.6),ok(r,Math.log(8)/Math.log(5)),ok(rd(500*Math.exp(2*r),6),1280),ok(Math.exp(r*Math.log(2)/r),2)])(Math.log(800/500))
+#TH t5 TD
+Q Biết phương trình $3^{x + a} = 81$ có nghiệm $x = 1$. Tìm số thực $a$.
+A 3
+V ints(a=>3**(1+a)===81)[0]
+E Thay $x = 1$: $3^{1 + a} = 81 = 3^4$, suy ra $1 + a = 4$, tức $a = 3$.
+#TH t5 TD
+Q Có bao nhiêu số nguyên dương $x$ thỏa mãn bất phương trình $\left(\dfrac{1}{2}\right)^{x - 1} ≥ \dfrac{1}{16}$?
+A 5
+V cnt(x=>x>0&&0.5**(x-1)>=1/16)
+E $\dfrac{1}{16} = \left(\dfrac{1}{2}\right)^4$ và cơ số $\dfrac{1}{2} < 1$ nên $x - 1 ≤ 4$, tức $x ≤ 5$. Các số nguyên dương thỏa mãn là $1; 2; 3; 4; 5$, có $5$ số.
+#TH t2 TD
+Q Cho hai số thực dương $a$, $b$ thỏa mãn $\log_2 a = 3$ và $\log_2 b = -1$. Tính $\log_2 \dfrac{4a^2}{b}$.
+A 9
+V Math.log2(4*64/0.5)
+E $\log_2 \dfrac{4a^2}{b} = \log_2 4 + 2\log_2 a - \log_2 b = 2 + 6 - (-1) = 9$.
+#VD t6 MH,GQ tt
+Q Độ pH của một dung dịch được xác định bởi công thức $\text{pH} = -\log [H^+]$, trong đó $[H^+]$ là nồng độ ion hydrogen (mol/lít). Nước hồ bơi có độ pH bằng $7,5$. Biết nồng độ ion hydrogen trong nước ép cà chua gấp $1\,000$ lần nồng độ ion hydrogen trong nước hồ bơi. Tính độ pH của nước ép cà chua.
+A 4,5
+V rd(-Math.log10(1000*10**-7.5),6)
+E Nồng độ ion hydrogen trong nước hồ bơi là $10^{-7,5}$, trong nước ép cà chua là $10^3 \cdot 10^{-7,5} = 10^{-4,5}$. Độ pH của nước ép cà chua là $-\log 10^{-4,5} = 4,5$.
+
+## kha CDBAADBC rút gọn biểu thức lũy thừa và lôgarit, tập xác định, so sánh cơ số qua đồ thị, phương trình chứa tham số, bài toán xác suất chữ số đầu, độ lớn động đất, lạm phát.
+#TH t1 TD
+Q Với $x$ là số thực dương, biểu thức $\dfrac{\sqrt[3]{x\sqrt{x}}}{\sqrt[3]{x}}$ bằng
+* $\sqrt[6]{x}$
+- $\sqrt{x}$
+- $\sqrt[3]{x}$
+- $x^{\frac{5}{6}}$
+V (p=>[1/6,1/2,1/3,5/6].map(k=>ok(2**k,p)))(Math.cbrt(2*Math.sqrt(2))/Math.cbrt(2))
+E $\sqrt[3]{x\sqrt{x}} = \left(x^{\frac{3}{2}}\right)^{\frac{1}{3}} = x^{\frac{1}{2}}$. Do đó biểu thức bằng $x^{\frac{1}{2} - \frac{1}{3}} = x^{\frac{1}{6}} = \sqrt[6]{x}$. Phương án @2 quên chia cho mẫu; phương án @4 cộng số mũ khi chia.
+#VD t2 TD,GQ
+Q Đặt $a = \log_2 5$, $b = \log_3 5$. Khi đó $\log_{12} 5$ tính theo $a$ và $b$ bằng
+* $\dfrac{ab}{a + 2b}$
+- $\dfrac{ab}{2a + b}$
+- $\dfrac{1}{2a + b}$
+- $2a + b$
+V ((a,b)=>[a*b/(a+2*b),a*b/(2*a+b),1/(2*a+b),2*a+b].map(v=>ok(v,Math.log(5)/Math.log(12))))(Math.log2(5),Math.log(5)/Math.log(3))
+E $\log_{12} 5 = \dfrac{1}{\log_5 12} = \dfrac{1}{2\log_5 2 + \log_5 3} = \dfrac{1}{\frac{2}{a} + \frac{1}{b}} = \dfrac{ab}{a + 2b}$. Phương án @2 quy đồng mẫu sai: $\dfrac{2}{a} + \dfrac{1}{b} = \dfrac{2b + a}{ab}$, không phải $\dfrac{2a + b}{ab}$.
+#TH t3 TD
+Q Tập xác định của hàm số $y = \sqrt{2^x - 8}$ là
+* $[3; +∞)$
+- $(3; +∞)$
+- $[4; +∞)$
+- $(-∞; 3]$
+V (T=>[x=>x>=3,x=>x>3,x=>x>=4,x=>x<=3].map(f=>[0,2.9,3,3.5,4,6].every(x=>f(x)===T(x))))(x=>2**x-8>=0)
+E Hàm số xác định khi $2^x - 8 ≥ 0$, tức $2^x ≥ 2^3$, suy ra $x ≥ 3$ (vì cơ số $2 > 1$). Phương án @2 bỏ sót trường hợp dấu bằng; phương án @3 tính nhầm $8 : 2 = 4$.
+#VD t4 GT,TD
+Q Hình bên vẽ đồ thị $(C_1)$ của hàm số $y = \log_a x$, $(C_2)$ của hàm số $y = \log_b x$ và $(C_3)$ của hàm số $y = \log_c x$. Khẳng định nào sau đây đúng?
+F {ax:[-0.8,6.4,-2.8,3.6],u:44,xt:[[1,'1']],yt:[[1,'1']],fn:[{f:'Math.log(x)/Math.log(1.7)',a:0.23,b:6},{f:'Math.log(x)/Math.log(3.5)',a:0.04,b:6,c:'#2e7d32'},{f:'Math.log(x)/Math.log(0.5)',a:0.09,b:6,c:'#c62828'}],p:{P:[0,1],Q:[4.6,1]},ds:['P Q'],tx:[[4.2,3.2,'(C₁)',{it:true}],[5.7,1.75,'(C₂)',{it:true}],[5.2,-1.95,'(C₃)',{it:true}]]}
+* $c < 1 < a < b$
+- $c < 1 < b < a$
+- $a < b < 1 < c$
+- $1 < c < a < b$
+V ((a,b,c)=>[c<1&&1<a&&a<b,c<1&&1<b&&b<a,a<b&&b<1&&1<c,1<c&&c<a&&a<b])(1.7,3.5,0.5)
+E $(C_3)$ đi xuống nên $0 < c < 1$; $(C_1)$, $(C_2)$ đi lên nên $a > 1$, $b > 1$. Đường thẳng $y = 1$ cắt $(C_1)$, $(C_2)$ lần lượt tại các điểm có hoành độ $a$, $b$; trên hình giao điểm với $(C_1)$ nằm bên trái nên $a < b$. Vậy $c < 1 < a < b$. Phương án @2 nhầm đồ thị cao hơn ứng với cơ số lớn hơn.
+#TH t5 TD
+Q Cho số thực $a$ thỏa mãn $0 < a < 1$. Tập nghiệm của bất phương trình $\log_a (2x - 1) ≥ \log_a (x + 3)$ là
+* $\left(\dfrac{1}{2}; 4\right]$
+- $(-∞; 4]$
+- $[4; +∞)$
+- $(-3; 4]$
+V (T=>[x=>x>0.5&&x<=4,x=>x<=4,x=>x>=4,x=>x>-3&&x<=4].map(f=>[-4,-1,0.5,1,3.9,5].every(x=>f(x)===T(x))))(x=>2*x-1>0&&x+3>0&&2*x-1<=x+3)
+E Điều kiện: $2x - 1 > 0$ và $x + 3 > 0$, tức $x > \dfrac{1}{2}$. Vì $0 < a < 1$ nên bất phương trình trở thành $2x - 1 ≤ x + 3$, tức $x ≤ 4$. Tập nghiệm là $\left(\dfrac{1}{2}; 4\right]$. Phương án @2 quên điều kiện; phương án @3 quên đổi chiều.
+#VD t5 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để phương trình $2^{x^2 + 2x} = m$ có hai nghiệm phân biệt là
+* $m > \dfrac{1}{2}$
+- $m > 0$
+- $m > -1$
+- $m > 1$
+V (T=>[m=>m>0.5,m=>m>0,m=>m>-1,m=>m>1].map(f=>[-2,-0.5,0.2,0.5,0.8,1,3].every(m=>f(m)===T(m))))(m=>m>0&&1+Math.log2(m)>0)
+E Với $m ≤ 0$ phương trình vô nghiệm. Với $m > 0$: $x^2 + 2x - \log_2 m = 0$ có hai nghiệm phân biệt khi $\Delta' = 1 + \log_2 m > 0$, tức $\log_2 m > -1$, hay $m > \dfrac{1}{2}$. Phương án @2 chỉ đặt điều kiện để phương trình mũ cơ bản có nghiệm; phương án @3 nhầm $\log_2 m$ với $m$.
+#VD t2 TD,GQ
+Q Cho hai số thực dương $a$, $b$ thỏa mãn $a^2 + 4b^2 = 12ab$. Khẳng định nào sau đây đúng?
+* $\ln \dfrac{a + 2b}{4} = \dfrac{1}{2}(\ln a + \ln b)$
+- $\ln (a + 2b) = \dfrac{1}{2}(\ln a + \ln b)$
+- $\ln \dfrac{a + 2b}{4} = \ln a + \ln b$
+- $\ln \dfrac{a + 2b}{16} = \dfrac{1}{2}(\ln a + \ln b)$
+V ((a,b,l)=>[ok(l((a+2*b)/4),(l(a)+l(b))/2),ok(l(a+2*b),(l(a)+l(b))/2),ok(l((a+2*b)/4),l(a)+l(b)),ok(l((a+2*b)/16),(l(a)+l(b))/2)])(2*(6+Math.sqrt(32)),2,Math.log)
+E Cộng $4ab$ vào hai vế: $(a + 2b)^2 = 16ab$, tức $\left(\dfrac{a + 2b}{4}\right)^2 = ab$. Lấy lôgarit tự nhiên hai vế: $2\ln \dfrac{a + 2b}{4} = \ln a + \ln b$. Chia hai vế cho $2$ ta được khẳng định ở phương án @1. Phương án @4 quên khai căn của $16$.
+#VD t6 MH,TD tt
+Q Nhà vật lí Frank Benford nhận thấy trong nhiều bộ số liệu thực tế, xác suất để chữ số $d$ là chữ số đầu tiên của một số được ước tính bằng công thức $P = \log \dfrac{d + 1}{d}$. Công thức tìm $d$ khi biết $P$ là
+* $d = \dfrac{1}{10^P - 1}$
+- $d = 10^P - 1$
+- $d = \dfrac{1}{10^P + 1}$
+- $d = \dfrac{1}{P^{10} - 1}$
+V (d=>(P=>[1/(10**P-1),10**P-1,1/(10**P+1),1/(P**10-1)].map(v=>ok(v,d)))(Math.log10((d+1)/d)))(4)
+E Từ $P = \log \dfrac{d + 1}{d}$ ta có $\dfrac{d + 1}{d} = 10^P$, tức $1 + \dfrac{1}{d} = 10^P$. Suy ra $\dfrac{1}{d} = 10^P - 1$ và $d = \dfrac{1}{10^P - 1}$. Phương án @2 quên lấy nghịch đảo; phương án @3 chuyển vế sai dấu.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \dfrac{4^x}{4^x + 2}$. Xét tính đúng sai của các khẳng định sau:
++ Tập xác định của hàm số là $ℝ$. || $4^x > 0$ với mọi $x$ nên mẫu $4^x + 2 > 2 > 0$, hàm số xác định với mọi $x$.
++ $0 < f(x) < 1$ với mọi số thực $x$. || $4^x > 0$ nên $f(x) > 0$; $4^x < 4^x + 2$ nên $f(x) < 1$.
++ $f(x) + f(1 - x) = 1$ với mọi số thực $x$. || $f(1 - x) = \dfrac{4 \cdot 4^{-x}}{4 \cdot 4^{-x} + 2} = \dfrac{4}{4 + 2 \cdot 4^x} = \dfrac{2}{4^x + 2}$, nên $f(x) + f(1 - x) = \dfrac{4^x + 2}{4^x + 2} = 1$.
+- Hàm số $f(x)$ nghịch biến trên $ℝ$. || $f(x) = 1 - \dfrac{2}{4^x + 2}$. Khi $x$ tăng thì $4^x$ tăng, $\dfrac{2}{4^x + 2}$ giảm nên $f(x)$ tăng. Hàm số đồng biến trên $ℝ$.
+V (f=>[[-9,0,9].every(x=>isFinite(f(x))),[-9,0,9].every(x=>f(x)>0&&f(x)<1),[-2,0.3,4].every(x=>ok(f(x)+f(1-x),1)),f(0)>f(1)])(x=>4**x/(4**x+2))
+#VD t6 MH,GQ,CC tt
+Q Độ lớn $M$ của một trận động đất theo thang Richter được xác định bởi công thức $M = \log \dfrac{A}{A_0}$, trong đó $A$ là biên độ lớn nhất ghi được của trận động đất và $A_0$ là biên độ chuẩn. Xét tính đúng sai của các khẳng định sau:
++ Trận động đất có độ lớn $6$ thì có biên độ $A = 10^6 \cdot A_0$. || $\log \dfrac{A}{A_0} = 6$ nên $\dfrac{A}{A_0} = 10^6$.
++ Biên độ của trận động đất độ lớn $8$ gấp $100$ lần biên độ của trận động đất độ lớn $6$. || Tỉ số biên độ là $\dfrac{10^8A_0}{10^6A_0} = 10^2 = 100$.
+- Khi biên độ tăng gấp đôi thì độ lớn cũng tăng gấp đôi. || $\log \dfrac{2A}{A_0} = M + \log 2 \approx M + 0,3$: độ lớn chỉ tăng thêm khoảng $0,3$.
++ Trận động đất có biên độ gấp $5$ lần biên độ của trận động đất độ lớn $6,3$ thì có độ lớn xấp xỉ $7$. || Độ lớn là $\log \left(5 \cdot 10^{6,3}\right) = 6,3 + \log 5 \approx 6,3 + 0,7 = 7$.
+V (M=>[ok(M(1e6),6),ok(rd(10**8/10**6,3),100),ok(M(2e5),2*M(1e5)),rd(M(5*10**6.3),1)===7])(a=>Math.log10(a))
+#TH t1 TD
+Q Cho số thực dương $a$ và hai số thực $x$, $y$ thỏa mãn $a^x = 2$, $a^y = 5$. Tính $a^{3x + y}$.
+A 40
+V 2**3*5
+E $a^{3x + y} = \left(a^x\right)^3 \cdot a^y = 2^3 \cdot 5 = 40$.
+#VD t5 TD,GQ
+Q Bất phương trình $\log_{0,5} \left(x^2 - 3x\right) ≥ -2$ có bao nhiêu nghiệm nguyên?
+A 2
+V cnt(x=>x*x-3*x>0&&x*x-3*x<=4)
+E Bất phương trình tương đương với $0 < x^2 - 3x ≤ (0,5)^{-2} = 4$. Từ $x^2 - 3x > 0$ ta có $x < 0$ hoặc $x > 3$. Từ $x^2 - 3x - 4 ≤ 0$ ta có $-1 ≤ x ≤ 4$. Do đó $-1 ≤ x < 0$ hoặc $3 < x ≤ 4$. Các nghiệm nguyên là $-1$ và $4$, có $2$ nghiệm.
+#VD t2 TD,GQ
+Q Cho các số thực dương $a$, $b$, $x$ đều khác $1$ và $ab^2 ≠ 1$. Biết $\log_a x = 3$ và $\log_b x = 6$. Tính $\log_{ab^2} x$.
+A 1,5
+V rd(1/(1/3+2/6),6)
+E $\log_x \left(ab^2\right) = \log_x a + 2\log_x b = \dfrac{1}{3} + 2 \cdot \dfrac{1}{6} = \dfrac{2}{3}$. Vậy $\log_{ab^2} x = \dfrac{3}{2} = 1,5$.
+#VD t6 MH,GQ tt
+Q Nếu tỉ lệ lạm phát trung bình là $r\%$ một năm thì số tiền $P$ ban đầu sau $n$ năm chỉ còn sức mua tương ứng với số tiền $A = P \cdot \left(1 - \dfrac{r}{100}\right)^n$. Biết sức mua của $100$ triệu đồng sau hai năm chỉ còn tương ứng với $81$ triệu đồng. Tìm $r$.
+A 10
+V rd(100*(1-Math.sqrt(81/100)),6)
+E Ta có $100 \cdot \left(1 - \dfrac{r}{100}\right)^2 = 81$, tức $\left(1 - \dfrac{r}{100}\right)^2 = 0,81$. Vì $1 - \dfrac{r}{100} > 0$ nên $1 - \dfrac{r}{100} = 0,9$, suy ra $r = 10$.
+
+## gioi ACDBCBDA kết hợp lũy thừa và lôgarit, tập xác định, đồ thị, bất phương trình chứa tham số, lấy lôgarit hai vế, cấp số, so sánh thể thức lãi, sức mua của tiền, tăng trưởng của vi khuẩn.
+#TH t2 TD
+Q Cho hai số thực dương $a$, $b$ với $a ≠ 1$. Biết $\log_{\sqrt{a}} \left(a\sqrt[3]{b}\right) = 4$. Giá trị của $\log_a b$ là
+* $3$
+- $9$
+- $-3$
+- $6$
+V ints(t=>ok(2*(1+t/3),4))[0]
+E $\log_{\sqrt{a}} \left(a\sqrt[3]{b}\right) = 2\left(1 + \dfrac{1}{3}\log_a b\right) = 4$, suy ra $1 + \dfrac{1}{3}\log_a b = 2$ và $\log_a b = 3$. Phương án @2 quên hệ số $2$ do đổi cơ số $\sqrt{a}$.
+#VD t1 TD,GQ
+Q Cho các số thực $x$, $y$, $z$ thỏa mãn $2^x = 3$, $3^y = 5$, $5^z = 16$. Giá trị của $xyz$ là
+* $4$
+- $16$
+- $2$
+- $24$
+V rd(Math.log2(3)*Math.log(5)/Math.log(3)*Math.log(16)/Math.log(5),6)
+E $2^{xyz} = \left(\left(2^x\right)^y\right)^z = \left(3^y\right)^z = 5^z = 16 = 2^4$, suy ra $xyz = 4$. Phương án @2 dừng lại ở giá trị của $2^{xyz}$.
+#VD t3 TD,GQ
+Q Tập xác định của hàm số $y = \log_2 \left(2 - \log_3 x\right)$ là
+* $(0; 9)$
+- $(-∞; 9)$
+- $(0; 8)$
+- $(9; +∞)$
+V (T=>[x=>x>0&&x<9,x=>x<9,x=>x>0&&x<8,x=>x>9].map(f=>[-1,0.5,5,8.5,9.5].every(x=>f(x)===T(x))))(x=>x>0&&2-Math.log(x)/Math.log(3)>0)
+E Hàm số xác định khi $x > 0$ và $2 - \log_3 x > 0$, tức $x > 0$ và $\log_3 x < 2$, hay $0 < x < 3^2 = 9$. Phương án @2 quên điều kiện $x > 0$; phương án @3 tính nhầm $3^2$ thành $2^3$.
+#VD t4 GT,TD
+Q Trong hình bên, đường thẳng $x = k$ ($k > 1$) cắt trục hoành, đồ thị hàm số $y = \log_b x$ và đồ thị hàm số $y = \log_a x$ lần lượt tại $H$, $N$, $M$. Biết $HM = 3HN$. Khẳng định nào sau đây đúng?
+F {ax:[-0.8,6,-1.8,3.8],u:46,xt:[[1,'1']],yt:[],fn:[{f:'Math.log2(x)*1.5',a:0.45,b:5.4},{f:'Math.log2(x)*0.5',a:0.09,b:5.6,c:'#2e7d32'}],p:{H:[4,0,'se'],N:[4,1,'se'],M:[4,3,'nw'],T:[4,3.6],B:[4,-0.9]},sg:['B T 0 #c62828'],tx:[[2.1,3.05,'y = log',{it:true}],[2.75,2.92,'a',{it:true,size:13}],[2.97,3.05,'x',{it:true}],[5.2,1.75,'y = log',{it:true}],[5.85,1.62,'b',{it:true,size:13}],[6.07,1.75,'x',{it:true}],[4.5,-0.95,'x = k',{it:true}]]}
+* $b = a^3$
+- $a = b^3$
+- $b = 3a$
+- $a = 3b$
+V (a=>[a**3,Math.cbrt(a),3*a,a/3].map(b=>ok(Math.log(4)/Math.log(a),3*Math.log(4)/Math.log(b))))(1.6)
+E $HM = \log_a k$, $HN = \log_b k$ nên $\log_a k = 3\log_b k$, tức $\dfrac{1}{\log_k a} = \dfrac{3}{\log_k b}$. Suy ra $\log_k b = 3\log_k a = \log_k a^3$, do đó $b = a^3$. Phương án @2 nhầm vai trò của $a$ và $b$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để bất phương trình $\log_{0,5} \left(x^2 - 2x + 3\right) ≤ m$ nghiệm đúng với mọi số thực $x$ là
+* $m ≥ -1$
+- $m ≤ -1$
+- $m ≥ 1$
+- $m ≥ 2$
+V (T=>[m=>m>=-1,m=>m<=-1,m=>m>=1,m=>m>=2].map(f=>[-3,-1.5,-1,0,1,1.5,3].every(m=>f(m)===T(m))))(m=>[...Array(401)].every((_,i)=>(x=>-Math.log2(x*x-2*x+3)<=m+1e-12)(i/50-3)))
+E Ta có $x^2 - 2x + 3 = (x - 1)^2 + 2 ≥ 2$. Vì hàm số $y = \log_{0,5} x$ nghịch biến nên $\log_{0,5} \left(x^2 - 2x + 3\right) ≤ \log_{0,5} 2 = -1$, dấu bằng xảy ra khi $x = 1$. Bất phương trình đúng với mọi $x$ khi $m$ không nhỏ hơn giá trị lớn nhất của vế trái, tức $m ≥ -1$. Phương án @3 tính nhầm $\log_{0,5} 2 = 1$.
+#VD t5 TD,GQ
+Q Phương trình $x^{\log_2 x} = 16$ có tích các nghiệm bằng
+* $1$
+- $4$
+- $16$
+- $-4$
+V (R=>ok(R[0]*R[1],1)&&R.every(x=>ok(x**Math.log2(x),16))?1:0)([4,0.25])
+E Điều kiện: $x > 0$. Lấy lôgarit cơ số $2$ hai vế: $\log_2 x \cdot \log_2 x = 4$, tức $\log_2 x = 2$ hoặc $\log_2 x = -2$. Phương trình có hai nghiệm $x = 4$ và $x = \dfrac{1}{4}$, tích bằng $1$. Phương án @2 bỏ sót nghiệm $x = \dfrac{1}{4}$; phương án @4 lấy tích hai giá trị của $\log_2 x$.
+#TH t3 TD
+Q Tất cả các giá trị thực của $m$ để hàm số $y = \log_{m^2 - 3} x$ nghịch biến trên khoảng $(0; +∞)$ là
+* $-2 < m < -\sqrt{3}$ hoặc $\sqrt{3} < m < 2$
+- $-2 < m < 2$
+- $m < -2$ hoặc $m > 2$
+- $-\sqrt{3} < m < \sqrt{3}$
+V (T=>((s)=>[m=>(m>-2&&m<-s)||(m>s&&m<2),m=>m>-2&&m<2,m=>m<-2||m>2,m=>m>-s&&m<s].map(f=>[-3,-1.9,-1,0,1.5,1.8,2.5].every(m=>f(m)===T(m))))(Math.sqrt(3)))(m=>m*m-3>0&&m*m-3<1)
+E Hàm số nghịch biến khi $0 < m^2 - 3 < 1$, tức $3 < m^2 < 4$, hay $\sqrt{3} < |m| < 2$. Phương án @2 chỉ xét $m^2 - 3 < 1$ mà quên điều kiện cơ số dương; phương án @3 là điều kiện để hàm số đồng biến.
+#VD t6 MH,TD tt
+Q Ngân hàng $X$ trả lãi kép kì hạn $12$ tháng với lãi suất $r$ một năm ($r$ viết dưới dạng số thập phân). Ngân hàng $Y$ trả lãi kép liên tục với lãi suất $s$ một năm, tức là số vốn $P$ sau $t$ năm trở thành $Pe^{st}$. Để với cùng số vốn, sau mỗi năm hai ngân hàng trả cho khách số tiền như nhau thì
+* $s = \ln (1 + r)$
+- $s = e^r - 1$
+- $s = r$
+- $s = \log (1 + r)$
+V (r=>[Math.log(1+r),Math.exp(r)-1,r,Math.log10(1+r)].map(s=>ok(Math.exp(s),1+r)))(0.07)
+E Sau một năm, ngân hàng $X$ trả $P(1 + r)$, ngân hàng $Y$ trả $Pe^s$. Hai số bằng nhau khi $e^s = 1 + r$, tức $s = \ln (1 + r)$. Phương án @2 đổi vai trò của $r$ và $s$; phương án @4 nhầm lôgarit tự nhiên với lôgarit thập phân.
+#VD t5 TD,GQ
+Q Xét bất phương trình $\left(\log_2 x - 1\right)\left(\log_2 x - 4\right) ≤ 0$. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện xác định của bất phương trình là $x > 0$. || $\log_2 x$ có nghĩa khi và chỉ khi $x > 0$.
+- $x = 1$ là một nghiệm của bất phương trình. || Với $x = 1$: $(0 - 1)(0 - 4) = 4 > 0$ nên $x = 1$ không là nghiệm.
++ Tập nghiệm của bất phương trình là $[2; 16]$. || Bất phương trình tương đương với $1 ≤ \log_2 x ≤ 4$, tức $2 ≤ x ≤ 16$ (thỏa mãn điều kiện).
+- Bất phương trình có đúng $14$ nghiệm nguyên. || Các số nguyên từ $2$ đến $16$ có $16 - 2 + 1 = 15$ số.
+V (T=>[T(0.01)===false&&isNaN(Math.log2(-1)),T(1),[...Array(400)].every((_,i)=>T((i+1)/20)===((i+1)/20>=2&&(i+1)/20<=16)),cnt(x=>x>0&&T(x))===14])(x=>(Math.log2(x)-1)*(Math.log2(x)-4)<=0)
+M xét điều kiện, tập nghiệm và đếm nghiệm bằng lập luận
+#VD t6 MH,GQ tt
+Q Anh Tuấn có $100$ triệu đồng. Giả sử tỉ lệ lạm phát không đổi là $4\%$ một năm, nghĩa là sau mỗi năm sức mua của một khoản tiền giảm $4\%$. Nếu gửi tiết kiệm, anh được hưởng lãi kép kì hạn $12$ tháng với lãi suất $6\%$ một năm. Xét tính đúng sai của các khẳng định sau:
++ Nếu cất $100$ triệu đồng ở nhà thì sau một năm, sức mua của số tiền đó chỉ còn tương ứng với $96$ triệu đồng hiện nay. || $100 \cdot (1 - 0,04) = 96$ (triệu đồng).
++ Nếu gửi tiết kiệm thì sau hai năm, số tiền anh Tuấn nhận được là $112,36$ triệu đồng. || $100 \cdot (1,06)^2 = 112,36$ (triệu đồng).
+- Sau một năm gửi tiết kiệm, sức mua của số tiền nhận được tương ứng với $102$ triệu đồng hiện nay. || Số tiền nhận được là $106$ triệu đồng, sức mua còn $106 \cdot 0,96 = 101,76$ (triệu đồng).
++ Sau $n$ năm gửi tiết kiệm, sức mua của số tiền nhận được tương ứng với $100 \cdot (1,0176)^n$ triệu đồng hiện nay. || $100 \cdot (1,06)^n \cdot (0,96)^n = 100 \cdot (1,06 \cdot 0,96)^n = 100 \cdot (1,0176)^n$.
+V [ok(100*0.96,96),ok(100*1.06**2,112.36),ok(106*0.96,102),ok(100*1.06**5*0.96**5,100*1.0176**5)]
+#VD t3 TD,GQ
+Q Tìm giá trị nhỏ nhất của hàm số $y = \left(\log_2 x\right)^2 - 4\log_2 x + 7$ trên khoảng $(0; +∞)$.
+A 3
+V Math.min(...[...Array(2001)].map((_,i)=>(t=>t*t-4*t+7)(i/100-10)))
+E Đặt $t = \log_2 x$, $t$ nhận mọi giá trị thực khi $x > 0$. Khi đó $y = t^2 - 4t + 7 = (t - 2)^2 + 3 ≥ 3$, dấu bằng xảy ra khi $t = 2$, tức $x = 4$. Vậy giá trị nhỏ nhất là $3$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để bất phương trình $\log_3 \left(x^2 + 2x + 2\right) + 1 ≥ \log_3 \left(x^2 + 2x + 6 + m\right)$ nghiệm đúng với mọi số thực $x$?
+A 3
+V cnt(m=>[...Array(801)].every((_,i)=>{const x=i/100-5,u=x*x+2*x;return u+6+m>1e-9&&3*(u+2)>=u+6+m-1e-9}))
+E Vì $x^2 + 2x + 2 = (x + 1)^2 + 1 > 0$ nên lôgarit ở vế trái luôn xác định. Cần đồng thời hai điều kiện với mọi $x$. Thứ nhất, $x^2 + 2x + 6 + m > 0$, tức $(x + 1)^2 + 5 + m > 0$, suy ra $m > -5$. Thứ hai, $3\left(x^2 + 2x + 2\right) ≥ x^2 + 2x + 6 + m$, tức $m ≤ 2x^2 + 4x = 2(x + 1)^2 - 2$ với mọi $x$, suy ra $m ≤ -2$. Vậy $-5 < m ≤ -2$ và $m ∈ \{-4; -3; -2\}$, có $3$ số nguyên.
+#VD t2 TD,GQ
+Q Cho ba số thực dương $a$, $b$, $c$ theo thứ tự lập thành một cấp số nhân. Biết $\log_2 a + \log_2 b + \log_2 c = 15$. Tìm $b$.
+A 32
+V 2**(15/3)
+E Vì $a$, $b$, $c$ theo thứ tự lập thành cấp số nhân nên $ac = b^2$. Do đó $\log_2 a + \log_2 b + \log_2 c = \log_2 (abc) = \log_2 b^3 = 3\log_2 b = 15$, suy ra $\log_2 b = 5$ và $b = 2^5 = 32$.
+#VD t6 MH,GQ tt
+Q Số lượng vi khuẩn trong một mẻ nuôi cấy tăng theo quy luật $N(t) = N_0 e^{rt}$, với $N_0$ là số lượng ban đầu, $r$ là hằng số dương và $t$ tính bằng giờ. Sau $2$ giờ người ta đếm được $300$ con, sau $5$ giờ đếm được $2\,400$ con. Tìm số lượng vi khuẩn ban đầu.
+A 75
+V (q=>rd(300/q**2,6))((2400/300)**(1/3))
+E Ta có $N_0e^{2r} = 300$ và $N_0e^{5r} = 2\,400$. Chia theo vế: $e^{3r} = 8$, suy ra $e^r = 2$. Do đó $N_0 = \dfrac{300}{e^{2r}} = \dfrac{300}{4} = 75$ (con).

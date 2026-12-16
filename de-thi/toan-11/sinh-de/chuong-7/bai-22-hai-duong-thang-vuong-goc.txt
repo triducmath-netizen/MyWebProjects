@@ -1,0 +1,349 @@
+@chapter Chương VII. Quan hệ vuông góc trong không gian
+@topic Bài 22. Hai đường thẳng vuông góc
+@file bai-22-hai-duong-thang-vuong-goc
+@slug bai22-hai-duong-thang-vuong-goc
+@hinh bai-22
+@t1 Nhận biết góc giữa hai đường thẳng | Khái niệm góc giữa hai đường thẳng trong không gian
+@t2 Tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ | Xác định và tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ
+@t3 Tính góc giữa hai đường thẳng trong hình chóp, tứ diện | Xác định và tính góc giữa hai đường thẳng trong hình chóp, tứ diện
+@t4 Nhận biết hai đường thẳng vuông góc | Khái niệm hai đường thẳng vuông góc trong không gian
+@t5 Vận dụng quan hệ vuông góc, đường trung bình | Vận dụng hai đường thẳng vuông góc để tính độ dài, diện tích
+@t6 Bài toán thực tế về góc giữa hai đường thẳng | Vận dụng góc giữa hai đường thẳng vào tình huống thực tiễn
+
+## tb CADBACDB góc giữa hai đường thẳng, hai đường thẳng vuông góc trong hình lập phương, hình hộp, tứ diện và hình chóp, bài toán cầu vượt và mái lều.
+#NB t1 TD
+Q Trong không gian, gọi $(a, b)$ là góc giữa hai đường thẳng $a$ và $b$ bất kì. Khẳng định nào sau đây đúng?
+* $0° ≤ (a, b) ≤ 90°$
+- $0° ≤ (a, b) ≤ 180°$
+- $0° < (a, b) < 90°$
+- $90° ≤ (a, b) ≤ 180°$
+N câu thuần lý thuyết
+E Góc giữa hai đường thẳng trong không gian có số đo từ $0°$ đến $90°$: bằng $0°$ khi chúng song song hoặc trùng nhau, bằng $90°$ khi chúng vuông góc. Phương án @3 bỏ sót hai trường hợp này.
+#NB t4 TD
+Q Trong không gian, cho ba đường thẳng $a$, $b$, $c$ thỏa mãn $a \perp b$ và $b$ song song với $c$. Khẳng định nào sau đây đúng?
+* $a \perp c$
+- $a$ song song với $c$
+- $a$ luôn cắt $c$
+- $a$ trùng với $c$
+N câu thuần lý thuyết
+E Vì $b$ song song với $c$ nên $(a, c) = (a, b) = 90°$, do đó $a \perp c$. Phương án @3 sai vì $a$ và $c$ có thể chéo nhau.
+#NB t2 GT,TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai đường thẳng $AB$ và $B'C'$ bằng
+F {m:['hop',3,3,3],u:46}
+* $90°$
+- $45°$
+- $60°$
+- $0°$
+V gdd([3,0,3],[0,0,3],[0,0,0],[0,3,0])
+E Vì $B'C'$ song song với $BC$ nên $(AB, B'C') = (AB, BC) = 90°$ ($ABCD$ là hình vuông). Phương án @4 là góc giữa hai đường thẳng song song.
+#TH t2 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai đường thẳng $AC$ và $A'B'$ bằng
+F {m:['hop',3,3,3],u:46,sg:['A C 0 #1565c0'],ds:[]}
+* $45°$
+- $90°$
+- $60°$
+- $30°$
+V gdd([3,0,3],[0,3,3],[3,0,0],[0,0,0])
+E $A'B'$ song song với $AB$ nên $(AC, A'B') = (AC, AB) = \widehat{BAC}$. Vì $AC$ là đường chéo của hình vuông $ABCD$ nên $\widehat{BAC} = 45°$.
+#NB t4 GT
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Đường thẳng nào sau đây vuông góc với đường thẳng $AA'$?
+F {m:['hop',2.8,2.8,2.8],u:48,sg:["A A' 0 #c62828"]}
+* $CD$
+- $BB'$
+- $AB'$
+- $A'D$
+V (A=>[[[0,3,3],[3,3,3]],[[0,0,3],[0,0,0]],[[3,0,3],[0,0,0]],[[3,0,0],[3,3,3]]].map(([P,Q])=>gdd(A,[3,0,0],P,Q)===90))([3,0,3])
+E $CD$ song song với $AB$ nên $(AA', CD) = (AA', AB) = 90°$. Đường thẳng $BB'$ song song với $AA'$; hai đường thẳng $AB'$, $A'D$ là đường chéo của các mặt bên nên tạo với $AA'$ góc $45°$.
+#TH t3 TD
+Q Cho tứ diện $ABCD$ có tam giác $BCD$ đều. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$ (hình bên). Góc giữa hai đường thẳng $MN$ và $CD$ bằng
+F {m:['tu',[1.2,1.8,3.4],[0,0,0],[3.12,1.8,0],[0,3.6,0]],u:48,p3:{M:['A','B',0.5,'w'],N:['A','C',0.5,'e']},sg:['M N 0 #1565c0']}
+* $60°$
+- $90°$
+- $45°$
+- $120°$
+V ((A,B,C,D)=>gdd(td(A,B),td(A,C),C,D))([1.2,1.8,3.4],[0,0,0],[1.8*Math.sqrt(3),1.8,0],[0,3.6,0])
+E $MN$ là đường trung bình của tam giác $ABC$ nên $MN$ song song với $BC$. Do đó $(MN, CD) = (BC, CD) = \widehat{BCD} = 60°$ (tam giác $BCD$ đều). Phương án @4 không thể là góc giữa hai đường thẳng vì lớn hơn $90°$.
+#TH t2 TD
+Q Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân tại $A$ (hình bên). Góc giữa hai đường thẳng $AB$ và $B'C'$ bằng
+F {m:['lt3',[3,0],3,3.2,[0.3,0.5]],u:46,p3:{A:'nw!',B:'w!',"A'":'nw!',"B'":'sw!'},bo:["A' C'","A' B'","A A'"],ds:["A' C'","A' B'","A A'"],an:['B A C v']}
+* $45°$
+- $90°$
+- $60°$
+- $30°$
+V gdd([0,0,3],[3,0,3],[3,0,0],[0,3,0])
+E $B'C'$ song song với $BC$ nên $(AB, B'C') = (AB, BC) = \widehat{ABC}$. Tam giác $ABC$ vuông cân tại $A$ nên $\widehat{ABC} = 45°$. Phương án @2 là góc giữa $AB$ và $AC$.
+#TH t6 MH tt
+Q Một cây cầu vượt thẳng, nằm ngang, chạy theo hướng bắc – nam. Phía dưới cầu là một con đường thẳng, nằm ngang, chạy theo hướng đông bắc – tây nam. Coi cầu và đường là hai đường thẳng trong không gian. Góc giữa hai đường thẳng đó bằng
+* $45°$
+- $135°$
+- $90°$
+- $0°$
+V agl(0,1,1,1)
+E Từ một điểm trên cầu, kẻ đường thẳng song song với con đường phía dưới; đường thẳng này cũng có hướng đông bắc – tây nam. Hướng bắc và hướng đông bắc tạo với nhau góc $45°$ nên góc giữa hai đường thẳng bằng $45°$. Phương án @2 lấy góc tù, không phải góc giữa hai đường thẳng.
+#TH t2 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['hop',3,3,3],u:48,sg:['A C 0 #1565c0',"D C' 0 #c62828"],ds:["A' C'"]}
++ Hai đường thẳng $AC$ và $A'C'$ song song với nhau. || $AA'$ và $CC'$ song song và bằng nhau nên $ACC'A'$ là hình bình hành, do đó $AC$ song song với $A'C'$.
++ $A'C' \perp BD$. || $(A'C', BD) = (AC, BD) = 90°$ vì hai đường chéo của hình vuông $ABCD$ vuông góc với nhau.
+- Góc giữa hai đường thẳng $AC$ và $DC'$ bằng $45°$. || $DC'$ song song với $AB'$ nên $(AC, DC') = (AC, AB') = \widehat{CAB'}$. Tam giác $AB'C$ có ba cạnh là đường chéo của ba hình vuông bằng nhau nên là tam giác đều, góc cần tìm bằng $60°$.
++ Góc giữa hai đường thẳng $AB'$ và $B'C$ bằng $60°$. || Tam giác $AB'C$ đều nên $\widehat{AB'C} = 60°$.
+V (()=>{const P={A:[3,0,3],B:[0,0,3],C:[0,3,3],D:[3,3,3],a:[3,0,0],b:[0,0,0],c:[0,3,0]};return [gdd(P.A,P.C,P.a,P.c)===0,gdd(P.a,P.c,P.B,P.D)===90,gdd(P.A,P.C,P.D,P.c)===45,gdd(P.A,P.b,P.b,P.C)===60]})()
+#TH t6 MH,GQ tt
+Q Khung của một mái lều có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình vuông, tất cả các thanh (cạnh bên và cạnh đáy) đều dài $3$ m (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['deu4',3.4,2.4,0],u:48,dm:['A B 3_m -0.45']}
++ Hai thanh $AB$ và $CD$ song song với nhau. || $ABCD$ là hình vuông nên $AB$ song song với $CD$.
++ Góc giữa hai thanh $SC$ và $AB$ bằng góc $SCD$. || Vì $AB$ song song với $CD$ nên $(SC, AB) = (SC, CD)$. Tam giác $SCD$ đều nên $\widehat{SCD}$ là góc nhọn, bằng góc cần tìm.
++ Góc giữa hai thanh $SC$ và $AB$ bằng $60°$. || Tam giác $SCD$ có ba cạnh bằng $3$ m nên $\widehat{SCD} = 60°$.
+- Góc giữa hai thanh $SA$ và $SC$ bằng $60°$. || $AC = 3\sqrt{2}$ m và $SA^2 + SC^2 = 9 + 9 = 18 = AC^2$ nên tam giác $SAC$ vuông tại $S$, góc giữa $SA$ và $SC$ bằng $90°$.
+V (h=>(S=>[gdd([3,0,0],[3,3,0],[0,3,0],[0,0,0])===0,gdd(S,[0,3,0],[3,0,0],[3,3,0])===gdd([0,3,0],S,[0,3,0],[0,0,0]),gdd(S,[0,3,0],[3,0,0],[3,3,0])===60,gdd(S,[3,0,0],S,[0,3,0])===60])([1.5,1.5,h]))(Math.sqrt(4.5))
+#TH t5 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB \perp CD$, $AB = 6$, $CD = 8$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AC$, $BC$, $AD$ (hình bên). Tính độ dài đoạn thẳng $NP$.
+F {m:['tu',[1.3,1.4,3.2],[0,0,0],[3,1.6,0],[0,4.2,0]],u:48,p3:{M:['A','C',0.5,'w'],N:['B','C',0.5,'sw'],P:['A','D',0.5,'ne']},sg:['M N 0 #1565c0','M P 0 #1565c0'],ds:['N P']}
+A 5
+V Math.hypot(6/2,8/2)
+E $MN$ là đường trung bình của tam giác $ABC$ nên $MN$ song song với $AB$ và $MN = 3$. $MP$ là đường trung bình của tam giác $ACD$ nên $MP$ song song với $CD$ và $MP = 4$. Vì $AB \perp CD$ nên $MN \perp MP$. Tam giác $MNP$ vuông tại $M$, do đó $NP = \sqrt{3^2 + 4^2} = 5$.
+#TH t2 TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình chữ nhật với $AB = \sqrt{3} \cdot AD$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa hai đường thẳng $A'C'$ và $AB$.
+F {m:['hop0',2,3.8,2.4],u:46,p3:{A:[0,0,0,'nw!'],B:[0,3.8,0,'e!'],C:[2.19,3.8,0,'se!'],D:[2.19,0,0,'sw!'],"A'":[0,0,2.4,'nw!'],"B'":[0,3.8,2.4,'ne!'],"C'":[2.19,3.8,2.4,'e!'],"D'":[2.19,0,2.4,'w!']},bo:['A B','A D',"A A'","A' B'","B' C'","C' D'","D' A'",'B C','C D'],sg:["A' B'","B' C'","C' D'","D' A'",'B C','C D',"A' C' 0 #1565c0"],ds:['A B','A D',"A A'"]}
+A 30
+V rd(gdd([0,0,2],[1,Math.sqrt(3),2],[0,0,0],[0,Math.sqrt(3),0]),4)
+E $A'C'$ song song với $AC$ nên $(A'C', AB) = (AC, AB) = \widehat{BAC}$. Tam giác $ABC$ vuông tại $B$ có $\tan \widehat{BAC} = \dfrac{BC}{AB} = \dfrac{1}{\sqrt{3}}$ nên $\widehat{BAC} = 30°$.
+#TH t5 TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có $AC \perp B'D'$ và $AB = 5$ (hình bên). Tính chu vi của tứ giác $ABCD$.
+F {m:['hop',2.4,3.2,2.6,[0.2,-0.7]],u:46,p3:{"B'":'w!'},sg:['A C 0 #1565c0'],ds:["B' D'"]}
+A 20
+V 4*5
+E $B'D'$ song song với $BD$ nên từ $AC \perp B'D'$ suy ra $AC \perp BD$. Hình bình hành $ABCD$ có hai đường chéo vuông góc nên là hình thoi. Vậy chu vi của $ABCD$ bằng $4 \cdot 5 = 20$.
+#VD t6 MH,GQ tt
+Q Mái của một chòi nghỉ có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình vuông cạnh $6$ m, bốn cạnh bên $SA$, $SB$, $SC$, $SD$ cùng dài $5$ m (hình bên). Gọi $\alpha$ là góc giữa hai đường thẳng $SC$ và $AB$. Tính $\cos \alpha$.
+F {m:['deu4',3.6,1.6,0],u:50,dm:['A B 6_m -0.45','S C 5_m 0.35']}
+A 0,6
+V rd(3/5,6)
+E Vì $AB$ song song với $CD$ nên $\alpha = (SC, CD) = \widehat{SCD}$ (góc ở đáy của tam giác cân $SCD$ nên là góc nhọn). Gọi $H$ là trung điểm của $CD$, tam giác $SCD$ cân tại $S$ nên $SH \perp CD$ và $CH = 3$ m. Vậy $\cos \alpha = \dfrac{CH}{SC} = \dfrac{3}{5} = 0,6$.
+
+## kha ADCBBDAC tính chất của hai đường thẳng vuông góc, góc giữa hai đường thẳng chéo nhau trong hình hộp, tứ diện, hình chóp, bài toán căng dây đèn, mái tháp và cánh cửa.
+#NB t4 TD
+Q Trong không gian, khẳng định nào sau đây sai?
+* Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau.
+- Nếu $a \perp b$ và $b$ song song với $c$ thì $a \perp c$.
+- Góc giữa hai đường thẳng song song bằng $0°$.
+- Hai đường thẳng vuông góc với nhau có thể cắt nhau hoặc chéo nhau.
+N câu thuần lý thuyết
+E Khẳng định ở phương án @1 chỉ đúng trong mặt phẳng. Trong không gian, chẳng hạn ba cạnh cùng xuất phát từ một đỉnh của hình lập phương đôi một vuông góc với nhau nhưng hai cạnh cùng vuông góc với cạnh thứ ba lại cắt nhau. Ba khẳng định còn lại đều đúng.
+#TH t2 TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thoi với $\widehat{BAD} = 60°$ (hình bên). Góc giữa hai đường thẳng $AC$ và $B'C'$ bằng
+F {m:['hop',2.6,3,2.6,[0.2,0.6]],u:48,p3:{"A'":[2.6,-1.5,0,'sw!'],"D'":[2.6,1.5,0,'se!'],A:[2.8,-0.9,2.6,'w!'],D:[2.8,2.1,2.6,'se!']},sg:['A C 0 #1565c0']}
+* $30°$
+- $60°$
+- $90°$
+- $45°$
+V (k=>rd(gdd([k,-1.5,3],[0,3,3],[0,0,0],[0,3,0]),4))(1.5*Math.sqrt(3))
+E $B'C'$ song song với $BC$ nên $(AC, B'C') = (AC, BC) = \widehat{ACB}$. Hình thoi $ABCD$ có $\widehat{BCD} = \widehat{BAD} = 60°$ và $CA$ là tia phân giác của góc $BCD$ nên $\widehat{ACB} = 30°$. Phương án @2 quên rằng đường chéo chia đôi góc của hình thoi.
+#VD t3 TD,GQ
+Q Cho tứ diện $ABCD$ có tất cả các cạnh bằng $a$. Gọi $M$ là trung điểm của $BC$ (hình bên). Côsin của góc giữa hai đường thẳng $AB$ và $DM$ bằng
+F {m:['tu',[1.1,1.9,3.1],[0,0,0],[3.29,1.9,0],[0,3.8,0]],u:48,p3:{M:['B','C',0.5,'sw'],N:['A','C',0.5,'e']},ds:['D M'],sg:['M N 0 #1565c0','D N 0 #1565c0']}
+* $\dfrac{\sqrt{3}}{6}$
+- $\dfrac{\sqrt{3}}{2}$
+- $\dfrac{1}{2}$
+- $\dfrac{\sqrt{3}}{3}$
+V ((A,B,C,D)=>[Math.sqrt(3)/6,Math.sqrt(3)/2,0.5,Math.sqrt(3)/3].map(v=>Math.abs(Math.cos(gdd(A,B,D,td(B,C))*Math.PI/180)-v)<1e-6))([1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1])
+E Gọi $N$ là trung điểm của $AC$. $MN$ là đường trung bình của tam giác $ABC$ nên $MN$ song song với $AB$ và $MN = \dfrac{a}{2}$. Do đó $(AB, DM) = (MN, DM)$. Ta có $DM = DN = \dfrac{a\sqrt{3}}{2}$. Theo định lí côsin, $\cos \widehat{DMN} = \dfrac{DM^2 + MN^2 - DN^2}{2 \cdot DM \cdot MN} = \dfrac{\frac{a^2}{4}}{2 \cdot \frac{a\sqrt{3}}{2} \cdot \frac{a}{2}} = \dfrac{\sqrt{3}}{6}$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA = SB = SC = SD = a$. Gọi $M$, $N$ lần lượt là trung điểm của $AD$, $SD$ (hình bên). Góc giữa hai đường thẳng $MN$ và $SC$ bằng
+F {m:['deu4',3.4,2.4,0],u:48,p3:{M:['A','D',0.5,'se'],N:['S','D',0.5,'e']},ds:['M N']}
+* $90°$
+- $60°$
+- $45°$
+- $30°$
+V (S=>gdd(td([1,0,0],[0,0,0]),td(S,[0,0,0]),S,[0,1,0]))([0.5,0.5,Math.sqrt(0.5)])
+E $MN$ là đường trung bình của tam giác $SAD$ nên $MN$ song song với $SA$. Do đó $(MN, SC) = (SA, SC)$. Tam giác $SAC$ có $SA^2 + SC^2 = 2a^2 = AC^2$ nên vuông tại $S$. Vậy góc cần tìm bằng $90°$. Phương án @2 nhầm tam giác $SAC$ đều.
+#VD t3 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB = CD = 2a$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $AD$ (hình bên) và $MN = a\sqrt{3}$. Góc giữa hai đường thẳng $AB$ và $CD$ bằng
+F {m:['tu',[1.3,1.5,3.2],[0,0,0],[3,1.7,0],[0,4,0]],u:48,p3:{M:['B','C',0.5,'sw'],N:['A','D',0.5,'ne']},ds:['M N']}
+* $60°$
+- $120°$
+- $30°$
+- $90°$
+V rd(Math.acos(Math.abs((1+1-3)/2))*180/Math.PI,6)
+E Gọi $P$ là trung điểm của $AC$. Khi đó $PM$ song song với $AB$, $PN$ song song với $CD$ và $PM = PN = a$. Trong tam giác $PMN$: $\cos \widehat{MPN} = \dfrac{a^2 + a^2 - 3a^2}{2a^2} = -\dfrac{1}{2}$ nên $\widehat{MPN} = 120°$. Góc giữa hai đường thẳng không vượt quá $90°$ nên $(AB, CD) = 180° - 120° = 60°$. Phương án @2 quên bước cuối này.
+#TH t4 GT,TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Đường thẳng nào sau đây vuông góc với đường thẳng $A'B$?
+F {m:['hop',3,3,3],u:46,ds:["A' B"]}
+* $C'D$
+- $A'C'$
+- $BD$
+- $BC'$
+V ((p,q)=>[[[0,3,0],[3,3,3]],[[3,0,0],[0,3,0]],[[0,0,3],[3,3,3]],[[0,0,3],[0,3,0]]].map(([X,Y])=>gdd(p,q,X,Y)===90))([3,0,0],[0,0,3])
+E $C'D$ song song với $AB'$, mà $AB'$ và $A'B$ là hai đường chéo của hình vuông $ABB'A'$ nên $AB' \perp A'B$. Vậy $C'D \perp A'B$. Tam giác $A'BC'$ đều nên $A'C'$ và $BC'$ tạo với $A'B$ góc $60°$; tam giác $A'BD$ đều nên $BD$ tạo với $A'B$ góc $60°$.
+#TH t5 TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng nhau (hình bên). Khẳng định nào sau đây luôn đúng?
+F {m:['hop',2.6,3,2.6,[0.2,-0.8]],u:46,p3:{"B'":'w!'}}
+* $AC \perp B'D'$
+- $AB \perp A'D'$
+- $AA' \perp BC$
+- $AA' \perp AC$
+V (()=>{const b=[1,0,0],d=[0.6,0.8,0],e=[0.3,0.2,Math.sqrt(0.87)],O=[0,0,0],s=(...V)=>V.reduce((t,v)=>t.map((x,i)=>x+v[i]),O),n=v=>v.map(x=>-x);return [[s(b,d),s(d,n(b))],[b,d],[e,d],[e,s(b,d)]].map(([u,v])=>gdd(O,u,O,v)===90)})()
+E Các cạnh bằng nhau nên $ABCD$ là hình thoi, suy ra $AC \perp BD$. Mà $B'D'$ song song với $BD$ nên $AC \perp B'D'$. Ba khẳng định còn lại chỉ đúng khi hình hộp có thêm điều kiện về góc, chẳng hạn $AB \perp A'D'$ chỉ khi $ABCD$ là hình vuông.
+#VD t6 MH,GQ tt
+Q Một căn phòng có dạng hình lập phương $ABCD.A'B'C'D'$ với trần nhà là $ABCD$ (hình bên). Để trang trí, người ta căng một dây đèn thẳng trên trần từ $A$ đến $C$ và một dây đèn thẳng trên bức tường $CDD'C'$ từ $D$ đến $C'$. Góc giữa hai đường thẳng chứa hai dây đèn bằng
+F {m:['hop',3,3,3],u:46,sg:['A C 0 #1565c0',"D C' 0 #c62828"]}
+* $60°$
+- $90°$
+- $45°$
+- $30°$
+V gdd([3,0,3],[0,3,3],[3,3,3],[0,3,0])
+E $DC'$ song song với $AB'$ nên góc cần tìm bằng góc giữa $AC$ và $AB'$. Tam giác $AB'C$ có ba cạnh là đường chéo của ba hình vuông bằng nhau nên là tam giác đều, do đó góc bằng $60°$. Phương án @3 do nhầm với góc giữa đường chéo và cạnh của hình vuông.
+#VD t3 TD,GQ
+Q Cho tứ diện $SABC$ có $SA$, $SB$, $SC$ đôi một vuông góc và $SA = SB = SC = a$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{S:[0,0,0,'w!'],A:[0,0,3.2,'n!'],B:[3.2,0,0,'w!'],C:[0,3.2,0,'e!'],M:[1.6,0,1.6,'w'],N:[0,1.6,1.6,'ne']},u:50,sg:['A B','A C','B C','M N 0 #1565c0'],ds:['S A','S B','S C','S M','S N'],an:['A S C v','B S C v']}
++ $AB = a\sqrt{2}$. || Tam giác $SAB$ vuông tại $S$ nên $AB = \sqrt{a^2 + a^2} = a\sqrt{2}$.
++ Tam giác $ABC$ là tam giác đều. || Tương tự $BC = CA = a\sqrt{2}$ nên $AB = BC = CA$.
+- Góc giữa hai đường thẳng $SM$ và $BC$ bằng góc $SMB$. || $MN$ song song với $BC$ nên $(SM, BC) = (SM, MN)$. Còn $\widehat{SMB} = 90°$ vì $SM$ là trung tuyến của tam giác cân $SAB$.
++ Góc giữa hai đường thẳng $SM$ và $BC$ bằng $60°$. || $SM = \dfrac{AB}{2} = \dfrac{a\sqrt{2}}{2}$, $SN = \dfrac{AC}{2} = \dfrac{a\sqrt{2}}{2}$, $MN = \dfrac{BC}{2} = \dfrac{a\sqrt{2}}{2}$. Tam giác $SMN$ đều nên $(SM, MN) = 60°$.
+V ((S,A,B,C)=>[ok(kcd(A,B),Math.SQRT2),ok(kcd(A,B),kcd(B,C))&&ok(kcd(A,C),kcd(B,C)),gdd(S,td(A,B),B,C)===gdd(td(A,B),S,td(A,B),B),gdd(S,td(A,B),B,C)===60])([0,0,0],[0,0,1],[1,0,0],[0,1,0])
+#VD t6 MH,GQ tt
+Q Phần mái của một tháp nước có dạng hình chóp $S.ABCD$ với đáy $ABCD$ là hình vuông cạnh $6$ m, các cạnh bên cùng dài $5$ m. Người ta lắp thêm một thanh thép nối trung điểm $M$ của $SA$ với trung điểm $N$ của $SB$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['deu4',3.8,1.6,0],u:52,p3:{M:['S','A',0.5,'nw'],N:['S','B',0.5,'ne']},sg:['M N 0 #1565c0'],dm:['A B 6_m -0.45']}
++ Góc giữa hai đường thẳng $SA$ và $CD$ bằng góc $SAB$. || $CD$ song song với $AB$ nên $(SA, CD) = (SA, AB)$, và $\widehat{SAB}$ là góc ở đáy của tam giác cân nên là góc nhọn.
+- Côsin của góc giữa hai đường thẳng $SA$ và $CD$ bằng $0,8$. || Gọi $H$ là trung điểm của $AB$ thì $SH \perp AB$, $AH = 3$ m. Do đó $\cos \widehat{SAB} = \dfrac{3}{5} = 0,6$.
++ Thanh $MN$ vuông góc với cạnh $BC$. || $MN$ song song với $AB$ (đường trung bình của tam giác $SAB$) mà $AB \perp BC$ nên $MN \perp BC$.
+- Hai đường thẳng $SA$ và $SC$ vuông góc với nhau. || $AC^2 = 6^2 + 6^2 = 72$, còn $SA^2 + SC^2 = 25 + 25 = 50 ≠ 72$ nên tam giác $SAC$ không vuông tại $S$.
+V (S=>[gdd(S,[6,0,0],[0,6,0],[0,0,0])===gdd([6,0,0],S,[6,0,0],[6,6,0]),Math.abs(Math.cos(gdd(S,[6,0,0],[0,6,0],[0,0,0])*Math.PI/180)-0.8)<1e-6,gdd(td(S,[6,0,0]),td(S,[6,6,0]),[6,6,0],[0,6,0])===90,gdd(S,[6,0,0],S,[0,6,0])===90])([3,3,Math.sqrt(7)])
+#VD t2 TD,GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các mặt là hình chữ nhật với $AB = 4$, $AD = 3$, $AA' = 3$ (hình bên). Gọi $\alpha$ là góc giữa hai đường thẳng $AC$ và $A'B$. Tính $\cos \alpha$.
+F {p3:{D:[2.6,0,2.6,'w!'],A:[0,0,2.6,'nw!'],B:[0,3.8,2.6,'ne!'],C:[2.6,3.8,2.6,'e!'],"D'":[2.6,0,0,'sw!'],"A'":[0,0,0,'nw!'],"B'":[0,3.8,0,'e!'],"C'":[2.6,3.8,0,'se!']},u:46,sg:['A B','B C','C D','D A',"D D'","B B'","C C'","D' C'","C' B'",'A C 0 #1565c0',"D' C 0 #c62828"],ds:["A' B'","A' D'","A A'","A' B"]}
+A 0,64
+V rd(Math.cos(gdd([0,0,3],[3,4,3],[0,0,0],[0,4,3])*Math.PI/180),6)
+E $A'B$ song song với $D'C$ nên $\alpha = (AC, CD')$. Ta có $AC = \sqrt{4^2 + 3^2} = 5$, $CD' = \sqrt{4^2 + 3^2} = 5$, $AD' = \sqrt{3^2 + 3^2} = 3\sqrt{2}$. Theo định lí côsin, $\cos \widehat{ACD'} = \dfrac{25 + 25 - 18}{2 \cdot 5 \cdot 5} = 0,64 > 0$. Vậy $\cos \alpha = 0,64$.
+#TH t3 TD
+Q Cho tứ diện $ABCD$ có $AC = BD = 10$ và góc giữa hai đường thẳng $AC$ và $BD$ bằng $60°$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $BC$, $CD$ (hình bên). Biết tam giác $MNP$ có ba góc nhọn, tính độ dài $MP$.
+F {m:['tu',[1.3,1.5,3.2],[0,0,0],[3,1.7,0],[0,4,0]],u:48,p3:{M:['A','B',0.5,'w'],N:['B','C',0.5,'sw'],P:['C','D',0.5,'se']},sg:['M N 0 #1565c0'],ds:['N P','M P']}
+A 5
+V rd(Math.sqrt(25+25-2*25*Math.cos(Math.PI/3)),6)
+E $MN$ là đường trung bình của tam giác $ABC$: $MN$ song song với $AC$, $MN = 5$. $NP$ là đường trung bình của tam giác $BCD$: $NP$ song song với $BD$, $NP = 5$. Do đó $(MN, NP) = (AC, BD) = 60°$ nên $\widehat{MNP} = 60°$ hoặc $120°$. Vì tam giác $MNP$ nhọn nên $\widehat{MNP} = 60°$. Tam giác $MNP$ cân có một góc $60°$ nên đều, suy ra $MP = 5$.
+#VD t5 TD,GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$ có $AC \perp B'D'$, $AC = 10$ và $B'D' = 24$ (hình bên). Tính độ dài cạnh $AB$.
+F {m:['hop',2.4,3.4,2.6,[0.2,0.5]],u:46,p3:{D:'se!'},sg:['A C 0 #1565c0'],ds:["B' D'"]}
+A 13
+V Math.hypot(10/2,24/2)
+E $BB'D'D$ là hình bình hành nên $BD$ song song với $B'D'$ và $BD = B'D' = 24$. Từ $AC \perp B'D'$ suy ra $AC \perp BD$, do đó $ABCD$ là hình thoi. Gọi $O$ là giao điểm của $AC$ và $BD$, tam giác $OAB$ vuông tại $O$ có $OA = 5$, $OB = 12$ nên $AB = \sqrt{5^2 + 12^2} = 13$.
+#VD t6 MH,TD tt
+Q Một cánh cửa hình chữ nhật quay quanh bản lề thẳng đứng $AB$. Khung cửa là hình chữ nhật $ABCD$ cố định. Từ vị trí đóng (trùng với khung cửa), người ta mở cánh cửa một góc $130°$ đến vị trí $ABMN$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa mép dưới $BM$ của cánh cửa và mép trên $AD$ của khung cửa.
+F {p3:{B:[0,0,0,'se!'],A:[0,0,3.6,'n!'],C:[0,2,0,'se!'],D:[0,2,3.6,'ne!'],M:[1.53,-1.29,0,'s!'],N:[1.53,-1.29,3.6,'nw!']},kx:0.35,ky:0.5,u:50,sg:['A B','B C','C D','D A','B M 0 #1565c0','M N 0 #1565c0','N A 0 #1565c0']}
+A 50
+V 180-130
+E Khung cửa $ABCD$ là hình chữ nhật nên $AD$ song song với $BC$. Do đó góc giữa $BM$ và $AD$ bằng góc giữa $BM$ và $BC$. Khi mở cửa một góc $130°$ thì $\widehat{CBM} = 130°$, nên góc giữa hai đường thẳng $BM$ và $BC$ bằng $180° - 130° = 50°$.
+
+## gioi BCDAACBD đếm các đường thẳng vuông góc, góc giữa hai đường thẳng chéo nhau trong tứ diện, hình hộp xiên, lăng trụ, thiết diện song song với hai cạnh đối, bài toán mái nhà, căn phòng và cửa hai cánh.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Có bao nhiêu đường thẳng chứa cạnh của hình lập phương và vuông góc với đường thẳng $AA'$?
+F {m:['hop',3,3,3],u:44,sg:["A A' 0 #c62828"]}
+* $8$
+- $4$
+- $2$
+- $11$
+V (P=>{let n=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(ok(kcd(P[i],P[j]),1)&&gdd(P[i],P[j],[0,0,0],[0,0,1])===90)n++;return n})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))
+E Hình lập phương có $12$ cạnh. Bốn cạnh $AA'$, $BB'$, $CC'$, $DD'$ song song hoặc trùng với $AA'$. Tám cạnh còn lại thuộc hai đáy, mỗi cạnh song song với $AB$ hoặc $AD$ nên vuông góc với $AA'$. Vậy có $8$ đường thẳng. Phương án @2 chỉ đếm các cạnh cắt $AA'$; phương án @4 đếm cả các cạnh song song với $AA'$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA = SB = SC = AB = AC = a$ và $BC = a\sqrt{2}$ (hình bên). Góc giữa hai đường thẳng $AB$ và $SC$ bằng
+F {p3:{A:[0,0,0,'nw!'],B:[3,0,0,'w!'],C:[0,3,0,'e!'],S:[1.5,1.5,2.12,'n!'],M:[0.75,0.75,1.06,'e'],N:[1.5,1.5,0,'s'],P:[0,1.5,0,'n']},kx:0.6,ky:0.28,u:54,sg:['S B','S C','B C'],ds:['S A','A B','A C']}
+* $60°$
+- $45°$
+- $90°$
+- $30°$
+V ((A,B,C,S)=>gdd(A,B,S,C))([0,0,0],[1,0,0],[0,1,0],[0.5,0.5,Math.SQRT1_2])
+E Gọi $M$, $N$, $P$ lần lượt là trung điểm của $SA$, $BC$, $AC$. Ta có $NP$ song song với $AB$, $NP = \dfrac{a}{2}$; $MP$ song song với $SC$, $MP = \dfrac{a}{2}$. Tam giác $ABC$ có $AB^2 + AC^2 = BC^2$ nên vuông tại $A$, $AN = \dfrac{BC}{2} = \dfrac{a\sqrt{2}}{2}$. Tương tự $SN = \dfrac{a\sqrt{2}}{2}$. Vì $AN^2 + SN^2 = a^2 = SA^2$ nên tam giác $SNA$ vuông tại $N$, $MN = \dfrac{SA}{2} = \dfrac{a}{2}$. Tam giác $MNP$ đều nên $(AB, SC) = (NP, MP) = 60°$.
+#VD t2 TD,GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng $a$ và $\widehat{BAD} = \widehat{BAA'} = \widehat{DAA'} = 60°$ (hình bên). Côsin của góc giữa hai đường thẳng $AB'$ và $BC'$ bằng
+F {p3:{A:[0,0,0,'w!'],B:[2.77,1.6,0,'s!'],D:[0,3.2,0,'nw!'],C:[2.77,4.8,0,'e!'],"A'":[0.92,1.6,2.61,'w!'],"B'":[3.69,3.2,2.61,'se!'],"D'":[0.92,4.8,2.61,'n!'],"C'":[3.69,6.4,2.61,'e!']},kx:0.5,ky:0.45,u:46,sg:["A' B'","B' C'","C' D'","D' A'","A A'","B B'","C C'",'A B','B C',"B C' 0 #1565c0","A B' 0 #1565c0"],ds:['A D','D C',"D D'","D C'",'B D']}
+* $\dfrac{5}{6}$
+- $\dfrac{1}{6}$
+- $\dfrac{2}{3}$
+- $\dfrac{1}{2}$
+V (()=>{const b=[Math.sqrt(3)/2,0.5,0],d=[0,1,0],e=[Math.sqrt(3)/6,0.5,Math.sqrt(2/3)],s=(u,v)=>u.map((x,i)=>x+v[i]),c=Math.cos(gdd([0,0,0],s(b,e),[0,0,0],s(d,e))*Math.PI/180);return [5/6,1/6,2/3,1/2].map(v=>Math.abs(v-c)<1e-6)})()
+E $AB'$ song song với $DC'$ nên $(AB', BC') = (DC', BC')$. Tam giác $ABD$ đều nên $BD = a$. Hình thoi $DCC'D'$ có $\widehat{D'DC} = \widehat{A'AB} = 60°$ nên $DC' = a\sqrt{3}$; tương tự $BC' = a\sqrt{3}$. Theo định lí côsin, $\cos \widehat{BC'D} = \dfrac{3a^2 + 3a^2 - a^2}{2 \cdot 3a^2} = \dfrac{5}{6}$.
+#VD t5 TD,GQ
+Q Cho tứ diện $ABCD$. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của $AC$, $BC$, $BD$, $AD$ (hình bên). Điều kiện cần và đủ để tứ giác $MNPQ$ là hình chữ nhật là
+F {m:['tu',[1.3,1.5,3.2],[0,0,0],[3,1.7,0],[0,4,0]],u:48,p3:{M:['A','C',0.5,'w'],N:['B','C',0.5,'sw'],P:['B','D',0.5,'n'],Q:['A','D',0.5,'ne']},sg:['M N 0 #1565c0','M Q 0 #1565c0'],ds:['N P','P Q']}
+* $AB \perp CD$
+- $AB = CD$
+- $AC \perp BD$
+- $AD \perp BC$
+V (()=>{const T=(A,B,C,D)=>{const M=td(A,C),N=td(B,C),Q=td(A,D);return gdd(M,N,M,Q)===90},K=[[[0,0,2],[0,0,0],[1,3,1],[4,1,1]],[[0,0,2],[0,0,0],[1,3,1],[1,3,3]],[[0,0,0],[1,2,3],[2,0,0],[1,5,-1]],[[0,0,0],[1,1,0],[1,3,0],[5,0,1]]],h=[([A,B,C,D])=>gdd(A,B,C,D)===90,([A,B,C,D])=>ok(kcd(A,B),kcd(C,D)),([A,B,C,D])=>gdd(A,C,B,D)===90,([A,B,C,D])=>gdd(A,D,B,C)===90];return h.map(f=>K.every(k=>f(k)===T(...k)))})()
+E $MN$ và $PQ$ cùng song song với $AB$ và bằng $\dfrac{AB}{2}$ nên $MNPQ$ là hình bình hành; $MQ$ song song với $CD$. Hình bình hành $MNPQ$ là hình chữ nhật khi và chỉ khi $MN \perp MQ$, tức $AB \perp CD$. Phương án @2 là điều kiện để $MNPQ$ là hình thoi.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có tất cả các cạnh bằng $a$, đáy $ABCD$ là hình vuông tâm $O$. Gọi $M$ là trung điểm của $SC$ (hình bên). Côsin của góc giữa hai đường thẳng $BM$ và $SA$ bằng
+F {m:['deu4',3.4,2.4,1],bo:['S O'],u:50,p3:{M:['S','C',0.5,'ne']},sg:['B M 0 #1565c0'],ds:['O M']}
+* $\dfrac{\sqrt{3}}{3}$
+- $\dfrac{\sqrt{6}}{3}$
+- $\dfrac{\sqrt{2}}{2}$
+- $\dfrac{1}{2}$
+V (S=>(c=>[Math.sqrt(3)/3,Math.sqrt(6)/3,Math.SQRT1_2,0.5].map(v=>Math.abs(v-c)<1e-6))(Math.cos(gdd([1,1,0],td(S,[0,1,0]),S,[1,0,0])*Math.PI/180)))([0.5,0.5,Math.SQRT1_2])
+E $OM$ là đường trung bình của tam giác $SAC$ nên $OM$ song song với $SA$ và $OM = \dfrac{a}{2}$. Do đó $(BM, SA) = (BM, OM)$. Ta có $BM = \dfrac{a\sqrt{3}}{2}$ (trung tuyến của tam giác đều $SBC$), $BO = \dfrac{a\sqrt{2}}{2}$. Vì $OM^2 + BO^2 = \dfrac{a^2}{4} + \dfrac{a^2}{2} = \dfrac{3a^2}{4} = BM^2$ nên tam giác $OMB$ vuông tại $O$. Vậy $\cos \widehat{OMB} = \dfrac{OM}{BM} = \dfrac{\sqrt{3}}{3}$. Phương án @2 là giá trị của sin góc đó.
+#VD t2 TD,GQ
+Q Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$, các mặt bên là hình vuông. Gọi $E$, $F$, $H$ lần lượt là trung điểm của $AB$, $BB'$, $B'C'$ (hình bên). Côsin của góc giữa hai đường thẳng $AB'$ và $BC'$ bằng
+F {m:['lt3',[2.77,1.6],3.2,3.2],u:48,kx:0.2,ky:0.4,p3:{B:'n!',E:['A','B',0.5,'ne'],F:['B',"B'",0.5,'ne'],H:["B'","C'",0.5,'s']},sg:['E F 0 #1565c0','F H 0 #1565c0',"A B'","B C'"],ds:[]}
+* $\dfrac{1}{4}$
+- $\dfrac{3}{4}$
+- $\dfrac{1}{2}$
+- $\dfrac{\sqrt{2}}{4}$
+V (k=>(c=>[1/4,3/4,1/2,Math.SQRT2/4].map(v=>Math.abs(v-c)<1e-6))(Math.cos(gdd([0,0,1],[k,0.5,0],[k,0.5,1],[0,1,0])*Math.PI/180)))(Math.sqrt(3)/2)
+E $EF$ song song với $AB'$, $FH$ song song với $BC'$ và $EF = FH = \dfrac{a\sqrt{2}}{2}$. Gọi $K$ là trung điểm của $BC$ thì $EK$ song song với $AC$, $EK = \dfrac{a}{2}$; $HK$ song song với $AA'$, $HK = a$. Vì $AA' \perp AC$ nên $HK \perp EK$, suy ra $EH^2 = a^2 + \dfrac{a^2}{4} = \dfrac{5a^2}{4}$. Theo định lí côsin, $\cos \widehat{EFH} = \dfrac{\frac{a^2}{2} + \frac{a^2}{2} - \frac{5a^2}{4}}{2 \cdot \frac{a^2}{2}} = -\dfrac{1}{4}$. Vậy côsin của góc giữa hai đường thẳng bằng $\dfrac{1}{4}$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Trong các đường thẳng chứa đường chéo của các mặt của hình lập phương, có bao nhiêu đường thẳng vuông góc với đường thẳng $A'B$?
+F {m:['hop',3,3,3],u:44,ds:["A' B"]}
+* $2$
+- $1$
+- $4$
+- $6$
+V (P=>{let n=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(ok(kcd(P[i],P[j]),Math.SQRT2)&&gdd(P[i],P[j],[0,0,0],[1,0,1])===90)n++;return n})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))
+E Trong mặt $ABB'A'$ có $AB' \perp A'B$. Trong mặt đối diện $CDD'C'$, $C'D$ song song với $AB'$ nên $C'D \perp A'B$, còn $CD'$ song song với $A'B$. Mỗi đường chéo của bốn mặt còn lại cùng với $A'B$ (hoặc đường thẳng song song với $A'B$) tạo thành hai cạnh của một tam giác đều nên tạo với $A'B$ góc $60°$. Vậy có $2$ đường thẳng. Phương án @2 bỏ sót $C'D$.
+#VD t6 MH,GQ tt
+Q Một kiến trúc sư thiết kế mái nhà kính dạng hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $x$ (mét), bốn cạnh bên cùng dài $y$ (mét) (hình bên). Người đó muốn góc giữa thanh $SC$ và thanh $AB$ bằng $60°$. Hệ thức nào sau đây phải được thỏa mãn?
+F {m:['deu4',3.4,2.2,0],u:48,dm:['A B x -0.4','S C y 0.35']}
+* $y = x$
+- $y = 2x$
+- $x = 2y$
+- $y = x\sqrt{2}$
+V [1,2,0.5,Math.SQRT2].map(y=>ok(0.5/y,0.5))
+E $AB$ song song với $CD$ nên góc giữa $SC$ và $AB$ bằng $\widehat{SCD}$. Tam giác $SCD$ cân tại $S$ ($SC = SD = y$) có góc ở đáy bằng $60°$ nên là tam giác đều. Vậy $y = x$. Phương án @2 do viết nhầm $\cos 60° = \dfrac{CD}{SC}$ thay vì $\dfrac{CD : 2}{SC}$.
+#VD t3 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB = CD = 2a$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $AD$, $AC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['tu',[1.3,1.5,3.2],[0,0,0],[3,1.7,0],[0,4,0]],u:48,p3:{M:['B','C',0.5,'sw'],N:['A','D',0.5,'ne'],P:['A','C',0.5,'w']},sg:['P M 0 #1565c0','P N 0 #1565c0'],ds:['M N']}
+- $PM = 2a$. || $PM$ là đường trung bình của tam giác $ABC$ nên $PM = \dfrac{AB}{2} = a$.
++ Góc giữa hai đường thẳng $AB$ và $CD$ bằng góc giữa hai đường thẳng $PM$ và $PN$. || $PM$ song song với $AB$, $PN$ song song với $CD$.
++ Nếu $MN = a\sqrt{2}$ thì $AB \perp CD$. || $PM = PN = a$ nên $PM^2 + PN^2 = 2a^2 = MN^2$. Tam giác $PMN$ vuông tại $P$, do đó $AB \perp CD$.
+- Nếu $MN = a$ thì góc giữa hai đường thẳng $AB$ và $CD$ bằng $120°$. || Khi đó tam giác $PMN$ đều, $\widehat{MPN} = 60°$ nên góc giữa $AB$ và $CD$ bằng $60°$. Góc giữa hai đường thẳng không thể bằng $120°$.
+V (g=>[1===2,true,ok(g(Math.SQRT2),90),ok(rd(g(1),6),120)])(mn=>rd(Math.acos(Math.abs((1+1-mn*mn)/2))*180/Math.PI,6))
+#VD t6 MH,GQ tt
+Q Một phòng học có dạng hình hộp $ABCD.A'B'C'D'$ với tất cả các mặt là hình chữ nhật, trần nhà $ABCD$ có $AB = 8$ m, $AD = 6$ m, sàn nhà là $A'B'C'D'$ (hình bên). Người ta căng trên trần một sợi dây thẳng từ $A$ đến $C$. Xét tính đúng sai của các khẳng định sau:
+F {p3:{D:[2.6,0,2.2,'w!'],A:[0,0,2.2,'nw!'],B:[0,4.2,2.2,'ne!'],C:[2.6,4.2,2.2,'e!'],"D'":[2.6,0,0,'sw!'],"A'":[0,0,0,'nw!'],"B'":[0,4.2,0,'e!'],"C'":[2.6,4.2,0,'se!']},u:46,sg:['A B','B C','C D','D A',"D D'","B B'","C C'","D' C'","C' B'",'A C 0 #1565c0'],ds:["A' B'","A' D'","A A'","B' D'"]}
++ Sợi dây dài $10$ m. || $AC = \sqrt{8^2 + 6^2} = 10$ (m).
++ Côsin của góc giữa sợi dây và mép tường $A'B'$ bằng $0,8$. || $A'B'$ song song với $AB$ nên góc cần tìm bằng $\widehat{BAC}$ và $\cos \widehat{BAC} = \dfrac{AB}{AC} = \dfrac{8}{10} = 0,8$.
+- Sợi dây vuông góc với đường chéo $B'D'$ của sàn nhà. || $B'D'$ song song với $BD$. Vì $AB ≠ AD$ nên hình chữ nhật $ABCD$ không là hình vuông, hai đường chéo $AC$ và $BD$ không vuông góc.
++ Côsin của góc giữa sợi dây và đường chéo $B'D'$ của sàn nhà bằng $0,28$. || Gọi $O$ là giao điểm của $AC$ và $BD$: $OA = OD = 5$ m, $AD = 6$ m. Khi đó $\cos \widehat{AOD} = \dfrac{25 + 25 - 36}{2 \cdot 25} = 0,28$.
+V (c=>[Math.hypot(8,6)===10,ok(c(gdd([0,0,3],[6,8,3],[0,0,0],[0,8,0])),0.8),gdd([0,0,3],[6,8,3],[0,8,0],[6,0,0])===90,ok(c(gdd([0,0,3],[6,8,3],[0,8,0],[6,0,0])),0.28)])(x=>rd(Math.cos(x*Math.PI/180),6))
+#VD t2 TD,GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$ có đáy là hình vuông và tất cả các mặt bên là hình chữ nhật. Gọi $O$ là giao điểm của $AC$ và $BD$, $I$ là trung điểm của $CC'$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa hai đường thẳng $AC'$ và $BD$.
+F {m:['hop',2.6,2.6,3.4],u:46,p3:{O:['A','C',0.5,'n'],I:['C',"C'",0.5,'e']},sg:['A C','B D'],ds:["A C'"]}
+A 90
+V gdd([1,0,1.7],[0,1,0],[0,0,1.7],[1,1,1.7])
+E $OI$ là đường trung bình của tam giác $ACC'$ nên $OI$ song song với $AC'$, do đó $(AC', BD) = (OI, BD)$. Hai tam giác vuông $BCI$ và $DCI$ có $BC = DC$, cạnh $CI$ chung nên $IB = ID$. Tam giác $IBD$ cân tại $I$ có trung tuyến $IO$ nên $IO \perp BD$. Vậy góc cần tìm bằng $90°$.
+#VDC t5 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB \perp CD$, $AB = 8$, $CD = 6$. Điểm $M$ di chuyển trên cạnh $AC$ ($M$ khác $A$ và $C$). Mặt phẳng đi qua $M$, song song với $AB$ và $CD$ cắt tứ diện theo một tứ giác (hình bên). Tính diện tích lớn nhất của tứ giác đó.
+F {m:['tu',[1.3,1.5,3.2],[0,0,0],[3,1.7,0],[0,4,0]],u:48,p3:{M:['A','C',0.4,'w'],N:['B','C',0.4,'sw'],P:['B','D',0.4,'n'],Q:['A','D',0.4,'ne']},sg:['M N 0 #1565c0','M Q 0 #1565c0'],ds:['N P','P Q']}
+A 12
+V Math.max(...[...Array(1001)].map((_,i)=>8*(1-i/1000)*6*i/1000))
+E Gọi $N$, $P$, $Q$ lần lượt là giao điểm của mặt phẳng với $BC$, $BD$, $AD$. Vì mặt phẳng song song với $AB$ nên $MN$ và $PQ$ song song với $AB$; vì song song với $CD$ nên $MQ$ và $NP$ song song với $CD$. Do đó $MNPQ$ là hình bình hành, và $AB \perp CD$ nên $MNPQ$ là hình chữ nhật. Đặt $\dfrac{AM}{AC} = x$ ($0 < x < 1$). Theo định lí Thalès, $MQ = 6x$ và $MN = 8(1 - x)$. Diện tích $S = 48x(1 - x) ≤ 48 \cdot \dfrac{1}{4} = 12$, dấu bằng xảy ra khi $x = \dfrac{1}{2}$, tức $M$ là trung điểm của $AC$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $4$ và các cạnh bên bằng nhau (hình bên). Gọi $\alpha$ là góc giữa hai đường thẳng $SA$ và $CD$. Biết $\cos \alpha = 0,4$. Tính độ dài cạnh $SA$.
+F {m:['deu4',3.2,3,0],u:46,dm:['A B 4 -0.4']}
+A 5
+V rd(2/0.4,6)
+E $CD$ song song với $AB$ nên $\alpha = \widehat{SAB}$. Gọi $H$ là trung điểm của $AB$, tam giác $SAB$ cân tại $S$ nên $SH \perp AB$ và $AH = 2$. Ta có $\cos \alpha = \dfrac{AH}{SA}$, suy ra $SA = \dfrac{2}{0,4} = 5$.
+#VD t6 MH,TD tt
+Q Một cửa ra vào có hai cánh quay quanh hai bản lề thẳng đứng ở hai bên khung cửa. Hình bên là hình nhìn từ trên xuống: $AB$ là mép dưới của khung cửa, hai cánh cửa mở về cùng một phía, cánh bên trái mở một góc $35°$ và cánh bên phải mở một góc $75°$ so với vị trí đóng. Tính số đo (đơn vị: độ) của góc giữa hai đường thẳng chứa mép trên của cánh trái và mép dưới của cánh phải.
+F {p:{A:[0,0,'sw'],B:[6,0,'se'],M:[2.46,1.72,'n!'],N:[5.22,2.9,'n!']},u:48,sg:['A B','A M 0 #1565c0','B N 0 #1565c0'],an:['B A M 35° 0.9','A B N 75° 0.6']}
+A 70
+V 180-35-75
+E Mép trên và mép dưới của mỗi cánh cửa song song với nhau, nên góc cần tìm bằng góc giữa hai mép dưới $AM$ và $BN$, cùng nằm trên mặt sàn. Gọi $K$ là giao điểm của hai đường thẳng $AM$ và $BN$. Tam giác $KAB$ có $\widehat{KAB} = 35°$, $\widehat{KBA} = 75°$ nên $\widehat{AKB} = 180° - 35° - 75° = 70°$. Vậy góc cần tìm bằng $70°$.

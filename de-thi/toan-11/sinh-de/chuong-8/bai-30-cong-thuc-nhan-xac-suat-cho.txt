@@ -1,0 +1,322 @@
+@chapter Chương VIII. Các quy tắc tính xác suất
+@topic Bài 30. Công thức nhân xác suất cho hai biến cố độc lập
+@file bai-30-cong-thuc-nhan-xac-suat-cho
+@slug bai30-cong-thuc-nhan-xac-suat-cho
+@hinh bai-30
+@t1 Tính xác suất của biến cố giao của hai biến cố độc lập | Công thức nhân xác suất cho hai biến cố độc lập
+@t2 Dùng sơ đồ hình cây để tính xác suất | Sơ đồ hình cây
+@t3 Dùng công thức nhân để xét tính độc lập của hai biến cố | Điều kiện để hai biến cố không độc lập
+@t4 Tính xác suất có đúng một hoặc có ít nhất một biến cố xảy ra | Kết hợp công thức cộng, công thức nhân và biến cố đối
+@t5 Tìm xác suất chưa biết của một biến cố | Vận dụng công thức nhân để tìm xác suất chưa biết
+@t6 Bài toán thực tế về công thức nhân xác suất | Vận dụng công thức nhân xác suất vào thực tiễn
+
+## tb BADCDBCA công thức nhân xác suất, đọc sơ đồ hình cây, nhận biết hai biến cố không độc lập, bài toán chuyến xe buýt, hạt giống nảy mầm và động cơ của tàu.
+#NB t1 TD
+Q Nếu hai biến cố $A$ và $B$ độc lập với nhau thì
+* $P(AB) = P(A) \cdot P(B)$
+- $P(AB) = P(A) + P(B)$
+- $P(A \cup B) = P(A) \cdot P(B)$
+- $P(AB) = 0$
+N câu thuần lý thuyết
+E Công thức nhân xác suất cho hai biến cố độc lập: $P(AB) = P(A) \cdot P(B)$. Phương án @4 đúng với hai biến cố xung khắc.
+#NB t1 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,4$ và $P(B) = 0,5$. Giá trị của $P(AB)$ bằng
+* $0,2$
+- $0,9$
+- $0,1$
+- $0,7$
+V 0.4*0.5
+N chỉ áp dụng công thức, không cần hình
+E $A$ và $B$ độc lập nên $P(AB) = P(A) \cdot P(B) = 0,4 \cdot 0,5 = 0,2$.
+#TH t3 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,5$, $P(B) = 0,4$ và $P(AB) = 0,3$. Khẳng định nào sau đây đúng?
+* $A$ và $B$ không độc lập
+- $A$ và $B$ độc lập
+- $A$ và $B$ xung khắc
+- $P(A \cup B) = 0,9$
+N câu thuần lý thuyết
+V [!ok(0.5*0.4,0.3),ok(0.5*0.4,0.3),ok(0.3,0),ok(0.5+0.4-0.3,0.9)]
+E $P(A) \cdot P(B) = 0,5 \cdot 0,4 = 0,2 \ne 0,3 = P(AB)$ nên $A$ và $B$ không độc lập. Vì $P(AB) \ne 0$ nên $A$ và $B$ không xung khắc; $P(A \cup B) = 0,5 + 0,4 - 0,3 = 0,6$.
+#TH t1 TD
+Q Gieo đồng thời một đồng xu cân đối, đồng chất và một con xúc xắc cân đối, đồng chất. Xác suất để đồng xu xuất hiện mặt ngửa và con xúc xắc xuất hiện mặt $6$ chấm bằng
+* $\dfrac{1}{12}$
+- $\dfrac{2}{3}$
+- $\dfrac{1}{6}$
+- $\dfrac{1}{8}$
+V [1/12,2/3,1/6,1/8].map(v=>ok(v,1/2*1/6))
+E Kết quả gieo đồng xu và gieo xúc xắc không ảnh hưởng đến nhau nên hai biến cố độc lập. Xác suất cần tìm bằng $\dfrac{1}{2} \cdot \dfrac{1}{6} = \dfrac{1}{12}$. Phương án @2 đã cộng hai xác suất.
+#NB t3 TD
+Q Cho hai biến cố $A$ và $B$. Nếu $P(AB) \ne P(A) \cdot P(B)$ thì
+* $A$ và $B$ không độc lập
+- $A$ và $B$ độc lập
+- $A$ và $B$ xung khắc
+- $A$ và $B$ là hai biến cố đối nhau
+N câu thuần lý thuyết
+E Nếu $A$ và $B$ độc lập thì $P(AB) = P(A) \cdot P(B)$. Do đó khi $P(AB) \ne P(A) \cdot P(B)$ thì $A$ và $B$ không độc lập.
+#TH t2 TD
+Q Cho hai biến cố độc lập $A$ và $B$ có sơ đồ hình cây như hình bên. Giá trị của $P(\overline{A}B)$ bằng
+F {cay:['0,7','0,3','0,6','0,4','0,6','0,4']}
+* $0,18$
+- $0,42$
+- $0,12$
+- $0,9$
+V rd(0.3*0.6,6)
+E Theo sơ đồ hình cây, $P(\overline{A}) = 0,3$, $P(B) = 0,6$ nên $P(\overline{A}B) = 0,3 \cdot 0,6 = 0,18$. Phương án @2 là giá trị của $P(AB)$, phương án @3 là giá trị của $P(\overline{A}\,\overline{B})$.
+#NB t4 TD
+Q Nếu hai biến cố $A$ và $B$ độc lập thì $P(\overline{A}\,\overline{B})$ bằng
+* $P(\overline{A}) \cdot P(\overline{B})$
+- $P(\overline{A}) + P(\overline{B})$
+- $1 - P(A) \cdot P(B)$
+- $P(A) \cdot P(B)$
+N câu thuần lý thuyết
+E $A$ và $B$ độc lập thì $\overline{A}$ và $\overline{B}$ cũng độc lập nên $P(\overline{A}\,\overline{B}) = P(\overline{A}) \cdot P(\overline{B})$. Phương án @3 là giá trị của $P(\overline{AB})$.
+#TH t6 MH,GQ tt
+Q Hai tuyến xe buýt số $1$ và số $2$ hoạt động độc lập với nhau. Xác suất để một chuyến xe của tuyến số $1$ và tuyến số $2$ đến bến đúng giờ tương ứng là $0,9$ và $0,8$. Xác suất để một chuyến xe của tuyến số $1$ và một chuyến xe của tuyến số $2$ đều đến bến đúng giờ bằng
+* $0,72$
+- $0,98$
+- $0,85$
+- $0,02$
+V rd(0.9*0.8,6)
+E Gọi $A$, $B$ là biến cố chuyến xe của tuyến số $1$, số $2$ đến bến đúng giờ. $A$ và $B$ độc lập nên $P(AB) = 0,9 \cdot 0,8 = 0,72$. Phương án @2 là xác suất có ít nhất một chuyến đúng giờ.
+#TH t4 TD,GQ
+Q Có hai túi đựng các viên bi cùng kích thước và khối lượng. Túi I có $3$ viên bi màu xanh và $7$ viên bi màu đỏ; túi II có $5$ viên bi màu xanh và $5$ viên bi màu đỏ. Từ mỗi túi, lấy ngẫu nhiên ra một viên bi. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để hai viên bi lấy ra đều màu xanh bằng $0,15$. || $\dfrac{3}{10} \cdot \dfrac{5}{10} = 0,15$.
++ Xác suất để hai viên bi lấy ra đều màu đỏ bằng $0,35$. || $\dfrac{7}{10} \cdot \dfrac{5}{10} = 0,35$.
++ Xác suất để hai viên bi lấy ra cùng màu bằng $0,5$. || Hai biến cố “cùng màu xanh” và “cùng màu đỏ” xung khắc nên xác suất bằng $0,15 + 0,35 = 0,5$.
+- Xác suất để hai viên bi lấy ra khác màu bằng $0,4$. || Biến cố đối của “cùng màu”, xác suất bằng $1 - 0,5 = 0,5$.
+V [ok(0.3*0.5,0.15),ok(0.7*0.5,0.35),ok(0.3*0.5+0.7*0.5,0.5),ok(0.3*0.5+0.7*0.5,0.4)]
+#TH t6 MH,GQ tt
+Q Học sinh một lớp gieo hai loại hạt giống A và B. Xác suất để hạt giống loại A và hạt giống loại B nảy mầm tương ứng là $0,9$ và $0,8$. Việc nảy mầm của hai hạt giống độc lập với nhau. Gieo một hạt giống loại A và một hạt giống loại B. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để cả hai hạt giống đều nảy mầm bằng $0,72$. || $0,9 \cdot 0,8 = 0,72$.
++ Xác suất để hạt giống loại A nảy mầm còn hạt giống loại B không nảy mầm bằng $0,18$. || $0,9 \cdot (1 - 0,8) = 0,18$.
+- Xác suất để cả hai hạt giống đều không nảy mầm bằng $0,2$. || $(1 - 0,9) \cdot (1 - 0,8) = 0,02$.
+- Xác suất để có ít nhất một hạt giống nảy mầm bằng $0,9$. || $1 - 0,02 = 0,98$.
+V [ok(0.9*0.8,0.72),ok(0.9*0.2,0.18),ok(0.1*0.2,0.2),ok(1-0.1*0.2,0.9)]
+#TH t4 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,5$ và $P(B) = 0,6$. Tính $P(A \cup B)$.
+A 0,8
+V rd(0.5+0.6-0.5*0.6,6)
+E $P(AB) = 0,5 \cdot 0,6 = 0,3$. Vậy $P(A \cup B) = P(A) + P(B) - P(AB) = 0,5 + 0,6 - 0,3 = 0,8$.
+#TH t5 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,4$ và $P(AB) = 0,1$. Tính $P(B)$.
+A 0,25
+V rd(0.1/0.4,6)
+E $A$ và $B$ độc lập nên $P(AB) = P(A) \cdot P(B)$. Suy ra $P(B) = \dfrac{P(AB)}{P(A)} = \dfrac{0,1}{0,4} = 0,25$.
+#TH t1 TD
+Q Có hai hộp, mỗi hộp đựng $10$ tấm thẻ cùng loại được đánh số từ $1$ đến $10$. Từ mỗi hộp, rút ngẫu nhiên một tấm thẻ. Tính xác suất để trong hai thẻ rút ra không có thẻ nào ghi số $1$.
+A 0,81
+V rd(0.9*0.9,6)
+E Xác suất để thẻ rút từ mỗi hộp không ghi số $1$ bằng $\dfrac{9}{10}$. Hai lần rút độc lập nên xác suất cần tìm bằng $0,9 \cdot 0,9 = 0,81$.
+#VD t6 MH,GQ tt
+Q Một chiếc tàu có hai động cơ hoạt động độc lập với nhau. Trong một chuyến đi, xác suất để động cơ thứ nhất và động cơ thứ hai hoạt động tốt tương ứng là $0,8$ và $0,85$. Tàu di chuyển được nếu có ít nhất một động cơ hoạt động tốt. Tính xác suất để tàu di chuyển được.
+A 0,97
+V rd(1-0.2*0.15,6)
+E Tàu không di chuyển được khi cả hai động cơ đều không hoạt động tốt, xác suất bằng $(1 - 0,8) \cdot (1 - 0,85) = 0,2 \cdot 0,15 = 0,03$. Vậy xác suất để tàu di chuyển được bằng $1 - 0,03 = 0,97$.
+
+## kha CBDADACB xét tính độc lập bằng công thức nhân, sơ đồ hình cây, xác suất đúng một hoặc ít nhất một biến cố xảy ra, bài toán máy báo cháy, thói quen tập thể dục và kì thi lái xe.
+#NB t1 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) > 0$, $P(B) > 0$. Khẳng định nào sau đây sai?
+* $P(A \cup B) = P(A) + P(B)$
+- $P(AB) = P(A) \cdot P(B)$
+- $P(A\overline{B}) = P(A) \cdot P(\overline{B})$
+- $P(\overline{A}\,\overline{B}) = P(\overline{A}) \cdot P(\overline{B})$
+N câu thuần lý thuyết
+E $A$ và $B$ độc lập nên $P(AB) = P(A) \cdot P(B) > 0$. Do đó $P(A \cup B) = P(A) + P(B) - P(AB) < P(A) + P(B)$, khẳng định ở phương án @1 sai. Các cặp $A$ và $\overline{B}$, $\overline{A}$ và $\overline{B}$ cũng độc lập nên các khẳng định còn lại đúng.
+#TH t4 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,3$ và $P(B) = 0,6$. Xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng
+* $0,54$
+- $0,72$
+- $0,18$
+- $0,9$
+V rd(0.3*0.4+0.7*0.6,6)
+N chỉ áp dụng công thức, không cần hình
+E Xác suất cần tìm bằng $P(A\overline{B}) + P(\overline{A}B) = 0,3 \cdot 0,4 + 0,7 \cdot 0,6 = 0,12 + 0,42 = 0,54$. Phương án @2 là xác suất có ít nhất một biến cố xảy ra.
+#VD t3 TD,GQ
+Q Một hộp đựng $30$ tấm thẻ cùng loại được đánh số từ $1$ đến $30$. Rút ngẫu nhiên một tấm thẻ. Xét biến cố $A$: “Số ghi trên thẻ là số chẵn”. Biến cố nào sau đây thoả mãn $P(AB) = P(A) \cdot P(B)$?
+* $B$: “Số ghi trên thẻ chia hết cho $5$”
+- $B$: “Số ghi trên thẻ chia hết cho $4$”
+- $B$: “Số ghi trên thẻ là số nguyên tố”
+- $B$: “Số ghi trên thẻ nhỏ hơn $8$”
+N câu so sánh xác suất, không cần hình
+V (X=>[k=>k%5===0,k=>k%4===0,k=>nt(k),k=>k<8].map(f=>ok(xs(X,k=>k%2===0&&f(k)),0.5*xs(X,f))))(day(1,30))
+E $P(A) = \dfrac{1}{2}$. Với $B$: “chia hết cho $5$”, $P(B) = \dfrac{6}{30}$, $P(AB) = \dfrac{3}{30}$ (các số $10$, $20$, $30$) nên $P(AB) = P(A) \cdot P(B)$. Với ba biến cố còn lại, $P(AB)$ lần lượt bằng $\dfrac{7}{30}$, $\dfrac{1}{30}$, $\dfrac{3}{30}$, còn $P(A) \cdot P(B)$ lần lượt bằng $\dfrac{7}{60}$, $\dfrac{10}{60}$, $\dfrac{7}{60}$ nên không thoả mãn.
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,5$ và $P(A \cup B) = 0,8$. Giá trị của $P(B)$ bằng
+* $0,6$
+- $0,3$
+- $0,4$
+- $0,16$
+V rd((0.8-0.5)/(1-0.5),6)
+N chỉ áp dụng công thức, không cần hình
+E Đặt $P(B) = x$. $A$ và $B$ độc lập nên $0,8 = 0,5 + x - 0,5x$, suy ra $0,5x = 0,3$, $x = 0,6$. Phương án @2 nhầm $A$ và $B$ xung khắc.
+#VD t4 TD,GQ
+Q Có hai hộp đựng các quả bóng cùng kích thước và khối lượng. Hộp I có $4$ quả màu trắng và $6$ quả màu đen; hộp II có $5$ quả màu trắng và $3$ quả màu đen. Từ mỗi hộp, lấy ngẫu nhiên một quả bóng. Xác suất để hai quả bóng lấy ra khác màu bằng
+* $\dfrac{21}{40}$
+- $\dfrac{19}{40}$
+- $\dfrac{3}{8}$
+- $\dfrac{3}{20}$
+V [21/40,19/40,3/8,3/20].map(v=>ok(v,4/10*3/8+6/10*5/8))
+E Xác suất lấy được bóng trắng từ hộp I và bóng đen từ hộp II bằng $\dfrac{4}{10} \cdot \dfrac{3}{8} = \dfrac{12}{80}$; bóng đen từ hộp I và bóng trắng từ hộp II bằng $\dfrac{6}{10} \cdot \dfrac{5}{8} = \dfrac{30}{80}$. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\dfrac{42}{80} = \dfrac{21}{40}$. Phương án @2 là xác suất hai quả cùng màu.
+#TH t2 TD
+Q Cho hai biến cố độc lập $A$ và $B$ có sơ đồ hình cây như hình bên. Xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng
+F {cay:['0,6','0,4','0,7','0,3','0,7','0,3']}
+* $0,46$
+- $0,42$
+- $0,88$
+- $0,18$
+V rd(0.6*0.3+0.4*0.7,6)
+E Theo sơ đồ hình cây, $P(A\overline{B}) = 0,6 \cdot 0,3 = 0,18$ và $P(\overline{A}B) = 0,4 \cdot 0,7 = 0,28$. Vậy xác suất cần tìm bằng $0,18 + 0,28 = 0,46$. Phương án @3 là xác suất có ít nhất một biến cố xảy ra.
+#TH t1 TD
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(\overline{A}) = 0,2$ và $P(\overline{B}) = 0,7$. Giá trị của $P(AB)$ bằng
+* $0,24$
+- $0,14$
+- $0,56$
+- $0,06$
+V rd(0.8*0.3,6)
+N chỉ áp dụng công thức, không cần hình
+E $P(A) = 1 - 0,2 = 0,8$, $P(B) = 1 - 0,7 = 0,3$. $A$ và $B$ độc lập nên $P(AB) = 0,8 \cdot 0,3 = 0,24$. Phương án @2 là giá trị của $P(\overline{A}\,\overline{B})$.
+#VD t6 MH,GQ tt
+Q Một nhà kho lắp hai máy báo cháy hoạt động độc lập với nhau. Khi có cháy, xác suất để máy thứ nhất và máy thứ hai phát tín hiệu tương ứng là $0,9$ và $0,95$. Khi có cháy, xác suất để có ít nhất một máy phát tín hiệu bằng
+* $0,995$
+- $0,855$
+- $0,14$
+- $0,925$
+V rd(1-0.1*0.05,6)
+E Xác suất để cả hai máy đều không phát tín hiệu bằng $0,1 \cdot 0,05 = 0,005$. Vậy xác suất để có ít nhất một máy phát tín hiệu bằng $1 - 0,005 = 0,995$. Phương án @2 là xác suất cả hai máy đều phát tín hiệu, phương án @3 là xác suất có đúng một máy phát tín hiệu.
+#VD t4 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,4$ và $P(\overline{B}) = 0,25$. Xét tính đúng sai của các khẳng định sau:
++ $P(B) = 0,75$. || $P(B) = 1 - P(\overline{B}) = 0,75$.
++ $P(AB) = 0,3$. || $P(AB) = 0,4 \cdot 0,75 = 0,3$.
++ $P(A \cup B) = 0,85$. || $P(A \cup B) = 0,4 + 0,75 - 0,3 = 0,85$.
+- $P(A\overline{B}) = 0,15$. || $P(A\overline{B}) = 0,4 \cdot 0,25 = 0,1$.
+V [ok(1-0.25,0.75),ok(0.4*0.75,0.3),ok(0.4+0.75-0.3,0.85),ok(0.4*0.25,0.15)]
+#VD t6 MH,GQ tt
+Q Để tìm hiểu mối liên quan giữa thói quen tập thể dục và chứng mất ngủ, người ta khảo sát $1000$ người. Trong $400$ người tập thể dục thường xuyên có $60$ người mất ngủ; trong $600$ người không tập thể dục thường xuyên có $240$ người mất ngủ. Chọn ngẫu nhiên một người trong số đó. Xét hai biến cố $A$: “Người đó tập thể dục thường xuyên” và $B$: “Người đó mất ngủ”. Xét tính đúng sai của các khẳng định sau:
++ $P(B) = 0,3$. || $P(B) = \dfrac{60 + 240}{1000} = 0,3$.
++ $P(AB) = 0,06$. || Có $60$ người tập thể dục thường xuyên và mất ngủ: $\dfrac{60}{1000} = 0,06$.
+- $A$ và $B$ là hai biến cố độc lập. || $P(A) \cdot P(B) = 0,4 \cdot 0,3 = 0,12 \ne 0,06 = P(AB)$ nên $A$ và $B$ không độc lập.
++ Tỉ lệ mất ngủ của nhóm không tập thể dục thường xuyên cao hơn $2$ lần tỉ lệ mất ngủ của nhóm tập thể dục thường xuyên. || Hai tỉ lệ lần lượt là $\dfrac{240}{600} = 40\%$ và $\dfrac{60}{400} = 15\%$; $40\% > 2 \cdot 15\%$.
+V [ok(300/1000,0.3),ok(60/1000,0.06),ok(0.4*0.3,0.06),240/600>2*60/400]
+#VD t4 TD,GQ
+Q Hai bạn Minh và Sơn cùng giải một bài toán một cách độc lập. Xác suất để Minh và Sơn giải được bài toán tương ứng là $0,8$ và $0,7$. Tính xác suất để có đúng một trong hai bạn giải được bài toán.
+A 0,38
+V rd(0.8*0.3+0.2*0.7,6)
+E Xác suất để Minh giải được còn Sơn không giải được bằng $0,8 \cdot 0,3 = 0,24$; Minh không giải được còn Sơn giải được bằng $0,2 \cdot 0,7 = 0,14$. Vậy xác suất cần tìm bằng $0,24 + 0,14 = 0,38$.
+#TH t1 TD
+Q Hộp I có $10$ viên bi, trong đó có $4$ viên màu đỏ; hộp II có $8$ viên bi, trong đó có $2$ viên màu đỏ. Các viên bi có cùng kích thước và khối lượng. Từ mỗi hộp, lấy ngẫu nhiên một viên bi. Tính xác suất để cả hai viên bi lấy ra đều màu đỏ.
+A 0,1
+V rd(4/10*2/8,6)
+E Hai biến cố lấy được bi đỏ từ hộp I và từ hộp II độc lập nên xác suất cần tìm bằng $\dfrac{4}{10} \cdot \dfrac{2}{8} = 0,1$.
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ có xác suất bằng nhau và $P(\overline{A}\,\overline{B}) = 0,36$. Tính $P(A)$.
+A 0,4
+V rd(1-Math.sqrt(0.36),6)
+E Đặt $P(A) = P(B) = x$ ($0 ≤ x ≤ 1$). $\overline{A}$ và $\overline{B}$ độc lập nên $(1 - x)^2 = 0,36$. Vì $1 - x ≥ 0$ nên $1 - x = 0,6$, suy ra $x = 0,4$.
+#VD t6 MH,GQ tt
+Q Một kì thi lấy giấy phép lái xe gồm hai phần là lí thuyết và thực hành; thí sinh được cấp giấy phép nếu đạt cả hai phần. Anh Hải dự thi với xác suất đạt phần lí thuyết và phần thực hành tương ứng là $0,8$ và $0,75$; kết quả hai phần thi độc lập với nhau và anh được thi cả hai phần. Tính xác suất để anh Hải không được cấp giấy phép trong kì thi này.
+A 0,4
+V rd(1-0.8*0.75,6)
+E Xác suất để anh Hải đạt cả hai phần thi bằng $0,8 \cdot 0,75 = 0,6$. Anh không được cấp giấy phép khi có ít nhất một phần không đạt, là biến cố đối, nên xác suất bằng $1 - 0,6 = 0,4$.
+
+## gioi DCBACABD tìm xác suất từ các hệ thức, đọc sơ đồ hình cây thiếu dữ kiện, giá trị nhỏ nhất của xác suất, bài toán mạch điện nối tiếp, hiệu quả vắc xin và dây chuyền sản xuất.
+#TH t3 TD
+Q Cho hai biến cố xung khắc $A$ và $B$ với $P(A) > 0$, $P(B) > 0$. Khẳng định nào sau đây đúng?
+* $A$ và $B$ không độc lập
+- $A$ và $B$ độc lập
+- $P(AB) = P(A) \cdot P(B)$
+- $\overline{A}$ và $B$ độc lập
+N câu thuần lý thuyết
+E $A$ và $B$ xung khắc nên $P(AB) = 0$, trong khi $P(A) \cdot P(B) > 0$. Vậy $P(AB) \ne P(A) \cdot P(B)$ và $A$, $B$ không độc lập. Nếu $\overline{A}$ và $B$ độc lập thì $A$ và $B$ cũng độc lập, mâu thuẫn, nên phương án @4 sai.
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(AB) = 0,2$, $P(A \cup B) = 0,7$ và $P(A) < P(B)$. Giá trị của $P(A)$ bằng
+* $0,4$
+- $0,5$
+- $0,2$
+- $0,3$
+V rts(1,-0.9,0.2)[0]
+N chỉ áp dụng công thức, không cần hình
+E $P(A) + P(B) = P(A \cup B) + P(AB) = 0,9$ và $P(A) \cdot P(B) = P(AB) = 0,2$. Do đó $P(A)$, $P(B)$ là hai nghiệm của phương trình $x^2 - 0,9x + 0,2 = 0$, tức là $x = 0,4$ hoặc $x = 0,5$. Vì $P(A) < P(B)$ nên $P(A) = 0,4$.
+#VD t5 TD,GQ
+Q Có hai hộp đựng các quả bóng cùng kích thước và khối lượng. Hộp I có $3$ quả màu trắng và $2$ quả màu đen; hộp II có $4$ quả màu trắng và $n$ quả màu đen. Từ mỗi hộp, lấy ngẫu nhiên một quả bóng. Biết xác suất để cả hai quả bóng lấy ra đều màu trắng bằng $0,3$. Giá trị của $n$ bằng
+* $4$
+- $8$
+- $2$
+- $6$
+V day(1,50).find(n=>ok(3/5*4/(4+n),0.3))
+E Xác suất lấy được bóng trắng từ hộp I bằng $\dfrac{3}{5}$, từ hộp II bằng $\dfrac{4}{4 + n}$. Hai biến cố này độc lập nên $\dfrac{3}{5} \cdot \dfrac{4}{4 + n} = 0,3$, suy ra $\dfrac{4}{4 + n} = \dfrac{1}{2}$, $n = 4$. Phương án @2 nhầm tổng số bóng của hộp II với số bóng đen.
+#VD t4 TD,GQ
+Q Bạn Minh và bạn Sơn mỗi người gieo một con xúc xắc cân đối, đồng chất. Xác suất để tích số chấm xuất hiện trên hai con xúc xắc là số chẵn bằng
+* $\dfrac{3}{4}$
+- $\dfrac{1}{4}$
+- $\dfrac{1}{2}$
+- $\dfrac{2}{3}$
+V [3/4,1/4,1/2,2/3].map(v=>ok(v,xs(xx(),([a,b])=>a*b%2===0)))
+E Tích số chấm lẻ khi cả hai số chấm đều lẻ. Hai lần gieo độc lập nên xác suất để tích lẻ bằng $\dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}$. Vậy xác suất để tích chẵn bằng $1 - \dfrac{1}{4} = \dfrac{3}{4}$.
+#VD t2 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ có sơ đồ hình cây như hình bên, trong đó một số xác suất chưa được ghi. Biết $P(AB) = 0,42$, giá trị của $P(\overline{A}\,\overline{B})$ bằng
+F {cay:['','','0,7','','','']}
+* $0,12$
+- $0,28$
+- $0,58$
+- $0,18$
+V rd((1-0.42/0.7)*0.3,6)
+E Theo sơ đồ hình cây, $P(B) = 0,7$ nên $P(A) = \dfrac{P(AB)}{P(B)} = \dfrac{0,42}{0,7} = 0,6$. Do đó $P(\overline{A}) = 0,4$, $P(\overline{B}) = 0,3$ và $P(\overline{A}\,\overline{B}) = 0,4 \cdot 0,3 = 0,12$. Phương án @3 là giá trị của $P(\overline{AB})$.
+#VD t4 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = \dfrac{1}{3}$ và $P(B) = \dfrac{1}{4}$. Xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng
+* $\dfrac{5}{12}$
+- $\dfrac{1}{2}$
+- $\dfrac{7}{12}$
+- $\dfrac{1}{12}$
+N chỉ áp dụng công thức, không cần hình
+V [5/12,1/2,7/12,1/12].map(v=>ok(v,1/3*3/4+2/3*1/4))
+E $P(A\overline{B}) + P(\overline{A}B) = \dfrac{1}{3} \cdot \dfrac{3}{4} + \dfrac{2}{3} \cdot \dfrac{1}{4} = \dfrac{1}{4} + \dfrac{1}{6} = \dfrac{5}{12}$. Phương án @2 là xác suất có ít nhất một biến cố xảy ra, phương án @3 chỉ cộng $P(A)$ và $P(B)$.
+#TH t1 TD
+Q Một học sinh trả lời hai câu hỏi trắc nghiệm bằng cách chọn ngẫu nhiên, độc lập. Mỗi câu hỏi có $4$ phương án, trong đó chỉ có một phương án đúng. Xác suất để học sinh đó trả lời sai cả hai câu bằng
+* $\dfrac{9}{16}$
+- $\dfrac{1}{16}$
+- $\dfrac{3}{8}$
+- $\dfrac{3}{4}$
+V [9/16,1/16,3/8,3/4].map(v=>ok(v,(3/4)**2))
+E Xác suất trả lời sai mỗi câu bằng $\dfrac{3}{4}$. Hai câu được trả lời độc lập nên xác suất sai cả hai câu bằng $\dfrac{3}{4} \cdot \dfrac{3}{4} = \dfrac{9}{16}$. Phương án @2 là xác suất đúng cả hai câu, phương án @3 là xác suất đúng một câu.
+#VD t6 MH,GQ tt
+Q Một mạch điện gồm hai bóng đèn I và II mắc nối tiếp, mạch hở nếu có ít nhất một bóng bị hỏng. Hai bóng đèn hoạt động độc lập, xác suất để bóng I và bóng II bị hỏng trong một năm tương ứng là $0,1$ và $0,2$. Xác suất để mạch bị hở do bóng đèn hỏng trong một năm bằng
+* $0,28$
+- $0,02$
+- $0,3$
+- $0,72$
+V rd(1-0.9*0.8,6)
+E Mạch không bị hở khi cả hai bóng đều không hỏng, xác suất bằng $0,9 \cdot 0,8 = 0,72$. Vậy xác suất để mạch bị hở bằng $1 - 0,72 = 0,28$. Phương án @2 là xác suất cả hai bóng cùng hỏng, phương án @3 chỉ cộng hai xác suất.
+#VD t4 TD,GQ
+Q Có hai túi, mỗi túi đựng $10$ quả cầu cùng kích thước và khối lượng được đánh số từ $1$ đến $10$. Từ mỗi túi, lấy ngẫu nhiên một quả cầu. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để cả hai quả cầu lấy ra đều không ghi số $5$ bằng $0,81$. || $0,9 \cdot 0,9 = 0,81$.
++ Xác suất để cả hai quả cầu lấy ra đều ghi số chẵn bằng $0,25$. || $0,5 \cdot 0,5 = 0,25$.
+- Xác suất để có ít nhất một quả cầu ghi số chia hết cho $5$ bằng $0,4$. || Xác suất một quả cầu ghi số không chia hết cho $5$ bằng $0,8$ nên xác suất cần tìm bằng $1 - 0,8 \cdot 0,8 = 0,36$.
++ Xác suất để tích hai số ghi trên hai quả cầu là số chẵn bằng $0,75$. || Tích lẻ khi cả hai số đều lẻ, xác suất $0,25$; vậy xác suất tích chẵn bằng $0,75$.
+V (X=>[ok(xs(X,([a,b])=>a!==5&&b!==5),0.81),ok(xs(X,([a,b])=>a%2===0&&b%2===0),0.25),ok(xs(X,([a,b])=>a%5===0||b%5===0),0.4),ok(xs(X,([a,b])=>a*b%2===0),0.75)])(day(0,99).map(k=>[k%10+1,Math.floor(k/10)+1]))
+#VD t6 MH,GQ tt
+Q Để đánh giá hiệu quả của một loại vắc xin, người ta theo dõi $2000$ người. Trong $1200$ người đã tiêm vắc xin có $60$ người mắc bệnh; trong $800$ người không tiêm vắc xin có $160$ người mắc bệnh. Chọn ngẫu nhiên một người trong số đó. Xét hai biến cố $A$: “Người đó đã tiêm vắc xin” và $B$: “Người đó mắc bệnh”. Xét tính đúng sai của các khẳng định sau:
++ $P(B) = 0,11$. || $P(B) = \dfrac{60 + 160}{2000} = 0,11$.
++ $P(AB) = 0,03$. || $P(AB) = \dfrac{60}{2000} = 0,03$.
+- $A$ và $B$ là hai biến cố độc lập. || $P(A) \cdot P(B) = 0,6 \cdot 0,11 = 0,066 \ne 0,03$ nên $A$ và $B$ không độc lập.
+- Tỉ lệ mắc bệnh của nhóm không tiêm vắc xin gấp $2$ lần tỉ lệ mắc bệnh của nhóm đã tiêm vắc xin. || Hai tỉ lệ lần lượt là $\dfrac{160}{800} = 20\%$ và $\dfrac{60}{1200} = 5\%$, gấp $4$ lần.
+V [ok(220/2000,0.11),ok(60/2000,0.03),ok(0.6*0.11,0.03),ok(160/800,2*60/1200)]
+#VD t5 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0,3$. Biết xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng $0,54$. Tính $P(B)$.
+A 0,6
+V rd((0.54-0.3)/0.4,6)
+E Đặt $P(B) = x$. Ta có $0,3(1 - x) + 0,7x = 0,54$, suy ra $0,3 + 0,4x = 0,54$, $x = 0,6$.
+#VDC t4 TD,GQ
+Q Cho hai biến cố độc lập $A$ và $B$ thay đổi nhưng luôn có $P(A) + P(B) = 1,2$. Tìm giá trị nhỏ nhất của $P(A \cup B)$.
+A 0,84
+V rd(Math.min(...day(20,100).map(k=>1.2-k/100*(1.2-k/100))),6)
+E $A$ và $B$ độc lập nên $P(A \cup B) = P(A) + P(B) - P(A) \cdot P(B) = 1,2 - P(A) \cdot P(B)$. Với hai số không âm, $P(A) \cdot P(B) ≤ \left(\dfrac{P(A) + P(B)}{2}\right)^2 = 0,36$, dấu bằng xảy ra khi $P(A) = P(B) = 0,6$. Vậy giá trị nhỏ nhất của $P(A \cup B)$ bằng $1,2 - 0,36 = 0,84$.
+#VD t3 TD,GQ
+Q Một lớp có $40$ học sinh, trong đó có $24$ học sinh nữ và $10$ học sinh đeo kính. Chọn ngẫu nhiên một học sinh của lớp. Xét hai biến cố $A$: “Học sinh được chọn là nữ” và $B$: “Học sinh được chọn đeo kính”. Biết $A$ và $B$ độc lập, hỏi lớp đó có bao nhiêu học sinh nữ đeo kính?
+A 6
+V 24*10/40
+E $P(A) = \dfrac{24}{40} = 0,6$, $P(B) = \dfrac{10}{40} = 0,25$. $A$ và $B$ độc lập nên $P(AB) = 0,6 \cdot 0,25 = 0,15$. Vậy số học sinh nữ đeo kính là $0,15 \cdot 40 = 6$.
+#VD t6 MH,GQ tt
+Q Một sản phẩm phải qua hai công đoạn sản xuất độc lập với nhau. Xác suất để sản phẩm bị lỗi ở công đoạn thứ nhất và công đoạn thứ hai tương ứng là $5\%$ và $10\%$. Sản phẩm đạt chuẩn nếu không bị lỗi ở công đoạn nào. Xác suất để một sản phẩm đạt chuẩn bằng bao nhiêu phần trăm?
+A 85,5
+V rd(0.95*0.9*100,6)
+E Xác suất để sản phẩm không bị lỗi ở công đoạn thứ nhất và công đoạn thứ hai tương ứng là $0,95$ và $0,9$. Hai công đoạn độc lập nên xác suất để sản phẩm đạt chuẩn bằng $0,95 \cdot 0,9 = 0,855 = 85,5\%$.
