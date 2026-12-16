@@ -1,0 +1,470 @@
+{
+  "grade": 12,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-hk1-kha-02",
+      "title": "Ôn tập học kì I — Đề 5",
+      "level": "kha",
+      "sort_order": 2,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 2 (vận dụng), cấu trúc thi TN THPT, 90 phút, theo đề cương ôn tập học kì I: đơn điệu có tham số, tiệm cận xiên, bài toán tối ưu và mô hình thực tế; tọa độ trong hình hộp, tam giác trong không gian; độ lệch chuẩn và giá trị ngoại lệ.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định điểm cực trị từ biểu thức đạo hàm",
+          "kien_thuc": "Cực trị của hàm số; xét dấu đạo hàm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=x^2(x-2)(x+3)$ với mọi $x\\in\\mathbb{R}$. Hàm số $y=f(x)$ đạt cực đại tại điểm",
+          "options": [
+            "$x=-3$",
+            "$x=2$",
+            "$x=0$",
+            "$x=3$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$f'(x)=0\\Leftrightarrow x=0$, $x=2$ hoặc $x=-3$. Vì $x^2\\ge0$ nên dấu của $f'(x)$ là dấu của $(x-2)(x+3)$: dương trên $(-\\infty;-3)$, âm trên $(-3;2)$ (trừ $x=0$), dương trên $(2;+\\infty)$. Do đó hàm số đạt cực đại tại $x=-3$, cực tiểu tại $x=2$; tại $x=0$ đạo hàm không đổi dấu nên không phải điểm cực trị. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tham số để hàm bậc ba đơn điệu trên R",
+          "kien_thuc": "Tính đơn điệu của hàm số; dấu của tam thức bậc hai",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu số nguyên $m$ để hàm số $y=-x^3+mx^2-3x+1$ nghịch biến trên $\\mathbb{R}$?",
+          "options": [
+            "$5$",
+            "$7$",
+            "$6$",
+            "$9$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$y'=-3x^2+2mx-3$. Hàm số nghịch biến trên $\\mathbb{R}\\Leftrightarrow y'\\le0$ với mọi $x\\Leftrightarrow\\Delta'=m^2-9\\le0\\Leftrightarrow-3\\le m\\le3$. Có $7$ số nguyên $m$. Phương án $5$ là bỏ hai giá trị $m=\\pm3$ (khi đó $y'\\le0$ và chỉ bằng $0$ tại một điểm, hàm số vẫn nghịch biến trên $\\mathbb{R}$). Chọn B.",
+          "verify": "(()=>{let c=0;for(let m=-20;m<=20;m++)if(m*m-9<=0)c++;return c})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số đường tiệm cận của đồ thị hàm số chứa căn",
+          "kien_thuc": "Đường tiệm cận ngang, tiệm cận đứng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\\dfrac{2x+1}{\\sqrt{x^2+1}}$ là",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Mẫu $\\sqrt{x^2+1}>0$ với mọi $x$ nên đồ thị không có tiệm cận đứng. $\\lim\\limits_{x\\to+\\infty}\\dfrac{2x+1}{\\sqrt{x^2+1}}=\\lim\\limits_{x\\to+\\infty}\\dfrac{2+\\frac1x}{\\sqrt{1+\\frac{1}{x^2}}}=2$ và $\\lim\\limits_{x\\to-\\infty}\\dfrac{2x+1}{\\sqrt{x^2+1}}=\\lim\\limits_{x\\to-\\infty}\\dfrac{2+\\frac1x}{-\\sqrt{1+\\frac{1}{x^2}}}=-2$. Đồ thị có hai tiệm cận ngang $y=2$ và $y=-2$. Phương án $1$ quên xét $x\\to-\\infty$ (khi đó $\\sqrt{x^2}=-x$). Chọn C.",
+          "verify": "(()=>{const f=x=>(2*x+1)/Math.sqrt(x*x+1);return Math.round(f(1e9))!==Math.round(f(-1e9))?2:1})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm giá trị nhỏ nhất của hàm phân thức trên một đoạn",
+          "kien_thuc": "Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Giá trị nhỏ nhất của hàm số $y=\\dfrac{x^2+3}{x-1}$ trên đoạn $[2;4]$ bằng",
+          "options": [
+            "$7$",
+            "$\\dfrac{19}{3}$",
+            "$-2$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$y'=\\dfrac{2x(x-1)-(x^2+3)}{(x-1)^2}=\\dfrac{x^2-2x-3}{(x-1)^2}$; trên $[2;4]$, $y'=0\\Leftrightarrow x=3$. Ta có $y(2)=7$, $y(3)=6$, $y(4)=\\dfrac{19}{3}$. Giá trị nhỏ nhất là $6$. Phương án $7$ là giá trị lớn nhất; phương án $-2$ là giá trị tại $x=-1\\notin[2;4]$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định dấu các hệ số từ đồ thị hàm bậc ba",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số bậc ba",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "prompt": "Cho hàm số $y=ax^3+bx^2+cx+d$ $(a,b,c,d\\in\\mathbb{R})$ có đồ thị như hình bên (đồ thị có hai điểm cực trị là $(0;2)$ và $(2;-2)$). Khẳng định nào sau đây đúng?",
+          "options": [
+            "$a>0$, $b>0$, $c=0$, $d>0$",
+            "$a>0$, $b<0$, $c=0$, $d>0$",
+            "$a<0$, $b<0$, $c=0$, $d>0$",
+            "$a>0$, $b<0$, $c>0$, $d>0$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Nhánh cuối của đồ thị đi lên nên $a>0$. Đồ thị cắt trục tung tại $(0;2)$ nên $d=2>0$. Hàm số đạt cực trị tại $x=0$ nên $y'(0)=c=0$. Hai điểm cực trị $x_1=0$, $x_2=2$ là nghiệm của $y'=3ax^2+2bx$, nên $x_1+x_2=-\\dfrac{2b}{3a}=2>0$, suy ra $b<0$. (Thật vậy, $y=x^3-3x^2+2$.) Chọn B.",
+          "image": "hinh/on-tap-hk1-02/kha-cau-05.svg"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Biểu diễn một vectơ theo ba vectơ không đồng phẳng",
+          "kien_thuc": "Phép cộng, trừ vectơ trong không gian; hình lăng trụ",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ (hình bên). Đặt $\\overrightarrow{AA'}=\\vec a$, $\\overrightarrow{AB}=\\vec b$, $\\overrightarrow{AC}=\\vec c$. Vectơ $\\overrightarrow{B'C}$ bằng",
+          "options": [
+            "$\\vec c-\\vec a-\\vec b$",
+            "$\\vec a+\\vec b-\\vec c$",
+            "$\\vec c+\\vec a-\\vec b$",
+            "$\\vec b-\\vec c-\\vec a$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\overrightarrow{B'C}=\\overrightarrow{AC}-\\overrightarrow{AB'}=\\overrightarrow{AC}-\\left(\\overrightarrow{AB}+\\overrightarrow{BB'}\\right)=\\vec c-\\vec b-\\vec a$ (vì $\\overrightarrow{BB'}=\\overrightarrow{AA'}=\\vec a$). Phương án $\\vec a+\\vec b-\\vec c$ là vectơ $\\overrightarrow{CB'}$ (ngược hướng). Chọn A.",
+          "image": "hinh/on-tap-hk1-02/kha-cau-06.svg"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính côsin góc giữa hai vectơ",
+          "kien_thuc": "Tích vô hướng; góc giữa hai vectơ trong không gian",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho hai vectơ $\\vec a=(1;-2;2)$ và $\\vec b=(3;0;-4)$. Giá trị của $\\cos(\\vec a,\\vec b)$ bằng",
+          "options": [
+            "$\\dfrac13$",
+            "$-\\dfrac1{15}$",
+            "$-\\dfrac13$",
+            "$-\\dfrac53$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$\\vec a\\cdot\\vec b=3+0-8=-5$; $|\\vec a|=3$, $|\\vec b|=5$. $\\cos(\\vec a,\\vec b)=\\dfrac{-5}{3\\cdot5}=-\\dfrac13$. Phương án $-\\dfrac53$ quên chia cho $|\\vec b|$; phương án $\\dfrac13$ sai dấu tích vô hướng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm điểm thẳng hàng với hai điểm cho trước",
+          "kien_thuc": "Hai vectơ cùng phương; tọa độ điểm",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$ và $B(3;0;1)$. Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho ba điểm $A$, $B$, $M$ thẳng hàng có tọa độ là",
+          "options": [
+            "$(5;-2;0)$",
+            "$(0;3;0)$",
+            "$(1;2;0)$",
+            "$(2;1;0)$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$M(x;y;0)$; $A$, $B$, $M$ thẳng hàng $\\Leftrightarrow\\overrightarrow{AM}=t\\overrightarrow{AB}$, với $\\overrightarrow{AB}=(2;-2;2)$, $\\overrightarrow{AM}=(x-1;y-2;1)$. Từ cao độ: $1=2t\\Rightarrow t=\\dfrac12$, suy ra $x=2$, $y=1$. Vậy $M(2;1;0)$ (chính là trung điểm của $AB$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tọa độ đỉnh của hình hộp",
+          "kien_thuc": "Hai vectơ bằng nhau; biểu thức tọa độ các phép toán vectơ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1;0;1)$, $B(2;1;2)$, $D(1;-1;1)$ và $C'(4;5;-5)$. Tọa độ của đỉnh $A'$ là",
+          "options": [
+            "$(5;6;-4)$",
+            "$(2;5;-7)$",
+            "$(3;5;-6)$",
+            "$(3;4;-6)$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$ABCD$ là hình bình hành nên $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}=(1;1;1)+(0;-1;0)=(1;0;1)$, suy ra $C(2;0;2)$. $ACC'A'$ là hình bình hành nên $\\overrightarrow{AA'}=\\overrightarrow{CC'}=(2;5;-7)$, do đó $A'(3;5;-6)$. Phương án $(2;5;-7)$ là tọa độ của $\\overrightarrow{CC'}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+          "kien_thuc": "Khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ",
+            "GT"
+          ],
+          "prompt": "Thời gian sử dụng liên tục của $40$ viên pin sạc (từ lúc sạc đầy đến khi hết pin) được cho trong bảng sau (hàng trên là các nhóm thời gian, đơn vị: giờ; hàng dưới là số viên pin tương ứng):$$\\begin{array}{|c|c|c|c|c|}\\hline [20;25) & [25;30) & [30;35) & [35;40) & [40;45) \\\\\\hline 3 & 9 & 15 & 8 & 5 \\\\\\hline\\end{array}$$Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm) là",
+          "options": [
+            "$7{,}99$",
+            "$6{,}99$",
+            "$8{,}99$",
+            "$25$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Tần số tích lũy: $3;\\ 12;\\ 27;\\ 35;\\ 40$. $\\dfrac n4=10$, $Q_1$ thuộc nhóm $[25;30)$: $Q_1=25+\\dfrac{10-3}{9}\\cdot5\\approx28{,}889$. $\\dfrac{3n}{4}=30$, $Q_3$ thuộc nhóm $[35;40)$: $Q_3=35+\\dfrac{30-27}{8}\\cdot5=36{,}875$. $\\Delta_Q=Q_3-Q_1\\approx7{,}99$ (giờ). Phương án $25$ là khoảng biến thiên. Chọn A.",
+          "verify": "Math.round((((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([20,25,30,35,40,45],[3,9,15,8,5],0.75)-((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([20,25,30,35,40,45],[3,9,15,8,5],0.25))*100)/100"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "kien_thuc": "Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Cho mẫu số liệu ghép nhóm sau (hàng trên là các nhóm; hàng dưới là tần số tương ứng):$$\\begin{array}{|c|c|c|c|}\\hline [0;10) & [10;20) & [20;30) & [30;40) \\\\\\hline 2 & 5 & 8 & 5 \\\\\\hline\\end{array}$$Độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm) là",
+          "options": [
+            "$86$",
+            "$9{,}27$",
+            "$8{,}6$",
+            "$4{,}3$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Giá trị đại diện các nhóm: $5;\\ 15;\\ 25;\\ 35$. $\\bar x=\\dfrac{2\\cdot5+5\\cdot15+8\\cdot25+5\\cdot35}{20}=\\dfrac{460}{20}=23$. $s^2=\\dfrac{2\\cdot5^2+5\\cdot15^2+8\\cdot25^2+5\\cdot35^2}{20}-23^2=615-529=86$, nên $s=\\sqrt{86}\\approx9{,}27$. Phương án $86$ là phương sai. Chọn B.",
+          "verify": "Math.round((((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([0,10,20,30,40],[2,5,8,5]).s)*100)/100"
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết giá trị ngoại lệ",
+          "kien_thuc": "Khoảng tứ phân vị và giá trị ngoại lệ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Một mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1=12$ và tứ phân vị thứ ba $Q_3=20$. Giá trị nào sau đây là giá trị ngoại lệ của mẫu số liệu?",
+          "options": [
+            "$30$",
+            "$2$",
+            "$25$",
+            "$33$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\Delta_Q=20-12=8$. Giá trị ngoại lệ là giá trị lớn hơn $Q_3+1{,}5\\Delta_Q=32$ hoặc nhỏ hơn $Q_1-1{,}5\\Delta_Q=0$. Trong các phương án chỉ có $33>32$. Các giá trị $30$, $25$, $2$ đều nằm trong đoạn $[0;32]$. Chọn D.",
+          "verify": "[30,2,25,33].find(x=>x>20+1.5*8||x<12-1.5*8)"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Khảo sát hàm phân thức bậc hai trên bậc nhất",
+          "kien_thuc": "Tiệm cận xiên; cực trị của hàm số y = (ax² + bx + c)/(mx + n)",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Cho hàm số $y=\\dfrac{x^2-x+4}{x-1}$.",
+          "options": [
+            "Đồ thị hàm số có tiệm cận đứng là đường thẳng $x=1$.",
+            "Đồ thị hàm số có tiệm cận xiên là đường thẳng $y=x$.",
+            "Hàm số đạt cực tiểu tại $x=-1$.",
+            "Khoảng cách giữa hai điểm cực trị của đồ thị hàm số bằng $4\\sqrt5$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "$y=x+\\dfrac{4}{x-1}$. a) Đúng: $\\lim\\limits_{x\\to1^+}y=+\\infty$. b) Đúng: $\\lim\\limits_{x\\to\\pm\\infty}\\left(y-x\\right)=\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{4}{x-1}=0$. c) Sai: $y'=1-\\dfrac{4}{(x-1)^2}=\\dfrac{(x+1)(x-3)}{(x-1)^2}$; $y'$ đổi dấu từ dương sang âm tại $x=-1$ nên đó là điểm cực đại (cực tiểu tại $x=3$). d) Đúng: hai điểm cực trị là $(-1;-3)$ và $(3;5)$, khoảng cách bằng $\\sqrt{4^2+8^2}=\\sqrt{80}=4\\sqrt5$.",
+          "verify": "(()=>{const f=x=>(x*x-x+4)/(x-1),d=x=>1-4/(x-1)**2;return [f(1+1e-9)>1e8, Math.abs(f(1e7)-1e7)<1e-5, d(-1.01)<0&&d(-0.99)>0, Math.abs(Math.hypot(3-(-1),f(3)-f(-1))-4*Math.sqrt(5))<1e-9]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Ứng dụng đạo hàm và tiệm cận vào mô hình dân số",
+          "kien_thuc": "Tính đơn điệu; đường tiệm cận ngang; ý nghĩa của đạo hàm",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "prompt": "Dân số của một thị trấn sau $t$ năm kể từ năm $2026$ được ước tính bởi $N(t)=\\dfrac{26t+100}{t+5}$ (nghìn người), với $t\\ge0$.",
+          "options": [
+            "Năm $2026$, thị trấn có $20$ nghìn người.",
+            "Hàm số $N(t)$ đồng biến trên $[0;+\\infty)$.",
+            "Theo mô hình này, có thời điểm dân số của thị trấn vượt quá $26$ nghìn người.",
+            "Tốc độ tăng dân số $N'(t)$ tại thời điểm $t=5$ là $0{,}5$ nghìn người/năm."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $N(0)=\\dfrac{100}{5}=20$ (nghìn người). b) Đúng: $N'(t)=\\dfrac{26\\cdot5-100}{(t+5)^2}=\\dfrac{30}{(t+5)^2}>0$. c) Sai: $N(t)=26-\\dfrac{30}{t+5}<26$ với mọi $t\\ge0$ (đồ thị có tiệm cận ngang $y=26$, dân số tăng dần nhưng không vượt quá $26$ nghìn người). d) Sai: $N'(5)=\\dfrac{30}{100}=0{,}3$ (nghìn người/năm).",
+          "verify": "(()=>{const N=t=>(26*t+100)/(t+5),d=t=>30/(t+5)**2;let up=true;for(let t=0;t<100;t+=0.5)if(N(t+0.5)<=N(t))up=false;let over=false;for(let t=0;t<1e6;t*=1.5,t+=1)if(N(t)>26)over=true;return [N(0)===20, up, over, Math.abs(d(5)-0.5)<1e-9||Math.abs((N(5+1e-6)-N(5-1e-6))/2e-6-0.5)<1e-6]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Xét tính chất tam giác bằng tọa độ trong không gian",
+          "kien_thuc": "Độ dài vectơ; tích vô hướng; tọa độ điểm",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;0;1)$, $B(2;2;-1)$, $C(3;-1;3)$.",
+          "options": [
+            "$AB=3$.",
+            "Tam giác $ABC$ là tam giác đều.",
+            "Góc $\\widehat{BAC}$ là góc nhọn.",
+            "Điểm $M$ thuộc trục $Oy$ sao cho $MA=MB$ là $M\\left(0;\\dfrac74;0\\right)$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $\\overrightarrow{AB}=(1;2;-2)$, $AB=3$. b) Sai: $\\overrightarrow{AC}=(2;-1;2)$, $AC=3$; $\\overrightarrow{BC}=(1;-3;4)$, $BC=\\sqrt{26}\\neq3$ (tam giác chỉ cân tại $A$). c) Sai: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2-2-4=-4<0$ nên $\\cos\\widehat{BAC}<0$, góc $\\widehat{BAC}$ tù. d) Đúng: với $M(0;y;0)$: $MA^2=1+y^2+1$, $MB^2=4+(y-2)^2+1$; $MA=MB\\Leftrightarrow y^2+2=y^2-4y+9\\Leftrightarrow y=\\dfrac74$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const A=[1,0,1],B=[2,2,-1],C=[3,-1,3],M=[0,7/4,0];return [near(len(sub(B,A)),3), near(len(sub(B,A)),len(sub(C,B)))&&near(len(sub(C,A)),len(sub(C,B))), dot(sub(B,A),sub(C,A))>0, near(len(sub(A,M)),len(sub(B,M)))]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính và so sánh các số đặc trưng đo mức độ phân tán",
+          "kien_thuc": "Khoảng biến thiên, số trung bình, độ lệch chuẩn, khoảng tứ phân vị",
+          "nang_luc": [
+            "GQ",
+            "GT"
+          ],
+          "prompt": "Doanh thu trong một tháng của $50$ cửa hàng tiện lợi được cho trong bảng sau (hàng trên là các nhóm doanh thu, đơn vị: triệu đồng; hàng dưới là số cửa hàng tương ứng):$$\\begin{array}{|c|c|c|c|c|}\\hline [5;10) & [10;15) & [15;20) & [20;25) & [25;30) \\\\\\hline 6 & 12 & 18 & 10 & 4 \\\\\\hline\\end{array}$$",
+          "options": [
+            "Khoảng biến thiên của mẫu số liệu là $20$ triệu đồng.",
+            "Doanh thu trung bình của $50$ cửa hàng là $16{,}9$ triệu đồng.",
+            "Độ lệch chuẩn của mẫu số liệu xấp xỉ bằng $5{,}8$ triệu đồng (làm tròn đến hàng phần mười).",
+            "Khoảng tứ phân vị của mẫu số liệu xấp xỉ bằng $8{,}04$ triệu đồng (làm tròn đến hàng phần trăm)."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "Giá trị đại diện các nhóm: $7{,}5;\\ 12{,}5;\\ 17{,}5;\\ 22{,}5;\\ 27{,}5$; tần số tích lũy: $6;\\ 18;\\ 36;\\ 46;\\ 50$. a) Sai: $R=30-5=25$. b) Đúng: $\\bar x=\\dfrac{6\\cdot7{,}5+12\\cdot12{,}5+18\\cdot17{,}5+10\\cdot22{,}5+4\\cdot27{,}5}{50}=\\dfrac{845}{50}=16{,}9$. c) Sai: $s^2=\\dfrac{15\\,812{,}5}{50}-16{,}9^2=316{,}25-285{,}61=30{,}64$, $s\\approx5{,}5$. d) Đúng: $Q_1=10+\\dfrac{12{,}5-6}{12}\\cdot5\\approx12{,}708$; $Q_3=20+\\dfrac{37{,}5-36}{10}\\cdot5=20{,}75$; $\\Delta_Q\\approx8{,}04$.",
+          "verify": "(()=>{const st=((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([5,10,15,20,25,30],[6,12,18,10,4]),q=p=>((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([5,10,15,20,25,30],[6,12,18,10,4],p);return [30-5===20, Math.abs(st.m-16.9)<1e-9, Math.round(st.s*10)/10===5.8, Math.round((q(0.75)-q(0.25))*100)/100===8.04]})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số để hàm phân thức đồng biến",
+          "kien_thuc": "Tính đơn điệu của hàm số y = (ax + b)/(cx + d)",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10;10]$ để hàm số $y=\\dfrac{x+m}{x+2}$ đồng biến trên từng khoảng xác định của nó?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "$y'=\\dfrac{2-m}{(x+2)^2}$. Hàm số đồng biến trên từng khoảng xác định $\\Leftrightarrow2-m>0\\Leftrightarrow m<2$ (khi $m=2$ hàm số là hằng số trên mỗi khoảng). Các số nguyên $m\\in[-10;1]$: có $12$ giá trị.",
+          "verify": "(()=>{let c=0;for(let m=-10;m<=10;m++)if(2-m>0)c++;return c})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán tối ưu vật liệu hình trụ",
+          "kien_thuc": "Ứng dụng đạo hàm để giải bài toán thực tế; giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "CC"
+          ],
+          "prompt": "Một nhà máy cần sản xuất lon nước hình trụ có nắp, thể tích $1$ lít ($1000$ cm$^3$). Để tốn ít vật liệu nhất (diện tích toàn phần nhỏ nhất) thì bán kính đáy của lon bằng bao nhiêu xăng-ti-mét (làm tròn đến hàng phần mười)?",
+          "answer": [
+            "5,4",
+            "5.4"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi bán kính đáy là $r$ (cm), chiều cao $h=\\dfrac{1000}{\\pi r^2}$. Diện tích toàn phần $S(r)=2\\pi r^2+2\\pi rh=2\\pi r^2+\\dfrac{2000}{r}$, $r>0$. $S'(r)=4\\pi r-\\dfrac{2000}{r^2}=0\\Leftrightarrow r^3=\\dfrac{500}{\\pi}\\Leftrightarrow r=\\sqrt[3]{\\dfrac{500}{\\pi}}\\approx5{,}42$; $S'$ đổi dấu từ âm sang dương tại đó. Vậy $r\\approx5{,}4$ cm.",
+          "verify": "Math.round(((()=>{let b=1;for(let i=1;i<=200000;i++){const r=i/10000;if(2*Math.PI*r*r+2000/r<2*Math.PI*b*b+2000/b)b=r}return b})())*10)/10"
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm tham số từ giá trị lớn nhất",
+          "kien_thuc": "Giá trị lớn nhất của hàm số trên một đoạn",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Tìm số thực $m$ để giá trị lớn nhất của hàm số $y=x^3-3x+m$ trên đoạn $[0;2]$ bằng $5$.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "explanation": "$y'=3x^2-3=0\\Leftrightarrow x=1$ (trên $[0;2]$). $y(0)=m$, $y(1)=m-2$, $y(2)=m+2$. Giá trị lớn nhất trên $[0;2]$ là $m+2=5\\Leftrightarrow m=3$.",
+          "verify": "(()=>{for(let m=-20;m<=20;m++){if(Math.abs((()=>{const f=x=>x**3-3*x;let m=-Infinity;for(let i=0;i<=2000;i++){const x=0+(2-(0))*i/2000;m=Math.max(m,f(x))}return m})()+m-5)<1e-9)return m}})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Ứng dụng vectơ trong vật lí",
+          "kien_thuc": "Tổng các vectơ; độ dài vectơ",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Ba lực $\\vec F_1$, $\\vec F_2$, $\\vec F_3$ cùng tác động vào một vật. Trong hệ trục $Oxyz$, $\\vec F_1=(2;1;3)$, $\\vec F_2=(-1;2;0)$, $\\vec F_3=(1;-1;1)$ (đơn vị: N). Tính độ lớn của hợp lực $\\vec F=\\vec F_1+\\vec F_2+\\vec F_3$ (đơn vị: N, làm tròn đến hàng phần mười).",
+          "answer": [
+            "4,9",
+            "4.9"
+          ],
+          "points": 0.5,
+          "explanation": "$\\vec F=(2-1+1;\\ 1+2-1;\\ 3+0+1)=(2;2;4)$, nên $|\\vec F|=\\sqrt{4+4+16}=\\sqrt{24}\\approx4{,}9$ (N).",
+          "verify": "Math.round((Math.sqrt(4+4+16))*10)/10"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm giá trị nhỏ nhất của biểu thức tọa độ",
+          "kien_thuc": "Khoảng cách giữa hai điểm; tọa độ điểm trên trục",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho hai điểm $A(2;-1;3)$ và $B(4;3;-1)$. Điểm $M$ thay đổi trên trục $Oy$. Tìm giá trị nhỏ nhất của $MA^2+MB^2$.",
+          "answer": [
+            "38"
+          ],
+          "points": 0.5,
+          "explanation": "Với $M(0;y;0)$: $MA^2+MB^2=\\left[4+(y+1)^2+9\\right]+\\left[16+(y-3)^2+1\\right]=2y^2-4y+40=2(y-1)^2+38\\ge38$. Giá trị nhỏ nhất là $38$, đạt khi $M(0;1;0)$ (hình chiếu của trung điểm $I(3;1;1)$ của $AB$ trên trục $Oy$).",
+          "verify": "Math.round(((()=>{let m=1e9;for(let i=-40000;i<=40000;i++){const y=i/1000;m=Math.min(m,4+(y+1)**2+9+16+(y-3)**2+1)}return m})())*1e9)/1e9"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác định ngưỡng giá trị ngoại lệ",
+          "kien_thuc": "Khoảng tứ phân vị và giá trị ngoại lệ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Thời gian đi từ nhà đến nơi làm việc của $40$ nhân viên được cho trong bảng sau (hàng trên là các nhóm thời gian, đơn vị: phút; hàng dưới là số nhân viên tương ứng):$$\\begin{array}{|c|c|c|c|c|}\\hline [0;5) & [5;10) & [10;15) & [15;20) & [20;25) \\\\\\hline 5 & 8 & 14 & 9 & 4 \\\\\\hline\\end{array}$$Một giá trị được coi là ngoại lệ nếu lớn hơn $Q_3+1{,}5\\Delta_Q$. Tính ngưỡng $Q_3+1{,}5\\Delta_Q$ (đơn vị: phút, làm tròn đến hàng phần trăm).",
+          "answer": [
+            "29,48",
+            "29.48"
+          ],
+          "points": 0.5,
+          "explanation": "Tần số tích lũy: $5;\\ 13;\\ 27;\\ 36;\\ 40$. $Q_1=5+\\dfrac{10-5}{8}\\cdot5=8{,}125$; $Q_3=15+\\dfrac{30-27}{9}\\cdot5\\approx16{,}667$. $\\Delta_Q\\approx8{,}542$. Ngưỡng $Q_3+1{,}5\\Delta_Q\\approx16{,}667+12{,}813\\approx29{,}48$ (phút).",
+          "verify": "Math.round(((()=>{const q=p=>((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([0,5,10,15,20,25],[5,8,14,9,4],p);return q(0.75)+1.5*(q(0.75)-q(0.25))})())*100)/100"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "grade": 12,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-hk1-gioi-02",
+      "title": "Ôn tập học kì I — Đề 6",
+      "level": "gioi",
+      "sort_order": 2,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), cấu trúc thi TN THPT, 90 phút, theo đề cương ôn tập học kì I: cực trị và tiệm cận có tham số, hàm hợp, bài toán tối ưu độ dài và doanh thu; chân đường cao, góc trong không gian; số đặc trưng có tham số và so sánh độ phân tán.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để hàm bậc ba có cực trị thỏa điều kiện",
+          "kien_thuc": "Cực trị của hàm số bậc ba; định lí Viète",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu số nguyên $m\\in(-10;10)$ để đồ thị hàm số $y=x^3-3x^2+(m+1)x$ có hai điểm cực trị nằm về hai phía của trục tung?",
+          "options": [
+            "$9$",
+            "$10$",
+            "$8$",
+            "$7$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$y'=3x^2-6x+m+1$. Hai điểm cực trị nằm về hai phía trục tung khi $y'=0$ có hai nghiệm trái dấu $\\Leftrightarrow3(m+1)<0\\Leftrightarrow m<-1$. Các số nguyên $m\\in(-10;-1)$ là $-9;-8;\\dots;-2$: có $8$ giá trị. Phương án $9$ tính thêm $m=-1$ (khi đó một điểm cực trị nằm trên trục tung). Chọn C.",
+          "verify": "(()=>{let c=0;for(let m=-9;m<=9;m++){const a=3,b=-6,cc=m+1;if(b*b-4*a*cc>0&&cc/a<0)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Tìm tham số để đồ thị có số tiệm cận cho trước",
+          "kien_thuc": "Đường tiệm cận đứng, tiệm cận ngang của đồ thị hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu số nguyên $m\\in[-5;5]$ để đồ thị hàm số $y=\\dfrac{x+1}{x^2-2x+m}$ có đúng hai đường tiệm cận?",
+          "options": [
+            "$2$",
+            "$1$",
+            "$5$",
+            "$6$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Đồ thị luôn có tiệm cận ngang $y=0$. Cần đúng một tiệm cận đứng. Nếu $m>1$: mẫu vô nghiệm, không có tiệm cận đứng. Nếu $m=1$: mẫu có nghiệm kép $x=1$, có một tiệm cận đứng $x=1$ (thỏa mãn). Nếu $m<1$: mẫu có hai nghiệm phân biệt; để chỉ có một tiệm cận đứng thì một nghiệm phải là $x=-1$ (bị triệt tiêu với tử): $1+2+m=0\\Leftrightarrow m=-3$, khi đó $y=\\dfrac{1}{x-3}$ (với $x\\neq-1$), tiệm cận đứng duy nhất $x=3$ (thỏa mãn). Vậy $m\\in\\{-3;1\\}$: có $2$ giá trị. Chọn A.",
+          "verify": "(()=>{let c=0;for(let m=-5;m<=5;m++){const D=4-4*m;let r=[];if(D>1e-12)r=[(2-Math.sqrt(D))/2,(2+Math.sqrt(D))/2];else if(Math.abs(D)<1e-12)r=[1];const tcd=r.filter(x=>Math.abs(x+1)>1e-9).length;if(tcd+1===2)c++}return c})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Bài toán tối ưu độ dài trong thực tế",
+          "kien_thuc": "Ứng dụng đạo hàm để giải bài toán thực tế; giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Một bức rào cao $8$ m chạy song song với một bức tường và cách tường $1$ m. Người ta đặt một chiếc thang từ mặt đất (phía ngoài bức rào), tựa vào tường và chạm vào mép trên của bức rào. Chiều dài nhỏ nhất của chiếc thang là",
+          "options": [
+            "$9$ m",
+            "$5\\sqrt5$ m",
+            "$\\sqrt{130}$ m",
+            "$10$ m"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Gọi $x$ (m) là khoảng cách từ chân thang đến chân rào ($x>0$). Theo định lí Thalès, thang chạm tường ở độ cao $\\dfrac{8(x+1)}{x}$. Chiều dài thang $L$ thỏa mãn $L^2=f(x)=(x+1)^2\\left(1+\\dfrac{64}{x^2}\\right)$. $f'(x)=2(x+1)\\left(1+\\dfrac{64}{x^2}\\right)-\\dfrac{128(x+1)^2}{x^3}=\\dfrac{2(x+1)\\left(x^3-64\\right)}{x^3}$, đổi dấu từ âm sang dương tại $x=4$. Do đó $L_{\\min}^2=f(4)=25\\cdot5=125$, $L_{\\min}=5\\sqrt5\\approx11{,}18$ m. Phương án $9$ là $x+1+8$ (cộng nhầm hai cạnh góc vuông). Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét tính đơn điệu của hàm hợp từ bảng xét dấu",
+          "kien_thuc": "Tính đơn điệu của hàm số; đạo hàm của hàm hợp",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "prompt": "Cho hàm số $y=f(x)$ có bảng xét dấu đạo hàm như sau:$$\\begin{array}{c|ccccccc} x & -\\infty & & -1 & & 3 & & +\\infty \\\\\\hline f'(x) & & - & 0 & + & 0 & - & \\end{array}$$Hàm số $y=f(2-x)$ đồng biến trên khoảng nào dưới đây?",
+          "options": [
+            "$(-1;3)$",
+            "$(-3;1)$",
+            "$(1;5)$",
+            "$(3;+\\infty)$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Đặt $g(x)=f(2-x)$, $g'(x)=-f'(2-x)$. $g'(x)>0\\Leftrightarrow f'(2-x)<0\\Leftrightarrow2-x<-1$ hoặc $2-x>3\\Leftrightarrow x>3$ hoặc $x<-1$. Vậy $g$ đồng biến trên $(-\\infty;-1)$ và $(3;+\\infty)$. Phương án $(-1;3)$ quên dấu trừ của đạo hàm hàm hợp. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác định dấu các hệ số từ đồ thị hàm phân thức",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số y = (ax + b)/(cx + d)",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "prompt": "Cho hàm số $y=\\dfrac{ax+b}{cx+d}$ $(c\\neq0)$ có đồ thị như hình bên (tiệm cận đứng $x=-1$, tiệm cận ngang $y=2$, đồ thị cắt trục tung tại $(0;-4)$). Khẳng định nào sau đây đúng?",
+          "options": [
+            "$ac>0$ và $bd<0$",
+            "$ac<0$ và $bd<0$",
+            "$ac>0$ và $bd>0$",
+            "$ab>0$ và $cd>0$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Tiệm cận ngang $y=\\dfrac ac=2>0$ nên $ac>0$. Tiệm cận đứng $x=-\\dfrac dc=-1$ nên $\\dfrac dc=1>0$, tức $cd>0$. Đồ thị cắt trục tung tại $\\left(0;\\dfrac bd\\right)=(0;-4)$ nên $\\dfrac bd<0$, tức $bd<0$. Từ $ac>0$, $cd>0$, $bd<0$ suy ra $ab<0$ nên phương án cuối sai. (Chẳng hạn $y=\\dfrac{2x-4}{x+1}$.) Chọn A.",
+          "image": "hinh/on-tap-hk1-02/gioi-cau-05.svg"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính tích vô hướng của hai vectơ trong hình lập phương",
+          "kien_thuc": "Tích vô hướng của hai vectơ trong không gian",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$ (hình bên). Tích vô hướng $\\overrightarrow{AC'}\\cdot\\overrightarrow{BD}$ bằng",
+          "options": [
+            "$a^2$",
+            "$0$",
+            "$-a^2$",
+            "$a^2\\sqrt2$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}$, $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$. Vì $\\overrightarrow{AB}$, $\\overrightarrow{AD}$, $\\overrightarrow{AA'}$ đôi một vuông góc và cùng độ dài $a$: $\\overrightarrow{AC'}\\cdot\\overrightarrow{BD}=AD^2-AB^2+\\overrightarrow{AA'}\\cdot\\overrightarrow{AD}-\\overrightarrow{AA'}\\cdot\\overrightarrow{AB}=a^2-a^2+0-0=0$. Vậy $AC'\\perp BD$. Chọn B.",
+          "image": "hinh/on-tap-hk1-02/gioi-cau-06.svg"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm chân đường cao của tam giác bằng tọa độ",
+          "kien_thuc": "Tích vô hướng và điều kiện vuông góc; hai vectơ cùng phương",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(2;1;3)$, $B(1;0;1)$, $C(3;4;1)$. Gọi $H$ là chân đường cao kẻ từ $A$ của tam giác $ABC$. Tọa độ của điểm $H$ là",
+          "options": [
+            "$(2;2;1)$",
+            "$(1;0;1)$",
+            "$\\left(\\dfrac85;\\dfrac65;1\\right)$",
+            "$\\left(\\dfrac95;\\dfrac85;1\\right)$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$H\\in BC$ nên $\\overrightarrow{BH}=t\\overrightarrow{BC}=t(2;4;0)$, $H(1+2t;4t;1)$. $\\overrightarrow{AH}=(2t-1;4t-1;-2)$. $AH\\perp BC\\Leftrightarrow2(2t-1)+4(4t-1)+0=0\\Leftrightarrow20t=6\\Leftrightarrow t=\\dfrac{3}{10}$. Vậy $H\\left(\\dfrac85;\\dfrac65;1\\right)$. Phương án $(2;2;1)$ là trung điểm của $BC$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để tam giác vuông",
+          "kien_thuc": "Tích vô hướng; điều kiện vuông góc của hai vectơ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(1;1;1)$, $B(2;0;3)$, $C(0;m;2)$. Giá trị của $m$ để tam giác $ABC$ vuông tại $A$ là",
+          "options": [
+            "$m=-2$",
+            "$m=0$",
+            "$m=1$",
+            "$m=2$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\overrightarrow{AB}=(1;-1;2)$, $\\overrightarrow{AC}=(-1;m-1;1)$. Tam giác vuông tại $A\\Leftrightarrow\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0\\Leftrightarrow-1-(m-1)+2=0\\Leftrightarrow m=2$. Khi đó $A$, $B$, $C$ không thẳng hàng nên tạo thành tam giác. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tần số chưa biết từ phương sai",
+          "kien_thuc": "Phương sai của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho mẫu số liệu ghép nhóm sau (hàng trên là các nhóm; hàng dưới là tần số tương ứng, $a$ là số nguyên dương):$$\\begin{array}{|c|c|c|}\\hline [0;10) & [10;20) & [20;30) \\\\\\hline a & 10 & a \\\\\\hline\\end{array}$$Biết phương sai của mẫu số liệu bằng $50$. Giá trị của $a$ là",
+          "options": [
+            "$5$",
+            "$10$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Giá trị đại diện các nhóm: $5;\\ 15;\\ 25$. Do tính đối xứng, $\\bar x=\\dfrac{5a+150+25a}{2a+10}=15$. Phương sai $s^2=\\dfrac{a(5-15)^2+10\\cdot0+a(25-15)^2}{2a+10}=\\dfrac{200a}{2a+10}=50\\Leftrightarrow200a=100a+500\\Leftrightarrow a=5$. Chọn A.",
+          "verify": "(()=>{for(let a=1;a<=100;a++)if(Math.abs(((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([0,10,20,30],[a,10,a]).v-50)<1e-9)return a})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tần số chưa biết từ tứ phân vị",
+          "kien_thuc": "Tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho mẫu số liệu ghép nhóm sau (hàng trên là các nhóm; hàng dưới là tần số tương ứng, $x$ là số nguyên dương):$$\\begin{array}{|c|c|c|c|c|}\\hline [0;10) & [10;20) & [20;30) & [30;40) & [40;50) \\\\\\hline 4 & x & 12 & 8 & 6 \\\\\\hline\\end{array}$$Biết tứ phân vị thứ nhất của mẫu số liệu là $Q_1=15$. Giá trị của $x$ là",
+          "options": [
+            "$10$",
+            "$14$",
+            "$12$",
+            "$16$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Cỡ mẫu $n=30+x$. Vì $Q_1=15\\in[10;20)$ nên $Q_1=10+\\dfrac{\\frac n4-4}{x}\\cdot10=15\\Leftrightarrow\\dfrac n4-4=\\dfrac x2\\Leftrightarrow\\dfrac{30+x}{4}-4=\\dfrac x2\\Leftrightarrow30+x-16=2x\\Leftrightarrow x=14$. Kiểm tra: $n=44$, $\\dfrac n4=11$ nằm giữa $4$ và $4+14=18$, nên $Q_1$ đúng là thuộc nhóm $[10;20)$. Chọn B.",
+          "verify": "(()=>{for(let x=1;x<=100;x++)if(Math.abs(((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([0,10,20,30,40,50],[4,x,12,8,6],0.25)-15)<1e-9)return x})()"
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Chứng minh đẳng thức vectơ trong hình chóp",
+          "kien_thuc": "Vectơ trong không gian; trung điểm của đoạn thẳng",
+          "nang_luc": [
+            "TD"
+          ],
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$\\overrightarrow{SA}+\\overrightarrow{SB}=\\overrightarrow{SC}+\\overrightarrow{SD}$",
+            "$\\overrightarrow{SA}+\\overrightarrow{SD}=\\overrightarrow{SB}+\\overrightarrow{SC}$",
+            "$\\overrightarrow{SA}+\\overrightarrow{SC}=\\overrightarrow{SB}+\\overrightarrow{SD}$",
+            "$\\overrightarrow{SA}+\\overrightarrow{SB}+\\overrightarrow{SC}+\\overrightarrow{SD}=\\vec0$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Gọi $O$ là tâm hình bình hành, $O$ là trung điểm của $AC$ và $BD$. Khi đó $\\overrightarrow{SA}+\\overrightarrow{SC}=2\\overrightarrow{SO}=\\overrightarrow{SB}+\\overrightarrow{SD}$. Đẳng thức cuối sai vì tổng đó bằng $4\\overrightarrow{SO}\\neq\\vec0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh mức độ phân tán của hai mẫu số liệu",
+          "kien_thuc": "Ý nghĩa của khoảng tứ phân vị và độ lệch chuẩn",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "prompt": "Kết quả kiểm tra Toán của hai lớp 12A và 12B được ghép nhóm và tính được: lớp 12A có khoảng tứ phân vị $6{,}5$ và độ lệch chuẩn $3{,}1$; lớp 12B có khoảng tứ phân vị $8$ và độ lệch chuẩn $2{,}8$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Lớp 12A có điểm đồng đều hơn lớp 12B theo cả hai số đo.",
+            "Lớp 12B có điểm đồng đều hơn lớp 12A theo cả hai số đo.",
+            "Nếu dùng khoảng tứ phân vị thì lớp 12B có điểm đồng đều hơn, còn nếu dùng độ lệch chuẩn thì lớp 12A có điểm đồng đều hơn.",
+            "Nếu dùng khoảng tứ phân vị thì lớp 12A có điểm đồng đều hơn, còn nếu dùng độ lệch chuẩn thì lớp 12B có điểm đồng đều hơn."
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Số đo độ phân tán càng nhỏ thì số liệu càng đồng đều. Theo khoảng tứ phân vị: $6{,}5<8$ nên lớp 12A đồng đều hơn. Theo độ lệch chuẩn: $2{,}8<3{,}1$ nên lớp 12B đồng đều hơn. Hai số đo cho kết luận khác nhau vì khoảng tứ phân vị chỉ phản ánh $50\\%$ số liệu ở giữa, còn độ lệch chuẩn chịu ảnh hưởng của mọi giá trị. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Khảo sát cực trị của hàm bậc ba chứa tham số",
+          "kien_thuc": "Cực trị của hàm số bậc ba; khoảng cách giữa hai điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho hàm số $y=x^3-3mx^2+3\\left(m^2-1\\right)x$, với $m$ là tham số.",
+          "options": [
+            "Khi $m=0$, hàm số đồng biến trên $\\mathbb{R}$.",
+            "Với mọi giá trị của $m$, hàm số luôn có hai điểm cực trị.",
+            "Khi $m=3$, hàm số đạt cực tiểu tại $x=2$.",
+            "Với mọi giá trị của $m$, khoảng cách giữa hai điểm cực trị của đồ thị hàm số luôn bằng $2\\sqrt5$."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "$y'=3\\left(x^2-2mx+m^2-1\\right)=3\\left[(x-m)^2-1\\right]$, $y'=0\\Leftrightarrow x=m-1$ hoặc $x=m+1$. a) Sai: khi $m=0$, $y'=3x^2-3<0$ trên $(-1;1)$. b) Đúng: $y'$ luôn có hai nghiệm phân biệt và đổi dấu qua mỗi nghiệm. c) Sai: $y'$ đổi dấu từ dương sang âm tại $x=m-1$ và từ âm sang dương tại $x=m+1$; khi $m=3$, hàm số đạt cực đại tại $x=2$ và cực tiểu tại $x=4$. d) Đúng: đặt $x=m+s$ thì $y=m^3-3m+s^3-3s$, nên $y(m+1)=m^3-3m-2$ và $y(m-1)=m^3-3m+2$. Hai điểm cực trị cách nhau $\\sqrt{2^2+4^2}=2\\sqrt5$.",
+          "verify": "(()=>{const f=(m,x)=>x**3-3*m*x*x+3*(m*m-1)*x,d=(m,x)=>3*(x*x-2*m*x+m*m-1);return [[-0.5,0,0.5].every(x=>d(0,x)>=0), [-3,0,2,7].every(m=>d(m,m-1)===0&&d(m,m+1)===0&&d(m,m)<0), d(3,1.99)<0&&d(3,2.01)>0, [-3,0,2,7].every(m=>Math.abs(Math.hypot(2,f(m,m+1)-f(m,m-1))-2*Math.sqrt(5))<1e-9)]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Bài toán tối ưu doanh thu",
+          "kien_thuc": "Ứng dụng đạo hàm để giải bài toán thực tế; giá trị lớn nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Một rạp chiếu phim có $400$ ghế. Với giá vé $80$ nghìn đồng, trung bình mỗi suất chiếu bán được $240$ vé. Khảo sát cho thấy cứ giảm giá vé $5$ nghìn đồng thì bán thêm được $20$ vé. Gọi $x$ là số lần giảm giá ($0\\le x\\le8$, mỗi lần giảm $5$ nghìn đồng).",
+          "options": [
+            "Khi giá vé là $70$ nghìn đồng thì mỗi suất chiếu bán được $280$ vé.",
+            "Doanh thu mỗi suất chiếu (nghìn đồng) là $R(x)=(80-5x)(240+5x)$.",
+            "Doanh thu lớn nhất khi giá vé là $60$ nghìn đồng.",
+            "Doanh thu lớn nhất của mỗi suất chiếu là $19{,}6$ triệu đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: giá $70$ nghìn ứng với $x=2$, số vé $240+20\\cdot2=280$. b) Sai: số vé là $240+20x$, nên $R(x)=(80-5x)(240+20x)=100(16-x)(12+x)$. c) Sai: $R'(x)=100(4-2x)=0\\Leftrightarrow x=2$, $R'$ đổi dấu từ dương sang âm; doanh thu lớn nhất khi giá vé $80-10=70$ nghìn đồng. d) Đúng: $R(2)=100\\cdot14\\cdot14=19\\,600$ nghìn đồng $=19{,}6$ triệu đồng (số vé $280\\le400$).",
+          "verify": "(()=>{const R=x=>(80-5*x)*(240+20*x);let bx=0;for(let i=0;i<=8000;i++){const x=i/1000;if(R(x)>R(bx))bx=x}return [240+20*2===280, [0,1,3,7].every(x=>R(x)===(80-5*x)*(240+5*x)), Math.abs(80-5*bx-60)<1e-9, R(bx)===19600]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Ứng dụng tọa độ vectơ trong chuyển động bay",
+          "kien_thuc": "Độ dài vectơ; góc giữa hai vectơ; hai vectơ cùng phương",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Chọn hệ trục $Oxyz$ có gốc $O$ tại một trạm điều khiển trên mặt đất, mặt phẳng $(Oxy)$ là mặt đất (đơn vị: km). Một thiết bị bay không người lái cất cánh từ $O$, bay thẳng đến điểm $A(4;3;2)$, rồi bay thẳng đến điểm $B(8;6;2)$.",
+          "options": [
+            "Quãng đường bay từ $O$ đến $A$ bằng $\\sqrt{29}$ km.",
+            "Đoạn đường bay $AB$ song song với trục $Ox$.",
+            "Góc giữa hai vectơ $\\overrightarrow{OA}$ và $\\overrightarrow{AB}$ nhỏ hơn $20^\\circ$.",
+            "Khi ở vị trí $B$, thiết bị cách trạm điều khiển $2\\sqrt{26}$ km."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $OA=\\sqrt{16+9+4}=\\sqrt{29}$. b) Sai: $\\overrightarrow{AB}=(4;3;0)$ không cùng phương với $\\vec i=(1;0;0)$ (đoạn $AB$ chỉ song song với mặt phẳng $(Oxy)$). c) Sai: $\\cos\\left(\\overrightarrow{OA},\\overrightarrow{AB}\\right)=\\dfrac{16+9+0}{\\sqrt{29}\\cdot5}=\\dfrac{5}{\\sqrt{29}}\\approx0{,}928$, góc xấp xỉ $21{,}8^\\circ>20^\\circ$. d) Đúng: $OB=\\sqrt{64+36+4}=\\sqrt{104}=2\\sqrt{26}$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const O=[0,0,0],A=[4,3,2],B=[8,6,2],u=sub(A,O),w=sub(B,A);return [near(len(u),Math.sqrt(29)), par(w,[1,0,0]), Math.acos(dot(u,w)/len(u)/len(w))*180/Math.PI<20, near(len(B),2*Math.sqrt(26))]})()"
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính và vận dụng các số đặc trưng đo mức độ phân tán",
+          "kien_thuc": "Phương sai, độ lệch chuẩn, khoảng tứ phân vị và giá trị ngoại lệ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "prompt": "Thời gian sử dụng điện thoại mỗi ngày của $40$ học sinh được cho trong bảng sau (hàng trên là các nhóm thời gian, đơn vị: giờ; hàng dưới là số học sinh tương ứng):$$\\begin{array}{|c|c|c|c|c|}\\hline [0;1) & [1;2) & [2;3) & [3;4) & [4;5) \\\\\\hline 5 & 9 & 14 & 8 & 4 \\\\\\hline\\end{array}$$",
+          "options": [
+            "Số trung bình của mẫu số liệu là $2{,}5$ giờ.",
+            "Phương sai của mẫu số liệu xấp xỉ bằng $1{,}32$ (làm tròn đến hàng phần trăm).",
+            "Độ lệch chuẩn của mẫu số liệu xấp xỉ bằng $1{,}32$ giờ (làm tròn đến hàng phần trăm).",
+            "Theo tiêu chuẩn $Q_1-1{,}5\\Delta_Q$ và $Q_3+1{,}5\\Delta_Q$, mẫu số liệu không có giá trị ngoại lệ."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "Giá trị đại diện các nhóm: $0{,}5;\\ 1{,}5;\\ 2{,}5;\\ 3{,}5;\\ 4{,}5$. a) Sai: $\\bar x=\\dfrac{2{,}5+13{,}5+35+28+18}{40}=\\dfrac{97}{40}=2{,}425$. b) Đúng: $s^2=\\dfrac{5\\cdot0{,}25+9\\cdot2{,}25+14\\cdot6{,}25+8\\cdot12{,}25+4\\cdot20{,}25}{40}-2{,}425^2=7{,}2-5{,}880625\\approx1{,}32$. c) Sai: $s=\\sqrt{1{,}319375}\\approx1{,}15$. d) Đúng: tần số tích lũy $5;\\ 14;\\ 28;\\ 36;\\ 40$; $Q_1=1+\\dfrac{10-5}{9}\\approx1{,}556$, $Q_3=3+\\dfrac{30-28}{8}=3{,}25$, $\\Delta_Q\\approx1{,}694$. Khi đó $Q_1-1{,}5\\Delta_Q<0$ và $Q_3+1{,}5\\Delta_Q\\approx5{,}79>5$, mọi số liệu đều nằm trong $[0;5)$ nên không có giá trị ngoại lệ.",
+          "verify": "(()=>{const st=((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([0,1,2,3,4,5],[5,9,14,8,4]),q=p=>((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([0,1,2,3,4,5],[5,9,14,8,4],p),dq=q(0.75)-q(0.25);return [Math.abs(st.m-2.5)<1e-9, Math.round(st.v*100)/100===1.32, Math.round(st.s*100)/100===1.32, q(0.25)-1.5*dq<=0&&q(0.75)+1.5*dq>=5]})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số để hàm số nghịch biến trên một khoảng",
+          "kien_thuc": "Tính đơn điệu của hàm số; cô lập tham số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Có bao nhiêu số nguyên $m$ thuộc đoạn $[-10;10]$ để hàm số $y=-x^3+3x^2+3mx-1$ nghịch biến trên khoảng $(0;+\\infty)$?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "explanation": "$y'=-3x^2+6x+3m\\le0$ với mọi $x>0\\Leftrightarrow m\\le x^2-2x$ với mọi $x>0$. Hàm số $g(x)=x^2-2x$ trên $(0;+\\infty)$ có giá trị nhỏ nhất $g(1)=-1$, nên điều kiện là $m\\le-1$. Các số nguyên $m\\in[-10;-1]$: có $10$ giá trị.",
+          "verify": "(()=>{let c=0;for(let m=-10;m<=10;m++){let ok=true;for(let i=1;i<=20000;i++){const x=i/1000;if(-3*x*x+6*x+3*m>1e-12){ok=false;break}}if(ok)c++}return c})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán quãng đường ngắn nhất",
+          "kien_thuc": "Ứng dụng đạo hàm để giải bài toán thực tế; giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "CC"
+          ],
+          "prompt": "Hai ngôi nhà $A$ và $B$ ở cùng một phía bờ sông thẳng, cách bờ sông lần lượt $30$ m và $80$ m, khoảng cách $AB=130$ m. Một người đi từ $A$ ra bờ sông lấy nước rồi mang về $B$. Tính quãng đường ngắn nhất người đó phải đi (đơn vị: mét, làm tròn đến hàng đơn vị).",
+          "answer": [
+            "163"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi $E$, $F$ là hình chiếu của $A$, $B$ trên bờ sông: $EF=\\sqrt{130^2-(80-30)^2}=120$ m. Gọi $M$ là điểm lấy nước trên đoạn $EF$, $EM=x$ ($0\\le x\\le120$). Quãng đường $f(x)=\\sqrt{x^2+30^2}+\\sqrt{(120-x)^2+80^2}$. $f'(x)=\\dfrac{x}{\\sqrt{x^2+900}}-\\dfrac{120-x}{\\sqrt{(120-x)^2+6400}}=0\\Leftrightarrow\\dfrac{x}{30}=\\dfrac{120-x}{80}\\Leftrightarrow x=\\dfrac{360}{11}$. Khi đó $f_{\\min}=\\sqrt{120^2+(30+80)^2}=\\sqrt{26\\,500}\\approx162{,}8$ m. Làm tròn: $163$ m.",
+          "verify": "Math.round((()=>{const f=x=>Math.sqrt(x*x+900)+Math.sqrt((120-x)**2+6400);let m=Infinity;for(let i=0;i<=240000;i++){const x=0+(120-(0))*i/240000;m=Math.min(m,f(x))}return m})())"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán chi phí trung bình nhỏ nhất",
+          "kien_thuc": "Ứng dụng đạo hàm để giải bài toán kinh tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "prompt": "Chi phí sản xuất $x$ sản phẩm của một xưởng là $C(x)=x^2+100x+3600$ (nghìn đồng). Hỏi xưởng cần sản xuất bao nhiêu sản phẩm để chi phí trung bình cho mỗi sản phẩm là thấp nhất?",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "explanation": "Chi phí trung bình $\\overline{C}(x)=\\dfrac{C(x)}{x}=x+100+\\dfrac{3600}{x}$, $x>0$. $\\overline{C}'(x)=1-\\dfrac{3600}{x^2}=0\\Leftrightarrow x=60$; $\\overline{C}'$ đổi dấu từ âm sang dương tại $x=60$. Vậy cần sản xuất $60$ sản phẩm (chi phí trung bình thấp nhất $220$ nghìn đồng).",
+          "verify": "(()=>{let b=1;for(let x=1;x<=1000;x++)if(x+100+3600/x<b+100+3600/b)b=x;return b})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính góc bằng tích vô hướng trong bài toán thực tế",
+          "kien_thuc": "Tích vô hướng và góc giữa hai vectơ",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "CC"
+          ],
+          "prompt": "Chọn hệ trục $Oxyz$ (đơn vị: mét) có mặt phẳng $(Oxy)$ là mặt đất. Một sợi cáp được căng thẳng từ đỉnh cột $A(0;0;12)$ đến chốt neo $B(5;12;0)$ trên mặt đất. Gọi $C(0;0;0)$ là chân cột. Tính góc $\\widehat{ABC}$ giữa sợi cáp và mặt đất (đơn vị: độ, làm tròn đến hàng đơn vị).",
+          "answer": [
+            "43"
+          ],
+          "points": 0.5,
+          "explanation": "$\\overrightarrow{BA}=(-5;-12;12)$, $\\overrightarrow{BC}=(-5;-12;0)$. $\\cos\\widehat{ABC}=\\dfrac{\\overrightarrow{BA}\\cdot\\overrightarrow{BC}}{BA\\cdot BC}=\\dfrac{25+144}{\\sqrt{313}\\cdot13}=\\dfrac{13}{\\sqrt{313}}\\approx0{,}7348$, nên $\\widehat{ABC}\\approx42{,}7^\\circ$. Làm tròn: $43^\\circ$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const A=[0,0,12],B=[5,12,0],C=[0,0,0],u=sub(A,B),w=sub(C,B);return Math.round(Math.acos(dot(u,w)/len(u)/len(w))*180/Math.PI)})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phân tích vectơ theo ba vectơ không đồng phẳng",
+          "kien_thuc": "Phép cộng, trừ vectơ; tích của vectơ với một số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "prompt": "Cho tứ diện $ABCD$. Điểm $M$ thuộc cạnh $AB$ sao cho $AM=3MB$, $N$ là trung điểm của cạnh $CD$. Biết $\\overrightarrow{MN}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+z\\overrightarrow{AD}$. Tính $x+y+z$.",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "explanation": "$\\overrightarrow{AM}=\\dfrac34\\overrightarrow{AB}$, $\\overrightarrow{AN}=\\dfrac12\\left(\\overrightarrow{AC}+\\overrightarrow{AD}\\right)$. Do đó $\\overrightarrow{MN}=\\overrightarrow{AN}-\\overrightarrow{AM}=-\\dfrac34\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}+\\dfrac12\\overrightarrow{AD}$, tức $x=-\\dfrac34$, $y=z=\\dfrac12$. Vậy $x+y+z=\\dfrac14=0{,}25$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const A=[0,0,0],B=[1,0,0],C=[0,1,0],D=[0,0,1],M=mul(3/4,B),N=mul(0.5,add(C,D)),w=sub(N,M);return w[0]+w[1]+w[2]})()"
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "kien_thuc": "Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ",
+            "CC"
+          ],
+          "prompt": "Điểm thi đánh giá năng lực môn Toán (thang điểm $100$) của $40$ học sinh được cho trong bảng sau (hàng trên là các nhóm điểm; hàng dưới là số học sinh tương ứng):$$\\begin{array}{|c|c|c|c|}\\hline [40;50) & [50;60) & [60;70) & [70;80) \\\\\\hline 5 & 12 & 15 & 8 \\\\\\hline\\end{array}$$Tính độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
+          "answer": [
+            "9,37",
+            "9.37"
+          ],
+          "points": 0.5,
+          "explanation": "Giá trị đại diện các nhóm: $45;\\ 55;\\ 65;\\ 75$. $\\bar x=\\dfrac{5\\cdot45+12\\cdot55+15\\cdot65+8\\cdot75}{40}=\\dfrac{2460}{40}=61{,}5$. $s^2=\\dfrac{5\\cdot45^2+12\\cdot55^2+15\\cdot65^2+8\\cdot75^2}{40}-61{,}5^2=3870-3782{,}25=87{,}75$, nên $s=\\sqrt{87{,}75}\\approx9{,}37$.",
+          "verify": "Math.round((((u,n)=>{const N=n.reduce((a,b)=>a+b,0),c=u.slice(0,-1).map((x,i)=>(x+u[i+1])/2),m=c.reduce((s,x,i)=>s+x*n[i],0)/N,v=c.reduce((s,x,i)=>s+n[i]*x*x,0)/N-m*m;return {N,m,v,s:Math.sqrt(v)}})([40,50,60,70,80],[5,12,15,8]).s)*100)/100"
+        }
+      ]
+    }
+  ]
+}
