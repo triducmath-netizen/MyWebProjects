@@ -1,0 +1,328 @@
+{
+  "grade": 11,
+  "chapter": "Chương VIII. Các quy tắc tính xác suất",
+  "topic": "Ôn tập Chương VIII. Các quy tắc tính xác suất",
+  "exams": [
+    {
+      "slug": "toan11-on-tap-chuong-8-tb-01",
+      "title": "Ôn tập Chương VIII. Các quy tắc tính xác suất — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): ôn khái niệm biến cố hợp, giao, xung khắc, độc lập, công thức cộng và công thức nhân, bài toán đoàn du lịch, hai chuyến bay và trình độ ngoại ngữ của nhân viên.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Nhận biết và biểu diễn biến cố hợp, giao, xung khắc, độc lập",
+          "kien_thuc": "Biến cố hợp, biến cố giao, biến cố xung khắc, biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu thuần lý thuyết",
+          "prompt": "Cho hai biến cố $A$ và $B$. Biến cố $AB$ là biến cố",
+          "options": [
+            "“Cả $A$ và $B$ đều xảy ra”",
+            "“$A$ hoặc $B$ xảy ra”",
+            "“Chỉ có một trong hai biến cố $A$, $B$ xảy ra”",
+            "“Cả $A$ và $B$ đều không xảy ra”"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$AB$ là kí hiệu biến cố giao của $A$ và $B$, tức là biến cố “Cả $A$ và $B$ đều xảy ra”. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Vận dụng công thức cộng xác suất",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = 0{,}25$ và $P(B) = 0{,}35$. Giá trị của $P(A \\cup B)$ bằng",
+          "options": [
+            "$0{,}0875$",
+            "$0{,}1$",
+            "$0{,}6$",
+            "$0{,}4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.25+0.35,6)})()",
+          "explanation": "$A$ và $B$ xung khắc nên $P(A \\cup B) = P(A) + P(B) = 0{,}25 + 0{,}35 = 0{,}6$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Vận dụng công thức nhân xác suất",
+          "kien_thuc": "Công thức nhân xác suất cho hai biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0{,}6$ và $P(B) = 0{,}7$. Giá trị của $P(AB)$ bằng",
+          "options": [
+            "$0{,}88$",
+            "$0{,}12$",
+            "$0{,}1$",
+            "$0{,}42$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.6*0.7,6)})()",
+          "explanation": "$A$ và $B$ độc lập nên $P(AB) = P(A) \\cdot P(B) = 0{,}6 \\cdot 0{,}7 = 0{,}42$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số phần tử của biến cố hợp, biến cố giao",
+          "kien_thuc": "Biến cố hợp, biến cố giao là tập con của không gian mẫu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $16$ tấm thẻ cùng loại được đánh số từ $1$ đến $16$. Rút ngẫu nhiên một tấm thẻ. Gọi $A$ là biến cố “Rút được thẻ ghi số lẻ nhỏ hơn $10$”, $B$ là biến cố “Rút được thẻ ghi số không nhỏ hơn $6$ và không lớn hơn $12$”. Số phần tử của $A \\cup B$ là",
+          "options": [
+            "$12$",
+            "$10$",
+            "$2$",
+            "$8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(X,f)=>X.filter(f).length;return dem(day(1,16),k=>(k%2===1&&k<10)||(k>=6&&k<=12))})()",
+          "explanation": "$A = \\{1; 3; 5; 7; 9\\}$, $B = \\{6; 7; 8; 9; 10; 11; 12\\}$, $AB = \\{7; 9\\}$. Vậy $A \\cup B$ có $5 + 7 - 2 = 10$ phần tử. Phương án A đã đếm $7$ và $9$ hai lần. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết và biểu diễn biến cố hợp, giao, xung khắc, độc lập",
+          "kien_thuc": "Biến cố hợp, biến cố giao, biến cố xung khắc, biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu xét tập hợp kết quả, không cần hình",
+          "prompt": "Gieo một đồng xu cân đối, đồng chất liên tiếp hai lần. Xét biến cố $A$: “Có ít nhất một lần xuất hiện mặt ngửa”. Biến cố nào sau đây xung khắc với $A$?",
+          "options": [
+            "“Có đúng một lần xuất hiện mặt sấp”",
+            "“Cả hai lần đều xuất hiện mặt ngửa”",
+            "“Cả hai lần đều xuất hiện mặt sấp”",
+            "“Lần thứ nhất xuất hiện mặt sấp”"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Biến cố “Cả hai lần đều xuất hiện mặt sấp” là biến cố đối của $A$ nên không thể đồng thời xảy ra với $A$. Các biến cố còn lại đều có thể đồng thời xảy ra với $A$, chẳng hạn lần thứ nhất sấp và lần thứ hai ngửa. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Nhận biết và biểu diễn biến cố hợp, giao, xung khắc, độc lập",
+          "kien_thuc": "Biến cố hợp, biến cố giao, biến cố xung khắc, biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu thuần lý thuyết",
+          "prompt": "Hai biến cố $A$ và $B$ xung khắc khi và chỉ khi",
+          "options": [
+            "$A \\cup B = \\Omega$",
+            "$A = B$",
+            "$P(AB) = P(A) \\cdot P(B)$",
+            "$A \\cap B = \\varnothing$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$A$ và $B$ xung khắc khi và chỉ khi chúng không đồng thời xảy ra, tức là $A \\cap B = \\varnothing$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Vận dụng công thức cộng xác suất",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố $A$ và $B$ với $P(A) = 0{,}55$, $P(B) = 0{,}5$ và $P(AB) = 0{,}25$. Giá trị của $P(A \\cup B)$ bằng",
+          "options": [
+            "$1{,}05$",
+            "$0{,}8$",
+            "$0{,}275$",
+            "$0{,}2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.55+0.5-0.25,6)})()",
+          "explanation": "$P(A \\cup B) = P(A) + P(B) - P(AB) = 0{,}55 + 0{,}5 - 0{,}25 = 0{,}8$. Phương án A quên trừ $P(AB)$ và lớn hơn $1$, vô lí. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về xác suất",
+          "kien_thuc": "Vận dụng các quy tắc tính xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đoàn khách du lịch có $40$ người, trong đó có $9$ người đến từ Huế và $7$ người đến từ Đà Nẵng. Chọn ngẫu nhiên một người trong đoàn. Xác suất để người được chọn đến từ Huế hoặc đến từ Đà Nẵng bằng",
+          "options": [
+            "$\\dfrac{2}{5}$",
+            "$\\dfrac{3}{5}$",
+            "$\\dfrac{9}{40}$",
+            "$\\dfrac{7}{40}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Gọi $A$, $B$ là biến cố người được chọn đến từ Huế, từ Đà Nẵng. $A$ và $B$ xung khắc nên $P(A \\cup B) = \\dfrac{9}{40} + \\dfrac{7}{40} = \\dfrac{16}{40} = \\dfrac{2}{5}$. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Kết hợp công thức cộng và công thức nhân xác suất",
+          "kien_thuc": "Các quy tắc tính xác suất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Xét hai biến cố $A$: “Lần thứ nhất xuất hiện mặt có số chấm không vượt quá $2$” và $B$: “Lần thứ hai xuất hiện mặt có số chấm lẻ”. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$A$ và $B$ là hai biến cố độc lập.",
+            "$P(A) = \\dfrac{1}{3}$.",
+            "$P(AB) = \\dfrac{1}{6}$.",
+            "$P(A \\cup B) = \\dfrac{5}{6}$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const xx=()=>{const r=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)r.push([a,b]);return r},xs=(X,f)=>X.filter(f).length/X.length,ok=(a,b)=>Math.abs(a-b)<1e-9;return (X=>{const A=([a])=>a<=2,B=([a,b])=>b%2===1;return [ok(xs(X,x=>A(x)&&B(x)),xs(X,A)*xs(X,B)),ok(xs(X,A),1/3),ok(xs(X,x=>A(x)&&B(x)),1/6),ok(xs(X,x=>A(x)||B(x)),5/6)]})(xx())})()",
+          "explanation": "a) Đúng. Kết quả của lần gieo này không ảnh hưởng tới lần gieo kia.\nb) Đúng. $P(A) = \\dfrac{2}{6} = \\dfrac{1}{3}$.\nc) Đúng. $P(AB) = P(A) \\cdot P(B) = \\dfrac{1}{3} \\cdot \\dfrac{1}{2} = \\dfrac{1}{6}$.\nd) Sai. $P(A \\cup B) = \\dfrac{1}{3} + \\dfrac{1}{2} - \\dfrac{1}{6} = \\dfrac{2}{3}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về xác suất",
+          "kien_thuc": "Vận dụng các quy tắc tính xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai chuyến bay của hai hãng hàng không $X$ và $Y$ hoạt động độc lập với nhau. Xác suất để chuyến bay của hãng $X$ và hãng $Y$ khởi hành đúng giờ tương ứng là $0{,}95$ và $0{,}9$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Xác suất để cả hai chuyến bay khởi hành đúng giờ bằng $0{,}855$.",
+            "Xác suất để chuyến bay của hãng $X$ đúng giờ còn chuyến bay của hãng $Y$ không đúng giờ bằng $0{,}095$.",
+            "Xác suất để cả hai chuyến bay đều không khởi hành đúng giờ bằng $0{,}05$.",
+            "Xác suất để có ít nhất một chuyến bay khởi hành đúng giờ bằng $0{,}995$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(0.95*0.9,0.855),ok(0.95*0.1,0.095),ok(0.05*0.1,0.05),ok(1-0.05*0.1,0.995)]})()",
+          "explanation": "a) Đúng. $0{,}95 \\cdot 0{,}9 = 0{,}855$.\nb) Đúng. $0{,}95 \\cdot 0{,}1 = 0{,}095$.\nc) Sai. $0{,}05 \\cdot 0{,}1 = 0{,}005$.\nd) Đúng. $1 - 0{,}005 = 0{,}995$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Vận dụng công thức cộng xác suất",
+          "kien_thuc": "Công thức cộng xác suất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai biến cố $A$ và $B$ với $P(A) = 0{,}7$, $P(B) = 0{,}45$ và $P(A \\cup B) = 0{,}95$. Tính $P(AB)$.",
+          "answer": [
+            "0,2",
+            "0.2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.7+0.45-0.95,6)})()",
+          "explanation": "$P(AB) = P(A) + P(B) - P(A \\cup B) = 0{,}7 + 0{,}45 - 0{,}95 = 0{,}2$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Vận dụng công thức nhân xác suất",
+          "kien_thuc": "Công thức nhân xác suất cho hai biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Túi $I$ có $3$ viên bi màu xanh và $1$ viên bi màu đỏ; túi $II$ có $2$ viên bi màu xanh và $3$ viên bi màu đỏ. Các viên bi có cùng kích thước và khối lượng. Từ mỗi túi, lấy ngẫu nhiên một viên bi. Tính xác suất để hai viên bi lấy ra đều màu xanh.",
+          "answer": [
+            "0,3",
+            "0.3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(3/4*2/5,6)})()",
+          "explanation": "Hai biến cố lấy được bi xanh từ túi $I$ và từ túi $II$ độc lập, có xác suất lần lượt bằng $\\dfrac{3}{4}$ và $\\dfrac{2}{5}$. Vậy xác suất cần tìm bằng $\\dfrac{3}{4} \\cdot \\dfrac{2}{5} = 0{,}3$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đếm số phần tử của biến cố hợp, biến cố giao",
+          "kien_thuc": "Biến cố hợp, biến cố giao là tập con của không gian mẫu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $50$ tấm thẻ cùng loại được đánh số từ $1$ đến $50$. Rút ngẫu nhiên một tấm thẻ. Xét hai biến cố $A$: “Số ghi trên thẻ chia hết cho $3$” và $B$: “Số ghi trên thẻ chia hết cho $4$”. Biến cố $AB$ có bao nhiêu phần tử?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(X,f)=>X.filter(f).length;return dem(day(1,50),k=>k%12===0)})()",
+          "explanation": "$AB$ xảy ra khi số ghi trên thẻ chia hết cho cả $3$ và $4$, tức là chia hết cho $12$. $AB = \\{12; 24; 36; 48\\}$ có $4$ phần tử."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về xác suất",
+          "kien_thuc": "Vận dụng các quy tắc tính xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một công ty có $60$ nhân viên, trong đó có $35$ người thành thạo tiếng Anh, $20$ người thành thạo tiếng Nhật và $10$ người thành thạo cả hai thứ tiếng. Chọn ngẫu nhiên một nhân viên của công ty. Tính xác suất để người được chọn không thành thạo thứ tiếng nào trong hai thứ tiếng đó.",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "verify": "(60-(35+20-10))/60",
+          "explanation": "Gọi $A$, $B$ là biến cố người được chọn thành thạo tiếng Anh, tiếng Nhật. $P(A \\cup B) = \\dfrac{35 + 20 - 10}{60} = \\dfrac{45}{60} = 0{,}75$. Xác suất cần tìm bằng $1 - 0{,}75 = 0{,}25$."
+        }
+      ]
+    }
+  ]
+}

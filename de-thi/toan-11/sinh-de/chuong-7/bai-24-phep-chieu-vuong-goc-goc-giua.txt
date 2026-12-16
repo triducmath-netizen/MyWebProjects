@@ -1,0 +1,346 @@
+@chapter Chương VII. Quan hệ vuông góc trong không gian
+@topic Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng
+@file bai-24-phep-chieu-vuong-goc-goc-giua
+@slug bai24-phep-chieu-vuong-goc-goc-giua-duong-thang-va-mat-phang
+@hinh bai-24
+@t1 Nhận biết và xác định hình chiếu vuông góc | Phép chiếu vuông góc, hình chiếu vuông góc của điểm, đường thẳng
+@t2 Vận dụng định lí ba đường vuông góc | Định lí ba đường vuông góc
+@t3 Nhận biết góc giữa đường thẳng và mặt phẳng | Khái niệm góc giữa đường thẳng và mặt phẳng
+@t4 Tính góc giữa đường thẳng và mặt phẳng trong hình chóp | Xác định và tính góc giữa đường thẳng và mặt phẳng trong hình chóp
+@t5 Tính góc giữa đường thẳng và mặt phẳng trong hình hộp, lăng trụ, tứ diện | Xác định và tính góc giữa đường thẳng và mặt phẳng trong hình hộp, lăng trụ, tứ diện
+@t6 Bài toán thực tế về góc giữa đường thẳng và mặt phẳng | Vận dụng góc giữa đường thẳng và mặt phẳng vào thực tiễn
+
+## tb DBACBDCA hình chiếu vuông góc của điểm và đường thẳng, định lí ba đường vuông góc, góc giữa đường thẳng và mặt phẳng trong hình chóp, hình hộp, bài toán chiếc thang, bóng cột cờ và máy bay cất cánh.
+#NB t3 TD
+Q Cho đường thẳng $a$ không vuông góc với mặt phẳng $(P)$. Góc giữa đường thẳng $a$ và mặt phẳng $(P)$ là góc giữa $a$ và
+* hình chiếu vuông góc của $a$ trên $(P)$
+- một đường thẳng bất kì nằm trong $(P)$
+- một đường thẳng vuông góc với $(P)$
+- một đường thẳng bất kì cắt $(P)$
+N câu thuần lý thuyết
+E Theo định nghĩa, nếu đường thẳng $a$ không vuông góc với mặt phẳng $(P)$ thì góc giữa $a$ và $(P)$ là góc giữa $a$ và hình chiếu vuông góc $a'$ của nó trên $(P)$.
+#NB t1 TD
+Q Cho hình chóp $S.ABCD$ có $SA \perp (ABCD)$ (hình bên). Hình chiếu vuông góc của đường thẳng $SC$ trên mặt phẳng $(ABCD)$ là đường thẳng
+F {m:['sa4',2.8,3.4,2.9],u:46,an:['S A D v']}
+* $AC$
+- $AB$
+- $AD$
+- $BC$
+V (C=>[[0,0],C,[0,0],[0,0]].map((p,i)=>i===0&&gdd([0,0,0],[1,0,0],[0,0,0],[0,0,1])===90))([1,2])
+E $SA \perp (ABCD)$ nên hình chiếu vuông góc của $S$ trên $(ABCD)$ là $A$; điểm $C$ thuộc $(ABCD)$ nên có hình chiếu là chính nó. Vậy hình chiếu vuông góc của $SC$ trên $(ABCD)$ là $AC$.
+#TH t4 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \perp (ABCD)$ (hình bên). Góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng góc nào sau đây?
+F {m:['sa4',2.4,3.4,2.9],u:46,an:['S A D v']}
+* $\widehat{SBA}$
+- $\widehat{BSA}$
+- $\widehat{SBC}$
+- $\widehat{SBD}$
+V ((A,B,C,D,S)=>[[S,B,A],[B,S,A],[S,B,C],[S,B,D]].map(([X,O,Y])=>gdd(O,X,O,Y)===gdm(S,B,A,B,C)))([0,0,0],[2.4,0,0],[2.4,3.4,0],[0,3.4,0],[0,0,2.9])
+E $SA \perp (ABCD)$ nên $AB$ là hình chiếu vuông góc của $SB$ trên $(ABCD)$. Do đó $(SB, (ABCD)) = (SB, AB) = \widehat{SBA}$. Phương án @2 là góc phụ với góc cần tìm.
+#NB t1 GT
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Hình chiếu vuông góc của điểm $A$ trên mặt phẳng $(A'B'C'D')$ là điểm
+F {m:['hop',3,3,3],u:44}
+* $A'$
+- $B'$
+- $C'$
+- $D'$
+V [[1,0,0],[0,0,0],[0,1,0],[1,1,0]].map(X=>gdm([1,0,1],X,[0,0,0],[1,0,0],[0,1,0])===90)
+E $AA' \perp A'B'$ và $AA' \perp A'D'$ nên $AA' \perp (A'B'C'D')$. Vậy hình chiếu vuông góc của $A$ trên $(A'B'C'D')$ là $A'$.
+#TH t5 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa đường thẳng $AB'$ và mặt phẳng $(A'B'C'D')$ bằng
+F {m:['hop',3,3,3],u:46,p3:{"B'":'se!'},ds:["A B'"]}
+* $45°$
+- $30°$
+- $60°$
+- $90°$
+V gdm([1,0,1],[0,0,0],[0,0,0],[1,0,0],[0,1,0])
+E $AA' \perp (A'B'C'D')$ nên $A'B'$ là hình chiếu vuông góc của $AB'$ trên $(A'B'C'D')$. Góc cần tìm bằng $\widehat{AB'A'} = 45°$ vì $ABB'A'$ là hình vuông.
+#NB t3 TD
+Q Trong không gian, nếu đường thẳng $a$ song song với mặt phẳng $(P)$ thì góc giữa $a$ và $(P)$ bằng
+* $0°$
+- $90°$
+- $180°$
+- $45°$
+N câu thuần lý thuyết
+E Khi $a$ song song với $(P)$, hình chiếu vuông góc $a'$ của $a$ trên $(P)$ song song với $a$ nên góc giữa $a$ và $(P)$ bằng $0°$. Phương án @3 sai vì góc giữa đường thẳng và mặt phẳng không vượt quá $90°$.
+#TH t2 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$ (hình bên). Đường thẳng $m$ nằm trong mặt phẳng $(ABC)$ và $m \perp SC$. Khẳng định nào sau đây đúng?
+F {m:['sa3',[2.2,1.8],3.6,2.8],u:48,an:['S A C v']}
+* $m \perp AC$
+- $m \perp AB$
+- $m \perp BC$
+- $m$ song song với $BC$
+V ((A,B,C,S)=>{const m=[1,0,0],O=[0,0,0];return [gdd(O,m,S,C)===90&&gdd(O,m,A,C)===90,gdd(O,m,A,B)===90,gdd(O,m,B,C)===90,gdd(O,m,B,C)===0]})([0,0,0],[2.2,1.8,0],[0,3.6,0],[0,0,2.8])
+E $AC$ là hình chiếu vuông góc của $SC$ trên $(ABC)$. Theo định lí ba đường vuông góc, $m$ nằm trong $(ABC)$ và $m \perp SC$ khi và chỉ khi $m \perp AC$.
+#TH t6 MH,GQ tt
+Q Một chiếc thang dài $4$ m dựa vào bức tường thẳng đứng, chân thang đặt trên mặt đất nằm ngang và cách chân tường $2$ m (hình bên). Góc giữa chiếc thang và mặt đất bằng
+F {p:{A:[0,3.46,'nw!'],B:[0,0,'sw!'],C:[2,0,'s!'],t:[0,4.1],d:[3,0]},u:50,sg:['B t','B d','A C 0 #1565c0'],dm:['B C 2_m -0.55','A C 4_m 0.4']}
+* $60°$
+- $30°$
+- $45°$
+- $75°$
+V rd(Math.acos(2/4)*180/Math.PI,6)
+E Gọi $A$ là đầu thang, $B$ là chân tường, $C$ là chân thang. $AB$ vuông góc với mặt đất nên $BC$ là hình chiếu vuông góc của $AC$ trên mặt đất. Góc cần tìm bằng $\widehat{ACB}$ với $\cos \widehat{ACB} = \dfrac{BC}{AC} = \dfrac{1}{2}$, suy ra góc đó bằng $60°$. Phương án @2 là góc giữa thang và bức tường.
+#TH t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a\sqrt{2}$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa4',2.6,2.6,3.68],u:48,ds:['A C'],an:['S A D v']}
++ Hình chiếu vuông góc của đường thẳng $SC$ trên mặt phẳng $(ABCD)$ là đường thẳng $AC$. || $SA \perp (ABCD)$ nên hình chiếu của $S$ là $A$.
++ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng $45°$. || Góc cần tìm là $\widehat{SCA}$. Vì $AC = a\sqrt{2} = SA$ nên tam giác $SAC$ vuông cân tại $A$, $\widehat{SCA} = 45°$.
+- Góc giữa đường thẳng $SD$ và mặt phẳng $(ABCD)$ bằng $45°$. || Góc cần tìm là $\widehat{SDA}$ với $\tan \widehat{SDA} = \dfrac{SA}{AD} = \sqrt{2} ≠ 1$.
++ Góc giữa đường thẳng $AB$ và mặt phẳng $(SAD)$ bằng $90°$. || $AB \perp AD$ và $AB \perp SA$ nên $AB \perp (SAD)$.
+V ((A,B,C,D,S)=>[gdm(S,A,A,B,C)===90,gdm(S,C,A,B,C)===45,gdm(S,D,A,B,C)===45,gdm(A,B,S,A,D)===90])([0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,Math.SQRT2])
+#TH t6 MH,GQ tt
+Q Một cột cờ $AB$ cao $12$ m dựng vuông góc với mặt sân phẳng tại $B$. Tại một thời điểm, bóng của cột cờ trên mặt sân là đoạn thẳng $BC$ dài $12$ m, trong đó $C$ là bóng của đỉnh cột $A$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{B:[0,0,0,'w!'],A:[0,0,3.2,'n!'],C:[0.8,3.1,0,'se!'],e:[1.8,-1.2,0],f:[1.8,4.4,0],g:[-1,3.9,0],h:[-1,-1.7,0]},fill:['e f g h'],u:46,sg:['A B','B C','A C 0 #c62828']}
++ Góc giữa đường thẳng $AC$ và mặt sân bằng góc $ACB$. || $AB$ vuông góc với mặt sân nên $BC$ là hình chiếu vuông góc của $AC$ trên mặt sân.
++ Tia nắng tạo với mặt sân một góc $45°$. || Tam giác $ABC$ vuông tại $B$ có $AB = BC = 12$ m nên $\widehat{ACB} = 45°$.
+- Góc giữa tia nắng $AC$ và cột cờ bằng $60°$. || Góc đó bằng $\widehat{BAC} = 90° - 45° = 45°$.
+- Vào thời điểm tia nắng tạo với mặt sân góc $60°$, bóng của cột cờ dài $12\sqrt{3}$ m. || Khi đó bóng dài $\dfrac{12}{\tan 60°} = 4\sqrt{3}$ (m).
+V ((A,B,C)=>[gdd(C,A,C,B)===gdm(A,C,B,C,[12,0,0]),gdm(A,C,B,C,[12,0,0])===45,gdd(A,B,A,C)===60,ok(12/Math.sqrt(3),12*Math.sqrt(3))])([0,0,12],[0,0,0],[0,12,0])
+#TH t4 TD
+Q Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $2$, $SA \perp (ABC)$ và $SA = 2\sqrt{3}$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$.
+F {m:['sa3',[1.9,1.1],2.2,3.81],u:50,kx:0.2,ky:0.5,an:['S A C v']}
+A 60
+V gdm([0,0,2*Math.sqrt(3)],[2,0,0],[0,0,0],[1,0,0],[0,1,0])
+E $AB$ là hình chiếu vuông góc của $SB$ trên $(ABC)$ nên góc cần tìm bằng $\widehat{SBA}$. Tam giác $SAB$ vuông tại $A$ có $\tan \widehat{SBA} = \dfrac{SA}{AB} = \sqrt{3}$ nên $\widehat{SBA} = 60°$.
+#TH t5 TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các mặt là hình chữ nhật với $AB = 3$, $AD = 4$, $AA' = 5$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa đường thẳng $AC'$ và mặt phẳng $(A'B'C'D')$.
+F {m:['hop',2.1,2.8,3.5],u:46,ds:["A C'","A' C'"]}
+A 45
+V gdm([3,0,5],[0,4,0],[0,0,0],[1,0,0],[0,1,0])
+E $AA' \perp A'B'$, $AA' \perp A'D'$ nên $AA' \perp (A'B'C'D')$ và $A'C'$ là hình chiếu vuông góc của $AC'$ trên $(A'B'C'D')$. Ta có $A'C' = \sqrt{3^2 + 4^2} = 5 = AA'$ nên tam giác $AA'C'$ vuông cân tại $A'$. Góc cần tìm bằng $\widehat{AC'A'} = 45°$.
+#TH t1 TD
+Q Cho hình chóp $S.ABC$ có $SA = SB = SC$, tam giác $ABC$ vuông tại $A$ và $BC = 10$. Gọi $H$ là hình chiếu vuông góc của $S$ trên mặt phẳng $(ABC)$ (hình bên). Tính độ dài đoạn thẳng $AH$.
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[2.4,0,0,'w!'],C:[0,3.2,0,'e!'],H:['B','C',0.5,'s'],S:[1.2,1.6,3,'n!']},kx:0.6,ky:0.35,u:48,sg:['S B','S C','B C','S H'],ds:['S A','A B','A C','A H'],an:['B A C v']}
+A 5
+V 10/2
+E Các tam giác vuông $SHA$, $SHB$, $SHC$ có $SH$ chung và $SA = SB = SC$ nên bằng nhau, suy ra $HA = HB = HC$. Vậy $H$ là tâm đường tròn ngoại tiếp tam giác $ABC$ vuông tại $A$, tức là trung điểm của $BC$. Do đó $AH = \dfrac{BC}{2} = 5$.
+#VD t6 MH,GQ tt
+Q Trong $2$ phút đầu kể từ khi cất cánh, một máy bay bay theo một đường thẳng với tốc độ không đổi $270$ km/h và đường bay tạo với mặt đất nằm ngang một góc $10°$. Hỏi sau $2$ phút đó, máy bay ở độ cao bao nhiêu kilômét so với mặt đất (làm tròn kết quả đến hàng phần trăm)?
+A 1,56
+V rd(270*2/60*Math.sin(Math.PI/18),2)
+E Sau $2$ phút, máy bay bay được quãng đường $AB = 270 \cdot \dfrac{2}{60} = 9$ (km). Gọi $H$ là hình chiếu vuông góc của $B$ trên mặt đất thì $\widehat{BAH} = 10°$. Độ cao của máy bay là $BH = AB \cdot \sin 10° = 9 \cdot \sin 10° ≈ 1,56$ (km).
+
+## kha CDABACBD hình chiếu vuông góc, định lí ba đường vuông góc, góc giữa đường thẳng và mặt phẳng trong hình chóp, hình lăng trụ, bài toán bóng nắng, thiết bị bay và thang cuốn.
+#NB t1 TD
+Q Khẳng định nào sau đây sai?
+* Hình chiếu vuông góc của một đường thẳng trên một mặt phẳng luôn là một đường thẳng.
+- Góc giữa đường thẳng và mặt phẳng không vượt quá $90°$.
+- Đường thẳng vuông góc với mặt phẳng thì tạo với mặt phẳng đó góc $90°$.
+- Đường thẳng nằm trong mặt phẳng thì tạo với mặt phẳng đó góc $0°$.
+N câu thuần lý thuyết
+E Nếu đường thẳng vuông góc với mặt phẳng thì hình chiếu vuông góc của nó trên mặt phẳng đó chỉ là một điểm. Vậy khẳng định ở phương án @1 sai.
+#TH t2 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi không phải là hình vuông và $SA \perp (ABCD)$ (hình bên). Đường thẳng nào sau đây vuông góc với đường thẳng $SC$?
+F {p3:{A:[0,0,0,'nw!'],B:[2.6,-1.5,0,'w!'],C:[2.6,1.5,0,'s!'],D:[0,3,0,'e!'],S:[0,0,2.9,'n!']},u:48,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D','A C','B D'],an:['S A D v']}
+* $BD$
+- $AB$
+- $AD$
+- $CD$
+V ((A,B,C,D,S)=>[[B,D],[A,B],[A,D],[C,D]].map(([X,Y])=>gdd(X,Y,S,C)===90))([0,0,0],[1.5*Math.sqrt(3),-1.5,0],[1.5*Math.sqrt(3),1.5,0],[0,3,0],[0,0,2.9])
+E $AC$ là hình chiếu vuông góc của $SC$ trên $(ABCD)$. $ABCD$ là hình thoi nên $BD \perp AC$. Theo định lí ba đường vuông góc, $BD \perp SC$. Các đường thẳng $AB$, $AD$, $CD$ không vuông góc với $AC$ nên không vuông góc với $SC$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$ và $SA \perp (ABCD)$ (hình bên). Biết góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng $60°$. Độ dài cạnh $SA$ bằng
+F {m:['sa4',1.7,1.7,4.16],u:48,ds:['A C'],an:['S A D v']}
+* $a\sqrt{6}$
+- $a\sqrt{2}$
+- $a\sqrt{3}$
+- $\dfrac{a\sqrt{6}}{3}$
+V [Math.sqrt(6),Math.SQRT2,Math.sqrt(3),Math.sqrt(6)/3].map(h=>gdm([0,0,h],[1,1,0],[0,0,0],[1,0,0],[0,1,0])===60)
+E $AC$ là hình chiếu vuông góc của $SC$ trên $(ABCD)$ nên $\widehat{SCA} = 60°$. Ta có $AC = a\sqrt{2}$, do đó $SA = AC \cdot \tan 60° = a\sqrt{2} \cdot \sqrt{3} = a\sqrt{6}$. Phương án @3 do nhầm $AC$ với cạnh của hình vuông.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a\sqrt{2}$ (hình bên). Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng
+F {m:['sa4',2.5,2.5,3.54],u:48,an:['S A D v']}
+* $30°$
+- $45°$
+- $60°$
+- $90°$
+V gdm([0,0,Math.SQRT2],[1,1,0],[0,0,0],[1,0,0],[0,0,1])
+E $BC \perp AB$ và $BC \perp SA$ nên $BC \perp (SAB)$. Do đó $SB$ là hình chiếu vuông góc của $SC$ trên $(SAB)$ và góc cần tìm bằng $\widehat{CSB}$. Ta có $SB = \sqrt{SA^2 + AB^2} = a\sqrt{3}$ nên $\tan \widehat{CSB} = \dfrac{BC}{SB} = \dfrac{1}{\sqrt{3}}$, suy ra $\widehat{CSB} = 30°$. Phương án @2 là góc giữa $SC$ và mặt phẳng $(ABCD)$.
+#VD t5 TD,GQ
+Q Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$, các mặt bên là hình vuông (hình bên). Gọi $\alpha$ là góc giữa đường thẳng $AB'$ và mặt phẳng $(BCC'B')$. Giá trị $\sin \alpha$ bằng
+F {m:['lt3',[2.77,1.6],3.2,3.2],u:48,kx:0.2,ky:0.4,sg:["A B' 0 #1565c0"]}
+* $\dfrac{\sqrt{6}}{4}$
+- $\dfrac{\sqrt{10}}{4}$
+- $\dfrac{\sqrt{2}}{2}$
+- $\dfrac{\sqrt{3}}{2}$
+V (g=>[Math.sqrt(6)/4,Math.sqrt(10)/4,Math.SQRT1_2,Math.sqrt(3)/2].map(v=>Math.abs(Math.sin(g*Math.PI/180)-v)<1e-5))(gdm([0,0,1],[Math.sqrt(3)/2,0.5,0],[Math.sqrt(3)/2,0.5,0],[0,1,0],[0,1,1]))
+E Gọi $M$ là trung điểm của $BC$ thì $AM \perp BC$. $BB' \perp AB$, $BB' \perp BC$ nên $BB' \perp (ABC)$, suy ra $BB' \perp AM$. Do đó $AM \perp (BCC'B')$ và $B'M$ là hình chiếu vuông góc của $AB'$ trên $(BCC'B')$, $\alpha = \widehat{AB'M}$. Ta có $AM = \dfrac{a\sqrt{3}}{2}$, $AB' = a\sqrt{2}$ nên $\sin \alpha = \dfrac{AM}{AB'} = \dfrac{\sqrt{3}}{2\sqrt{2}} = \dfrac{\sqrt{6}}{4}$. Phương án @2 là giá trị $\cos \alpha$.
+#TH t1 TD
+Q Cho tứ diện $ABCD$ có $AB = AC = AD$ (hình bên). Hình chiếu vuông góc của điểm $A$ trên mặt phẳng $(BCD)$ là
+F {m:['tu',[1.14,1.71,3.2],[0,0,0],[3,1.2,0],[0,4,0]],u:48}
+* tâm đường tròn ngoại tiếp tam giác $BCD$
+- trọng tâm tam giác $BCD$
+- trực tâm tam giác $BCD$
+- tâm đường tròn nội tiếp tam giác $BCD$
+N câu hỏi về tính chất, hình minh họa kèm theo
+E Gọi $H$ là hình chiếu vuông góc của $A$ trên $(BCD)$. Các tam giác vuông $AHB$, $AHC$, $AHD$ có $AH$ chung và cạnh huyền bằng nhau nên bằng nhau, suy ra $HB = HC = HD$. Vậy $H$ là tâm đường tròn ngoại tiếp tam giác $BCD$. Các phương án còn lại chỉ đúng khi tam giác $BCD$ đều.
+#TH t3 TD
+Q Cho đường thẳng $\Delta$ vuông góc với mặt phẳng $(P)$ và đường thẳng $a$ cắt $(P)$. Biết góc giữa $a$ và $\Delta$ bằng $35°$. Góc giữa $a$ và $(P)$ bằng
+* $55°$
+- $35°$
+- $145°$
+- $65°$
+V 90-35
+E Vì $\Delta \perp (P)$ nên $(a, (P)) = 90° - (a, \Delta) = 90° - 35° = 55°$.
+#VD t6 MH,GQ tt
+Q Một cây cột dựng vuông góc với mặt đất phẳng. Vào lúc tia nắng tạo với mặt đất góc $30°$, bóng của cột trên mặt đất dài $l_1$; vào lúc tia nắng tạo với mặt đất góc $60°$, bóng của cột dài $l_2$. Khẳng định nào sau đây đúng?
+* $l_1 = 3l_2$
+- $l_1 = 2l_2$
+- $l_1 = \sqrt{3}l_2$
+- $l_2 = 3l_1$
+V (k=>[3,2,Math.sqrt(3),1/3].map(v=>ok(v,k)))(Math.tan(Math.PI/3)/Math.tan(Math.PI/6))
+E Gọi $h$ là chiều cao của cột. Góc giữa tia nắng và mặt đất bằng góc giữa tia nắng và bóng của cột, nên $l_1 = \dfrac{h}{\tan 30°} = h\sqrt{3}$ và $l_2 = \dfrac{h}{\tan 60°} = \dfrac{h}{\sqrt{3}}$. Do đó $\dfrac{l_1}{l_2} = 3$. Phương án @2 do nhầm độ dài bóng tỉ lệ với số đo góc.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tâm $O$ và $SA = SB = SC = SD = a$. Gọi $M$ là trung điểm của $CD$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['deu4',3.4,2.4,1],u:50,p3:{M:['D','C',0.5,'ne'],O:'s!'},ds:['O M','S M']}
++ Hình chiếu vuông góc của đường thẳng $SA$ trên mặt phẳng $(ABCD)$ là đường thẳng $OA$. || $SO \perp AC$, $SO \perp BD$ nên $SO \perp (ABCD)$, hình chiếu của $S$ là $O$.
+- Góc giữa đường thẳng $SA$ và mặt phẳng $(ABCD)$ bằng $60°$. || $\cos \widehat{SAO} = \dfrac{OA}{SA} = \dfrac{\sqrt{2}}{2}$ nên góc đó bằng $45°$.
++ Góc giữa đường thẳng $BD$ và mặt phẳng $(SAC)$ bằng $90°$. || $BD \perp AC$, $BD \perp SO$ nên $BD \perp (SAC)$.
++ Gọi $\alpha$ là góc giữa đường thẳng $SM$ và mặt phẳng $(ABCD)$ thì $\tan \alpha = \sqrt{2}$. || $\alpha = \widehat{SMO}$, $SO = \sqrt{a^2 - \dfrac{a^2}{2}} = \dfrac{a\sqrt{2}}{2}$, $OM = \dfrac{a}{2}$ nên $\tan \alpha = \sqrt{2}$.
+V ((A,B,C,D,S,O)=>[gdm(S,O,A,B,C)===90,gdm(S,A,A,B,C)===60,gdm(B,D,S,A,C)===90,Math.abs(Math.tan(gdm(S,td(C,D),A,B,C)*Math.PI/180)-Math.SQRT2)<1e-4])([1,0,0],[1,1,0],[0,1,0],[0,0,0],[0.5,0.5,Math.SQRT1_2],[0.5,0.5,0])
+#VD t6 MH,GQ tt
+Q Một thiết bị bay không người lái xuất phát từ điểm $A$ trên mặt đất nằm ngang, bay theo đoạn thẳng $AB$ dài $100$ m và tạo với mặt đất góc $30°$. Từ $B$, thiết bị bay tiếp $50$ m theo phương nằm ngang đến điểm $C$, trong cùng mặt phẳng thẳng đứng chứa $AB$ và ngày càng xa $A$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'sw'],B:[4.33,2.5,'n'],C:[6.83,2.5,'e'],d:[7.6,0],c:[-0.7,0]},u:46,sg:['c d','A B 0 #1565c0','B C 0 #1565c0'],an:['d A B 30° 0.9']}
++ Tại $B$, thiết bị ở độ cao $50$ m so với mặt đất. || Gọi $H$ là hình chiếu vuông góc của $B$ trên mặt đất thì $BH = AB \cdot \sin 30° = 50$ (m).
++ Hình chiếu vuông góc của đoạn thẳng $AB$ trên mặt đất dài $50\sqrt{3}$ m. || $AH = AB \cdot \cos 30° = 50\sqrt{3}$ (m).
+- Tại $C$, thiết bị ở độ cao $75$ m so với mặt đất. || $BC$ song song với mặt đất nên $C$ và $B$ có cùng độ cao $50$ m.
+- Góc giữa đường thẳng $AC$ và mặt đất lớn hơn $30°$. || Gọi $K$ là hình chiếu vuông góc của $C$ trên mặt đất: $CK = 50$ m, $AK = 50\sqrt{3} + 50$ (m) nên $\tan \widehat{CAK} = \dfrac{1}{\sqrt{3} + 1} < \dfrac{1}{\sqrt{3}} = \tan 30°$. Góc này nhỏ hơn $30°$.
+V ((x,y)=>[ok(y,50),ok(x,50*Math.sqrt(3)),ok(y,75),Math.atan2(y,x+50)>Math.PI/6])(100*Math.cos(Math.PI/6),100*Math.sin(Math.PI/6))
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $SA = 4$, $AB = 3$, $BC = 4$ (hình bên). Gọi $\alpha$ là góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$. Tính $\tan \alpha$.
+F {m:['sa3',[1.68,1.26],3.5,2.8],u:54,kx:0.2,ky:0.6,an:['S A C v','A B C v']}
+A 0,8
+V rd(Math.tan(gdm([0,0,4],[3,4,0],[0,0,0],[3,0,0],[0,0,4])*Math.PI/180),4)
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$. Do đó $SB$ là hình chiếu vuông góc của $SC$ trên $(SAB)$ và $\alpha = \widehat{CSB}$. Ta có $SB = \sqrt{4^2 + 3^2} = 5$ nên $\tan \alpha = \dfrac{BC}{SB} = \dfrac{4}{5} = 0,8$.
+#TH t2 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$ và $SA = 8$. Kẻ $AM \perp BC$ ($M$ thuộc $BC$) (hình bên). Biết $AM = 6$ và $BC = 5$, tính diện tích tam giác $SBC$.
+F {m:['sa3',[2.4,1.2],2.7,3.4],u:52,kx:0.3,ky:0.5,p3:{M:['B','C',0.54,'se']},sg:['S M'],ds:['A M'],an:['S A C v']}
+A 25
+V 5*Math.hypot(8,6)/2
+E $AM$ là hình chiếu vuông góc của $SM$ trên $(ABC)$ và $BC \perp AM$ nên theo định lí ba đường vuông góc, $BC \perp SM$. Tam giác $SAM$ vuông tại $A$ nên $SM = \sqrt{8^2 + 6^2} = 10$. Vậy diện tích tam giác $SBC$ bằng $\dfrac{1}{2} \cdot BC \cdot SM = \dfrac{1}{2} \cdot 5 \cdot 10 = 25$.
+#VD t1 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB = 6$, $BC = 8$ và $SA = SB = SC = SD$ (hình bên). Biết mỗi cạnh bên tạo với mặt phẳng $(ABCD)$ góc $60°$, tính độ dài cạnh $SA$.
+F {p3:{A:[3.2,0,0,'w!'],B:[3.2,2.4,0,'se!'],C:[0,2.4,0,'e!'],D:[0,0,0,'nw!'],O:[1.6,1.2,0,'w!'],S:[1.6,1.2,3.46,'n!']},kx:0.5,ky:0.3,u:50,sg:['S A','S B','S C','A B','B C'],ds:['S D','A D','D C','A C','B D','S O']}
+A 10
+V rd(5/Math.cos(Math.PI/3),6)
+E Gọi $O$ là tâm của hình chữ nhật $ABCD$. Các tam giác $SAC$, $SBD$ cân tại $S$ nên $SO \perp AC$, $SO \perp BD$, suy ra $SO \perp (ABCD)$. Do đó $OA$ là hình chiếu vuông góc của $SA$ trên $(ABCD)$ và $\widehat{SAO} = 60°$. $AC = \sqrt{6^2 + 8^2} = 10$ nên $OA = 5$. Vậy $SA = \dfrac{OA}{\cos 60°} = 10$.
+#VD t6 MH,GQ tt
+Q Một thang cuốn trong trung tâm thương mại nối hai tầng có sàn nằm ngang, sàn tầng trên cao hơn sàn tầng dưới $5$ m. Thang cuốn là đường thẳng tạo với mặt sàn góc $30°$ và chuyển động với tốc độ $0,5$ m/s. Một người đứng yên trên thang cuốn thì sau bao nhiêu giây sẽ đi hết thang để lên tầng trên?
+A 20
+V rd(5/Math.sin(Math.PI/6)/0.5,6)
+E Gọi $AB$ là thang cuốn ($A$ ở tầng dưới, $B$ ở tầng trên) và $H$ là hình chiếu vuông góc của $B$ trên sàn tầng dưới. Khi đó $BH = 5$ m và $\widehat{BAH} = 30°$ nên $AB = \dfrac{BH}{\sin 30°} = 10$ (m). Thời gian cần tìm là $\dfrac{10}{0,5} = 20$ (giây).
+
+## gioi ACDBCBAD đếm khẳng định đúng, góc giữa đường thẳng và mặt phẳng chứa mặt bên, mặt chéo, hình chóp có các cạnh bên bằng nhau, tứ diện vuông, bài toán dây nối hai cột, bóng nắng trên tường và đo chiều cao tháp.
+#TH t3 TD
+Q Trong không gian, xét các khẳng định sau: (1) Hai đường thẳng cùng tạo với mặt phẳng $(P)$ một góc $45°$ thì song song với nhau; (2) Hai đường thẳng song song thì tạo với $(P)$ các góc bằng nhau; (3) Nếu hai mặt phẳng song song thì mọi đường thẳng tạo với hai mặt phẳng đó các góc bằng nhau; (4) Nếu $a \perp (P)$ và $b \perp a$ thì góc giữa $b$ và $(P)$ bằng $0°$. Số khẳng định đúng là
+* $3$
+- $1$
+- $2$
+- $4$
+N câu thuần lý thuyết
+V [false,true,true,true].filter(Boolean).length
+E (1) sai, chẳng hạn hai cạnh bên của một hình nón đỉnh $S$ có thể cùng tạo với đáy góc $45°$ nhưng cắt nhau tại $S$. (2) và (3) đúng theo định nghĩa góc giữa đường thẳng và mặt phẳng. (4) đúng vì $b \perp a$ và $a \perp (P)$ suy ra $b$ song song với $(P)$ hoặc nằm trong $(P)$. Vậy có $3$ khẳng định đúng.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$ và $SA \perp (ABCD)$ (hình bên). Biết góc giữa đường thẳng $SC$ và mặt phẳng $(SAD)$ bằng $30°$. Độ dài cạnh $SA$ bằng
+F {m:['sa4',2.5,2.5,3.54],u:48,an:['S A D v']}
+* $a\sqrt{2}$
+- $a\sqrt{3}$
+- $a$
+- $a\sqrt{6}$
+V [Math.SQRT2,Math.sqrt(3),1,Math.sqrt(6)].map(h=>gdm([0,0,h],[1,1,0],[0,0,0],[0,1,0],[0,0,1])===30)
+E $CD \perp AD$, $CD \perp SA$ nên $CD \perp (SAD)$ và $SD$ là hình chiếu vuông góc của $SC$ trên $(SAD)$. Do đó $\widehat{CSD} = 30°$, suy ra $SD = \dfrac{CD}{\tan 30°} = a\sqrt{3}$. Vậy $SA = \sqrt{SD^2 - AD^2} = \sqrt{3a^2 - a^2} = a\sqrt{2}$. Phương án @2 là độ dài của $SD$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a$ (hình bên). Góc giữa đường thẳng $SD$ và mặt phẳng $(SAC)$ bằng
+F {m:['sa4',3,3,3],u:50,ds:['A C'],an:['S A D v']}
+* $30°$
+- $45°$
+- $60°$
+- $90°$
+V gdm([0,0,1],[0,1,0],[0,0,0],[1,1,0],[0,0,1])
+E Gọi $O$ là giao điểm của $AC$ và $BD$. $DO \perp AC$, $DO \perp SA$ nên $DO \perp (SAC)$. Do đó $SO$ là hình chiếu vuông góc của $SD$ trên $(SAC)$ và góc cần tìm bằng $\widehat{DSO}$. Ta có $DO = \dfrac{a\sqrt{2}}{2}$, $SD = a\sqrt{2}$ nên $\sin \widehat{DSO} = \dfrac{1}{2}$, suy ra $\widehat{DSO} = 30°$. Phương án @2 là góc giữa $SD$ và $(ABCD)$.
+#VD t5 TD,GQ
+Q Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OB = OC = a\sqrt{2}$ và $OA = a$ (hình bên). Góc giữa đường thẳng $OA$ và mặt phẳng $(ABC)$ bằng
+F {m:['tu0'],p3:{O:[0,0,0,'nw!'],A:[0,0,2.3,'n!'],B:[3.25,0,0,'w!'],C:[0,3.25,0,'e!']},u:50,sg:['A B','A C','B C'],ds:['O A','O B','O C'],an:['A O C v']}
+* $45°$
+- $30°$
+- $60°$
+- $90°$
+V gdm([0,0,0],[0,0,1],[0,0,1],[Math.SQRT2,0,0],[0,Math.SQRT2,0])
+E Gọi $M$ là trung điểm của $BC$. Tam giác $OBC$ vuông cân tại $O$ nên $OM \perp BC$ và $OM = \dfrac{BC}{2} = a$. $OA \perp (OBC)$ nên $OA \perp BC$, suy ra $BC \perp (OAM)$. Kẻ $OH \perp AM$ thì $OH \perp BC$, do đó $OH \perp (ABC)$. Vậy $AM$ là hình chiếu vuông góc của $OA$ trên $(ABC)$ và góc cần tìm bằng $\widehat{OAM}$. Tam giác $OAM$ vuông tại $O$ có $OA = OM = a$ nên $\widehat{OAM} = 45°$.
+#VD t1 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA = SB = SC = 2a$, $AB = AC = a$ và $\widehat{BAC} = 120°$. Gọi $O$ là hình chiếu vuông góc của $S$ trên mặt phẳng $(ABC)$ (hình bên). Góc giữa đường thẳng $SA$ và mặt phẳng $(ABC)$ bằng
+F {p3:{O:[0,0,0,'ne'],A:[1.8,0,0,'s!'],B:[0.9,-1.56,0,'w!'],C:[0.9,1.56,0,'e!'],S:[0,0,3.12,'n!']},kx:0.15,ky:0.45,u:56,sg:['S A','S B','S C','A B','A C'],ds:['S O','O A','O B','O C','B C']}
+* $60°$
+- $30°$
+- $45°$
+- $90°$
+V ((S,A)=>gdm(S,A,A,[0.5,Math.sqrt(3)/2,0],[0.5,-Math.sqrt(3)/2,0]))([0,0,Math.sqrt(3)],[1,0,0])
+E $SA = SB = SC$ nên $OA = OB = OC$, tức $O$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Theo định lí côsin, $BC = a\sqrt{3}$; theo định lí sin, $OA = \dfrac{BC}{2\sin 120°} = a$. Góc cần tìm là $\widehat{SAO}$ với $\cos \widehat{SAO} = \dfrac{OA}{SA} = \dfrac{1}{2}$, suy ra góc bằng $60°$.
+#TH t2 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ nhọn, có ba cạnh đôi một khác nhau và có trực tâm $H$ (hình bên). Khẳng định nào sau đây đúng?
+F {m:['sa3',[2.6,1.5],3.6,3],u:52,kx:0.2,ky:0.45,p3:{H:[1.21,1.5,0,'e']},sg:[],ds:['S H','A H'],an:['S A C v']}
+* $SH \perp BC$
+- $SH \perp AB$
+- $SH \perp (ABC)$
+- $SB \perp AC$
+V ((A,B,C,S,H)=>[gdd(S,H,B,C)===90,gdd(S,H,A,B)===90,gdm(S,H,A,B,C)===90,gdd(S,B,A,C)===90])([0,0,0],[2.6,1.5,0],[0,3.6,0],[0,0,3],[1.5*2.1/2.6,1.5,0])
+E $AH$ là hình chiếu vuông góc của $SH$ trên $(ABC)$ và $AH \perp BC$ ($H$ là trực tâm) nên theo định lí ba đường vuông góc, $SH \perp BC$. Phương án @2 sai vì $AH$ không vuông góc với $AB$. Phương án @4 sai vì hình chiếu $AB$ của $SB$ không vuông góc với $AC$.
+#VD t5 TD,GQ
+Q Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh $a$ và $AA' \perp (ABC)$ (hình bên). Biết góc giữa đường thẳng $A'C$ và mặt phẳng $(ABB'A')$ bằng $30°$. Độ dài cạnh bên $AA'$ bằng
+F {m:['lt3',[2.25,1.3],2.6,3.68],u:46,kx:0.2,ky:0.4,ds:["A' C"]}
+* $a\sqrt{2}$
+- $a\sqrt{3}$
+- $2a$
+- $\dfrac{a\sqrt{3}}{2}$
+V [Math.SQRT2,Math.sqrt(3),2,Math.sqrt(3)/2].map(h=>gdm([0,0,0],[0,1,h],[0,0,0],[Math.sqrt(3)/2,0.5,0],[0,0,h])===30)
+E Gọi $M$ là trung điểm của $AB$ thì $CM \perp AB$. $AA' \perp (ABC)$ nên $AA' \perp CM$, suy ra $CM \perp (ABB'A')$. Do đó $A'M$ là hình chiếu vuông góc của $A'C$ trên $(ABB'A')$ và $\widehat{CA'M} = 30°$. Ta có $A'C = \dfrac{CM}{\sin 30°} = 2 \cdot \dfrac{a\sqrt{3}}{2} = a\sqrt{3}$. Vậy $AA' = \sqrt{A'C^2 - AC^2} = \sqrt{3a^2 - a^2} = a\sqrt{2}$. Phương án @2 là độ dài của $A'C$.
+#VD t6 MH,GQ tt
+Q Hai cây cột $AB$ cao $5$ m và $CD$ cao $11$ m cùng dựng vuông góc với mặt đất phẳng tại $B$ và $D$, biết $BD = 8$ m. Người ta căng một sợi dây thẳng nối hai đỉnh cột $A$ và $C$ (hình bên). Gọi $\alpha$ là góc giữa sợi dây và mặt đất. Giá trị $\tan \alpha$ bằng
+F {p:{B:[0,0,'s!'],A:[0,2,'w!'],D:[3.2,0,'s!'],C:[3.2,4.4,'n!'],c:[-0.8,0],d:[4,0]},u:46,sg:['c d','A B','C D','A C 0 #1565c0'],dm:['A B 5_m -0.75','C D 11_m 0.5','B D 8_m -0.75']}
+* $\dfrac{3}{4}$
+- $\dfrac{4}{3}$
+- $\dfrac{3}{5}$
+- $\dfrac{11}{8}$
+V [3/4,4/3,3/5,11/8].map(v=>ok(v,(11-5)/8))
+E $BD$ là hình chiếu vuông góc của $AC$ trên mặt đất nên $\alpha = (AC, BD)$. Trong mặt phẳng $(ABDC)$, kẻ $AE \perp CD$ ($E$ thuộc $CD$). Tứ giác $ABDE$ là hình chữ nhật nên $AE = BD = 8$ m, $DE = AB = 5$ m và $CE = 11 - 5 = 6$ (m). Vì $AE$ song song với $BD$ nên $\alpha = \widehat{CAE}$ và $\tan \alpha = \dfrac{CE}{AE} = \dfrac{6}{8} = \dfrac{3}{4}$. Phương án @3 là giá trị $\sin \alpha$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB = a$, $AD = a\sqrt{3}$, $SA \perp (ABCD)$ và $SA = 2a$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa4',1.9,3.29,3.8],u:46,ds:['A C'],an:['S A D v']}
++ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng $45°$. || $AC = \sqrt{a^2 + 3a^2} = 2a = SA$ nên tam giác $SAC$ vuông cân tại $A$ và $\widehat{SCA} = 45°$.
+- Góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng $60°$. || $\tan \widehat{SBA} = \dfrac{SA}{AB} = 2 ≠ \sqrt{3}$.
++ Gọi $\alpha$ là góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ thì $\sin \alpha = \dfrac{\sqrt{6}}{4}$. || $BC \perp (SAB)$ nên $\alpha = \widehat{CSB}$; $SC = 2a\sqrt{2}$, $BC = a\sqrt{3}$ nên $\sin \alpha = \dfrac{\sqrt{3}}{2\sqrt{2}} = \dfrac{\sqrt{6}}{4}$.
++ Gọi $\beta$ là góc giữa đường thẳng $SC$ và mặt phẳng $(SAD)$ thì $\sin \beta = \dfrac{\sqrt{2}}{4}$. || $CD \perp (SAD)$ nên $\beta = \widehat{CSD}$ và $\sin \beta = \dfrac{CD}{SC} = \dfrac{a}{2a\sqrt{2}} = \dfrac{\sqrt{2}}{4}$.
+V ((A,B,C,D,S)=>{const s=g=>Math.sin(g*Math.PI/180),e=(x,y)=>Math.abs(x-y)<1e-5;return [gdm(S,C,A,B,C)===45,gdm(S,B,A,B,C)===60,e(s(gdm(S,C,S,A,B)),Math.sqrt(6)/4),e(s(gdm(S,C,S,A,D)),Math.SQRT2/4)]})([0,0,0],[1,0,0],[1,Math.sqrt(3),0],[0,Math.sqrt(3),0],[0,0,2])
+#VD t6 MH,GQ tt
+Q Một cột $AB$ cao $6$ m dựng vuông góc với mặt sân nằm ngang. Cách chân cột $B$ một khoảng $BC = 4$ m có một bức tường thẳng đứng, vuông góc với $BC$ tại $C$ và cao hơn $6$ m. Tại một thời điểm, bóng của cột gồm đoạn $BC$ trên mặt sân và đoạn $CD$ dài $2$ m trên bức tường, trong đó $D$ là bóng của đỉnh cột $A$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{B:[0,0,'s!'],A:[0,3.6,'w!'],C:[2.4,0,'s!'],D:[2.4,1.2,'e'],w:[2.4,4.2],c:[-0.8,0],d:[3.2,0]},u:54,sg:['c d','A B','C w','A D 0 #c62828'],dm:['A B 6_m -0.75','B C 4_m -0.65']}
+- Nếu không có bức tường thì bóng của cột trên mặt sân dài $8$ m. || Kẻ $DE \perp AB$ ($E$ thuộc $AB$): $AE = 6 - 2 = 4$ (m), $DE = 4$ m nên tia nắng tạo với mặt sân góc $45°$. Khi không có tường, bóng dài $\dfrac{6}{\tan 45°} = 6$ (m).
++ Tia nắng tạo với mặt sân góc $45°$. || Tam giác $ADE$ vuông cân tại $E$ nên $\widehat{ADE} = 45°$.
+- Tia nắng tạo với mặt phẳng chứa bức tường góc $60°$. || $DE$ vuông góc với bức tường nên góc giữa $AD$ và bức tường bằng $90° - \widehat{ADE} = 45°$.
++ Vào lúc tia nắng tạo với mặt sân góc $60°$, bóng của cột nằm hoàn toàn trên mặt sân. || Khi đó bóng dài $\dfrac{6}{\tan 60°} = 2\sqrt{3} ≈ 3,46$ (m), nhỏ hơn $4$ m nên không chạm tới bức tường dù bóng theo hướng nào.
+V (g=>[ok(6/Math.tan(g),8),ok(g,Math.PI/4),ok(Math.PI/2-g,Math.PI/3),6/Math.tan(Math.PI/3)<4])(Math.atan2(6-2,4))
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, $AC = 8$, $SA \perp (ABCD)$ và $SA = 6$. Gọi $M$ là trung điểm của $SC$ và $\alpha$ là góc giữa đường thẳng $BM$ và mặt phẳng $(ABCD)$ (hình bên). Tính $\tan \alpha$.
+F {m:['sa4',2.83,2.83,3],u:54,p3:{M:['S','C',0.5,'ne'],O:['A','C',0.5,'s']},ds:['A C','B D','O M'],sg:['B M 0 #1565c0'],an:['S A D v']}
+A 0,75
+V 3/4
+E $OM$ là đường trung bình của tam giác $SAC$ nên $OM$ song song với $SA$ và $OM = 3$. Vì $SA \perp (ABCD)$ nên $OM \perp (ABCD)$. Do đó $BO$ là hình chiếu vuông góc của $BM$ trên $(ABCD)$ và $\alpha = \widehat{MBO}$. Vậy $\tan \alpha = \dfrac{OM}{OB} = \dfrac{3}{4} = 0,75$.
+#VDC t5 TD,GQ
+Q Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc (hình bên). Gọi $\alpha$, $\beta$, $\gamma$ lần lượt là góc giữa các đường thẳng $OA$, $OB$, $OC$ và mặt phẳng $(ABC)$. Biết $\alpha = 30°$ và $\beta = 45°$. Tính số đo (đơn vị: độ) của góc $\gamma$.
+F {m:['tu0'],p3:{O:[0,0,0,'nw!'],A:[0,0,3.4,'n!'],B:[2.4,0,0,'w!'],C:[0,3.4,0,'e!']},u:50,sg:['A B','A C','B C'],ds:['O A','O B','O C'],an:['A O C v']}
+A 30
+V rd(gdm([0,0,0],[0,2,0],[0,0,2],[Math.SQRT2,0,0],[0,2,0]),3)
+E Gọi $H$ là hình chiếu vuông góc của $O$ trên $(ABC)$ và $K$ là giao điểm của $AH$ và $BC$. Ta có $\alpha = \widehat{OAH}$ nên $\sin \alpha = \dfrac{OH}{OA}$; tương tự $\sin \beta = \dfrac{OH}{OB}$, $\sin \gamma = \dfrac{OH}{OC}$. $BC \perp OA$, $BC \perp OH$ nên $BC \perp (OAK)$, suy ra $BC \perp OK$. Trong các tam giác vuông $OAK$ và $OBC$: $\dfrac{1}{OH^2} = \dfrac{1}{OA^2} + \dfrac{1}{OK^2} = \dfrac{1}{OA^2} + \dfrac{1}{OB^2} + \dfrac{1}{OC^2}$. Nhân hai vế với $OH^2$ được $\sin^2 \alpha + \sin^2 \beta + \sin^2 \gamma = 1$. Do đó $\sin^2 \gamma = 1 - \dfrac{1}{4} - \dfrac{1}{2} = \dfrac{1}{4}$, $\sin \gamma = \dfrac{1}{2}$ và $\gamma = 30°$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $6$ và $SA \perp (ABCD)$ (hình bên). Gọi $\alpha$ là góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$. Biết $\tan \alpha = 0,6$, tính độ dài cạnh $SA$.
+F {m:['sa4',2.55,2.55,3.4],u:50,an:['S A D v']}
+A 8
+V rd(Math.sqrt((6/0.6)**2-36),6)
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $\alpha = \widehat{CSB}$ và $\tan \alpha = \dfrac{BC}{SB}$. Do đó $SB = \dfrac{6}{0,6} = 10$. Tam giác $SAB$ vuông tại $A$ nên $SA = \sqrt{10^2 - 6^2} = 8$.
+#VD t6 MH,GQ tt
+Q Để đo chiều cao của một tòa tháp $AB$ dựng vuông góc với mặt đất phẳng tại $B$, người ta chọn hai điểm $C$, $D$ trên mặt đất sao cho $\widehat{CBD} = 90°$ và $CD = 100$ m. Dùng giác kế đặt sát mặt đất, người ta đo được góc giữa $AC$ và mặt đất bằng $45°$, góc giữa $AD$ và mặt đất bằng $30°$ (hình bên). Tính chiều cao (đơn vị: mét) của tòa tháp.
+F {m:['tu0'],p3:{B:[0,0,0,'nw!'],A:[0,0,2.3,'n!'],C:[2.3,0,0,'w!'],D:[0,3.98,0,'e!']},u:52,sg:['A B','B D','B C','C D','A C 0 #1565c0','A D 0 #1565c0'],an:['C B D v','A C B 45° 0.75','A D B 30° 0.95']}
+A 50
+V rd(100/Math.sqrt(1+3),6)
+E Đặt $AB = h$ (m). $BC$, $BD$ lần lượt là hình chiếu vuông góc của $AC$, $AD$ trên mặt đất nên $\widehat{ACB} = 45°$, $\widehat{ADB} = 30°$. Suy ra $BC = h$ và $BD = h\sqrt{3}$. Tam giác $BCD$ vuông tại $B$ nên $CD^2 = h^2 + 3h^2 = 4h^2$, do đó $2h = 100$ và $h = 50$ (m).

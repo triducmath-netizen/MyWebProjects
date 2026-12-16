@@ -1,0 +1,339 @@
+{
+  "grade": 11,
+  "chapter": "Chương VII. Quan hệ vuông góc trong không gian",
+  "topic": "Bài 22. Hai đường thẳng vuông góc",
+  "exams": [
+    {
+      "slug": "toan11-bai22-hai-duong-thang-vuong-goc-gioi-01",
+      "title": "Bài 22. Hai đường thẳng vuông góc — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): đếm các đường thẳng vuông góc, góc giữa hai đường thẳng chéo nhau trong tứ diện, hình hộp xiên, lăng trụ, thiết diện song song với hai cạnh đối, bài toán mái nhà, căn phòng và cửa hai cánh.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết hai đường thẳng vuông góc",
+          "kien_thuc": "Khái niệm hai đường thẳng vuông góc trong không gian",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Có bao nhiêu đường thẳng chứa cạnh của hình lập phương và vuông góc với đường thẳng $AA'$?",
+          "image": "hinh/bai-22/gioi-cau-01.svg",
+          "options": [
+            "$4$",
+            "$8$",
+            "$2$",
+            "$11$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,gdd=(A,B,C,D)=>{const u=A.map((x,i)=>B[i]-x),v=C.map((x,i)=>D[i]-x),d=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);return Math.round(1e4*Math.acos(Math.min(1,Math.abs(d(u,v))/Math.sqrt(d(u,u)*d(v,v))))*180/Math.PI)/1e4},kcd=(A,B)=>Math.hypot(...A.map((x,i)=>B[i]-x));return (P=>{let n=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(ok(kcd(P[i],P[j]),1)&&gdd(P[i],P[j],[0,0,0],[0,0,1])===90)n++;return n})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))})()",
+          "explanation": "Hình lập phương có $12$ cạnh. Bốn cạnh $AA'$, $BB'$, $CC'$, $DD'$ song song hoặc trùng với $AA'$. Tám cạnh còn lại thuộc hai đáy, mỗi cạnh song song với $AB$ hoặc $AD$ nên vuông góc với $AA'$. Vậy có $8$ đường thẳng. Phương án A chỉ đếm các cạnh cắt $AA'$; phương án D đếm cả các cạnh song song với $AA'$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình chóp $S.ABC$ có $SA = SB = SC = AB = AC = a$ và $BC = a\\sqrt{2}$ (hình bên). Góc giữa hai đường thẳng $AB$ và $SC$ bằng",
+          "image": "hinh/bai-22/gioi-cau-02.svg",
+          "options": [
+            "$45^\\circ$",
+            "$90^\\circ$",
+            "$60^\\circ$",
+            "$30^\\circ$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Gọi $M$, $N$, $P$ lần lượt là trung điểm của $SA$, $BC$, $AC$. Ta có $NP$ song song với $AB$, $NP = \\dfrac{a}{2}$; $MP$ song song với $SC$, $MP = \\dfrac{a}{2}$. Tam giác $ABC$ có $AB^2 + AC^2 = BC^2$ nên vuông tại $A$, $AN = \\dfrac{BC}{2} = \\dfrac{a\\sqrt{2}}{2}$. Tương tự $SN = \\dfrac{a\\sqrt{2}}{2}$. Vì $AN^2 + SN^2 = a^2 = SA^2$ nên tam giác $SNA$ vuông tại $N$, $MN = \\dfrac{SA}{2} = \\dfrac{a}{2}$. Tam giác $MNP$ đều nên $(AB, SC) = (NP, MP) = 60^\\circ$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng $a$ và $\\widehat{BAD} = \\widehat{BAA'} = \\widehat{DAA'} = 60^\\circ$ (hình bên). Côsin của góc giữa hai đường thẳng $AB'$ và $BC'$ bằng",
+          "image": "hinh/bai-22/gioi-cau-03.svg",
+          "options": [
+            "$\\dfrac{1}{6}$",
+            "$\\dfrac{2}{3}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{5}{6}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$AB'$ song song với $DC'$ nên $(AB', BC') = (DC', BC')$. Tam giác $ABD$ đều nên $BD = a$. Hình thoi $DCC'D'$ có $\\widehat{D'DC} = \\widehat{A'AB} = 60^\\circ$ nên $DC' = a\\sqrt{3}$; tương tự $BC' = a\\sqrt{3}$. Theo định lí côsin, $\\cos \\widehat{BC'D} = \\dfrac{3a^2 + 3a^2 - a^2}{2 \\cdot 3a^2} = \\dfrac{5}{6}$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận dụng quan hệ vuông góc, đường trung bình",
+          "kien_thuc": "Vận dụng hai đường thẳng vuông góc để tính độ dài, diện tích",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tứ diện $ABCD$. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của $AC$, $BC$, $BD$, $AD$ (hình bên). Điều kiện cần và đủ để tứ giác $MNPQ$ là hình chữ nhật là",
+          "image": "hinh/bai-22/gioi-cau-04.svg",
+          "options": [
+            "$AB \\perp CD$",
+            "$AB = CD$",
+            "$AC \\perp BD$",
+            "$AD \\perp BC$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$MN$ và $PQ$ cùng song song với $AB$ và bằng $\\dfrac{AB}{2}$ nên $MNPQ$ là hình bình hành; $MQ$ song song với $CD$. Hình bình hành $MNPQ$ là hình chữ nhật khi và chỉ khi $MN \\perp MQ$, tức $AB \\perp CD$. Phương án B là điều kiện để $MNPQ$ là hình thoi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình chóp $S.ABCD$ có tất cả các cạnh bằng $a$, đáy $ABCD$ là hình vuông tâm $O$. Gọi $M$ là trung điểm của $SC$ (hình bên). Côsin của góc giữa hai đường thẳng $BM$ và $SA$ bằng",
+          "image": "hinh/bai-22/gioi-cau-05.svg",
+          "options": [
+            "$\\dfrac{\\sqrt{3}}{3}$",
+            "$\\dfrac{\\sqrt{6}}{3}$",
+            "$\\dfrac{\\sqrt{2}}{2}$",
+            "$\\dfrac{1}{2}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$OM$ là đường trung bình của tam giác $SAC$ nên $OM$ song song với $SA$ và $OM = \\dfrac{a}{2}$. Do đó $(BM, SA) = (BM, OM)$. Ta có $BM = \\dfrac{a\\sqrt{3}}{2}$ (trung tuyến của tam giác đều $SBC$), $BO = \\dfrac{a\\sqrt{2}}{2}$. Vì $OM^2 + BO^2 = \\dfrac{a^2}{4} + \\dfrac{a^2}{2} = \\dfrac{3a^2}{4} = BM^2$ nên tam giác $OMB$ vuông tại $O$. Vậy $\\cos \\widehat{OMB} = \\dfrac{OM}{BM} = \\dfrac{\\sqrt{3}}{3}$. Phương án B là giá trị của sin góc đó. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$, các mặt bên là hình vuông. Gọi $E$, $F$, $H$ lần lượt là trung điểm của $AB$, $BB'$, $B'C'$ (hình bên). Côsin của góc giữa hai đường thẳng $AB'$ và $BC'$ bằng",
+          "image": "hinh/bai-22/gioi-cau-06.svg",
+          "options": [
+            "$\\dfrac{3}{4}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{1}{4}$",
+            "$\\dfrac{\\sqrt{2}}{4}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$EF$ song song với $AB'$, $FH$ song song với $BC'$ và $EF = FH = \\dfrac{a\\sqrt{2}}{2}$. Gọi $K$ là trung điểm của $BC$ thì $EK$ song song với $AC$, $EK = \\dfrac{a}{2}$; $HK$ song song với $AA'$, $HK = a$. Vì $AA' \\perp AC$ nên $HK \\perp EK$, suy ra $EH^2 = a^2 + \\dfrac{a^2}{4} = \\dfrac{5a^2}{4}$. Theo định lí côsin, $\\cos \\widehat{EFH} = \\dfrac{\\frac{a^2}{2} + \\frac{a^2}{2} - \\frac{5a^2}{4}}{2 \\cdot \\frac{a^2}{2}} = -\\dfrac{1}{4}$. Vậy côsin của góc giữa hai đường thẳng bằng $\\dfrac{1}{4}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết hai đường thẳng vuông góc",
+          "kien_thuc": "Khái niệm hai đường thẳng vuông góc trong không gian",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Trong các đường thẳng chứa đường chéo của các mặt của hình lập phương, có bao nhiêu đường thẳng vuông góc với đường thẳng $A'B$?",
+          "image": "hinh/bai-22/gioi-cau-07.svg",
+          "options": [
+            "$1$",
+            "$2$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,gdd=(A,B,C,D)=>{const u=A.map((x,i)=>B[i]-x),v=C.map((x,i)=>D[i]-x),d=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);return Math.round(1e4*Math.acos(Math.min(1,Math.abs(d(u,v))/Math.sqrt(d(u,u)*d(v,v))))*180/Math.PI)/1e4},kcd=(A,B)=>Math.hypot(...A.map((x,i)=>B[i]-x));return (P=>{let n=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(ok(kcd(P[i],P[j]),Math.SQRT2)&&gdd(P[i],P[j],[0,0,0],[1,0,1])===90)n++;return n})([0,1,2,3,4,5,6,7].map(k=>[k&1,(k>>1)&1,k>>2]))})()",
+          "explanation": "Trong mặt $ABB'A'$ có $AB' \\perp A'B$. Trong mặt đối diện $CDD'C'$, $C'D$ song song với $AB'$ nên $C'D \\perp A'B$, còn $CD'$ song song với $A'B$. Mỗi đường chéo của bốn mặt còn lại cùng với $A'B$ (hoặc đường thẳng song song với $A'B$) tạo thành hai cạnh của một tam giác đều nên tạo với $A'B$ góc $60^\\circ$. Vậy có $2$ đường thẳng. Phương án A bỏ sót $C'D$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về góc giữa hai đường thẳng",
+          "kien_thuc": "Vận dụng góc giữa hai đường thẳng vào tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một kiến trúc sư thiết kế mái nhà kính dạng hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $x$ (mét), bốn cạnh bên cùng dài $y$ (mét) (hình bên). Người đó muốn góc giữa thanh $SC$ và thanh $AB$ bằng $60^\\circ$. Hệ thức nào sau đây phải được thỏa mãn?",
+          "image": "hinh/bai-22/gioi-cau-08.svg",
+          "options": [
+            "$y = 2x$",
+            "$x = 2y$",
+            "$y = x\\sqrt{2}$",
+            "$y = x$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$AB$ song song với $CD$ nên góc giữa $SC$ và $AB$ bằng $\\widehat{SCD}$. Tam giác $SCD$ cân tại $S$ ($SC = SD = y$) có góc ở đáy bằng $60^\\circ$ nên là tam giác đều. Vậy $y = x$. Phương án A do viết nhầm $\\cos 60^\\circ = \\dfrac{CD}{SC}$ thay vì $\\dfrac{CD : 2}{SC}$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tứ diện $ABCD$ có $AB = CD = 2a$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $AD$, $AC$ (hình bên). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-22/gioi-cau-09.svg",
+          "options": [
+            "$PM = 2a$.",
+            "Góc giữa hai đường thẳng $AB$ và $CD$ bằng góc giữa hai đường thẳng $PM$ và $PN$.",
+            "Nếu $MN = a\\sqrt{2}$ thì $AB \\perp CD$.",
+            "Nếu $MN = a$ thì góc giữa hai đường thẳng $AB$ và $CD$ bằng $120^\\circ$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (g=>[1===2,true,ok(g(Math.SQRT2),90),ok(rd(g(1),6),120)])(mn=>rd(Math.acos(Math.abs((1+1-mn*mn)/2))*180/Math.PI,6))})()",
+          "explanation": "a) Sai. $PM$ là đường trung bình của tam giác $ABC$ nên $PM = \\dfrac{AB}{2} = a$.\nb) Đúng. $PM$ song song với $AB$, $PN$ song song với $CD$.\nc) Đúng. $PM = PN = a$ nên $PM^2 + PN^2 = 2a^2 = MN^2$. Tam giác $PMN$ vuông tại $P$, do đó $AB \\perp CD$.\nd) Sai. Khi đó tam giác $PMN$ đều, $\\widehat{MPN} = 60^\\circ$ nên góc giữa $AB$ và $CD$ bằng $60^\\circ$. Góc giữa hai đường thẳng không thể bằng $120^\\circ$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về góc giữa hai đường thẳng",
+          "kien_thuc": "Vận dụng góc giữa hai đường thẳng vào tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một phòng học có dạng hình hộp $ABCD.A'B'C'D'$ với tất cả các mặt là hình chữ nhật, trần nhà $ABCD$ có $AB = 8$ m, $AD = 6$ m, sàn nhà là $A'B'C'D'$ (hình bên). Người ta căng trên trần một sợi dây thẳng từ $A$ đến $C$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-22/gioi-cau-10.svg",
+          "options": [
+            "Sợi dây dài $10$ m.",
+            "Côsin của góc giữa sợi dây và mép tường $A'B'$ bằng $0{,}8$.",
+            "Sợi dây vuông góc với đường chéo $B'D'$ của sàn nhà.",
+            "Côsin của góc giữa sợi dây và đường chéo $B'D'$ của sàn nhà bằng $0{,}28$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,gdd=(A,B,C,D)=>{const u=A.map((x,i)=>B[i]-x),v=C.map((x,i)=>D[i]-x),d=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);return Math.round(1e4*Math.acos(Math.min(1,Math.abs(d(u,v))/Math.sqrt(d(u,u)*d(v,v))))*180/Math.PI)/1e4};return (c=>[Math.hypot(8,6)===10,ok(c(gdd([0,0,3],[6,8,3],[0,0,0],[0,8,0])),0.8),gdd([0,0,3],[6,8,3],[0,8,0],[6,0,0])===90,ok(c(gdd([0,0,3],[6,8,3],[0,8,0],[6,0,0])),0.28)])(x=>rd(Math.cos(x*Math.PI/180),6))})()",
+          "explanation": "a) Đúng. $AC = \\sqrt{8^2 + 6^2} = 10$ (m).\nb) Đúng. $A'B'$ song song với $AB$ nên góc cần tìm bằng $\\widehat{BAC}$ và $\\cos \\widehat{BAC} = \\dfrac{AB}{AC} = \\dfrac{8}{10} = 0{,}8$.\nc) Sai. $B'D'$ song song với $BD$. Vì $AB \\ne  AD$ nên hình chữ nhật $ABCD$ không là hình vuông, hai đường chéo $AC$ và $BD$ không vuông góc.\nd) Đúng. Gọi $O$ là giao điểm của $AC$ và $BD$: $OA = OD = 5$ m, $AD = 6$ m. Khi đó $\\cos \\widehat{AOD} = \\dfrac{25 + 25 - 36}{2 \\cdot 25} = 0{,}28$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình hộp, hình lăng trụ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ có đáy là hình vuông và tất cả các mặt bên là hình chữ nhật. Gọi $O$ là giao điểm của $AC$ và $BD$, $I$ là trung điểm của $CC'$ (hình bên). Tính số đo (đơn vị: độ) của góc giữa hai đường thẳng $AC'$ và $BD$.",
+          "image": "hinh/bai-22/gioi-cau-11.svg",
+          "answer": [
+            "90"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const gdd=(A,B,C,D)=>{const u=A.map((x,i)=>B[i]-x),v=C.map((x,i)=>D[i]-x),d=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);return Math.round(1e4*Math.acos(Math.min(1,Math.abs(d(u,v))/Math.sqrt(d(u,u)*d(v,v))))*180/Math.PI)/1e4};return gdd([1,0,1.7],[0,1,0],[0,0,1.7],[1,1,1.7])})()",
+          "explanation": "$OI$ là đường trung bình của tam giác $ACC'$ nên $OI$ song song với $AC'$, do đó $(AC', BD) = (OI, BD)$. Hai tam giác vuông $BCI$ và $DCI$ có $BC = DC$, cạnh $CI$ chung nên $IB = ID$. Tam giác $IBD$ cân tại $I$ có trung tuyến $IO$ nên $IO \\perp BD$. Vậy góc cần tìm bằng $90^\\circ$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Vận dụng quan hệ vuông góc, đường trung bình",
+          "kien_thuc": "Vận dụng hai đường thẳng vuông góc để tính độ dài, diện tích",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tứ diện $ABCD$ có $AB \\perp CD$, $AB = 8$, $CD = 6$. Điểm $M$ di chuyển trên cạnh $AC$ ($M$ khác $A$ và $C$). Mặt phẳng đi qua $M$, song song với $AB$ và $CD$ cắt tứ diện theo một tứ giác (hình bên). Tính diện tích lớn nhất của tứ giác đó.",
+          "image": "hinh/bai-22/gioi-cau-12.svg",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "Math.max(...[...Array(1001)].map((_,i)=>8*(1-i/1000)*6*i/1000))",
+          "explanation": "Gọi $N$, $P$, $Q$ lần lượt là giao điểm của mặt phẳng với $BC$, $BD$, $AD$. Vì mặt phẳng song song với $AB$ nên $MN$ và $PQ$ song song với $AB$; vì song song với $CD$ nên $MQ$ và $NP$ song song với $CD$. Do đó $MNPQ$ là hình bình hành, và $AB \\perp CD$ nên $MNPQ$ là hình chữ nhật. Đặt $\\dfrac{AM}{AC} = x$ ($0 < x < 1$). Theo định lí Thalès, $MQ = 6x$ và $MN = 8(1 - x)$. Diện tích $S = 48x(1 - x) \\le  48 \\cdot \\dfrac{1}{4} = 12$, dấu bằng xảy ra khi $x = \\dfrac{1}{2}$, tức $M$ là trung điểm của $AC$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "kien_thuc": "Xác định và tính góc giữa hai đường thẳng trong hình chóp, tứ diện",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $4$ và các cạnh bên bằng nhau (hình bên). Gọi $\\alpha$ là góc giữa hai đường thẳng $SA$ và $CD$. Biết $\\cos \\alpha = 0{,}4$. Tính độ dài cạnh $SA$.",
+          "image": "hinh/bai-22/gioi-cau-13.svg",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(2/0.4,6)})()",
+          "explanation": "$CD$ song song với $AB$ nên $\\alpha = \\widehat{SAB}$. Gọi $H$ là trung điểm của $AB$, tam giác $SAB$ cân tại $S$ nên $SH \\perp AB$ và $AH = 2$. Ta có $\\cos \\alpha = \\dfrac{AH}{SA}$, suy ra $SA = \\dfrac{2}{0{,}4} = 5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về góc giữa hai đường thẳng",
+          "kien_thuc": "Vận dụng góc giữa hai đường thẳng vào tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa ra vào có hai cánh quay quanh hai bản lề thẳng đứng ở hai bên khung cửa. Hình bên là hình nhìn từ trên xuống: $AB$ là mép dưới của khung cửa, hai cánh cửa mở về cùng một phía, cánh bên trái mở một góc $35^\\circ$ và cánh bên phải mở một góc $75^\\circ$ so với vị trí đóng. Tính số đo (đơn vị: độ) của góc giữa hai đường thẳng chứa mép trên của cánh trái và mép dưới của cánh phải.",
+          "image": "hinh/bai-22/gioi-cau-14.svg",
+          "answer": [
+            "70"
+          ],
+          "points": 0.5,
+          "verify": "180-35-75",
+          "explanation": "Mép trên và mép dưới của mỗi cánh cửa song song với nhau, nên góc cần tìm bằng góc giữa hai mép dưới $AM$ và $BN$, cùng nằm trên mặt sàn. Gọi $K$ là giao điểm của hai đường thẳng $AM$ và $BN$. Tam giác $KAB$ có $\\widehat{KAB} = 35^\\circ$, $\\widehat{KBA} = 75^\\circ$ nên $\\widehat{AKB} = 180^\\circ - 35^\\circ - 75^\\circ = 70^\\circ$. Vậy góc cần tìm bằng $70^\\circ$."
+        }
+      ]
+    }
+  ]
+}

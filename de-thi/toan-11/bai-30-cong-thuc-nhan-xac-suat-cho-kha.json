@@ -1,0 +1,335 @@
+{
+  "grade": 11,
+  "chapter": "Chương VIII. Các quy tắc tính xác suất",
+  "topic": "Bài 30. Công thức nhân xác suất cho hai biến cố độc lập",
+  "exams": [
+    {
+      "slug": "toan11-bai30-cong-thuc-nhan-xac-suat-cho-kha-01",
+      "title": "Bài 30. Công thức nhân xác suất cho hai biến cố độc lập — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): xét tính độc lập bằng công thức nhân, sơ đồ hình cây, xác suất đúng một hoặc ít nhất một biến cố xảy ra, bài toán máy báo cháy, thói quen tập thể dục và kì thi lái xe.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tính xác suất của biến cố giao của hai biến cố độc lập",
+          "kien_thuc": "Công thức nhân xác suất cho hai biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu thuần lý thuyết",
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(A) > 0$, $P(B) > 0$. Khẳng định nào sau đây sai?",
+          "options": [
+            "$P(AB) = P(A) \\cdot P(B)$",
+            "$P(A\\overline{B}) = P(A) \\cdot P(\\overline{B})$",
+            "$P(A \\cup B) = P(A) + P(B)$",
+            "$P(\\overline{A}\\,\\overline{B}) = P(\\overline{A}) \\cdot P(\\overline{B})$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$A$ và $B$ độc lập nên $P(AB) = P(A) \\cdot P(B) > 0$. Do đó $P(A \\cup B) = P(A) + P(B) - P(AB) < P(A) + P(B)$, khẳng định ở phương án C sai. Các cặp $A$ và $\\overline{B}$, $\\overline{A}$ và $\\overline{B}$ cũng độc lập nên các khẳng định còn lại đúng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất có đúng một hoặc có ít nhất một biến cố xảy ra",
+          "kien_thuc": "Kết hợp công thức cộng, công thức nhân và biến cố đối",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0{,}3$ và $P(B) = 0{,}6$. Xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng",
+          "options": [
+            "$0{,}72$",
+            "$0{,}54$",
+            "$0{,}18$",
+            "$0{,}9$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.3*0.4+0.7*0.6,6)})()",
+          "explanation": "Xác suất cần tìm bằng $P(A\\overline{B}) + P(\\overline{A}B) = 0{,}3 \\cdot 0{,}4 + 0{,}7 \\cdot 0{,}6 = 0{,}12 + 0{,}42 = 0{,}54$. Phương án A là xác suất có ít nhất một biến cố xảy ra. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dùng công thức nhân để xét tính độc lập của hai biến cố",
+          "kien_thuc": "Điều kiện để hai biến cố không độc lập",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu so sánh xác suất, không cần hình",
+          "prompt": "Một hộp đựng $30$ tấm thẻ cùng loại được đánh số từ $1$ đến $30$. Rút ngẫu nhiên một tấm thẻ. Xét biến cố $A$: “Số ghi trên thẻ là số chẵn”. Biến cố nào sau đây thoả mãn $P(AB) = P(A) \\cdot P(B)$?",
+          "options": [
+            "$B$: “Số ghi trên thẻ chia hết cho $4$”",
+            "$B$: “Số ghi trên thẻ là số nguyên tố”",
+            "$B$: “Số ghi trên thẻ nhỏ hơn $8$”",
+            "$B$: “Số ghi trên thẻ chia hết cho $5$”"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$P(A) = \\dfrac{1}{2}$. Với $B$: “chia hết cho $5$”, $P(B) = \\dfrac{6}{30}$, $P(AB) = \\dfrac{3}{30}$ (các số $10$, $20$, $30$) nên $P(AB) = P(A) \\cdot P(B)$. Với ba biến cố còn lại, $P(AB)$ lần lượt bằng $\\dfrac{7}{30}$, $\\dfrac{1}{30}$, $\\dfrac{3}{30}$, còn $P(A) \\cdot P(B)$ lần lượt bằng $\\dfrac{7}{60}$, $\\dfrac{10}{60}$, $\\dfrac{7}{60}$ nên không thoả mãn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm xác suất chưa biết của một biến cố",
+          "kien_thuc": "Vận dụng công thức nhân để tìm xác suất chưa biết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0{,}5$ và $P(A \\cup B) = 0{,}8$. Giá trị của $P(B)$ bằng",
+          "options": [
+            "$0{,}6$",
+            "$0{,}3$",
+            "$0{,}4$",
+            "$0{,}16$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd((0.8-0.5)/(1-0.5),6)})()",
+          "explanation": "Đặt $P(B) = x$. $A$ và $B$ độc lập nên $0{,}8 = 0{,}5 + x - 0{,}5x$, suy ra $0{,}5x = 0{,}3$, $x = 0{,}6$. Phương án B nhầm $A$ và $B$ xung khắc. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất có đúng một hoặc có ít nhất một biến cố xảy ra",
+          "kien_thuc": "Kết hợp công thức cộng, công thức nhân và biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có hai hộp đựng các quả bóng cùng kích thước và khối lượng. Hộp $I$ có $4$ quả màu trắng và $6$ quả màu đen; hộp $II$ có $5$ quả màu trắng và $3$ quả màu đen. Từ mỗi hộp, lấy ngẫu nhiên một quả bóng. Xác suất để hai quả bóng lấy ra khác màu bằng",
+          "options": [
+            "$\\dfrac{19}{40}$",
+            "$\\dfrac{3}{8}$",
+            "$\\dfrac{3}{20}$",
+            "$\\dfrac{21}{40}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Xác suất lấy được bóng trắng từ hộp $I$ và bóng đen từ hộp $II$ bằng $\\dfrac{4}{10} \\cdot \\dfrac{3}{8} = \\dfrac{12}{80}$; bóng đen từ hộp $I$ và bóng trắng từ hộp $II$ bằng $\\dfrac{6}{10} \\cdot \\dfrac{5}{8} = \\dfrac{30}{80}$. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\\dfrac{42}{80} = \\dfrac{21}{40}$. Phương án A là xác suất hai quả cùng màu. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Dùng sơ đồ hình cây để tính xác suất",
+          "kien_thuc": "Sơ đồ hình cây",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ có sơ đồ hình cây như hình bên. Xác suất để có đúng một trong hai biến cố $A$, $B$ xảy ra bằng",
+          "image": "hinh/bai-30/kha-cau-06.svg",
+          "options": [
+            "$0{,}46$",
+            "$0{,}42$",
+            "$0{,}88$",
+            "$0{,}18$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.6*0.3+0.4*0.7,6)})()",
+          "explanation": "Theo sơ đồ hình cây, $P(A\\overline{B}) = 0{,}6 \\cdot 0{,}3 = 0{,}18$ và $P(\\overline{A}B) = 0{,}4 \\cdot 0{,}7 = 0{,}28$. Vậy xác suất cần tìm bằng $0{,}18 + 0{,}28 = 0{,}46$. Phương án C là xác suất có ít nhất một biến cố xảy ra. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất của biến cố giao của hai biến cố độc lập",
+          "kien_thuc": "Công thức nhân xác suất cho hai biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ áp dụng công thức, không cần hình",
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(\\overline{A}) = 0{,}2$ và $P(\\overline{B}) = 0{,}7$. Giá trị của $P(AB)$ bằng",
+          "options": [
+            "$0{,}14$",
+            "$0{,}56$",
+            "$0{,}24$",
+            "$0{,}06$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.8*0.3,6)})()",
+          "explanation": "$P(A) = 1 - 0{,}2 = 0{,}8$, $P(B) = 1 - 0{,}7 = 0{,}3$. $A$ và $B$ độc lập nên $P(AB) = 0{,}8 \\cdot 0{,}3 = 0{,}24$. Phương án A là giá trị của $P(\\overline{A}\\,\\overline{B})$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức nhân xác suất",
+          "kien_thuc": "Vận dụng công thức nhân xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà kho lắp hai máy báo cháy hoạt động độc lập với nhau. Khi có cháy, xác suất để máy thứ nhất và máy thứ hai phát tín hiệu tương ứng là $0{,}9$ và $0{,}95$. Khi có cháy, xác suất để có ít nhất một máy phát tín hiệu bằng",
+          "options": [
+            "$0{,}855$",
+            "$0{,}995$",
+            "$0{,}14$",
+            "$0{,}925$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-0.1*0.05,6)})()",
+          "explanation": "Xác suất để cả hai máy đều không phát tín hiệu bằng $0{,}1 \\cdot 0{,}05 = 0{,}005$. Vậy xác suất để có ít nhất một máy phát tín hiệu bằng $1 - 0{,}005 = 0{,}995$. Phương án A là xác suất cả hai máy đều phát tín hiệu, phương án C là xác suất có đúng một máy phát tín hiệu. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính xác suất có đúng một hoặc có ít nhất một biến cố xảy ra",
+          "kien_thuc": "Kết hợp công thức cộng, công thức nhân và biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ với $P(A) = 0{,}4$ và $P(\\overline{B}) = 0{,}25$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$P(B) = 0{,}75$.",
+            "$P(AB) = 0{,}3$.",
+            "$P(A \\cup B) = 0{,}85$.",
+            "$P(A\\overline{B}) = 0{,}15$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(1-0.25,0.75),ok(0.4*0.75,0.3),ok(0.4+0.75-0.3,0.85),ok(0.4*0.25,0.15)]})()",
+          "explanation": "a) Đúng. $P(B) = 1 - P(\\overline{B}) = 0{,}75$.\nb) Đúng. $P(AB) = 0{,}4 \\cdot 0{,}75 = 0{,}3$.\nc) Đúng. $P(A \\cup B) = 0{,}4 + 0{,}75 - 0{,}3 = 0{,}85$.\nd) Sai. $P(A\\overline{B}) = 0{,}4 \\cdot 0{,}25 = 0{,}1$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức nhân xác suất",
+          "kien_thuc": "Vận dụng công thức nhân xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Để tìm hiểu mối liên quan giữa thói quen tập thể dục và chứng mất ngủ, người ta khảo sát $1000$ người. Trong $400$ người tập thể dục thường xuyên có $60$ người mất ngủ; trong $600$ người không tập thể dục thường xuyên có $240$ người mất ngủ. Chọn ngẫu nhiên một người trong số đó. Xét hai biến cố $A$: “Người đó tập thể dục thường xuyên” và $B$: “Người đó mất ngủ”. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$P(B) = 0{,}3$.",
+            "$P(AB) = 0{,}06$.",
+            "$A$ và $B$ là hai biến cố độc lập.",
+            "Tỉ lệ mất ngủ của nhóm không tập thể dục thường xuyên cao hơn $2$ lần tỉ lệ mất ngủ của nhóm tập thể dục thường xuyên."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(300/1000,0.3),ok(60/1000,0.06),ok(0.4*0.3,0.06),240/600>2*60/400]})()",
+          "explanation": "a) Đúng. $P(B) = \\dfrac{60 + 240}{1000} = 0{,}3$.\nb) Đúng. Có $60$ người tập thể dục thường xuyên và mất ngủ: $\\dfrac{60}{1000} = 0{,}06$.\nc) Sai. $P(A) \\cdot P(B) = 0{,}4 \\cdot 0{,}3 = 0{,}12 \\ne 0{,}06 = P(AB)$ nên $A$ và $B$ không độc lập.\nd) Đúng. Hai tỉ lệ lần lượt là $\\dfrac{240}{600} = 40\\%$ và $\\dfrac{60}{400} = 15\\%$; $40\\% > 2 \\cdot 15\\%$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính xác suất có đúng một hoặc có ít nhất một biến cố xảy ra",
+          "kien_thuc": "Kết hợp công thức cộng, công thức nhân và biến cố đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai bạn Minh và Sơn cùng giải một bài toán một cách độc lập. Xác suất để Minh và Sơn giải được bài toán tương ứng là $0{,}8$ và $0{,}7$. Tính xác suất để có đúng một trong hai bạn giải được bài toán.",
+          "answer": [
+            "0,38",
+            "0.38"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(0.8*0.3+0.2*0.7,6)})()",
+          "explanation": "Xác suất để Minh giải được còn Sơn không giải được bằng $0{,}8 \\cdot 0{,}3 = 0{,}24$; Minh không giải được còn Sơn giải được bằng $0{,}2 \\cdot 0{,}7 = 0{,}14$. Vậy xác suất cần tìm bằng $0{,}24 + 0{,}14 = 0{,}38$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính xác suất của biến cố giao của hai biến cố độc lập",
+          "kien_thuc": "Công thức nhân xác suất cho hai biến cố độc lập",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp $I$ có $10$ viên bi, trong đó có $4$ viên màu đỏ; hộp $II$ có $8$ viên bi, trong đó có $2$ viên màu đỏ. Các viên bi có cùng kích thước và khối lượng. Từ mỗi hộp, lấy ngẫu nhiên một viên bi. Tính xác suất để cả hai viên bi lấy ra đều màu đỏ.",
+          "answer": [
+            "0,1",
+            "0.1"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(4/10*2/8,6)})()",
+          "explanation": "Hai biến cố lấy được bi đỏ từ hộp $I$ và từ hộp $II$ độc lập nên xác suất cần tìm bằng $\\dfrac{4}{10} \\cdot \\dfrac{2}{8} = 0{,}1$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm xác suất chưa biết của một biến cố",
+          "kien_thuc": "Vận dụng công thức nhân để tìm xác suất chưa biết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai biến cố độc lập $A$ và $B$ có xác suất bằng nhau và $P(\\overline{A}\\,\\overline{B}) = 0{,}36$. Tính $P(A)$.",
+          "answer": [
+            "0,4",
+            "0.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-Math.sqrt(0.36),6)})()",
+          "explanation": "Đặt $P(A) = P(B) = x$ ($0 \\le  x \\le  1$). $\\overline{A}$ và $\\overline{B}$ độc lập nên $(1 - x)^2 = 0{,}36$. Vì $1 - x \\ge  0$ nên $1 - x = 0{,}6$, suy ra $x = 0{,}4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về công thức nhân xác suất",
+          "kien_thuc": "Vận dụng công thức nhân xác suất vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một kì thi lấy giấy phép lái xe gồm hai phần là lí thuyết và thực hành; thí sinh được cấp giấy phép nếu đạt cả hai phần. Anh Hải dự thi với xác suất đạt phần lí thuyết và phần thực hành tương ứng là $0{,}8$ và $0{,}75$; kết quả hai phần thi độc lập với nhau và anh được thi cả hai phần. Tính xác suất để anh Hải không được cấp giấy phép trong kì thi này.",
+          "answer": [
+            "0,4",
+            "0.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-0.8*0.75,6)})()",
+          "explanation": "Xác suất để anh Hải đạt cả hai phần thi bằng $0{,}8 \\cdot 0{,}75 = 0{,}6$. Anh không được cấp giấy phép khi có ít nhất một phần không đạt, là biến cố đối, nên xác suất bằng $1 - 0{,}6 = 0{,}4$."
+        }
+      ]
+    }
+  ]
+}

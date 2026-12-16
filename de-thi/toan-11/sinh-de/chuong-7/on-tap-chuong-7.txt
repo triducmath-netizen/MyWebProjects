@@ -1,0 +1,349 @@
+@chapter Chương VII. Quan hệ vuông góc trong không gian
+@topic Ôn tập Chương VII. Quan hệ vuông góc trong không gian
+@file on-tap-chuong-7
+@slug on-tap-chuong-7
+@hinh on-tap-chuong-7
+@t1 Chứng minh quan hệ vuông góc giữa đường thẳng, mặt phẳng | Đường thẳng vuông góc với mặt phẳng, hai mặt phẳng vuông góc
+@t2 Tính góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng | Góc giữa hai đường thẳng, góc giữa đường thẳng và mặt phẳng
+@t3 Tính góc giữa hai mặt phẳng, góc nhị diện | Góc giữa hai mặt phẳng, góc nhị diện
+@t4 Tính khoảng cách trong không gian | Khoảng cách trong không gian
+@t5 Tính thể tích khối đa diện | Thể tích khối chóp, khối lăng trụ, khối chóp cụt đều
+@t6 Bài toán thực tế về quan hệ vuông góc trong không gian | Vận dụng quan hệ vuông góc, góc, khoảng cách, thể tích vào thực tiễn
+
+## tb DABCBCAD quan hệ vuông góc, góc, khoảng cách và thể tích trong hình chóp có cạnh bên vuông góc với đáy, hình lập phương, hình chóp đều, bài toán thang tựa tường, sân khấu và hộp quà.
+#NB t1 TD
+Q Nếu đường thẳng $d$ vuông góc với hai đường thẳng cắt nhau cùng nằm trong mặt phẳng $(P)$ thì
+* $d \perp (P)$
+- $d$ song song với $(P)$
+- $d$ nằm trong $(P)$
+- $d$ cắt $(P)$ nhưng không vuông góc với $(P)$
+N câu thuần lý thuyết
+E Nếu một đường thẳng vuông góc với hai đường thẳng cắt nhau cùng thuộc một mặt phẳng thì nó vuông góc với mặt phẳng đó. Vậy $d \perp (P)$.
+#NB t2 TD
+Q Cho đường thẳng $a$ không vuông góc với mặt phẳng $(P)$ và $a'$ là hình chiếu vuông góc của $a$ trên $(P)$. Góc giữa đường thẳng $a$ và mặt phẳng $(P)$ là
+* góc giữa $a$ và $a'$
+- góc giữa $a$ và một đường thẳng bất kì nằm trong $(P)$
+- góc giữa $a'$ và một đường thẳng nằm trong $(P)$
+- góc phụ với góc giữa $a$ và $a'$
+N câu thuần lý thuyết
+E Theo định nghĩa, nếu $a$ không vuông góc với $(P)$ thì góc giữa $a$ và hình chiếu $a'$ của nó trên $(P)$ gọi là góc giữa đường thẳng $a$ và mặt phẳng $(P)$.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA \perp (ABCD)$ (hình bên). Khẳng định nào sau đây sai?
+F {m:['sa4',3,3,2.9],u:46,ds:['A C','B D'],an:['S A D v']}
+* $CD \perp (SBC)$
+- $BC \perp (SAB)$
+- $BD \perp (SAC)$
+- $CD \perp (SAD)$
+V ((A,B,C,D,S)=>[[C,D,S,B,C],[B,C,S,A,B],[B,D,S,A,C],[C,D,S,A,D]].map(p=>gdm(...p)!==90))([0,0,0],[3,0,0],[3,3,0],[0,3,0],[0,0,2.9])
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$; $CD \perp AD$, $CD \perp SA$ nên $CD \perp (SAD)$; $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$. Tam giác $SCD$ vuông tại $D$ nên $CD$ không vuông góc với $SC$, do đó $CD$ không vuông góc với $(SBC)$.
+#TH t2 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai đường thẳng $AC$ và $B'D'$ bằng
+F {m:['hop',3,3,3],u:46,sg:['A C 0 #c62828'],ds:["B' D'"]}
+* $90°$
+- $60°$
+- $45°$
+- $30°$
+V gdd([1,0,1],[0,1,1],[0,0,0],[1,1,0])
+E $B'D'$ song song với $BD$ nên góc giữa $AC$ và $B'D'$ bằng góc giữa $AC$ và $BD$. $ABCD$ là hình vuông nên $AC \perp BD$. Vậy góc cần tìm bằng $90°$.
+#NB t5 TD
+Q Một khối hộp có diện tích một mặt đáy bằng $15$ và chiều cao ứng với mặt đáy đó bằng $4$. Thể tích của khối hộp bằng
+* $60$
+- $20$
+- $30$
+- $19$
+V 15*4
+N chỉ áp dụng công thức với diện tích đáy và chiều cao đã cho
+E $V = S \cdot h = 15 \cdot 4 = 60$. Phương án @2 nhầm với công thức thể tích khối chóp.
+#TH t3 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông cân tại $A$ (hình bên). Góc giữa hai mặt phẳng $(SAB)$ và $(SAC)$ bằng
+F {p3:{A:[0,0,0,'nw!'],B:[2.6,0,0,'w!'],C:[0,2.6,0,'e!'],S:[0,0,2.9,'n!']},u:48,sg:['S B','S C','B C'],ds:['S A','A B','A C'],an:['S A C v']}
+* $90°$
+- $45°$
+- $60°$
+- $30°$
+V gmm([0,0,3],[0,0,0],[1,0,0],[0,0,3],[0,0,0],[0,1,0])
+E Giao tuyến của $(SAB)$ và $(SAC)$ là $SA$. $SA \perp (ABC)$ nên $AB \perp SA$ và $AC \perp SA$. Góc giữa hai mặt phẳng bằng góc giữa $AB$ và $AC$. Tam giác $ABC$ vuông tại $A$ nên góc này bằng $90°$.
+#NB t4 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$. Khoảng cách từ điểm $S$ đến mặt phẳng $(ABC)$ bằng độ dài đoạn thẳng
+* $SA$
+- $SB$
+- $SC$
+- $AB$
+N câu thuần lý thuyết
+E $SA \perp (ABC)$ nên $A$ là hình chiếu vuông góc của $S$ trên $(ABC)$. Do đó $d(S, (ABC)) = SA$.
+#TH t6 MH,GQ tt
+Q Một chiếc thang dài $4$ m được dựa vào một bức tường thẳng đứng, chân thang cách chân tường $2$ m (hình bên là hình nhìn từ bên cạnh). Góc giữa thang và mặt đất nằm ngang bằng
+F {p:{O:[0,0],A:[-2,0],B:[0,3.464],C:[0,4.2],g:[-2.8,0],h:[0.5,0]},u:46,sg:['g h','O C','A B 0 #1565c0'],an:['B O A v'],dm:['A O 2_m -0.5','A B 4_m 0.5']}
+* $60°$
+- $30°$
+- $45°$
+- $75°$
+V rd(Math.acos(2/4)*180/Math.PI,6)
+E Gọi $AB$ là chiếc thang ($A$ trên mặt đất), $O$ là chân tường. $BO$ vuông góc với mặt đất nên $AO$ là hình chiếu của $AB$ trên mặt đất. Góc cần tìm là $\widehat{BAO}$ với $\cos \widehat{BAO} = \dfrac{AO}{AB} = \dfrac{2}{4} = \dfrac{1}{2}$, suy ra $\widehat{BAO} = 60°$.
+#TH t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB = 4$, $AD = 3$, $SA \perp (ABCD)$ và $SA = 4$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa4',3.4,2.55,3.4],u:46,ds:['A C'],an:['S A D v']}
++ $(SAB) \perp (ABCD)$. || $(SAB)$ chứa $SA$ mà $SA \perp (ABCD)$.
+- Góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng $60°$. || Góc đó bằng $\widehat{SBA}$; tam giác $SAB$ vuông cân tại $A$ nên góc bằng $45°$.
++ Khoảng cách từ điểm $D$ đến mặt phẳng $(SAB)$ bằng $3$. || $AD \perp AB$, $AD \perp SA$ nên $AD \perp (SAB)$ và khoảng cách bằng $AD = 3$.
+- Thể tích khối chóp $S.ABCD$ bằng $48$. || $V = \dfrac{1}{3} \cdot 4 \cdot 3 \cdot 4 = 16$.
+V ((A,B,C,D,S)=>[gmm(S,A,B,A,B,C)===90,gdm(S,B,A,B,C)===60,ok(kdm(D,S,A,B),3),ok(2*vtd(S,A,B,C),48)])([0,0,0],[4,0,0],[4,3,0],[0,3,0],[0,0,4])
+#TH t6 MH,GQ tt
+Q Một sân khấu có mặt sàn là hình chữ nhật $ABCD$ nằm ngang với $AB = 8$ m, $AD = 6$ m. Ở góc $A$ có một cột thẳng đứng $AS$ cao $2,4$ m, trên đỉnh $S$ gắn một loa (hình bên). Bỏ qua kích thước của loa và cột. Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[0,0,0,'nw!'],B:[0,4,0,'e!'],C:[3,4,0,'se!'],D:[3,0,0,'w!'],S:[0,0,1.2,'n']},u:52,fill:['A B C D'],sg:['A B','B C','C D','D A','A S 0 #1565c0'],dm:['D C 8_m -0.4']}
++ Đường thẳng $AS$ vuông góc với đường thẳng $BD$. || $AS \perp (ABCD)$ nên $AS$ vuông góc với mọi đường thẳng nằm trong $(ABCD)$.
++ Khoảng cách từ loa $S$ đến mép sân khấu $BC$ lớn hơn $8$ m. || $BC \perp AB$, $BC \perp AS$ nên $BC \perp SB$, khoảng cách bằng $SB = \sqrt{8^2 + 2,4^2} > 8$ (m).
+- Khoảng cách từ loa $S$ đến góc sân khấu $C$ bằng $10$ m. || $AC = \sqrt{8^2 + 6^2} = 10$ (m), $SC = \sqrt{10^2 + 2,4^2} > 10$ (m).
++ Khoảng cách giữa cột $AS$ và mép sân khấu $CD$ bằng $6$ m. || $AD$ vuông góc với cả $AS$ và $CD$ nên khoảng cách bằng $AD = 6$ m.
+V ((A,B,C,D,S)=>[gdd(A,S,B,D)===90,kdt(S,B,C)>8,ok(kcd(S,C),10),ok(kdd(A,S,C,D),6)])([0,0,0],[8,0,0],[8,6,0],[0,6,0],[0,0,2.4])
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có $SA \perp (ABCD)$, đáy $ABCD$ là hình vuông cạnh $5$ và $SA = 5$ (hình bên). Tính số đo (đơn vị: độ) của góc nhị diện $[S, CD, A]$.
+F {m:['sa4',3,3,3],u:46,an:['S A D v']}
+A 45
+V nd([0,0,5],[5,5,0],[0,5,0],[0,0,0])
+E $CD \perp AD$, $CD \perp SA$ nên $CD \perp (SAD)$, suy ra $CD \perp SD$. Do đó $\widehat{SDA}$ là một góc phẳng của góc nhị diện $[S, CD, A]$. Tam giác $SAD$ vuông cân tại $A$ nên $\widehat{SDA} = 45°$.
+#TH t4 TD
+Q Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $B$, $AB = 5$, $BC = 2$, $AA' = 4$ (hình bên). Tính khoảng cách từ điểm $A$ đến mặt phẳng $(BCC'B')$.
+F {m:['lt3',[1.6,1.9],3.25,2.8],u:48,kx:0.2,ky:0.6,p3:{B:'n!'}}
+A 5
+V kdm([5,0,0],[0,0,0],[0,2,0],[0,0,4])
+E $AB \perp BC$ và $AB \perp BB'$ (lăng trụ đứng) nên $AB \perp (BCC'B')$. Vậy $d(A, (BCC'B')) = AB = 5$.
+#TH t5 TD
+Q Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $4$ và chiều cao bằng $6$ (hình bên). Tính thể tích khối chóp $S.ABCD$.
+F {m:['deu4',2.6,3.9,1],u:48}
+A 32
+V 16*6/3
+E Diện tích đáy là $4^2 = 16$. $V = \dfrac{1}{3} \cdot 16 \cdot 6 = 32$.
+#VD t6 MH,GQ tt
+Q Một hộp quà có dạng hình lăng trụ tứ giác đều, cạnh đáy $20$ cm, chiều cao $10$ cm. Người ta đặt vào hộp một que thẳng có bề dày không đáng kể. Que dài nhất có thể đặt vừa trong hộp đậy kín dài bao nhiêu xentimét?
+F {p3:{A:[3.4,0,0],B:[3.4,3.4,0],C:[0,3.4,0],D:[0,0,0],a:[3.4,0,1.7],b:[3.4,3.4,1.7],c:[0,3.4,1.7],d:[0,0,1.7]},u:50,sg:['A B','B C','A a','B b','C c','a b','b c','c d','d a'],ds:['A D','D C','D d'],dm:['A B 20_cm -0.45','A a 10_cm 0.45']}
+A 30
+V Math.sqrt(400+400+100)
+E Que dài nhất có thể đặt vừa có độ dài bằng đường chéo của hình lăng trụ tứ giác đều (hình hộp chữ nhật) kích thước $20$ cm, $20$ cm, $10$ cm. Đường chéo của đáy bằng $20\sqrt{2}$ cm nên đường chéo của hình hộp bằng $\sqrt{(20\sqrt{2})^2 + 10^2} = \sqrt{900} = 30$ (cm).
+
+## kha BCDAADCB góc, khoảng cách, thể tích trong hình chóp có tam giác đều nằm trong mặt phẳng vuông góc với đáy, hình lăng trụ đều, hình lập phương, hình chóp đều, bài toán mặt bàn gấp, tháp nước và bóng của cột.
+#NB t1 TD
+Q Trong không gian, cho đường thẳng $a$ và mặt phẳng $(P)$ cùng vuông góc với đường thẳng $b$, $a$ không nằm trong $(P)$. Khẳng định nào sau đây đúng?
+* $a$ song song với $(P)$
+- $a$ vuông góc với $(P)$
+- $a$ cắt $(P)$ nhưng không vuông góc
+- $a$ song song với $b$
+N câu thuần lý thuyết
+E Đường thẳng $a$ và mặt phẳng $(P)$ cùng vuông góc với đường thẳng $b$ thì $a$ nằm trong $(P)$ hoặc song song với $(P)$. Vì $a$ không nằm trong $(P)$ nên $a$ song song với $(P)$.
+#TH t2 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a\sqrt{2}$ (hình bên). Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng
+F {m:['sa4',2.6,2.6,3.68],u:48,ds:['A C'],an:['S A D v']}
+* $45°$
+- $60°$
+- $30°$
+- $90°$
+V gdm([0,0,Math.SQRT2],[1,1,0],[0,0,0],[1,0,0],[0,1,0])
+E $AC$ là hình chiếu vuông góc của $SC$ trên $(ABCD)$ nên góc cần tìm bằng $\widehat{SCA}$. $AC = a\sqrt{2} = SA$ nên tam giác $SAC$ vuông cân tại $A$, $\widehat{SCA} = 45°$.
+#VD t2 TD,GQ
+Q Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có $AB = a$, $AA' = a\sqrt{2}$ (hình bên). Góc giữa hai đường thẳng $AB'$ và $BC'$ bằng
+F {m:['lt3',[2.6,1.5],3,4.24],u:44,kx:0.2,ky:0.4,p3:{B:'n!'},sg:["A B' 0 #c62828","B C' 0 #c62828"]}
+* $60°$
+- $90°$
+- $45°$
+- $30°$
+V gdd([0,0,Math.SQRT2],[Math.sqrt(3)/2,0.5,0],[Math.sqrt(3)/2,0.5,Math.SQRT2],[0,1,0])
+E Gọi $I$ là giao điểm của $BC'$ và $B'C$, $M$ là trung điểm của $AC$. $MI$ là đường trung bình của tam giác $ACB'$ nên $MI$ song song với $AB'$. Góc giữa $AB'$ và $BC'$ bằng góc giữa $MI$ và $BI$. $AB' = BC' = \sqrt{a^2 + 2a^2} = a\sqrt{3}$ nên $MI = BI = \dfrac{a\sqrt{3}}{2}$; tam giác $ABC$ đều nên $BM = \dfrac{a\sqrt{3}}{2}$. Vậy tam giác $BMI$ đều và góc cần tìm bằng $60°$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tam giác $SAD$ vuông cân tại $S$ và $(SAD) \perp (ABCD)$. Gọi $H$ là trung điểm của $AD$ (hình bên). Tang của góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[3.2,0,0,'w!'],C:[3.2,3.2,0,'se!'],D:[0,3.2,0,'e!'],S:[0,1.6,1.6,'n!'],A:[0,0,0,'se!'],H:['A','D',0.5,'se']},kx:0.6,ky:0.42,u:50,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D','S H']}
+* $\dfrac{1}{2}$
+- $2$
+- $\dfrac{\sqrt{3}}{2}$
+- $1$
+V (g=>[0.5,2,Math.sqrt(3)/2,1].map(v=>Math.abs(Math.tan(g*Math.PI/180)-v)<1e-5))(gmm([0,0.5,0.5],[1,0,0],[1,1,0],[0,0,0],[1,0,0],[0,1,0]))
+E $SH \perp AD$ và $(SAD) \perp (ABCD)$ nên $SH \perp (ABCD)$, $SH = \dfrac{AD}{2} = \dfrac{a}{2}$. Gọi $K$ là trung điểm của $BC$: $BC \perp HK$, $BC \perp SH$ nên $BC \perp SK$. Góc cần tìm bằng $\widehat{SKH}$ và $\tan \widehat{SKH} = \dfrac{SH}{HK} = \dfrac{1}{2}$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$ (hình bên). Khoảng cách giữa hai đường thẳng $BD$ và $A'C'$ bằng
+F {m:['hop',3,3,3],u:46,sg:['B D 0 #c62828'],ds:["A' C'"]}
+* $a$
+- $a\sqrt{2}$
+- $\dfrac{a\sqrt{2}}{2}$
+- $a\sqrt{3}$
+V (d=>[1,Math.SQRT2,Math.SQRT1_2,Math.sqrt(3)].map(v=>ok(v,d)))(kdd([0,0,1],[1,1,1],[1,0,0],[0,1,0]))
+E $BD$ nằm trong $(ABCD)$, $A'C'$ nằm trong $(A'B'C'D')$ và hai mặt phẳng này song song với nhau. Vậy khoảng cách giữa hai đường thẳng chéo nhau $BD$ và $A'C'$ bằng khoảng cách giữa hai mặt phẳng đó, tức là bằng $AA' = a$.
+#VD t5 TD,GQ
+Q Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ và góc giữa cạnh bên với mặt đáy bằng $60°$ (hình bên). Thể tích khối chóp $S.ABC$ bằng
+F {m:['deu3',3,3],u:50,kx:0.3,ky:0.5,p3:{O:'ne!'},ds:['A O']}
+* $\dfrac{a^3\sqrt{3}}{12}$
+- $\dfrac{a^3\sqrt{3}}{4}$
+- $\dfrac{a^3\sqrt{3}}{36}$
+- $\dfrac{a^3}{12}$
+V [Math.sqrt(3)/12,Math.sqrt(3)/4,Math.sqrt(3)/36,1/12].map(v=>ok(v,vtd([Math.sqrt(3)/6,0.5,1],[0,0,0],[Math.sqrt(3)/2,0.5,0],[0,1,0]))&&gdm([Math.sqrt(3)/6,0.5,1],[0,1,0],[0,0,0],[1,0,0],[0,1,0])===60)
+E Gọi $O$ là tâm của tam giác $ABC$, $SO \perp (ABC)$ và $\widehat{SAO} = 60°$. $OA = \dfrac{a\sqrt{3}}{3}$ nên $SO = OA \cdot \tan 60° = a$. Vậy $V = \dfrac{1}{3} \cdot \dfrac{a^2\sqrt{3}}{4} \cdot a = \dfrac{a^3\sqrt{3}}{12}$. Phương án @3 ứng với góc $30°$.
+#TH t1 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$ và tam giác $ABC$ vuông tại $B$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$ (hình bên). Đường thẳng $AH$ vuông góc với mặt phẳng nào sau đây?
+F {m:['sa3',[2,2],4,2.83],u:48,kx:0.15,ky:0.5,p3:{H:['S','B',0.5,'ne']},sg:['A H 0 #1565c0'],an:['S A C v','A B C v']}
+* $(SBC)$
+- $(SAB)$
+- $(SAC)$
+- $(ABC)$
+V ((A,B,C,S,H)=>[[S,B,C],[S,A,B],[S,A,C],[A,B,C]].map(p=>gdm(A,H,...p)===90))([0,0,0],[2,2,0],[0,4,0],[0,0,Math.sqrt(8)],[1,1,Math.SQRT2])
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp AH$. Lại có $AH \perp SB$ nên $AH \perp (SBC)$.
+#VD t6 MH,GQ tt
+Q Một mặt bàn gấp gồm hai nửa hình vuông bằng nhau cạnh $60$ cm, có chung bản lề $MN$. Khi gập lại một phần, góc nhị diện có cạnh $MN$, hai mặt lần lượt chứa hai nửa mặt bàn, có số đo bằng $120°$. Hình bên là hình nhìn dọc theo bản lề, $A$ và $B$ nằm trên hai mép bàn đối diện với bản lề, $MA$ và $MB$ cùng vuông góc với bản lề. Khoảng cách $AB$ bằng
+F {p:{M:[0,0,'s'],A:[-2.6,1.5,'nw'],B:[2.6,1.5,'ne']},u:50,sg:['M A','M B'],ds:['A B'],an:['A M B 120° 0.6'],dm:['M B 60_cm -0.5']}
+* $60\sqrt{3}$ cm
+- $60\sqrt{2}$ cm
+- $60$ cm
+- $120$ cm
+V [60*Math.sqrt(3),60*Math.SQRT2,60,120].map(v=>ok(v,Math.sqrt(7200-7200*Math.cos(2*Math.PI/3))))
+E $\widehat{AMB}$ là một góc phẳng của góc nhị diện nên $\widehat{AMB} = 120°$. Theo định lí côsin, $AB^2 = 60^2 + 60^2 - 2 \cdot 60 \cdot 60 \cdot \cos 120° = 3 \cdot 60^2$. Vậy $AB = 60\sqrt{3}$ cm. Phương án @3 ứng với góc $60°$, phương án @2 ứng với góc $90°$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ cạnh $2a$, $SO \perp (ABCD)$ và $SO = a\sqrt{3}$. Gọi $M$ là trung điểm của $BC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['deu4',3.2,2.77,1],u:54,p3:{M:['B','C',0.5,'se']},sg:['S M 0 #1565c0'],ds:['O M']}
++ $(SOM) \perp (SBC)$. || $BC \perp OM$, $BC \perp SO$ nên $BC \perp (SOM)$; $(SBC)$ chứa $BC$.
+- Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $45°$. || Góc đó bằng $\widehat{SMO}$, $\tan \widehat{SMO} = \dfrac{SO}{OM} = \sqrt{3}$ nên góc bằng $60°$.
++ Khoảng cách từ điểm $O$ đến mặt phẳng $(SBC)$ bằng $\dfrac{a\sqrt{3}}{2}$. || Kẻ $OH \perp SM$ thì $OH \perp (SBC)$, $OH = OM \cdot \sin 60° = \dfrac{a\sqrt{3}}{2}$.
+- Khoảng cách giữa hai đường thẳng $AD$ và $SB$ bằng $2a$. || $AD$ song song với $(SBC)$ nên khoảng cách bằng $d(A, (SBC)) = 2d(O, (SBC)) = a\sqrt{3}$.
+V ((A,B,C,D,S,O)=>[gmm(S,O,td(B,C),S,B,C)===90,gmm(S,B,C,A,B,C)===45,ok(kdm(O,S,B,C),Math.sqrt(3)/2),ok(kdd(A,D,S,B),2)])([0,0,0],[2,0,0],[2,2,0],[0,2,0],[1,1,Math.sqrt(3)],[1,1,0])
+#VD t6 MH,GQ tt
+Q Một bồn chứa nước có phần thân là khối lăng trụ tứ giác đều cạnh đáy $4$ m, cao $3$ m; phần đáy phễu bên dưới là khối chóp tứ giác đều có chung đáy với thân và có chiều cao $1,5$ m (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[2.6,0,0],B:[2.6,2.6,0],C:[0,2.6,0],D:[0,0,0],a:[2.6,0,1.95],b:[2.6,2.6,1.95],c:[0,2.6,1.95],d:[0,0,1.95],S:[1.3,1.3,-0.975]},kx:0.4,ky:0.22,u:50,sg:['A B','B C','A a','B b','C c','a b','b c','c d','d a','S A','S B','S C'],ds:['A D','D C','D d','S D'],dm:['a A 3_m -0.45']}
++ Phần thân bồn có thể tích $48$ $\text{m}^3$. || $V_1 = 4^2 \cdot 3 = 48$ $(\text{m}^3)$.
++ Toàn bộ bồn chứa được $56$ $\text{m}^3$ nước. || $V_2 = \dfrac{1}{3} \cdot 16 \cdot 1,5 = 8$ $(\text{m}^3)$ nên tổng thể tích bằng $56$ $\text{m}^3$.
++ Mỗi cạnh bên của khối chóp dài hơn $3$ m. || Nửa đường chéo đáy bằng $2\sqrt{2}$ m nên cạnh bên bằng $\sqrt{8 + 2,25} = \sqrt{10,25} > 3$ (m).
+- Mỗi mặt bên của khối chóp tạo với mặt phẳng nằm ngang góc $45°$. || Tang của góc này bằng $\dfrac{1,5}{2} = 0,75 < 1$ nên góc nhỏ hơn $45°$.
+V [16*3===48,16*3+16*1.5/3===56,Math.sqrt(8+2.25)>3,ok(1.5/2,1)]
+#VD t3 TD,GQ
+Q Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác cân tại $A$ với $AB = AC = 6$, $\widehat{BAC} = 120°$ và $AA' = 3$. Gọi $M$ là trung điểm của $BC$ (hình bên). Tính số đo (đơn vị: độ) của góc nhị diện $[A', BC, A]$.
+F {m:['tu0'],p3:{A:[2.2,2.6,0,'s!'],B:[0.7,0,0,'w!'],C:[0.7,5.2,0,'e!'],"A'":[2.2,2.6,1.5,'n!'],"B'":[0.7,0,1.5,'nw!'],"C'":[0.7,5.2,1.5,'ne!'],M:['B','C',0.5,'se']},kx:0.3,ky:0.6,u:52,sg:["A' B'","B' C'","A' C'","A A'","B B'","C C'",'A B','A C',"A' B","A' C"],ds:['B C','A M',"A' M"]}
+A 45
+V nd([0,0,3],[3,-3*Math.sqrt(3),0],[3,3*Math.sqrt(3),0],[0,0,0])
+E Tam giác $ABC$ cân tại $A$ nên $AM \perp BC$. $BC \perp AM$, $BC \perp AA'$ nên $BC \perp A'M$. Do đó $\widehat{A'MA}$ là một góc phẳng của góc nhị diện. $\widehat{BAM} = 60°$ nên $AM = 6 \cdot \cos 60° = 3 = AA'$. Tam giác $A'AM$ vuông cân tại $A$ nên $\widehat{A'MA} = 45°$.
+#TH t5 TD
+Q Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $2$ và thể tích bằng $9$ (hình bên). Tính bình phương độ dài cạnh bên của hình lăng trụ.
+F {m:['lt30',[1.73,1],2,4.2],u:42,kx:0.2,ky:0.5,p3:{"B'":'n!'}}
+A 27
+V rd((9/Math.sqrt(3))**2,6)
+E $S_{ABC} = \dfrac{2^2\sqrt{3}}{4} = \sqrt{3}$. Chiều cao của lăng trụ đều bằng cạnh bên nên $AA' = \dfrac{V}{S_{ABC}} = \dfrac{9}{\sqrt{3}} = 3\sqrt{3}$. Vậy $AA'^2 = 27$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA$, $AB$, $AC$ đôi một vuông góc, $SA = 4$, $AB = AC = 4\sqrt{2}$. Gọi $M$ là trung điểm của $BC$ (hình bên). Tính bình phương khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$.
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[3.4,0,0,'w!'],C:[0,3.4,0,'e!'],S:[0,0,2.4,'n!'],M:['B','C',0.5,'s']},u:50,sg:['S B','S C','B C','S M'],ds:['S A','A B','A C','A M'],an:['S A C v']}
+A 8
+V rd(kdm([0,0,0],[0,0,4],[4*Math.SQRT2,0,0],[0,4*Math.SQRT2,0])**2,6)
+E $BC = 8$, $AM \perp BC$ và $AM = 4$. $BC \perp AM$, $BC \perp SA$ nên $BC \perp (SAM)$. Kẻ $AH \perp SM$ thì $AH \perp (SBC)$. Tam giác $SAM$ vuông cân tại $A$ ($SA = AM = 4$) nên $AH = \dfrac{SM}{2} = 2\sqrt{2}$. Vậy $AH^2 = 8$.
+#VD t6 MH,GQ tt
+Q Một cột thẳng đứng $AB$ có chân $B$ trên mặt sân nằm ngang. Dưới ánh nắng, bóng của cột trên mặt sân là đoạn thẳng $BC$ dài $6$ m, đường thẳng $AC$ tạo với mặt sân góc $60°$. Người ta căng một dây thẳng từ đỉnh cột $A$ đến điểm $D$ trên mặt sân với $BD = 3\sqrt{3}$ m (hình bên). Tính số đo (đơn vị: độ, làm tròn kết quả đến hàng đơn vị) của góc giữa dây $AD$ và mặt sân.
+F {p3:{B:[0,0,0,'nw!'],A:[0,0,4.5,'n!'],C:[0,2.6,0,'e'],D:[2.25,0,0,'w'],e:[2.9,-0.8,0],f:[2.9,3.4,0],g:[-0.8,3.8,0],h:[-0.8,-0.6,0]},fill:['e f g h'],u:46,sg:['A B','B C','B D','A C 0 #e69500','A D 0 #1565c0'],an:['A C B 60° 0.5'],dm:['B C 6_m -0.4']}
+A 63
+V rd(Math.atan(6*Math.sqrt(3)/(3*Math.sqrt(3)))*180/Math.PI,0)
+E $AB$ vuông góc với mặt sân nên $\widehat{ACB} = 60°$ và $AB = BC \cdot \tan 60° = 6\sqrt{3}$ (m). Góc giữa $AD$ và mặt sân bằng $\widehat{ADB}$ với $\tan \widehat{ADB} = \dfrac{AB}{BD} = \dfrac{6\sqrt{3}}{3\sqrt{3}} = 2$. Vậy $\widehat{ADB} ≈ 63°$.
+
+## gioi CDBADABC góc và khoảng cách giữa hai đường thẳng chéo nhau, góc nhị diện, thể tích khối đa diện có yếu tố thay đổi, bài toán cột nghiêng, mái che và khối trang trí.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA \perp (ABCD)$ (hình bên). Trong các mặt phẳng $(SAB)$, $(SBC)$, $(SCD)$, $(SAD)$, $(SAC)$, $(SBD)$ có bao nhiêu mặt phẳng vuông góc với mặt phẳng $(ABCD)$?
+F {m:['sa4',3,3,2.9],u:46,ds:['A C','B D'],an:['S A D v']}
+* $3$
+- $2$
+- $1$
+- $4$
+V ((A,B,C,D,S)=>[[S,A,B],[S,B,C],[S,C,D],[S,A,D],[S,A,C],[S,B,D]].filter(p=>gmm(...p,A,B,C)===90).length)([0,0,0],[3,0,0],[3,3,0],[0,3,0],[0,0,2.9])
+E Các mặt phẳng $(SAB)$, $(SAD)$, $(SAC)$ chứa $SA$ mà $SA \perp (ABCD)$ nên vuông góc với $(ABCD)$. Ba mặt phẳng còn lại không vuông góc với $(ABCD)$: nếu chẳng hạn $(SBC) \perp (ABCD)$ thì $(SBC)$ cùng với $(SAB)$ có giao tuyến $SB \perp (ABCD)$, vô lí vì qua $S$ chỉ có một đường thẳng vuông góc với $(ABCD)$ là $SA$; tương tự với $(SCD)$ và $(SBD)$.
+#VD t2 TD,GQ
+Q Cho tứ diện $ABCD$ có tất cả các cạnh bằng nhau. Gọi $M$ là trung điểm của $BC$ (hình bên). Côsin của góc giữa hai đường thẳng $AB$ và $DM$ bằng
+F {m:['tu0'],p3:{A:[1.1,1.9,3.1,'n!'],B:[0,0,0,'w!'],C:[3.29,1.9,0,'s!'],D:[0,3.8,0,'e!'],M:['B','C',0.5,'sw']},kx:0.2,ky:0.4,u:48,sg:['A B 0 #c62828','A C','A D','B C','C D'],ds:['B D','D M']}
+* $\dfrac{\sqrt{3}}{6}$
+- $\dfrac{\sqrt{3}}{3}$
+- $\dfrac{\sqrt{3}}{2}$
+- $\dfrac{1}{2}$
+V (g=>[Math.sqrt(3)/6,Math.sqrt(3)/3,Math.sqrt(3)/2,0.5].map(v=>Math.abs(Math.cos(g*Math.PI/180)-v)<1e-5))(gdd([1,1,1],[1,-1,-1],[-1,-1,1],[0,0,-1]))
+E Gọi cạnh của tứ diện là $a$, $N$ là trung điểm của $AC$. $MN$ song song với $AB$, $MN = \dfrac{a}{2}$; $DM = DN = \dfrac{a\sqrt{3}}{2}$. Trong tam giác $DMN$ cân tại $D$: $\cos \widehat{DMN} = \dfrac{MN}{2DM} = \dfrac{\frac{a}{2}}{a\sqrt{3}} = \dfrac{\sqrt{3}}{6} > 0$. Vậy côsin của góc cần tìm bằng $\dfrac{\sqrt{3}}{6}$.
+#VD t3 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai mặt phẳng $(AB'D')$ và $(A'BD)$ có côsin bằng
+F {m:['hop',3.2,3.2,3.2],u:48,kx:0.28,ky:0.5,sg:["A D' 0 #c62828",'B D 0 #1565c0',"A' D 0 #1565c0"],ds:["A B'","B' D'","A' B"]}
+* $\dfrac{1}{3}$
+- $\dfrac{\sqrt{3}}{3}$
+- $\dfrac{1}{2}$
+- $\dfrac{\sqrt{6}}{3}$
+V (g=>[1/3,Math.sqrt(3)/3,0.5,Math.sqrt(6)/3].map(v=>Math.abs(Math.cos(g*Math.PI/180)-v)<1e-5))(gmm([1,0,1],[0,0,0],[1,1,0],[1,0,0],[0,0,1],[1,1,1]))
+E Gọi cạnh là $a$, $O$ và $O'$ là tâm của $ABCD$ và $A'B'C'D'$, $I$ là giao điểm của $AO'$ và $A'O$. $BD$ song song với $B'D'$ nên giao tuyến của hai mặt phẳng là đường thẳng qua $I$, song song với $BD$. $BD \perp (ACC'A')$ nên góc giữa hai mặt phẳng bằng góc giữa $AO'$ và $A'O$. $AOO'A'$ là hình chữ nhật có $AA' = a$, $AO = \dfrac{a\sqrt{2}}{2}$, $IA = IO = \dfrac{1}{2} \cdot \dfrac{a\sqrt{6}}{2} = \dfrac{a\sqrt{6}}{4}$. $\cos \widehat{AIO} = \dfrac{2 \cdot \frac{6a^2}{16} - \frac{a^2}{2}}{2 \cdot \frac{6a^2}{16}} = \dfrac{1}{3}$. Vậy côsin của góc cần tìm bằng $\dfrac{1}{3}$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông cân tại $A$, $AB = AC = 2a$, $SA \perp (ABC)$ và $SA = a$. Gọi $M$ là trung điểm của $BC$ (hình bên). Khoảng cách giữa hai đường thẳng $SM$ và $AC$ bằng
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[3.8,0,0,'w!'],C:[0,3.8,0,'e!'],S:[0,0,1.9,'n!'],M:['B','C',0.5,'s']},u:50,sg:['S B','S C','B C','S M 0 #c62828'],ds:['S A','A B','A C','A M'],an:['S A C v']}
+* $\dfrac{a\sqrt{2}}{2}$
+- $a$
+- $\dfrac{a\sqrt{6}}{3}$
+- $\dfrac{2a\sqrt{5}}{5}$
+V (d=>[Math.SQRT1_2,1,Math.sqrt(6)/3,2/Math.sqrt(5)].map(v=>ok(v,d)))(kdd([0,0,1],[1,1,0],[0,0,0],[0,1,0]))
+E Gọi $N$ là trung điểm của $AB$, $MN$ song song với $AC$ nên $AC$ song song với $(SMN)$. Do đó $d(SM, AC) = d(A, (SMN))$. $MN \perp AB$, $MN \perp SA$ nên $MN \perp (SAN)$. Kẻ $AH \perp SN$ thì $AH \perp (SMN)$. Tam giác $SAN$ vuông cân tại $A$ ($SA = AN = a$) nên $AH = \dfrac{SN}{2} = \dfrac{a\sqrt{2}}{2}$.
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi cạnh $a$, $\widehat{BAD} = 60°$, $SA = SB = SD = \dfrac{a\sqrt{3}}{2}$ (hình bên). Thể tích khối chóp $S.ABCD$ bằng
+F {p3:{A:[0,0,0,'nw!'],B:[2.77,1.6,0,'w!'],C:[2.77,4.8,0,'se!'],D:[0,3.2,0,'e!'],S:[0.924,1.6,2.07,'n!']},kx:1.2,ky:0.5,u:48,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D','B D','A C']}
+* $\dfrac{a^3\sqrt{5}}{12}$
+- $\dfrac{a^3\sqrt{5}}{24}$
+- $\dfrac{a^3\sqrt{5}}{4}$
+- $\dfrac{a^3\sqrt{15}}{12}$
+V [Math.sqrt(5)/12,Math.sqrt(5)/24,Math.sqrt(5)/4,Math.sqrt(15)/12].map(v=>ok(v,Math.sqrt(3)/2*Math.sqrt(3/4-1/3)/3))
+E Tam giác $ABD$ đều cạnh $a$ và $SA = SB = SD$ nên $S.ABD$ là hình chóp tam giác đều, hình chiếu của $S$ trên $(ABCD)$ là tâm $G$ của tam giác $ABD$. $AG = \dfrac{a\sqrt{3}}{3}$, $SG = \sqrt{\dfrac{3a^2}{4} - \dfrac{a^2}{3}} = \dfrac{a\sqrt{15}}{6}$. $S_{ABCD} = 2 \cdot \dfrac{a^2\sqrt{3}}{4} = \dfrac{a^2\sqrt{3}}{2}$. Vậy $V = \dfrac{1}{3} \cdot \dfrac{a^2\sqrt{3}}{2} \cdot \dfrac{a\sqrt{15}}{6} = \dfrac{a^3\sqrt{45}}{36} = \dfrac{a^3\sqrt{5}}{12}$. Phương án @2 là thể tích khối chóp $S.ABD$.
+#VD t2 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a$ (hình bên). Góc giữa đường thẳng $SB$ và mặt phẳng $(SAC)$ bằng
+F {m:['sa4',3,3,3],u:48,ds:['A C','B D'],an:['S A D v']}
+* $30°$
+- $45°$
+- $60°$
+- $90°$
+V gdm([0,0,1],[1,0,0],[0,0,0],[0,0,1],[1,1,0])
+E Gọi $O$ là giao điểm của $AC$ và $BD$. $BO \perp AC$, $BO \perp SA$ nên $BO \perp (SAC)$ và $SO$ là hình chiếu vuông góc của $SB$ trên $(SAC)$. Góc cần tìm bằng $\widehat{BSO}$ với $\sin \widehat{BSO} = \dfrac{BO}{SB} = \dfrac{\frac{a\sqrt{2}}{2}}{a\sqrt{2}} = \dfrac{1}{2}$. Vậy góc bằng $30°$. Phương án @2 là góc giữa $SB$ và $(ABCD)$.
+#TH t5 TD
+Q Cho hình lăng trụ $ABC.A'B'C'$ có thể tích bằng $24$. Gọi $M$ là trung điểm của cạnh $AA'$ (hình bên). Thể tích khối chóp $M.ABC$ bằng
+F {m:['lt30',[2.4,1.6],3.4,2.8,[0.2,0.5]],u:46,kx:0.05,ky:0.5,p3:{"B'":'n!',M:['A',"A'",0.5,'w']},sg:['M B 0 #1565c0'],ds:['M C']}
+* $4$
+- $8$
+- $12$
+- $6$
+V 24/6
+E Gọi $h$ là chiều cao của lăng trụ, $S$ là diện tích đáy, $S \cdot h = 24$. $M$ là trung điểm của $AA'$ nên $d(M, (ABC)) = \dfrac{h}{2}$. Vậy $V_{M.ABC} = \dfrac{1}{3}S \cdot \dfrac{h}{2} = \dfrac{24}{6} = 4$.
+#VD t6 MH,GQ tt
+Q Một cây cột $AB$ dài $10$ m có chân $A$ chôn trên mặt đất nằm ngang và bị nghiêng, tạo với mặt đất góc $60°$. Buổi trưa, khi tia nắng vuông góc với mặt đất, bóng của cột trên mặt đất là đoạn thẳng $AH$ (hình bên). Người ta chống cột bằng một thanh thẳng nối đỉnh $B$ với điểm $C$ trên mặt đất sao cho $\widehat{AHC} = 90°$ và $HC = 5$ m. Độ dài thanh chống $BC$ bằng
+F {p3:{A:[0,0,0,'w'],H:[0,2,0,'ne'],B:[0,2,3.464,'n'],C:[2,2,0,'s'],e:[3,-1.2,0],f:[3,3.4,0],g:[-0.8,4,0],h:[-0.8,-0.6,0]},fill:['e f g h'],u:48,sg:['A B','A H','H C','B C 0 #1565c0'],ds:['B H'],an:['B A H 60° 0.5']}
+* $10$ m
+- $5\sqrt{3}$ m
+- $5\sqrt{2}$ m
+- $15$ m
+V [10,5*Math.sqrt(3),5*Math.SQRT2,15].map(v=>ok(v,Math.hypot(10*Math.sin(Math.PI/3),5)))
+E Tia nắng vuông góc với mặt đất nên $H$ là hình chiếu vuông góc của $B$ trên mặt đất và $\widehat{BAH} = 60°$. $BH = AB \cdot \sin 60° = 5\sqrt{3}$ (m). $BH \perp HC$ nên $BC = \sqrt{(5\sqrt{3})^2 + 5^2} = \sqrt{100} = 10$ (m).
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $AB = a$, $BC = a\sqrt{2}$, $SA = a$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa3',[1.73,2.45],5.2,3],u:46,kx:0.2,ky:0.55,an:['S A C v','A B C v']}
++ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ bằng $30°$. || $AC = \sqrt{a^2 + 2a^2} = a\sqrt{3}$, $\tan \widehat{SCA} = \dfrac{a}{a\sqrt{3}} = \dfrac{1}{\sqrt{3}}$ nên góc bằng $30°$.
+- Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng $60°$. || $BC \perp (SAB)$ nên góc đó bằng $\widehat{CSB}$. $SB = a\sqrt{2} = BC$ và $BC \perp SB$ nên góc bằng $45°$.
++ Góc nhị diện $[S, BC, A]$ có số đo bằng $45°$. || $SB \perp BC$, $AB \perp BC$ nên số đo bằng $\widehat{SBA} = 45°$ (tam giác $SAB$ vuông cân tại $A$).
++ Côsin của góc nhị diện $[A, SC, B]$ bằng $\dfrac{\sqrt{3}}{3}$. || Kẻ $AH \perp SB$, $AK \perp SC$: $AH \perp (SBC)$ nên $SC \perp (AHK)$, số đo góc nhị diện bằng $\widehat{AKH}$. $AH = \dfrac{a\sqrt{2}}{2}$, $AK = \dfrac{a \cdot a\sqrt{3}}{2a} = \dfrac{a\sqrt{3}}{2}$ nên $\sin \widehat{AKH} = \dfrac{\sqrt{6}}{3}$, $\cos \widehat{AKH} = \dfrac{\sqrt{3}}{3}$.
+V ((A,B,C,S)=>[gdm(S,C,A,B,C)===30,gdm(S,C,S,A,B)===60,nd(S,B,C,A)===45,Math.abs(Math.cos(nd(A,S,C,B)*Math.PI/180)-Math.sqrt(3)/3)<1e-5])([0,0,0],[1,0,0],[1,Math.SQRT2,0],[0,0,1])
+#VD t6 MH,GQ tt
+Q Một tấm mái che hình chữ nhật $ABCD$ có cạnh $AB = 5$ m nằm ngang, gắn vào bức tường thẳng đứng ở độ cao $3,5$ m so với mặt đất; cạnh đối diện $CD$ được đỡ bằng hai cột thẳng đứng cao $2$ m. Hai cột cách tường $2$ m (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[0,0,2.8,'nw'],B:[0,4,2.8,'ne'],C:[1.6,4,1.6,'e'],D:[1.6,0,1.6,'w'],a:[0,0,0],b:[0,4,0],c:[1.6,4,0],d:[1.6,0,0],m:[0,-0.6,0],n:[0,4.7,0],p:[0,4.7,3.6],q:[0,-0.6,3.6]},fill:['m n p q'],kx:0.9,ky:0.35,u:50,sg:['A B 0 #1565c0','B C 0 #1565c0','C D 0 #1565c0','D A 0 #1565c0','C c','D d','m n'],ds:['A a','B b','a d','b c']}
++ Cạnh $BC$ của mái che dài $2,5$ m. || Độ chênh cao là $3,5 - 2 = 1,5$ (m), khoảng cách theo phương ngang là $2$ m nên $BC = \sqrt{2^2 + 1,5^2} = 2,5$ (m).
+- Diện tích của mái che bằng $10$ $\text{m}^2$. || Diện tích bằng $5 \cdot 2,5 = 12,5$ $(\text{m}^2)$; $10$ $\text{m}^2$ là diện tích hình chiếu của mái trên mặt đất.
+- Góc giữa mái che và mặt đất lớn hơn $45°$. || Tang của góc đó bằng $\dfrac{1,5}{2} = 0,75 < 1$ nên góc nhỏ hơn $45°$.
++ Thể tích phần không gian giới hạn bởi mái che, tường, mặt đất và hai mặt phẳng thẳng đứng chứa $AD$, $BC$ bằng $27,5$ $\text{m}^3$. || Phần không gian đó là khối lăng trụ đứng có đáy là hình thang vuông với hai cạnh đáy $3,5$ m, $2$ m, đường cao $2$ m và chiều cao lăng trụ $5$ m: $V = \dfrac{(3,5 + 2) \cdot 2}{2} \cdot 5 = 27,5$ $(\text{m}^3)$.
+V (l=>[l===2.5,5*l===10,1.5/2>1,(3.5+2)/2*2*5===27.5])(Math.hypot(2,1.5))
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $15$, $SA \perp (ABCD)$ và $SA = 20$ (hình bên). Tính khoảng cách giữa hai đường thẳng $AD$ và $SB$.
+F {m:['sa4',2.7,2.7,3.6],u:48,an:['S A D v']}
+A 12
+V rd(kdd([0,0,0],[0,15,0],[0,0,20],[15,0,0]),6)
+E $AD \perp AB$, $AD \perp SA$ nên $AD \perp (SAB)$. Kẻ $AH \perp SB$ ($H$ thuộc $SB$) thì $AH \perp AD$, do đó $AH$ là đoạn vuông góc chung của $AD$ và $SB$. $SB = \sqrt{20^2 + 15^2} = 25$, $AH = \dfrac{SA \cdot AB}{SB} = \dfrac{20 \cdot 15}{25} = 12$.
+#VDC t5 TD,GQ
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $SA = 4$ và $SC = 6$ (hình bên). Khi độ dài các cạnh $AB$, $BC$ thay đổi, thể tích khối chóp $S.ABC$ có giá trị lớn nhất bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+F {m:['sa3',[1.58,1.58],3.16,2.83],u:50,kx:0.2,ky:0.55,an:['S A C v','A B C v']}
+A 6,67
+V rd(Math.max(...Array.from({length:4400},(_,i)=>i/1000).map(y=>4*y*Math.sqrt(20-y*y)/6)),2)
+E Đặt $AB = y$, $BC = z$. $SA \perp AC$ nên $AC^2 = SC^2 - SA^2 = 36 - 16 = 20$. Tam giác $ABC$ vuông tại $B$ nên $y^2 + z^2 = 20$. Ta có $yz ≤ \dfrac{y^2 + z^2}{2} = 10$, dấu bằng xảy ra khi $y = z = \sqrt{10}$. $V = \dfrac{1}{3} \cdot \dfrac{yz}{2} \cdot 4 = \dfrac{2yz}{3} ≤ \dfrac{20}{3} ≈ 6,67$.
+#VD t3 TD,GQ
+Q Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $2$ và chiều cao $SO = 1$ (hình bên). Tính số đo (đơn vị: độ) của góc nhị diện $[A, SB, C]$.
+F {m:['deu4',3.6,1.8,1],u:54,p3:{O:'ne!',D:'s!'}}
+A 120
+V nd([0,0,0],[1,1,1],[2,0,0],[2,2,0])
+E $OB = \sqrt{2}$, $SB = \sqrt{1 + 2} = \sqrt{3}$. Kẻ $OE \perp SB$ ($E$ thuộc $SB$). $AC \perp BD$, $AC \perp SO$ nên $AC \perp (SBD)$, suy ra $AC \perp SB$. Do đó $SB \perp (AEC)$ và $\widehat{AEC}$ là một góc phẳng của góc nhị diện $[A, SB, C]$. $OE = \dfrac{SO \cdot OB}{SB} = \dfrac{\sqrt{2}}{\sqrt{3}}$, $OA = \sqrt{2}$ và $OE \perp AC$ nên $\tan \widehat{OEA} = \dfrac{OA}{OE} = \sqrt{3}$, $\widehat{OEA} = 60°$. Vậy $\widehat{AEC} = 120°$.
+#VD t6 MH,GQ tt
+Q Một khối gỗ trang trí được tạo thành bằng cách cắt bỏ một góc của khối gỗ hình lập phương cạnh $10$ cm: mặt phẳng cắt đi qua trung điểm của ba cạnh cùng xuất phát từ một đỉnh (hình bên). Tính thể tích phần gỗ còn lại, đơn vị xentimét khối, làm tròn kết quả đến hàng đơn vị.
+F {p3:{A:[3,0,0],B:[3,3,0],C:[0,3,0],D:[0,0,0],a:[3,0,3],b:[3,3,3],c:[0,3,3],d:[0,0,3],M:[3,1.5,3],N:[1.5,3,3],P:[3,3,1.5]},u:48,fill:['M N P'],sg:['A B','B C','A a','B P','C c','a M','N c','c d','d a','M N 0 #1565c0','N P 0 #1565c0','P M 0 #1565c0'],ds:['A D','D C','D d'],dm:['A B 10_cm -0.45']}
+A 979
+V rd(1000-125/6,0)
+E Phần bị cắt là khối tứ diện có ba cạnh đôi một vuông góc, mỗi cạnh dài $5$ cm nên có thể tích $\dfrac{1}{3} \cdot \dfrac{5 \cdot 5}{2} \cdot 5 = \dfrac{125}{6}$ $(\text{cm}^3)$. Phần còn lại có thể tích $1000 - \dfrac{125}{6} = \dfrac{5875}{6} ≈ 979$ $(\text{cm}^3)$.

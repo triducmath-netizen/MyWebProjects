@@ -1,0 +1,345 @@
+@chapter Chương VII. Quan hệ vuông góc trong không gian
+@topic Bài 25. Hai mặt phẳng vuông góc
+@file bai-25-hai-mat-phang-vuong-goc
+@slug bai25-hai-mat-phang-vuong-goc
+@hinh bai-25
+@t1 Góc giữa hai mặt phẳng, điều kiện để hai mặt phẳng vuông góc | Góc giữa hai mặt phẳng, điều kiện để hai mặt phẳng vuông góc
+@t2 Vận dụng tính chất của hai mặt phẳng vuông góc | Tính chất của hai mặt phẳng vuông góc
+@t3 Xác định và tính góc nhị diện | Góc nhị diện, góc phẳng của góc nhị diện
+@t4 Hình lăng trụ đứng, lăng trụ đều, hình hộp chữ nhật, hình lập phương | Một số hình lăng trụ đặc biệt
+@t5 Hình chóp đều, hình chóp cụt đều | Hình chóp đều và hình chóp cụt đều
+@t6 Bài toán thực tế về góc giữa hai mặt phẳng | Vận dụng góc giữa hai mặt phẳng, góc nhị diện vào thực tiễn
+
+## tb ACBDDABC điều kiện để hai mặt phẳng vuông góc, góc nhị diện, hình lăng trụ đặc biệt, hình chóp đều, bài toán máy tính xách tay, mái nhà và mái chòi.
+#NB t1 TD
+Q Hai mặt phẳng vuông góc với nhau nếu
+* mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia
+- mỗi mặt phẳng chứa một đường thẳng vuông góc với giao tuyến của chúng
+- chúng cùng vuông góc với một mặt phẳng thứ ba
+- mặt phẳng này chứa một đường thẳng vuông góc với một đường thẳng của mặt phẳng kia
+N câu thuần lý thuyết
+E Theo điều kiện để hai mặt phẳng vuông góc: hai mặt phẳng vuông góc với nhau nếu mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia. Phương án @3 sai, chẳng hạn hai mặt phẳng chứa hai mặt đối diện của hình lập phương cùng vuông góc với mặt phẳng đáy nhưng song song với nhau.
+#NB t4 TD
+Q Hình lăng trụ đứng có đáy là đa giác đều được gọi là
+* hình lăng trụ đều
+- hình hộp chữ nhật
+- hình hộp đứng
+- hình chóp đều
+N câu thuần lý thuyết
+E Theo định nghĩa, hình lăng trụ đều là hình lăng trụ đứng có đáy là đa giác đều.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \perp (ABCD)$ (hình bên). Mặt phẳng $(SBC)$ vuông góc với mặt phẳng nào sau đây?
+F {m:['sa4',2.4,3.4,2.9],u:46,an:['S A D v']}
+* $(SAB)$
+- $(SCD)$
+- $(ABCD)$
+- $(SAC)$
+V ((A,B,C,D,S)=>[[S,A,B],[S,C,D],[A,B,C],[S,A,C]].map(p=>gmm(S,B,C,...p)===90))([0,0,0],[2.4,0,0],[2.4,3.4,0],[0,3.4,0],[0,0,2.9])
+E $BC \perp AB$ ($ABCD$ là hình chữ nhật) và $BC \perp SA$ (vì $SA \perp (ABCD)$) nên $BC \perp (SAB)$. Mặt phẳng $(SBC)$ chứa $BC$ nên $(SBC) \perp (SAB)$.
+#NB t3 TD
+Q Số đo của góc nhị diện có thể nhận giá trị
+* từ $0°$ đến $180°$
+- từ $0°$ đến $90°$
+- từ $90°$ đến $180°$
+- từ $0°$ đến $360°$
+N câu thuần lý thuyết
+E Số đo của góc nhị diện có thể nhận giá trị từ $0°$ đến $180°$. Phương án @2 là khoảng giá trị của góc giữa hai mặt phẳng.
+#TH t3 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$ (hình bên). Một góc phẳng của góc nhị diện $[B, SA, C]$ là góc nào sau đây?
+F {m:['sa3',[2.2,1.8],3.6,2.8],u:48,an:['S A C v']}
+* $\widehat{BAC}$
+- $\widehat{BSC}$
+- $\widehat{ABC}$
+- $\widehat{ACB}$
+V ((A,B,C,S)=>[[B,A,C],[B,S,C],[A,B,C],[A,C,B]].map(([X,O,Y])=>Math.abs(nd(X,O,td(O,O).map((v,i)=>v+(S[i]-A[i])),Y)-nd(B,S,A,C))<1e-6&&O===A))([0,0,0],[2.2,1.8,0],[0,3.6,0],[0,0,2.8])
+E $SA \perp (ABC)$ nên $AB \perp SA$ và $AC \perp SA$. Hai tia $AB$, $AC$ lần lượt thuộc hai mặt của góc nhị diện, có chung gốc $A$ thuộc cạnh $SA$ và cùng vuông góc với $SA$ nên $\widehat{BAC}$ là một góc phẳng của góc nhị diện $[B, SA, C]$.
+#NB t5 TD
+Q Hình chóp có đáy là hình vuông là hình chóp tứ giác đều khi
+* các cạnh bên bằng nhau
+- một cạnh bên vuông góc với mặt đáy
+- một mặt bên vuông góc với mặt đáy
+- có hai mặt bên là tam giác vuông
+N câu thuần lý thuyết
+E Theo định nghĩa, hình chóp đều là hình chóp có đáy là đa giác đều và các cạnh bên bằng nhau. Đáy là hình vuông (đa giác đều) nên chỉ cần thêm điều kiện các cạnh bên bằng nhau.
+#TH t4 TD
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 2$, $AD = 3$, $AA' = 6$ (hình bên). Độ dài đường chéo $AC'$ bằng
+F {m:['hop',1.4,2.1,4.2],u:44,ds:["A C'"]}
+* $7$
+- $\sqrt{13}$
+- $11$
+- $3\sqrt{5}$
+V [7,Math.sqrt(13),11,3*Math.sqrt(5)].map(v=>ok(v,Math.hypot(2,3,6)))
+E $AA' \perp (A'B'C'D')$ nên tam giác $AA'C'$ vuông tại $A'$. Ta có $A'C'^2 = 2^2 + 3^2 = 13$, do đó $AC' = \sqrt{AA'^2 + A'C'^2} = \sqrt{36 + 13} = 7$. Phương án @2 là độ dài của $A'C'$.
+#TH t6 MH,TD tt
+Q Một máy tính xách tay được mở ra sao cho góc nhị diện có hai mặt lần lượt chứa màn hình và bàn phím có số đo bằng $110°$. Góc giữa mặt phẳng chứa màn hình và mặt phẳng chứa bàn phím bằng
+* $70°$
+- $110°$
+- $20°$
+- $90°$
+V 180-110
+E Góc giữa hai mặt phẳng không vượt quá $90°$. Vì góc nhị diện có số đo $110°$ (góc tù) nên góc giữa hai mặt phẳng bằng $180° - 110° = 70°$. Phương án @2 nhầm góc giữa hai mặt phẳng với góc nhị diện.
+#TH t1 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa4',3,3,3],u:48,ds:['A C','B D'],an:['S A D v']}
++ $(SAC) \perp (ABCD)$. || $(SAC)$ chứa $SA$ mà $SA \perp (ABCD)$.
++ $(SAC) \perp (SBD)$. || $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$; $(SBD)$ chứa $BD$.
+- Góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$ bằng $60°$. || Giao tuyến là $BC$; $SB \perp BC$, $AB \perp BC$ nên góc cần tìm bằng $\widehat{SBA}$. Tam giác $SAB$ vuông cân tại $A$ nên góc đó bằng $45°$.
++ Góc nhị diện $[B, SA, D]$ là góc nhị diện vuông. || $\widehat{BAD} = 90°$ là một góc phẳng của góc nhị diện $[B, SA, D]$.
+V ((A,B,C,D,S)=>[gmm(S,A,C,A,B,C)===90,gmm(S,A,C,S,B,D)===90,gmm(S,B,C,A,B,C)===60,nd(B,S,A,D)===90])([0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1])
+#TH t6 MH,GQ tt
+Q Hai mái của một ngôi nhà là hai hình chữ nhật có chung cạnh là đường nóc nằm ngang. Một mặt phẳng vuông góc với đường nóc tại $O$ cắt mép dưới của hai mái tại $A$ và $B$, biết $OA = OB = 5$ m và $AB = 8$ m (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[3,-1.9,0,'w!'],B:[3,1.9,0,'s!'],O:[3,0,1.43,'nw!'],a:[0,-1.9,0],b:[0,1.9,0],o:[0,0,1.43]},kx:0.8,ky:0.3,u:52,sg:['O A 0 #1565c0','O B 0 #1565c0','A B','O o','o b','B b'],ds:['A a','a b','a o']}
++ $\widehat{AOB}$ là một góc phẳng của góc nhị diện có hai mặt lần lượt chứa hai mái nhà. || $OA$, $OB$ lần lượt thuộc hai mái và cùng vuông góc với đường nóc tại $O$.
++ Góc nhị diện có hai mặt lần lượt chứa hai mái nhà là góc nhị diện tù. || $\cos \widehat{AOB} = \dfrac{25 + 25 - 64}{2 \cdot 25} = -0,28 < 0$ nên $\widehat{AOB} > 90°$.
+- Góc giữa hai mặt phẳng chứa hai mái nhà bằng số đo của góc $AOB$. || Góc $AOB$ tù nên góc giữa hai mặt phẳng bằng $180° - \widehat{AOB}$.
+- Gọi $\beta$ là góc giữa mỗi mái nhà và mặt phẳng nằm ngang thì $\tan \beta = 1$. || $\beta = \widehat{OAB}$. Gọi $I$ là trung điểm của $AB$ thì $AI = 4$ m, $OI = \sqrt{5^2 - 4^2} = 3$ (m) nên $\tan \beta = \dfrac{3}{4}$.
+V (c=>[true,c<0,c>=0,ok(3/4,1)])((25+25-64)/50)
+#TH t3 TD
+Q Cho hình chóp $S.ABC$ có $SA \perp (ABC)$, tam giác $ABC$ vuông tại $B$, $AB = 2$ và $SA = 2\sqrt{3}$ (hình bên). Tính số đo (đơn vị: độ) của góc nhị diện $[S, BC, A]$.
+F {m:['sa3',[1.5,1.2],3.075,3.33],u:48,kx:0.2,ky:0.6,an:['S A C v','A B C v']}
+A 60
+V nd([0,0,2*Math.sqrt(3)],[2,0,0],[2,3,0],[0,0,0])
+E $BC \perp AB$, $BC \perp SA$ nên $BC \perp (SAB)$, suy ra $BC \perp SB$. Do đó $\widehat{SBA}$ là một góc phẳng của góc nhị diện $[S, BC, A]$. Tam giác $SAB$ vuông tại $A$ có $\tan \widehat{SBA} = \dfrac{SA}{AB} = \sqrt{3}$ nên $\widehat{SBA} = 60°$.
+#TH t4 TD
+Q Một hình lăng trụ lục giác đều có cạnh đáy bằng $3$ và cạnh bên bằng $5$ (hình bên). Tính tổng diện tích các mặt bên của hình lăng trụ.
+F (r=>{const p3={},sg=[],ds=[];for(let i=0;i<6;i++){const t=(i*60+30)*Math.PI/180,x=r*Math.cos(t),y=r*Math.sin(t);p3['a'+i]=[x,y,0];p3['b'+i]=[x,y,r*5/3]}for(let i=0;i<6;i++){const j=(i+1)%6;sg.push('b'+i+' b'+j);([2,3].includes(i)||i===1||i===4?0:0);}[[0,1],[5,0],[4,5]].forEach(([i,j])=>sg.push('a'+i+' a'+j));[[1,2],[2,3],[3,4]].forEach(([i,j])=>ds.push('a'+i+' a'+j));[0,1,4,5].forEach(i=>sg.push('a'+i+' b'+i));[2,3].forEach(i=>ds.push('a'+i+' b'+i));return {p3,sg,ds,kx:0.2,ky:0.45,u:46,dm:['a5 a0 3 -0.4','a1 b1 5 -0.4']}})(1.7)
+A 90
+V 6*3*5
+E Các mặt bên của hình lăng trụ đều là các hình chữ nhật có cùng kích thước. Hình lăng trụ lục giác đều có $6$ mặt bên, mỗi mặt là hình chữ nhật có hai kích thước $3$ và $5$. Vậy tổng diện tích các mặt bên bằng $6 \cdot 3 \cdot 5 = 90$.
+#TH t5 TD
+Q Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6\sqrt{2}$, cạnh bên bằng $10$. Gọi $O$ là tâm của đáy (hình bên). Tính độ dài đoạn thẳng $SO$.
+F {m:['deu4',3,2.83,1],u:52}
+A 8
+V rd(Math.sqrt(100-36),6)
+E Hình chiếu của $S$ trên mặt phẳng $(ABCD)$ là tâm $O$ nên $SO \perp OA$. Ta có $AC = 6\sqrt{2} \cdot \sqrt{2} = 12$ nên $OA = 6$. Vậy $SO = \sqrt{SA^2 - OA^2} = \sqrt{10^2 - 6^2} = 8$.
+#VD t6 MH,GQ tt
+Q Mái của một chòi nghỉ có dạng hình chóp tứ giác đều $S.ABCD$ với cạnh đáy bằng $6$ m và cạnh bên bằng $5$ m (hình bên). Tính số đo (đơn vị: độ, làm tròn kết quả đến hàng đơn vị) của góc giữa mỗi mặt bên của mái và mặt phẳng chứa đáy.
+F {m:['deu4',3.6,1.59,0],u:52,dm:['A B 6_m -0.45','S C 5_m 0.35']}
+A 41
+V rd(Math.acos(3/4)*180/Math.PI,0)
+E Gọi $O$ là tâm của đáy, $M$ là trung điểm của $AB$. Tam giác $SAB$ cân tại $S$ nên $SM \perp AB$; tam giác $OAB$ cân tại $O$ nên $OM \perp AB$. Góc giữa $(SAB)$ và $(ABCD)$ bằng $\widehat{SMO}$. Ta có $SM = \sqrt{5^2 - 3^2} = 4$ (m), $OM = 3$ m và $SO \perp OM$ nên $\cos \widehat{SMO} = \dfrac{OM}{SM} = \dfrac{3}{4}$, suy ra $\widehat{SMO} ≈ 41°$.
+
+## kha BDACCADB tính chất của hai mặt phẳng vuông góc, góc nhị diện trong hình chóp, hình chóp tam giác đều, hình lập phương, hình chóp cụt đều, bài toán cánh cửa, chiếc thùng và đường dốc.
+#NB t2 TD
+Q Trong không gian, khẳng định nào sau đây sai?
+* Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thứ ba thì song song với nhau.
+- Hai mặt phẳng cắt nhau cùng vuông góc với một mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó.
+- Nếu mặt phẳng $(P)$ chứa đường thẳng $a$ và $a \perp (Q)$ thì $(P) \perp (Q)$.
+- Nếu $(P) \perp (Q)$ thì đường thẳng nằm trong $(P)$ và vuông góc với giao tuyến của $(P)$ và $(Q)$ cũng vuông góc với $(Q)$.
+N câu thuần lý thuyết
+E Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thứ ba có thể cắt nhau, chẳng hạn hai mặt phẳng chứa hai mặt kề nhau của hình lập phương cùng vuông góc với mặt phẳng đáy. Vậy khẳng định ở phương án @1 sai.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi không phải là hình vuông và $SA \perp (ABCD)$ (hình bên). Mặt phẳng $(SBD)$ vuông góc với mặt phẳng nào sau đây?
+F {p3:{A:[0,0,0,'nw!'],B:[2.6,-1.5,0,'w!'],C:[2.6,1.5,0,'s!'],D:[0,3,0,'e!'],S:[0,0,2.9,'n!']},u:48,kx:0.35,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D','A C','B D']}
+* $(SAC)$
+- $(SAB)$
+- $(SCD)$
+- $(ABCD)$
+V ((A,B,C,D,S)=>[[S,A,C],[S,A,B],[S,C,D],[A,B,C]].map(p=>gmm(S,B,D,...p)===90))([0,0,0],[1.5*Math.sqrt(3),-1.5,0],[1.5*Math.sqrt(3),1.5,0],[0,3,0],[0,0,2.9])
+E $BD \perp AC$ (hai đường chéo của hình thoi) và $BD \perp SA$ nên $BD \perp (SAC)$. Mặt phẳng $(SBD)$ chứa $BD$ nên $(SBD) \perp (SAC)$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ cạnh $a$, $SA \perp (ABCD)$ và $SA = \dfrac{a\sqrt{6}}{2}$ (hình bên). Số đo của góc nhị diện $[S, BD, C]$ bằng
+F {m:['sa4',2.8,2.8,3.43],u:50,p3:{O:['A','C',0.5,'s']},ds:['A C','B D','S O'],an:['S A D v']}
+* $120°$
+- $60°$
+- $90°$
+- $150°$
+V nd([0,0,Math.sqrt(6)/2],[1,0,0],[0,1,0],[1,1,0])
+E $BD \perp AC$, $BD \perp SA$ nên $BD \perp (SAC)$, suy ra $BD \perp SO$. Do đó $\widehat{SOC}$ là một góc phẳng của góc nhị diện $[S, BD, C]$. Tam giác $SAO$ vuông tại $A$ có $AO = \dfrac{a\sqrt{2}}{2}$ nên $\tan \widehat{SOA} = \dfrac{SA}{AO} = \sqrt{3}$ và $\widehat{SOA} = 60°$. Vậy $\widehat{SOC} = 180° - 60° = 120°$. Phương án @2 là số đo của góc nhị diện $[S, BD, A]$.
+#VD t5 TD,GQ
+Q Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ và góc nhị diện $[S, BC, A]$ có số đo bằng $60°$. Gọi $O$ là tâm của tam giác $ABC$ (hình bên). Độ dài đoạn thẳng $SO$ bằng
+F {m:['deu3',3.8,1.9],u:52,kx:0.3,ky:0.5,p3:{M:['B','C',0.5,'se'],O:'ne!'},sg:['S M'],ds:['A M']}
+* $\dfrac{a}{2}$
+- $\dfrac{a\sqrt{3}}{2}$
+- $\dfrac{a\sqrt{3}}{6}$
+- $a$
+V ((A,B,C,k)=>[1/2,Math.sqrt(3)/2,Math.sqrt(3)/6,1].map(h=>nd([k/3,0.5,h],B,C,A)===60))([0,0,0],[Math.sqrt(3)/2,0.5,0],[0,1,0],Math.sqrt(3)/2)
+E Gọi $M$ là trung điểm của $BC$. $AM \perp BC$ và $SM \perp BC$ nên $\widehat{SMA} = \widehat{SMO} = 60°$. $OM = \dfrac{1}{3}AM = \dfrac{a\sqrt{3}}{6}$. Tam giác $SOM$ vuông tại $O$ nên $SO = OM \cdot \tan 60° = \dfrac{a\sqrt{3}}{6} \cdot \sqrt{3} = \dfrac{a}{2}$. Phương án @4 do nhầm $OM = \dfrac{2}{3}AM$.
+#TH t2 TD
+Q Cho hai mặt phẳng $(P)$ và $(Q)$ vuông góc với nhau, cắt nhau theo giao tuyến $d$. Đường thẳng $a$ nằm trong mặt phẳng $(P)$. Khi đó $a \perp (Q)$ nếu
+* $a \perp d$
+- $a$ song song với $d$
+- $a$ cắt $d$
+- $a$ vuông góc với một đường thẳng nằm trong $(Q)$
+N câu thuần lý thuyết
+E Với hai mặt phẳng vuông góc với nhau, đường thẳng nào nằm trong mặt phẳng này mà vuông góc với giao tuyến thì vuông góc với mặt phẳng kia. Phương án @3 chưa đủ vì $a$ cắt $d$ nhưng có thể không vuông góc với $d$.
+#VD t4 TD,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Côsin của góc giữa hai mặt phẳng $(A'BD)$ và $(ABCD)$ bằng
+F {m:['hop',3,3,3],u:48,sg:['B D 0 #1565c0',"A' D 0 #1565c0"],ds:["A' B"]}
+* $\dfrac{\sqrt{3}}{3}$
+- $\dfrac{\sqrt{6}}{3}$
+- $\dfrac{\sqrt{2}}{2}$
+- $\dfrac{1}{2}$
+V (g=>[Math.sqrt(3)/3,Math.sqrt(6)/3,Math.SQRT1_2,0.5].map(v=>Math.abs(Math.cos(g*Math.PI/180)-v)<1e-5))(gmm([1,0,0],[0,0,1],[1,1,1],[1,0,1],[0,0,1],[1,1,1]))
+E Gọi $O$ là giao điểm của $AC$ và $BD$, $a$ là cạnh của hình lập phương. Tam giác $A'BD$ đều nên $A'O \perp BD$; lại có $AO \perp BD$. Góc giữa $(A'BD)$ và $(ABCD)$ bằng $\widehat{A'OA}$. Ta có $AO = \dfrac{a\sqrt{2}}{2}$, $A'O = \sqrt{a^2 + \dfrac{a^2}{2}} = \dfrac{a\sqrt{6}}{2}$ nên $\cos \widehat{A'OA} = \dfrac{AO}{A'O} = \dfrac{\sqrt{3}}{3}$. Phương án @2 là giá trị sin của góc này.
+#TH t4 TD
+Q Trong $6$ mặt của một hình hộp đứng, có ít nhất bao nhiêu mặt là hình chữ nhật?
+* $4$
+- $2$
+- $3$
+- $6$
+V 4
+N câu thuần lý thuyết
+E Hình hộp đứng có các mặt bên là hình chữ nhật nên có ít nhất $4$ mặt là hình chữ nhật. Hai mặt đáy là hình bình hành, chỉ là hình chữ nhật khi hình hộp là hình hộp chữ nhật.
+#VD t6 MH,GQ tt
+Q Một cánh cửa hình chữ nhật rộng $80$ cm quay quanh bản lề thẳng đứng. Hình bên là hình nhìn từ trên xuống: $B$ là vị trí bản lề, $BM$ là mép dưới của cánh cửa khi đóng, $BN$ là mép dưới của cánh cửa khi mở. Biết $MN = 80$ cm, số đo của góc nhị diện có cạnh chứa bản lề và hai mặt lần lượt chứa cánh cửa ở hai vị trí đó bằng
+F {p:{B:[0,0,'sw'],M:[3.2,0,'se'],N:[1.6,2.77,'n']},u:52,sg:['B M','B N 0 #1565c0'],ds:['M N'],dm:['B M 80_cm -0.55']}
+* $60°$
+- $90°$
+- $45°$
+- $30°$
+V rd(Math.acos((80*80+80*80-80*80)/(2*80*80))*180/Math.PI,6)
+E $BM$ và $BN$ cùng vuông góc với bản lề tại $B$ nên $\widehat{MBN}$ là một góc phẳng của góc nhị diện. Vì $BM = BN = MN = 80$ cm nên tam giác $BMN$ đều, $\widehat{MBN} = 60°$.
+#VD t2 TD,GQ
+Q Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, tam giác $SAB$ đều và $(SAB) \perp (ABC)$. Gọi $H$ là trung điểm của $AB$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['tu0'],p3:{A:[0,0,0,'w!'],B:[0,3.4,0,'e!'],C:[2.94,1.7,0,'s!'],S:[0,1.7,2.94,'n!'],H:['A','B',0.5,'ne']},kx:0.25,ky:0.5,u:52,sg:['S A','S B','S C','A C','C B'],ds:['A B','S H','H C']}
++ $SH \perp (ABC)$. || Tam giác $SAB$ đều nên $SH \perp AB$; $(SAB) \perp (ABC)$ theo giao tuyến $AB$ nên $SH \perp (ABC)$.
++ $CH \perp (SAB)$. || $CH \perp AB$ và $CH$ nằm trong $(ABC)$, $(ABC) \perp (SAB)$ theo giao tuyến $AB$.
++ $SC = \dfrac{a\sqrt{6}}{2}$. || $SH = CH = \dfrac{a\sqrt{3}}{2}$ và $SH \perp CH$ nên $SC = \dfrac{a\sqrt{3}}{2} \cdot \sqrt{2} = \dfrac{a\sqrt{6}}{2}$.
+- Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ bằng $60°$. || $HC$ là hình chiếu vuông góc của $SC$ trên $(ABC)$ và tam giác $SHC$ vuông cân tại $H$ nên góc đó bằng $45°$.
+V ((A,B,C,S)=>[gdm(S,td(A,B),A,B,C)===90,gdm(C,td(A,B),S,A,B)===90,ok(kcd(S,C),Math.sqrt(6)/2),gdm(S,C,A,B,C)===60])([0,0,0],[0,1,0],[Math.sqrt(3)/2,0.5,0],[0,0.5,Math.sqrt(3)/2])
+#VD t6 MH,GQ tt
+Q Một chiếc thùng không nắp có dạng hình chóp cụt tứ giác đều, đáy thùng là hình vuông $ABCD$ cạnh $30$ cm, miệng thùng là hình vuông $A'B'C'D'$ cạnh $60$ cm, hai mặt phẳng chứa đáy và miệng thùng cách nhau theo đường cao dài $20$ cm (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['cut4',2,4,1.33],u:56,kx:0.5,ky:0.2,p3:{A:'s!',"A'":'w!',"B'":'nw!',B:'s!',C:'e!',D:'ne!'}}
++ Các mặt bên của thùng là các hình thang cân. || Hình chóp cụt đều có các mặt bên là các hình thang cân.
++ Đường cao của mỗi mặt bên dài $25$ cm. || Gọi $M$, $M'$ là trung điểm của $AB$, $A'B'$ và $O$, $O'$ là tâm hai đáy. Hình thang vuông $OMM'O'$ có $OM = 15$ cm, $O'M' = 30$ cm, $OO' = 20$ cm nên $MM' = \sqrt{20^2 + 15^2} = 25$ (cm).
+- Mỗi cạnh bên của thùng dài $25$ cm. || Trong hình thang cân $ABB'A'$: $AA' = \sqrt{25^2 + \left(\dfrac{60 - 30}{2}\right)^2} = \sqrt{850} ≈ 29,2$ (cm).
++ Gọi $\beta$ là góc giữa mỗi mặt bên và mặt phẳng chứa đáy thùng thì $\tan \beta = \dfrac{4}{3}$. || $MM'$ và $OM$ cùng vuông góc với $AB$. Kẻ $MK \perp O'M'$ thì $MK = 20$ cm, $KM' = 15$ cm và $\beta = \widehat{MM'K}$ nên $\tan \beta = \dfrac{20}{15} = \dfrac{4}{3}$.
+V ((A,B,a,b)=>[ok(kcd(A,a),kcd(B,b)),ok(kcd(td(A,B),td(a,b)),25),ok(kcd(A,a),25),Math.abs(Math.tan(gmm(A,B,a,A,B,[0,0,0])*Math.PI/180)-4/3)<1e-4])([15,-15,0],[15,15,0],[30,-30,20],[30,30,20])
+#VD t5 TD,GQ
+Q Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy lớn $AB = 14$, cạnh đáy nhỏ $A'B' = 4$ và đường cao $OO' = 12$ ($O$, $O'$ lần lượt là tâm của hai đáy). Gọi $M$, $M'$ lần lượt là trung điểm của $AB$, $A'B'$ (hình bên). Tính độ dài đoạn thẳng $MM'$.
+F {m:['cut4',4.2,1.2,3.6],u:60,kx:0.45,ky:0.35,p3:{O:['A','C',0.5,'e'],M:['A','B',0.5,'s'],"M'":["A'","B'",0.5,'sw'],"O'":["A'","C'",0.5,'ne'],"A'":'w!',"B'":'e!',"D'":'nw!',"C'":'ne!'},sg:["M M' 0 #1565c0","O' M'"],ds:['O M',"O O'"]}
+A 13
+V Math.hypot(12,(14-4)/2)
+E $OM$ và $O'M'$ lần lượt bằng nửa cạnh đáy: $OM = 7$, $O'M' = 2$. $OO'$ vuông góc với hai đáy nên $OMM'O'$ là hình thang vuông. Kẻ $M'K \perp OM$ ($K$ thuộc $OM$) thì $M'K = 12$, $KM = 7 - 2 = 5$. Vậy $MM' = \sqrt{12^2 + 5^2} = 13$.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có $SA \perp (ABCD)$, đáy $ABCD$ là hình thoi và $\widehat{ABC} = 70°$ (hình bên). Tính số đo (đơn vị: độ) của góc nhị diện $[B, SA, D]$.
+F {p3:{A:[0,0,0,'nw!'],B:[2.82,-1.03,0,'w!'],C:[2.82,1.97,0,'s!'],D:[0,3,0,'e!'],S:[0,0,2.8,'n!']},u:48,kx:0.4,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D']}
+A 110
+V (t=>rd(nd([Math.sin(t),Math.cos(t),0],[0,0,1],[0,0,0],[0,1,0]),3))(110*Math.PI/180)
+E $SA \perp (ABCD)$ nên $AB \perp SA$, $AD \perp SA$, do đó $\widehat{BAD}$ là một góc phẳng của góc nhị diện $[B, SA, D]$. Trong hình thoi $ABCD$, $\widehat{BAD} = 180° - \widehat{ABC} = 110°$.
+#VD t2 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB = 3$, $AD = 4$. Hai mặt phẳng $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng $(ABCD)$ (hình bên). Biết $SC = 13$, tính độ dài cạnh $SA$.
+F {m:['sa4',1.05,1.4,4.2],u:50,kx:0.5,ky:0.5,ds:['A C']}
+A 12
+V Math.sqrt(169-25)
+E Hai mặt phẳng $(SAB)$, $(SAD)$ cắt nhau theo giao tuyến $SA$ và cùng vuông góc với $(ABCD)$ nên $SA \perp (ABCD)$, suy ra $SA \perp AC$. $AC = \sqrt{3^2 + 4^2} = 5$. Vậy $SA = \sqrt{SC^2 - AC^2} = \sqrt{13^2 - 5^2} = 12$.
+#VD t6 MH,GQ tt
+Q Độ dốc của một con đường thẳng là tang của góc giữa con đường đó và mặt phẳng nằm ngang. Đường dành cho người khuyết tật được quy định có độ dốc không quá $\dfrac{1}{12}$. Người ta cần làm một lối đi thẳng dành cho người khuyết tật từ mặt sân nằm ngang lên thềm nhà cao $0,5$ m so với mặt sân. Hỏi điểm đầu của lối đi trên mặt sân phải cách chân thềm ít nhất bao nhiêu mét?
+A 6
+V rd(0.5/(1/12),6)
+E Gọi $x$ (m) là khoảng cách từ điểm đầu của lối đi đến chân thềm, $\alpha$ là góc giữa lối đi và mặt sân. Ta có $\tan \alpha = \dfrac{0,5}{x} ≤ \dfrac{1}{12}$, suy ra $x ≥ 0,5 \cdot 12 = 6$. Vậy khoảng cách đó ít nhất là $6$ m.
+
+## gioi DBCAABDC góc giữa hai mặt bên, góc nhị diện của tứ diện có các cạnh bằng nhau, hình chóp có mặt bên vuông góc với đáy, lăng trụ đều, hình chóp đều, bài toán gấp tấm bìa, lều chữ A và kinh độ trên Trái Đất.
+#TH t1 TD
+Q Trong không gian, xét các khẳng định sau: (1) Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thứ ba thì song song với nhau; (2) Nếu $(P) \perp (Q)$ thì mọi đường thẳng nằm trong $(P)$ đều vuông góc với $(Q)$; (3) Hai mặt phẳng cắt nhau cùng vuông góc với một mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó; (4) Nếu đường thẳng $a$ vuông góc với $(P)$ thì mọi mặt phẳng chứa $a$ đều vuông góc với $(P)$. Số khẳng định đúng là
+* $2$
+- $1$
+- $3$
+- $4$
+N câu thuần lý thuyết
+V [false,false,true,true].filter(Boolean).length
+E (1) sai vì hai mặt phẳng đó có thể cắt nhau. (2) sai vì chỉ những đường thẳng nằm trong $(P)$ và vuông góc với giao tuyến của $(P)$, $(Q)$ mới vuông góc với $(Q)$. (3) và (4) đúng theo tính chất và điều kiện của hai mặt phẳng vuông góc. Vậy có $2$ khẳng định đúng.
+#VD t1 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \perp (ABCD)$ và $SA = a$. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SD$ (hình bên). Góc giữa hai mặt phẳng $(SBC)$ và $(SCD)$ bằng
+F {m:['sa4',3,3,3],u:50,p3:{A:'s!',H:['S','B',0.5,'w'],K:['S','D',0.5,'ne']},ds:['A H','A K','H K']}
+* $60°$
+- $90°$
+- $45°$
+- $30°$
+V gmm([0,0,1],[1,0,0],[1,1,0],[0,0,1],[0,1,0],[1,1,0])
+E Tam giác $SAB$ vuông cân tại $A$ nên $AH \perp SB$. $BC \perp (SAB)$ nên $BC \perp AH$, do đó $AH \perp (SBC)$. Tương tự, $AK \perp (SCD)$. Góc giữa $(SBC)$ và $(SCD)$ bằng góc giữa $AH$ và $AK$. Ta có $AH = AK = \dfrac{a\sqrt{2}}{2}$ và $HK = \dfrac{BD}{2} = \dfrac{a\sqrt{2}}{2}$ nên tam giác $AHK$ đều. Vậy góc cần tìm bằng $60°$.
+#VD t3 TD,GQ
+Q Cho tứ diện $ABCD$ có tất cả các cạnh bằng $a$ (hình bên). Côsin của góc nhị diện $[A, BC, D]$ bằng
+F {m:['tu',[1.1,1.9,3.1],[0,0,0],[3.29,1.9,0],[0,3.8,0]],u:48}
+* $\dfrac{1}{3}$
+- $\dfrac{1}{2}$
+- $\dfrac{\sqrt{3}}{3}$
+- $-\dfrac{1}{3}$
+V (g=>[1/3,1/2,Math.sqrt(3)/3,-1/3].map(v=>Math.abs(Math.cos(g*Math.PI/180)-v)<1e-5))(nd([1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]))
+E Gọi $M$ là trung điểm của $BC$. Các tam giác $ABC$, $DBC$ đều nên $AM \perp BC$, $DM \perp BC$. Do đó $\widehat{AMD}$ là một góc phẳng của góc nhị diện $[A, BC, D]$. Ta có $AM = DM = \dfrac{a\sqrt{3}}{2}$, $AD = a$. Theo định lí côsin, $\cos \widehat{AMD} = \dfrac{\frac{3a^2}{4} + \frac{3a^2}{4} - a^2}{2 \cdot \frac{3a^2}{4}} = \dfrac{1}{3}$.
+#VD t2 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tam giác $SAB$ đều và $(SAB) \perp (ABCD)$. Gọi $H$, $K$ lần lượt là trung điểm của $AB$, $CD$ (hình bên). Tang của góc giữa hai mặt phẳng $(SCD)$ và $(ABCD)$ bằng
+F {m:['tu0'],p3:{A:[0,0,0,'nw!'],B:[3.2,0,0,'w!'],C:[3.2,3.2,0,'se!'],D:[0,3.2,0,'e!'],S:[1.6,0,2.77,'n!'],H:['A','B',0.5,'w'],K:['C','D',0.5,'se']},u:50,sg:['S B','S C','S D','B C','C D','S K'],ds:['S A','A B','A D','S H','H K']}
+* $\dfrac{\sqrt{3}}{2}$
+- $\dfrac{2\sqrt{3}}{3}$
+- $\sqrt{3}$
+- $\dfrac{\sqrt{3}}{4}$
+V (g=>[Math.sqrt(3)/2,2/Math.sqrt(3),Math.sqrt(3),Math.sqrt(3)/4].map(v=>Math.abs(Math.tan(g*Math.PI/180)-v)<1e-5))(gmm([0.5,0,Math.sqrt(3)/2],[1,1,0],[0,1,0],[0,0,0],[1,0,0],[0,1,0]))
+E Tam giác $SAB$ đều nên $SH \perp AB$; $(SAB) \perp (ABCD)$ nên $SH \perp (ABCD)$. $CD \perp HK$, $CD \perp SH$ nên $CD \perp (SHK)$, suy ra $CD \perp SK$. Góc giữa $(SCD)$ và $(ABCD)$ bằng $\widehat{SKH}$. Ta có $SH = \dfrac{a\sqrt{3}}{2}$, $HK = a$ nên $\tan \widehat{SKH} = \dfrac{\sqrt{3}}{2}$.
+#VD t4 TD,GQ
+Q Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $a$ (hình bên). Biết góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ bằng $30°$. Độ dài cạnh bên $AA'$ bằng
+F {m:['lt30',[3.12,1.8],3.6,1.8],u:50,kx:0.25,ky:0.5,sg:["A' B 0 #1565c0"],ds:["A' C"]}
+* $\dfrac{a}{2}$
+- $\dfrac{3a}{2}$
+- $\dfrac{a\sqrt{3}}{2}$
+- $\dfrac{a\sqrt{3}}{6}$
+V [1/2,3/2,Math.sqrt(3)/2,Math.sqrt(3)/6].map(h=>gmm([0,0,h],[Math.sqrt(3)/2,0.5,0],[0,1,0],[0,0,0],[1,0,0],[0,1,0])===30)
+E Gọi $M$ là trung điểm của $BC$. $AM \perp BC$ và $AA' \perp BC$ nên $BC \perp (A'AM)$, suy ra $A'M \perp BC$. Góc giữa $(A'BC)$ và $(ABC)$ bằng $\widehat{A'MA} = 30°$. $AM = \dfrac{a\sqrt{3}}{2}$ nên $AA' = AM \cdot \tan 30° = \dfrac{a\sqrt{3}}{2} \cdot \dfrac{1}{\sqrt{3}} = \dfrac{a}{2}$. Phương án @2 ứng với góc $60°$.
+#VD t5 TD,GQ
+Q Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$ và góc giữa mỗi mặt bên với mặt đáy bằng $60°$ (hình bên). Độ dài cạnh bên của hình chóp bằng
+F {m:['deu4',3,2.6,1],u:52}
+* $\dfrac{a\sqrt{5}}{2}$
+- $a$
+- $\dfrac{a\sqrt{3}}{2}$
+- $\dfrac{a\sqrt{7}}{2}$
+V (h=>[Math.sqrt(5)/2,1,Math.sqrt(3)/2,Math.sqrt(7)/2].map(v=>ok(v,Math.hypot(h,Math.SQRT1_2))&&gmm([0.5,0.5,h],[0,0,0],[1,0,0],[0,0,0],[1,0,0],[0,1,0])===60))(Math.sqrt(3)/2)
+E Gọi $O$ là tâm của đáy, $M$ là trung điểm của $AB$. $OM \perp AB$, $SM \perp AB$ nên $\widehat{SMO} = 60°$. $OM = \dfrac{a}{2}$ nên $SO = OM \cdot \tan 60° = \dfrac{a\sqrt{3}}{2}$. Vì $OA = \dfrac{a\sqrt{2}}{2}$ và $SO \perp OA$ nên $SA = \sqrt{\dfrac{3a^2}{4} + \dfrac{a^2}{2}} = \dfrac{a\sqrt{5}}{2}$. Phương án @3 là độ dài của $SO$, phương án @2 là độ dài của $SM$.
+#TH t4 TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Mặt phẳng $(ACC'A')$ vuông góc với mặt phẳng nào sau đây?
+F {m:['hop',3,3,3],u:46,sg:['A C 0 #1565c0'],ds:["A' C'"]}
+* $(BDD'B')$
+- $(ABB'A')$
+- $(ADD'A')$
+- $(A'BC)$
+V ((A,B,C,D,a,b,c,d)=>[[B,D,d],[A,B,a],[A,D,a],[a,B,C]].map(p=>gmm(A,C,a,...p)===90))([1,0,1],[0,0,1],[0,1,1],[1,1,1],[1,0,0],[0,0,0],[0,1,0],[1,1,0])
+E $BD \perp AC$ và $BD \perp AA'$ nên $BD \perp (ACC'A')$. Mặt phẳng $(BDD'B')$ chứa $BD$ nên $(BDD'B') \perp (ACC'A')$. Hai mặt phẳng ở phương án @2 và phương án @3 cùng tạo với $(ACC'A')$ góc $45°$.
+#VD t6 MH,GQ tt
+Q Một tấm bìa hình vuông $ABCD$ có độ dài đường chéo bằng $20$ cm được gấp theo đường chéo $AC$ sao cho góc nhị diện $[B, AC, D]$ có số đo bằng $60°$ (hình bên). Khi đó độ dài đoạn thẳng $BD$ bằng
+F {m:['tu0'],p3:{A:[0,-2.2,0,'w!'],C:[0,2.2,0,'e!'],D:[2.2,0,0,'s!'],B:[1.1,0,1.9,'n!'],O:['A','C',0.5,'ne']},kx:0.3,ky:0.5,u:50,sg:['A B','B C','A D','D C','B D 0 #1565c0'],ds:['A C','O B','O D']}
+* $10$ cm
+- $10\sqrt{2}$ cm
+- $10\sqrt{3}$ cm
+- $20$ cm
+V [10,10*Math.SQRT2,10*Math.sqrt(3),20].map(v=>ok(v,Math.sqrt(200-200*Math.cos(Math.PI/3))))
+E Gọi $O$ là tâm của hình vuông. $OB \perp AC$, $OD \perp AC$ (trước và sau khi gấp) nên $\widehat{BOD}$ là một góc phẳng của góc nhị diện $[B, AC, D]$, $\widehat{BOD} = 60°$. Vì $OB = OD = 10$ cm nên tam giác $BOD$ đều và $BD = 10$ cm. Phương án @2 ứng với góc nhị diện $90°$, phương án @3 ứng với góc nhị diện $120°$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, $SA \perp (ABC)$ và $SA = \dfrac{3a}{2}$. Gọi $M$ là trung điểm của $BC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['sa3',[2.25,1.3],2.6,3.9],u:48,kx:0.25,ky:0.5,p3:{M:['B','C',0.5,'se']},sg:['S M'],ds:['A M'],an:['S A C v']}
++ $\widehat{SMA}$ là một góc phẳng của góc nhị diện $[S, BC, A]$. || $AM \perp BC$ và $BC \perp SA$ nên $BC \perp (SAM)$, suy ra $SM \perp BC$.
++ Góc nhị diện $[B, SA, C]$ có số đo bằng $60°$. || $\widehat{BAC} = 60°$ là một góc phẳng của góc nhị diện $[B, SA, C]$.
+- Góc nhị diện $[S, BC, A]$ có số đo bằng $45°$. || $\tan \widehat{SMA} = \dfrac{SA}{AM} = \dfrac{3a}{2} : \dfrac{a\sqrt{3}}{2} = \sqrt{3}$ nên số đo bằng $60°$.
++ $(SAM) \perp (SBC)$. || $BC \perp (SAM)$ và $(SBC)$ chứa $BC$.
+V ((A,B,C,S)=>{const M=td(B,C);return [gdd(S,M,B,C)===90&&gdd(A,M,B,C)===90,nd(B,S,A,C)===60,nd(S,B,C,A)===45,gmm(S,A,M,S,B,C)===90]})([0,0,0],[Math.sqrt(3)/2,0.5,0],[0,1,0],[0,0,1.5])
+#VD t6 MH,GQ tt
+Q Một chiếc lều chữ A được dựng trên mặt đất nằm ngang bằng hai tấm bạt hình chữ nhật có chung cạnh là đường nóc song song với mặt đất. Mỗi tấm bạt có mép bên $OA = OB = 2$ m, hai chân lều cách nhau $AB = 2$ m; $OA$, $OB$ và $AB$ cùng vuông góc với đường nóc (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[3,-1.1,0,'w!'],B:[3,1.1,0,'s!'],O:[3,0,1.9,'nw!'],a:[0,-1.1,0],b:[0,1.1,0],o:[0,0,1.9]},kx:0.8,ky:0.3,u:52,sg:['O A 0 #1565c0','O B 0 #1565c0','A B','O o','o b','B b'],ds:['A a','a b','a o']}
+- Góc nhị diện có hai mặt lần lượt chứa hai tấm bạt có số đo bằng $120°$. || $\widehat{AOB}$ là một góc phẳng của góc nhị diện này và tam giác $OAB$ đều nên số đo bằng $60°$.
++ Mỗi tấm bạt tạo với mặt đất một góc $60°$. || $OA$ và $AB$ cùng vuông góc với mép dưới của tấm bạt tại $A$ nên góc cần tìm bằng $\widehat{OAB} = 60°$.
++ Đường nóc cao $\sqrt{3}$ m so với mặt đất. || Gọi $I$ là trung điểm của $AB$ thì $OI \perp AB$, $OI = \sqrt{2^2 - 1^2} = \sqrt{3}$ (m) và $OI$ vuông góc với mặt đất.
+- Nếu kéo hai chân lều ra để $AB = 2\sqrt{3}$ m thì góc nhị diện có hai mặt lần lượt chứa hai tấm bạt có số đo bằng $90°$. || Khi đó $\cos \widehat{AOB} = \dfrac{4 + 4 - 12}{2 \cdot 2 \cdot 2} = -\dfrac{1}{2}$ nên số đo bằng $120°$.
+V (g=>[ok(g(2),120),ok(Math.acos(1/2)*180/Math.PI,60),ok(Math.sqrt(4-1),Math.sqrt(3)),ok(g(2*Math.sqrt(3)),90)])(x=>Math.acos((8-x*x)/8)*180/Math.PI)
+#VD t4 TD,GQ
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AC = \sqrt{13}$, $AB' = 2\sqrt{10}$, $AD' = 3\sqrt{5}$ (hình bên). Tính độ dài đường chéo $AC'$.
+F {m:['hop',1.4,2.1,4.2],u:44,p3:{"B'":'se!'},sg:['A C 0 #1565c0',"A D' 0 #1565c0"],ds:["A B'","A C'"]}
+A 7
+V rd(Math.sqrt((13+40+45)/2),6)
+E Đặt $AB = x$, $AD = y$, $AA' = z$. Ta có $x^2 + y^2 = AC^2 = 13$, $x^2 + z^2 = AB'^2 = 40$, $y^2 + z^2 = AD'^2 = 45$. Cộng ba đẳng thức được $2(x^2 + y^2 + z^2) = 98$. Vì $AA' \perp (A'B'C'D')$ nên $AC'^2 = AA'^2 + A'C'^2 = z^2 + x^2 + y^2 = 49$. Vậy $AC' = 7$.
+#VDC t5 TD,GQ
+Q Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $10$. Gọi $O$ là tâm của đáy (hình bên). Biết góc nhị diện $[B, SC, D]$ có số đo bằng $120°$, tính độ dài đoạn thẳng $SO$.
+F {m:['deu4',3.8,1.9,1],u:54,p3:{D:'s!',O:'ne!'}}
+A 5
+V (()=>{for(let h=1;h<20;h+=0.5)if(nd([10,0,0],[5,5,h],[10,10,0],[0,10,0])===120)return h})()
+E Kẻ $BE \perp SC$ ($E$ thuộc $SC$). Hai tam giác $SBC$, $SDC$ bằng nhau nên $DE \perp SC$ và $DE = BE$. Do đó $\widehat{BED} = 120°$ là một góc phẳng của góc nhị diện $[B, SC, D]$. Tam giác $BED$ cân tại $E$ có $O$ là trung điểm của $BD$ nên $\widehat{OEB} = 60°$, $OE \perp BD$ và $OE = \dfrac{OB}{\tan 60°} = \dfrac{5\sqrt{2}}{\sqrt{3}}$. $SC \perp (BED)$ nên $SC \perp OE$. Trong tam giác $SOC$ vuông tại $O$ có đường cao $OE$: $\dfrac{1}{OE^2} = \dfrac{1}{SO^2} + \dfrac{1}{OC^2}$, tức $\dfrac{3}{50} = \dfrac{1}{SO^2} + \dfrac{1}{50}$. Suy ra $SO^2 = 25$, $SO = 5$.
+#VD t2 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB = 6$, $BC = 12$, mặt phẳng $(SAB)$ vuông góc với mặt phẳng $(ABCD)$ và $SA = SB = 5$ (hình bên). Tính độ dài cạnh $SC$.
+F {p3:{A:[0,0,0,'ne!'],B:[2.1,0,0,'w!'],C:[2.1,4.2,0,'se!'],D:[0,4.2,0,'e!'],S:[1.05,0,1.4,'n!']},u:52,sg:['S B','S C','S D','B C','C D'],ds:['S A','A B','A D']}
+A 13
+V kcd([3,0,4],[6,12,0])
+E $(SAB) \perp (ABCD)$ theo giao tuyến $AB$, $BC$ nằm trong $(ABCD)$ và $BC \perp AB$ nên $BC \perp (SAB)$, suy ra $BC \perp SB$. Tam giác $SBC$ vuông tại $B$ nên $SC = \sqrt{SB^2 + BC^2} = \sqrt{5^2 + 12^2} = 13$.
+#VD t6 MH,GQ tt
+Q Kinh độ của một điểm trên Trái Đất được xác định bằng số đo của góc nhị diện có cạnh là trục Trái Đất, hai mặt lần lượt chứa kinh tuyến gốc và kinh tuyến đi qua điểm đó. Hai điểm $A$, $B$ cùng nằm trên đường xích đạo, cùng ở nửa Đông và có kinh độ lần lượt là $108°$ và $36°$. Coi đường xích đạo là đường tròn có chu vi $40\,000$ km. Hình bên là đường xích đạo nhìn từ phía cực Bắc, $O$ là tâm Trái Đất, $K$ là giao điểm của xích đạo với kinh tuyến gốc. Tính độ dài (đơn vị: kilômét) của cung nhỏ $AB$ trên đường xích đạo.
+F {p:{O:[0,0,'sw'],K:[2.4,0,'e'],B:[1.942,1.411,'ne'],A:[-0.742,2.283,'n']},u:46,ci:[[0,0,2.4]],sg:['O K','O A','O B']}
+A 8000
+V 40000*(108-36)/360
+E Trục Trái Đất vuông góc với mặt phẳng xích đạo nên $\widehat{KOA} = 108°$, $\widehat{KOB} = 36°$ là các góc phẳng nhị diện tương ứng. $A$, $B$ cùng ở nửa Đông nên $\widehat{AOB} = 108° - 36° = 72°$. Độ dài cung nhỏ $AB$ bằng $\dfrac{72}{360} \cdot 40\,000 = 8000$ (km).

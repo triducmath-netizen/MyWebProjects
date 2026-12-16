@@ -1,0 +1,320 @@
+@chapter Chương VI. Hàm số mũ và hàm số lôgarit
+@topic Bài 20. Hàm số mũ và hàm số lôgarit
+@file bai-20-ham-so-mu-va-ham-so
+@slug bai20-ham-so-mu-va-ham-so-logarit
+@hinh bai-20
+@t1 Nhận dạng hàm số mũ, hàm số lôgarit và cơ số | Khái niệm hàm số mũ, hàm số lôgarit
+@t2 Tìm tập xác định của hàm số lôgarit | Điều kiện xác định của hàm số lôgarit
+@t3 Xét tính đồng biến, nghịch biến, so sánh giá trị | Sự biến thiên của hàm số mũ, hàm số lôgarit theo cơ số
+@t4 Đọc đồ thị hàm số mũ, hàm số lôgarit | Dạng đồ thị và các điểm đặc biệt của đồ thị hàm số mũ, hàm số lôgarit
+@t5 Xác định hàm số, tập giá trị, giá trị lớn nhất – nhỏ nhất | Vận dụng tính chất của hàm số mũ, hàm số lôgarit
+@t6 Bài toán thực tế về tăng trưởng, phân rã | Vận dụng hàm số mũ, hàm số lôgarit vào bài toán thực tiễn
+
+## tb CBDADCBA nhận dạng hàm số mũ và hàm số lôgarit, tập xác định, tính đồng biến – nghịch biến, đọc đồ thị, bài toán dân số, khả năng nhớ, vi khuẩn.
+#NB t1 TD
+Q Hàm số nào sau đây là hàm số mũ?
+* $y = \left(\sqrt{2}\right)^x$
+- $y = x^{-2}$
+- $y = \log_2 x$
+- $y = (-2)^x$
+E Hàm số mũ có dạng $y = a^x$ với $a > 0$, $a ≠ 1$. Hàm số $y = \left(\sqrt{2}\right)^x$ có cơ số $a = \sqrt{2}$. Phương án @2 có biến ở cơ số; phương án @3 là hàm số lôgarit; phương án @4 có cơ số âm nên không phải hàm số mũ.
+#NB t2 TD
+Q Tập xác định của hàm số $y = \log_3 x$ là
+* $(0; +∞)$
+- $[0; +∞)$
+- $ℝ$
+- $(1; +∞)$
+E Hàm số lôgarit $y = \log_a x$ ($0 < a ≠ 1$) xác định khi $x > 0$, nên tập xác định là $(0; +∞)$. Phương án @2 sai vì không có lôgarit của số $0$.
+#NB t3 TD
+Q Hàm số nào sau đây đồng biến trên $ℝ$?
+* $y = \left(\dfrac{5}{2}\right)^x$
+- $y = \left(\dfrac{1}{3}\right)^x$
+- $y = 2^{-x}$
+- $y = (0,7)^x$
+V [x=>2.5**x,x=>(1/3)**x,x=>2**-x,x=>0.7**x].map(f=>f(-1)<f(0)&&f(0)<f(2))
+E Hàm số mũ $y = a^x$ đồng biến trên $ℝ$ khi $a > 1$. Vì $\dfrac{5}{2} > 1$ nên $y = \left(\dfrac{5}{2}\right)^x$ đồng biến. Phương án @3 là $y = \left(\dfrac{1}{2}\right)^x$, có cơ số nhỏ hơn $1$ nên nghịch biến; hai phương án còn lại cũng có cơ số nhỏ hơn $1$.
+#NB t4 GT
+Q Đường cong trong hình bên là đồ thị của hàm số nào sau đây?
+F {ax:[-3.2,2.6,-0.9,5],u:42,xt:[1],yt:[[1,'1'],3],fn:['3**x'],p:{A:[1,3],Ax:[1,0],Ay:[0,3]},ds:['A Ax','A Ay']}
+* $y = 3^x$
+- $y = \left(\dfrac{1}{3}\right)^x$
+- $y = \log_3 x$
+- $y = x^3$
+V [x=>3**x,x=>3**-x,x=>x>0?Math.log(x)/Math.log(3):NaN,x=>x**3].map(f=>ok(f(0),1)&&ok(f(1),3))
+E Đồ thị đi qua hai điểm $(0; 1)$ và $(1; 3)$, nằm phía trên trục hoành và đi lên từ trái sang phải. Đó là đồ thị hàm số $y = 3^x$. Phương án @2 có đồ thị đi xuống; phương án @3 chỉ xác định khi $x > 0$; phương án @4 có đồ thị đi qua gốc toạ độ.
+#TH t2 TD
+Q Tập xác định của hàm số $y = \log_2 (6 - 2x)$ là
+* $(-∞; 3)$
+- $(3; +∞)$
+- $(-∞; 3]$
+- $ℝ \setminus \{3\}$
+V (D=>[x=>x<3,x=>x>3,x=>x<=3,x=>x!==3].map(f=>[-1,0,2.9,3,3.1,5].every(x=>f(x)===D(x))))(x=>6-2*x>0)
+E Hàm số xác định khi $6 - 2x > 0$, tức $x < 3$. Tập xác định là $(-∞; 3)$. Phương án @2 đổi chiều bất đẳng thức sai; phương án @4 chỉ đặt điều kiện $6 - 2x ≠ 0$.
+#TH t4 GT
+Q Đường cong trong hình bên là đồ thị của hàm số nào sau đây?
+F {ax:[-1,6,-3,3.4],u:42,xt:[1,2],yt:[-1],fn:[{f:'-Math.log2(x)',a:0.09,b:5.6}],p:{A:[2,-1],Ax:[2,0],Ay:[0,-1]},ds:['A Ax','A Ay']}
+* $y = \log_{\frac{1}{2}} x$
+- $y = \log_2 x$
+- $y = \left(\dfrac{1}{2}\right)^x$
+- $y = -2^x$
+V [x=>-Math.log2(x),x=>Math.log2(x),x=>0.5**x,x=>-(2**x)].map(f=>ok(f(1),0)&&ok(f(2),-1))
+E Đồ thị nằm bên phải trục tung, đi qua điểm $(1; 0)$ nên là đồ thị hàm số lôgarit $y = \log_a x$. Đồ thị đi qua điểm $(2; -1)$ nên $\log_a 2 = -1$, tức $a = \dfrac{1}{2}$. Phương án @2 có đồ thị đi lên từ trái sang phải; hai phương án còn lại có tập xác định là $ℝ$.
+#TH t3 TD
+Q Cho hai số thực $x_1$, $x_2$ thỏa mãn $0 < x_1 < x_2$. Khẳng định nào sau đây đúng?
+* $\log_{0,3} x_1 > \log_{0,3} x_2$
+- $\log_3 x_1 > \log_3 x_2$
+- $\ln x_1 > \ln x_2$
+- $\log_{0,3} x_1 < \log_{0,3} x_2$
+V ((a,b)=>[Math.log(a)/Math.log(0.3)>Math.log(b)/Math.log(0.3),Math.log(a)/Math.log(3)>Math.log(b)/Math.log(3),Math.log(a)>Math.log(b),Math.log(a)/Math.log(0.3)<Math.log(b)/Math.log(0.3)])(2,5)
+E Hàm số $y = \log_{0,3} x$ có cơ số $0 < 0,3 < 1$ nên nghịch biến trên $(0; +∞)$, do đó $0 < x_1 < x_2$ suy ra $\log_{0,3} x_1 > \log_{0,3} x_2$. Các hàm số $y = \log_3 x$ và $y = \ln x$ có cơ số lớn hơn $1$ nên đồng biến, vì vậy phương án @2 và @3 sai.
+#TH t6 MH tt
+Q Sự tăng trưởng dân số được ước tính theo công thức $A = Pe^{rt}$, trong đó $P$ là dân số của năm lấy làm mốc, $A$ là dân số sau $t$ năm, $r$ là tỉ lệ tăng dân số hằng năm. Một quốc gia hiện có $50$ triệu người với tỉ lệ tăng dân số không đổi $1\%$ một năm. Dân số (triệu người) của quốc gia đó sau $t$ năm là
+* $A = 50 \cdot e^{0,01t}$
+- $A = 50 \cdot e^{0,1t}$
+- $A = 50 \cdot e^t$
+- $A = 50 + e^{0,01t}$
+V (t=>[50*Math.exp(0.01*t),50*Math.exp(0.1*t),50*Math.exp(t),50+Math.exp(0.01*t)].map(v=>ok(v,50*Math.exp(1/100*t))))(7)
+E Thay $P = 50$ và $r = 1\% = 0,01$ vào công thức $A = Pe^{rt}$ ta được $A = 50 \cdot e^{0,01t}$ (triệu người). Phương án @2 đổi sai $1\%$ thành $0,1$; phương án @3 quên thay $r$.
+#TH t4 TD,GT
+Q Cho hàm số $f(x) = 2^x$ có đồ thị $(C)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-3.2,3.2,-0.9,5.4],u:40,xt:[1,2],yt:[[1,'1'],2,4],fn:['2**x'],p:{A:[1,2],Ax:[1,0],Ay:[0,2],B:[2,4],Bx:[2,0],By:[0,4]},ds:['A Ax','A Ay','B Bx','B By'],tx:[[2.75,4.6,'(C)',{it:true}]]}
++ Tập giá trị của hàm số là $(0; +∞)$. || Đồ thị nằm hoàn toàn phía trên trục hoành và $2^x$ nhận mọi giá trị dương, nên tập giá trị là $(0; +∞)$.
+- Đồ thị $(C)$ cắt trục hoành tại một điểm. || Vì $2^x > 0$ với mọi $x$ nên $(C)$ không cắt trục hoành.
++ Đồ thị $(C)$ đi qua điểm $\left(-1; \dfrac{1}{2}\right)$. || $f(-1) = 2^{-1} = \dfrac{1}{2}$.
++ Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ bằng $8$. || Hàm số $y = 2^x$ đồng biến trên $ℝ$ (cơ số $2 > 1$) nên giá trị lớn nhất trên đoạn $[-2; 3]$ là $f(3) = 2^3 = 8$.
+V (f=>[f(-20)>0&&f(-20)<1e-5&&f(20)>1e5,false,f(-1)===0.5,f(3)===8&&f(3)>f(-2)])(x=>2**x)
+#TH t6 MH,GQ tt
+Q Một nhóm học sinh học thuộc một danh sách từ vựng và được kiểm tra lại sau mỗi tháng. Sau $t$ tháng, khả năng nhớ trung bình của nhóm được cho bởi hàm số $M(t) = 75 - 20\ln (t + 1)$ với $0 ≤ t ≤ 12$ (đơn vị: %). Xét tính đúng sai của các khẳng định sau:
++ Khả năng nhớ trung bình của nhóm ở thời điểm ban đầu là $75\%$. || $M(0) = 75 - 20\ln 1 = 75$ (%).
++ Khả năng nhớ trung bình của nhóm giảm dần theo thời gian. || Khi $t$ tăng thì $\ln (t + 1)$ tăng (vì $e > 1$), nên $M(t) = 75 - 20\ln (t + 1)$ giảm.
+- Sau $6$ tháng, khả năng nhớ trung bình của nhóm vẫn trên $50\%$. || $M(6) = 75 - 20\ln 7 \approx 36,1$ (%), nhỏ hơn $50\%$.
+- Sau $12$ tháng, khả năng nhớ trung bình của nhóm bằng $0\%$. || $M(12) = 75 - 20\ln 13 \approx 23,7$ (%), vẫn lớn hơn $0\%$.
+V (M=>[M(0)===75,[1,2,5,9,12].every(t=>M(t)<M(t-1)),M(6)>50,ok(M(12),0)])(t=>75-20*Math.log(t+1))
+#TH t5 TD
+Q Biết đồ thị hàm số mũ $y = a^x$ đi qua điểm $M(3; 64)$. Tìm $a$.
+N điểm chỉ cho bằng toạ độ, hình không giúp thêm
+A 4
+V ints(a=>a>1&&a**3===64)[0]
+E Vì đồ thị đi qua $M(3; 64)$ nên $a^3 = 64 = 4^3$, suy ra $a = 4$ (thỏa mãn $a > 0$, $a ≠ 1$).
+#TH t2 TD
+Q Tập xác định của hàm số $y = \ln \left(16 - x^2\right)$ chứa bao nhiêu số nguyên?
+A 7
+V cnt(x=>16-x*x>0)
+E Hàm số xác định khi $16 - x^2 > 0$, tức $x^2 < 16$ hay $-4 < x < 4$. Các số nguyên thuộc khoảng $(-4; 4)$ là $-3; -2; -1; 0; 1; 2; 3$, có $7$ số.
+#TH t5 TD
+Q Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \log_2 x$ trên đoạn $\left[\dfrac{1}{2}; 8\right]$. Tính $M + m$.
+A 2
+V Math.log2(8)+Math.log2(0.5)
+E Hàm số $y = \log_2 x$ có cơ số $2 > 1$ nên đồng biến trên $(0; +∞)$. Do đó $M = \log_2 8 = 3$ và $m = \log_2 \dfrac{1}{2} = -1$. Vậy $M + m = 2$.
+#VD t6 MH,GQ tt
+Q Số lượng vi khuẩn trong một mẻ nuôi cấy sau $t$ giờ được cho bởi hàm số $N(t) = N_0 \cdot 3^{\frac{t}{4}}$, trong đó $N_0$ là số vi khuẩn ban đầu. Số vi khuẩn sau $12$ giờ gấp bao nhiêu lần số vi khuẩn ban đầu?
+A 27
+V rd(3**(12/4),6)
+E $N(12) = N_0 \cdot 3^{\frac{12}{4}} = N_0 \cdot 3^3 = 27N_0$. Vậy số vi khuẩn sau $12$ giờ gấp $27$ lần số vi khuẩn ban đầu.
+
+## kha ADBCCBDA nhận biết cơ số, tập xác định chứa tham số, so sánh cơ số qua đồ thị, tập giá trị, giá trị lớn nhất – nhỏ nhất, chu kì bán rã, sự nguội dần, dự báo dân số.
+#NB t1 TD
+Q Hàm số $y = \log_{2^{-2}} x$ là hàm số lôgarit có cơ số bằng
+* $\dfrac{1}{4}$
+- $-2$
+- $4$
+- $2$
+V [0.25,-2,4,2].map(v=>v===2**-2)
+E Cơ số của lôgarit là $2^{-2} = \dfrac{1}{4}$. Phương án @2 nhầm số mũ $-2$ là cơ số; phương án @4 nhầm $2$ là cơ số.
+#TH t2 TD
+Q Tập xác định của hàm số $y = \log_5 \left(x^2 - 3x + 2\right)$ là
+* $(-∞; 1) \cup (2; +∞)$
+- $(1; 2)$
+- $(-∞; 1] \cup [2; +∞)$
+- $ℝ \setminus \{1; 2\}$
+V (D=>[x=>x<1||x>2,x=>x>1&&x<2,x=>x<=1||x>=2,x=>x!==1&&x!==2].map(f=>[-1,0,1,1.5,2,3].every(x=>f(x)===D(x))))(x=>x*x-3*x+2>0)
+E Hàm số xác định khi $x^2 - 3x + 2 > 0$. Tam thức có hai nghiệm $1$ và $2$, hệ số $a = 1 > 0$ nên $x < 1$ hoặc $x > 2$. Phương án @2 lấy miền trong khoảng hai nghiệm; phương án @4 chỉ đặt điều kiện khác $0$.
+#TH t3 TD
+Q Tất cả các giá trị thực của $a$ để hàm số mũ $y = (a - 2)^x$ nghịch biến trên $ℝ$ là
+* $2 < a < 3$
+- $a > 3$
+- $0 < a < 1$
+- $a < 3$
+V (T=>[T(2.2)&&T(2.9)&&!T(3.1)&&!T(1.5),T(4),T(0.5),T(2.5)&&T(1)])(a=>a-2>0&&a-2<1)
+E Hàm số $y = (a - 2)^x$ nghịch biến trên $ℝ$ khi $0 < a - 2 < 1$, tức $2 < a < 3$. Phương án @2 là điều kiện để hàm số đồng biến; phương án @3 quên cơ số là $a - 2$; phương án @4 quên điều kiện cơ số dương.
+#VD t4 TD,GT
+Q Hình bên vẽ đồ thị của ba hàm số mũ: $(C_1)$ là đồ thị của $y = a^x$, $(C_2)$ là đồ thị của $y = b^x$, $(C_3)$ là đồ thị của $y = c^x$. Khẳng định nào sau đây đúng?
+F {ax:[-3.4,3.4,-0.7,4.6],u:44,xt:[1],yt:[[1,'1']],fn:[{f:'2.4**x'},{f:'1.35**x',c:'#2e7d32'},{f:'0.6**x',c:'#c62828'}],p:{X:[1,0],Y:[1,2.4]},ds:['X Y'],tx:[[2.05,4.2,'(C₁)',{it:true}],[3.0,3.0,'(C₂)',{it:true}],[-2.2,3.9,'(C₃)',{it:true}]]}
+* $c < 1 < b < a$
+- $c < 1 < a < b$
+- $a < b < 1 < c$
+- $1 < c < b < a$
+V ((a,b,c)=>[c<1&&1<b&&b<a,c<1&&1<a&&a<b,a<b&&b<1&&1<c,1<c&&c<b&&b<a])(2.4,1.35,0.6)
+E Đồ thị $(C_3)$ đi xuống từ trái sang phải nên $0 < c < 1$. Đồ thị $(C_1)$ và $(C_2)$ đi lên nên $a > 1$, $b > 1$. Kẻ đường thẳng $x = 1$: tung độ giao điểm với $(C_1)$, $(C_2)$ lần lượt là $a$ và $b$; trên hình giao điểm với $(C_1)$ nằm cao hơn nên $a > b$. Vậy $c < 1 < b < a$. Phương án @2 so sánh sai $a$ và $b$.
+#VD t2 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để hàm số $y = \ln \left(x^2 - 2mx + 4\right)$ có tập xác định là $ℝ$ là
+* $-2 < m < 2$
+- $-2 ≤ m ≤ 2$
+- $m < -2$ hoặc $m > 2$
+- $-4 < m < 4$
+V (T=>[x=>x>-2&&x<2,x=>x>=-2&&x<=2,x=>x<-2||x>2,x=>x>-4&&x<4].map(f=>[-5,-3,-2,-1,0,1.9,2,3,5].every(m=>f(m)===T(m))))(m=>m*m-4<0)
+E Hàm số có tập xác định là $ℝ$ khi $x^2 - 2mx + 4 > 0$ với mọi $x$. Vì hệ số của $x^2$ là $1 > 0$ nên điều kiện là $\Delta' = m^2 - 4 < 0$, tức $-2 < m < 2$. Phương án @2 nhận cả trường hợp tam thức bằng $0$ tại một điểm, khi đó lôgarit không xác định; phương án @4 do tính nhầm $\Delta' = m^2 - 16$.
+#TH t4 GT,TD
+Q Đường cong trong hình bên là đồ thị của hàm số $y = \log_a x$. Giá trị của $a$ là
+F {ax:[-1,6.4,-2.4,3.2],u:42,xt:[1,4],yt:[2],fn:[{f:'Math.log2(x)',a:0.19,b:6}],p:{A:[4,2],Ax:[4,0],Ay:[0,2]},ds:['A Ax','A Ay']}
+* $2$
+- $16$
+- $\dfrac{1}{2}$
+- $4$
+V ints(a=>a>1&&ok(Math.log(4)/Math.log(a),2))[0]
+E Đồ thị đi qua điểm $(4; 2)$ nên $\log_a 4 = 2$, tức $a^2 = 4$. Vì $a > 0$ nên $a = 2$. Phương án @2 do viết nhầm $\log_a 4 = 2$ thành $a = 4^2$.
+#VD t5 TD,GQ
+Q Tập giá trị của hàm số $y = \left(\dfrac{1}{2}\right)^{x^2 - 2x}$ là
+* $(0; 2]$
+- $(0; +∞)$
+- $[2; +∞)$
+- $\left(0; \dfrac{1}{2}\right]$
+V (f=>(M=>[ok(M,2)&&f(15)<1e-9&&f(15)>0,M>100,f(5)>=2,ok(M,0.5)])(Math.max(...[...Array(2001)].map((_,i)=>f(i/100-10)))))(x=>0.5**(x*x-2*x))
+E Ta có $x^2 - 2x = (x - 1)^2 - 1 ≥ -1$ và $x^2 - 2x$ nhận mọi giá trị thuộc $[-1; +∞)$. Vì cơ số $\dfrac{1}{2} < 1$ nên $0 < \left(\dfrac{1}{2}\right)^{x^2 - 2x} ≤ \left(\dfrac{1}{2}\right)^{-1} = 2$. Tập giá trị là $(0; 2]$. Phương án @3 quên đổi chiều khi cơ số nhỏ hơn $1$.
+#VD t6 MH,TD tt
+Q Khối lượng còn lại sau $t$ năm của một mẫu chất phóng xạ được cho bởi hàm số $m(t) = m_0 e^{-kt}$, trong đó $m_0$ là khối lượng ban đầu và $k$ là hằng số dương. Biết cứ sau $T$ năm thì khối lượng chất đó giảm đi một nửa. Hằng số $k$ tính theo $T$ là
+* $k = \dfrac{\ln 2}{T}$
+- $k = T\ln 2$
+- $k = \dfrac{1}{2T}$
+- $k = -\dfrac{\ln 2}{T}$
+V (T=>[Math.log(2)/T,T*Math.log(2),1/2/T,-Math.log(2)/T].map(k=>ok(Math.exp(-k*T),0.5)))(30)
+E Ta có $m(T) = \dfrac{m_0}{2}$ nên $e^{-kT} = \dfrac{1}{2}$, tức $-kT = \ln \dfrac{1}{2} = -\ln 2$. Suy ra $k = \dfrac{\ln 2}{T}$. Phương án @4 sai dấu, trái với giả thiết $k > 0$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = \log_2 x$ có đồ thị $(C)$. Gọi $A$, $B$ là hai điểm thuộc $(C)$ có hoành độ lần lượt là $2$ và $8$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {ax:[-0.9,9.2,-2,4],u:38,xt:[1,2,8],yt:[1,3],fn:[{f:'Math.log2(x)',a:0.25,b:8.9}],p:{A:[2,1,'nw'],B:[8,3,'n'],Ax:[2,0],Ay:[0,1],Bx:[8,0],By:[0,3]},ds:['A Ax','A Ay','B Bx','B By']}
++ Hàm số $f(x)$ đồng biến trên khoảng $(0; +∞)$. || Cơ số $2 > 1$ nên hàm số $y = \log_2 x$ đồng biến trên $(0; +∞)$.
+- Đồ thị $(C)$ cắt trục tung tại một điểm. || Hàm số không xác định tại $x = 0$ nên $(C)$ không cắt trục tung.
+- Trung điểm của đoạn thẳng $AB$ thuộc đồ thị $(C)$. || $A(2; 1)$, $B(8; 3)$ nên trung điểm là $(5; 2)$, trong khi $f(5) = \log_2 5 ≠ 2 = \log_2 4$.
++ $f(4x) = f(x) + 2$ với mọi $x > 0$. || $\log_2 (4x) = \log_2 4 + \log_2 x = 2 + f(x)$.
+V (f=>[[1,2,3,9].every(x=>f(x)<f(x+1)),isFinite(f(0)),ok(f(5),(f(2)+f(8))/2),[0.3,1,7].every(x=>ok(f(4*x),f(x)+2))])(x=>Math.log2(x))
+#VD t6 MH,GQ tt
+Q Nhiệt độ $T$ ($^\circ\text{C}$) của một cốc nước nóng đặt trong phòng sau $t$ phút được cho bởi hàm số $T(t) = 25 + 70e^{-0,5t}$ với $t ≥ 0$. Xét tính đúng sai của các khẳng định sau:
++ Nhiệt độ ban đầu của cốc nước là $95^\circ\text{C}$. || $T(0) = 25 + 70e^0 = 95$ ($^\circ\text{C}$).
++ Nhiệt độ của cốc nước giảm dần theo thời gian. || $e^{-0,5t} = \left(e^{-0,5}\right)^t$ có cơ số $0 < e^{-0,5} < 1$ nên nghịch biến theo $t$, do đó $T(t)$ giảm dần.
+- Có thời điểm nhiệt độ của cốc nước bằng đúng $25^\circ\text{C}$. || Vì $70e^{-0,5t} > 0$ với mọi $t$ nên $T(t) > 25$ với mọi $t ≥ 0$.
++ Sau $2$ phút, hiệu giữa nhiệt độ cốc nước và $25^\circ\text{C}$ chỉ còn bằng $\dfrac{1}{e}$ hiệu ban đầu. || Hiệu ban đầu là $95 - 25 = 70$; sau $2$ phút hiệu là $70e^{-1} = \dfrac{70}{e}$.
+V (T=>[T(0)===95,[1,3,8].every(t=>T(t)<T(t-1)),[0,5,20].some(t=>T(t)<=25),ok(T(2)-25,(T(0)-25)/Math.E)])(t=>25+70*Math.exp(-0.5*t))
+#TH t1 TD
+Q Có bao nhiêu số nguyên dương $m$ để $y = \log_{5 - m} x$ là hàm số lôgarit?
+A 3
+V cnt(m=>m>0&&5-m>0&&5-m!==1)
+E Cơ số phải thỏa mãn $5 - m > 0$ và $5 - m ≠ 1$, tức $m < 5$ và $m ≠ 4$. Vì $m$ nguyên dương nên $m ∈ \{1; 2; 3\}$, có $3$ số.
+#VD t5 TD,GQ
+Q Cho hàm số $y = a^x$ với $a > 1$. Biết hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[1; 2]$ bằng $12$. Tìm $a$.
+A 4
+V rts(1,-1,-12).filter(a=>a>1)[0]
+E Vì $a > 1$ nên hàm số đồng biến trên $[1; 2]$: giá trị lớn nhất là $a^2$, giá trị nhỏ nhất là $a$. Ta có $a^2 - a = 12$, tức $a^2 - a - 12 = 0$, suy ra $a = 4$ hoặc $a = -3$. Kết hợp $a > 1$ ta được $a = 4$.
+#VD t4 TD,GT
+Q Trong hình bên, đường thẳng $y = 3$ cắt trục tung, đồ thị hàm số $y = a^x$ và đồ thị hàm số $y = b^x$ lần lượt tại $H$, $M$, $N$. Biết $MN = 2HM$. Tính $\log_b a$.
+F {ax:[-2.2,4.2,-0.7,4.4],u:46,xt:[],yt:[[1,'1']],fn:[{f:'3**x'},{f:'3**(x/3)',c:'#2e7d32'}],p:{H:[0,3,'nw'],M:[1,3,'se'],N:[3,3,'se'],R:[4,3]},sg:['H R 0 #c62828'],tx:[[2.15,4.25,'y = aˣ',{it:true}],[3.2,2.1,'y = bˣ',{it:true}],[-0.95,3,'y = 3',{it:true}]]}
+A 3
+V (hm=>(a=>(b=>rd(Math.log(a)/Math.log(b),6))(3**(1/(3*hm))))(3**(1/hm)))(1.3)
+E Đặt $HM = t$ ($t > 0$). Vì $MN = 2HM$ nên $HN = 3t$. Điểm $M(t; 3)$ thuộc đồ thị $y = a^x$ nên $a^t = 3$; điểm $N(3t; 3)$ thuộc đồ thị $y = b^x$ nên $b^{3t} = 3$. Suy ra $a^t = b^{3t} = \left(b^3\right)^t$, do đó $a = b^3$ và $\log_b a = 3$.
+#VD t6 MH,GQ tt
+Q Dân số của một thành phố được ước tính theo công thức $A = Pe^{rt}$, trong đó $P$ là dân số của năm lấy làm mốc, $A$ là dân số sau $t$ năm, $r$ là tỉ lệ tăng dân số hằng năm không đổi. Năm 2020 thành phố có $5$ triệu người và theo ước tính, năm 2040 thành phố có $6$ triệu người. Theo công thức trên, năm 2060 thành phố có bao nhiêu triệu người?
+A 7,2
+V rd(5*(6/5)**2,6)
+E Lấy mốc là năm 2020: $P = 5$. Năm 2040 ứng với $t = 20$: $5e^{20r} = 6$, suy ra $e^{20r} = \dfrac{6}{5} = 1,2$. Năm 2060 ứng với $t = 40$: $A = 5e^{40r} = 5\left(e^{20r}\right)^2 = 5 \cdot 1,2^2 = 7,2$ (triệu người).
+
+## gioi CADBABDC điều kiện của tham số để hàm số xác định hoặc đồng biến, so sánh cơ số qua đồ thị, tập giá trị, tính chẵn lẻ, hàm số chứa giá trị tuyệt đối, bài toán dân số, ánh sáng trong nước, sự nguội dần.
+#TH t3 TD
+Q Tất cả các giá trị thực của $a$ để hàm số $y = \left(a^2 - 3a + 3\right)^x$ đồng biến trên $ℝ$ là
+* $a < 1$ hoặc $a > 2$
+- $1 < a < 2$
+- $a > 2$
+- $a < 1$
+V (T=>[x=>x<1||x>2,x=>x>1&&x<2,x=>x>2,x=>x<1].map(f=>[-1,0.5,1,1.5,2,2.5,4].every(a=>f(a)===T(a))))(a=>a*a-3*a+3>1)
+E Hàm số mũ đồng biến trên $ℝ$ khi cơ số lớn hơn $1$: $a^2 - 3a + 3 > 1$, tức $a^2 - 3a + 2 > 0$, suy ra $a < 1$ hoặc $a > 2$. Phương án @2 là điều kiện để hàm số nghịch biến; phương án @3 và @4 chỉ lấy một phần của tập nghiệm.
+#VD t2 TD,GQ
+Q Tất cả các giá trị thực của tham số $m$ để hàm số $y = \log_2 \left(mx^2 - 4x + m\right)$ có tập xác định là $ℝ$ là
+* $m > 2$
+- $m < -2$ hoặc $m > 2$
+- $m > 0$
+- $-2 < m < 2$
+V (T=>[m=>m>2,m=>m<-2||m>2,m=>m>0,m=>m>-2&&m<2].map(f=>[-4,-2,-1,0,1,2,2.5,6].every(m=>f(m)===T(m))))(m=>m>0&&4-m*m<0)
+E Cần $mx^2 - 4x + m > 0$ với mọi $x$. Với $m = 0$: $-4x > 0$ không đúng với mọi $x$. Với $m ≠ 0$: cần $m > 0$ và $\Delta' = 4 - m^2 < 0$, tức $m > 0$ và ($m < -2$ hoặc $m > 2$). Vậy $m > 2$. Phương án @2 quên điều kiện $m > 0$: khi $m < -2$ tam thức luôn âm.
+#VD t4 TD,GT
+Q Hình bên vẽ các đồ thị: $(C_1)$ của hàm số $y = a^x$, $(C_2)$ của hàm số $y = \log_b x$ và $(C_3)$ của hàm số $y = \log_c x$. Khẳng định nào sau đây đúng?
+F {ax:[-3,5.6,-2.2,4],u:44,xt:[],yt:[[1,'1']],fn:[{f:'0.6**x'},{f:'Math.log(x)/Math.log(1.6)',a:0.38,b:5.2,c:'#2e7d32'},{f:'Math.log(x)/Math.log(3)',a:0.12,b:5.2,c:'#c62828'}],p:{P:[0,1],Q:[3.4,1]},ds:['P Q'],tx:[[-1.8,3.5,'(C₁)',{it:true}],[4.2,3.6,'(C₂)',{it:true}],[5.0,1.85,'(C₃)',{it:true}]]}
+* $a < 1 < b < c$
+- $a < 1 < c < b$
+- $1 < a < b < c$
+- $b < c < 1 < a$
+V ((a,b,c)=>[a<1&&1<b&&b<c,a<1&&1<c&&c<b,1<a&&a<b&&b<c,b<c&&c<1&&1<a])(0.6,1.6,3)
+E Đồ thị $(C_1)$ đi xuống nên $0 < a < 1$. Đồ thị $(C_2)$, $(C_3)$ đi lên nên $b > 1$, $c > 1$. Đường thẳng $y = 1$ cắt $(C_2)$ tại điểm có hoành độ $b$, cắt $(C_3)$ tại điểm có hoành độ $c$; trên hình giao điểm với $(C_2)$ nằm bên trái nên $b < c$. Vậy $a < 1 < b < c$. Phương án @2 nhầm đồ thị cao hơn ứng với cơ số lớn hơn.
+#VD t3 TD,GQ
+Q Cho hai số thực $a$, $b$ thỏa mãn $0 < a < b < 1$. Khẳng định nào sau đây đúng?
+* $0 < \log_a b < 1 < \log_b a$
+- $0 < \log_b a < 1 < \log_a b$
+- $\log_a b < 0 < \log_b a$
+- $1 < \log_a b < \log_b a$
+V ((a,b)=>((p,q)=>[0<p&&p<1&&1<q,0<q&&q<1&&1<p,p<0&&0<q,1<p&&p<q])(Math.log(b)/Math.log(a),Math.log(a)/Math.log(b)))(0.2,0.6)
+E Vì $0 < a < 1$ nên hàm số $y = \log_a x$ nghịch biến. Từ $a < b < 1$ suy ra $\log_a a > \log_a b > \log_a 1$, tức $0 < \log_a b < 1$. Do đó $\log_b a = \dfrac{1}{\log_a b} > 1$. Phương án @2 do nhầm hàm số $y = \log_a x$ đồng biến.
+#VD t5 TD,GQ
+Q Hàm số $y = \log_2 \left(x^2 - 2x + 9\right)$ có tập giá trị là
+* $[3; +∞)$
+- $ℝ$
+- $[8; +∞)$
+- $(0; +∞)$
+V (m=>[ok(m,3),m<-100,ok(m,8),ok(m,0)])(Math.min(...[...Array(2001)].map((_,i)=>(x=>Math.log2(x*x-2*x+9))(i/100-10))))
+E Ta có $x^2 - 2x + 9 = (x - 1)^2 + 8 ≥ 8$ và biểu thức này nhận mọi giá trị thuộc $[8; +∞)$. Hàm số lôgarit cơ số $2$ đồng biến nên $y ≥ \log_2 8 = 3$. Tập giá trị là $[3; +∞)$. Phương án @3 quên lấy lôgarit; phương án @2 chỉ đúng khi biểu thức trong lôgarit nhận mọi giá trị dương.
+#VD t3 TD
+Q Cho hàm số $f(x) = 2^x - 2^{-x}$. Khẳng định nào sau đây đúng?
+* $f(x)$ là hàm số lẻ và đồng biến trên $ℝ$.
+- $f(x)$ là hàm số lẻ và nghịch biến trên $ℝ$.
+- $f(x)$ là hàm số chẵn và đồng biến trên $ℝ$.
+- $f(x)$ không là hàm số chẵn, cũng không là hàm số lẻ.
+V (f=>((o,e,u)=>[o&&u,o&&!u,e&&u,!o&&!e])([1,2.5].every(x=>ok(f(-x),-f(x))),[1,2.5].every(x=>ok(f(-x),f(x))),[-2,-1,0,1,2].every(x=>f(x)<f(x+1))))(x=>2**x-2**-x)
+E Tập xác định là $ℝ$ và $f(-x) = 2^{-x} - 2^x = -f(x)$ nên $f$ là hàm số lẻ. Với $x_1 < x_2$: $2^{x_1} < 2^{x_2}$ và $2^{-x_1} > 2^{-x_2}$ nên $f(x_1) < f(x_2)$, do đó $f$ đồng biến trên $ℝ$. Phương án @2 xét sai chiều biến thiên của $2^{-x}$.
+#VD t4 TD,GT
+Q Cho hàm số $y = \log_a x$ ($a > 1$) có đồ thị như hình bên. Hai điểm $A$, $B$ thuộc đồ thị có hoành độ lần lượt là $p$ và $4p$. Biết tung độ của $B$ lớn hơn tung độ của $A$ là $2$ đơn vị. Giá trị của $a$ là
+F {ax:[-0.9,7.2,-1.8,3.6],u:42,xt:[1,[1.5,'p'],[6,'4p']],yt:[],fn:[{f:'Math.log2(x)',a:0.29,b:6.9}],p:{A:[1.5,0.585,'nw'],B:[6,2.585,'nw'],Ax:[1.5,0],Bx:[6,0]},ds:['A Ax','B Bx']}
+* $2$
+- $4$
+- $16$
+- $8$
+V ints(a=>a>1&&ok(Math.log(4*1.7)/Math.log(a)-Math.log(1.7)/Math.log(a),2))[0]
+E Tung độ của $A$, $B$ lần lượt là $\log_a p$ và $\log_a (4p)$. Hiệu hai tung độ: $\log_a (4p) - \log_a p = \log_a 4 = 2$, suy ra $a^2 = 4$. Vì $a > 1$ nên $a = 2$. Phương án @3 do hiểu nhầm $\log_a 4 = 2$ thành $a = 4^2$.
+#TH t6 MH,TD tt
+Q Dân số được ước tính theo công thức $A = Pe^{rt}$, trong đó $P$ là dân số năm lấy làm mốc, $A$ là dân số sau $t$ năm, $r$ là tỉ lệ tăng dân số hằng năm. Hiện nay, dân số thành phố $X$ bằng một nửa dân số thành phố $Y$; tỉ lệ tăng dân số hằng năm của $X$ và $Y$ lần lượt là $3\%$ và $1\%$ và không đổi. Sau bao nhiêu năm thì dân số hai thành phố bằng nhau?
+* $50\ln 2$
+- $100\ln 2$
+- $25\ln 2$
+- $100$
+V [50*Math.log(2),100*Math.log(2),25*Math.log(2),100].map(t=>ok(Math.exp(0.03*t),2*Math.exp(0.01*t)))
+E Gọi $P$ là dân số hiện nay của thành phố $X$, dân số hiện nay của $Y$ là $2P$. Hai dân số bằng nhau khi $Pe^{0,03t} = 2Pe^{0,01t}$, tức $e^{0,02t} = 2$. Theo định nghĩa lôgarit tự nhiên, $0,02t = \ln 2$, suy ra $t = 50\ln 2$ (năm). Phương án @3 do cộng hai tỉ lệ ($0,04t = \ln 2$) thay vì trừ.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = a^x$ có đồ thị như hình bên và hàm số $g(x) = f\left(|x|\right)$. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-3,3.8,-0.8,4.6],u:44,xt:[-1],yt:[[1,'1','r'],[2,'2','r']],fn:['0.5**x'],p:{A:[-1,2],Ax:[-1,0],Ay:[0,2]},ds:['A Ax','A Ay']}
++ $a = \dfrac{1}{2}$. || Đồ thị đi qua điểm $(-1; 2)$ nên $a^{-1} = 2$, suy ra $a = \dfrac{1}{2}$.
++ Hàm số $f(x)$ nghịch biến trên $ℝ$. || Cơ số $a = \dfrac{1}{2}$ thỏa mãn $0 < a < 1$ (đồ thị đi xuống từ trái sang phải).
++ Giá trị lớn nhất của hàm số $g(x)$ bằng $1$. || $g(x) = \left(\dfrac{1}{2}\right)^{|x|}$. Vì $|x| ≥ 0$ và cơ số nhỏ hơn $1$ nên $g(x) ≤ \left(\dfrac{1}{2}\right)^0 = 1$, dấu bằng xảy ra khi $x = 0$.
+- Với mọi $m > 0$, đường thẳng $y = m$ cắt đồ thị hàm số $g(x)$ tại hai điểm phân biệt. || Vì $0 < g(x) ≤ 1$ nên khi $m > 1$ đường thẳng $y = m$ không cắt đồ thị; khi $m = 1$ chỉ có một điểm chung. Chỉ với $0 < m < 1$ mới có hai điểm chung.
+V (g=>[0.5**-1===2,0.5**1<0.5**0,Math.max(...[-3,-1,0,1,2].map(g))===1,[0.5,1,2].every(m=>[...Array(801)].filter((_,i)=>ok(g(i/100-4),m)).length===2)])(x=>0.5**Math.abs(x))
+#VD t6 MH,GQ,CC tt
+Q Khi ánh sáng truyền thẳng xuống nước trong một hồ, cứ xuống sâu thêm $1$ m thì cường độ ánh sáng giảm $10\%$ so với trước đó. Gọi $I_0$ là cường độ ánh sáng tại mặt nước. Xét tính đúng sai của các khẳng định sau:
++ Cường độ ánh sáng tại độ sâu $d$ mét là $I(d) = I_0 \cdot (0,9)^d$. || Sau mỗi mét, cường độ còn lại $90\%$ so với trước, nên sau $d$ mét còn $I_0 \cdot (0,9)^d$.
+- Tại độ sâu $10$ m, cường độ ánh sáng bằng $0$. || $I(10) = I_0 \cdot (0,9)^{10} \approx 0,35I_0 > 0$. Mỗi lần giảm $10\%$ của phần còn lại, không phải $10\%$ của $I_0$.
++ Tại độ sâu $2$ m, cường độ ánh sáng đã giảm $19\%$ so với tại mặt nước. || $I(2) = 0,81I_0$, tức đã giảm $1 - 0,81 = 0,19 = 19\%$.
+- Tại độ sâu $6$ m, cường độ ánh sáng còn lại chưa đến một nửa cường độ tại mặt nước. || $(0,9)^6 = (0,81)^3 \approx 0,53 > 0,5$ nên cường độ còn lại vẫn hơn một nửa.
+V (I=>[ok(I(3),0.9*0.9*0.9),ok(I(10),0),ok(1-I(2),0.19),I(6)<0.5])(d=>0.9**d)
+#VD t2 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để hàm số $y = \log_2 (x - m) + \log_3 (m + 10 - x)$ xác định với mọi $x$ thuộc khoảng $(2; 5)$?
+A 8
+V cnt(m=>[...Array(299)].every((_,i)=>{const x=2+(i+1)/100;return x-m>0&&m+10-x>0}))
+E Hàm số xác định khi $m < x < m + 10$. Điều này đúng với mọi $x ∈ (2; 5)$ khi và chỉ khi $m ≤ 2$ và $m + 10 ≥ 5$, tức $-5 ≤ m ≤ 2$. Các số nguyên $m$ là $-5; -4; \ldots; 2$, có $8$ số.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = \log_2 \dfrac{1 + x}{1 - x}$ với $-1 < x < 1$. Biết $f(a) = 3$ và $f(b) = 4$. Tính $f\left(\dfrac{a + b}{1 + ab}\right)$.
+A 7
+V (f=>(g=>rd(f((g(3)+g(4))/(1+g(3)*g(4))),6))(y=>(2**y-1)/(2**y+1)))(x=>Math.log2((1+x)/(1-x)))
+E Đặt $c = \dfrac{a + b}{1 + ab}$. Ta có $\dfrac{1 + c}{1 - c} = \dfrac{1 + ab + a + b}{1 + ab - a - b} = \dfrac{(1 + a)(1 + b)}{(1 - a)(1 - b)}$. Do đó $f(c) = \log_2 \dfrac{1 + a}{1 - a} + \log_2 \dfrac{1 + b}{1 - b} = f(a) + f(b) = 3 + 4 = 7$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để giá trị lớn nhất của hàm số $y = \left|\log_2 x + m\right|$ trên đoạn $[1; 32]$ không vượt quá $4$?
+A 4
+V cnt(m=>[...Array(501)].every((_,i)=>Math.abs(i/100+m)<=4))
+E Đặt $t = \log_2 x$. Khi $x$ thay đổi trên $[1; 32]$ thì $t$ nhận mọi giá trị thuộc $[0; 5]$ (hàm số $\log_2 x$ đồng biến). Giá trị lớn nhất của $|t + m|$ trên $[0; 5]$ là số lớn hơn trong hai số $|m|$ và $|m + 5|$. Yêu cầu bài toán tương đương $|m| ≤ 4$ và $|m + 5| ≤ 4$, tức $-4 ≤ m ≤ 4$ và $-9 ≤ m ≤ -1$, hay $-4 ≤ m ≤ -1$. Vậy có $4$ số nguyên $m$.
+#VD t6 MH,GQ tt
+Q Một khay bánh vừa lấy ra khỏi lò được để nguội trong phòng. Nhiệt độ ($^\circ\text{C}$) của khay bánh sau $t$ phút được cho bởi hàm số $T(t) = 25 + 160e^{-kt}$, với $k$ là hằng số dương. Biết sau $10$ phút nhiệt độ của khay bánh là $105^\circ\text{C}$. Tính nhiệt độ (đơn vị: $^\circ\text{C}$) của khay bánh sau $30$ phút.
+A 45
+V rd(25+160*((105-25)/160)**3,6)
+E Từ $T(10) = 105$ ta có $160e^{-10k} = 80$, suy ra $e^{-10k} = \dfrac{1}{2}$. Khi đó $e^{-30k} = \left(e^{-10k}\right)^3 = \dfrac{1}{8}$, nên $T(30) = 25 + 160 \cdot \dfrac{1}{8} = 45$ ($^\circ\text{C}$).

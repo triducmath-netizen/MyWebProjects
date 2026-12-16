@@ -1,0 +1,323 @@
+@chapter Chương VIII. Các quy tắc tính xác suất
+@topic Bài 29. Công thức cộng xác suất
+@file bai-29-cong-thuc-cong-xac-suat
+@slug bai29-cong-thuc-cong-xac-suat
+@hinh bai-29
+@t1 Nhận biết hai biến cố xung khắc | Biến cố xung khắc
+@t2 Tính xác suất của biến cố hợp của hai biến cố xung khắc | Công thức cộng xác suất cho hai biến cố xung khắc
+@t3 Tính xác suất của biến cố hợp của hai biến cố bất kì | Công thức cộng xác suất
+@t4 Tìm xác suất của một biến cố từ công thức cộng | Vận dụng công thức cộng để tìm xác suất chưa biết
+@t5 Kết hợp công thức cộng với tổ hợp, biến cố đối | Công thức cộng xác suất, phương pháp tổ hợp, biến cố đối
+@t6 Bài toán thực tế về công thức cộng xác suất | Vận dụng công thức cộng xác suất vào thực tiễn
+
+## tb DCABACDB biến cố xung khắc, công thức cộng xác suất, rút thẻ, gieo xúc xắc, bài toán câu lạc bộ, dịch vụ của khu phố và hình thức thanh toán.
+#NB t1 TD
+Q Hai biến cố $A$ và $B$ được gọi là xung khắc nếu
+* $A$ và $B$ không đồng thời xảy ra
+- $A$ và $B$ luôn đồng thời xảy ra
+- $A$ và $B$ có xác suất bằng nhau
+- việc xảy ra hay không xảy ra của $A$ không ảnh hưởng tới xác suất của $B$
+N câu thuần lý thuyết
+E Theo định nghĩa, $A$ và $B$ xung khắc nếu $A$ và $B$ không đồng thời xảy ra, tức là $A \cap B = \varnothing$.
+#NB t3 TD
+Q Với hai biến cố $A$ và $B$ bất kì, công thức nào sau đây đúng?
+* $P(A \cup B) = P(A) + P(B) - P(AB)$
+- $P(A \cup B) = P(A) + P(B)$
+- $P(A \cup B) = P(A) + P(B) + P(AB)$
+- $P(A \cup B) = P(A) \cdot P(B)$
+N câu thuần lý thuyết
+E Công thức cộng xác suất: $P(A \cup B) = P(A) + P(B) - P(AB)$. Phương án @2 chỉ đúng khi $A$ và $B$ xung khắc.
+#NB t2 TD
+Q Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = 0,3$ và $P(B) = 0,45$. Giá trị của $P(A \cup B)$ bằng
+* $0,75$
+- $0,15$
+- $0,135$
+- $0,615$
+V 0.3+0.45
+N chỉ áp dụng công thức, không cần hình
+E $A$ và $B$ xung khắc nên $P(A \cup B) = P(A) + P(B) = 0,3 + 0,45 = 0,75$.
+#TH t1 TD
+Q Gieo một con xúc xắc cân đối, đồng chất. Cặp biến cố nào sau đây xung khắc?
+* “Số chấm chia hết cho $3$” và “Số chấm chia hết cho $4$”
+- “Số chấm là số chẵn” và “Số chấm là số nguyên tố”
+- “Số chấm nhỏ hơn $4$” và “Số chấm là số lẻ”
+- “Số chấm lớn hơn $2$” và “Số chấm chia hết cho $5$”
+N câu xét tập hợp kết quả, không cần hình
+V [[k=>k%3===0,k=>k%4===0],[k=>k%2===0,k=>nt(k)],[k=>k<4,k=>k%2===1],[k=>k>2,k=>k%5===0]].map(([f,g])=>!day(1,6).some(k=>f(k)&&g(k)))
+E Số chấm chia hết cho $3$: $\{3; 6\}$; chia hết cho $4$: $\{4\}$. Hai tập hợp này không có phần tử chung nên hai biến cố xung khắc. Các cặp còn lại có kết quả chung lần lượt là $2$; $1$ và $3$; $5$.
+#TH t3 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = \dfrac{1}{2}$, $P(B) = \dfrac{1}{3}$, $P(AB) = \dfrac{1}{6}$. Giá trị của $P(A \cup B)$ bằng
+* $\dfrac{2}{3}$
+- $\dfrac{5}{6}$
+- $1$
+- $\dfrac{1}{3}$
+N chỉ áp dụng công thức, không cần hình
+V [2/3,5/6,1,1/3].map(v=>ok(v,1/2+1/3-1/6))
+E $P(A \cup B) = P(A) + P(B) - P(AB) = \dfrac{1}{2} + \dfrac{1}{3} - \dfrac{1}{6} = \dfrac{2}{3}$. Phương án @2 quên trừ $P(AB)$.
+#TH t4 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,6$, $P(B) = 0,5$, $P(A \cup B) = 0,8$. Giá trị của $P(AB)$ bằng
+* $0,3$
+- $0,1$
+- $1,9$
+- $0,7$
+V rd(0.6+0.5-0.8,6)
+N chỉ áp dụng công thức, không cần hình
+E Từ $P(A \cup B) = P(A) + P(B) - P(AB)$ suy ra $P(AB) = P(A) + P(B) - P(A \cup B) = 0,6 + 0,5 - 0,8 = 0,3$.
+#NB t5 TD
+Q Cho biến cố $A$ và biến cố đối $\overline{A}$. Khẳng định nào sau đây sai?
+* $P(A) = P(\overline{A})$
+- $A$ và $\overline{A}$ là hai biến cố xung khắc
+- $P(A) + P(\overline{A}) = 1$
+- $P(A \cup \overline{A}) = 1$
+N câu thuần lý thuyết
+E $A$ và $\overline{A}$ không đồng thời xảy ra nên xung khắc, $A \cup \overline{A}$ là không gian mẫu nên $P(A \cup \overline{A}) = P(A) + P(\overline{A}) = 1$. Nói chung $P(A)$ và $P(\overline{A})$ không bằng nhau, vậy khẳng định ở phương án @1 sai.
+#TH t6 MH,GQ tt
+Q Một lớp có $40$ học sinh, trong đó có $15$ bạn tham gia câu lạc bộ Toán, $12$ bạn tham gia câu lạc bộ Văn và $5$ bạn tham gia cả hai câu lạc bộ. Chọn ngẫu nhiên một học sinh của lớp. Xác suất để chọn được học sinh tham gia ít nhất một trong hai câu lạc bộ đó bằng
+* $\dfrac{11}{20}$
+- $\dfrac{27}{40}$
+- $\dfrac{4}{5}$
+- $\dfrac{9}{20}$
+V [11/20,27/40,4/5,9/20].map(v=>ok(v,(15+12-5)/40))
+E Gọi $A$, $B$ là biến cố học sinh được chọn tham gia câu lạc bộ Toán, câu lạc bộ Văn. $P(A \cup B) = \dfrac{15}{40} + \dfrac{12}{40} - \dfrac{5}{40} = \dfrac{22}{40} = \dfrac{11}{20}$. Phương án @2 quên trừ số bạn tham gia cả hai câu lạc bộ.
+#TH t2 TD,GQ
+Q Một hộp đựng $20$ tấm thẻ cùng loại được đánh số từ $1$ đến $20$. Rút ngẫu nhiên một tấm thẻ. Xét hai biến cố $A$: “Số ghi trên thẻ chia hết cho $4$” và $B$: “Số ghi trên thẻ chia hết cho $7$”. Xét tính đúng sai của các khẳng định sau:
++ $A$ và $B$ là hai biến cố xung khắc. || $A = \{4; 8; 12; 16; 20\}$, $B = \{7; 14\}$ không có phần tử chung.
++ $P(A) = \dfrac{1}{4}$. || $P(A) = \dfrac{5}{20} = \dfrac{1}{4}$.
++ $P(A \cup B) = \dfrac{7}{20}$. || $P(A \cup B) = P(A) + P(B) = \dfrac{5}{20} + \dfrac{2}{20} = \dfrac{7}{20}$.
+- Xác suất để số ghi trên thẻ không chia hết cho $4$ và không chia hết cho $7$ bằng $\dfrac{7}{10}$. || Đó là biến cố đối của $A \cup B$ nên xác suất bằng $1 - \dfrac{7}{20} = \dfrac{13}{20}$.
+V (X=>[!X.some(k=>k%28===0),ok(xs(X,k=>k%4===0),1/4),ok(xs(X,k=>k%4===0||k%7===0),7/20),ok(xs(X,k=>k%4>0&&k%7>0),0.7)])(day(1,20))
+#TH t6 MH,GQ tt
+Q Một khu phố có $60$ hộ gia đình, trong đó có $36$ hộ dùng Internet của nhà mạng X, $25$ hộ dùng truyền hình của nhà mạng X và $16$ hộ dùng cả hai dịch vụ đó. Chọn ngẫu nhiên một hộ trong khu phố. Xét hai biến cố $A$: “Hộ được chọn dùng Internet của nhà mạng X” và $B$: “Hộ được chọn dùng truyền hình của nhà mạng X”. Xét tính đúng sai của các khẳng định sau:
++ $P(A) = \dfrac{3}{5}$. || $P(A) = \dfrac{36}{60} = \dfrac{3}{5}$.
+- $A$ và $B$ là hai biến cố xung khắc. || Có $16$ hộ dùng cả hai dịch vụ nên $A$ và $B$ có thể đồng thời xảy ra.
++ Xác suất để hộ được chọn dùng ít nhất một trong hai dịch vụ bằng $\dfrac{3}{4}$. || $P(A \cup B) = \dfrac{36 + 25 - 16}{60} = \dfrac{45}{60} = \dfrac{3}{4}$.
+- Xác suất để hộ được chọn không dùng dịch vụ nào trong hai dịch vụ đó bằng $\dfrac{1}{5}$. || Xác suất bằng $1 - P(A \cup B) = \dfrac{1}{4}$.
+V [ok(36/60,3/5),16===0,ok((36+25-16)/60,3/4),ok(1-45/60,1/5)]
+#TH t2 TD
+Q Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Tính xác suất để tổng số chấm xuất hiện bằng $4$ hoặc bằng $7$.
+A 0,25
+V xs(xx(),([a,b])=>a+b===4||a+b===7)
+E Tổng bằng $4$ có $3$ kết quả, tổng bằng $7$ có $6$ kết quả. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\dfrac{3}{36} + \dfrac{6}{36} = \dfrac{9}{36} = 0,25$.
+#TH t3 TD
+Q Một hộp đựng $20$ tấm thẻ cùng loại được đánh số từ $1$ đến $20$. Rút ngẫu nhiên một tấm thẻ. Tính xác suất để số ghi trên thẻ là số chẵn hoặc chia hết cho $5$.
+A 0,6
+V xs(day(1,20),k=>k%2===0||k%5===0)
+E Gọi $A$, $B$ là biến cố số ghi trên thẻ chẵn, chia hết cho $5$. $P(A) = \dfrac{10}{20}$, $P(B) = \dfrac{4}{20}$, $P(AB) = \dfrac{2}{20}$ (các số $10$, $20$). Vậy $P(A \cup B) = \dfrac{10 + 4 - 2}{20} = 0,6$.
+#TH t5 TD
+Q Một hộp đựng $3$ quả cầu màu xanh và $3$ quả cầu màu đỏ, có cùng kích thước và khối lượng. Chọn ngẫu nhiên đồng thời hai quả cầu trong hộp. Tính xác suất để chọn được hai quả cầu cùng màu.
+A 0,4
+V xs(cap(day(1,6)),([a,b])=>(a<=3)===(b<=3))
+E Gọi $A$: “Hai quả cầu đều màu xanh”, $B$: “Hai quả cầu đều màu đỏ”. $A$ và $B$ xung khắc, $P(A) = P(B) = \dfrac{C_3^2}{C_6^2} = \dfrac{3}{15}$. Vậy $P(A \cup B) = \dfrac{3}{15} + \dfrac{3}{15} = 0,4$.
+#VD t6 MH,GQ tt
+Q Khảo sát người dân của một thị trấn về hình thức thanh toán khi mua sắm cho thấy $65\%$ người dùng thẻ ngân hàng, $48\%$ người dùng ví điện tử và $30\%$ người dùng cả hai hình thức. Chọn ngẫu nhiên một người dân của thị trấn. Xác suất để người đó không dùng hình thức nào trong hai hình thức đó bằng bao nhiêu phần trăm?
+A 17
+V 100-(65+48-30)
+E Gọi $A$, $B$ là biến cố người được chọn dùng thẻ ngân hàng, dùng ví điện tử. $P(A \cup B) = 0,65 + 0,48 - 0,3 = 0,83$. Biến cố người đó không dùng hình thức nào là biến cố đối của $A \cup B$ nên có xác suất $1 - 0,83 = 0,17 = 17\%$.
+
+## kha ADBCCBAD công thức cộng xác suất kết hợp tổ hợp và biến cố đối, xúc xắc không cân đối, tìm xác suất chưa biết, bài toán nhóm máu, cửa hàng bánh và sở thích giải trí.
+#NB t2 TD
+Q Nếu $A$ và $B$ là hai biến cố xung khắc thì
+* $P(A \cup B) = P(A) + P(B)$
+- $P(A \cup B) = 0$
+- $P(A \cup B) = 1$
+- $P(AB) = P(A) + P(B)$
+N câu thuần lý thuyết
+E Với hai biến cố xung khắc, $P(AB) = 0$ nên $P(A \cup B) = P(A) + P(B)$.
+#TH t4 TD
+Q Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = \dfrac{1}{4}$ và $P(A \cup B) = \dfrac{2}{3}$. Giá trị của $P(B)$ bằng
+* $\dfrac{5}{12}$
+- $\dfrac{11}{12}$
+- $\dfrac{1}{6}$
+- $\dfrac{1}{3}$
+N chỉ áp dụng công thức, không cần hình
+V [5/12,11/12,1/6,1/3].map(v=>ok(v,2/3-1/4))
+E $A$ và $B$ xung khắc nên $P(A \cup B) = P(A) + P(B)$, suy ra $P(B) = \dfrac{2}{3} - \dfrac{1}{4} = \dfrac{5}{12}$.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên đồng thời ba học sinh từ một nhóm có $5$ nam và $4$ nữ. Xác suất để ba học sinh được chọn có cùng giới tính bằng
+* $\dfrac{1}{6}$
+- $\dfrac{5}{42}$
+- $\dfrac{5}{6}$
+- $\dfrac{1}{21}$
+V [1/6,5/42,5/6,1/21].map(v=>ok(v,(ck(5,3)+ck(4,3))/ck(9,3)))
+E Số cách chọn là $C_9^3 = 84$. Gọi $A$: “Cả ba đều là nam”, $B$: “Cả ba đều là nữ”. $A$ và $B$ xung khắc, $P(A) = \dfrac{C_5^3}{84} = \dfrac{10}{84}$, $P(B) = \dfrac{C_4^3}{84} = \dfrac{4}{84}$. Vậy $P(A \cup B) = \dfrac{14}{84} = \dfrac{1}{6}$. Phương án @2 chỉ tính trường hợp cả ba là nam.
+#VD t3 TD,GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất để số được chọn chia hết cho $3$ hoặc chia hết cho $5$ bằng
+* $\dfrac{7}{15}$
+- $\dfrac{8}{15}$
+- $\dfrac{1}{15}$
+- $\dfrac{2}{5}$
+V [7/15,8/15,1/15,2/5].map(v=>ok(v,xs(day(10,99),k=>k%3===0||k%5===0)))
+E Có $90$ số có hai chữ số. Có $30$ số chia hết cho $3$, $18$ số chia hết cho $5$ và $6$ số chia hết cho cả $3$ và $5$ (chia hết cho $15$). Xác suất cần tìm bằng $\dfrac{30 + 18 - 6}{90} = \dfrac{42}{90} = \dfrac{7}{15}$. Phương án @2 quên trừ các số chia hết cho $15$.
+#TH t1 TD
+Q Chọn ngẫu nhiên đồng thời hai học sinh từ một nhóm có $4$ nam và $3$ nữ. Xét biến cố $A$: “Cả hai học sinh được chọn đều là nam”. Biến cố nào sau đây xung khắc với $A$?
+* “Có đúng một học sinh nữ”
+- “Có ít nhất một học sinh nam”
+- “Hai học sinh được chọn cùng giới tính”
+- “Có không quá một học sinh nữ”
+N câu xét tập hợp kết quả, không cần hình
+V [k=>k===1,k=>2-k>=1,k=>k!==1,k=>k<=1].map(f=>!f(0))
+E $A$ xảy ra khi không có học sinh nữ nào được chọn. Biến cố “Có đúng một học sinh nữ” không thể đồng thời xảy ra với $A$. Ba biến cố còn lại đều xảy ra khi $A$ xảy ra.
+#VD t4 TD,GQ
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,5$, $P(B) = 0,4$ và $P(\overline{A}\,\overline{B}) = 0,3$. Giá trị của $P(AB)$ bằng
+* $0,2$
+- $0,6$
+- $0,1$
+- $0,7$
+V rd(0.5+0.4-(1-0.3),6)
+N chỉ áp dụng công thức, không cần hình
+E $\overline{A}\,\overline{B}$ là biến cố đối của $A \cup B$ nên $P(A \cup B) = 1 - 0,3 = 0,7$. Do đó $P(AB) = P(A) + P(B) - P(A \cup B) = 0,5 + 0,4 - 0,7 = 0,2$. Phương án @2 nhầm $P(A \cup B)$ với $0,3$.
+#TH t3 TD
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 0,7$ và $P(B) = 0,6$. Khẳng định nào sau đây đúng?
+* $A$ và $B$ không xung khắc
+- $A$ và $B$ xung khắc
+- $A$ và $B$ là hai biến cố đối nhau
+- $P(A \cup B) = 1,3$
+N câu thuần lý thuyết
+V [0.7+0.6>1,0.7+0.6<=1,ok(0.7+0.6,1),1.3<=1]
+E Nếu $A$ và $B$ xung khắc thì $P(A \cup B) = 0,7 + 0,6 = 1,3 > 1$, vô lí. Vậy $A$ và $B$ không xung khắc.
+#VD t6 MH,GQ tt
+Q Ở một vùng, tỉ lệ dân cư có nhóm máu O, A, B, AB tương ứng là $42\%$, $21\%$, $31\%$ và $6\%$. Biết rằng người có nhóm máu A chỉ nhận được hồng cầu từ người có nhóm máu A hoặc O. Chọn ngẫu nhiên một người dân trong vùng. Xác suất để hồng cầu của người này không truyền được cho người có nhóm máu A bằng
+* $0,37$
+- $0,63$
+- $0,79$
+- $0,58$
+V rd(1-(0.42+0.21),6)
+E Hồng cầu của người được chọn không truyền được cho người có nhóm máu A khi người đó có nhóm máu B hoặc nhóm máu AB. Hai biến cố này xung khắc nên xác suất cần tìm bằng $0,31 + 0,06 = 0,37$. Phương án @2 là xác suất truyền được.
+#VD t5 TD,GQ
+Q Một hộp đựng $9$ tấm thẻ cùng loại được đánh số từ $1$ đến $9$. Rút ngẫu nhiên đồng thời hai tấm thẻ. Xét hai biến cố $A$: “Cả hai thẻ đều ghi số chẵn” và $B$: “Cả hai thẻ đều ghi số lẻ”. Xét tính đúng sai của các khẳng định sau:
++ $P(A) = \dfrac{1}{6}$. || $P(A) = \dfrac{C_4^2}{C_9^2} = \dfrac{6}{36} = \dfrac{1}{6}$.
++ $A$ và $B$ là hai biến cố xung khắc. || Hai thẻ không thể vừa cùng chẵn vừa cùng lẻ.
++ Xác suất để tổng hai số ghi trên hai thẻ là số chẵn bằng $\dfrac{4}{9}$. || Đó là $P(A \cup B) = P(A) + P(B) = \dfrac{6}{36} + \dfrac{10}{36} = \dfrac{4}{9}$.
+- Xác suất để tích hai số ghi trên hai thẻ là số chẵn bằng $\dfrac{5}{9}$. || Tích chẵn là biến cố đối của $B$ nên xác suất bằng $1 - \dfrac{10}{36} = \dfrac{13}{18}$.
+V (X=>[ok(xs(X,([a,b])=>a%2===0&&b%2===0),1/6),true,ok(xs(X,([a,b])=>(a+b)%2===0),4/9),ok(xs(X,([a,b])=>a*b%2===0),5/9)])(cap(day(1,9)))
+#VD t6 MH,GQ tt
+Q Trong một buổi sáng, một cửa hàng có $200$ lượt khách, trong đó có $120$ khách mua bánh, $90$ khách mua sữa và $40$ khách không mua loại nào trong hai loại đó. Chọn ngẫu nhiên một khách trong số đó. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để khách được chọn mua ít nhất một trong hai loại bánh, sữa bằng $0,8$. || Xác suất bằng $1 - \dfrac{40}{200} = 0,8$.
++ Xác suất để khách được chọn mua cả bánh và sữa bằng $0,25$. || $P(AB) = \dfrac{120}{200} + \dfrac{90}{200} - 0,8 = 0,6 + 0,45 - 0,8 = 0,25$.
+- Xác suất để khách được chọn chỉ mua bánh mà không mua sữa bằng $0,6$. || Xác suất bằng $P(A) - P(AB) = 0,6 - 0,25 = 0,35$.
++ Xác suất để khách được chọn mua đúng một trong hai loại bằng $0,55$. || Xác suất bằng $P(A \cup B) - P(AB) = 0,8 - 0,25 = 0,55$.
+V (b=>[ok(160/200,0.8),ok(b/200,0.25),ok((120-b)/200,0.6),ok((160-b)/200,0.55)])(120+90-160)
+#VD t5 TD,GQ
+Q Một hộp đựng $10$ viên bi màu đỏ và $6$ viên bi màu xanh, có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời hai viên bi. Tính xác suất để hai viên bi lấy ra có cùng màu.
+A 0,5
+V (ck(10,2)+ck(6,2))/ck(16,2)
+E Số cách lấy hai viên bi là $C_{16}^2 = 120$. Biến cố hai viên cùng màu đỏ và biến cố hai viên cùng màu xanh xung khắc, có xác suất lần lượt là $\dfrac{C_{10}^2}{120} = \dfrac{45}{120}$ và $\dfrac{C_6^2}{120} = \dfrac{15}{120}$. Vậy xác suất cần tìm bằng $\dfrac{45 + 15}{120} = 0,5$.
+#TH t2 TD
+Q Một con xúc xắc không cân đối có xác suất xuất hiện mặt $6$ chấm bằng $0,3$, xác suất xuất hiện mỗi mặt còn lại bằng nhau. Gieo con xúc xắc đó một lần. Tính xác suất để xuất hiện mặt có số chấm lẻ hoặc mặt $6$ chấm.
+A 0,72
+V rd(3*(1-0.3)/5+0.3,6)
+E Xác suất xuất hiện mỗi mặt từ $1$ đến $5$ chấm bằng $\dfrac{1 - 0,3}{5} = 0,14$. Xác suất xuất hiện mặt có số chấm lẻ ($1$, $3$ hoặc $5$) bằng $3 \cdot 0,14 = 0,42$. Hai biến cố đã cho xung khắc nên xác suất cần tìm bằng $0,42 + 0,3 = 0,72$.
+#VD t3 TD,GQ
+Q Chọn ngẫu nhiên một số nguyên dương không vượt quá $200$. Tính xác suất để số được chọn chia hết cho $4$ hoặc chia hết cho $10$.
+A 0,3
+V xs(day(1,200),k=>k%4===0||k%10===0)
+E Có $50$ số chia hết cho $4$, $20$ số chia hết cho $10$, $10$ số chia hết cho cả $4$ và $10$ (chia hết cho $20$). Xác suất cần tìm bằng $\dfrac{50 + 20 - 10}{200} = \dfrac{60}{200} = 0,3$.
+#VD t6 MH,GQ tt
+Q Khảo sát học sinh của một trường cho thấy có $88\%$ học sinh thích xem phim hoặc nghe nhạc, $64\%$ học sinh thích xem phim, tỉ lệ học sinh thích nghe nhạc gấp đôi tỉ lệ học sinh thích cả hai hoạt động. Chọn ngẫu nhiên một học sinh của trường. Xác suất để học sinh đó thích cả xem phim và nghe nhạc bằng bao nhiêu phần trăm?
+A 24
+V 88-64
+E Gọi $A$, $B$ là biến cố học sinh được chọn thích xem phim, thích nghe nhạc, $P(AB) = x$ thì $P(B) = 2x$. Theo công thức cộng xác suất: $0,88 = 0,64 + 2x - x$, suy ra $x = 0,24$. Vậy xác suất cần tìm bằng $24\%$.
+
+## gioi CABDBDAC tìm cặp biến cố xung khắc, công thức cộng kết hợp hoán vị, tổ hợp và biến cố đối, xác suất lớn nhất và nhỏ nhất, bài toán giải chạy, khảo sát sức khoẻ và phiếu trúng thưởng.
+#TH t1 TD
+Q Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xét các biến cố $A$: “Tổng số chấm không nhỏ hơn $9$”, $B$: “Có ít nhất một con xuất hiện mặt $1$ chấm”, $C$: “Hai con xuất hiện số chấm bằng nhau”. Trong các cặp biến cố $A$ và $B$; $B$ và $C$; $A$ và $C$, những cặp biến cố xung khắc là
+* chỉ cặp $A$ và $B$
+- chỉ cặp $B$ và $C$
+- chỉ cặp $A$ và $C$
+- cặp $A$ và $B$, cặp $A$ và $C$
+N câu xét tập hợp kết quả, không cần hình
+V (X=>{const A=([a,b])=>a+b>=9,B=([a,b])=>a===1||b===1,C=([a,b])=>a===b,k=(f,g)=>!X.some(x=>f(x)&&g(x)),t=[k(A,B),k(B,C),k(A,C)];return [[true,false,false],[false,true,false],[false,false,true],[true,false,true]].map(u=>eq(u,t))})(xx())
+E Nếu có một con xuất hiện mặt $1$ chấm thì tổng không vượt quá $1 + 6 = 7$ nên $A$ và $B$ xung khắc. $B$ và $C$ cùng xảy ra với kết quả $(1; 1)$; $A$ và $C$ cùng xảy ra với kết quả $(5; 5)$ hoặc $(6; 6)$. Vậy chỉ có cặp $A$ và $B$ xung khắc.
+#VD t5 TD,GQ
+Q Một hộp đựng $10$ tấm thẻ cùng loại được đánh số từ $1$ đến $10$. Rút ngẫu nhiên đồng thời ba tấm thẻ. Xác suất để tổng ba số ghi trên ba thẻ là số chẵn bằng
+* $\dfrac{1}{2}$
+- $\dfrac{5}{12}$
+- $\dfrac{1}{12}$
+- $\dfrac{7}{12}$
+V [1/2,5/12,1/12,7/12].map(v=>ok(v,(ck(5,3)+5*ck(5,2))/ck(10,3)))
+E Tổng ba số chẵn khi cả ba số đều chẵn (biến cố $A$) hoặc có một số chẵn và hai số lẻ (biến cố $B$). $A$ và $B$ xung khắc. $n(\Omega) = C_{10}^3 = 120$, $n(A) = C_5^3 = 10$, $n(B) = 5 \cdot C_5^2 = 50$. Vậy xác suất cần tìm bằng $\dfrac{10 + 50}{120} = \dfrac{1}{2}$. Phương án @2 thiếu trường hợp cả ba số đều chẵn.
+#VD t4 TD,GQ
+Q Cho hai biến cố $A$ và $B$ với $P(A) = 2P(B)$, $P(AB) = 0,1$ và $P(A \cup B) = 0,8$. Giá trị của $P(A)$ bằng
+* $0,6$
+- $0,3$
+- $0,7$
+- $0,5$
+V rd(2*(0.8+0.1)/3,6)
+N chỉ áp dụng công thức, không cần hình
+E Đặt $P(B) = x$ thì $P(A) = 2x$. Ta có $0,8 = 2x + x - 0,1$, suy ra $3x = 0,9$, $x = 0,3$. Vậy $P(A) = 0,6$. Phương án @2 là giá trị của $P(B)$.
+#VD t3 TD,GQ
+Q Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xác suất để tổng số chấm chia hết cho $3$ hoặc có ít nhất một con xuất hiện mặt $6$ chấm bằng
+* $\dfrac{5}{9}$
+- $\dfrac{23}{36}$
+- $\dfrac{1}{2}$
+- $\dfrac{4}{9}$
+V [5/9,23/36,1/2,4/9].map(v=>ok(v,xs(xx(),([a,b])=>(a+b)%3===0||a===6||b===6)))
+E Gọi $A$: “Tổng số chấm chia hết cho $3$”, $n(A) = 2 + 5 + 4 + 1 = 12$ (tổng bằng $3$, $6$, $9$, $12$). $B$: “Có ít nhất một con xuất hiện mặt $6$ chấm”, $n(B) = 11$. $AB = \{(3; 6); (6; 3); (6; 6)\}$. Vậy $P(A \cup B) = \dfrac{12 + 11 - 3}{36} = \dfrac{20}{36} = \dfrac{5}{9}$. Phương án @2 quên trừ $P(AB)$.
+#VD t5 TD,GQ
+Q Xếp ngẫu nhiên năm bạn An, Bình, Chi, Dũng, Hà thành một hàng ngang. Xác suất để An đứng ở vị trí đầu tiên bên trái hoặc Bình đứng ở vị trí cuối cùng bên phải bằng
+* $\dfrac{7}{20}$
+- $\dfrac{2}{5}$
+- $\dfrac{1}{20}$
+- $\dfrac{3}{10}$
+V [7/20,2/5,1/20,3/10].map(v=>ok(v,(24+24-6)/120))
+E Có $5! = 120$ cách xếp. Gọi $A$: “An đứng đầu tiên”, $B$: “Bình đứng cuối cùng”. $n(A) = n(B) = 4! = 24$, $n(AB) = 3! = 6$. Vậy $P(A \cup B) = \dfrac{24 + 24 - 6}{120} = \dfrac{42}{120} = \dfrac{7}{20}$. Phương án @2 quên trừ trường hợp cả hai cùng xảy ra.
+#VD t3 TD,GQ
+Q Cho hai biến cố $A$ và $B$ với $P(\overline{A}) = 0,4$, $P(\overline{B}) = 0,5$ và $P(AB) = 0,35$. Giá trị của $P(\overline{A}\,\overline{B})$ bằng
+* $0,25$
+- $0,75$
+- $0,2$
+- $0,65$
+V rd(1-(0.6+0.5-0.35),6)
+N chỉ áp dụng công thức, không cần hình
+E $P(A) = 0,6$, $P(B) = 0,5$ nên $P(A \cup B) = 0,6 + 0,5 - 0,35 = 0,75$. $\overline{A}\,\overline{B}$ là biến cố đối của $A \cup B$ nên $P(\overline{A}\,\overline{B}) = 1 - 0,75 = 0,25$.
+#TH t2 TD
+Q Cho hai biến cố xung khắc $A$ và $B$ với $P(A) = \dfrac{1}{3}$ và $P(B) = \dfrac{1}{4}$. Xác suất để cả $A$ và $B$ đều không xảy ra bằng
+* $\dfrac{5}{12}$
+- $\dfrac{7}{12}$
+- $\dfrac{1}{2}$
+- $1$
+N chỉ áp dụng công thức, không cần hình
+V [5/12,7/12,1/2,1].map(v=>ok(v,1-(1/3+1/4)))
+E $A$ và $B$ xung khắc nên $P(A \cup B) = \dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12}$. Xác suất để cả hai biến cố đều không xảy ra bằng $1 - \dfrac{7}{12} = \dfrac{5}{12}$. Phương án @4 nhầm xung khắc với không thể cùng không xảy ra.
+#VD t6 MH,GQ tt
+Q Một giải chạy có $80$ người tham gia, gồm $45$ nam và $35$ nữ; có $30$ người dưới $18$ tuổi; có $20$ người tham gia là nữ từ $18$ tuổi trở lên. Chọn ngẫu nhiên một người tham gia giải chạy. Xác suất để người được chọn là nam hoặc dưới $18$ tuổi bằng
+* $\dfrac{3}{4}$
+- $\dfrac{15}{16}$
+- $\dfrac{1}{4}$
+- $\dfrac{9}{16}$
+V [3/4,15/16,1/4,9/16].map(v=>ok(v,(45+30-(30-(35-20)))/80))
+E Số nữ dưới $18$ tuổi là $35 - 20 = 15$ nên số nam dưới $18$ tuổi là $30 - 15 = 15$. Gọi $A$: “Người được chọn là nam”, $B$: “Người được chọn dưới $18$ tuổi”. $P(A \cup B) = \dfrac{45 + 30 - 15}{80} = \dfrac{60}{80} = \dfrac{3}{4}$. Phương án @2 quên trừ số nam dưới $18$ tuổi.
+#VD t5 TD,GQ
+Q Một hộp đựng $6$ viên bi màu xanh, $5$ viên bi màu đỏ và $4$ viên bi màu vàng, có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời hai viên bi. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để hai viên bi lấy ra cùng màu bằng $\dfrac{31}{105}$. || $\dfrac{C_6^2 + C_5^2 + C_4^2}{C_{15}^2} = \dfrac{15 + 10 + 6}{105} = \dfrac{31}{105}$.
++ Xác suất để hai viên bi lấy ra khác màu bằng $\dfrac{74}{105}$. || Biến cố đối của “cùng màu”: $1 - \dfrac{31}{105} = \dfrac{74}{105}$.
+- Xác suất để có ít nhất một viên bi màu xanh bằng $\dfrac{3}{5}$. || Xác suất bằng $1 - \dfrac{C_9^2}{C_{15}^2} = 1 - \dfrac{36}{105} = \dfrac{23}{35}$.
++ Xác suất để hai viên bi cùng màu hoặc có ít nhất một viên bi màu xanh bằng $\dfrac{17}{21}$. || Hai biến cố cùng xảy ra khi cả hai viên đều màu xanh. Xác suất bằng $\dfrac{31}{105} + \dfrac{69}{105} - \dfrac{15}{105} = \dfrac{85}{105} = \dfrac{17}{21}$.
+V ((c,X)=>[ok(xs(X,([a,b])=>c(a)===c(b)),31/105),ok(xs(X,([a,b])=>c(a)!==c(b)),74/105),ok(xs(X,([a,b])=>!c(a)||!c(b)),3/5),ok(xs(X,([a,b])=>c(a)===c(b)||!c(a)||!c(b)),17/21)])(k=>k<=6?0:k<=11?1:2,cap(day(1,15)))
+#VD t6 MH,GQ tt
+Q Thống kê sức khoẻ của những người trên $50$ tuổi ở một khu vực cho thấy $12\%$ mắc bệnh tiểu đường, $20\%$ mắc bệnh huyết áp và $75\%$ không mắc bệnh nào trong hai bệnh đó. Chọn ngẫu nhiên một người trên $50$ tuổi ở khu vực này. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để người đó mắc ít nhất một trong hai bệnh bằng $0,25$. || Xác suất bằng $1 - 0,75 = 0,25$.
++ Xác suất để người đó mắc cả hai bệnh bằng $0,07$. || Xác suất bằng $0,12 + 0,2 - 0,25 = 0,07$.
+- Xác suất để người đó chỉ mắc bệnh tiểu đường, không mắc bệnh huyết áp bằng $0,12$. || Xác suất bằng $0,12 - 0,07 = 0,05$.
+- Nếu khu vực có $2000$ người trên $50$ tuổi thì có $500$ người mắc đúng một trong hai bệnh. || Tỉ lệ mắc đúng một bệnh là $0,25 - 0,07 = 0,18$ nên có $0,18 \cdot 2000 = 360$ người.
+V (b=>[ok(1-0.75,0.25),ok(b,0.07),ok(0.12-b,0.12),ok((0.25-b)*2000,500)])(0.12+0.2-0.25)
+#VD t3 TD,GQ
+Q Chọn ngẫu nhiên một số nguyên dương không vượt quá $240$. Tính xác suất để số được chọn không chia hết cho $5$ và cũng không chia hết cho $8$.
+A 0,7
+V xs(day(1,240),k=>k%5>0&&k%8>0)
+E Gọi $A$, $B$ là biến cố số được chọn chia hết cho $5$, chia hết cho $8$. $n(A) = 48$, $n(B) = 30$, $n(AB) = 6$ (chia hết cho $40$). $P(A \cup B) = \dfrac{48 + 30 - 6}{240} = \dfrac{72}{240} = 0,3$. Xác suất cần tìm bằng $1 - 0,3 = 0,7$.
+#VDC t4 TD,GQ
+Q Cho hai biến cố $A$ và $B$ thay đổi nhưng luôn có $P(A) = 0,7$ và $P(B) = 0,6$. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất có thể có của $P(AB)$. Tính $M + m$.
+A 0,9
+V rd(Math.min(0.7,0.6)+(0.7+0.6-1),6)
+E $AB$ là tập con của $B$ nên $P(AB) ≤ P(B) = 0,6$, dấu bằng xảy ra khi $B$ là tập con của $A$. Mặt khác $P(AB) = P(A) + P(B) - P(A \cup B) = 1,3 - P(A \cup B) ≥ 1,3 - 1 = 0,3$, dấu bằng xảy ra khi $A \cup B$ là biến cố chắc chắn. Vậy $M = 0,6$, $m = 0,3$ và $M + m = 0,9$.
+#VD t5 TD,GQ
+Q Từ các chữ số $1; 2; 3; 4; 5$ lập các số tự nhiên có ba chữ số đôi một khác nhau. Chọn ngẫu nhiên một số trong các số lập được. Tính xác suất để số được chọn là số chẵn hoặc chia hết cho $5$.
+A 0,6
+V xs(day(111,555).filter(n=>{const s=String(n).split('').map(Number);return s.every(c=>c>=1&&c<=5)&&s[0]!==s[1]&&s[1]!==s[2]&&s[0]!==s[2]}),n=>n%2===0||n%5===0)
+E Có $A_5^3 = 60$ số. Số chẵn có chữ số tận cùng là $2$ hoặc $4$: $2 \cdot A_4^2 = 24$ số. Số chia hết cho $5$ có chữ số tận cùng là $5$: $A_4^2 = 12$ số. Hai biến cố này xung khắc nên xác suất cần tìm bằng $\dfrac{24}{60} + \dfrac{12}{60} = 0,6$.
+#VD t6 MH,GQ tt
+Q Một chương trình bốc thăm có $100$ phiếu được đánh số từ $1$ đến $100$. Khách hàng nhận được quà nếu phiếu bốc được ghi số chia hết cho $4$ hoặc ghi số chính phương. Một khách hàng bốc ngẫu nhiên một phiếu. Tính xác suất để khách hàng đó nhận được quà.
+A 0,3
+V xs(day(1,100),k=>k%4===0||Math.sqrt(k)%1===0)
+E Có $25$ số chia hết cho $4$ và $10$ số chính phương từ $1$ đến $100$. Các số chính phương chia hết cho $4$ là $4; 16; 36; 64; 100$, có $5$ số. Xác suất cần tìm bằng $\dfrac{25 + 10 - 5}{100} = 0,3$.
