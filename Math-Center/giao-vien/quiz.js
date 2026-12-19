@@ -4,7 +4,7 @@ import {
   rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
 } from '../portal/quiz-common.js?v=20261221a';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261221a';
-import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261224c';
+import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261225a';
 
 let ctx; // { state, classSelect, rerender }
 let opts = {}; // { bank: true, back } khi mở từ Ngân hàng đề
@@ -119,7 +119,7 @@ async function togglePublish(z, nq) {
   if (!z.published) {
     if (!nq) { toast('Đề chưa có câu hỏi nào.', 'error'); return; }
     if (!await askConfirm(`Giao bài "${z.title}" cho học sinh? Học sinh sẽ thấy và làm được ngay.`)) return;
-  } else if (!await askConfirm(`Thu hồi bài "${z.title}"? Học sinh chưa bắt đầu sẽ không thấy bài nữa. Bài đã làm vẫn được giữ.`)) return;
+  } else if (!await askConfirm(`Thu hồi bài "${z.title}"? Bài không còn ở mục "Bài giáo viên giao" của học sinh. Bài đã làm và điểm vẫn được giữ.`)) return;
   const { error } = await sb.from('quizzes').update({ published: !z.published }).eq('id', z.id);
   if (error) { toast(errMsg(error), 'error'); return; }
   toast(z.published ? 'Đã thu hồi.' : 'Đã giao bài cho học sinh.');

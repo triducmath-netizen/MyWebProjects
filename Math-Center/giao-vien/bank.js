@@ -4,7 +4,7 @@
 // Quyền được kiểm tra trên máy chủ (RLS); giao diện chỉ ẩn nút cho gọn.
 import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
 import { fmtDeadline } from '../portal/quiz-common.js?v=20261221a';
-import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261224c';
+import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261225a';
 
 export const LEVELS = [['tb', 'Mức độ 1'], ['kha', 'Mức độ 2'], ['gioi', 'Mức độ 3']];
 export const levelName = (lv) => LEVELS.find((l) => l[0] === lv)?.[1] ?? lv;
@@ -115,26 +115,33 @@ async function renderList(view) {
 // out.quiz / out.lesson: tên lớp đã giao (chưa thu hồi). out.open*: lớp đang còn hiệu lực
 // (chưa quá hạn hoặc không đặt hạn) — khóa → hạn nộp; các lớp này không giao lại được.
 async function loadAssigned(classes) {
-  const out = { quiz: new Map(), lesson: new Map(), openQuiz: new Map(), openLesson: new Map() };
+  // out.rows*: các lượt giao chưa thu hồi { id, class_id, due_at } — dùng cho nút "Thu hồi".
+  const out = { quiz: new Map(), lesson: new Map(), openQuiz: new Map(), openLesson: new Map(), rowsQuiz: new Map(), rowsLesson: new Map() };
   if (!classes.length) return out;
   const ids = classes.map((c) => c.id);
   const name = new Map(classes.map((c) => [c.id, c.name]));
   const add = (map, k, cls) => { if (!map.has(k)) map.set(k, new Set()); map.get(k).add(name.get(cls)); };
+  const addRow = (map, k, r) => { if (!map.has(k)) map.set(k, []); map.get(k).push(r); };
   const addOpen = (map, k, r) => {
     if (r.due_at && new Date(r.due_at) <= new Date()) return;
     if (!map.has(k)) map.set(k, new Map());
     map.get(k).set(r.class_id, r.due_at);
   };
   const [{ data: qz, error: e1 }, { data: hw, error: e2 }] = await Promise.all([
-    sb.from('quizzes').select('source_quiz_id, class_id, due_at').in('class_id', ids).is('homework_id', null)
+    sb.from('quizzes').select('id, source_quiz_id, class_id, due_at').in('class_id', ids).is('homework_id', null)
       .eq('published', true).not('source_quiz_id', 'is', null),
-    sb.from('homework').select('grade, lesson, class_id, due_at').in('class_id', ids).eq('published', true),
+    sb.from('homework').select('id, grade, lesson, class_id, due_at').in('class_id', ids).eq('published', true),
   ]);
-  for (const r of qz || []) { add(out.quiz, r.source_quiz_id, r.class_id); addOpen(out.openQuiz, r.source_quiz_id, r); }
+  for (const r of qz || []) {
+    add(out.quiz, r.source_quiz_id, r.class_id);
+    addOpen(out.openQuiz, r.source_quiz_id, r);
+    addRow(out.rowsQuiz, r.source_quiz_id, r);
+  }
   for (const r of hw || []) {
     const k = `${r.grade}|${r.lesson}`;
     add(out.lesson, k, r.class_id);
     addOpen(out.openLesson, k, r);
+    addRow(out.rowsLesson, k, r);
   }
   out.error = e1 || e2 || null;
   return out;
@@ -166,14 +173,14 @@ function groupBlock(g, forceOpen, assigned) {
   const singles = [...g.practice, ...g.review].sort((a, b) => vnSort(a.topic, b.topic) || byLevel(a, b));
   if (singles.length) {
     if (g.lessons.size) det.append(el('h4', { class: 'bank-sub', text: 'Luyện tập chuyên đề' }));
-    det.append(...singles.map((z) => quizRow(z, assigned.quiz.get(z.id), assigned.openQuiz.get(z.id))));
+    det.append(...singles.map((z) => quizRow(z, assigned.quiz.get(z.id), assigned.openQuiz.get(z.id), assigned.rowsQuiz.get(z.id))));
   }
   if (g.lessons.size) {
     det.append(el('h4', { class: 'bank-sub', text: 'Về nhà theo bài · mỗi học sinh nhận ngẫu nhiên một đề' }));
     const lessons = [...g.lessons.entries()].sort((a, b) => (a[1][0].lesson_no ?? 9999) - (b[1][0].lesson_no ?? 9999) || vnSort(a[0], b[0]));
     det.append(...lessons.map(([lesson, vs]) => {
       const k = `${vs[0].grade}|${lesson}`;
-      return lessonRow(lesson, vs.sort(byLevel), assigned.lesson.get(k), assigned.openLesson.get(k));
+      return lessonRow(lesson, vs.sort(byLevel), assigned.lesson.get(k), assigned.openLesson.get(k), assigned.rowsLesson.get(k));
     }));
   }
   return det;
@@ -181,7 +188,7 @@ function groupBlock(g, forceOpen, assigned) {
 
 const givenBadge = (set) => (set?.size ? el('span', { class: 'badge', text: `Đã giao: ${[...set].sort(vnSort).join(', ')}` }) : null);
 
-function quizRow(z, given, open) {
+function quizRow(z, given, open, rows) {
   const meta = [`${z.question_count} câu`, z.time_limit_min ? `${z.time_limit_min} phút` : null,
     z.submitted_count ? `${z.submitted_count} lượt luyện` : null].filter(Boolean).join(' · ');
   const canAssign = z.published && z.question_count > 0;
@@ -194,11 +201,12 @@ function quizRow(z, given, open) {
       givenBadge(given)),
     el('div', { class: 'acts' },
       canAssign ? assignButton(z.grade, open, () => assignDialog({ quiz: z }, open)) : null,
+      revokeButton(z.title, rows, false),
       el('button', { class: 'btn btn-outline btn-sm', text: 'Xem / sửa', onclick: () => openQuiz(z) }),
       adminMenu(z)));
 }
 
-function lessonRow(lesson, variants, given, open) {
+function lessonRow(lesson, variants, given, open, rows) {
   const pub = variants.filter((v) => v.published);
   const nq = variants[0]?.question_count ?? 0;
   const list = el('div', { class: 'variant-grid' }, variants.map((v, i) => el('div', { class: 'variant' },
@@ -212,7 +220,8 @@ function lessonRow(lesson, variants, given, open) {
       givenBadge(given)),
     el('div', { class: 'acts' },
       pub.length ? assignButton(variants[0].grade, open,
-        () => assignDialog({ lesson, grade: variants[0].grade, count: pub.length, limit: variants[0].time_limit_min }, open)) : null),
+        () => assignDialog({ lesson, grade: variants[0].grade, count: pub.length, limit: variants[0].time_limit_min }, open)) : null,
+      revokeButton(lesson, rows, true)),
     more);
 }
 
@@ -246,6 +255,46 @@ async function togglePublish(z) {
   if (error) { toast(errMsg(error), 'error'); return; }
   toast(z.published ? 'Đã ẩn đề.' : 'Đã hiện đề.');
   ctx.rerender();
+}
+
+// ---------- Thu hồi bài đã giao ----------
+// rows: các lượt giao chưa thu hồi của đề / bài này ({ id, class_id, due_at }).
+// Thu hồi: bài biến mất khỏi thẻ "Bài giáo viên giao" của học sinh; bài đã làm và điểm vẫn giữ.
+function revokeButton(name, rows, isLesson) {
+  if (!rows?.length) return null;
+  return el('button', { class: 'btn btn-outline btn-sm', text: 'Thu hồi', title: 'Thu hồi bài đã giao',
+    onclick: () => revokeDialog(name, rows, isLesson) });
+}
+
+function revokeDialog(name, rows, isLesson) {
+  const cname = new Map(ctx.state.classes.map((c) => [c.id, c.name]));
+  const items = rows.map((r) => ({ r, box: el('input', { type: 'checkbox', checked: rows.length === 1 }) }));
+  const btn = el('button', { class: 'btn btn-gold', type: 'button', text: 'Thu hồi' });
+  const dlg = openDialog('Thu hồi bài đã giao', el('div', { class: 'form-grid' },
+    el('p', {}, el('b', { text: name }), el('br'), el('span', { class: 'muted small',
+      text: 'Bài thu hồi không còn ở mục "Bài giáo viên giao" của học sinh. Bài đã làm và điểm vẫn được giữ; có thể giao lại sau.' })),
+    ...items.map(({ r, box }) => el('label', { class: 'check-line' }, box,
+      ` Lớp ${cname.get(r.class_id) ?? r.class_id} — ${r.due_at ? `hạn ${fmtDeadline(r.due_at)}` : 'không hạn'}`)),
+    el('div', { class: 'row' }, btn, el('button', { class: 'btn btn-outline', type: 'button', text: 'Hủy', onclick: () => dlg.close() }))));
+
+  btn.addEventListener('click', async () => {
+    const pick = items.filter((x) => x.box.checked).map((x) => x.r);
+    if (!pick.length) { toast('Chọn lớp cần thu hồi.', 'error'); return; }
+    btn.disabled = true; btn.textContent = 'Đang thu hồi…';
+    let error = null;
+    if (isLesson) {
+      for (const r of pick) {
+        ({ error } = await sb.rpc('homework_set_published', { p_homework: r.id, p_published: false }));
+        if (error) break;
+      }
+    } else {
+      ({ error } = await sb.from('quizzes').update({ published: false }).in('id', pick.map((r) => r.id)));
+    }
+    if (error) { toast(errMsg(error), 'error'); btn.disabled = false; btn.textContent = 'Thu hồi'; return; }
+    dlg.close();
+    toast(`Đã thu hồi ở lớp ${pick.map((r) => cname.get(r.class_id) ?? r.class_id).join(', ')}.`);
+    ctx.rerender();
+  });
 }
 
 // ---------- Giao bài: chọn lớp, hạn nộp, thời gian làm ----------
