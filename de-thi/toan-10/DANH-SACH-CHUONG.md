@@ -22,3 +22,5 @@ Mỗi chương: 10 đề (3 đề mức độ 1, 4 đề mức độ 2, 3 đề 
 |---|---|---|
 | I. Mệnh đề và tập hợp (`menh-de-tap-hop`) | 10 (3 · 4 · 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 2 và 3 soạn ngày 24/11/2026) |
 | Ôn tập học kì I — Chương I–V (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), cấu trúc thi TN THPT 12–4–6, 90 phút, 8 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương HK1 THPT Việt Đức 2026–2027; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
+| Ôn tập học kì I — bộ 2, Đề 4–6 (`on-tap-hk1-02`, slug `toan10-on-tap-hk1-<mức>-02`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 9 hình; đề cương THCS–THPT Đức Trí, sinh bằng `sinh-de/on-tap-hk1-02.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |
+| Ôn tập học kì I — bộ 3, Đề 7–9 (`on-tap-hk1-03`, slug `toan10-on-tap-hk1-<mức>-03`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 13 hình; đề cương HK1 THPT Hoàng Văn Thụ 2026–2027, sinh bằng `sinh-de/on-tap-hk1-03.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |

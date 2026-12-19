@@ -1,0 +1,394 @@
+{
+  "grade": 6,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-hk1-gioi-03",
+      "title": "Ôn tập học kì I — Đề 9",
+      "level": "gioi",
+      "sort_order": 3,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), 90 phút: chia hết với số nguyên, tìm cặp số nguyên, giá trị lớn nhất – nhỏ nhất, bài toán diện tích và đối xứng nâng cao.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị của tổng $S=1+2-3-4+5+6-7-8+\\dots+97+98-99-100$ là",
+          "options": [
+            "$0$",
+            "$-99$",
+            "$-200$",
+            "$-100$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Nhóm $4$ số hạng liên tiếp: $1+2-3-4=-4$. Có $100:4=25$ nhóm nên $S=25\\cdot(-4)=-100$. Chọn D.",
+          "verify": "(()=>{let s=0;for(let i=1;i<=100;i++)s+=((i-1)%4<2?i:-i);return s})()",
+          "muc": "VD",
+          "dang": "Tính tổng dãy số có quy luật dấu",
+          "kien_thuc": "Cộng, trừ số nguyên"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Tổng tất cả các số nguyên $n$ để $n^2+3n-7$ chia hết cho $n-2$ là",
+          "options": [
+            "$4$",
+            "$8$",
+            "$6$",
+            "$0$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$n^2+3n-7=(n-2)(n+5)+3$ nên cần $3$ chia hết cho $n-2$: $n-2\\in\\{-3;-1;1;3\\}$, tức $n\\in\\{-1;1;3;5\\}$. Tổng bằng $8$. Chọn B.",
+          "verify": "(()=>{let s=0;for(let n=-500;n<=500;n++)if(n!==2&&(n*n+3*n-7)%(n-2)===0)s+=n;return s})()",
+          "muc": "VDC",
+          "dang": "Tìm n để biểu thức chia hết",
+          "kien_thuc": "Ước và bội của số nguyên"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số tự nhiên nhỏ nhất có ba chữ số, chia cho $12$ dư $7$ và chia cho $18$ dư $13$ là",
+          "options": [
+            "$113$",
+            "$139$",
+            "$103$",
+            "$108$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$a+5$ chia hết cho cả $12$ và $18$ nên $a+5$ là bội của $36$. Số $a$ nhỏ nhất có ba chữ số là $a=108-5=103$. Chọn C.",
+          "verify": "(()=>{for(let a=100;a<1000;a++)if(a%12===7&&a%18===13)return a})()",
+          "muc": "VD",
+          "dang": "Tìm số biết số dư khác nhau",
+          "kien_thuc": "Bội chung nhỏ nhất"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Hai số tự nhiên $a<b$ có $\\text{ƯCLN}(a,b)=5$ và $a\\cdot b=300$. Giá trị lớn nhất của $a+b$ là",
+          "options": [
+            "$65$",
+            "$35$",
+            "$305$",
+            "$40$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Đặt $a=5m$, $b=5n$ với $\\text{ƯCLN}(m,n)=1$, $mn=12$, $m<n$: $(1;12)$ hoặc $(3;4)$. Khi đó $a+b$ bằng $65$ hoặc $35$. Chọn A.",
+          "verify": "(()=>{let M=0;for(let a=1;a*a<300;a++)if(300%a===0&&gcd(a,300/a)===5)M=Math.max(M,a+300/a);return M})()",
+          "muc": "VD",
+          "dang": "Tìm hai số biết tích và ƯCLN",
+          "kien_thuc": "Ước chung lớn nhất"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số cặp số tự nhiên $(a;b)$ với $a>b$ thỏa mãn $\\text{BCNN}(a,b)+\\text{ƯCLN}(a,b)=19$ là",
+          "options": [
+            "$2$",
+            "$1$",
+            "$3$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Đặt $d=\\text{ƯCLN}(a,b)$, $a=dm$, $b=dn$ ($\\text{ƯCLN}(m,n)=1$, $m>n$). Khi đó $d(mn+1)=19$. Vì $mn+1>1$ nên $d=1$, $mn=18$: $(m;n)=(18;1)$ hoặc $(9;2)$. Có $2$ cặp. Chọn A.",
+          "verify": "(()=>{let c=0;for(let a=1;a<=40;a++)for(let b=1;b<a;b++){const d=gcd(a,b);if(a*b/d+d===19)c++}return c})()",
+          "muc": "VDC",
+          "dang": "Tìm hai số biết tổng BCNN và ƯCLN",
+          "kien_thuc": "Ước chung lớn nhất, bội chung nhỏ nhất"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Với $x$, $y$ là các số nguyên, giá trị lớn nhất của biểu thức $C=100-(x+2)^2-(2y-3)^2$ là",
+          "options": [
+            "$100$",
+            "$91$",
+            "$99$",
+            "$98$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "$(x+2)^2\\ge0$, bằng $0$ khi $x=-2$. Vì $2y-3$ là số lẻ nên $(2y-3)^2\\ge1$, bằng $1$ khi $y=1$ hoặc $y=2$. Vậy $C\\le 99$. Đáp án $100$ sai vì $2y-3$ không thể bằng $0$. Chọn C.",
+          "verify": "(()=>{let M=-1e9;for(let x=-30;x<=30;x++)for(let y=-30;y<=30;y++)M=Math.max(M,100-(x+2)**2-(2*y-3)**2);return M})()",
+          "muc": "VDC",
+          "dang": "Tìm giá trị lớn nhất với biến nguyên",
+          "kien_thuc": "Bình phương số nguyên"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Số cặp số nguyên $(x;y)$ thỏa mãn $(x-3)\\cdot(2y+1)=14$ là",
+          "options": [
+            "$8$",
+            "$4$",
+            "$2$",
+            "$6$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$2y+1$ là ước lẻ của $14$ nên $2y+1\\in\\{-7;-1;1;7\\}$, mỗi giá trị cho đúng một cặp $(x;y)$. Có $4$ cặp (số $8$ tính cả ước chẵn là sai). Chọn B.",
+          "verify": "(()=>{let c=0;for(let x=-50;x<=50;x++)for(let y=-50;y<=50;y++)if((x-3)*(2*y+1)===14)c++;return c})()",
+          "muc": "VD",
+          "dang": "Tìm cặp số nguyên từ tích",
+          "kien_thuc": "Ước của số nguyên"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho $30$ số nguyên, biết tổng của $7$ số bất kì trong chúng là một số nguyên âm. Khẳng định nào sau đây luôn đúng?",
+          "options": [
+            "Cả $30$ số đó đều là số nguyên âm",
+            "Trong đó có ít nhất $7$ số không âm",
+            "Tổng của $30$ số đó là số nguyên dương",
+            "Tổng của $30$ số đó là số nguyên âm"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Không thể có từ $7$ số không âm trở lên (vì tổng $7$ số đó sẽ không âm). Vậy có ít nhất $24$ số âm. Lấy $7$ số gồm tất cả các số không âm (nhiều nhất $6$) và thêm vài số âm: tổng âm; các số còn lại đều âm nên tổng cả $30$ số âm. Khẳng định \"cả $30$ số đều âm\" sai, ví dụ $6$ số $1$ và $24$ số $-10$. Chọn D.",
+          "muc": "VDC",
+          "dang": "Suy luận về dấu của tổng",
+          "kien_thuc": "Phép cộng số nguyên"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một chiếc chụp đèn để hở trên và dưới, xung quanh là $6$ tấm kính bằng nhau, mỗi tấm hình thang cân có đáy lớn $16$ cm, đáy nhỏ $10$ cm, chiều cao $25$ cm (hình bên). Diện tích kính cần dùng cho một chiếc chụp đèn là",
+          "options": [
+            "$3900\\ \\text{cm}^2$",
+            "$325\\ \\text{cm}^2$",
+            "$1950\\ \\text{cm}^2$",
+            "$1300\\ \\text{cm}^2$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Một tấm: $\\dfrac{(16+10)\\cdot25}{2}=325\\ \\text{cm}^2$. Sáu tấm: $6\\cdot325=1950\\ \\text{cm}^2$. Chọn C.",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-09.svg",
+          "muc": "VD",
+          "dang": "Tính diện tích kính làm chụp đèn",
+          "kien_thuc": "Diện tích hình thang cân",
+          "thuc_te": true
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Khu vườn hình chữ nhật $ABCD$ có lối đi hình bình hành $MNPQ$ với $MN=5$ m, $NP=15$ m (hình bên). Chiều cao của hình bình hành $MNPQ$ ứng với cạnh $NP$ là",
+          "options": [
+            "$4$ m",
+            "$12$ m",
+            "$5$ m",
+            "$3$ m"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Chiều cao ứng với cạnh $MN$ bằng chiều rộng vườn $12$ m nên diện tích lối đi là $5\\cdot12=60\\ \\text{m}^2$. Chiều cao ứng với $NP$: $60:15=4$ (m). Chọn A.",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-10.svg",
+          "muc": "VD",
+          "dang": "Tính chiều cao thứ hai của hình bình hành",
+          "kien_thuc": "Diện tích hình bình hành",
+          "thuc_te": true
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Trong sáu hình ở hình bên (Hình 1: hình chữ nhật; Hình 2: hình thoi; Hình 3: ngôi sao $5$ cánh; Hình 4: hình bình hành; Hình 5: lục giác đều; Hình 6: chong chóng bốn cánh), số hình vừa có trục đối xứng vừa có tâm đối xứng là",
+          "options": [
+            "$2$",
+            "$4$",
+            "$5$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Hình chữ nhật, hình thoi, lục giác đều có cả hai. Ngôi sao $5$ cánh chỉ có trục đối xứng; hình bình hành và chong chóng chỉ có tâm đối xứng. Chọn D.",
+          "verify": "3",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-11.svg",
+          "muc": "TH",
+          "dang": "Phân loại hình theo tính đối xứng",
+          "kien_thuc": "Trục đối xứng, tâm đối xứng"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Một mảnh đất hình vuông, nếu tăng một cạnh thêm $6$ m và giảm cạnh kề với nó đi $4$ m thì được mảnh đất hình chữ nhật có diện tích không đổi. Diện tích mảnh đất hình vuông là",
+          "options": [
+            "$100\\ \\text{m}^2$",
+            "$144\\ \\text{m}^2$",
+            "$24\\ \\text{m}^2$",
+            "$576\\ \\text{m}^2$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Gọi cạnh hình vuông là $a$ (m). Ta có $(a+6)\\cdot(a-4)=a\\cdot a$, tức $a\\cdot a+2a-24=a\\cdot a$ nên $2a=24$, $a=12$. Diện tích $144\\ \\text{m}^2$. Chọn B.",
+          "muc": "VD",
+          "dang": "Tìm cạnh hình vuông khi thay đổi kích thước",
+          "kien_thuc": "Diện tích hình vuông, hình chữ nhật",
+          "thuc_te": true
+        },
+        {
+          "kind": "tf",
+          "prompt": "Với $n$ là số nguyên, cho $A=(n-2026)\\cdot(n-2029)+15$.",
+          "options": [
+            "$A$ luôn là số lẻ.",
+            "Nếu $n$ chia cho $3$ dư $1$ thì $A$ chia hết cho $3$.",
+            "Tồn tại số nguyên $n$ để $A$ chia hết cho $9$.",
+            "Nếu $n$ chia hết cho $3$ thì $A$ chia cho $3$ dư $1$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "Đặt $m=n-2026$ thì $A=m(m-3)+15$. a) Đúng: $m$ và $m-3$ khác tính chẵn lẻ nên tích chẵn, cộng $15$ được số lẻ. b) Đúng: $2026$ chia $3$ dư $1$ nên $m$ chia hết cho $3$, suy ra $A$ chia hết cho $3$. c) Sai: nếu $m=3k$ thì $A=9k(k-1)+15$, chia $9$ dư $6$; nếu $m$ không chia hết cho $3$ thì $A$ không chia hết cho $3$. d) Đúng: khi đó $m$ và $m-3$ cùng chia $3$ dư $2$, tích chia $3$ dư $1$.",
+          "verify": "(()=>{const md=(x,d)=>((x%d)+d)%d;let a=true,b=true,c=false,d=true;for(let n=-300;n<=4500;n++){const A=(n-2026)*(n-2029)+15;if(md(A,2)!==1)a=false;if(md(n,3)===1&&md(A,3)!==0)b=false;if(md(A,9)===0)c=true;if(md(n,3)===0&&md(A,3)!==1)d=false}return [a,b,c,d]})()",
+          "muc": "VDC",
+          "dang": "Xét tính chia hết của biểu thức tích",
+          "kien_thuc": "Tính chất chia hết"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho $a$, $b$ là các số nguyên và $P=(a+4b)\\cdot(2a+3b)$.",
+          "options": [
+            "$2\\cdot(a+4b)-(2a+3b)=5b$.",
+            "Nếu $a+4b$ chia hết cho $5$ thì $2a+3b$ cũng chia hết cho $5$.",
+            "Nếu $P$ chia hết cho $5$ thì $P$ chia hết cho $25$.",
+            "Nếu $P$ chia hết cho $5$ thì $P$ chia hết cho $125$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng. b) Đúng: $2a+3b=2(a+4b)-5b$. c) Đúng: vì $5$ là số nguyên tố nên một trong hai thừa số chia hết cho $5$; do $2a+3b=2(a+4b)-5b$ nên khi đó cả hai cùng chia hết cho $5$. d) Sai: với $a=b=1$ thì $P=25$, không chia hết cho $125$.",
+          "verify": "(()=>{const md=(x,d)=>((x%d)+d)%d;let a1=true,b1=true,c1=true,d1=true;for(let a=-60;a<=60;a++)for(let b=-60;b<=60;b++){const u=a+4*b,v=2*a+3*b,P=u*v;if(2*u-v!==5*b)a1=false;if(md(u,5)===0&&md(v,5)!==0)b1=false;if(md(P,5)===0&&md(P,25)!==0)c1=false;if(md(P,5)===0&&md(P,125)!==0)d1=false}return [a1,b1,c1,d1]})()",
+          "muc": "VDC",
+          "dang": "Chứng minh chia hết với số nguyên",
+          "kien_thuc": "Tính chất chia hết; số nguyên tố"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một trường tổ chức cho học sinh đi trải nghiệm. Số học sinh là số có ba chữ số, lớn hơn $500$; nếu xếp lên các xe $36$ chỗ, $40$ chỗ hoặc $45$ chỗ (chỉ tính chỗ cho học sinh) thì đều vừa đủ.",
+          "options": [
+            "$\\text{BCNN}(36,40,45)=360$.",
+            "Trường có $360$ học sinh tham gia.",
+            "Nếu dùng xe $45$ chỗ thì cần $16$ xe.",
+            "Nếu dùng xe $30$ chỗ thì xếp vừa đủ $24$ xe."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "$36=2^2\\cdot3^2$, $40=2^3\\cdot5$, $45=3^2\\cdot5$. a) Đúng: $\\text{BCNN}=2^3\\cdot3^2\\cdot5=360$. b) Sai: số học sinh là bội của $360$, lớn hơn $500$ và nhỏ hơn $1000$, tức $720$. c) Đúng: $720:45=16$. d) Đúng: $720:30=24$.",
+          "verify": "(()=>{let l=1;while(![36,40,45].every(d=>l%d===0))l++;let n;for(let k=501;k<1000;k++)if(k%l===0)n=k;return [l===360,n===360,n/45===16,n/30===24]})()",
+          "muc": "VD",
+          "dang": "Tìm số học sinh từ bội chung",
+          "kien_thuc": "Bội chung và bội chung nhỏ nhất",
+          "thuc_te": true
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hình vuông $ABCD$ cạnh $12$ cm. Trên các cạnh $AB$, $BC$, $CD$, $DA$ lần lượt lấy các điểm $E$, $F$, $G$, $H$ sao cho $AE=BF=CG=DH=4$ cm (hình bên).",
+          "options": [
+            "Diện tích tam giác vuông $AEH$ là $16\\ \\text{cm}^2$.",
+            "Diện tích tứ giác $EFGH$ là $80\\ \\text{cm}^2$.",
+            "Đường thẳng $AC$ là trục đối xứng của tứ giác $EFGH$.",
+            "Giao điểm của $AC$ và $BD$ là tâm đối xứng của tứ giác $EFGH$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $AH=12-4=8$ cm nên diện tích $\\dfrac{4\\cdot8}{2}=16\\ \\text{cm}^2$. b) Đúng: $144-4\\cdot16=80\\ \\text{cm}^2$. c) Sai: lấy đối xứng qua $AC$ thì $E$ thành điểm trên $AD$ cách $A$ là $4$ cm, không phải đỉnh nào của $EFGH$. d) Đúng: $EFGH$ là hình vuông có tâm trùng tâm của $ABCD$.",
+          "verify": "(()=>{const P=[[4,0],[12,4],[8,12],[0,8]],has=q=>P.some(p=>p[0]===q[0]&&p[1]===q[1]);let s=0;P.forEach((p,i)=>{const q=P[(i+1)%4];s+=p[0]*q[1]-q[0]*p[1]});return [4*(12-4)/2===16,Math.abs(s)/2===80,P.every(p=>has([p[1],p[0]])),P.every(p=>has([12-p[0],12-p[1]]))]})()",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-16.svg",
+          "muc": "VD",
+          "dang": "Diện tích và đối xứng của hình nội tiếp hình vuông",
+          "kien_thuc": "Diện tích tam giác vuông, hình vuông; đối xứng"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính tổng tất cả các số nguyên $x$ thỏa mãn $(2x-1)^2-4=45$.",
+          "answer": [
+            "1"
+          ],
+          "points": 0.5,
+          "explanation": "$(2x-1)^2=49$ nên $2x-1=7$ hoặc $2x-1=-7$, tức $x=4$ hoặc $x=-3$. Tổng bằng $1$.",
+          "verify": "(()=>{let s=0;for(let x=-100;x<=100;x++)if((2*x-1)**2-4===45)s+=x;return s})()",
+          "muc": "VD",
+          "dang": "Tìm x trong đẳng thức có bình phương",
+          "kien_thuc": "Lũy thừa và số nguyên"
+        },
+        {
+          "kind": "short",
+          "prompt": "Với $x$ là số nguyên, tìm giá trị nhỏ nhất của biểu thức $B=(2x-7)^2-10$.",
+          "answer": [
+            "-9"
+          ],
+          "points": 0.5,
+          "explanation": "$2x-7$ là số lẻ nên $(2x-7)^2\\ge1$, bằng $1$ khi $x=3$ hoặc $x=4$. Vậy $B$ nhỏ nhất bằng $-9$.",
+          "verify": "(()=>{let m=1e9;for(let x=-100;x<=100;x++)m=Math.min(m,(2*x-7)**2-10);return m})()",
+          "muc": "VD",
+          "dang": "Tìm giá trị nhỏ nhất với biến nguyên",
+          "kien_thuc": "Bình phương số nguyên"
+        },
+        {
+          "kind": "short",
+          "prompt": "Trong các cặp số nguyên $(x;y)$ thỏa mãn $xy-3x+2y=11$, giá trị lớn nhất của $x+y$ là bao nhiêu?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "explanation": "$x(y-3)+2(y-3)=5$, tức $(x+2)(y-3)=5$. Các cặp $(x;y)$: $(-1;8)$, $(3;4)$, $(-3;-2)$, $(-7;2)$. Giá trị lớn nhất của $x+y$ là $7$.",
+          "verify": "(()=>{let M=-1e9;for(let x=-200;x<=200;x++)for(let y=-200;y<=200;y++)if(x*y-3*x+2*y===11)M=Math.max(M,x+y);return M})()",
+          "muc": "VDC",
+          "dang": "Tìm cặp số nguyên bằng phân tích thành tích",
+          "kien_thuc": "Ước của số nguyên"
+        },
+        {
+          "kind": "short",
+          "prompt": "Trên lưới ô vuông (mỗi ô cạnh $1$ cm), hình bên vẽ một phần tư của một hình nhận cả hai đường thẳng $a$ và $b$ làm trục đối xứng. Phần đã vẽ được giới hạn bởi các nét đậm. Tính diện tích của cả hình hoàn chỉnh (đơn vị: $\\text{cm}^2$).",
+          "answer": [
+            "28"
+          ],
+          "points": 0.5,
+          "explanation": "Phần đã vẽ chia thành hình thang vuông rộng $2$ cm có hai đáy $3$ cm, $2$ cm (diện tích $5\\ \\text{cm}^2$) và tam giác vuông hai cạnh góc vuông $2$ cm (diện tích $2\\ \\text{cm}^2$), tổng $7\\ \\text{cm}^2$. Cả hình: $4\\cdot7=28\\ \\text{cm}^2$.",
+          "verify": "4*((3+2)*2/2+2*2/2)",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-20.svg",
+          "muc": "VD",
+          "dang": "Hoàn thiện hình có hai trục đối xứng và tính diện tích",
+          "kien_thuc": "Hình có trục đối xứng; diện tích"
+        },
+        {
+          "kind": "short",
+          "prompt": "Bác Bình dùng đúng $20$ m lưới để rào một khu đất hình chữ nhật có một cạnh là bức tường (không cần rào cạnh đó, hình bên). Các cạnh của khu đất có độ dài là số tự nhiên (đơn vị: mét). Diện tích lớn nhất của khu đất là bao nhiêu mét vuông?",
+          "answer": [
+            "50"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi $r$ là cạnh vuông góc với tường thì cạnh song song với tường dài $20-2r$. Diện tích $r\\cdot(20-2r)$ với $r=1,\\dots,9$ lần lượt là $18;32;42;48;50;48;42;32;18$. Lớn nhất là $50\\ \\text{m}^2$ (khi $r=5$).",
+          "verify": "(()=>{let M=0;for(let r=1;r<10;r++)M=Math.max(M,r*(20-2*r));return M})()",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-21.svg",
+          "muc": "VDC",
+          "dang": "Tìm diện tích lớn nhất khi rào ba cạnh",
+          "kien_thuc": "Chu vi, diện tích hình chữ nhật",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Ba bánh răng có $24$ răng, $40$ răng và $60$ răng cùng ăn khớp với một bánh răng dẫn động, mỗi bánh đánh dấu một răng ở vị trí khớp. Cả ba quay theo cùng số răng chuyển qua vị trí khớp. Từ lúc bắt đầu đến khi cả ba răng đánh dấu cùng trở lại vị trí khớp lần đầu, tổng số vòng quay của ba bánh răng là bao nhiêu?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "explanation": "Số răng đã chuyển qua là $\\text{BCNN}(24,40,60)=120$. Số vòng: $120:24=5$, $120:40=3$, $120:60=2$; tổng $10$ vòng.",
+          "verify": "(()=>{let l=1;while(![24,40,60].every(d=>l%d===0))l++;return l/24+l/40+l/60})()",
+          "muc": "VD",
+          "dang": "Bài toán bánh răng",
+          "kien_thuc": "Bội chung nhỏ nhất",
+          "thuc_te": true
+        }
+      ]
+    }
+  ]
+}

@@ -23,4 +23,6 @@ Mỗi chương: 3 đề (mỗi mức độ 1, 2, 3 một đề) trong `<slug>-tb
 |---|---|---|
 | IV. Quan hệ song song trong không gian (`quan-he-song-song`) | 3 (1 · 1 · 1) | đã tải lên 28/11/2026 (kèm 32 hình SVG → PNG, thư mục `hinh/quan-he-song-song/`) |
 | Ôn tập học kì I — Chương I–V (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), cấu trúc thi TN THPT 12–4–6, 90 phút, 12 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương HK1 THPT Việt Đức 2026–2027; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
+| Ôn tập học kì I — bộ 2, Đề 4–6 (`on-tap-hk1-02`, slug `toan11-on-tap-hk1-<mức>-02`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 14 hình; đề cương THPT Bắc Thăng Long (giới hạn đến Bài 15), sinh bằng `sinh-de/on-tap-hk1-02.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |
+| Ôn tập học kì I — bộ 3, Đề 7–9 (`on-tap-hk1-03`, slug `toan11-on-tap-hk1-<mức>-03`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 17 hình; đề cương HK1 THPT Hoàng Văn Thụ 2026–2027, sinh bằng `sinh-de/on-tap-hk1-03.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |
 | V. Bài 16 — Giới hạn của hàm số (`gioi-han-ham-so`, topic "Giới hạn của hàm số"; soạn theo PDF Bài 16 thầy gửi) | 3 (1 · 1 · 1), 4 hình | đã tải lên ngân hàng đề 05/12/2026 (tài khoản thứ hai soạn, phiên chính soát và tải) |

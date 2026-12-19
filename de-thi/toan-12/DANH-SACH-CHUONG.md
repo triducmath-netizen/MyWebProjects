@@ -18,4 +18,6 @@ Mỗi chương: 10 đề (3 mức độ 1 `-tb`, 4 mức độ 2 `-kha`, 3 mức
 |---|---|---|
 | I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số (`ung-dung-dao-ham`) | 10 (3 · 4 · 3) | đã tải lên ngân hàng đề 25/11/2026 (mức độ 2 và 3 soạn ngày 24/11/2026) |
 | Ôn tập học kì I — Chương I, II, III (`on-tap-hk1`, topic "Ôn tập học kì I") | 3 (1 · 1 · 1), cấu trúc thi TN THPT 12–4–6, 90 phút, 20 hình | đã tải lên ngân hàng đề 29/11/2026 (theo đề cương HK1 THPT Việt Đức 2026–2027; sinh bằng `sinh-de/on-tap-hk1.mjs`) |
+| Ôn tập học kì I — bộ 2, Đề 4–6 (`on-tap-hk1-02`, slug `toan12-on-tap-hk1-<mức>-02`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 7 hình; đề cương THPT Trần Phú (Đà Nẵng), sinh bằng `sinh-de/on-tap-hk1-02.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |
+| Ôn tập học kì I — bộ 3, Đề 7–9 (`on-tap-hk1-03`, slug `toan12-on-tap-hk1-<mức>-03`) | 3 (1 · 1 · 1), 90 phút 12–4–6, 21 hình; đề cương HK1 THPT Khương Đình (Hà Nội) 2026–2027, sinh bằng `sinh-de/on-tap-hk1-03.mjs` | đã tải lên 16/12/2026 (soát đủ đáp án, lời giải, hình) |
 | IV. Nguyên hàm và tích phân (`nguyen-ham-tich-phan`) | 3 (1 · 1 · 1), 45 phút 8–2–4, 15 hình | đã tải lên ngân hàng đề 05/12/2026 (theo SGK thầy gửi: Bài 11–13 và bài tập cuối chương; sinh bằng `sinh-de/nguyen-ham-tich-phan.mjs`) |

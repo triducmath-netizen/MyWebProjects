@@ -1,0 +1,392 @@
+{
+  "grade": 9,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan9-on-tap-hk1-gioi-04",
+      "title": "Ôn tập học kì I — Đề 12",
+      "level": "gioi",
+      "sort_order": 4,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), 90 phút: tham số, giá trị lớn nhất và nhỏ nhất, biểu thức chứa căn, hệ thức lượng, tiếp tuyến, bài toán tối ưu thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Cho hệ phương trình $\\begin{cases}x+2y=m+3\\\\2x-3y=m\\end{cases}$. Giá trị của $m$ để hệ có nghiệm $(x;y)$ thỏa mãn $x+y=3$ là",
+          "options": [
+            "$-1$",
+            "$6$",
+            "$1$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Giải hệ được $x=\\dfrac{5m+9}{7}$, $y=\\dfrac{m+6}{7}$. Khi đó $x+y=\\dfrac{6m+15}{7}=3\\Leftrightarrow m=1$. Chọn C.",
+          "verify": "(()=>{for(let m=-20;m<=20;m++){const x=((m+3)*(-3)-2*m)/(-7),y=(m-2*(m+3))/(-7);if(Math.abs(x+y-3)<1e-9)return m}})()",
+          "muc": "VD",
+          "dang": "Tìm tham số để nghiệm của hệ thỏa mãn điều kiện",
+          "kien_thuc": "Hệ hai phương trình bậc nhất hai ẩn"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Phương trình $(x^2+3x)^2-4(x+3)^2=0$ có bao nhiêu nghiệm phân biệt?",
+          "options": [
+            "$3$",
+            "$4$",
+            "$2$",
+            "$1$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Phương trình tương đương $(x+3)^2(x^2-4)=0$ nên $x\\in\\{-3;-2;2\\}$: có $3$ nghiệm phân biệt. Chọn A.",
+          "verify": "(()=>{let c=0;for(let x=-50;x<=50;x++)if((x*x+3*x)**2-4*(x+3)**2===0)c++;return c})()",
+          "muc": "VD",
+          "dang": "Đưa phương trình bậc cao về phương trình tích",
+          "kien_thuc": "Phương trình quy về phương trình bậc nhất"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Có bao nhiêu số nguyên $x$ thỏa mãn đồng thời $(x-1)^2<x(x-4)+9$ và $\\dfrac{2x-1}{3}\\ge\\dfrac x2-1$?",
+          "options": [
+            "$7$",
+            "$8$",
+            "$9$",
+            "$6$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Bất phương trình thứ nhất cho $x<4$; bất phương trình thứ hai cho $x\\ge-4$. Các số nguyên từ $-4$ đến $3$: có $8$ số. Chọn B.",
+          "verify": "(()=>{let c=0;for(let x=-100;x<=100;x++)if((x-1)**2<x*(x-4)+9&&(2*x-1)/3>=x/2-1-1e-12)c++;return c})()",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên chung của hai bất phương trình",
+          "kien_thuc": "Bất phương trình bậc nhất một ẩn"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Với mọi số thực $a$, $b$, $c$, bất đẳng thức nào sau đây luôn đúng?",
+          "options": [
+            "$(a+b+c)^2\\ge3(a^2+b^2+c^2)$",
+            "$a^2+b^2+c^2\\le ab+bc+ca$",
+            "$(a+b+c)^2\\le3(ab+bc+ca)$",
+            "$(a+b+c)^2\\le3(a^2+b^2+c^2)$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$3(a^2+b^2+c^2)-(a+b+c)^2=(a-b)^2+(b-c)^2+(c-a)^2\\ge0$. Ba khẳng định còn lại sai khi $a=1$, $b=2$, $c=3$. Chọn D.",
+          "muc": "VD",
+          "dang": "Nhận biết bất đẳng thức đúng với ba số",
+          "kien_thuc": "Bất đẳng thức"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị lớn nhất của biểu thức $A=\\sqrt{x-1}+\\sqrt{9-x}$ với $1\\le x\\le9$ là",
+          "options": [
+            "$4$",
+            "$2\\sqrt2$",
+            "$8$",
+            "$16$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$A^2=8+2\\sqrt{(x-1)(9-x)}\\le8+(x-1)+(9-x)=16$ nên $A\\le4$, dấu bằng khi $x=5$. Số $2\\sqrt2$ là giá trị nhỏ nhất. Chọn A.",
+          "verify": "(()=>{let m=0;for(let i=100;i<=900;i++){const x=i/100;m=Math.max(m,Math.sqrt(x-1)+Math.sqrt(9-x))}return Math.round(m*1e9)/1e9})()",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất của tổng hai căn thức",
+          "kien_thuc": "Bất đẳng thức và căn bậc hai"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hai số dương $x$, $y$ thỏa mãn $x+y=2$. Giá trị nhỏ nhất của biểu thức $P=\\dfrac{5}{x^2+y^2}+\\dfrac{3}{xy}$ là",
+          "options": [
+            "$\\dfrac{9}{2}$",
+            "$8$",
+            "$\\dfrac{11}{2}$",
+            "$\\dfrac{13}{2}$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Viết $P=5\\left(\\dfrac{1}{x^2+y^2}+\\dfrac{1}{2xy}\\right)+\\dfrac{1}{2xy}$. Ta có $\\dfrac{1}{x^2+y^2}+\\dfrac{1}{2xy}\\ge\\dfrac{4}{(x+y)^2}=1$ và $xy\\le1$ nên $P\\ge5+\\dfrac12=\\dfrac{11}{2}$. Dấu bằng khi $x=y=1$. Chọn C.",
+          "muc": "VDC",
+          "dang": "Tìm giá trị nhỏ nhất của biểu thức hai biến có điều kiện",
+          "kien_thuc": "Bất đẳng thức"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị lớn nhất của biểu thức $A=\\dfrac{\\sqrt x}{x-\\sqrt x+4}$ với $x\\ge0$ là",
+          "options": [
+            "$\\dfrac14$",
+            "$\\dfrac15$",
+            "$\\dfrac23$",
+            "$\\dfrac13$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Với $x=0$ thì $A=0$. Với $x>0$: $A=\\dfrac{1}{\\sqrt x+\\dfrac{4}{\\sqrt x}-1}\\le\\dfrac{1}{4-1}=\\dfrac13$, dấu bằng khi $x=4$. Chọn D.",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất của phân thức chứa căn",
+          "kien_thuc": "Bất đẳng thức và căn bậc hai"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Rút gọn biểu thức $\\sqrt{9-4\\sqrt5}+\\sqrt{14+6\\sqrt5}$ ta được",
+          "options": [
+            "$5$",
+            "$1+2\\sqrt5$",
+            "$2\\sqrt5-1$",
+            "$5+2\\sqrt5$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\sqrt{9-4\\sqrt5}=\\sqrt{(\\sqrt5-2)^2}=\\sqrt5-2$; $\\sqrt{14+6\\sqrt5}=\\sqrt{(3+\\sqrt5)^2}=3+\\sqrt5$. Tổng bằng $1+2\\sqrt5$. Số $5$ là do viết nhầm $\\sqrt{(\\sqrt5-2)^2}=2-\\sqrt5$. Chọn B.",
+          "muc": "VD",
+          "dang": "Rút gọn căn bậc hai của biểu thức dạng bình phương",
+          "kien_thuc": "Căn thức bậc hai và hằng đẳng thức"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Có bao nhiêu số nguyên $x\\ge0$ để biểu thức $M=\\dfrac{6}{\\sqrt x+1}$ nhận giá trị nguyên?",
+          "options": [
+            "$3$",
+            "$2$",
+            "$4$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Nếu $\\sqrt x$ vô tỉ thì $M$ không nguyên. Vậy $\\sqrt x+1$ là ước dương của $6$: $\\sqrt x+1\\in\\{1;2;3;6\\}$, được $x\\in\\{0;1;4;25\\}$: có $4$ số. Chọn C.",
+          "verify": "(()=>{let c=0;for(let x=0;x<=10000;x++){const m=6/(Math.sqrt(x)+1);if(Math.abs(m-Math.round(m))<1e-9)c++}return c})()",
+          "muc": "VD",
+          "dang": "Tìm giá trị nguyên của biến để biểu thức nguyên",
+          "kien_thuc": "Căn bậc hai"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tam giác nhọn $ABC$ có $AB=8$ cm, $AC=5$ cm, $\\widehat A=60^\\circ$ (hình bên). Độ dài cạnh $BC$ bằng",
+          "options": [
+            "$\\sqrt{89}$ cm",
+            "$7$ cm",
+            "$\\sqrt{129}$ cm",
+            "$6$ cm"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Kẻ đường cao $CH$: $AH=5\\cos60^\\circ=2{,}5$, $CH=\\dfrac{5\\sqrt3}{2}$, $BH=5{,}5$. $BC=\\sqrt{CH^2+BH^2}=\\sqrt{18{,}75+30{,}25}=7$ (cm). Chọn B.",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-10.svg",
+          "muc": "VD",
+          "dang": "Tính cạnh tam giác thường bằng cách kẻ đường cao",
+          "kien_thuc": "Hệ thức giữa cạnh và góc trong tam giác vuông"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tam giác $ABC$ có $AB=6$ cm, $AC=10$ cm, $\\widehat A=45^\\circ$ (hình bên). Diện tích tam giác $ABC$ bằng",
+          "options": [
+            "$15\\sqrt2$ cm²",
+            "$30\\sqrt2$ cm²",
+            "$30$ cm²",
+            "$15\\sqrt3$ cm²"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "Đường cao hạ từ $B$ xuống $AC$ là $AB\\sin45^\\circ=3\\sqrt2$. $S=\\dfrac12\\cdot10\\cdot3\\sqrt2=15\\sqrt2$ (cm²). Chọn A.",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-11.svg",
+          "muc": "TH",
+          "dang": "Tính diện tích tam giác khi biết hai cạnh và góc xen giữa",
+          "kien_thuc": "Hệ thức giữa cạnh và góc trong tam giác vuông"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Từ điểm $M$ nằm ngoài đường tròn $(O;4\\text{ cm})$ kẻ các tiếp tuyến $MA$, $MB$ ($A$, $B$ là các tiếp điểm) sao cho $\\widehat{AMB}=90^\\circ$ (hình bên). Diện tích phần giới hạn bởi $MA$, $MB$ và cung nhỏ $AB$ (phần tô màu) bằng",
+          "options": [
+            "$(16-8\\pi)$ cm²",
+            "$(4\\pi-8)$ cm²",
+            "$(32-4\\pi)$ cm²",
+            "$(16-4\\pi)$ cm²"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$OAMB$ là hình vuông cạnh $4$ cm, diện tích $16$. Hình quạt $OAB$ góc $90^\\circ$ có diện tích $4\\pi$. Phần tô màu: $16-4\\pi$ (cm²). Số $4\\pi-8$ là diện tích hình viên phân. Chọn D.",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-12.svg",
+          "muc": "VD",
+          "dang": "Tính diện tích hình giới hạn bởi hai tiếp tuyến và cung tròn",
+          "kien_thuc": "Tiếp tuyến và diện tích hình quạt tròn"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một ô tô dự định đi từ $A$ đến $B$ với tốc độ không đổi. Nếu tăng tốc độ thêm $10$ km/h thì đến sớm hơn dự định $1$ giờ; nếu giảm tốc độ $10$ km/h thì đến muộn hơn dự định $1$ giờ $30$ phút. Gọi $x$ (km/h) là tốc độ dự định, $y$ (giờ) là thời gian dự định.",
+          "options": [
+            "Quãng đường $AB$ dài $xy$ (km).",
+            "Từ giả thiết tăng tốc độ ta có phương trình $-x+10y=10$.",
+            "Từ giả thiết giảm tốc độ ta có phương trình $3x+20y=30$.",
+            "Quãng đường $AB$ dài $300$ km."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng. b) Đúng: $(x+10)(y-1)=xy$. c) Sai: $(x-10)\\left(y+\\dfrac32\\right)=xy\\Leftrightarrow3x-20y=30$. d) Đúng: giải hệ được $x=50$, $y=6$ nên $AB=300$ km.",
+          "verify": "(()=>{for(let x=11;x<200;x++)for(let y=2;y<50;y++)if((x+10)*(y-1)===x*y&&(x-10)*(y+1.5)===x*y)return [true,-x+10*y===10,3*x+20*y===30,x*y===300]})()",
+          "muc": "VD",
+          "dang": "Lập hệ phương trình bài toán chuyển động",
+          "kien_thuc": "Giải bài toán bằng cách lập hệ phương trình",
+          "thuc_te": true
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho biểu thức $B=\\dfrac{2\\sqrt x}{\\sqrt x+3}+\\dfrac{\\sqrt x}{\\sqrt x-3}-\\dfrac{3x-7\\sqrt x+12}{x-9}$ với $x\\ge0$, $x\\neq9$. Đặt $P=\\dfrac{x+7}{4}\\cdot B$.",
+          "options": [
+            "Khi $x=4$ thì $B=\\dfrac47$.",
+            "$B=\\dfrac{4}{\\sqrt x+3}$.",
+            "Giá trị nhỏ nhất của $P$ bằng $2$.",
+            "Có đúng hai giá trị nguyên của $x$ để $B$ nhận giá trị nguyên."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "Tử sau khi quy đồng: $2x-6\\sqrt x+x+3\\sqrt x-3x+7\\sqrt x-12=4(\\sqrt x-3)$ nên $B=\\dfrac{4}{\\sqrt x+3}$: b) Đúng, a) Sai vì $B=\\dfrac45$ khi $x=4$. c) Đúng: đặt $t=\\sqrt x+3$, $P=t+\\dfrac{16}{t}-6\\ge2$, dấu bằng khi $x=1$. d) Sai: $0<B\\le\\dfrac43$ nên $B$ nguyên chỉ khi $B=1$, tức $x=1$.",
+          "verify": "(()=>{const B=x=>{const s=Math.sqrt(x);return 2*s/(s+3)+s/(s-3)-(3*x-7*s+12)/(x-9)},P=x=>(x+7)/4*B(x);let m=1e9,c=0;for(let i=0;i<=20000;i++){if(i===900)continue;m=Math.min(m,P(i/100))}for(let x=0;x<=5000;x++){if(x===9)continue;const b=B(x);if(Math.abs(b-Math.round(b))<1e-9)c++}return [Math.abs(B(4)-4/7)<1e-9,[0,1,4,16,100].every(x=>Math.abs(B(x)-4/(Math.sqrt(x)+3))<1e-9),Math.abs(m-2)<1e-9,c===2]})()",
+          "muc": "VDC",
+          "dang": "Rút gọn biểu thức, tìm giá trị nhỏ nhất và giá trị nguyên",
+          "kien_thuc": "Rút gọn biểu thức chứa căn thức bậc hai"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho tam giác $ABC$ có $\\widehat B=45^\\circ$, $\\widehat C=30^\\circ$, $BC=10$ cm và đường cao $AH$ (hình bên).",
+          "options": [
+            "$BH=AH$.",
+            "$CH=\\sqrt3\\cdot AH$.",
+            "$AH=5(\\sqrt3-1)$ cm.",
+            "Diện tích tam giác $ABC$ bằng $50(\\sqrt3-1)$ cm²."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $BH=AH\\cot45^\\circ=AH$. b) Đúng: $CH=AH\\cot30^\\circ=\\sqrt3 AH$. c) Đúng: $AH(1+\\sqrt3)=10$ nên $AH=\\dfrac{10}{\\sqrt3+1}=5(\\sqrt3-1)$. d) Sai: $S=\\dfrac12\\cdot10\\cdot AH=25(\\sqrt3-1)$ cm².",
+          "verify": "(()=>{const tb=Math.tan(Math.PI/4),tc=Math.tan(Math.PI/6),h=10/(1/tb+1/tc);return [Math.abs(h/tb-h)<1e-9,Math.abs(h/tc-Math.sqrt(3)*h)<1e-9,Math.abs(h-5*(Math.sqrt(3)-1))<1e-9,Math.abs(5*h-50*(Math.sqrt(3)-1))<1e-9]})()",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-15.svg",
+          "muc": "VD",
+          "dang": "Giải tam giác có hai góc cho trước bằng đường cao",
+          "kien_thuc": "Hệ thức giữa cạnh và góc trong tam giác vuông"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Từ điểm $A$ với $OA=6$ cm kẻ các tiếp tuyến $AM$, $AN$ đến đường tròn $(O;3\\text{ cm})$ ($M$, $N$ là các tiếp điểm); $H$ là giao điểm của $OA$ và $MN$. Tiếp tuyến tại điểm $B$ thuộc cung nhỏ $MN$ cắt $AM$, $AN$ lần lượt tại $E$, $F$ (hình bên).",
+          "options": [
+            "Bốn điểm $A$, $M$, $O$, $N$ cùng thuộc một đường tròn.",
+            "$MN=3$ cm.",
+            "Chu vi tam giác $AEF$ bằng $6\\sqrt3$ cm.",
+            "$AH\\cdot AO=27$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: cùng thuộc đường tròn đường kính $OA$. b) Sai: $\\widehat{MON}=120^\\circ$ nên $MN=2\\cdot3\\sin60^\\circ=3\\sqrt3$ cm. c) Đúng: $EB=EM$, $FB=FN$ nên chu vi bằng $AM+AN=2\\cdot3\\sqrt3$. d) Đúng: $AH\\cdot AO=AM^2=6^2-3^2=27$.",
+          "verify": "(()=>{const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),O=[0,0],A=[6,0],M=[1.5,1.5*Math.sqrt(3)],N=[1.5,-M[1]],H=[1.5,0];const cut=(t)=>{const p=20*Math.PI/180,m=(p+t)/2,r=3/Math.cos((t-p)/2);return [r*Math.cos(m),r*Math.sin(m)]},E=cut(Math.PI/3),F=cut(-Math.PI/3);return [[A,M,O,N].every(P=>Math.abs(d(P,[3,0])-3)<1e-9),Math.abs(d(M,N)-3)<1e-9,Math.abs(d(A,E)+d(E,F)+d(F,A)-6*Math.sqrt(3))<1e-9,Math.abs(d(A,H)*d(A,O)-27)<1e-9]})()",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-16.svg",
+          "muc": "VDC",
+          "dang": "Tính chất hai tiếp tuyến cắt nhau, chu vi tam giác",
+          "kien_thuc": "Tiếp tuyến của đường tròn"
+        },
+        {
+          "kind": "short",
+          "prompt": "Trong các số nguyên $x$ thỏa mãn $-5\\le x\\le5$, có bao nhiêu số là nghiệm của phương trình $\\dfrac{x+1}{x-2}+\\dfrac{x-1}{x+2}=\\dfrac{2(x^2+2)}{x^2-4}$?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "explanation": "Điều kiện $x\\neq\\pm2$. Khử mẫu: $(x+1)(x+2)+(x-1)(x-2)=2x^2+4$, đây là đẳng thức luôn đúng. Vậy mọi $x\\neq\\pm2$ đều là nghiệm; trong $11$ số nguyên từ $-5$ đến $5$ còn lại $9$ số.",
+          "verify": "(()=>{let c=0;for(let x=-5;x<=5;x++){if(x*x===4)continue;if(Math.abs((x+1)/(x-2)+(x-1)/(x+2)-2*(x*x+2)/(x*x-4))<1e-9)c++}return c})()",
+          "muc": "VD",
+          "dang": "Giải phương trình chứa ẩn ở mẫu có vô số nghiệm",
+          "kien_thuc": "Phương trình chứa ẩn ở mẫu"
+        },
+        {
+          "kind": "short",
+          "prompt": "Biết $(x;y)$ là nghiệm của hệ phương trình $\\begin{cases}2\\sqrt{x-1}+\\sqrt{y+2}=7\\\\3\\sqrt{x-1}-\\sqrt{y+2}=3\\end{cases}$. Tính $x+y$.",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "Đặt $u=\\sqrt{x-1}\\ge0$, $v=\\sqrt{y+2}\\ge0$: $\\begin{cases}2u+v=7\\\\3u-v=3\\end{cases}$ được $u=2$, $v=3$. Suy ra $x=5$, $y=7$ nên $x+y=12$.",
+          "verify": "(()=>{const u=(7+3)/5,v=7-2*u;return (u*u+1)+(v*v-2)})()",
+          "muc": "VD",
+          "dang": "Giải hệ phương trình chứa căn bằng ẩn phụ",
+          "kien_thuc": "Hệ hai phương trình bậc nhất hai ẩn"
+        },
+        {
+          "kind": "short",
+          "prompt": "Giả sử giá điện sinh hoạt được tính lũy tiến: $50$ kWh đầu giá $1\\,900$ đồng/kWh; từ kWh $51$ đến $100$ giá $2\\,000$ đồng/kWh; từ kWh $101$ đến $200$ giá $2\\,400$ đồng/kWh; từ kWh $201$ đến $300$ giá $3\\,000$ đồng/kWh (chưa tính thuế). Một gia đình muốn tiền điện trong tháng không quá $600\\,000$ đồng thì được dùng nhiều nhất bao nhiêu kWh?",
+          "answer": [
+            "255"
+          ],
+          "points": 0.5,
+          "explanation": "$200$ kWh đầu hết $95\\,000+100\\,000+240\\,000=435\\,000$ đồng. Gọi $n$ là số kWh dùng thêm: $3\\,000n\\le600\\,000-435\\,000\\Leftrightarrow n\\le55$. Vậy nhiều nhất $255$ kWh.",
+          "verify": "(()=>{const gia=k=>k<=50?1900:k<=100?2000:k<=200?2400:3000;let t=0,k=0;while(t+gia(k+1)<=600000){k++;t+=gia(k)}return k})()",
+          "muc": "VD",
+          "dang": "Tính tiền lũy tiến và lập bất phương trình",
+          "kien_thuc": "Bất phương trình bậc nhất một ẩn",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Người ta làm một chiếc hộp KHÔNG nắp dạng hình hộp chữ nhật cao $20$ cm, hai kích thước đáy là $a$, $b$ (cm) như hình bên. Tổng diện tích bìa dùng làm đáy và bốn mặt bên không quá $33$ dm². Thể tích lớn nhất của hộp bằng bao nhiêu đề-xi-mét khối (coi mép dán không đáng kể)?",
+          "answer": [
+            "18"
+          ],
+          "points": 0.5,
+          "explanation": "Ta có $ab+40(a+b)\\le3300$. Vì $a+b\\ge2\\sqrt{ab}$, đặt $t=\\sqrt{ab}$ thì $t^2+80t\\le3300\\Leftrightarrow(t-30)(t+110)\\le0$ nên $t\\le30$. Vậy $V=20ab\\le18\\,000$ cm³ $=18$ dm³, đạt khi $a=b=30$.",
+          "verify": "(()=>{let m=0;for(let i=1;i<=1500;i++){const a=i/10,b=(3300-40*a)/(a+40);if(b>0)m=Math.max(m,20*a*b/1000)}return Math.round(m*1000)/1000})()",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-20.svg",
+          "muc": "VDC",
+          "dang": "Bài toán tối ưu thể tích với diện tích cho trước",
+          "kien_thuc": "Bất đẳng thức",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Một xưởng cần làm $1800$ sản phẩm, mỗi công nhân mỗi ngày làm được $10$ sản phẩm. Mỗi công nhân tham gia được thưởng $5$ triệu đồng khi xong đơn hàng; tiền thuê nhà xưởng là $4$ triệu đồng mỗi ngày. Tổng tiền thưởng và tiền thuê xưởng nhỏ nhất là bao nhiêu triệu đồng?",
+          "answer": [
+            "120"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi số công nhân là $n$, số ngày là $d$ thì $nd\\ge180$. Chi phí $C=5n+4d\\ge2\\sqrt{20nd}\\ge2\\sqrt{3600}=120$. Dấu bằng khi $n=12$, $d=15$.",
+          "verify": "(()=>{let m=1e9;for(let n=1;n<=500;n++)for(let d=1;d<=500;d++)if(10*n*d>=1800)m=Math.min(m,5*n+4*d);return m})()",
+          "muc": "VDC",
+          "dang": "Tìm chi phí nhỏ nhất bằng bất đẳng thức",
+          "kien_thuc": "Bất đẳng thức",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Cần gạt nước của một ô tô quay quanh trục $O$ một góc $120^\\circ$. Đoạn từ $O$ đến đầu trong của lưỡi gạt dài $15$ cm, lưỡi gạt cao su dài $40$ cm (hình bên). Tính diện tích phần kính được lưỡi gạt quét (đơn vị: cm², lấy $\\pi\\approx3{,}14$, làm tròn đến hàng đơn vị).",
+          "answer": [
+            "2931"
+          ],
+          "points": 0.5,
+          "explanation": "Phần được quét là một phần hình vành khuyên bán kính trong $15$ cm, bán kính ngoài $15+40=55$ cm: $S=\\dfrac{120}{360}\\cdot3{,}14\\cdot(55^2-15^2)\\approx2931$ (cm²).",
+          "verify": "Math.round(120/360*3.14*(55*55-15*15))",
+          "image": "hinh/on-tap-hk1-04/gioi-cau-22.svg",
+          "muc": "VD",
+          "dang": "Tính diện tích phần hình vành khuyên bị quét",
+          "kien_thuc": "Diện tích hình quạt tròn và hình vành khuyên",
+          "thuc_te": true,
+          "bam_may": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "grade": 11,
+  "topic": "Ôn tập học kì I",
+  "exams": [
+    {
+      "slug": "toan11-on-tap-hk1-gioi-03",
+      "title": "Ôn tập học kì I — Đề 9",
+      "level": "gioi",
+      "sort_order": 3,
+      "time_limit_min": 90,
+      "description": "Đề luyện tập mức độ 3 (nâng cao), 90 phút: lượng giác nâng cao, dãy số truy hồi, tham số trong giới hạn và liên tục, quan hệ song song trong lăng trụ, hình hộp, bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Số nghiệm thuộc đoạn $[0;\\pi]$ của phương trình $\\sin x+\\sin2x+\\sin3x=0$ là",
+          "options": [
+            "$2$",
+            "$3$",
+            "$5$",
+            "$4$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$\\sin x+\\sin3x=2\\sin2x\\cos x$ nên phương trình thành $\\sin2x\\,(2\\cos x+1)=0$. $\\sin2x=0$ cho $0;\\dfrac{\\pi}{2};\\pi$; $\\cos x=-\\dfrac12$ cho $\\dfrac{2\\pi}{3}$. Có $4$ nghiệm. Chọn D.",
+          "verify": "(()=>{let c=0;for(let k=0;k<=1200;k++){const x=k*Math.PI/1200;if(Math.abs(Math.sin(x)+Math.sin(2*x)+Math.sin(3*x))<1e-9)c++}return c})()",
+          "muc": "VD",
+          "dang": "Giải phương trình lượng giác đưa về dạng tích",
+          "kien_thuc": "Công thức biến tổng thành tích"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giá trị lớn nhất của hàm số $y=\\cos^2x+4\\sin x+1$ bằng",
+          "options": [
+            "$6$",
+            "$5$",
+            "$2$",
+            "$-3$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "Đặt $t=\\sin x\\in[-1;1]$: $y=-t^2+4t+2$ đồng biến trên $[-1;1]$ nên lớn nhất tại $t=1$: $y=5$. Phương án $6$ là giá trị tại $t=2$, nằm ngoài đoạn. Chọn B.",
+          "verify": "(()=>{let m=-99;for(let k=0;k<=3600;k++){const x=k*Math.PI/1800;m=Math.max(m,Math.cos(x)**2+4*Math.sin(x)+1)}return Math.round(m*1000)/1000})()",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất bằng cách đặt ẩn phụ",
+          "kien_thuc": "Tập giá trị của hàm số lượng giác"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho $\\tan\\alpha=2$. Giá trị của biểu thức $\\dfrac{\\sin\\alpha+3\\cos\\alpha}{2\\sin\\alpha-\\cos\\alpha}$ bằng",
+          "options": [
+            "$\\dfrac52$",
+            "$1$",
+            "$\\dfrac53$",
+            "$\\dfrac35$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Chia tử và mẫu cho $\\cos\\alpha\\ne0$: $\\dfrac{\\tan\\alpha+3}{2\\tan\\alpha-1}=\\dfrac53$. Chọn C.",
+          "muc": "TH",
+          "dang": "Tính giá trị biểu thức khi biết tan",
+          "kien_thuc": "Hệ thức lượng giác cơ bản"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho cấp số cộng $(u_n)$ có $u_1=-20$, công sai $d=3$. Gọi $S_n$ là tổng $n$ số hạng đầu tiên. Giá trị nhỏ nhất của $S_n$ là",
+          "options": [
+            "$-77$",
+            "$-76$",
+            "$-75$",
+            "$-72$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$u_n=3n-23<0\\Leftrightarrow n\\le7$; từ $n=8$ số hạng dương. Vậy $S_n$ nhỏ nhất khi $n=7$: $S_7=\\dfrac{7(-20-2)}{2}=-77$. Chọn A.",
+          "verify": "(()=>{let s=0,m=0;for(let n=1;n<=100;n++){s+=-20+3*(n-1);m=Math.min(m,s)}return m})()",
+          "muc": "VD",
+          "dang": "Tìm giá trị nhỏ nhất của tổng cấp số cộng",
+          "kien_thuc": "Tổng của cấp số cộng"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Tìm $x$ để ba số $x-2$, $x+1$, $x+7$ theo thứ tự đó lập thành một cấp số nhân.",
+          "options": [
+            "$x=-5$",
+            "$x=5$",
+            "$x=3$",
+            "$x=15$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$(x+1)^2=(x-2)(x+7)\\Leftrightarrow x^2+2x+1=x^2+5x-14\\Leftrightarrow x=5$. Khi đó ba số là $3;6;12$. Chọn B.",
+          "muc": "TH",
+          "dang": "Tìm ẩn để ba số lập thành cấp số nhân",
+          "kien_thuc": "Tính chất của cấp số nhân"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Giới hạn $\\lim\\dfrac{1+3+5+\\dots+(2n-1)}{3n^2+4}$ bằng",
+          "options": [
+            "$\\dfrac23$",
+            "$\\dfrac16$",
+            "$\\dfrac13$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Tử là tổng $n$ số lẻ đầu tiên, bằng $n^2$. $\\lim\\dfrac{n^2}{3n^2+4}=\\dfrac13$. Chọn C.",
+          "muc": "VD",
+          "dang": "Tính giới hạn dãy số có tổng ở tử",
+          "kien_thuc": "Tổng cấp số cộng; giới hạn dãy số"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho các số thực $a$, $b$ thỏa mãn $\\lim\\limits_{x\\to+\\infty}\\left(\\dfrac{x^2+1}{x+1}+ax-b\\right)=3$. Giá trị của $a+b$ bằng",
+          "options": [
+            "$-5$",
+            "$3$",
+            "$5$",
+            "$-3$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$\\dfrac{x^2+1}{x+1}=x-1+\\dfrac2{x+1}$ nên biểu thức bằng $(1+a)x-1-b+\\dfrac2{x+1}$. Giới hạn hữu hạn khi $a=-1$; khi đó $-1-b=3\\Rightarrow b=-4$. Vậy $a+b=-5$. Chọn A.",
+          "verify": "(()=>{const a=-1,x=1e6,b=Math.round((x*x+1)/(x+1)+a*x-3);return a+b})()",
+          "muc": "VDC",
+          "dang": "Tìm tham số từ giới hạn tại vô cực",
+          "kien_thuc": "Giới hạn hàm số tại vô cực"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Phương trình $x^3-3x+1=0$ có bao nhiêu nghiệm thuộc khoảng $(-2;2)$?",
+          "options": [
+            "$0$",
+            "$1$",
+            "$2$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "$f(x)=x^3-3x+1$ liên tục; $f(-2)=-1$, $f(0)=1$, $f(1)=-1$, $f(2)=3$ đổi dấu ba lần nên có ít nhất $3$ nghiệm. Phương trình bậc ba có không quá $3$ nghiệm, vậy có đúng $3$. Chọn D.",
+          "verify": "(()=>{let c=0;const f=x=>x*x*x-3*x+1;for(let x=-2+0.00037;x+0.001<2;x+=0.001)if(f(x)*f(x+0.001)<0)c++;return c})()",
+          "muc": "VD",
+          "dang": "Xác định số nghiệm nhờ tính liên tục",
+          "kien_thuc": "Định lí giá trị trung gian"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm tam giác $ABD$, $M$ là điểm trên cạnh $BC$ sao cho $BM=2MC$ (hình bên). Đường thẳng $MG$ song song với mặt phẳng",
+          "options": [
+            "$(ABC)$",
+            "$(ABD)$",
+            "$(ACD)$",
+            "$(BCD)$"
+          ],
+          "answer": 2,
+          "points": 0.25,
+          "explanation": "Gọi $E$ là trung điểm $AD$. Ta có $\\dfrac{BG}{BE}=\\dfrac23=\\dfrac{BM}{BC}$ nên $MG\\parallel CE$. Mà $CE\\subset(ACD)$, $MG\\not\\subset(ACD)$ nên $MG\\parallel(ACD)$. Chọn C.",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-09.svg",
+          "muc": "VD",
+          "dang": "Chứng minh đường thẳng song song mặt phẳng nhờ tỉ số",
+          "kien_thuc": "Trọng tâm; định lí Thalès đảo"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AD$, $AA'$ (hình bên). Mặt phẳng $(MNP)$ song song với mặt phẳng nào sau đây?",
+          "options": [
+            "$(A'BD)$",
+            "$(A'BC)$",
+            "$(AB'D')$",
+            "$(A'C'D)$"
+          ],
+          "answer": 0,
+          "points": 0.25,
+          "explanation": "$MN\\parallel BD$ và $MP\\parallel A'B$ (các đường trung bình). Hai đường cắt nhau $MN$, $MP$ cùng song song với $(A'BD)$ nên $(MNP)\\parallel(A'BD)$. Chọn A.",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-10.svg",
+          "muc": "VD",
+          "dang": "Chứng minh hai mặt phẳng song song trong hình hộp",
+          "kien_thuc": "Hai mặt phẳng song song"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Cho tứ diện $ABCD$ có tất cả các cạnh bằng $8$. Gọi $M$ là trung điểm của $AB$. Mặt phẳng $(\\alpha)$ đi qua $M$ và song song với $AC$, $BD$ cắt tứ diện theo một tứ giác (hình bên). Chu vi của tứ giác đó bằng",
+          "options": [
+            "$8$",
+            "$12$",
+            "$24$",
+            "$16$"
+          ],
+          "answer": 3,
+          "points": 0.25,
+          "explanation": "Thiết diện là tứ giác $MNPQ$ với $N$, $P$, $Q$ lần lượt là trung điểm của $BC$, $CD$, $DA$ (do $MN\\parallel AC$, $MQ\\parallel BD$). $MN=PQ=\\dfrac{AC}{2}=4$, $NP=MQ=\\dfrac{BD}{2}=4$. Chu vi bằng $16$. Chọn D.",
+          "verify": "4*(8/2)",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-11.svg",
+          "muc": "VD",
+          "dang": "Dựng thiết diện của tứ diện và tính chu vi",
+          "kien_thuc": "Đường thẳng song song mặt phẳng; đường trung bình"
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Khối lượng (gam) của $40$ quả xoài được cho trong bảng sau (hàng trên là các nhóm, hàng dưới là số quả):$$\\begin{array}{|c|c|c|c|}\\hline [250;300) & [300;350) & [350;400) & [400;450) \\\\\\hline 6 & 10 & 16 & 8 \\\\\\hline\\end{array}$$Tứ phân vị thứ ba $Q_3$ của mẫu số liệu ghép nhóm trên là",
+          "options": [
+            "$320$",
+            "$393{,}75$",
+            "$362{,}5$",
+            "$375$"
+          ],
+          "answer": 1,
+          "points": 0.25,
+          "explanation": "$\\dfrac{3n}{4}=30$; tần số tích lũy trước nhóm $[350;400)$ là $16$. $Q_3=350+\\dfrac{30-16}{16}\\cdot50=393{,}75$. Chọn B.",
+          "verify": "((u,n,p)=>{const N=n.reduce((a,b)=>a+b,0);let C=0;for(let i=0;i<n.length;i++){if(C+n[i]>=p*N)return u[i]+(p*N-C)/n[i]*(u[i+1]-u[i]);C+=n[i]}})([250,300,350,400,450],[6,10,16,8],0.75)",
+          "muc": "VD",
+          "dang": "Tính tứ phân vị của mẫu số liệu ghép nhóm",
+          "kien_thuc": "Tứ phân vị",
+          "thuc_te": true,
+          "bam_may": true
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=2\\cos^2x-2\\sqrt3\\sin x\\cos x$.",
+          "options": [
+            "$f(x)=2\\cos\\left(2x+\\dfrac{\\pi}{3}\\right)+1$.",
+            "Chu kì tuần hoàn của hàm số là $2\\pi$.",
+            "Tập giá trị của hàm số là $[-1;3]$.",
+            "Phương trình $f(x)=0$ có đúng hai nghiệm thuộc đoạn $[0;\\pi]$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 1,
+          "explanation": "a) Đúng: $f(x)=1+\\cos2x-\\sqrt3\\sin2x=2\\cos\\left(2x+\\dfrac{\\pi}{3}\\right)+1$. b) Sai: chu kì là $\\dfrac{2\\pi}{2}=\\pi$. c) Đúng vì $-1\\le\\cos\\left(2x+\\dfrac{\\pi}{3}\\right)\\le1$. d) Đúng: $\\cos\\left(2x+\\dfrac{\\pi}{3}\\right)=-\\dfrac12$ cho $x=\\dfrac{\\pi}{6}$, $x=\\dfrac{\\pi}{2}$.",
+          "verify": "(()=>{const P=Math.PI,f=x=>2*Math.cos(x)**2-2*Math.sqrt(3)*Math.sin(x)*Math.cos(x),n=(a,b)=>Math.abs(a-b)<1e-9,xs=[...Array(1201).keys()].map(k=>k*P/1200),v=xs.map(f),pi=xs.every(x=>n(f(x+P),f(x)));return [xs.every(x=>n(f(x),2*Math.cos(2*x+P/3)+1)),!pi,n(Math.max(...v),3)&&n(Math.min(...v),-1),xs.filter(x=>n(f(x),0)).length===2]})()",
+          "muc": "VD",
+          "dang": "Biến đổi và khảo sát hàm số lượng giác",
+          "kien_thuc": "Công thức cộng; chu kì; tập giá trị"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Một ao nuôi ban đầu có $1000$ con cá. Cứ sau mỗi tháng, số cá tăng thêm $10\\%$ so với đầu tháng đó, sau đó người ta thu hoạch $50$ con. Gọi $u_n$ là số cá trong ao sau $n$ tháng theo mô hình này ($u_0=1000$).",
+          "options": [
+            "$u_1=1050$.",
+            "$(u_n)$ là một cấp số cộng.",
+            "Dãy số $(v_n)$ với $v_n=u_n-500$ là cấp số nhân có công bội $1{,}1$.",
+            "Sau ít nhất $11$ tháng thì số cá trong ao lớn hơn $2000$ con."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "$u_{n+1}=1{,}1u_n-50$. a) Đúng: $u_1=1100-50=1050$. b) Sai: $u_2=1105$, $u_2-u_1=55\\ne u_1-u_0=50$. c) Đúng: $v_{n+1}=1{,}1u_n-550=1{,}1v_n$, $v_0=500$. d) Sai: $u_n=500+500\\cdot1{,}1^n>2000\\Leftrightarrow1{,}1^n>3$; $1{,}1^{11}\\approx2{,}85$, $1{,}1^{12}\\approx3{,}14$ nên phải ít nhất $12$ tháng.",
+          "verify": "(()=>{const u=[1000];for(let i=1;i<=30;i++)u.push(1.1*u[i-1]-50);const n=(a,b)=>Math.abs(a-b)<1e-6,k=u.findIndex(x=>x>2000);return [n(u[1],1050),n(u[2]-u[1],u[1]-u[0]),u.slice(1).every((x,i)=>n((x-500)/(u[i]-500),1.1)),k===11]})()",
+          "bam_may": true,
+          "muc": "VDC",
+          "dang": "Mô hình hóa dãy số cho bởi công thức truy hồi",
+          "kien_thuc": "Dãy số; cấp số nhân",
+          "thuc_te": true
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $I$, $J$, $K$ lần lượt là tâm của các hình bình hành $ACC'A'$, $BCC'B'$, $ABB'A'$ (hình bên).",
+          "options": [
+            "$IJ\\parallel(ABB'A')$.",
+            "$(IJK)\\parallel(ABC)$.",
+            "Hai đường thẳng $AJ$ và $BI$ chéo nhau.",
+            "$IJ=AB$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 1,
+          "explanation": "$I$, $J$, $K$ lần lượt là trung điểm của $AC'$, $BC'$, $AB'$. a) Đúng: $IJ$ là đường trung bình tam giác $C'AB$ nên $IJ\\parallel AB$. b) Đúng: tương tự $JK\\parallel A'C'\\parallel AC$ (trong tam giác $A'BC'$, $J$, $K$ cũng là trung điểm của $BC'$, $BA'$), nên $(IJK)$ có hai đường cắt nhau song song với $(ABC)$. c) Sai: $A$, $B$, $I$, $J$ cùng thuộc mặt phẳng $(ABC')$ và $AJ$, $BI$ là hai trung tuyến của tam giác $ABC'$ nên chúng cắt nhau. d) Sai: $IJ=\\dfrac12AB$.",
+          "verify": "(()=>{const sub=(p,q)=>p.map((x,i)=>x-q[i]),add=(p,q)=>p.map((x,i)=>x+q[i]),mul=(k,p)=>p.map(x=>k*x),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),len=p=>Math.sqrt(dot(p,p)),eq=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-9),cr=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],par=(p,q)=>len(cr(p,q))<1e-9,near=(a,b)=>Math.abs(a-b)<1e-9,deg=t=>t*Math.PI/180;const nrm=(A,B,C)=>cr(sub(B,A),sub(C,A)),lineParPlane=(P,u,A,B,C)=>{const n=nrm(A,B,C);return near(dot(u,n),0)&&!near(dot(sub(P,A),n),0)},planePar=(A,B,C,D,E,F)=>{const n=nrm(A,B,C),m=nrm(D,E,F);return par(n,m)&&!near(dot(sub(D,A),n),0)};const A=[0,0,0],B=[4,0,0],C=[1,3,0],h=[1,1,5],A1=add(A,h),B1=add(B,h),C1=add(C,h),m=(p,q)=>mul(.5,add(p,q)),I=m(A,C1),J=m(B,C1),K=m(A,B1),copl=near(dot(cr(sub(J,A),sub(I,B)),sub(B,A)),0);return [lineParPlane(I,sub(J,I),A,B,B1),planePar(I,J,K,A,B,C),!copl,near(len(sub(J,I)),len(sub(B,A)))]})()",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-15.svg",
+          "muc": "VD",
+          "dang": "Chứng minh song song, đồng quy trong lăng trụ",
+          "kien_thuc": "Đường trung bình; hai mặt phẳng song song"
+        },
+        {
+          "kind": "tf",
+          "prompt": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{2x+5}-3}{x-2} & \\text{khi } x>2\\\\ x^2+mx & \\text{khi } x\\le2\\end{cases}$ với $m$ là tham số.",
+          "options": [
+            "$\\lim\\limits_{x\\to2^+}f(x)=\\dfrac16$.",
+            "$f(2)=4+2m$.",
+            "Hàm số liên tục tại $x=2$ khi $m=-\\dfrac{11}{6}$.",
+            "Khi $m=0$, hàm số liên tục trên $\\mathbb{R}$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 1,
+          "explanation": "a) Sai: $\\dfrac{\\sqrt{2x+5}-3}{x-2}=\\dfrac{2}{\\sqrt{2x+5}+3}\\to\\dfrac13$. b) Đúng. c) Đúng: $4+2m=\\dfrac13\\Leftrightarrow m=-\\dfrac{11}{6}$. d) Sai: $m=0$ thì $f(2)=4\\ne\\dfrac13$.",
+          "verify": "(()=>{const L=(Math.sqrt(2*(2+1e-7)+5)-3)/1e-7,n=(a,b)=>Math.abs(a-b)<1e-5,f2=m=>4+2*m;return [n(L,1/6),n(f2(7),2**2+7*2),n(f2(-11/6),L),n(f2(0),L)]})()",
+          "muc": "VD",
+          "dang": "Xét tính liên tục của hàm chứa căn theo tham số",
+          "kien_thuc": "Hàm số liên tục; giới hạn một bên"
+        },
+        {
+          "kind": "short",
+          "prompt": "Mực nước tại một bến tàu sau $t$ giờ kể từ $0$ giờ được mô hình hóa bởi $h(t)=10+3\\cos\\left(\\dfrac{\\pi t}{6}+\\dfrac{\\pi}{3}\\right)$ (mét). Tàu chỉ vào được bến khi $h(t)\\ge11{,}5$. Trong một ngày ($0\\le t\\le24$), có tổng cộng bao nhiêu giờ tàu có thể vào bến?",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "explanation": "$h\\ge11{,}5\\Leftrightarrow\\cos\\left(\\dfrac{\\pi t}{6}+\\dfrac{\\pi}{3}\\right)\\ge\\dfrac12\\Leftrightarrow12k-4\\le t\\le12k$. Trên $[0;24]$ được hai đoạn $[8;12]$ và $[20;24]$, tổng cộng $8$ giờ.",
+          "verify": "(()=>{let c=0;const N=24000;for(let i=0;i<N;i++){const t=(i+0.5)*24/N;if(10+3*Math.cos(Math.PI*t/6+Math.PI/3)>=11.5)c++}return Math.round(c*24/N*100)/100})()",
+          "muc": "VDC",
+          "dang": "Giải bất phương trình lượng giác trong bài toán thực tế",
+          "kien_thuc": "Đường tròn lượng giác; hàm số côsin",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Một bức tường trang trí được xếp bằng $1200$ viên gạch: hàng dưới cùng có $98$ viên, mỗi hàng phía trên ít hơn hàng ngay dưới nó $4$ viên. Hỏi bức tường có bao nhiêu hàng gạch?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "explanation": "$S_n=\\dfrac{n\\,[2\\cdot98-4(n-1)]}{2}=n(100-2n)=1200\\Leftrightarrow n^2-50n+600=0$, $n=20$ hoặc $n=30$. Với $n=30$ thì $u_{30}=98-29\\cdot4<0$ (loại). Vậy có $20$ hàng.",
+          "verify": "(()=>{let s=0,n=0,u=98;while(u>0&&s<1200){s+=u;u-=4;n++}return s===1200?n:-1})()",
+          "muc": "VD",
+          "dang": "Tìm số số hạng của cấp số cộng khi biết tổng",
+          "kien_thuc": "Tổng của cấp số cộng",
+          "thuc_te": true
+        },
+        {
+          "kind": "short",
+          "prompt": "Tính giới hạn $\\lim\\limits_{x\\to0}\\dfrac{\\sqrt{1+4x}-\\sqrt{1-2x}}{x}$.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "explanation": "Nhân liên hợp: $\\dfrac{6x}{x\\left(\\sqrt{1+4x}+\\sqrt{1-2x}\\right)}\\to\\dfrac{6}{2}=3$.",
+          "verify": "(()=>{const x=1e-6;return Math.round((Math.sqrt(1+4*x)-Math.sqrt(1-2*x))/x*1000)/1000})()",
+          "muc": "VD",
+          "dang": "Khử dạng 0/0 với hiệu hai căn",
+          "kien_thuc": "Giới hạn hàm số"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho các số thực $a>0$, $b$ thỏa mãn $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{ax^2+bx}-3x\\right)=2$. Tính $a+b$.",
+          "answer": [
+            "21"
+          ],
+          "points": 0.5,
+          "explanation": "Giới hạn hữu hạn khi $\\sqrt a=3\\Rightarrow a=9$. Khi đó $\\sqrt{9x^2+bx}-3x=\\dfrac{bx}{\\sqrt{9x^2+bx}+3x}\\to\\dfrac b6=2\\Rightarrow b=12$. Vậy $a+b=21$.",
+          "verify": "(()=>{const x=1e7;for(let a=1;a<=20;a++)for(let b=-30;b<=30;b++){const v=((a-9)*x*x+b*x)/(Math.sqrt(a*x*x+b*x)+3*x);if(Math.abs(v-2)<1e-4)return a+b}return -1})()",
+          "muc": "VDC",
+          "dang": "Tìm hai tham số từ một giới hạn hữu hạn",
+          "kien_thuc": "Giới hạn tại vô cực của hàm chứa căn"
+        },
+        {
+          "kind": "short",
+          "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành với $BD=18$. Gọi $M$ là trung điểm của $SC$. Mặt phẳng chứa $AM$ và song song với $BD$ cắt $SB$, $SD$ lần lượt tại $E$, $F$ (hình bên). Tính độ dài đoạn $EF$.",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "explanation": "Gọi $O=AC\\cap BD$, $I=SO\\cap AM$: $I$ là giao của hai trung tuyến tam giác $SAC$ nên là trọng tâm, $\\dfrac{SI}{SO}=\\dfrac23$. Giao tuyến $EF$ của mặt phẳng đã cho với $(SBD)$ đi qua $I$ và song song với $BD$, nên $EF=\\dfrac23BD=12$.",
+          "verify": "18*2/3",
+          "image": "hinh/on-tap-hk1-03/gioi-cau-21.svg",
+          "muc": "VD",
+          "dang": "Dựng thiết diện song song với một đường thẳng và tính độ dài",
+          "kien_thuc": "Giao tuyến song song; trọng tâm"
+        },
+        {
+          "kind": "short",
+          "prompt": "Tuổi của những người tham dự một buổi hội thảo được cho trong bảng sau (hàng trên là các nhóm tuổi, hàng dưới là số người; $x$, $y$ chưa biết):$$\\begin{array}{|c|c|c|c|}\\hline [10;20) & [20;30) & [30;40) & [40;50) \\\\\\hline 5 & x & y & 5 \\\\\\hline\\end{array}$$Biết có tất cả $41$ người và mốt của mẫu số liệu bằng $28$. Tìm $x$.",
+          "answer": [
+            "17"
+          ],
+          "points": 0.5,
+          "explanation": "$x+y=31$. Mốt bằng $28$ nên nhóm chứa mốt là $[20;30)$: $28=20+\\dfrac{x-5}{(x-5)+(x-y)}\\cdot10\\Rightarrow x-5=0{,}8\\,(2x-y-5)$. Thay $y=31-x$: $x-5=0{,}8\\,(3x-36)\\Rightarrow x=17$.",
+          "verify": "(()=>{const mode=((u,n)=>{let j=0;n.forEach((x,i)=>{if(x>n[j])j=i});const a=n[j]-(n[j-1]||0),b=n[j]-(n[j+1]||0);return u[j]+a/(a+b)*(u[j+1]-u[j])});for(let x=0;x<=31;x++){const y=31-x;if(x>y&&x>5&&Math.abs(mode([10,20,30,40,50],[5,x,y,5])-28)<1e-9)return x}return -1})()",
+          "bam_may": true,
+          "muc": "VDC",
+          "dang": "Tìm tần số chưa biết khi biết mốt",
+          "kien_thuc": "Mốt của mẫu số liệu ghép nhóm",
+          "thuc_te": true
+        }
+      ]
+    }
+  ]
+}
