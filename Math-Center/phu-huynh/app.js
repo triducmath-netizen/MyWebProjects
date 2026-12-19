@@ -43,7 +43,7 @@ function renderLogin() {
   const form = el('form', { class: 'form-grid', novalidate: true },
     el('label', {}, 'Mã học sinh, hoặc số điện thoại / email của phụ huynh',
       el('input', { name: 'code', required: true, autocomplete: 'username',
-        placeholder: 'Ví dụ: TD0123 hoặc 0912345678', value: lastCode })),
+        placeholder: 'Ví dụ: TDM000123 hoặc 0912345678', value: lastCode })),
     passwordField('Mật khẩu', { name: 'password', required: true, autocomplete: 'current-password' }),
     rememberCheckbox(),
     btn, msg);
@@ -84,7 +84,9 @@ function forgotPassword() {
       ', hoặc nhờ giáo viên Trí Đức Math cấp lại. Em sẽ nhận một mật khẩu tạm gồm 6 chữ số; em đăng nhập bằng mật khẩu đó rồi đặt mật khẩu mới.'),
     el('p', { class: 'muted small', text: 'Vì sao không tự đặt lại được? Nếu ai biết mã học sinh cũng tự đặt lại được thì người khác có thể vào tài khoản của em.' }),
     el('h3', { text: 'Phụ huynh' }),
-    el('p', { text: 'Vui lòng liên hệ giáo viên Trí Đức Math qua Zalo để được cấp lại mật khẩu.' })));
+    el('p', {}, 'Vui lòng nhắn Zalo cho giáo viên Trí Đức Math qua số ',
+      el('a', { href: 'https://zalo.me/0904440886', target: '_blank', rel: 'noopener', text: '0904 440 886' }),
+      ' (hoặc gọi 0347 176 606) để được cấp lại mật khẩu.')));
 }
 
 // ---------- Phụ huynh tự đăng ký ----------
@@ -156,7 +158,9 @@ async function renderDashboard(user) {
   if (profile && profile.role !== 'parent') {
     app.replaceChildren(el('div', { class: 'panel narrow-panel' },
       el('h2', { text: 'Đây là tài khoản giáo viên' }),
-      el('p', {}, 'Vui lòng dùng ', el('a', { href: '../giao-vien/', text: 'trang giáo viên' }), '.')));
+      el('p', {}, 'Vui lòng dùng ', el('a', { href: '../giao-vien/', text: 'trang giáo viên' }),
+        ', hoặc đăng xuất để đăng nhập bằng tài khoản học sinh / phụ huynh.'),
+      el('button', { class: 'btn btn-outline', onclick: logout, text: 'Đăng xuất' })));
     return;
   }
 
