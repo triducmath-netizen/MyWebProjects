@@ -2,7 +2,7 @@ import {
   sb, logout, configured, $, el, loginToEmail, phoneToEmail, weekLabel, fmtNum, fmtDateTime, mondayOf, toISODate,
   toast, errMsg, openDialog, showFiles, notConfiguredNotice, uploadTo,
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
-} from '../portal/common.js?v=20261212a';
+} from '../portal/common.js?v=20261219j';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds, duplicateQuizIds } from './quiz.js?v=20261225a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';

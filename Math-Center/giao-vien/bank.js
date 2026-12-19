@@ -2,8 +2,8 @@
 // tìm kiếm + lọc theo loại đề và mức độ; nút "Giao bài" ngay cạnh từng đề.
 // Giáo viên: xem, sửa, giao đề. Chỉ quản trị viên: ẩn/hiện, xóa đề.
 // Quyền được kiểm tra trên máy chủ (RLS); giao diện chỉ ẩn nút cho gọn.
-import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261212a';
-import { fmtDeadline } from '../portal/quiz-common.js?v=20261221a';
+import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261219j';
+import { fmtDeadline } from '../portal/quiz-common.js?v=20261219j';
 import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261225a';
 
 export const LEVELS = [['tb', 'Mức độ 1'], ['kha', 'Mức độ 2'], ['gioi', 'Mức độ 3']];

@@ -4,7 +4,7 @@
 // (supabase/migrations/20261211000000_student_questions.sql).
 import {
   sb, el, toast, errMsg, uploadTo, signedUrls, showFiles, askConfirm, openDialog, fmtDateTime, FILE_ACCEPT, BUCKET,
-} from './common.js?v=20261212a';
+} from './common.js?v=20261219j';
 
 const STUDENT_ACCEPT = 'image/*,application/pdf,.pdf';
 const MAX_FILES = 10;

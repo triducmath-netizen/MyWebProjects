@@ -2,7 +2,7 @@ import {
   sb, logout, configured, $, el, normalizeCode, mondayOf, toISODate, weekLabel, fmtNum,
   randomPassword, uploadTo, toast, errMsg, openDialog, showFiles, FILE_ACCEPT, fileKind, notConfiguredNotice, formatLinkCode, displayLogin,
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm, copyBox, fmtDateTime,
-} from '../portal/common.js?v=20261212a';
+} from '../portal/common.js?v=20261219j';
 import { SUPABASE_URL } from '../portal/config.js';
 import { renderQuizTab } from './quiz.js?v=20261225a';
 import { renderBankTab } from './bank.js?v=20261225a';

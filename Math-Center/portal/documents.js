@@ -1,5 +1,5 @@
 // Tab "Tài liệu" trên trang giáo viên: tải PDF lên kho công khai, hiện ở trang /tai-lieu/.
-import { sb, el, errMsg, toast, askConfirm, openDialog } from './common.js?v=20261212a';
+import { sb, el, errMsg, toast, askConfirm, openDialog } from './common.js?v=20261219j';
 
 const BUCKET = 'tai-lieu';
 const MAX_MB = 50; // khớp file_size_limit trong migration 20261218000000_documents.sql

@@ -3,7 +3,7 @@
 //   * phân tích từng bài: câu sai, dạng, kiến thức – kĩ năng, 5 năng lực cốt lõi môn Toán (CT GDPT 2018).
 // Dữ liệu lấy từ hàm class_week_report / student_week_report (supabase/migrations/20261213000000_weekly_reports.sql).
 // Trang in dựng bằng HTML (khổ A4) rồi in qua khung ẩn — trong hộp thoại in chọn "Lưu thành PDF" để gửi Zalo.
-import { el, fmtNum, mondayOf, toISODate } from './common.js?v=20261212a';
+import { el, fmtNum, mondayOf, toISODate } from './common.js?v=20261219j';
 
 // Mã · tên · gợi ý luyện tập.
 export const NANG_LUC = [
