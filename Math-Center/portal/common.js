@@ -29,8 +29,35 @@ const authStorage = {
     try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* bỏ qua */ }
   },
 };
+// ---------- Tự làm mới phiên khi máy chủ báo "JWT expired" ----------
+// Thẻ đăng nhập (JWT) chỉ sống 1 giờ. Supabase tự làm mới trước khi hết hạn, nhưng việc đó dựa vào
+// đồng hồ của máy: máy học sinh chạy chậm giờ, máy ngủ/khóa màn hình giữa giờ làm bài, hoặc tab bị
+// trình duyệt cho "ngủ" thì thẻ cũ vẫn bị gửi đi và máy chủ từ chối ("JWT expired") — học sinh không
+// nộp được bài. Ở đây: gặp lỗi đó thì buộc làm mới phiên rồi gửi lại yêu cầu đúng một lần.
+// Chỉ áp dụng cho dữ liệu (rest/storage/functions), không cho /auth/v1 để tránh vòng lặp.
+let refreshing = null;
+async function fetchWithJwtRetry(input, init = {}) {
+  const res = await fetch(input, init);
+  if (![400, 401, 403].includes(res.status) || !sb) return res;
+  const url = typeof input === 'string' ? input : (input?.url || String(input));
+  if (!/\/(rest|storage|functions)\/v1\//.test(url)) return res;
+  let body = '';
+  try { body = await res.clone().text(); } catch { return res; }
+  if (!/jwt expired|PGRST301|PGRST303/i.test(body)) return res;
+  refreshing ||= sb.auth.refreshSession().finally(() => { refreshing = null; });
+  let token = null;
+  try { token = (await refreshing)?.data?.session?.access_token || null; } catch { /* trả lỗi gốc */ }
+  if (!token) return res;
+  const headers = new Headers(init.headers || (input instanceof Request ? input.headers : undefined));
+  headers.set('Authorization', `Bearer ${token}`);
+  return fetch(input, { ...init, headers });
+}
+
 export const sb = configured
-  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: authStorage, persistSession: true, autoRefreshToken: true } })
+  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { storage: authStorage, persistSession: true, autoRefreshToken: true },
+    global: { fetch: fetchWithJwtRetry },
+  })
   : null;
 
 // Đăng xuất. Nếu phiên trên máy đã hỏng (hết hạn, không làm mới được) thì Supabase báo lỗi
@@ -264,6 +291,7 @@ export function errMsg(e) {
   if (/duplicate key.*code/i.test(m)) return 'Mã học sinh này đã tồn tại.';
   if (/duplicate key/i.test(m)) return 'Dữ liệu bị trùng.';
   if (/row-level security|permission denied/i.test(m)) return 'Bạn không có quyền thực hiện việc này.';
+  if (/jwt expired|PGRST30[13]|refresh token/i.test(m)) return 'Phiên đăng nhập đã hết hạn. Hãy tải lại trang và đăng nhập lại (bài đang làm vẫn được giữ trên máy)';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Mất kết nối mạng. Vui lòng thử lại.';
   if (/exceeded the maximum allowed size|Payload too large/i.test(m)) return 'File quá lớn (tối đa 10 MB mỗi file).';
   if (/mime type .* is not supported|invalid_mime_type/i.test(m)) return 'File không đúng định dạng. Chỉ nhận ảnh (JPG, PNG, WEBP), PDF hoặc Word.';

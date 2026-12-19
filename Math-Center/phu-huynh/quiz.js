@@ -1,8 +1,8 @@
 // Trang học sinh — làm bài trực tuyến, xem điểm và lời giải.
-import { sb, el, fmtNum, toast, errMsg, openDialog, fmtDateTime, askConfirm } from '../portal/common.js?v=20261212a';
+import { sb, el, fmtNum, toast, errMsg, openDialog, fmtDateTime, askConfirm } from '../portal/common.js?v=20261219j';
 import {
   rich, imageUrls, qImage, KIND_LABEL, LETTERS, TF_LETTERS, reviewQuestion, isAnswered, fmtDeadline, isMissed, MISSED_TEXT,
-} from '../portal/quiz-common.js?v=20261221a';
+} from '../portal/quiz-common.js?v=20261219j';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261221a';
 
 let timer = null;

@@ -1,5 +1,5 @@
 // Dùng chung cho trang giáo viên và trang học sinh: hiển thị công thức, hình, xem lại bài.
-import { el, sb, BUCKET, fmtNum } from './common.js?v=20261212a';
+import { el, sb, BUCKET, fmtNum } from './common.js?v=20261219j';
 
 let katex = null;
 try {

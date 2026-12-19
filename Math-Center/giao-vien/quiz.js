@@ -1,8 +1,8 @@
 // Trang giáo viên — Bài tập trực tuyến: soạn đề, giao bài, xem kết quả.
-import { sb, el, fmtNum, toast, errMsg, openDialog, uploadTo, BUCKET, fmtDateTime, askConfirm } from '../portal/common.js?v=20261212a';
+import { sb, el, fmtNum, toast, errMsg, openDialog, uploadTo, BUCKET, fmtDateTime, askConfirm } from '../portal/common.js?v=20261219j';
 import {
   rich, imageUrls, qImage, KIND_LABEL, DEFAULT_POINTS, LETTERS, TF_LETTERS, reviewQuestion, fmtDeadline, isMissed, MISSED_TEXT,
-} from '../portal/quiz-common.js?v=20261221a';
+} from '../portal/quiz-common.js?v=20261219j';
 import { downloadQuizPdf } from '../portal/pdf-export.js?v=20261221a';
 import { renderHomeworkPanel, renderHomeworkResults } from './homework.js?v=20261225a';
 

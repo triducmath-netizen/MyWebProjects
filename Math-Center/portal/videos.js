@@ -1,6 +1,6 @@
 // Video bài giảng theo khối lớp (bảng lesson_videos) — dùng chung cho trang học sinh và trang giáo viên.
 // Học sinh chỉ đọc được video của khối mình (máy chủ chặn bằng RLS), chia theo chuyên đề.
-import { sb, el, errMsg, toast, askConfirm, openDialog } from './common.js?v=20261212a';
+import { sb, el, errMsg, toast, askConfirm, openDialog } from './common.js?v=20261219j';
 
 export const NEW_DAYS = 30; // video đăng trong 30 ngày gần đây mà em chưa mở xem → "Mới"
 
