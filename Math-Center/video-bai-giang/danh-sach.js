@@ -43,5 +43,20 @@ window.VIDEO_BAI_GIANG = window.VIDEO_BAI_GIANG.filter(function (v) {
   return !v.hienLuc || Date.now() >= Date.parse(v.hienLuc);
 });
 
+// Xếp video mới nhất lên đầu theo ngày đăng (rồi theo giờ hienLuc), dù dòng trong danh sách có lệch thứ tự.
+// Cùng ngày, cùng giờ thì giữ nguyên thứ tự đã ghi.
+(function () {
+  function khoa(v) {
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v.ngay || '');
+    var ngay = m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : 0;
+    var gio = v.hienLuc ? Date.parse(v.hienLuc) : 0;
+    return [ngay, gio || 0];
+  }
+  window.VIDEO_BAI_GIANG = window.VIDEO_BAI_GIANG
+    .map(function (v, i) { return { v: v, i: i, k: khoa(v) }; })
+    .sort(function (a, b) { return (b.k[0] - a.k[0]) || (b.k[1] - a.k[1]) || (a.i - b.i); })
+    .map(function (x) { return x.v; });
+})();
+
 // Link kênh YouTube của Trí Đức Math (để trống '' nếu chưa có) — hiện nút "Xem kênh YouTube".
 window.KENH_YOUTUBE = 'https://www.youtube.com/@triducmath';
