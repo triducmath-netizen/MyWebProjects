@@ -132,7 +132,7 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
         el('button', { class: 'btn btn-outline btn-sm', text: h.published ? 'Thu hồi' : 'Giao lại',
           disabled: !h.published && !!openOf(h.lesson),
           title: !h.published && openOf(h.lesson) ? 'Lớp đang còn một lượt giao của bài này.' : null, onclick: async () => {
-          if (h.published && !await askConfirm(`Thu hồi "${h.lesson}"? Học sinh chưa làm sẽ không thấy bài nữa. Bài đã làm vẫn được giữ.`)) return;
+          if (h.published && !await askConfirm(`Thu hồi "${h.lesson}"? Bài không còn ở mục "Bài giáo viên giao" của học sinh. Bài đã làm và điểm vẫn được giữ.`)) return;
           const { error: e5 } = await sb.rpc('homework_set_published', { p_homework: h.id, p_published: !h.published });
           if (e5) { toast(errMsg(e5), 'error'); return; }
           toast(h.published ? 'Đã thu hồi.' : 'Đã giao lại.'); ctx.rerender();

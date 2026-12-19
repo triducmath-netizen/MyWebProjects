@@ -363,16 +363,18 @@ async function childTodoSection(student) {
 // và bài trắc nghiệm trực tuyến thầy cô giao cho cả lớp.
 //   list: chỗ vẽ danh sách; box: chỗ vẽ trang làm bài / kết quả; onBack: vẽ lại thẻ.
 export async function renderTeacherQuizzes(list, box, student, onBack) {
-  const cols = `${QUIZ_COLS}, student_id, homework_id, source_quiz_id, created_at`;
+  const cols = `${QUIZ_COLS}, student_id, homework_id, source_quiz_id, created_at, published`;
+  // Bài thầy cô đã thu hồi (published = false) không hiện ở thẻ này nữa, kể cả khi em đã làm
+  // (bài làm và điểm vẫn được giữ).
   const [direct, byQuiz, child] = await Promise.all([
-    sb.from('quizzes').select(cols).not('class_id', 'is', null).order('created_at', { ascending: false }),
+    sb.from('quizzes').select(cols).not('class_id', 'is', null).eq('published', true).order('created_at', { ascending: false }),
     loadAttempts(student),
     // Phụ huynh không đọc thẳng được đề con chưa làm → lấy thông tin đề qua child_quiz_list.
     readOnly ? sb.rpc('child_quiz_list', { p_student: student.id }).select(cols) : Promise.resolve({ data: [] }),
   ]);
   const error = direct.error || child.error;
   if (error) { list.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
-  const byId = new Map([...(child.data || []).filter((z) => z.class_id != null), ...(direct.data || [])].map((z) => [z.id, z]));
+  const byId = new Map([...(child.data || []).filter((z) => z.class_id != null && z.published), ...(direct.data || [])].map((z) => [z.id, z]));
   const quizzes = [...byId.values()].sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || '')));
   // Tài khoản có nhiều con: chỉ lấy bài của đúng con đang xem (bài đã làm vẫn giữ khi em chuyển lớp).
   const mine = (z) => byQuiz.has(z.id) || (z.student_id != null ? z.student_id === student.id : z.class_id === student.class_id);
