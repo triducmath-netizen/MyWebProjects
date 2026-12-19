@@ -123,6 +123,14 @@ body.portal { background: var(--tdm-paper); min-height: 100vh; display: flex; fl
 .toasts { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 1000; width: min(420px, calc(100% - 32px)); }
 .toast { padding: 12px 16px; border-radius: 10px; background: var(--tdm-navy); color: var(--tdm-white); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .toast.error { background: #B3261E; }
+/* Thanh báo câu hỏi mới / đăng ký học thử mới (trang giáo viên) */
+.new-banner { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 1001; width: min(640px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 12px 12px 16px; border-radius: 12px;
+  background: var(--tdm-navy); color: var(--tdm-white); box-shadow: 0 10px 28px rgba(0,0,0,.25); animation: new-banner-in .3s ease-out; }
+.new-banner-text { flex: 1 1 220px; font-weight: 600; }
+.new-banner .icon-btn { color: var(--tdm-white); font-size: 1.4rem; }
+@keyframes new-banner-in { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .new-banner { animation: none; } }
 
 .portal .site-footer { padding: 20px 0; }
 
@@ -419,6 +427,10 @@ details.class-tests > summary h2 { display: inline; font-size: 1.05rem; }
 .qa-picked li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--tdm-paper); border-radius: 8px; padding: 4px 4px 4px 12px; font-size: .9rem; }
 .qa-picked .icon-btn { font-size: 1.2rem; }
 .qa-files { display: grid; gap: 8px; }
+.qa-msg-acts { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+.qa-edit { max-width: min(680px, 100%); justify-self: end; width: 100%; }
+.qa-edit h3 { margin: 0; }
+.qa-edit .qa-picked label { gap: 8px; align-items: center; margin: 0; }
 .qa-files .row > .btn { flex: 0 0 auto; }
 .qa-ask, .qa-reply { max-width: 720px; }
 @media (max-width: 640px) {

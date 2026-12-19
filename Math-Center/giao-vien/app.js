@@ -10,7 +10,7 @@ import { renderOnlineTab } from './online-results.js?v=20261223a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261214a';
 import { renderDocumentAdmin } from '../portal/documents.js?v=20261216a';
 import { renderWeeklyReportTab, editAssessmentItems } from './weekly-report.js?v=20261221a';
-import { renderTeacherQA, teacherUnread } from '../portal/qa.js?v=20261216a';
+import { renderTeacherQA } from '../portal/qa.js?v=20261219a';
 
 const app = $('#app');
 const top = $('#top-actions');
@@ -21,7 +21,7 @@ const isAdmin = () => state.profile?.role === 'admin';
 if (!configured) {
   notConfiguredNotice(app);
 } else {
-  sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT') renderLogin(); });
+  sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT') { stopWatch(); renderLogin(); } });
   start();
 }
 
@@ -73,9 +73,11 @@ async function enter(user) {
   }
   top.replaceChildren(
     el('span', { class: 'who', text: profile.full_name || user.email }),
+    notifyPermissionButton(),
     el('button', { class: 'btn btn-outline btn-sm', onclick: logout, text: 'Đăng xuất' }));
   await Promise.all([loadClasses(), refreshTrialCount(), refreshQaCount()]);
   renderShell();
+  startWatch();
 }
 
 async function loadClasses() {
@@ -94,6 +96,7 @@ function renderShell() {
   const tabs = [['grades', 'Nhập kết quả'], ['quiz', 'Bài tập trực tuyến'], ['online', 'Kết quả trực tuyến'], ['report', 'Báo cáo tuần'], ['bank', 'Ngân hàng đề'], ['videos', 'Video bài giảng'], ['docs', 'Tài liệu'], ['qa', state.qaUnread ? `Hỏi đáp HS (${state.qaUnread} mới)` : 'Hỏi đáp HS'], ['students', 'Học sinh & tài khoản']];
   if (isAdmin()) tabs.push(['admin', 'Lớp & giáo viên'], ['trials', state.newTrials ? `Đăng ký học thử (${state.newTrials})` : 'Đăng ký học thử']);
   const view = el('div');
+  updateTitle();
   app.replaceChildren(
     el('div', { class: 'tabs', role: 'tablist' }, tabs.map(([id, label]) =>
       el('button', { class: 'tab', role: 'tab', 'aria-selected': String(state.tab === id), text: label,
@@ -123,14 +126,131 @@ function renderShell() {
   else renderAdmin(view);
 }
 
-// Số câu hỏi của học sinh gửi cho mình mà chưa xem (nhãn trên tab "Hỏi đáp HS").
+// Câu hỏi của học sinh gửi cho mình mà chưa xem (nhãn trên tab "Hỏi đáp HS").
+// Giữ danh sách id để biết câu nào vừa đến (kể cả khi học sinh hỏi thêm vào câu cũ).
 async function refreshQaCount() {
-  state.qaUnread = await teacherUnread(state.user.id).catch(() => 0);
+  const { data, count, error } = await sb.from('qa_threads').select('id', { count: 'exact' })
+    .eq('teacher_id', state.user.id).eq('teacher_unread', true).limit(200);
+  if (error) return;
+  state.qaUnread = count || 0;
+  state.qaIds = new Set((data || []).map((r) => r.id));
 }
 async function updateQaTab() {
   await refreshQaCount();
-  const tab = [...app.querySelectorAll('.tabs .tab')].find((b) => b.textContent.startsWith('Hỏi đáp HS'));
-  if (tab) tab.textContent = state.qaUnread ? `Hỏi đáp HS (${state.qaUnread} mới)` : 'Hỏi đáp HS';
+  updateTabLabels();
+}
+function updateTabLabels() {
+  for (const b of app.querySelectorAll('.tabs .tab')) {
+    if (b.textContent.startsWith('Hỏi đáp HS')) b.textContent = state.qaUnread ? `Hỏi đáp HS (${state.qaUnread} mới)` : 'Hỏi đáp HS';
+    else if (b.textContent.startsWith('Đăng ký học thử')) b.textContent = state.newTrials ? `Đăng ký học thử (${state.newTrials})` : 'Đăng ký học thử';
+  }
+  updateTitle();
+}
+// Tên trên thẻ trình duyệt: "(3) Trang giáo viên…" khi có việc mới.
+const BASE_TITLE = document.title;
+function updateTitle() {
+  const n = (state.qaUnread || 0) + (state.newTrials || 0);
+  document.title = n ? `(${n}) ${BASE_TITLE}` : BASE_TITLE;
+}
+
+// ---------- Thông báo câu hỏi mới / đăng ký học thử mới ----------
+// Trang tự kiểm tra mỗi phút (và ngay khi thầy cô quay lại thẻ này). Có việc mới:
+// hiện thanh báo ở đầu trang + tiếng "ting"; nếu đang mở cửa sổ khác thì báo lên máy (khi đã cho phép).
+const WATCH_MS = 60_000;
+let watchTimer = null;
+function startWatch() {
+  stopWatch();
+  // Lúc vừa đăng nhập: nhắc những việc đang chờ (không kêu).
+  const waiting = { qa: state.qaUnread || 0, trials: state.newTrials || 0 };
+  if (waiting.qa || waiting.trials) showNewBanner(waiting, true);
+  watchTimer = setInterval(checkNew, WATCH_MS);
+  document.addEventListener('visibilitychange', onVisible);
+}
+function stopWatch() {
+  clearInterval(watchTimer); watchTimer = null;
+  document.removeEventListener('visibilitychange', onVisible);
+  document.querySelector('.new-banner')?.remove();
+  document.title = BASE_TITLE;
+}
+function onVisible() { if (!document.hidden) checkNew(); }
+
+let checking = false;
+async function checkNew() {
+  if (checking || !state.user) return;
+  checking = true;
+  try {
+    const oldQa = state.qaIds || new Set();
+    const oldTrials = state.trialIds || new Set();
+    await Promise.all([refreshQaCount(), refreshTrialCount()]);
+    const qa = [...(state.qaIds || [])].filter((id) => !oldQa.has(id)).length;
+    const trials = [...(state.trialIds || [])].filter((id) => !oldTrials.has(id)).length;
+    updateTabLabels();
+    if (qa || trials) notifyNew({ qa, trials });
+  } finally { checking = false; }
+}
+
+function newText({ qa, trials }, waiting) {
+  const parts = [];
+  if (qa) parts.push(`${qa} câu hỏi ${waiting ? 'chưa xem' : 'mới'} của học sinh`);
+  if (trials) parts.push(`${trials} đăng ký học thử ${waiting ? 'chưa xử lý' : 'mới'}`);
+  return `${waiting ? 'Đang có' : 'Có'} ${parts.join(' và ')}.`;
+}
+
+function notifyNew(n) {
+  showNewBanner(n, false);
+  ding();
+  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+    try {
+      const note = new Notification('Trí Đức Math — trang giáo viên', { body: newText(n, false), icon: '../assets/logo-mark.svg', tag: 'tdm-teacher-new' });
+      note.onclick = () => { window.focus(); goTab(n.qa ? 'qa' : 'trials'); note.close(); };
+    } catch { /* trình duyệt không cho tạo thông báo: đã có thanh báo trong trang */ }
+  }
+}
+
+function goTab(id) {
+  document.querySelector('.new-banner')?.remove();
+  state.tab = id; state.quizId = null; state.quizResultsId = null; state.homeworkId = null; state.bankQuizId = null;
+  renderShell();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showNewBanner(n, waiting) {
+  document.querySelector('.new-banner')?.remove();
+  const banner = el('div', { class: 'new-banner', role: 'alert' },
+    el('span', { class: 'new-banner-text', text: `🔔 ${newText(n, waiting)}` }),
+    n.qa ? el('button', { type: 'button', class: 'btn btn-gold btn-sm', text: 'Xem câu hỏi', onclick: () => goTab('qa') }) : null,
+    n.trials ? el('button', { type: 'button', class: 'btn btn-gold btn-sm', text: 'Xem đăng ký', onclick: () => goTab('trials') }) : null,
+    el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Đóng thông báo', text: '×', onclick: () => banner.remove() }));
+  document.body.append(banner);
+}
+
+// Tiếng "ting" ngắn (trình duyệt có thể chặn nếu thầy cô chưa bấm gì trên trang).
+function ding() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+    o.connect(g).connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.65);
+    o.onended = () => ctx.close();
+  } catch { /* không phát được tiếng: bỏ qua */ }
+}
+
+// Nút "Bật thông báo": xin phép báo lên máy khi thầy cô đang mở cửa sổ khác.
+function notifyPermissionButton() {
+  if (!('Notification' in window) || Notification.permission !== 'default') return null;
+  const btn = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: '🔔 Bật thông báo',
+    title: 'Báo lên máy khi có câu hỏi mới hoặc đăng ký học thử mới, kể cả khi đang mở cửa sổ khác',
+    onclick: async () => {
+      const r = await Notification.requestPermission().catch(() => 'denied');
+      btn.remove();
+      toast(r === 'granted' ? 'Đã bật thông báo. Có câu hỏi hoặc đăng ký mới, máy sẽ báo cho thầy cô.'
+        : 'Trình duyệt chưa cho phép thông báo. Trang vẫn hiện thanh báo khi thầy cô đang mở trang.', r === 'granted' ? 'ok' : 'error');
+    } });
+  return btn;
 }
 
 function classSelect(onchange, { includeInactive = false } = {}) {
@@ -1012,8 +1132,10 @@ const TRIAL_OPEN = ['moi', 'da_goi'];
 // Số đăng ký học thử "Mới" (hiện trên tên thẻ) — chỉ quản trị.
 async function refreshTrialCount() {
   if (!isAdmin()) { state.newTrials = 0; return; }
-  const { count, error } = await sb.from('trial_signups').select('id', { count: 'exact', head: true }).eq('status', 'moi');
-  state.newTrials = error ? 0 : count || 0;
+  const { data, count, error } = await sb.from('trial_signups').select('id', { count: 'exact' }).eq('status', 'moi').limit(200);
+  if (error) return;
+  state.newTrials = count || 0;
+  state.trialIds = new Set((data || []).map((r) => r.id));
 }
 
 async function renderTrials(view) {
