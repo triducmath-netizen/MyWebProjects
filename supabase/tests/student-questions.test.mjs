@@ -116,6 +116,37 @@ await expect('Cô Hoa chuyển câu hỏi cho Thầy Tân', async () => { await 
 await expect('Sau khi chuyển, Cô Hoa không còn thấy', () => as('t2', 'select id from public.qa_threads'), rows(0));
 await expect('HS không dùng được hàm chuyển', () => as('a', `select public.qa_forward(1, '${U.t2}')`), errRes);
 
+// ---------- Sửa / xóa câu trả lời (20261219000000_qa_edit_answers.sql) ----------
+// Lúc này câu hỏi 1 thuộc Thầy Tân; lời nhắn: 1 (HS), 2 (Cô Hoa trả lời, giai.pdf), 3 (HS hỏi tiếp).
+await expect('Thầy Tân trả lời thêm', () => as('t', `select public.qa_post(1, 'Bước 2 dùng hằng đẳng thức')`), rows(1));
+await expect('Cô Hoa (đã chuyển đi) không sửa được', () => as('t2', `select public.qa_edit_message(2, 'x')`), errRes);
+await expect('HS không sửa được câu trả lời', () => as('a', `select public.qa_edit_message(2, 'x')`), errRes);
+await expect('HS không dùng hàm sửa cho lời nhắn của mình', () => as('a', `select public.qa_edit_message(1, 'x')`), errRes);
+await expect('GV không sửa lời nhắn của HS', () => as('t', `select public.qa_edit_message(1, 'x')`), errRes);
+await expect('Phụ huynh không sửa được', () => as('p', `select public.qa_edit_message(2, 'x')`), errRes);
+await expect('Thầy Tân sửa câu trả lời: đổi chữ, thay file', async () => {
+  await as('t', `insert into storage.objects (bucket_id, name) values ('tdm', 'qa/1/giai2.jpg')`);
+  return as('t', `select public.qa_edit_message(2, 'Lời giải đã sửa', array['qa/1/giai2.jpg'], array['qa/1/giai.pdf']) as removed`); },
+  (r, e) => !e && JSON.stringify(r.rows[0].removed) === '["qa/1/giai.pdf"]');
+await expect('HS thấy câu trả lời đã sửa, có dấu "đã sửa" và file mới', () => as('a',
+  `select m.body, m.edited_at, array(select path from public.qa_files f where f.message_id = m.id) as files from public.qa_messages m where m.id = 2`),
+  (r, e) => !e && r.rows[0].body === 'Lời giải đã sửa' && r.rows[0].edited_at && JSON.stringify(r.rows[0].files) === '["qa/1/giai2.jpg"]');
+await expect('Sửa xong HS có dấu "mới"', () => as('a', 'select student_unread from public.qa_threads where id = 1'),
+  (r, e) => !e && r.rows[0].student_unread === true);
+await expect('GV xóa được file đã gỡ khỏi câu trả lời', () => as('t', `delete from storage.objects where name = 'qa/1/giai.pdf'`), rows(1));
+await expect('Không sửa thành câu trả lời trống', () => as('t', `select public.qa_edit_message(2, ' ', '{}', array['qa/1/giai2.jpg'])`), errRes);
+await expect('Không gắn file của câu khác khi sửa', () => as('t', `select public.qa_edit_message(2, 'x', array['qa/9/a.jpg'])`), errRes);
+await expect('Quản trị sửa được', () => as('ad', `select public.qa_edit_message(4, 'Bước 2 dùng hằng đẳng thức số 3')`), rows(1));
+await expect('HS không xóa được câu trả lời', () => as('a', `select public.qa_delete_message(4)`), errRes);
+await expect('Cô Hoa (đã chuyển đi) không xóa được', () => as('t2', `select public.qa_delete_message(2)`), errRes);
+await expect('Thầy Tân xóa câu trả lời mới nhất → lại "chờ trả lời"', async () => {
+  await as('t', 'select public.qa_delete_message(4)');
+  return as('a', 'select status, student_unread, (select count(*)::int from public.qa_messages) as n from public.qa_threads where id = 1'); },
+  (r, e) => !e && r.rows[0].status === 'waiting' && r.rows[0].student_unread === false && r.rows[0].n === 3);
+await expect('Xóa câu trả lời trả về file để dọn kho', () => as('t', 'select public.qa_delete_message(2) as paths'),
+  (r, e) => !e && JSON.stringify(r.rows[0].paths) === '["qa/1/giai2.jpg"]');
+await expect('Câu trả lời đã xóa không còn hiện với HS', () => as('a', 'select id from public.qa_messages where id = 2'), rows(0));
+
 await expect('HS An tạo câu hỏi rồi xóa (chưa ai trả lời)', async () => {
   await as('a', `select public.qa_ask(1, '${U.t}', 'Gửi lỗi')`); return as('a', 'delete from public.qa_threads where id = 2'); }, rows(1));
 await expect('Khách (anon) không đọc được', () => as(null, 'select id from public.qa_threads'), errRes);

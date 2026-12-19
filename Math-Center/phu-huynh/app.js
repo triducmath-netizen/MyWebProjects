@@ -7,7 +7,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
 import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds, duplicateQuizIds } from './quiz.js?v=20261225a';
 import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
 import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
-import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261216a';
+import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261219a';
 
 const app = $('#app');
 // Mở sẵn "Bài giáo viên giao"; link .../phu-huynh/#video (từ trang Video bài giảng) mở thẳng tab video.

@@ -160,7 +160,7 @@ async function openThread(box, tid, { side, canPost, onBack, extra }) {
   box.replaceChildren(el('p', { class: 'muted', text: 'Đang tải…' }));
   const [th, ms] = await Promise.all([
     sb.from('qa_threads').select('*').eq('id', tid).single(),
-    sb.from('qa_messages').select('id, from_teacher, author_name, body, created_at, qa_files(path)').eq('thread_id', tid).order('id'),
+    sb.from('qa_messages').select('id, from_teacher, author_name, body, created_at, edited_at, qa_files(path)').eq('thread_id', tid).order('id'),
   ]);
   const error = th.error || ms.error;
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
@@ -176,24 +176,87 @@ async function openThread(box, tid, { side, canPost, onBack, extra }) {
         : `Hỏi ${t.teacher_name} · ${fmtDateTime(t.created_at)}` })),
     el('div', { class: 'acts' }, statusBadge(t), extra?.(t)));
 
-  const msgs = el('div', { class: 'qa-thread' }, ms.data.map((m) => bubble(m, side, t.subject)));
+  const again = () => openThread(box, tid, { side, canPost, onBack, extra });
+  // Giáo viên phụ trách / quản trị sửa, xóa được câu trả lời của phía giáo viên.
+  const canEdit = side === 'teacher' && canPost;
+  const msgs = el('div', { class: 'qa-thread' }, ms.data.map((m) => bubble(m, side, t.subject, canEdit ? { tid, done: again } : null)));
   const parts = [back, head, msgs];
-  if (canPost) parts.push(replyForm(tid, side, () => openThread(box, tid, { side, canPost, onBack, extra })));
+  if (canPost) parts.push(replyForm(tid, side, again));
   box.replaceChildren(...parts);
   // Lời nhắn mới nhất ở cuối: cuộn tới đó.
   msgs.lastElementChild?.scrollIntoView({ block: 'nearest' });
 }
 
-function bubble(m, side, subject) {
+function bubble(m, side, subject, edit) {
   const mine = m.from_teacher === (side === 'teacher');
   const paths = (m.qa_files || []).map((f) => f.path);
   const filesBox = el('div', { class: 'qa-attach' });
   if (paths.length) loadThumbs(filesBox, paths, subject);
-  return el('div', { class: `qa-msg ${m.from_teacher ? 'from-teacher' : 'from-student'}${mine ? ' mine' : ''}` },
+  const node = el('div', { class: `qa-msg ${m.from_teacher ? 'from-teacher' : 'from-student'}${mine ? ' mine' : ''}` },
     el('div', { class: 'qa-who' }, el('b', { text: m.author_name || (m.from_teacher ? 'Giáo viên' : 'Học sinh') }),
-      el('span', { class: 'muted small', text: ` · ${fmtDateTime(m.created_at)}` })),
+      el('span', { class: 'muted small', text: ` · ${fmtDateTime(m.created_at)}${m.edited_at ? ' · đã sửa' : ''}` })),
     m.body ? el('div', { class: 'qa-body', text: m.body }) : null,
-    paths.length ? filesBox : null);
+    paths.length ? filesBox : null,
+    edit && m.from_teacher ? el('div', { class: 'qa-msg-acts' },
+      el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Sửa',
+        onclick: () => { const f = answerEditForm(m, paths, edit, () => f.replaceWith(node)); node.replaceWith(f); } }),
+      el('button', { type: 'button', class: 'btn btn-danger btn-sm', text: 'Xóa', onclick: () => deleteMessage(m, edit) })) : null);
+  return node;
+}
+
+// Sửa một câu trả lời: sửa chữ, bỏ bớt file đã gửi, thêm file mới.
+function answerEditForm(m, paths, { tid, done }, cancel) {
+  const body = el('textarea', { rows: '4', maxlength: '4000' });
+  body.value = m.body || '';
+  const keep = paths.map((p) => el('input', { type: 'checkbox', checked: true, value: p }));
+  const picker = filePicker(FILE_ACCEPT, true);
+  const btn = el('button', { class: 'btn btn-gold', type: 'submit', text: 'Lưu' });
+  const form = el('form', { class: 'qa-msg from-teacher mine form-grid qa-edit' },
+    el('h3', { text: 'Sửa câu trả lời' }),
+    body,
+    paths.length ? el('div', {},
+      el('p', { class: 'muted small', text: 'File đã gửi (bỏ dấu tích để gỡ file):' }),
+      el('ul', { class: 'qa-picked' }, paths.map((p, i) => el('li', {},
+        el('label', { class: 'row' }, keep[i], el('span', { text: p.split('/').pop() })))))) : null,
+    picker.node,
+    el('div', { class: 'row' }, btn, el('button', { class: 'btn btn-outline', type: 'button', text: 'Hủy', onclick: cancel })));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const remove = keep.filter((c) => !c.checked).map((c) => c.value);
+    if (!body.value.trim() && !picker.files.length && remove.length === paths.length) {
+      toast('Câu trả lời trống. Muốn bỏ hẳn thì bấm "Xóa".', 'error'); return;
+    }
+    btn.disabled = true;
+    const added = [];
+    try {
+      for (let i = 0; i < picker.files.length; i++) {
+        btn.textContent = `Đang tải file ${i + 1}/${picker.files.length}…`;
+        added.push(await uploadTo(`qa/${tid}`, picker.files[i]));
+      }
+      btn.textContent = 'Đang lưu…';
+      const { data: removed, error } = await sb.rpc('qa_edit_message',
+        { p_msg: m.id, p_body: body.value, p_add_paths: added, p_remove_paths: remove });
+      if (error) throw error;
+      if (removed?.length) await sb.storage.from(BUCKET).remove(removed);
+      toast('Đã sửa câu trả lời.');
+      done();
+    } catch (err) {
+      if (added.length) await sb.storage.from(BUCKET).remove(added);
+      toast(errMsg(err), 'error');
+      btn.disabled = false; btn.textContent = 'Lưu';
+    }
+  });
+  setTimeout(() => body.focus());
+  return form;
+}
+
+async function deleteMessage(m, { done }) {
+  if (!await askConfirm('Xóa câu trả lời này cùng ảnh / file kèm theo? Học sinh sẽ không thấy nữa và không khôi phục được.')) return;
+  const { data: paths, error } = await sb.rpc('qa_delete_message', { p_msg: m.id });
+  if (error) { toast(errMsg(error), 'error'); return; }
+  if (paths?.length) await sb.storage.from(BUCKET).remove(paths);
+  toast('Đã xóa câu trả lời.');
+  done();
 }
 
 // Ảnh hiện thu nhỏ (bấm để xem lớn), PDF / Word hiện nút mở.
@@ -240,7 +303,8 @@ function replyForm(tid, side, done) {
 // =====================================================================
 export async function renderTeacherQA(view, ctx) {
   const { state, isAdmin, onChange } = ctx;
-  const f = state.qaFilter ||= { status: 'waiting', scope: 'mine' };
+  // Mặc định hiện tất cả: câu đã trả lời vẫn nằm trong danh sách để xem lại, sửa hoặc xóa.
+  const f = state.qaFilter ||= { status: 'all', scope: 'mine' };
   const box = el('div', {}, el('p', { class: 'muted', text: 'Đang tải…' }));
   view.replaceChildren(box);
 
@@ -259,7 +323,7 @@ export async function renderTeacherQA(view, ctx) {
       onclick: () => { f[key] = v; renderTeacherQA(view, ctx); } })));
 
   const filters = el('div', { class: 'qa-filters' },
-    seg('status', [['waiting', 'Chờ trả lời'], ['all', 'Tất cả']]),
+    seg('status', [['all', 'Tất cả'], ['waiting', 'Chờ trả lời']]),
     isAdmin() ? seg('scope', [['mine', 'Gửi cho tôi'], ['all', 'Mọi giáo viên']]) : null);
 
   const rows = list.map((t) => el('button', { type: 'button', class: `item qa-row${t.teacher_unread && t.teacher_id === state.user.id ? ' unread' : ''}`,
@@ -272,7 +336,7 @@ export async function renderTeacherQA(view, ctx) {
 
   box.replaceChildren(
     el('h2', { text: 'Hỏi đáp với học sinh' }),
-    el('p', { class: 'muted small', text: 'Học sinh chụp đề gửi câu hỏi cho thầy cô. Bấm vào câu hỏi để xem đề và trả lời bằng lời nhắn, ảnh chụp lời giải hoặc file PDF.' }),
+    el('p', { class: 'muted small', text: 'Học sinh chụp đề gửi câu hỏi cho thầy cô. Bấm vào câu hỏi để xem đề và trả lời bằng lời nhắn, ảnh chụp lời giải hoặc file PDF. Câu trả lời đã gửi vẫn hiện ở đây; bấm "Sửa" hoặc "Xóa" dưới câu trả lời để chỉnh lại.' }),
     filters,
     rows.length ? el('div', { class: 'list' }, rows)
       : el('div', { class: 'panel empty' }, el('p', { class: 'muted', text: f.status === 'waiting' ? 'Không có câu hỏi nào đang chờ trả lời.' : 'Chưa có câu hỏi nào.' })));
