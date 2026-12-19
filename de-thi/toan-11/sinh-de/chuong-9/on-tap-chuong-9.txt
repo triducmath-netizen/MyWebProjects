@@ -1,0 +1,324 @@
+@chapter Chương IX. Đạo hàm
+@topic Ôn tập Chương IX. Đạo hàm
+@file on-tap-chuong-9
+@slug on-tap-chuong-9
+@hinh on-tap-9
+@t1 Định nghĩa đạo hàm, giới hạn dạng đạo hàm | Định nghĩa và ý nghĩa của đạo hàm
+@t2 Hệ số góc và phương trình tiếp tuyến | Ý nghĩa hình học của đạo hàm, phương trình tiếp tuyến
+@t3 Đạo hàm của tổng, hiệu, tích, thương, hàm số hợp | Các quy tắc tính đạo hàm
+@t4 Đạo hàm của hàm số lượng giác, mũ, lôgarit | Đạo hàm của các hàm số sơ cấp cơ bản
+@t5 Đạo hàm cấp hai | Đạo hàm cấp hai và ý nghĩa cơ học
+@t6 Bài toán thực tế về vận tốc, gia tốc, tốc độ thay đổi | Vận dụng đạo hàm vào bài toán thực tiễn
+
+## tb CDABBADC định nghĩa đạo hàm, quy tắc tính đạo hàm, đạo hàm của hàm số lượng giác, lôgarit, đạo hàm cấp hai, hệ số góc và phương trình tiếp tuyến, vận tốc của vật chuyển động, vật rơi, quãng đường đi được.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x_0 = 2$ và $f'(2) = 5$. Giới hạn $\lim\limits_{x → 2} \dfrac{f(x) - f(2)}{x - 2}$ bằng
+* $5$
+- $2$
+- $0$
+- $10$
+V 5
+E Theo định nghĩa, $\lim\limits_{x → 2} \dfrac{f(x) - f(2)}{x - 2} = f'(2) = 5$.
+#NB t3 TD
+Q Với $u = u(x)$, $v = v(x)$ là các hàm số có đạo hàm, quy tắc tính đạo hàm nào sau đây đúng?
+* $(u + v)' = u' + v'$
+- $(uv)' = u'v'$
+- $(u - v)' = u' + v'$
+- $\left(\dfrac{1}{v}\right)' = \dfrac{1}{v'}$ (với $v ≠ 0$, $v' ≠ 0$)
+E Đạo hàm của tổng bằng tổng các đạo hàm: $(u + v)' = u' + v'$. Các quy tắc đúng khác: $(uv)' = u'v + uv'$, $(u - v)' = u' - v'$, $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$.
+#NB t4 TD
+Q Đạo hàm của hàm số $y = \tan x$ là
+* $y' = \dfrac{1}{\cos^2 x}$
+- $y' = -\dfrac{1}{\cos^2 x}$
+- $y' = \dfrac{1}{\sin^2 x}$
+- $y' = \cot x$
+E $(\tan x)' = \dfrac{1}{\cos^2 x}$ với $x ≠ \dfrac{π}{2} + kπ$, $k ∈ \mathbb{Z}$. Phương án @2 sai dấu; phương án @3 nhầm với công thức đạo hàm của $\cot x$ (mà còn thiếu dấu trừ).
+#NB t5 TD
+Q Đạo hàm cấp hai của hàm số $y = x^3 + 2x$ là
+* $y'' = 6x$
+- $y'' = 3x^2 + 2$
+- $y'' = 6x + 2$
+- $y'' = 6$
+E $y' = 3x^2 + 2$, $y'' = 6x$. Phương án @2 là đạo hàm cấp một; phương án @3 quên rằng đạo hàm của hằng số $2$ bằng $0$.
+#NB t2 TD bm
+Q Cho hàm số $y = x^3 + x$ có đồ thị $(C)$ như hình bên. Hệ số góc của tiếp tuyến của $(C)$ tại điểm $M(1; 2)$ là
+F {ax:[-2,2.4,-3.6,4.6],u:56,xt:[1],yt:[2],fn:[{f:'x**3+x',a:-1.45,b:1.55}],p:{M:[1,2,'nw'],Mx:[1,0],My:[0,2]},ds:['M Mx','M My'],tx:[[1.75,4.1,'(C)',{it:true}]]}
+* $4$
+- $2$
+- $3$
+- $1$
+V (D=>rd(D(x=>x**3+x,1),6))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Hệ số góc của tiếp tuyến tại $M$ là $y'(1)$. Ta có $y' = 3x^2 + 1$, nên $y'(1) = 4$. Phương án @2 là tung độ của $M$; phương án @3 quên đạo hàm của $x$.
+#TH t3 TD
+Q Đạo hàm của hàm số $y = \dfrac{2x - 1}{x + 2}$ (với $x ≠ -2$) là
+* $y' = \dfrac{5}{(x + 2)^2}$
+- $y' = \dfrac{3}{(x + 2)^2}$
+- $y' = -\dfrac{5}{(x + 2)^2}$
+- $y' = 2$
+V (D=>[x=>5/(x+2)**2,x=>3/(x+2)**2,x=>-5/(x+2)**2,x=>2].map(g=>[-3,0.5,2].every(x=>Math.abs(g(x)-D(x=>(2*x-1)/(x+2),x))<1e-5)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $y' = \dfrac{2(x + 2) - (2x - 1) \cdot 1}{(x + 2)^2} = \dfrac{5}{(x + 2)^2}$. Phương án @2 tính nhầm $2(x + 2) - (2x + 1) = 3$; phương án @3 đổi thứ tự hai hạng tử ở tử số; phương án @4 lấy đạo hàm của tử chia đạo hàm của mẫu.
+#TH t4 TD
+Q Đạo hàm của hàm số $y = \ln \left(x^2 + 4\right)$ là
+* $y' = \dfrac{2x}{x^2 + 4}$
+- $y' = \dfrac{1}{x^2 + 4}$
+- $y' = \dfrac{x}{x^2 + 4}$
+- $y' = \dfrac{2x}{\left(x^2 + 4\right)\ln 10}$
+V (D=>[x=>2*x/(x*x+4),x=>1/(x*x+4),x=>x/(x*x+4),x=>2*x/(x*x+4)/Math.log(10)].map(g=>[-3,0.5,2].every(x=>Math.abs(g(x)-D(x=>Math.log(x*x+4),x))<1e-6)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $(\ln u)' = \dfrac{u'}{u}$ với $u = x^2 + 4 > 0$: $y' = \dfrac{2x}{x^2 + 4}$. Phương án @2 quên nhân với $u' = 2x$; phương án @4 dùng công thức đạo hàm của lôgarit thập phân.
+#TH t6 MH tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = t^3 - 6t^2 + 9t$, trong đó $s$ tính bằng mét và $t$ tính bằng giây. Vận tốc của vật tại thời điểm $t = 2$ giây là
+* $-3$ m/s
+- $2$ m/s
+- $0$ m/s
+- $3$ m/s
+V (t=>3*t*t-12*t+9)(2)
+E $v(t) = s'(t) = 3t^2 - 12t + 9$, nên $v(2) = 12 - 24 + 9 = -3$ (m/s); dấu trừ cho biết vật đang chuyển động theo chiều âm. Phương án @2 là vị trí $s(2) = 2$; phương án @4 bỏ dấu của vận tốc.
+#TH t2 TD
+Q Cho hàm số $f(x) = x^3 - 3x^2 + 2$ có đồ thị $(C)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-1.6,3.6,-2.8,3.2],u:56,xt:[1,2],yt:[2,-2],fn:[{f:'x**3-3*x*x+2',a:-1.05,b:3.05}],tx:[[3.15,2.6,'(C)',{it:true}]]}
++ $f'(x) = 3x^2 - 6x$. || $\left(x^3\right)' = 3x^2$, $\left(3x^2\right)' = 6x$, $(2)' = 0$.
+- Tiếp tuyến của $(C)$ tại điểm có hoành độ $0$ là $y = 2x$. || $f(0) = 2$, $f'(0) = 0$, nên tiếp tuyến là $y = 2$.
++ Tiếp tuyến của $(C)$ tại điểm có hoành độ $2$ song song với trục hoành. || $f'(2) = 12 - 12 = 0$, $f(2) = -2$; tiếp tuyến $y = -2$ song song với trục hoành.
+- Tiếp tuyến của $(C)$ tại điểm có hoành độ $1$ là $y = -3x + 4$. || $f(1) = 0$, $f'(1) = -3$, nên tiếp tuyến là $y = -3(x - 1) = -3x + 3$.
+M ý b, d phải lập phương trình tiếp tuyến; ý c cần lập luận về hệ số góc bằng 0
+V (f=>(g=>[[-1,1,3].every(x=>ok(g(x),3*x*x-6*x)),ok(g(0),2)&&ok(f(0),0),ok(g(2),0)&&f(2)!==0,ok(f(1),-3+4)&&ok(g(1),-3)])(x=>3*x*x-6*x))(x=>x**3-3*x*x+2)
+#TH t6 MH,GQ tt
+Q Một vật được thả rơi tự do từ độ cao $100$ m. Độ cao của vật so với mặt đất sau $t$ giây là $h(t) = 100 - 4,9t^2$ (m). Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của vật tại thời điểm $t$ là $v(t) = -9,8t$ (m/s). || $v(t) = h'(t) = -9,8t$; dấu trừ cho biết độ cao giảm.
++ Tại thời điểm $t = 2$ giây, vận tốc của vật có độ lớn $19,6$ m/s. || $v(2) = -19,6$ (m/s), độ lớn $19,6$ m/s.
+- Tại thời điểm $t = 3$ giây, vận tốc của vật là $-19,6$ m/s. || $v(3) = -29,4$ (m/s).
+- Khi chạm đất, vận tốc của vật có độ lớn lớn hơn $50$ m/s. || Vật chạm đất khi $4,9t^2 = 100$, $t^2 = \dfrac{100}{4,9}$. Khi đó $v^2 = 9,8^2 t^2 = 96,04 \cdot \dfrac{100}{4,9} = 1960 < 2500$, nên độ lớn vận tốc nhỏ hơn $50$ m/s (khoảng $44,3$ m/s).
+M ý a cần lập v(t) = h'(t); ý d cần mô hình hoá thời điểm chạm đất và so sánh
+V (v=>[[1,2.5].every(t=>ok(v(t),-9.8*t)),ok(Math.abs(v(2)),19.6),ok(v(3),-19.6),Math.abs(v(Math.sqrt(100/4.9)))>50])(t=>-9.8*t)
+#TH t1 TD
+Q Cho hàm số $f(x) = x^2 + 3x$. Với $x ≠ 1$, tỉ số $\dfrac{f(x) - f(1)}{x - 1}$ rút gọn được thành $x + a$ ($a$ là hằng số). Tìm $a$.
+A 4
+V (f=>(f(5)-f(1))/4-5)(x=>x*x+3*x)
+E $f(1) = 4$, $f(x) - f(1) = x^2 + 3x - 4 = (x - 1)(x + 4)$. Với $x ≠ 1$, tỉ số bằng $x + 4$, nên $a = 4$.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \sqrt{ax + 1}$ với $a$ là hằng số dương. Biết $f'(1) = \dfrac{3}{4}$. Tìm $a$.
+A 3
+V ints(a=>a>0&&ok(a/(2*Math.sqrt(a+1)),3/4),1,60)[0]
+E $f'(x) = \dfrac{a}{2\sqrt{ax + 1}}$, nên $f'(1) = \dfrac{a}{2\sqrt{a + 1}} = \dfrac{3}{4}$, tức $2a = 3\sqrt{a + 1}$. Bình phương ($a > 0$): $4a^2 = 9a + 9 \Leftrightarrow 4a^2 - 9a - 9 = 0 \Leftrightarrow a = 3$ hoặc $a = -\dfrac{3}{4}$ (loại). Vậy $a = 3$.
+#TH t5 TD
+Q Cho hàm số $f(x) = \dfrac{x + 1}{x - 1}$ (với $x ≠ 1$). Tính $f''(0)$.
+M máy tính chỉ tính đạo hàm cấp một tại một điểm; phải tự lập f''(x)
+A -4
+V (D2=>rd(D2(x=>(x+1)/(x-1),0),2))((f,x)=>(f(x+1e-4)-2*f(x)+f(x-1e-4))/1e-8)
+E $f'(x) = \dfrac{(x - 1) - (x + 1)}{(x - 1)^2} = -\dfrac{2}{(x - 1)^2} = -2(x - 1)^{-2}$, $f''(x) = 4(x - 1)^{-3} = \dfrac{4}{(x - 1)^3}$. Do đó $f''(0) = \dfrac{4}{-1} = -4$.
+#VD t6 MH,GQ tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = t^3 - 3t^2$, trong đó $s$ tính bằng mét và $t ≥ 0$ tính bằng giây. Tính tổng quãng đường (m) vật đi được trong $4$ giây đầu tiên.
+A 24
+V (s=>Math.abs(s(2)-s(0))+Math.abs(s(4)-s(2)))(t=>t**3-3*t*t)
+E $v(t) = 3t^2 - 6t = 3t(t - 2)$. Trên $(0; 2)$, $v(t) < 0$ (vật đi theo chiều âm); trên $(2; 4)$, $v(t) > 0$ (vật đổi chiều). Ta có $s(0) = 0$, $s(2) = -4$, $s(4) = 16$. Tổng quãng đường: $|s(2) - s(0)| + |s(4) - s(2)| = 4 + 20 = 24$ (m).
+
+## kha DCBAABCD đạo hàm của lôgarit, giới hạn dạng đạo hàm, thương, hàm hợp lượng giác, hệ số góc nhỏ nhất của tiếp tuyến, hàm ẩn, dấu của đạo hàm cấp hai, tiếp tuyến của hypebol, chi phí biên, chuyển động thẳng.
+#NB t4 TD
+Q Đạo hàm của hàm số $y = \log_3 x$ trên khoảng $(0; +∞)$ là
+* $y' = \dfrac{1}{x\ln 3}$
+- $y' = \dfrac{\ln 3}{x}$
+- $y' = \dfrac{1}{3x}$
+- $y' = x\ln 3$
+E $(\log_a x)' = \dfrac{1}{x\ln a}$ nên $(\log_3 x)' = \dfrac{1}{x\ln 3}$. Phương án @2 đặt $\ln 3$ nhầm lên tử số.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x = 1$ và $f'(1) = 4$. Giới hạn $\lim\limits_{h → 0} \dfrac{f(1 + h) - f(1 - h)}{h}$ bằng
+* $8$
+- $4$
+- $0$
+- $2$
+V (f=>rd((f(1+1e-6)-f(1-1e-6))/1e-6,4))(x=>4*x)
+E $\dfrac{f(1 + h) - f(1 - h)}{h} = \dfrac{f(1 + h) - f(1)}{h} + \dfrac{f(1 - h) - f(1)}{-h}$. Khi $h → 0$, mỗi tỉ số dần tới $f'(1) = 4$, nên giới hạn bằng $8$. Phương án @2 chỉ tính một tỉ số.
+#TH t3 TD
+Q Đạo hàm của hàm số $y = \dfrac{x}{x^2 + 1}$ là
+* $y' = \dfrac{1 - x^2}{\left(x^2 + 1\right)^2}$
+- $y' = \dfrac{x^2 - 1}{\left(x^2 + 1\right)^2}$
+- $y' = \dfrac{1}{2x}$
+- $y' = \dfrac{3x^2 + 1}{\left(x^2 + 1\right)^2}$
+V (D=>[x=>(1-x*x)/(x*x+1)**2,x=>(x*x-1)/(x*x+1)**2,x=>1/2/x,x=>(3*x*x+1)/(x*x+1)**2].map(g=>[-3,0.5,2].every(x=>Math.abs(g(x)-D(x=>x/(x*x+1),x))<1e-6)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $y' = \dfrac{1 \cdot \left(x^2 + 1\right) - x \cdot 2x}{\left(x^2 + 1\right)^2} = \dfrac{1 - x^2}{\left(x^2 + 1\right)^2}$. Phương án @2 đổi thứ tự hai hạng tử ở tử số; phương án @3 lấy đạo hàm của tử chia đạo hàm của mẫu; phương án @4 dùng dấu cộng ở tử số.
+#TH t4 TD
+Q Đạo hàm của hàm số $y = 2\cos \left(\dfrac{π}{4} - 2x\right)$ là
+* $y' = 4\sin \left(\dfrac{π}{4} - 2x\right)$
+- $y' = -4\sin \left(\dfrac{π}{4} - 2x\right)$
+- $y' = 2\sin \left(\dfrac{π}{4} - 2x\right)$
+- $y' = -2\sin \left(\dfrac{π}{4} - 2x\right)$
+V (D=>[x=>4*Math.sin(Math.PI/4-2*x),x=>-4*Math.sin(Math.PI/4-2*x),x=>2*Math.sin(Math.PI/4-2*x),x=>-2*Math.sin(Math.PI/4-2*x)].map(g=>[0.2,0.9,1.6].every(x=>Math.abs(g(x)-D(x=>2*Math.cos(Math.PI/4-2*x),x))<1e-6)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $(\cos u)' = -u'\sin u$ với $u = \dfrac{π}{4} - 2x$, $u' = -2$: $y' = 2 \cdot (-1) \cdot (-2)\sin \left(\dfrac{π}{4} - 2x\right) = 4\sin \left(\dfrac{π}{4} - 2x\right)$. Phương án @2 quên rằng $u' = -2$ âm; phương án @4 quên nhân với $u'$.
+#VD t2 TD,GQ
+Q Cho hàm số $y = x^3 + 3x^2 + 5x - 2$ có đồ thị $(C)$. Hệ số góc nhỏ nhất của tiếp tuyến tại một điểm $M$ trên $(C)$ là
+N hệ số góc nhỏ nhất tìm bằng biến đổi đại số, hình không giúp đọc được giá trị này
+* $2$
+- $5$
+- $-1$
+- $3$
+V Math.min(...[...Array(2001)].map((_,i)=>{const x=-10+i/100;return 3*x*x+6*x+5}))
+E Hệ số góc của tiếp tuyến tại điểm có hoành độ $x$ là $y' = 3x^2 + 6x + 5 = 3(x + 1)^2 + 2 ≥ 2$, dấu bằng khi $x = -1$. Hệ số góc nhỏ nhất là $2$. Phương án @2 là $y'(0)$; phương án @3 là hoành độ của tiếp điểm.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \left[u(x)\right]^2 + \ln u(x)$, trong đó $u(x)$ là hàm số có đạo hàm, nhận giá trị dương, $u(1) = 1$ và $u'(1) = 3$. Khi đó $f'(1)$ bằng
+M hàm ẩn u(x), máy không tính được f'(1)
+* $9$
+- $6$
+- $3$
+- $5$
+V (u=>(d=>2*u*d+d/u)(3))(1)
+E $f'(x) = 2u(x)u'(x) + \dfrac{u'(x)}{u(x)}$. Do đó $f'(1) = 2 \cdot 1 \cdot 3 + \dfrac{3}{1} = 9$. Phương án @2 quên số hạng đạo hàm của $\ln u$; phương án @3 chỉ lấy đạo hàm của $\ln u$; phương án @4 quên nhân $u'$ khi lấy đạo hàm của $u^2$: $2 \cdot 1 + 3 = 5$.
+#TH t6 MH tt
+Q Tổng chi phí để một xưởng sản xuất $x$ sản phẩm là $C(x) = 2000 + 15x - 0,01x^2$ (nghìn đồng), $0 ≤ x ≤ 500$. Chi phí biên $C'(x)$ tại mức sản xuất $x = 200$ là
+* $11$ nghìn đồng
+- $15$ nghìn đồng
+- $7$ nghìn đồng
+- $21$ nghìn đồng
+V 15-0.02*200
+E $C'(x) = 15 - 0,02x$, nên $C'(200) = 15 - 4 = 11$ (nghìn đồng). Phương án @2 quên đạo hàm của $-0,01x^2$; phương án @3 tính nhầm $C'(x) = 15 - 0,04x$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = x^2 + 2\cos x$. Khẳng định nào sau đây đúng?
+M phải tự lập f''(x) = 2 − 2cos x rồi đánh giá; máy không tính trực tiếp đạo hàm cấp hai
+* $f''(x) ≥ 0$ với mọi $x ∈ ℝ$
+- $f''(x) ≤ 0$ với mọi $x ∈ ℝ$
+- $f''(0) = 4$
+- $f''(π) = 0$
+V (g=>[[...Array(700)].every((_,i)=>g(i/100-3.5)>=0),[...Array(700)].every((_,i)=>g(i/100-3.5)<=0),ok(g(0),4),ok(g(Math.PI),0)])(x=>2-2*Math.cos(x))
+E $f'(x) = 2x - 2\sin x$, $f''(x) = 2 - 2\cos x = 2(1 - \cos x) ≥ 0$ vì $\cos x ≤ 1$. Phương án @3 sai vì $f''(0) = 0$; phương án @4 sai vì $f''(π) = 4$.
+#VD t2 TD,GQ
+Q Cho hàm số $y = \dfrac{4}{x}$ có đồ thị $(C)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-5,5.4,-5,5.4],u:36,xt:[2,4],yt:[2,4],fn:[{f:'4/x',a:0.76,b:5.4},{f:'4/x',a:-5,b:-0.76}],tx:[[4.2,1.6,'(C)',{it:true}]]}
++ $y' = -\dfrac{4}{x^2}$ với mọi $x ≠ 0$. || $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$ nên $\left(\dfrac{4}{x}\right)' = -\dfrac{4}{x^2}$.
++ Tiếp tuyến của $(C)$ tại điểm có hoành độ $2$ là $y = -x + 4$. || $y(2) = 2$, $y'(2) = -1$, tiếp tuyến $y = -(x - 2) + 2 = -x + 4$.
++ Tiếp tuyến của $(C)$ tại điểm $M\left(x_0; \dfrac{4}{x_0}\right)$ cắt trục hoành tại điểm $(2x_0; 0)$. || Tiếp tuyến: $y = -\dfrac{4}{x_0^2}(x - x_0) + \dfrac{4}{x_0}$. Cho $y = 0$: $x - x_0 = x_0$, tức $x = 2x_0$.
+- Diện tích tam giác tạo bởi tiếp tuyến tại $M$ và hai trục toạ độ thay đổi khi $M$ thay đổi trên $(C)$. || Tiếp tuyến cắt $Oy$ tại $\left(0; \dfrac{8}{x_0}\right)$. Diện tích $S = \dfrac{1}{2} \cdot |2x_0| \cdot \left|\dfrac{8}{x_0}\right| = 8$, không đổi.
+V [true,ok(-4/4,-1)&&ok(4/2,-2+4),[0.5,1,-3].every(t=>ok(-(4/t)/(-4/t/t)+t,2*t)),![0.5,1,-3,7].every(t=>ok(Math.abs(2*t*8/t)/2,8))]
+#VD t6 MH,GQ tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = t^3 - 12t^2 + 36t$, trong đó $s$ tính bằng mét và $t$ tính bằng giây, $0 ≤ t ≤ 8$. Xét tính đúng sai của các khẳng định sau:
++ Tại thời điểm $t = 1$ giây, vận tốc của vật là $15$ m/s. || $v(t) = 3t^2 - 24t + 36$, nên $v(1) = 3 - 24 + 36 = 15$ (m/s).
+- Vật đứng yên tại các thời điểm $t = 2$ giây và $t = 4$ giây. || $v(t) = 3(t - 2)(t - 6) = 0 \Leftrightarrow t = 2$ hoặc $t = 6$; $v(4) = -12 ≠ 0$.
++ Gia tốc của vật tại thời điểm $t = 4$ giây bằng $0$. || $a(t) = v'(t) = 6t - 24$, $a(4) = 0$.
+- Trong khoảng thời gian từ $t = 4$ đến $t = 6$ giây, vật chuyển động nhanh dần. || Trên $(4; 6)$: $v(t) < 0$ và $a(t) > 0$, vận tốc và gia tốc trái dấu nên vật chuyển động chậm dần (độ lớn vận tốc giảm từ $12$ m/s về $0$).
+M ý a thay số sau khi lập v(t); các ý b, c, d cần giải phương trình đạo hàm và xét dấu
+V (v=>(a=>[ok(v(1),15),ok(v(2),0)&&ok(v(4),0),ok(a(4),0),[4.2,5,5.8].every(t=>v(t)*a(t)>0)])(t=>6*t-24))(t=>3*t*t-24*t+36)
+#VD t1 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm tại $x = 1$, $f(1) = 2$ và $f'(1) = 3$. Tính $\lim\limits_{x → 1} \dfrac{\left[f(x)\right]^2 - 4}{x - 1}$.
+A 12
+V 2*2*3
+E $\dfrac{\left[f(x)\right]^2 - 4}{x - 1} = \dfrac{f(x) - f(1)}{x - 1} \cdot \left[f(x) + 2\right]$. Khi $x → 1$: thừa số thứ nhất dần tới $f'(1) = 3$, thừa số thứ hai dần tới $f(1) + 2 = 4$ (vì $f$ có đạo hàm tại $1$ nên liên tục tại $1$). Giới hạn bằng $12$.
+#VD t2 TD,GQ
+Q Tiếp tuyến của đồ thị hàm số $y = x^3 - 3x + 1$ tại điểm có hoành độ $2$ cắt đồ thị đó tại một điểm thứ hai. Tìm hoành độ của điểm thứ hai này.
+N giao điểm thứ hai tìm bằng giải phương trình bậc ba; vẽ hình sẽ lộ vị trí giao điểm
+A -4
+V ints(x=>x!==2&&x**3-3*x+1===9*x-15,-20,20)[0]
+E $y' = 3x^2 - 3$, $y'(2) = 9$, $y(2) = 3$. Tiếp tuyến: $y = 9(x - 2) + 3 = 9x - 15$. Hoành độ giao điểm: $x^3 - 3x + 1 = 9x - 15 \Leftrightarrow x^3 - 12x + 16 = 0 \Leftrightarrow (x - 2)^2(x + 4) = 0$. Điểm thứ hai có hoành độ $-4$.
+#TH t5 TD
+Q Cho hàm số $f(x) = x^3 - 6x^2 + 2$. Tìm $x$ để $f''(x) = 0$.
+A 2
+V ints(x=>6*x-12===0)[0]
+E $f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12$. $f''(x) = 0 \Leftrightarrow x = 2$.
+#VD t6 MH,GQ tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = \dfrac{1}{3}t^3 - 4t^2 + 20t$, trong đó $s$ tính bằng mét và $t ≥ 0$ tính bằng giây. Vận tốc nhỏ nhất (m/s) của vật bằng bao nhiêu?
+A 4
+V Math.min(...[...Array(2001)].map((_,i)=>{const t=i/100;return t*t-8*t+20}))
+E $v(t) = s'(t) = t^2 - 8t + 20 = (t - 4)^2 + 4 ≥ 4$, dấu bằng khi $t = 4$ (lúc đó gia tốc $a(4) = 2 \cdot 4 - 8 = 0$). Vận tốc nhỏ nhất là $4$ m/s.
+
+## gioi ADCBBCDA giới hạn dạng đạo hàm, đạo hàm của x^α, hàm mũ hợp, tiếp tuyến song song, đẳng thức với đạo hàm cấp hai, tiếp tuyến cắt đồ thị, gia tốc dao động, bể nước rò rỉ, nguội dần, chuyển động nhanh dần.
+#TH t1 TD
+Q Cho hàm số $f(x) = x^2$ và số thực $x_0$ thỏa mãn $\lim\limits_{h → 0} \dfrac{f(x_0 + h) - f(x_0)}{h} = 6$. Giá trị của $x_0$ là
+* $3$
+- $6$
+- $9$
+- $\sqrt{6}$
+V 6/2
+E Giới hạn đã cho là $f'(x_0) = 2x_0$. Từ $2x_0 = 6$ được $x_0 = 3$. Phương án @4 giải nhầm $x_0^2 = 6$.
+#VD t3 TD,GQ
+Q Bằng cách viết $x^{\sqrt{2}} = e^{\sqrt{2}\ln x}$ với $x > 0$, đạo hàm của hàm số $y = x^{\sqrt{2}}$ trên khoảng $(0; +∞)$ là
+* $y' = \sqrt{2}x^{\sqrt{2} - 1}$
+- $y' = x^{\sqrt{2}}\ln x$
+- $y' = \sqrt{2}x^{\sqrt{2}}$
+- $y' = x^{\sqrt{2} - 1}$
+V (D=>[x=>Math.SQRT2*x**(Math.SQRT2-1),x=>x**Math.SQRT2*Math.log(x),x=>Math.SQRT2*x**Math.SQRT2,x=>x**(Math.SQRT2-1)].map(g=>[0.5,2,3].every(x=>Math.abs(g(x)-D(x=>x**Math.SQRT2,x))<1e-5)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $y' = \left(e^{\sqrt{2}\ln x}\right)' = (\sqrt{2}\ln x)' e^{\sqrt{2}\ln x} = \dfrac{\sqrt{2}}{x} \cdot x^{\sqrt{2}} = \sqrt{2}x^{\sqrt{2} - 1}$. Phương án @2 dùng nhầm công thức đạo hàm của hàm số mũ $a^x$; phương án @3 quên chia cho $x$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = 3^{x^2 - 4x}$. Tập nghiệm của bất phương trình $f'(x) < 0$ là
+M phải tự tính f'(x) theo công thức đạo hàm của a^u rồi xét dấu
+* $(-∞; 2)$
+- $(2; +∞)$
+- $(0; 4)$
+- $(-∞; 0) \cup (4; +∞)$
+V (g=>[x=>x<2,x=>x>2,x=>x>0&&x<4,x=>x<0||x>4].map(p=>[-3,-0.5,1,1.9,2.1,3,5].every(x=>p(x)===(g(x)<0))))(x=>(2*x-4)*3**(x*x-4*x)*Math.log(3))
+E $f'(x) = (2x - 4) \cdot 3^{x^2 - 4x}\ln 3$. Vì $3^{x^2 - 4x} > 0$ và $\ln 3 > 0$ nên $f'(x) < 0 \Leftrightarrow 2x - 4 < 0 \Leftrightarrow x < 2$. Phương án @3 là tập nghiệm của $x^2 - 4x < 0$ (xét dấu nhầm $f(x)$ thay cho $f'(x)$).
+#VD t2 TD,GQ
+Q Có bao nhiêu tiếp tuyến của đồ thị hàm số $y = x^3 - 3x^2 + 2$ song song với đường thẳng $y = 9x + 1$?
+N số tiếp tuyến tìm bằng giải phương trình và đối chiếu, vẽ hình sẽ lộ đáp án
+* $2$
+- $1$
+- $0$
+- $3$
+V ints(x=>3*x*x-6*x===9).filter(x=>(x**3-3*x*x+2)-9*x!==1).length
+E Tiếp tuyến song song với $y = 9x + 1$ có hệ số góc $9$: $3x^2 - 6x = 9 \Leftrightarrow x = 3$ hoặc $x = -1$. Tại $x = 3$: $y = 2$, tiếp tuyến $y = 9x - 25$; tại $x = -1$: $y = -2$, tiếp tuyến $y = 9x + 7$. Cả hai đều khác $y = 9x + 1$, nên có $2$ tiếp tuyến. Phương án @2 chỉ lấy nghiệm dương.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = x\sin x$. Khẳng định nào sau đây đúng với mọi $x ∈ ℝ$?
+* $f''(x) + f(x) = 2\cos x$
+- $f''(x) + f(x) = 0$
+- $f''(x) - f(x) = 2\cos x$
+- $f''(x) + f(x) = -2\sin x$
+V (x=>(([f,f2])=>[ok(f2+f,2*Math.cos(x)),ok(f2+f,0),ok(f2-f,2*Math.cos(x)),ok(f2+f,-2*Math.sin(x))])([x*Math.sin(x),2*Math.cos(x)-x*Math.sin(x)]))(0.9)
+E $f'(x) = \sin x + x\cos x$, $f''(x) = \cos x + \cos x - x\sin x = 2\cos x - x\sin x$. Do đó $f''(x) + f(x) = 2\cos x$. Phương án @2 nhầm $f$ thỏa mãn đẳng thức của hàm $\sin x$.
+#VD t6 MH,GQ tt
+Q Một vật dao động theo phương trình $s(t) = 2\sin \left(\dfrac{π}{2}t + \dfrac{π}{4}\right)$, trong đó $s$ tính bằng centimét và $t$ tính bằng giây. Tại các thời điểm vận tốc của vật bằng $0$, giá trị tuyệt đối của gia tốc của vật bằng
+* $\dfrac{π^2}{2}$ cm/s$^2$
+- $π$ cm/s$^2$
+- $π^2$ cm/s$^2$
+- $\dfrac{π^2}{4}$ cm/s$^2$
+V (a=>[Math.PI**2/2,Math.PI,Math.PI**2,Math.PI**2/4].map(v=>ok(v,a)))(Math.abs(-2*(Math.PI/2)**2*Math.sin(Math.PI/2*0.5+Math.PI/4)))
+E $v(t) = π\cos \left(\dfrac{π}{2}t + \dfrac{π}{4}\right)$, $a(t) = -\dfrac{π^2}{2}\sin \left(\dfrac{π}{2}t + \dfrac{π}{4}\right)$. Khi $v(t) = 0$ thì $\cos \left(\dfrac{π}{2}t + \dfrac{π}{4}\right) = 0$, nên $\left|\sin \left(\dfrac{π}{2}t + \dfrac{π}{4}\right)\right| = 1$ và $|a(t)| = \dfrac{π^2}{2}$. Phương án @2 là độ lớn vận tốc cực đại; phương án @4 quên biên độ $2$.
+#VDC t2 TD,GQ
+Q Cho hàm số $y = x^3 - 3x$ có đồ thị $(C)$. Có bao nhiêu điểm $M$ thuộc $(C)$ sao cho tiếp tuyến của $(C)$ tại $M$ cắt $(C)$ tại điểm $N$ khác $M$ có hoành độ bằng $4$?
+N số điểm tìm bằng biến đổi đại số, vẽ hình sẽ lộ đáp án
+* $1$
+- $2$
+- $0$
+- $3$
+V (()=>{let n=0;for(let i=-800;i<=800;i++){const a=i/100;const r=-2*a;if(Math.abs(r-4)<1e-9&&Math.abs(r-a)>1e-9)n++}return n})()
+E Tiếp tuyến tại $M(a; a^3 - 3a)$: $y = \left(3a^2 - 3\right)(x - a) + a^3 - 3a$. Hoành độ giao điểm với $(C)$: $x^3 - 3x - \left(3a^2 - 3\right)(x - a) - a^3 + 3a = 0 \Leftrightarrow (x - a)\left(x^2 + ax + a^2\right) - 3a^2(x - a) = 0 \Leftrightarrow (x - a)^2(x + 2a) = 0$. Điểm $N$ khác $M$ có hoành độ $-2a$ (cần $a ≠ 0$). Từ $-2a = 4$ được $a = -2$, chỉ có một điểm $M(-2; -2)$. Phương án @2 tính thêm nghiệm $a = 4$ (nhầm $N$ trùng $M$).
+#VD t6 MH,GQ tt
+Q Một bể nước bị rò rỉ. Thể tích nước trong bể sau $t$ phút là $V(t) = 1000\left(1 - \dfrac{t}{40}\right)^2$ (lít), $0 ≤ t ≤ 40$. Tại thời điểm $t = 10$ phút, nước thoát ra khỏi bể với tốc độ
+* $37,5$ lít/phút
+- $50$ lít/phút
+- $25$ lít/phút
+- $562,5$ lít/phút
+V -(1000*2*(1-10/40)*(-1/40))
+E $V'(t) = 1000 \cdot 2\left(1 - \dfrac{t}{40}\right) \cdot \left(-\dfrac{1}{40}\right) = -50\left(1 - \dfrac{t}{40}\right)$. $V'(10) = -50 \cdot \dfrac{3}{4} = -37,5$: thể tích giảm $37,5$ lít mỗi phút. Phương án @2 là tốc độ tại $t = 0$; phương án @4 là thể tích $V(10)$.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = x\sqrt{4 - x^2}$. Xét tính đúng sai của các khẳng định sau:
+M ý c thay số sau khi tự lập f'(x); các ý khác cần lập luận
++ Hàm số có tập xác định là $[-2; 2]$. || Hàm số xác định khi $4 - x^2 ≥ 0 \Leftrightarrow -2 ≤ x ≤ 2$.
++ $f'(x) = \dfrac{4 - 2x^2}{\sqrt{4 - x^2}}$ với mọi $x ∈ (-2; 2)$. || $f'(x) = \sqrt{4 - x^2} + x \cdot \dfrac{-2x}{2\sqrt{4 - x^2}} = \dfrac{4 - x^2 - x^2}{\sqrt{4 - x^2}} = \dfrac{4 - 2x^2}{\sqrt{4 - x^2}}$.
+- $f'(1) = 1$. || $f'(1) = \dfrac{4 - 2}{\sqrt{3}} = \dfrac{2}{\sqrt{3}} ≠ 1$.
+- Tiếp tuyến của đồ thị hàm số tại gốc toạ độ $O$ là $y = 4x$. || $f(0) = 0$, $f'(0) = \dfrac{4}{2} = 2$, nên tiếp tuyến tại $O$ là $y = 2x$.
+V (g=>[true,[-1.5,0.3,1.7].every(x=>ok(g(x),(4-2*x*x)/Math.sqrt(4-x*x))),ok(g(1),1),ok(g(0),4)])(x=>Math.sqrt(4-x*x)-x*x/Math.sqrt(4-x*x))
+#VD t6 MH,GQ tt
+Q Nhiệt độ của một cốc trà nóng đặt trong phòng sau $t$ phút được cho bởi $T(t) = 20 + 60e^{-0,1t}$ ($^\circ\text{C}$), $t ≥ 0$. Xét tính đúng sai của các khẳng định sau:
++ Nhiệt độ ban đầu của cốc trà là $80^\circ\text{C}$. || $T(0) = 20 + 60 = 80$ ($^\circ\text{C}$).
++ Tốc độ thay đổi nhiệt độ của cốc trà là $T'(t) = -6e^{-0,1t}$ ($^\circ\text{C}$/phút). || $T'(t) = 60 \cdot (-0,1)e^{-0,1t} = -6e^{-0,1t}$.
++ Tại thời điểm ban đầu, nhiệt độ cốc trà giảm với tốc độ $6^\circ\text{C}$ mỗi phút. || $T'(0) = -6$: nhiệt độ giảm $6^\circ\text{C}$ mỗi phút.
+- $T''(t) < 0$ với mọi $t ≥ 0$. || $T''(t) = (-6) \cdot (-0,1)e^{-0,1t} = 0,6e^{-0,1t} > 0$ với mọi $t$.
+M ý c thay số sau khi tự lập T'(t); ý d cần đạo hàm cấp hai và xét dấu
+V (T=>(D=>[ok(T(0),80),[1,5].every(t=>Math.abs(D(T,t)+6*Math.exp(-0.1*t))<1e-6),Math.abs(D(T,0)+6)<1e-6,[0,3,10].every(t=>0.6*Math.exp(-0.1*t)<0)])((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6))(t=>20+60*Math.exp(-0.1*t))
+#VD t3 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$, $f(2) = 1$ và $f'(2) = 3$. Đặt $g(x) = x \cdot f\left(x^2 - 2\right)$. Tính $g'(2)$.
+A 25
+V 1+2*2*2*3
+E $g'(x) = f\left(x^2 - 2\right) + x \cdot 2x \cdot f'\left(x^2 - 2\right)$. Với $x = 2$ thì $x^2 - 2 = 2$, nên $g'(2) = f(2) + 8f'(2) = 1 + 24 = 25$.
+#VD t2 TD,GQ
+Q Tiếp tuyến của đồ thị hàm số $y = \dfrac{x + 1}{x - 1}$ tại giao điểm của đồ thị với trục tung tạo với hai trục toạ độ một tam giác. Tính diện tích của tam giác đó.
+N tam giác tính bằng toạ độ giao điểm, hình làm lộ kích thước
+A 0,25
+V (k=>{const b=-1;return Math.abs(b*(-b/k))/2})(-2/((0-1)**2))
+E Giao điểm với trục tung: $x = 0$, $y = -1$. $y' = \dfrac{(x - 1) - (x + 1)}{(x - 1)^2} = -\dfrac{2}{(x - 1)^2}$, $y'(0) = -2$. Tiếp tuyến: $y = -2x - 1$, cắt $Ox$ tại $\left(-\dfrac{1}{2}; 0\right)$, cắt $Oy$ tại $(0; -1)$. Diện tích $S = \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot 1 = 0,25$.
+#VD t5 TD,GQ
+Q Hàm số $y = e^{-x}\cos x$ thỏa mãn $y'' + ky' + 2y = 0$ với mọi $x ∈ ℝ$. Tìm $k$.
+A 2
+V (x=>(([y,y1,y2])=>rd(-(y2+2*y)/y1,6))([Math.exp(-x)*Math.cos(x),-Math.exp(-x)*(Math.cos(x)+Math.sin(x)),2*Math.exp(-x)*Math.sin(x)]))(0.4)
+E $y' = -e^{-x}\cos x - e^{-x}\sin x = -e^{-x}(\cos x + \sin x)$; $y'' = e^{-x}(\cos x + \sin x) - e^{-x}(-\sin x + \cos x) = 2e^{-x}\sin x$. Thay vào: $2e^{-x}\sin x - ke^{-x}(\cos x + \sin x) + 2e^{-x}\cos x = (2 - k)e^{-x}(\sin x + \cos x) = 0$ với mọi $x$ khi $k = 2$.
+#VD t6 MH,GQ tt
+Q Vị trí của một vật chuyển động thẳng được cho bởi $s(t) = t^3 - 9t^2 + 15t$, trong đó $s$ tính bằng mét và $t$ tính bằng giây, $0 ≤ t ≤ 6$. Vật chuyển động nhanh dần khi vận tốc và gia tốc cùng dấu. Trong $6$ giây đầu, tổng thời gian (giây) vật chuyển động nhanh dần là bao nhiêu?
+A 3
+V (()=>{let n=0;for(let i=0;i<6000;i++){const t=(i+0.5)/1000;if((3*t*t-18*t+15)*(6*t-18)>0)n++}return Math.round(n/1000)})()
+E $v(t) = 3t^2 - 18t + 15 = 3(t - 1)(t - 5)$, $a(t) = 6t - 18$. Xét dấu: trên $(0; 1)$: $v > 0$, $a < 0$; trên $(1; 3)$: $v < 0$, $a < 0$ (nhanh dần); trên $(3; 5)$: $v < 0$, $a > 0$; trên $(5; 6)$: $v > 0$, $a > 0$ (nhanh dần). Tổng thời gian nhanh dần: $2 + 1 = 3$ (giây).

@@ -1,0 +1,312 @@
+@chapter Chương IX. Đạo hàm
+@topic Bài 32. Các quy tắc tính đạo hàm
+@file bai-32-cac-quy-tac-tinh-dao-ham
+@slug bai32-cac-quy-tac-tinh-dao-ham
+@hinh bai-32
+@t1 Đạo hàm của hàm số lũy thừa, căn bậc hai | Đạo hàm của y = xⁿ, y = √x, y = 1/x
+@t2 Đạo hàm của tổng, hiệu, tích, thương | Quy tắc tính đạo hàm của tổng, hiệu, tích, thương
+@t3 Đạo hàm của hàm số hợp | Quy tắc tính đạo hàm của hàm số hợp
+@t4 Đạo hàm của hàm số lượng giác | Đạo hàm của các hàm số y = sin x, y = cos x, y = tan x, y = cot x
+@t5 Đạo hàm của hàm số mũ, hàm số lôgarit | Đạo hàm của các hàm số y = aˣ, y = eˣ, y = logₐ x, y = ln x
+@t6 Bài toán thực tế về tốc độ thay đổi | Vận dụng các quy tắc tính đạo hàm vào bài toán thực tiễn
+
+## tb ACBDDBCA đạo hàm của các hàm số sơ cấp cơ bản, đạo hàm của tổng, hiệu, thương, hàm số hợp, hàm số lượng giác, mũ, lôgarit, vật phóng thẳng đứng, hạt trên dây rung, đĩa kim loại nở ra.
+#NB t1 TD
+Q Đạo hàm của hàm số $y = x^5$ là
+* $y' = 5x^4$
+- $y' = 5x^5$
+- $y' = x^4$
+- $y' = 4x^5$
+E $(x^n)' = nx^{n - 1}$ nên $\left(x^5\right)' = 5x^4$. Phương án @2 quên giảm số mũ; phương án @3 quên hệ số $5$.
+#NB t1 TD
+Q Đạo hàm của hàm số $y = \sqrt{x}$ trên khoảng $(0; +∞)$ là
+* $y' = \dfrac{1}{2\sqrt{x}}$
+- $y' = \dfrac{1}{\sqrt{x}}$
+- $y' = 2\sqrt{x}$
+- $y' = -\dfrac{1}{2\sqrt{x}}$
+E Theo công thức $\left(\sqrt{x}\right)' = \dfrac{1}{2\sqrt{x}}$ với $x > 0$. Phương án @2 quên hệ số $\dfrac{1}{2}$.
+#NB t4 TD
+Q Đạo hàm của hàm số $y = \cos x$ là
+* $y' = -\sin x$
+- $y' = \sin x$
+- $y' = \cos x$
+- $y' = -\cos x$
+E $(\cos x)' = -\sin x$. Phương án @2 quên dấu trừ.
+#NB t5 TD
+Q Đạo hàm của hàm số $y = \ln x$ trên khoảng $(0; +∞)$ là
+* $y' = \dfrac{1}{x}$
+- $y' = \dfrac{1}{x\ln 10}$
+- $y' = e^x$
+- $y' = \dfrac{\ln x}{x}$
+E $(\ln x)' = \dfrac{1}{x}$ với $x > 0$. Phương án @2 là đạo hàm của $\log x$ (lôgarit thập phân).
+#TH t2 TD
+Q Đạo hàm của hàm số $y = x^3 - 2x^2 + 5x - 1$ là
+* $y' = 3x^2 - 4x + 5$
+- $y' = 3x^2 - 2x + 5$
+- $y' = 3x^2 - 4x + 4$
+- $y' = x^2 - 4x + 5$
+V (D=>[x=>3*x*x-4*x+5,x=>3*x*x-2*x+5,x=>3*x*x-4*x+4,x=>x*x-4*x+5].map(g=>[-1.5,0.5,2].every(x=>Math.abs(g(x)-D(x=>x**3-2*x*x+5*x-1,x))<1e-5)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Đạo hàm của tổng, hiệu bằng tổng, hiệu các đạo hàm: $y' = 3x^2 - 2 \cdot 2x + 5 = 3x^2 - 4x + 5$. Phương án @2 quên nhân $2$ khi lấy đạo hàm của $2x^2$; phương án @3 lấy đạo hàm của $5x - 1$ thành $4$.
+#TH t3 TD
+Q Đạo hàm của hàm số $y = (2x + 1)^5$ là
+* $y' = 10(2x + 1)^4$
+- $y' = 5(2x + 1)^4$
+- $y' = 2(2x + 1)^4$
+- $y' = 10(2x + 1)^5$
+V (D=>[x=>10*(2*x+1)**4,x=>5*(2*x+1)**4,x=>2*(2*x+1)**4,x=>10*(2*x+1)**5].map(g=>[-1.2,0.1,0.7].every(x=>Math.abs(g(x)-D(x=>(2*x+1)**5,x))<1e-4)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Đặt $u = 2x + 1$ thì $y = u^5$. Theo quy tắc hàm số hợp: $y' = 5u^4 \cdot u' = 5(2x + 1)^4 \cdot 2 = 10(2x + 1)^4$. Phương án @2 quên nhân với $u' = 2$.
+#TH t2 TD
+Q Đạo hàm của hàm số $y = \dfrac{2x - 1}{x + 1}$ (với $x ≠ -1$) là
+* $y' = \dfrac{3}{(x + 1)^2}$
+- $y' = -\dfrac{3}{(x + 1)^2}$
+- $y' = \dfrac{1}{(x + 1)^2}$
+- $y' = \dfrac{3}{x + 1}$
+V (D=>[x=>3/(x+1)**2,x=>-3/(x+1)**2,x=>1/(x+1)**2,x=>3/(x+1)].map(g=>[-3,0.5,2].every(x=>Math.abs(g(x)-D(x=>(2*x-1)/(x+1),x))<1e-5)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E $y' = \dfrac{(2x - 1)'(x + 1) - (2x - 1)(x + 1)'}{(x + 1)^2} = \dfrac{2(x + 1) - (2x - 1)}{(x + 1)^2} = \dfrac{3}{(x + 1)^2}$. Phương án @2 đổi thứ tự hai hạng tử ở tử số; phương án @3 tính nhầm $2(x + 1) - (2x - 1) = 1$.
+#TH t6 MH tt
+Q Một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu $24,5$ m/s. Bỏ qua sức cản của không khí, độ cao của vật sau $t$ giây là $h(t) = 24,5t - 4,9t^2$ (m). Vận tốc của vật tại thời điểm $t = 2$ giây là
+* $4,9$ m/s
+- $14,7$ m/s
+- $9,8$ m/s
+- $29,4$ m/s
+V rd(24.5-9.8*2,6)
+E $v(t) = h'(t) = 24,5 - 9,8t$, nên $v(2) = 24,5 - 19,6 = 4,9$ (m/s). Phương án @2 là $v(1)$; phương án @4 là độ cao $h(2) = 49 - 19,6 = 29,4$ (m).
+#TH t4 TD
+Q Cho hàm số $f(x) = \sin 2x + \cos x$. Xét tính đúng sai của các khẳng định sau:
++ $f'(x) = 2\cos 2x - \sin x$. || $(\sin 2x)' = (2x)' \cos 2x = 2\cos 2x$ và $(\cos x)' = -\sin x$.
+- $f'(0) = 1$. || $f'(0) = 2\cos 0 - \sin 0 = 2$.
++ $f'\left(\dfrac{π}{2}\right) = -3$. || $f'\left(\dfrac{π}{2}\right) = 2\cos π - \sin \dfrac{π}{2} = -2 - 1 = -3$.
+- Phương trình $f'(x) = 3$ có nghiệm. || $f'(x) = 2\left(1 - 2\sin^2 x\right) - \sin x = 2 - 4\sin^2 x - \sin x$. Với $s = \sin x ∈ [-1; 1]$: $2 - 4s^2 - s = \dfrac{33}{16} - 4\left(s + \dfrac{1}{8}\right)^2 ≤ \dfrac{33}{16} < 3$. Vậy phương trình vô nghiệm.
+M ý b, c thay số được nhưng phải tính đạo hàm của hàm số hợp trước; ý d cần đánh giá
+V (g=>[[0.3,1,2].every(x=>ok(g(x),2*Math.cos(2*x)-Math.sin(x))),ok(g(0),1),ok(g(Math.PI/2),-3),[...Array(6284)].some((_,i)=>g(i/1000)>=3)])(x=>2*Math.cos(2*x)-Math.sin(x))
+#TH t6 MH,GQ tt
+Q Một hạt trên một dây rung chuyển động theo phương trình $s(t) = 10 + 2\sin (πt)$, trong đó $s$ tính bằng centimét và $t$ tính bằng giây. Xét tính đúng sai của các khẳng định sau:
+M ý b, c chỉ thay số sau khi tự lập v(t) = s'(t) bằng quy tắc hàm số hợp; ý d cần đánh giá cos(πt) ≤ 1
++ Vận tốc của hạt tại thời điểm $t$ là $v(t) = 2π\cos (πt)$ (cm/s). || $v(t) = s'(t) = 2 \cdot (πt)' \cos (πt) = 2π\cos (πt)$.
++ Tại thời điểm $t = 0$, vận tốc của hạt là $2π$ cm/s. || $v(0) = 2π\cos 0 = 2π$ (cm/s).
+- Tại thời điểm $t = \dfrac{1}{2}$ giây, vận tốc của hạt là $2π$ cm/s. || $v\left(\dfrac{1}{2}\right) = 2π\cos \dfrac{π}{2} = 0$.
++ Vận tốc lớn nhất của hạt là $2π$ cm/s. || Vì $\cos (πt) ≤ 1$ nên $v(t) ≤ 2π$, dấu bằng xảy ra khi $t = 0$ (hoặc $t = 2$, $t = 4$, …).
+V (v=>[[0.2,1.3].every(t=>ok(v(t),2*Math.PI*Math.cos(Math.PI*t))),ok(v(0),2*Math.PI),ok(v(0.5),2*Math.PI),Math.max(...[...Array(4001)].map((_,i)=>v(i/1000)))<=2*Math.PI+1e-12&&ok(v(2),2*Math.PI)])(t=>2*Math.PI*Math.cos(Math.PI*t))
+#TH t2 TD
+Q Cho hàm số $f(x) = x^3 + ax^2 + 1$ ($a$ là hằng số) thỏa mãn $f'(1) = 7$. Tìm $a$.
+A 2
+V (7-3)/2
+E $f'(x) = 3x^2 + 2ax$ nên $f'(1) = 3 + 2a = 7$, suy ra $a = 2$.
+#TH t3 TD
+Q Đạo hàm của hàm số $y = \left(x^2 + 1\right)^3$ có dạng $y' = kx\left(x^2 + 1\right)^2$. Tìm $k$.
+A 6
+V (D=>rd(D(x=>(x*x+1)**3,1)/(1*(1+1)**2),4))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E Đặt $u = x^2 + 1$, $y = u^3$: $y' = 3u^2 \cdot u' = 3\left(x^2 + 1\right)^2 \cdot 2x = 6x\left(x^2 + 1\right)^2$. Vậy $k = 6$.
+#TH t5 TD
+Q Đạo hàm của hàm số $y = e^{3x} + \ln x$ trên khoảng $(0; +∞)$ có dạng $y' = ae^{3x} + \dfrac{b}{x}$ ($a$, $b$ là các số thực). Tính $a + b$.
+A 4
+V 3+1
+E $\left(e^{3x}\right)' = (3x)' e^{3x} = 3e^{3x}$ và $(\ln x)' = \dfrac{1}{x}$. Do đó $y' = 3e^{3x} + \dfrac{1}{x}$, nên $a = 3$, $b = 1$ và $a + b = 4$.
+#VD t6 MH,GQ tt
+Q Một đĩa kim loại hình tròn nở ra khi bị nung nóng. Bán kính của đĩa ở nhiệt độ $t$ ($^\circ\text{C}$) là $r(t) = 10 + 0,02t$ (cm), nên diện tích của đĩa là $S(t) = π\left[r(t)\right]^2$. Tốc độ thay đổi của diện tích theo nhiệt độ tại $t = 50^\circ\text{C}$ là $S'(50) = kπ$ (cm$^2$ mỗi độ). Tìm $k$.
+A 0,44
+V rd(2*(10+0.02*50)*0.02,6)
+E Theo quy tắc hàm số hợp: $S'(t) = π \cdot 2r(t) \cdot r'(t) = 2π(10 + 0,02t) \cdot 0,02$. Tại $t = 50$: $r(50) = 11$, nên $S'(50) = 2π \cdot 11 \cdot 0,02 = 0,44π$. Vậy $k = 0,44$.
+
+## kha BDCAACDB đạo hàm của hàm số mũ, tích, căn của hàm số, cot, lôgarit, hàm hợp với hàm ẩn, bất phương trình f'(x) ≤ 0, độ pH, vật phóng thẳng đứng, dây rung.
+#NB t5 TD
+Q Đạo hàm của hàm số $y = 2^x$ là
+* $y' = 2^x \ln 2$
+- $y' = x \cdot 2^{x - 1}$
+- $y' = 2^x$
+- $y' = \dfrac{2^x}{\ln 2}$
+E $(a^x)' = a^x \ln a$ nên $\left(2^x\right)' = 2^x \ln 2$. Phương án @2 dùng nhầm công thức của hàm số lũy thừa; phương án @3 là công thức của $e^x$.
+#TH t2 TD
+Q Đạo hàm của hàm số $y = \left(x^2 + 1\right)(x - 3)$ là
+* $y' = 3x^2 - 6x + 1$
+- $y' = 2x$
+- $y' = x^2 - 6x - 1$
+- $y' = 3x^2 - 6x + 3$
+V (D=>[x=>3*x*x-6*x+1,x=>2*x,x=>x*x-6*x-1,x=>3*x*x-6*x+3].map(g=>[-1.5,0.5,2].every(x=>Math.abs(g(x)-D(x=>(x*x+1)*(x-3),x))<1e-5)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E $(uv)' = u'v + uv'$: $y' = 2x(x - 3) + \left(x^2 + 1\right) \cdot 1 = 3x^2 - 6x + 1$. Phương án @2 lấy nhầm $(uv)' = u'v' = 2x \cdot 1$; phương án @3 dùng dấu trừ thay cho dấu cộng.
+#TH t3 TD
+Q Đạo hàm của hàm số $y = \sqrt{4 - x^2}$ trên khoảng $(-2; 2)$ là
+* $y' = -\dfrac{x}{\sqrt{4 - x^2}}$
+- $y' = \dfrac{x}{\sqrt{4 - x^2}}$
+- $y' = -\dfrac{2x}{\sqrt{4 - x^2}}$
+- $y' = \dfrac{1}{2\sqrt{4 - x^2}}$
+V (D=>[x=>-x/Math.sqrt(4-x*x),x=>x/Math.sqrt(4-x*x),x=>-2*x/Math.sqrt(4-x*x),x=>1/2/Math.sqrt(4-x*x)].map(g=>[-1.5,0.5,1.2].every(x=>Math.abs(g(x)-D(x=>Math.sqrt(4-x*x),x))<1e-5)))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)
+E $\left(\sqrt{u}\right)' = \dfrac{u'}{2\sqrt{u}}$ với $u = 4 - x^2$, $u' = -2x$: $y' = \dfrac{-2x}{2\sqrt{4 - x^2}} = -\dfrac{x}{\sqrt{4 - x^2}}$. Phương án @3 quên chia cho $2$; phương án @4 quên nhân với $u'$.
+#TH t4 TD
+Q Đạo hàm của hàm số $y = \cot 3x$ là
+* $y' = -\dfrac{3}{\sin^2 3x}$
+- $y' = \dfrac{3}{\sin^2 3x}$
+- $y' = -\dfrac{1}{\sin^2 3x}$
+- $y' = \dfrac{3}{\cos^2 3x}$
+V (D=>[x=>-3/Math.sin(3*x)**2,x=>3/Math.sin(3*x)**2,x=>-1/Math.sin(3*x)**2,x=>3/Math.cos(3*x)**2].map(g=>[0.3,0.7,1.2].every(x=>Math.abs(g(x)-D(x=>1/Math.tan(3*x),x))<1e-4)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $(\cot u)' = -\dfrac{u'}{\sin^2 u}$ với $u = 3x$: $y' = -\dfrac{3}{\sin^2 3x}$. Phương án @2 quên dấu trừ; phương án @3 quên nhân với $u' = 3$; phương án @4 nhầm với công thức đạo hàm của $\tan$.
+#VD t5 TD,GQ
+Q Cho hàm số $y = \ln \left(x^2 + 2x + 3\right)$. Tập nghiệm của bất phương trình $y' > 0$ là
+M phải tự tính y' theo quy tắc đạo hàm của ln u rồi xét dấu; máy không cho ngay tập nghiệm của y' > 0
+* $(-1; +∞)$
+- $(-∞; -1)$
+- $ℝ$
+- $(-3; 1)$
+V (D=>(g=>[x=>x>-1,x=>x<-1,x=>true,x=>x>-3&&x<1].map(p=>[-5,-2,-1.5,-0.5,0,2,7].every(x=>p(x)===(g(x)>0))))(x=>D(t=>Math.log(t*t+2*t+3),x)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $x^2 + 2x + 3 = (x + 1)^2 + 2 > 0$ với mọi $x$ nên hàm số xác định trên $ℝ$ và $y' = \dfrac{2x + 2}{x^2 + 2x + 3}$. Mẫu số luôn dương nên $y' > 0 \Leftrightarrow 2x + 2 > 0 \Leftrightarrow x > -1$. Phương án @2 đổi chiều bất phương trình; phương án @3 chỉ xét mẫu số.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = \sqrt{4 + 3u(x)}$, trong đó $u(x)$ là hàm số có đạo hàm trên $ℝ$, $u(1) = 4$ và $u'(1) = 8$. Khi đó $f'(1)$ bằng
+M hàm ẩn u(x), máy không tính được f'(1)
+* $3$
+- $6$
+- $24$
+- $12$
+V (3*8)/(2*Math.sqrt(4+3*4))
+E $f'(x) = \dfrac{3u'(x)}{2\sqrt{4 + 3u(x)}}$. Do đó $f'(1) = \dfrac{3 \cdot 8}{2\sqrt{4 + 12}} = \dfrac{24}{8} = 3$. Phương án @2 quên hệ số $2$ ở mẫu; phương án @3 quên chia cho $2\sqrt{4 + 3u(1)}$.
+#TH t5 MH,TD tt
+Q Độ pH của một dung dịch được xác định bởi $\text{pH} = -\log x$, trong đó $x$ là nồng độ (mol/l) của ion hydrogen. Tốc độ thay đổi của pH theo nồng độ $x$ là
+* $-\dfrac{1}{x\ln 10}$
+- $\dfrac{1}{x\ln 10}$
+- $-\dfrac{\ln 10}{x}$
+- $-\dfrac{1}{x}$
+V (D=>[x=>-1/x/Math.log(10),x=>1/x/Math.log(10),x=>-Math.log(10)/x,x=>-1/x].map(g=>[0.5,2,7].every(x=>Math.abs(g(x)-D(x=>-Math.log10(x),x))<1e-5)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E Tốc độ thay đổi của pH theo $x$ là đạo hàm $(-\log x)' = -\dfrac{1}{x\ln 10}$. Phương án @2 quên dấu trừ; phương án @4 dùng công thức của $\ln x$.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = x^3 - 3x^2 - 9x + 1$. Tập nghiệm của bất phương trình $f'(x) ≤ 0$ là
+M phải tự lập f'(x) rồi mới giải bất phương trình bậc hai
+* $[-1; 3]$
+- $[-3; 1]$
+- $(-1; 3)$
+- $(-∞; -1] \cup [3; +∞)$
+V (D=>(g=>[x=>x>=-1&&x<=3,x=>x>=-3&&x<=1,x=>x>-1&&x<3,x=>x<=-1||x>=3].map(p=>[-4,-2,-1,0,2,3,5].every(x=>p(x)===(g(x)<=1e-9))))(x=>3*x*x-6*x-9))(0)
+E $f'(x) = 3x^2 - 6x - 9$. $f'(x) ≤ 0 \Leftrightarrow x^2 - 2x - 3 ≤ 0 \Leftrightarrow -1 ≤ x ≤ 3$. Phương án @2 đổi dấu hai nghiệm; phương án @3 bỏ dấu bằng; phương án @4 là tập nghiệm của $f'(x) ≥ 0$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = e^{x^2 - 2x}$ có đồ thị $(C)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-1.4,3.4,-0.6,4.4],u:56,xt:[1,2],yt:[1],fn:[{f:'Math.exp(x*x-2*x)',a:-0.6,b:2.6}],tx:[[2.95,2.2,'(C)',{it:true}]]}
++ $f'(x) = (2x - 2)e^{x^2 - 2x}$. || $\left(e^u\right)' = u'e^u$ với $u = x^2 - 2x$, $u' = 2x - 2$.
+- $f'(0) = 2$. || $f'(0) = (0 - 2)e^0 = -2$.
++ Phương trình $f'(x) = 0$ có đúng một nghiệm. || $e^{x^2 - 2x} > 0$ nên $f'(x) = 0 \Leftrightarrow 2x - 2 = 0 \Leftrightarrow x = 1$.
++ Tiếp tuyến của $(C)$ tại điểm có hoành độ $2$ có phương trình $y = 2x - 3$. || $f(2) = e^0 = 1$, $f'(2) = 2e^0 = 2$. Tiếp tuyến: $y = 2(x - 2) + 1 = 2x - 3$.
+V (g=>[[-1,0.5,2].every(x=>ok(g(x),(2*x-2)*Math.exp(x*x-2*x))),ok(g(0),2),ints(x=>ok(g(x),0)).length===1,ok(g(2),2)&&ok(Math.exp(0),2*2-3)])(x=>(2*x-2)*Math.exp(x*x-2*x))
+#VD t6 MH,GQ tt
+Q Một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu $29,4$ m/s. Bỏ qua sức cản của không khí, độ cao của vật sau $t$ giây là $h(t) = 29,4t - 4,9t^2$ (m). Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của vật tại thời điểm $t$ là $v(t) = 29,4 - 9,8t$ (m/s). || $v(t) = h'(t) = 29,4 - 9,8t$.
+- Vật đạt độ cao cực đại tại thời điểm $t = 6$ giây. || Tại độ cao cực đại vận tốc bằng $0$: $29,4 - 9,8t = 0 \Leftrightarrow t = 3$ (giây).
+- Độ cao cực đại của vật là $88,2$ m. || $h(3) = 88,2 - 44,1 = 44,1$ (m).
++ Khi chạm đất, vận tốc của vật là $-29,4$ m/s. || Vật chạm đất khi $h(t) = 0$, $t > 0$: $t = 6$. Khi đó $v(6) = 29,4 - 58,8 = -29,4$ (m/s); dấu trừ cho biết vật đang rơi xuống.
+V (h=>(v=>[[1,2.5].every(t=>ok(v(t),29.4-9.8*t)),Math.abs(v(6))<1e-9,Math.abs(h(3)-88.2)<1e-9,Math.abs(v(6)+29.4)<1e-9&&Math.abs(h(6))<1e-9])(t=>29.4-9.8*t))(t=>29.4*t-4.9*t*t)
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = \sin^2 x + a\cos 2x$ ($a$ là hằng số). Biết $f'(x) = 0$ với mọi $x ∈ ℝ$. Tìm $a$.
+A 0,5
+V (D=>[...Array(201)].map((_,i)=>i/100).find(a=>[0.3,1.1,2].every(x=>Math.abs(D(t=>Math.sin(t)**2+a*Math.cos(2*t),x))<1e-6)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $f'(x) = 2\sin x\cos x - 2a\sin 2x = \sin 2x - 2a\sin 2x = (1 - 2a)\sin 2x$. $f'(x) = 0$ với mọi $x$ khi $1 - 2a = 0$, tức $a = 0,5$.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = \dfrac{ax + b}{x + 1}$ ($a$, $b$ là hằng số) có $f'(x) = \dfrac{3}{(x + 1)^2}$ với mọi $x ≠ -1$ và $f(0) = -1$. Tìm $a$.
+A 2
+V (b=>3+b)(-1)
+E $f'(x) = \dfrac{a(x + 1) - (ax + b)}{(x + 1)^2} = \dfrac{a - b}{(x + 1)^2}$, nên $a - b = 3$. Lại có $f(0) = b = -1$. Suy ra $a = 2$.
+#TH t5 TD
+Q Đạo hàm của hàm số $y = \log_2 (4x + 1)$ trên khoảng $\left(-\dfrac{1}{4}; +∞\right)$ có dạng $y' = \dfrac{a}{(4x + 1)\ln 2}$. Tìm $a$.
+A 4
+V (D=>rd(D(x=>Math.log2(4*x+1),1)*5*Math.log(2),4))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $(\log_a u)' = \dfrac{u'}{u\ln a}$ với $u = 4x + 1$, $u' = 4$: $y' = \dfrac{4}{(4x + 1)\ln 2}$. Vậy $a = 4$.
+#VD t6 MH,GQ tt
+Q Một hạt trên một dây rung chuyển động theo phương trình $s(t) = 15 + 0,25\sin (6πt)$, trong đó $s$ tính bằng centimét và $t$ tính bằng giây. Vận tốc lớn nhất của hạt bằng $kπ$ (cm/s). Tìm $k$.
+A 1,5
+V rd(Math.max(...[...Array(2001)].map((_,i)=>0.25*6*Math.PI*Math.cos(6*Math.PI*i/1000)))/Math.PI,6)
+E $v(t) = s'(t) = 0,25 \cdot 6π\cos (6πt) = 1,5π\cos (6πt)$. Vì $\cos (6πt) ≤ 1$, dấu bằng xảy ra khi $t = 0$, nên vận tốc lớn nhất là $1,5π$ cm/s. Vậy $k = 1,5$.
+
+## gioi CBADDACB quy tắc tính đạo hàm, hàm hợp nhiều tầng, lượng giác, mũ và lôgarit, điều kiện f'(x) ≥ 0, hàm ẩn, giá trị lớn nhất của f'(x), dao động, lợi nhuận, quả bóng bay, nồng độ thuốc.
+#TH t2 TD
+Q Với $u = u(x)$, $v = v(x)$ là các hàm số có đạo hàm, $v(x) ≠ 0$. Quy tắc tính đạo hàm nào sau đây đúng?
+* $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$
+- $(uv)' = u'v'$
+- $\left(\dfrac{1}{v}\right)' = \dfrac{1}{v^2}$
+- $\left(\dfrac{u}{v}\right)' = \dfrac{u'v + uv'}{v^2}$
+E Quy tắc đúng là $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$. Phương án @2 sai vì $(uv)' = u'v + uv'$; phương án @3 sai vì $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$; phương án @4 sai dấu ở tử.
+#VD t3 TD,GQ
+Q Đạo hàm của hàm số $y = \left(\dfrac{2x - 1}{x + 2}\right)^3$ (với $x ≠ -2$) là
+* $y' = \dfrac{15(2x - 1)^2}{(x + 2)^4}$
+- $y' = \dfrac{3(2x - 1)^2}{(x + 2)^2}$
+- $y' = \dfrac{15(2x - 1)^2}{(x + 2)^3}$
+- $y' = \dfrac{9(2x - 1)^2}{(x + 2)^4}$
+V (D=>[x=>15*(2*x-1)**2/(x+2)**4,x=>3*(2*x-1)**2/(x+2)**2,x=>15*(2*x-1)**2/(x+2)**3,x=>9*(2*x-1)**2/(x+2)**4].map(g=>[-3,0.2,1.5].every(x=>Math.abs(g(x)-D(x=>((2*x-1)/(x+2))**3,x))<1e-4)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E Đặt $u = \dfrac{2x - 1}{x + 2}$: $u' = \dfrac{2(x + 2) - (2x - 1)}{(x + 2)^2} = \dfrac{5}{(x + 2)^2}$. Khi đó $y' = 3u^2 u' = 3 \cdot \dfrac{(2x - 1)^2}{(x + 2)^2} \cdot \dfrac{5}{(x + 2)^2} = \dfrac{15(2x - 1)^2}{(x + 2)^4}$. Phương án @2 quên nhân $u'$; phương án @4 tính nhầm tử số của $u'$ thành $2(x + 2) - (2x + 1) = 3$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = 2\sin^2\left(3x - \dfrac{π}{4}\right)$. Khẳng định nào sau đây đúng?
+* $f'(x) = -6\cos 6x$
+- $f'(x) = 6\cos 6x$
+- $f'(x) = -2\cos 6x$
+- $f'(x) = 12\sin\left(3x - \dfrac{π}{4}\right)$
+V (D=>[x=>-6*Math.cos(6*x),x=>6*Math.cos(6*x),x=>-2*Math.cos(6*x),x=>12*Math.sin(3*x-Math.PI/4)].map(g=>[0.2,0.9,1.7].every(x=>Math.abs(g(x)-D(x=>2*Math.sin(3*x-Math.PI/4)**2,x))<1e-5)))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $f'(x) = 2 \cdot 2\sin\left(3x - \dfrac{π}{4}\right) \cdot \cos\left(3x - \dfrac{π}{4}\right) \cdot 3 = 6\sin\left(6x - \dfrac{π}{2}\right) = -6\cos 6x$. Phương án @3 quên nhân với đạo hàm $3$ của $3x - \dfrac{π}{4}$; phương án @4 quên nhân với đạo hàm của $\sin$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = x^2 e^{-2x}$. Tập nghiệm của phương trình $f'(x) = 0$ là
+M phải tự tính f'(x) theo quy tắc đạo hàm của tích và của e^u rồi mới giải
+* $\{0; 1\}$
+- $\{-1; 0\}$
+- $\{0\}$
+- $\{1\}$
+V (g=>[[0,1],[-1,0],[0],[1]].map(S=>eq(ints(x=>Math.abs(g(x))<1e-12,-5,5),S)))(x=>2*x*Math.exp(-2*x)-2*x*x*Math.exp(-2*x))
+E $f'(x) = 2xe^{-2x} + x^2 \cdot (-2)e^{-2x} = 2x(1 - x)e^{-2x}$. Vì $e^{-2x} > 0$ nên $f'(x) = 0 \Leftrightarrow x = 0$ hoặc $x = 1$. Phương án @2 tính nhầm $\left(e^{-2x}\right)' = 2e^{-2x}$.
+#VD t6 MH,GQ tt
+Q Một vật dao động điều hoà có phương trình $x(t) = 5\sin\left(πt + \dfrac{π}{6}\right)$, trong đó $x$ tính bằng centimét và $t$ tính bằng giây. Vận tốc của vật tại thời điểm $t = \dfrac{1}{3}$ giây là
+* $0$ cm/s
+- $5π$ cm/s
+- $5$ cm/s
+- $\dfrac{5π}{2}$ cm/s
+V (D=>rd(D(t=>5*Math.sin(Math.PI*t+Math.PI/6),1/3),6))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+E $v(t) = x'(t) = 5π\cos\left(πt + \dfrac{π}{6}\right)$. Tại $t = \dfrac{1}{3}$: $v = 5π\cos \dfrac{π}{2} = 0$. Phương án @2 lấy nhầm đạo hàm của $\sin$ là $\sin$: $5π\sin \dfrac{π}{2} = 5π$; phương án @3 quên nhân với đạo hàm $π$ của $πt + \dfrac{π}{6}$ và nhầm như phương án @2.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = \dfrac{x^3}{3} - mx^2 + 4x + 1$ ($m$ là tham số). Tất cả các giá trị của $m$ để $f'(x) ≥ 0$ với mọi $x ∈ ℝ$ là
+* $-2 ≤ m ≤ 2$
+- $-2 < m < 2$
+- $-4 ≤ m ≤ 4$
+- $m ≤ -2$ hoặc $m ≥ 2$
+V (T=>[m=>m>=-2&&m<=2,m=>m>-2&&m<2,m=>m>=-4&&m<=4,m=>m<=-2||m>=2].map(p=>[-5,-3,-2,0,1.5,2,3].every(m=>p(m)===T(m))))(m=>m*m-4<=0)
+E $f'(x) = x^2 - 2mx + 4$. Tam thức có hệ số $a = 1 > 0$ nên $f'(x) ≥ 0$ với mọi $x$ khi $\Delta' = m^2 - 4 ≤ 0 \Leftrightarrow -2 ≤ m ≤ 2$. Phương án @2 bỏ trường hợp $\Delta' = 0$ (khi đó $f'(x) = (x \mp 2)^2 ≥ 0$ vẫn thỏa mãn); phương án @3 tính nhầm $\Delta' = m^2 - 16$.
+#VD t3 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$ thỏa mãn $f(1) = 2$ và $f'(x) = x^2 f(x)$ với mọi $x$. Đặt $g(x) = \left[f(x)\right]^3$. Khi đó $g'(1)$ bằng
+* $24$
+- $12$
+- $6$
+- $8$
+V (f1=>3*f1*f1*(1*1*f1))(2)
+E $g'(x) = 3\left[f(x)\right]^2 f'(x)$. Ta có $f'(1) = 1^2 \cdot f(1) = 2$, nên $g'(1) = 3 \cdot 2^2 \cdot 2 = 24$. Phương án @2 dùng $3f(1) \cdot f'(1)$ (quên bình phương); phương án @4 là $\left[f(1)\right]^3$.
+#VD t6 MH,GQ tt
+Q Lợi nhuận một tháng của một cửa hàng khi bán $x$ sản phẩm ($x > 0$) được ước tính bởi $P(x) = a\sqrt{x} - 2x$ (triệu đồng), với $a$ là hằng số dương. Biết tốc độ thay đổi tức thời của lợi nhuận theo số sản phẩm tại $x = 25$ là $P'(25) = 8$ (triệu đồng mỗi sản phẩm). Giá trị của $a$ là
+* $100$
+- $50$
+- $80$
+- $60$
+V (a=>a)(((8+2)*2*Math.sqrt(25)))
+E $P'(x) = \dfrac{a}{2\sqrt{x}} - 2$. Tại $x = 25$: $\dfrac{a}{10} - 2 = 8$, suy ra $a = 100$. Phương án @2 quên hệ số $\dfrac{1}{2}$ trong $\left(\sqrt{x}\right)' = \dfrac{1}{2\sqrt{x}}$; phương án @3 quên đạo hàm của $-2x$; phương án @4 sai dấu đạo hàm của $-2x$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = \ln \left(x^2 + 1\right) - x$. Xét tính đúng sai của các khẳng định sau:
++ Hàm số có tập xác định là $ℝ$. || $x^2 + 1 > 0$ với mọi $x$.
++ $f'(x) = \dfrac{2x}{x^2 + 1} - 1$. || $\left[\ln \left(x^2 + 1\right)\right]' = \dfrac{2x}{x^2 + 1}$ và $(x)' = 1$.
+- $f'(x) > 0$ với mọi $x ∈ ℝ$. || $f'(x) = \dfrac{2x - x^2 - 1}{x^2 + 1} = -\dfrac{(x - 1)^2}{x^2 + 1} ≤ 0$ với mọi $x$.
+- Phương trình $f'(x) = 0$ có hai nghiệm phân biệt. || $f'(x) = 0 \Leftrightarrow (x - 1)^2 = 0 \Leftrightarrow x = 1$, chỉ có một nghiệm.
+V (g=>[true,[-2,0.5,3].every(x=>ok(g(x),-((x-1)**2)/(x*x+1))),[-3,0,1,2].every(x=>g(x)>0),ints(x=>Math.abs(g(x))<1e-12).length===2])(x=>2*x/(x*x+1)-1)
+#VD t6 MH,GQ tt
+Q Một quả bóng bay hình cầu đang được bơm hơi. Bán kính của quả bóng sau $t$ phút là $r(t) = 1 + 0,5t$ (dm), nên thể tích của nó là $V(t) = \dfrac{4}{3}π\left[r(t)\right]^3$ (dm$^3$). Xét tính đúng sai của các khẳng định sau:
++ Bán kính của quả bóng tăng với tốc độ $0,5$ dm mỗi phút. || $r'(t) = 0,5$ (dm/phút).
+- $V'(t) = 4π\left[r(t)\right]^2$. || Theo quy tắc hàm số hợp: $V'(t) = \dfrac{4}{3}π \cdot 3\left[r(t)\right]^2 \cdot r'(t) = 2π\left[r(t)\right]^2$.
++ Tại thời điểm $t = 2$ phút, thể tích quả bóng tăng với tốc độ $8π$ dm$^3$ mỗi phút. || $r(2) = 2$, $V'(2) = 2π \cdot 4 = 8π$ (dm$^3$/phút).
++ Tốc độ tăng thể tích tại thời điểm $t = 4$ phút gấp $2,25$ lần tốc độ đó tại thời điểm $t = 2$ phút. || $r(4) = 3$, $V'(4) = 2π \cdot 9 = 18π$; $\dfrac{18π}{8π} = 2,25$.
+V (D=>(V=>[ok(rd(D(t=>1+0.5*t,1),6),0.5),[1,3].every(t=>Math.abs(D(V,t)-4*Math.PI*(1+0.5*t)**2)<1e-4),Math.abs(D(V,2)-8*Math.PI)<1e-4,Math.abs(D(V,4)/D(V,2)-2.25)<1e-6])(t=>4/3*Math.PI*(1+0.5*t)**3))((f,x)=>(f(x+1e-6)-f(x-1e-6))/2e-6)
+#VDC t3 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$ và thỏa mãn $f(2x + 1) = x^2 + 3x$ với mọi $x ∈ ℝ$. Tính $f'(3)$.
+A 2,5
+V (2*1+3)/2
+E Lấy đạo hàm hai vế theo $x$ (vế trái dùng quy tắc hàm số hợp): $2f'(2x + 1) = 2x + 3$. Với $x = 1$ thì $2x + 1 = 3$, nên $2f'(3) = 5$, suy ra $f'(3) = 2,5$.
+#VD t4 TD,GQ
+Q Cho hàm số $f(x) = \sqrt{3}\sin x + \cos x + 2x$. Tìm giá trị lớn nhất của $f'(x)$ trên $ℝ$.
+A 4
+V rd(Math.max(...[...Array(6284)].map((_,i)=>Math.sqrt(3)*Math.cos(i/1000)-Math.sin(i/1000)+2)),3)
+E $f'(x) = \sqrt{3}\cos x - \sin x + 2 = 2\cos\left(x + \dfrac{π}{6}\right) + 2$. Vì $\cos\left(x + \dfrac{π}{6}\right) ≤ 1$ nên $f'(x) ≤ 4$, dấu bằng khi $x = -\dfrac{π}{6}$. Giá trị lớn nhất của $f'(x)$ là $4$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = \ln \left(x^2 - 4x + 5\right)$. Có bao nhiêu số nguyên $x$ thuộc đoạn $[-10; 10]$ thỏa mãn $f'(x) < 0$?
+A 12
+V cnt(x=>(2*x-4)/(x*x-4*x+5)<0,-10,10)
+E $x^2 - 4x + 5 = (x - 2)^2 + 1 > 0$ với mọi $x$, nên hàm số xác định trên $ℝ$ và $f'(x) = \dfrac{2x - 4}{x^2 - 4x + 5}$. $f'(x) < 0 \Leftrightarrow x < 2$. Các số nguyên thuộc $[-10; 10]$ nhỏ hơn $2$ là $-10; -9; \ldots; 1$, có $12$ số.
+#VD t6 MH,GQ tt
+Q Nồng độ của một loại thuốc trong máu bệnh nhân sau $t$ giờ kể từ khi uống được ước tính bởi $C(t) = 30te^{-0,5t}$ (mg/l), $t ≥ 0$. Tại thời điểm nào (giờ) thì tốc độ thay đổi của nồng độ thuốc bằng $0$?
+A 2
+V ints(t=>Math.abs(30*Math.exp(-0.5*t)*(1-0.5*t))<1e-12,0,20)[0]
+E $C'(t) = 30e^{-0,5t} + 30t \cdot (-0,5)e^{-0,5t} = 30e^{-0,5t}(1 - 0,5t)$. Vì $e^{-0,5t} > 0$ nên $C'(t) = 0 \Leftrightarrow t = 2$ (giờ).

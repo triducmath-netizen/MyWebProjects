@@ -1,0 +1,331 @@
+{
+  "grade": 11,
+  "chapter": "Chương IX. Đạo hàm",
+  "topic": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm",
+  "exams": [
+    {
+      "slug": "toan11-bai31-dinh-nghia-va-y-nghia-cua-dao-ham-gioi-01",
+      "title": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): giới hạn dạng đạo hàm, đạo hàm của y = 1/x bằng định nghĩa, tiếp tuyến đi qua một điểm, tiếp tuyến của hypebol, đọc tiếp tuyến trên đồ thị, chi phí biên, đường ray tàu lượn, độ dốc cầu vượt.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính đạo hàm tại một điểm bằng định nghĩa",
+          "kien_thuc": "Định nghĩa đạo hàm của hàm số tại một điểm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm tại $x_0 = 1$ và $f'(1) = 2$. Giới hạn $\\lim\\limits_{h \\to  0} \\dfrac{f(1 + 2h) - f(1)}{h}$ bằng",
+          "options": [
+            "$2$",
+            "$1$",
+            "$8$",
+            "$4$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (f=>rd((f(1+2e-6)-f(1))/1e-6,4))(x=>2*x)})()",
+          "explanation": "Đặt $k = 2h$, khi $h \\to  0$ thì $k \\to  0$ và $\\dfrac{f(1 + 2h) - f(1)}{h} = 2 \\cdot \\dfrac{f(1 + k) - f(1)}{k} \\to  2f'(1) = 4$. Phương án A quên hệ số $2$; phương án B chia thay vì nhân. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm đạo hàm trên một khoảng của hàm số đơn giản",
+          "kien_thuc": "Đạo hàm trên một khoảng, đạo hàm của hàm số bậc hai, y = x³, y = 1/x bằng định nghĩa",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng định nghĩa, đạo hàm của hàm số $y = \\dfrac{1}{x}$ tại điểm $x_0 \\ne  0$ là",
+          "options": [
+            "$\\dfrac{1}{x_0^2}$",
+            "$-\\dfrac{1}{x_0^2}$",
+            "$-\\dfrac{1}{x_0}$",
+            "$\\dfrac{1}{2x_0}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Với $x \\ne  x_0$: $\\dfrac{\\dfrac{1}{x} - \\dfrac{1}{x_0}}{x - x_0} = \\dfrac{x_0 - x}{x x_0 (x - x_0)} = -\\dfrac{1}{x x_0}$. Khi $x \\to  x_0$, giới hạn bằng $-\\dfrac{1}{x_0^2}$. Phương án A sai dấu vì viết $x - x_0$ thay cho $x_0 - x$ ở tử. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số góc của tiếp tuyến, tiếp điểm",
+          "kien_thuc": "Ý nghĩa hình học của đạo hàm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tiếp tuyến của parabol $y = x^2 + 2x$ tại điểm $M$ song song với đường phân giác $y = x$ của góc phần tư thứ nhất. Toạ độ của điểm $M$ là",
+          "image": "hinh/bai-31/gioi-cau-03.svg",
+          "options": [
+            "$\\left(-\\dfrac{1}{2}; \\dfrac{3}{4}\\right)$",
+            "$\\left(\\dfrac{1}{2}; \\dfrac{5}{4}\\right)$",
+            "$\\left(-\\dfrac{1}{2}; -\\dfrac{3}{4}\\right)$",
+            "$(0; 0)$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Tiếp tuyến song song với $y = x$ nên có hệ số góc $1$: $y' = 2x + 2 = 1 \\Leftrightarrow x = -\\dfrac{1}{2}$, $y\\left(-\\dfrac{1}{2}\\right) = \\dfrac{1}{4} - 1 = -\\dfrac{3}{4}$. Tiếp tuyến $y = x - \\dfrac{1}{4}$ không trùng $y = x$. Phương án B giải nhầm $2x + 2 = 3$; phương án D có hệ số góc $y'(0) = 2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Viết phương trình tiếp tuyến",
+          "kien_thuc": "Phương trình tiếp tuyến của đồ thị hàm số tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Các tiếp tuyến của parabol $(P)$: $y = x^2$ đi qua điểm $A(1; -3)$ là",
+          "image": "hinh/bai-31/gioi-cau-04.svg",
+          "options": [
+            "$y = 6x - 9$ và $y = -2x - 1$",
+            "$y = 6x - 9$ và $y = 2x - 5$",
+            "$y = 2x - 5$",
+            "$y = -6x + 3$ và $y = 2x - 5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tiếp tuyến tại điểm có hoành độ $x_0$: $y = 2x_0(x - x_0) + x_0^2 = 2x_0 x - x_0^2$. Đi qua $A(1; -3)$: $-3 = 2x_0 - x_0^2 \\Leftrightarrow x_0^2 - 2x_0 - 3 = 0 \\Leftrightarrow x_0 = 3$ hoặc $x_0 = -1$. Ta được $y = 6x - 9$ và $y = -2x - 1$. Phương án C lấy hệ số góc $y'(1) = 2$ tại điểm có hoành độ $1$, nhưng $A$ không thuộc $(P)$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc đồ thị và tiếp tuyến trên hình",
+          "kien_thuc": "Hệ số góc của tiếp tuyến qua đồ thị",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đồ thị $(C)$ như hình bên. Đường thẳng $d$ là tiếp tuyến của $(C)$ tại điểm $A(2; 2)$ và $d$ đi qua điểm $B(1; 0)$. Giới hạn $\\lim\\limits_{x \\to  2} \\dfrac{f(x) - 2}{x - 2}$ bằng",
+          "image": "hinh/bai-31/gioi-cau-05.svg",
+          "options": [
+            "$2$",
+            "$1$",
+            "$0$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(2-0)/(2-1)",
+          "explanation": "Vì $A(2; 2) \\in  (C)$ nên $f(2) = 2$, giới hạn đã cho là $f'(2)$, bằng hệ số góc của tiếp tuyến $d$. Đường thẳng $d$ đi qua $A(2; 2)$ và $B(1; 0)$ nên $k = \\dfrac{2 - 0}{2 - 1} = 2$. Phương án B nhầm với hoành độ của $B$; phương án C thay $x = 2$ trực tiếp vào tử số. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận tốc tức thời, tốc độ thay đổi tức thời",
+          "kien_thuc": "Ý nghĩa vật lí của đạo hàm trong bài toán thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Tổng chi phí để một xưởng sản xuất $x$ sản phẩm là $C(x) = 0{,}02x^2 + 10x + 500$ (nghìn đồng). Chi phí biên tại mức sản xuất $x$ là $C'(x)$, dùng để ước tính chi phí làm thêm một sản phẩm. Chi phí biên tại mức sản xuất $x = 100$ là",
+          "options": [
+            "$17$ nghìn đồng",
+            "$4$ nghìn đồng",
+            "$10$ nghìn đồng",
+            "$14$ nghìn đồng"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$C'(x) = 0{,}04x + 10$ nên $C'(100) = 4 + 10 = 14$ (nghìn đồng). Phương án A là chi phí trung bình $\\dfrac{C(100)}{100} = 17$; phương án B quên đạo hàm của $10x$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Viết phương trình tiếp tuyến",
+          "kien_thuc": "Phương trình tiếp tuyến của đồ thị hàm số tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tiếp tuyến tại một điểm bất kì của đồ thị hàm số $y = \\dfrac{2}{x}$ cùng với hai trục toạ độ tạo thành một tam giác. Diện tích của tam giác đó",
+          "image": "hinh/bai-31/gioi-cau-07.svg",
+          "options": [
+            "luôn bằng $2$",
+            "luôn bằng $8$",
+            "luôn bằng $4$",
+            "thay đổi theo vị trí của tiếp điểm"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Tính bằng định nghĩa (tương tự hàm số $y = \\dfrac{1}{x}$), ta có $y' = -\\dfrac{2}{x^2}$. Tiếp tuyến tại $M\\left(x_0; \\dfrac{2}{x_0}\\right)$: $y = -\\dfrac{2}{x_0^2}(x - x_0) + \\dfrac{2}{x_0} = -\\dfrac{2}{x_0^2}x + \\dfrac{4}{x_0}$. Tiếp tuyến cắt $Ox$ tại $(2x_0; 0)$, cắt $Oy$ tại $\\left(0; \\dfrac{4}{x_0}\\right)$. Diện tích tam giác $S = \\dfrac{1}{2} \\cdot |2x_0| \\cdot \\left|\\dfrac{4}{x_0}\\right| = 4$, không phụ thuộc $x_0$. Phương án A quên rằng các giao điểm là $2x_0$ và $\\dfrac{4}{x_0}$ (gấp đôi toạ độ tiếp điểm). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận tốc tức thời, tốc độ thay đổi tức thời",
+          "kien_thuc": "Ý nghĩa vật lí của đạo hàm trong bài toán thực tiễn",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một quả bóng được thả rơi tự do từ độ cao $122{,}5$ m. Quãng đường rơi được sau $t$ giây là $s(t) = 4{,}9t^2$ (m). Bỏ qua sức cản của không khí. Vận tốc của quả bóng khi chạm đất là",
+          "options": [
+            "$24{,}5$ m/s",
+            "$49$ m/s",
+            "$9{,}8$ m/s",
+            "$98$ m/s"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Quả bóng chạm đất khi $4{,}9t^2 = 122{,}5 \\Leftrightarrow t^2 = 25 \\Leftrightarrow t = 5$ (giây). Vận tốc $v(t) = s'(t) = 9{,}8t$ nên khi chạm đất $v(5) = 49$ m/s. Phương án A là vận tốc trung bình $\\dfrac{122{,}5}{5} = 24{,}5$ m/s. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Viết phương trình tiếp tuyến",
+          "kien_thuc": "Phương trình tiếp tuyến của đồ thị hàm số tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "vẽ d cùng (P) sẽ thấy ngay d tiếp xúc (P), lộ ý b",
+          "prompt": "Cho parabol $(P)$: $y = x^2 - 4x + 3$ và đường thẳng $d$: $y = 2x - 6$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Đạo hàm của hàm số $y = x^2 - 4x + 3$ là $y' = 2x - 4$.",
+            "Đường thẳng $d$ là tiếp tuyến của $(P)$.",
+            "Tiếp tuyến của $(P)$ tại giao điểm của $(P)$ với trục tung là $y = 4x + 3$.",
+            "Có hai tiếp tuyến của $(P)$ song song với $d$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (D=>(f=>[[-1,2,5].every(x=>Math.abs(D(f,x)-(2*x-4))<1e-6),Math.abs(D(f,3)-2)<1e-6&&ok(f(3),2*3-6),Math.abs(D(f,0)-4)<1e-6,false])(x=>x*x-4*x+3))((f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5)})()",
+          "explanation": "a) Đúng. Tính bằng định nghĩa: $\\dfrac{f(x) - f(x_0)}{x - x_0} = x + x_0 - 4 \\to  2x_0 - 4$.\nb) Đúng. $y'(3) = 2$ và $y(3) = 0$, nên tiếp tuyến tại điểm có hoành độ $3$ là $y = 2(x - 3) = 2x - 6$, chính là $d$.\nc) Sai. Giao điểm với trục tung là $(0; 3)$, $y'(0) = -4$, nên tiếp tuyến là $y = -4x + 3$.\nd) Sai. Tiếp tuyến song song với $d$ phải có hệ số góc $2$: $2x - 4 = 2 \\Leftrightarrow x = 3$, chỉ có một tiếp điểm, và tiếp tuyến tại đó trùng $d$. Không có tiếp tuyến nào song song với $d$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Vận tốc tức thời, tốc độ thay đổi tức thời",
+          "kien_thuc": "Ý nghĩa vật lí của đạo hàm trong bài toán thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một kĩ sư thiết kế một đoạn đường ray tàu lượn có mặt cắt là một cung parabol $y = ax^2 + bx + c$, nối với đoạn dốc lên $L_1$ tại $P$ và đoạn dốc xuống $L_2$ tại $Q$. $L_1$, $L_2$ là các tiếp tuyến của parabol tại $P$, $Q$, có hệ số góc lần lượt là $0{,}4$ và $-0{,}6$ (hình bên). Gốc toạ độ đặt tại $P$, $x$ và $y$ tính bằng mét, khoảng cách theo phương ngang giữa $P$ và $Q$ là $50$ m. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-31/gioi-cau-10.svg",
+          "options": [
+            "$c = 0$.",
+            "$b = -0{,}6$.",
+            "$a = -0{,}01$.",
+            "Điểm $Q$ thấp hơn điểm $P$ là $5$ m."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return ((b,a)=>[true,ok(b,-0.6),ok(a,-0.01),ok(a*2500+b*50,-5)])(0.4,(-0.6-0.4)/100)})()",
+          "explanation": "a) Đúng. Parabol đi qua gốc toạ độ $P(0; 0)$ nên $c = 0$.\nb) Sai. $y' = 2ax + b$, hệ số góc tại $P$ là $y'(0) = b = 0{,}4$.\nc) Đúng. Hệ số góc tại $Q$ ($x = 50$): $100a + 0{,}4 = -0{,}6$, suy ra $a = -0{,}01$.\nd) Đúng. $y(50) = -0{,}01 \\cdot 2500 + 0{,}4 \\cdot 50 = -25 + 20 = -5$, nên $Q$ thấp hơn $P$ là $5$ m."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hệ số góc của tiếp tuyến, tiếp điểm",
+          "kien_thuc": "Ý nghĩa hình học của đạo hàm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "mặt cắt cho bằng công thức, hình không cần thiết",
+          "prompt": "Một chiếc cầu vượt có mặt cắt dạng parabol $y = -ax^2$ ($a > 0$), với gốc toạ độ đặt tại đỉnh cầu, hai chân cầu ứng với $x = -100$ và $x = 100$ ($x$, $y$ tính bằng mét). Độ dốc tại mỗi điểm của mặt cầu là hệ số góc của tiếp tuyến tại điểm đó, và phải có giá trị tuyệt đối không vượt quá $0{,}1$. Chiều cao lớn nhất (m) có thể có từ đỉnh cầu đến mặt đường là bao nhiêu?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(a=>a*100*100)(0.1/(2*100))",
+          "explanation": "Ta có $y' = -2ax$. Với $-100 \\le  x \\le  100$: $|y'| = 2a|x| \\le  200a$, giá trị lớn nhất $200a$ đạt tại hai chân cầu. Điều kiện $200a \\le  0{,}1 \\Leftrightarrow a \\le  0{,}0005$. Chiều cao từ đỉnh cầu đến mặt đường là $|y(100)| = 10\\,000a \\le  5$. Vậy chiều cao lớn nhất là $5$ m."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính đạo hàm tại một điểm bằng định nghĩa",
+          "kien_thuc": "Định nghĩa đạo hàm của hàm số tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm tại $x = 2$, $f(2) = 3$ và $f'(2) = 5$. Tính $\\lim\\limits_{x \\to  2} \\dfrac{x f(x) - 2f(2)}{x - 2}$.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "2*5+3",
+          "explanation": "Ta có $x f(x) - 2f(2) = x\\left[f(x) - f(2)\\right] + (x - 2)f(2)$. Do đó $\\dfrac{x f(x) - 2f(2)}{x - 2} = x \\cdot \\dfrac{f(x) - f(2)}{x - 2} + f(2) \\to  2 \\cdot 5 + 3 = 13$ khi $x \\to  2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Viết phương trình tiếp tuyến",
+          "kien_thuc": "Phương trình tiếp tuyến của đồ thị hàm số tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "câu đếm tiếp tuyến bằng lập luận, hình làm lộ đáp án",
+          "prompt": "Có bao nhiêu tiếp tuyến của parabol $y = x^2 - 2x$ đi qua điểm $M(2; -1)$?",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(let i=-600;i<=600;i++){const x0=i/100;if(Math.abs((2*x0-2)*(2-x0)+x0*x0-2*x0+1)<1e-9)n++}return n})()",
+          "explanation": "Tiếp tuyến tại điểm có hoành độ $x_0$: $y = (2x_0 - 2)(x - x_0) + x_0^2 - 2x_0$. Đi qua $M(2; -1)$: $-1 = (2x_0 - 2)(2 - x_0) + x_0^2 - 2x_0 = -x_0^2 + 4x_0 - 4$, tức $x_0^2 - 4x_0 + 3 = 0 \\Leftrightarrow x_0 = 1$ hoặc $x_0 = 3$. Hai tiếp điểm khác nhau cho hai tiếp tuyến $y = -1$ và $y = 4x - 9$. Có $2$ tiếp tuyến."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm đạo hàm trên một khoảng của hàm số đơn giản",
+          "kien_thuc": "Đạo hàm trên một khoảng, đạo hàm của hàm số bậc hai, y = x³, y = 1/x bằng định nghĩa",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x) = ax^2 + bx + c$ có đạo hàm $f'(x) = 6x - 4$ với mọi $x$, và đồ thị của $f$ đi qua điểm $(1; 2)$. Tìm $c$.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "2-(6/2)-(-4)",
+          "explanation": "Bằng định nghĩa, đạo hàm của $f(x) = ax^2 + bx + c$ là $f'(x) = 2ax + b$. So sánh với $6x - 4$: $a = 3$, $b = -4$. Đồ thị đi qua $(1; 2)$ nên $a + b + c = 2$, suy ra $c = 2 - 3 + 4 = 3$."
+        }
+      ]
+    }
+  ]
+}
