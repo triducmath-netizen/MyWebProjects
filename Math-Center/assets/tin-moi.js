@@ -9,6 +9,7 @@
 //   hienLuc: (không bắt buộc) giờ bắt đầu hiện tin, dạng '2026-12-09T11:00:00+07:00' — trước giờ đó tin tự ẩn
 // Nhớ giữ dấu phẩy ở cuối mỗi dòng.
 window.TIN_MOI = [
+  { tieuDe: 'Video mới: Học sinh với AI — dùng thế nào cho đúng?', hienLuc: '2026-12-26T18:00:00+07:00', moTa: '3 bước dùng AI để giỏi lên: tự làm trước, hỏi gợi ý sau, tự giải lại ở cuối; kèm 3 mẫu câu hỏi để lưu lại.', ngay: '26/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Học Toán theo thang Bloom', hienLuc: '2026-12-20T19:30:00+07:00', moTa: 'Cách học để không bí khi đề đổi số: 6 bậc tư duy, ví dụ Toán 6 và 3 câu tự hỏi sau mỗi bài khó.', ngay: '20/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Chinh phục câu chặn 10 — Câu 8, 9, 10', hienLuc: '2026-12-11T11:00:00+07:00', moTa: 'Bát giác đều quay 90°, tô màu bảng 2 × 4 dùng đủ 4 màu và bảng đèn trang trí 2 × 5 — kèm cái bẫy hay gặp. Video lên dần 11–12/12.', ngay: '11/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
   { tieuDe: 'Video mới: Chinh phục câu chặn 10 — Câu 11: ghế khách mời', moTa: 'Chọn 3 ghế trong hàng 25 ghế: đếm biến cố đối, dán khối ghế, nhớ trừ phần giao.', ngay: '09/12/2026', link: 'video-bai-giang/', nhan: 'Xem video' },
