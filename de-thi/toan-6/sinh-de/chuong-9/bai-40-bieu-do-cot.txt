@@ -1,0 +1,346 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 40. Biểu đồ cột
+@file bai-40-bieu-do-cot
+@slug bai40-bieu-do-cot
+@hinh bai-40
+@t1 Đọc số liệu từ biểu đồ cột | Biểu đồ cột
+@t2 So sánh dữ liệu trên biểu đồ cột | Phân tích số liệu với biểu đồ cột
+@t3 Vẽ biểu đồ cột, chọn vạch chia, tính chiều cao cột | Vẽ biểu đồ cột
+@t4 Nhận xét xu hướng tăng, giảm | Phân tích số liệu với biểu đồ cột
+@t5 Tính toán với số liệu từ biểu đồ cột | Tổng, hiệu, tỉ số, tỉ số phần trăm
+@t6 Bài toán thực tế với biểu đồ cột | Vận dụng biểu đồ cột vào thực tế
+
+## tb ACBDCBDA đọc biểu đồ cột, so sánh các cột, các bước vẽ biểu đồ cột và nhận xét xu hướng đơn giản.
+#NB t1 GT
+Q Biểu đồ cột dưới đây cho biết số học sinh lớp 6A yêu thích mỗi môn thể thao. Có bao nhiêu học sinh yêu thích môn cầu lông?
+F {bar:{t:'Môn thể thao yêu thích của lớp 6A',y:'Số học sinh',x:'Môn',c:['Bóng đá','Cầu lông','Bơi','Cờ vua'],v:[14,10,8,6],step:2}}
+* $10$
+- $14$
+- $8$
+- $6$
+V D[1]
+E Cột "Cầu lông" ứng với số $10$ nên có $10$ học sinh yêu thích môn cầu lông.
+#NB t3 TD
+Q Khi vẽ biểu đồ cột, các hình chữ nhật biểu diễn số liệu phải có
+* chiều rộng bằng nhau
+- chiều cao bằng nhau
+- diện tích bằng nhau
+- chu vi bằng nhau
+F {bar:{t:'Số cây trồng được',y:'Số cây',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3'],v:[8,12,10],step:2}}
+E Các cột có chiều rộng bằng nhau, cách đều nhau; chiều cao của mỗi cột thể hiện số liệu nên có thể khác nhau.
+#NB t2 GT
+Q Biểu đồ cột dưới đây cho biết thời gian tự học ở nhà của bạn Minh trong một tuần. Ngày Minh tự học nhiều nhất là
+F {bar:{t:'Thời gian tự học của Minh',y:'Phút',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],v:[80,100,60,80,120,90],step:20,lb:0}}
+* Thứ Sáu
+- Thứ Ba
+- Thứ Bảy
+- Thứ Tư
+V [4,1,5,2].map(i=>D[i]===Math.max(...D))
+E Cột ứng với Thứ Sáu cao nhất ($120$ phút) nên đó là ngày Minh tự học nhiều nhất. Thứ Tư là ngày Minh tự học ít nhất.
+#NB t3 TD
+Q Việc đầu tiên khi vẽ biểu đồ cột biểu diễn số cây trồng được của bốn lớp là
+* vẽ hai trục ngang và dọc vuông góc với nhau, ghi các lớp trên trục ngang và chia vạch trên trục dọc
+- tô màu các cột
+- ghi tên cho biểu đồ
+- ghi số liệu lên đầu mỗi cột
+E Trước hết cần vẽ hai trục, xác định các đối tượng trên trục ngang và chọn khoảng chia trên trục dọc. Sau đó mới vẽ các cột rồi hoàn thiện biểu đồ (ghi tên, tô màu, ghi số liệu).
+#TH t1 GT
+Q Biểu đồ cột dưới đây cho biết số lượt khách đến một phòng đọc. Số lượt khách trong ngày Thứ Tư là
+F {bar:{t:'Số lượt khách đến phòng đọc',y:'Số lượt',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[60,80,90,40],step:20,lb:0}}
+* $90$
+- $80$
+- $100$
+- $85$
+V D[2]
+E Đỉnh cột "Thứ Tư" nằm chính giữa hai vạch $80$ và $100$ nên số lượt khách là $90$.
+#TH t3 GT
+Q Bảng dưới đây ghi số quyển sách bốn lớp quyên góp. Nếu vẽ biểu đồ cột biểu diễn bảng này thì cột cao nhất ứng với lớp nào?
+F {tab:[['Lớp','6A','6B','6C','6D'],['Số quyển sách','32','27','35','30']]}
+* 6C
+- 6A
+- 6B
+- 6D
+V [2,0,1,3].map(i=>D[1][i]===Math.max(...D[1]))
+E Số liệu lớn nhất ứng với cột cao nhất. Lớp 6C quyên góp nhiều nhất ($35$ quyển) nên cột của lớp 6C cao nhất.
+#TH t4 GT
+Q Biểu đồ cột dưới đây cho biết số thành viên của một câu lạc bộ qua các năm. Nhận xét nào sau đây đúng?
+F {bar:{t:'Số thành viên của câu lạc bộ',y:'Số thành viên',x:'Năm',c:['2022','2023','2024','2025'],v:[120,150,185,220],step:50}}
+* Số thành viên tăng qua các năm
+- Số thành viên giảm qua các năm
+- Số thành viên không thay đổi
+- Số thành viên tăng rồi lại giảm
+V (()=>{const e=D.slice(1).map((x,i)=>x-D[i]);return [e.every(x=>x>0),e.every(x=>x<0),e.every(x=>x===0),false]})()
+E Ta có $120 < 150 < 185 < 220$ nên số thành viên tăng qua các năm.
+#TH t5 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết số suất cơm một quán bán được trong bốn ngày. Trong bốn ngày đó, quán bán được tất cả
+F {bar:{t:'Số suất cơm bán được',y:'Số suất',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[28,35,22,30],step:10}}
+* $115$ suất
+- $105$ suất
+- $85$ suất
+- $35$ suất
+V S(D)
+E Tổng số suất cơm là $28 + 35 + 22 + 30 = 115$. Phương án @3 bỏ sót số suất của ngày Thứ Năm; phương án @4 là số suất của ngày bán nhiều nhất.
+#TH t6 GT,GQ tt
+Q Các bạn lớp 6B được hỏi về hoạt động yêu thích trong giờ ra chơi, mỗi bạn chọn đúng một hoạt động. Kết quả được biểu diễn trong biểu đồ cột dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Hoạt động trong giờ ra chơi',y:'Số học sinh',x:'Hoạt động',c:['Đọc sách','Đá cầu','Nhảy dây','Trò chuyện'],v:[9,4,10,13],step:2}}
++ Trò chuyện được nhiều bạn chọn nhất. || Cột "Trò chuyện" cao nhất, ứng với $13$ bạn.
++ Có $9$ bạn chọn đọc sách. || Cột "Đọc sách" ứng với số $9$.
+- Số bạn chọn nhảy dây nhiều hơn số bạn chọn đá cầu là $5$ bạn. || $10 - 4 = 6$ (bạn).
++ Lớp 6B có $36$ bạn trả lời. || $9 + 4 + 10 + 13 = 36$ (bạn).
+V [D[3]===Math.max(...D),D[0]===9,D[2]-D[1]===5,S(D)===36]
+#TH t2 GT,TD
+Q Biểu đồ cột dưới đây cho biết tốc độ chạy tối đa của một số con vật. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Tốc độ chạy tối đa',y:'km/h',x:'Con vật',c:['Mèo','Voi','Thỏ','Sóc','Ngựa vằn'],v:[48,40,56,19,64],step:10}}
++ Ngựa vằn chạy nhanh nhất trong các con vật trên. || $64$ là số lớn nhất.
++ Mèo chạy nhanh hơn voi. || $48 > 40$.
++ Có ba con vật có tốc độ tối đa lớn hơn $45$ km/h. || Đó là mèo ($48$), thỏ ($56$) và ngựa vằn ($64$).
+- Tốc độ tối đa của thỏ gấp đôi tốc độ tối đa của sóc. || $19 \cdot 2 = 38$, khác $56$.
+V [Math.max(...D)===D[4],D[0]>D[1],C(D,x=>x>45)===3,D[2]===2*D[3]]
+#TH t2 GT
+Q Biểu đồ cột dưới đây cho biết số điểm tốt của bốn tổ trong tuần. Tổ có nhiều điểm tốt nhất hơn tổ có ít điểm tốt nhất bao nhiêu điểm tốt?
+F {bar:{t:'Số điểm tốt trong tuần',y:'Số điểm tốt',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3','Tổ 4'],v:[15,19,11,16],step:5}}
+A 8
+V Math.max(...D)-Math.min(...D)
+E Tổ 2 có nhiều nhất là $19$ điểm tốt, Tổ 3 có ít nhất là $11$ điểm tốt. Hiệu là $19 - 11 = 8$.
+#TH t5 GT,GQ
+Q Biểu đồ cột dưới đây cho biết thời gian bạn Hà tập đàn trong bốn ngày. Cả bốn ngày Hà tập đàn bao nhiêu phút?
+F {bar:{t:'Thời gian tập đàn của Hà',y:'Phút',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[40,50,30,60],step:10,lb:0}}
+A 180
+V S(D)
+E Đọc biểu đồ: Thứ Hai $40$ phút, Thứ Ba $50$ phút, Thứ Tư $30$ phút, Thứ Năm $60$ phút. Tổng là $40 + 50 + 30 + 60 = 180$ (phút).
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết phương tiện đến trường của $40$ học sinh lớp 6C. Số học sinh đi bộ chiếm bao nhiêu phần trăm số học sinh cả lớp?
+F {bar:{t:'Phương tiện đến trường của lớp 6C',y:'Số học sinh',x:'Phương tiện',c:['Đi bộ','Xe đạp','Xe buýt','Khác'],v:[12,16,7,5],step:4}}
+A 30
+V R(D[0]/S(D)*100,4)
+E Có $12$ học sinh đi bộ. Tỉ số phần trăm là $[12|40] \cdot 100\% = 30\%$.
+#VD t3 TD,CC
+Q Bạn Nam vẽ biểu đồ cột trên giấy, trên trục dọc cứ $1$ cm ứng với $5$ học sinh. Cột biểu diễn $35$ học sinh cao bao nhiêu xentimét?
+A 7
+V 35/5
+E Chiều cao của cột là $35 : 5 = 7$ (cm).
+
+## kha CDABDABC đọc biểu đồ không ghi số liệu trên cột, tìm số liệu còn thiếu, tính toán và nhận xét xu hướng.
+#TH t1 GT
+Q Biểu đồ cột dưới đây cho biết số máy tính bán được của một cửa hàng trong bốn tháng. Tháng 2 bán được nhiều hơn tháng 3 bao nhiêu máy?
+F {bar:{t:'Số máy tính bán được',y:'Số máy',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[25,40,15,35],step:10,lb:0}}
+* $25$
+- $40$
+- $20$
+- $15$
+V D[1]-D[2]
+E Tháng 2 bán được $40$ máy. Đỉnh cột tháng 3 nằm chính giữa vạch $10$ và $20$ nên tháng 3 bán được $15$ máy. Hiệu là $40 - 15 = 25$ (máy).
+#TH t2 GT,TD
+Q Biểu đồ cột dưới đây cho biết chiều cao của hai bạn Lan và Mai, trục dọc không bắt đầu từ $0$. Nhận xét nào sau đây đúng?
+F {bar:{t:'Chiều cao của hai bạn',y:'cm',x:'Tên',c:['Lan','Mai'],v:[152,147],step:2,brk:144,max:154}}
+* Lan cao hơn Mai $5$ cm
+- Lan cao gấp hơn hai lần Mai
+- Mai cao bằng một nửa Lan
+- Hai bạn cao bằng nhau
+V [D[0]-D[1]===5,D[0]>2*D[1],D[1]*2===D[0],D[0]===D[1]]
+E Phải so sánh theo số liệu chứ không theo độ cao của cột, vì trục dọc đã được thu gọn. Ta có $152 - 147 = 5$ (cm).
+#TH t4 GT
+Q Biểu đồ cột dưới đây cho biết lượng rác thải nhựa của một khu phố trong bốn tháng. Nhận xét nào sau đây đúng?
+F {bar:{t:'Lượng rác thải nhựa',y:'kg',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[85,70,62,48],step:20}}
+* Lượng rác thải nhựa giảm qua từng tháng
+- Lượng rác thải nhựa tăng qua từng tháng
+- Mỗi tháng lượng rác thải nhựa giảm $15$ kg so với tháng trước
+- Tháng 4 có lượng rác thải nhựa bằng một nửa tháng 1
+V (()=>{const e=D.slice(1).map((x,i)=>x-D[i]);return [e.every(x=>x<0),e.every(x=>x>0),e.every(x=>x===-15),D[3]*2===D[0]]})()
+E $85 > 70 > 62 > 48$ nên lượng rác giảm qua từng tháng. Mức giảm lần lượt là $15; 8; 14$ (kg), không bằng nhau. Một nửa của $85$ là $42,5$, khác $48$.
+#VD t5 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số học sinh giỏi của một trường qua ba năm học. Số học sinh giỏi năm thứ hai tăng bao nhiêu phần trăm so với năm thứ nhất?
+F {bar:{t:'Số học sinh giỏi',y:'Số học sinh',x:'Năm học',c:['Thứ nhất','Thứ hai','Thứ ba'],v:[40,50,58],step:10}}
+* $25$%
+- $20$%
+- $10$%
+- $80$%
+V R((D[1]-D[0])/D[0]*100,4)
+E Số học sinh giỏi tăng thêm $50 - 40 = 10$. Tỉ lệ tăng so với năm thứ nhất là $[10|40] \cdot 100\% = 25\%$. Phương án @2 chia nhầm cho $50$; phương án @3 là số học sinh tăng thêm.
+#VD t5 GT,GQ
+Q Bốn tổ trồng được tất cả $60$ cây. Biểu đồ cột dưới đây chưa vẽ cột của Tổ 3. Cột của Tổ 3 phải biểu diễn số cây là
+F {bar:{t:'Số cây trồng được',y:'Số cây',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3','Tổ 4'],v:[14,18,0,13],step:5,q:[2]}}
+* $15$
+- $45$
+- $17$
+- $14$
+V 60-S(D)
+E Ba tổ còn lại trồng được $14 + 18 + 13 = 45$ (cây). Tổ 3 trồng được $60 - 45 = 15$ (cây). Phương án @2 là số cây của ba tổ kia.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết lợi nhuận của một cửa hàng trong bốn tháng đầu năm (số âm nghĩa là bị lỗ). Tính chung cả bốn tháng, cửa hàng
+F {bar:{t:'Lợi nhuận của cửa hàng',y:'Triệu đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[-10,-8,5,16],step:5,min:-15}}
+* lãi $3$ triệu đồng
+- lỗ $3$ triệu đồng
+- lãi $21$ triệu đồng
+- lãi $39$ triệu đồng
+V [S(D)===3,S(D)===-3,S(D)===21,S(D)===39]
+E Lợi nhuận cả bốn tháng là $(-10) + (-8) + 5 + 16 = 3$ (triệu đồng), tức là cửa hàng lãi $3$ triệu đồng. Phương án @3 bỏ qua hai tháng bị lỗ; phương án @4 cộng cả số tiền lỗ như số tiền lãi.
+#TH t3 TD,CC
+Q Cần vẽ biểu đồ cột biểu diễn các số liệu $250; \; 400; \; 650; \; 700$ trên trục dọc cao $8$ cm, các vạch chia cách nhau $1$ cm và bắt đầu từ $0$. Khoảng cách giữa hai vạch chia liên tiếp nên ứng với bao nhiêu đơn vị?
+* $100$
+- $10$
+- $50$
+- $1 000$
+V [100,10,50,1000].map(k=>8*k>=700&&700/k>=4)
+E Với $100$ đơn vị mỗi vạch, trục dọc biểu diễn được đến $800$, đủ cho số liệu lớn nhất là $700$. Nếu chọn $10$ hoặc $50$ thì trục chỉ đến $80$ hoặc $400$, không đủ; nếu chọn $1 000$ thì mọi cột đều thấp hơn $1$ cm, khó đọc.
+#VD t1 GT
+Q Biểu đồ cột dưới đây cho biết số phút đọc sách mỗi ngày của bạn An trong một tuần. Có bao nhiêu ngày An đọc sách nhiều hơn $30$ phút?
+F {bar:{t:'Thời gian đọc sách của An',y:'Phút',x:'Ngày',c:['T2','T3','T4','T5','T6','T7','CN'],v:[35,30,25,40,45,55,50],step:10,lb:0}}
+* $5$
+- $6$
+- $4$
+- $2$
+V C(D,x=>x>30)
+E Các ngày đọc nhiều hơn $30$ phút là: T2 ($35$), T5 ($40$), T6 ($45$), T7 ($55$), CN ($50$). Có $5$ ngày. Phương án @2 tính cả ngày T3 đọc đúng $30$ phút.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết số tiền tiết kiệm của bạn Hoa trong bốn tháng. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Tiền tiết kiệm của Hoa',y:'Nghìn đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[45,60,75,120],step:20}}
++ Cả bốn tháng Hoa tiết kiệm được $300$ nghìn đồng. || $45 + 60 + 75 + 120 = 300$ (nghìn đồng).
++ Số tiền tiết kiệm trong tháng 4 gấp đôi tháng 2. || $120 = 60 \cdot 2$.
+- Số tiền tiết kiệm trong tháng 3 chiếm $30$% tổng số tiền của bốn tháng. || $[75|300] \cdot 100\% = 25\%$.
++ Số tiền tiết kiệm tăng nhiều nhất từ tháng 3 sang tháng 4. || Các mức tăng lần lượt là $15; 15; 45$ (nghìn đồng), lớn nhất là $45$ (từ tháng 3 sang tháng 4).
+V [S(D)===300,D[3]===2*D[1],ok(D[2]/S(D),0.3),D[3]-D[2]>Math.max(D[1]-D[0],D[2]-D[1])]
+#TH t2 GT,GQ tt
+Q Thủ thư ghi lại số sách học sinh mượn trong một ngày theo ba thể loại và vẽ biểu đồ cột dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Số sách được mượn trong ngày',y:'Số quyển',x:'Thể loại',c:['Khoa học','Lịch sử','Văn học'],v:[10,14,16],step:4}}
++ Trong ngày có $40$ quyển sách được mượn. || $10 + 14 + 16 = 40$ (quyển).
+- Sách khoa học chiếm $30$% số sách được mượn. || $[10|40] \cdot 100\% = 25\%$.
+- Số sách văn học được mượn nhiều hơn tổng số sách của hai thể loại còn lại. || $10 + 14 = 24 > 16$.
++ Số sách lịch sử được mượn nhiều hơn số sách khoa học là $4$ quyển. || $14 - 10 = 4$ (quyển).
+V [S(D)===40,ok(D[0]/40,0.3),D[2]>D[0]+D[1],D[1]-D[0]===4]
+#TH t3 TD,CC
+Q Trên trục dọc của một biểu đồ cột, cứ $2$ cm ứng với $10$ học sinh. Cột biểu diễn $45$ học sinh cao bao nhiêu xentimét?
+A 9
+V 45/10*2
+E Mỗi học sinh ứng với $2 : 10 = 0,2$ (cm). Cột biểu diễn $45$ học sinh cao $45 \cdot 0,2 = 9$ (cm).
+#VD t5 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số bài tập bạn Quân làm trong bốn ngày. Trung bình mỗi ngày Quân làm được bao nhiêu bài?
+F {bar:{t:'Số bài tập Quân làm được',y:'Số bài',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[12,18,15,23],step:5}}
+A 17
+V S(D)/4
+E Tổng số bài là $12 + 18 + 15 + 23 = 68$. Trung bình mỗi ngày làm $68 : 4 = 17$ (bài).
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết mức độ hài lòng của khách hàng về một quán ăn. Số khách "Hài lòng" và "Rất hài lòng" chiếm tất cả bao nhiêu phần trăm số khách được hỏi?
+F {bar:{t:'Ý kiến của khách hàng',y:'Số khách',x:'Mức độ',c:['Rất hài lòng','Hài lòng','Bình thường','Không hài lòng'],v:[18,30,20,12],step:5}}
+A 60
+V R((D[0]+D[1])/S(D)*100,4)
+E Số khách được hỏi là $18 + 30 + 20 + 12 = 80$. Số khách hài lòng và rất hài lòng là $18 + 30 = 48$, chiếm $[48|80] \cdot 100\% = 60\%$.
+#VD t2 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số lượt xem một video trong bốn ngày. Số lượt xem ngày thứ tư gấp bao nhiêu lần số lượt xem ngày thứ nhất?
+F {bar:{t:'Số lượt xem video',y:'Số lượt',x:'Ngày',c:['Thứ nhất','Thứ hai','Thứ ba','Thứ tư'],v:[60,90,130,150],step:20,lb:0}}
+A 2,5
+V D[3]/D[0]
+E Đọc biểu đồ: ngày thứ nhất có $60$ lượt, ngày thứ tư có $150$ lượt (chính giữa vạch $140$ và $160$). Tỉ số là $150 : 60 = 2,5$ (lần).
+
+## gioi BADCCDBA phân tích xu hướng, tìm số liệu còn thiếu từ điều kiện cho trước, tính tỉ số phần trăm và giải bài toán thực tế từ biểu đồ cột.
+#TH t2 GT,TD
+Q Biểu đồ cột dưới đây cho biết số xe đạp bán được trong ba tháng, trục dọc không bắt đầu từ $0$. Nhận xét nào sau đây đúng?
+F {bar:{t:'Số xe đạp bán được',y:'Số xe',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3'],v:[205,210,215],step:5,brk:200,max:220}}
+* Mỗi tháng số xe bán được chỉ tăng $5$ xe so với tháng trước
+- Số xe bán được trong tháng 3 gấp ba lần tháng 1
+- Số xe bán được trong tháng 2 gấp đôi tháng 1
+- Số xe bán được giảm dần qua các tháng
+V [D[1]-D[0]===5&&D[2]-D[1]===5,D[2]===3*D[0],D[1]===2*D[0],D[2]<D[1]&&D[1]<D[0]]
+E $210 - 205 = 215 - 210 = 5$ nên mỗi tháng tăng $5$ xe. Trục dọc đã được thu gọn nên độ cao của cột không cho biết tỉ số giữa các số liệu.
+#VD t4 GT
+Q Biểu đồ cột dưới đây cho biết số lớp học của một trung tâm qua các năm. Số lớp học tăng nhiều nhất trong giai đoạn nào?
+F {bar:{t:'Số lớp học qua các năm',y:'Số lớp',x:'Năm',c:['2021','2022','2023','2024','2025'],v:[30,38,50,57,66],step:10}}
+* Từ năm 2022 đến năm 2023
+- Từ năm 2021 đến năm 2022
+- Từ năm 2023 đến năm 2024
+- Từ năm 2024 đến năm 2025
+V (()=>{const e=D.slice(1).map((x,i)=>x-D[i]),M=Math.max(...e);return [1,0,2,3].map(i=>e[i]===M)})()
+E Các mức tăng lần lượt là $38 - 30 = 8$; $50 - 38 = 12$; $57 - 50 = 7$; $66 - 57 = 9$. Mức tăng lớn nhất là $12$ lớp, từ năm 2022 đến năm 2023. Phương án @4 chọn theo cột cao nhất chứ không theo mức tăng.
+#VD t5 GT,GQ
+Q Trung bình mỗi tổ của lớp 6A làm được $16$ sản phẩm. Biểu đồ cột dưới đây chưa vẽ cột của Tổ 3. Số sản phẩm Tổ 3 làm được là
+F {bar:{t:'Số sản phẩm của bốn tổ',y:'Số sản phẩm',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3','Tổ 4'],v:[12,20,0,15],step:5,q:[2]}}
+* $17$
+- $16$
+- $47$
+- $15$
+V 16*4-S(D)
+E Bốn tổ làm được tất cả $16 \cdot 4 = 64$ (sản phẩm). Tổ 3 làm được $64 - (12 + 20 + 15) = 64 - 47 = 17$ (sản phẩm). Phương án @3 là tổng của ba tổ kia.
+#VD t4 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số học sinh tham gia câu lạc bộ Toán qua năm tháng. Tháng có tỉ lệ phần trăm tăng lớn nhất so với tháng liền trước là
+F {bar:{t:'Số học sinh tham gia câu lạc bộ Toán',y:'Số học sinh',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5'],v:[40,50,65,78,91],step:20}}
+* tháng 3
+- tháng 2
+- tháng 4
+- tháng 5
+V (()=>{const e=D.slice(1).map((x,i)=>x/D[i]),M=Math.max(...e);return [1,0,2,3].map(i=>e[i]===M)})()
+E Tỉ lệ tăng của tháng 2 là $[10|40] = 25\%$; tháng 3 là $[15|50] = 30\%$; tháng 4 là $[13|65] = 20\%$; tháng 5 là $[13|78] = [1|6]$ (nhỏ hơn $20\%$). Tháng 3 có tỉ lệ tăng lớn nhất.
+#VD t2 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số kilôgam giấy vụn năm lớp thu gom được. Hai lớp nào thu gom được tổng cộng đúng một nửa số giấy vụn của cả năm lớp?
+F {bar:{t:'Khối lượng giấy vụn thu gom được',y:'kg',x:'Lớp',c:['6A','6B','6C','6D','6E'],v:[24,18,30,36,12],step:10}}
+* 6A và 6D
+- 6C và 6D
+- 6B và 6D
+- 6A và 6C
+V [[0,3],[2,3],[1,3],[0,2]].map(([a,b])=>(D[a]+D[b])*2===S(D))
+E Cả năm lớp thu gom được $24 + 18 + 30 + 36 + 12 = 120$ (kg), một nửa là $60$ kg. Ta có $24 + 36 = 60$ nên đó là lớp 6A và 6D.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết lợi nhuận của một quán nước trong ba tháng đầu; cột tháng 4 chưa được vẽ (số âm nghĩa là bị lỗ). Muốn tổng lợi nhuận của bốn tháng là $10$ triệu đồng thì lợi nhuận tháng 4 phải là
+F {bar:{t:'Lợi nhuận của quán nước',y:'Triệu đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[-12,-5,8,0],step:5,min:-15,max:15,q:[3]}}
+* $19$ triệu đồng
+- $1$ triệu đồng
+- $9$ triệu đồng
+- $2$ triệu đồng
+V 10-S(D)
+E Tổng lợi nhuận ba tháng đầu là $(-12) + (-5) + 8 = -9$ (triệu đồng). Lợi nhuận tháng 4 phải là $10 - (-9) = 19$ (triệu đồng). Phương án @2 tính nhầm $10 - 9$; phương án @3 chỉ đủ để hoà vốn.
+#VD t3 TD,GQ
+Q Trên một biểu đồ cột, ba cột cao $3$ cm; $4,5$ cm và $6$ cm lần lượt biểu diễn số học sinh của ba khối 6, 7, 8. Biết cả ba khối có $270$ học sinh và trục dọc bắt đầu từ $0$. Số học sinh khối 8 là
+* $120$
+- $90$
+- $60$
+- $100$
+V 270/(3+4.5+6)*6
+E Tổng chiều cao ba cột là $3 + 4,5 + 6 = 13,5$ (cm) ứng với $270$ học sinh, nên mỗi $1$ cm ứng với $270 : 13,5 = 20$ (học sinh). Khối 8 có $6 \cdot 20 = 120$ (học sinh). Phương án @2 là số học sinh khối 7; phương án @3 là số học sinh khối 6.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết lượng nước sinh hoạt gia đình bạn Dũng dùng trong bốn tháng. Giá mỗi mét khối nước là $8$ nghìn đồng. Tháng dùng nhiều nước nhất phải trả nhiều hơn tháng dùng ít nước nhất bao nhiêu nghìn đồng?
+F {bar:{t:'Lượng nước sinh hoạt',y:'Mét khối',x:'Tháng',c:['Tháng 5','Tháng 6','Tháng 7','Tháng 8'],v:[12,15,18,14],step:5}}
+* $48$
+- $6$
+- $144$
+- $96$
+V (Math.max(...D)-Math.min(...D))*8
+E Tháng 7 dùng nhiều nhất ($18$ mét khối), tháng 5 dùng ít nhất ($12$ mét khối). Số tiền chênh lệch là $(18 - 12) \cdot 8 = 48$ (nghìn đồng). Phương án @2 quên nhân với giá nước; phương án @3 là tiền nước của tháng 7.
+#VD t4 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết lượng điện một gia đình dùng trong sáu tháng đầu năm. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Lượng điện tiêu thụ',y:'kWh',x:'Tháng',c:['1','2','3','4','5','6'],v:[120,110,140,180,220,230],step:50}}
++ Tổng lượng điện của ba tháng đầu là $370$ kWh. || $120 + 110 + 140 = 370$ (kWh).
+- Lượng điện tiêu thụ tăng liên tục từ tháng 1 đến tháng 6. || Từ tháng 1 sang tháng 2, lượng điện giảm từ $120$ kWh xuống $110$ kWh.
++ Lượng điện tháng 5 gấp đôi lượng điện tháng 2. || $220 = 110 \cdot 2$.
++ Lượng điện tháng 4 tăng $50$% so với tháng 1. || $[180 - 120|120] \cdot 100\% = 50\%$.
+V [D[0]+D[1]+D[2]===370,D.slice(1).every((x,i)=>x>D[i]),D[4]===2*D[1],ok(D[3]/D[0],1.5)]
+#VDC t5 GT,GQ tt
+Q Các bạn lớp 6D được hỏi về số quyển sách đã đọc trong tháng. Biểu đồ cột dưới đây cho biết số bạn ứng với mỗi số quyển sách. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Số sách các bạn lớp 6D đã đọc',y:'Số bạn',x:'Số quyển',c:['0','1','2','3','4'],v:[4,8,12,10,6],step:2}}
++ Lớp 6D có $40$ bạn. || $4 + 8 + 12 + 10 + 6 = 40$ (bạn).
++ Có $16$ bạn đọc nhiều hơn $2$ quyển sách. || $10 + 6 = 16$ (bạn).
++ Cả lớp đọc được tất cả $86$ quyển sách. || $0 \cdot 4 + 1 \cdot 8 + 2 \cdot 12 + 3 \cdot 10 + 4 \cdot 6 = 86$ (quyển).
+- Số bạn không đọc quyển sách nào chiếm $4$% số bạn của lớp. || $[4|40] \cdot 100\% = 10\%$.
+V [S(D)===40,D[3]+D[4]===16,D.reduce((a,x,i)=>a+x*i,0)===86,ok(D[0]/S(D),0.04)]
+#VD t1 GT
+Q Biểu đồ cột dưới đây cho biết nhiệt độ lúc $6$ giờ sáng của một vùng núi trong năm ngày. Nhiệt độ cao nhất hơn nhiệt độ thấp nhất bao nhiêu độ C?
+F {bar:{t:'Nhiệt độ lúc 6 giờ sáng',y:'°C',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],v:[-4,-2,1,3,-1],step:1,min:-5,lb:0}}
+A 7
+V Math.max(...D)-Math.min(...D)
+E Nhiệt độ cao nhất là $3°\text{C}$ (Thứ Năm), thấp nhất là $-4°\text{C}$ (Thứ Hai). Chênh lệch là $3 - (-4) = 7$ (độ C).
+#VD t5 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số học sinh đạt mỗi loại điểm trong bài kiểm tra của lớp 6A. Cần thêm ít nhất bao nhiêu học sinh từ mức "Đạt" lên mức "Khá" để số học sinh mức "Khá" nhiều hơn mức "Đạt"?
+F {bar:{t:'Kết quả kiểm tra của lớp 6A',y:'Số học sinh',x:'Mức',c:['Tốt','Khá','Đạt','Chưa đạt'],v:[9,8,17,4],step:4}}
+A 5
+V [...Array(20).keys()].find(k=>D[1]+k>D[2]-k)
+E Khi có $n$ học sinh chuyển từ "Đạt" lên "Khá" thì hai mức có $17 - n$ và $8 + n$ học sinh. Với $n = 4$: $13$ và $12$, chưa thoả mãn. Với $n = 5$: $12$ và $13$, thoả mãn. Vậy cần ít nhất $5$ học sinh.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết số học sinh của bốn lớp 6. Nhà trường tặng mỗi học sinh $3$ quyển vở và đã có sẵn $400$ quyển. Nhà trường cần mua thêm ít nhất bao nhiêu quyển vở?
+F {bar:{t:'Số học sinh của bốn lớp 6',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C','6D'],v:[38,40,36,42],step:10}}
+A 68
+V S(D)*3-400
+E Bốn lớp có $38 + 40 + 36 + 42 = 156$ học sinh, cần $156 \cdot 3 = 468$ quyển vở. Cần mua thêm $468 - 400 = 68$ (quyển).
+#VDC t2 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số viên bi của bốn bạn; cột của Chi và Dũng chưa được vẽ. Biết cả bốn bạn có $96$ viên bi và số bi của Chi gấp đôi số bi của Dũng. Bạn có nhiều bi nhất hơn bạn có ít bi nhất bao nhiêu viên?
+F {bar:{t:'Số viên bi của bốn bạn',y:'Số viên',x:'Tên',c:['An','Bình','Chi','Dũng'],v:[21,30,0,0],step:5,q:[2,3]}}
+A 15
+V (()=>{const d=(96-D[0]-D[1])/3,a=[D[0],D[1],2*d,d];return Math.max(...a)-Math.min(...a)})()
+E Chi và Dũng có $96 - 21 - 30 = 45$ viên. Số bi của Chi gấp đôi Dũng nên Dũng có $45 : 3 = 15$ viên, Chi có $30$ viên. Nhiều nhất là $30$ viên, ít nhất là $15$ viên. Hiệu là $30 - 15 = 15$ (viên).

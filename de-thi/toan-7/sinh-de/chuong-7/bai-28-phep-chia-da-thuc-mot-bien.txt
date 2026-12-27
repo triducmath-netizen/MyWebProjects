@@ -1,0 +1,314 @@
+@chapter Chương VII. Biểu thức đại số và đa thức một biến
+@topic Bài 28. Phép chia đa thức một biến
+@file bai-28-phep-chia-da-thuc-mot-bien
+@slug bai28-phep-chia-da-thuc-mot-bien
+@hinh bai-28
+@t1 Chia đơn thức cho đơn thức | Quy tắc chia hai đơn thức một biến
+@t2 Chia đa thức cho đơn thức | Quy tắc chia đa thức cho đơn thức
+@t3 Chia hai đa thức, trường hợp chia hết | Đặt tính chia đa thức một biến đã sắp xếp
+@t4 Chia hai đa thức, trường hợp chia có dư | Hệ thức giữa đa thức bị chia, đa thức chia, thương và dư
+@t5 Tìm điều kiện để phép chia hết | Điều kiện chia hết của đa thức
+@t6 Bài toán thực tế | Vận dụng phép chia đa thức vào thực tế
+
+## tb DABCBDCA chia đơn thức, chia đa thức cho đơn thức, đặt tính chia hai đa thức, nhận biết thương và dư.
+#NB t1 TD
+Q Kết quả của phép chia $12x^5 : 4x^2$ là
+* $3x^3$
+- $3x^7$
+- $8x^3$
+- $48x^7$
+V (()=>{const g=x=>12*x**5/(4*x*x);return [same(x=>3*x**3,g),same(x=>3*x**7,g),same(x=>8*x**3,g),same(x=>48*x**7,g)]})()
+E $12 : 4 = 3$ và $x^5 : x^2 = x^3$ nên kết quả là $3x^3$. Phương án @2 cộng hai số mũ, phương án @3 lấy $12 - 4$.
+#NB t1 TD
+Q Phép chia nào sau đây là phép chia hết (thương là một đơn thức)?
+* $5x^4 : 2x^3$
+- $3x^2 : x^3$
+- $4 : x$
+- $7x^5 : 2x^6$
+V [4>=3,2>=3,0>=1,5>=6]
+E $ax^m$ chia hết cho $bx^n$ khi $m \ge n$ (hệ số không cần chia hết). Chỉ có $5x^4 : 2x^3 = [5|2]x$ thoả mãn.
+#NB t4 TD
+Q Chia đa thức $A$ cho đa thức $B$ được thương $Q$ và dư $R$. Đẳng thức nào sau đây đúng?
+* $A = B · Q + R$
+- $A = B · R + Q$
+- $A = B · Q - R$
+- $A = (B + R) · Q$
+E Đa thức bị chia bằng đa thức chia nhân với thương rồi cộng với dư: $A = B · Q + R$.
+#NB t2 TD
+Q Kết quả của phép chia $(6x^3 - 4x) : 2x$ là
+* $3x^2 - 2$
+- $3x^2 - 4x$
+- $3x^2 - 2x$
+- $3x^3 - 2$
+V (()=>{const g=x=>(6*x**3-4*x)/(2*x);return [same(x=>3*x*x-2,g),same(x=>3*x*x-4*x,g),same(x=>3*x*x-2*x,g),same(x=>3*x**3-2,g)]})()
+E Chia từng hạng tử cho $2x$: $6x^3 : 2x = 3x^2$; $-4x : 2x = -2$. Phương án @2 chỉ chia hạng tử đầu.
+#TH t3 TD
+Q Thương của phép chia $(x^2 + 5x + 6) : (x + 2)$ là
+* $x + 3$
+- $x + 4$
+- $x - 3$
+- $x + 7$
+V (()=>{const g=x=>(x*x+5*x+6)/(x+2);return [same(x=>x+3,g),same(x=>x+4,g),same(x=>x-3,g),same(x=>x+7,g)]})()
+E $x^2 : x = x$; $x^2 + 5x + 6 - x(x + 2) = 3x + 6$; $3x : x = 3$; $3x + 6 - 3(x + 2) = 0$. Thương là $x + 3$, phép chia hết.
+#TH t2 TD
+Q Kết quả của phép chia $(8x^4 - 12x^3 + 4x^2) : (-4x^2)$ là
+* $-2x^2 + 3x - 1$
+- $-2x^2 - 3x + 1$
+- $2x^2 - 3x + 1$
+- $-2x^2 + 3x$
+V (()=>{const g=x=>(8*x**4-12*x**3+4*x*x)/(-4*x*x);return [same(x=>-2*x*x+3*x-1,g),same(x=>-2*x*x-3*x+1,g),same(x=>2*x*x-3*x+1,g),same(x=>-2*x*x+3*x,g)]})()
+E $8x^4 : (-4x^2) = -2x^2$; $-12x^3 : (-4x^2) = 3x$; $4x^2 : (-4x^2) = -1$. Phương án @4 bỏ sót $-1$, phương án @3 bỏ quên dấu của $-4$.
+#TH t4 TD
+Q Dư của phép chia $(x^2 + 3x + 5) : (x + 1)$ là
+* $3$
+- $5$
+- $9$
+- $1$
+V 5-2
+E $x^2 + 3x + 5 = (x + 1)(x + 2) + 3$ nên thương là $x + 2$, dư là $3$. Phương án @3 là giá trị của đa thức bị chia tại $x = 1$.
+#TH t6 MH,GT tt
+Q Một mảnh sân hình chữ nhật có diện tích $x^2 + 7x$ (m$^2$) và chiều rộng $x$ (m) như hình vẽ. Chiều dài của sân là
+F {p:{a:[0,0],b:[5.8,0],c:[5.8,2.4],e:[0,2.4]},sg:['a b','b c','c e','e a'],tx:[[2.9,1.2,'Diện tích: x² + 7x (m²)'],[-0.6,1.2,'x (m)'],[2.9,-0.35,'?']]}
+* $x + 7$ (m)
+- $7x$ (m)
+- $x^2 + 6x$ (m)
+- $x^3 + 7x^2$ (m)
+V (()=>{const g=x=>(x*x+7*x)/x;return [same(x=>x+7,g),same(x=>7*x,g),same(x=>x*x+6*x,g),same(x=>x**3+7*x*x,g)]})()
+E Chiều dài bằng diện tích chia chiều rộng: $(x^2 + 7x) : x = x + 7$ (m). Phương án @3 lấy diện tích trừ chiều rộng, phương án @4 nhân thay vì chia.
+#TH t3 TD
+Q Đặt tính chia đa thức $A = 2x^2 + 3x - 5$ cho đa thức $B = x - 1$.
++ Hạng tử đầu tiên của thương là $2x$. || Chia hạng tử bậc cao nhất của $A$ cho hạng tử bậc cao nhất của $B$: $2x^2 : x = 2x$.
++ Thương của phép chia là $2x + 5$. || $2x^2 + 3x - 5 - 2x(x - 1) = 5x - 5$; $5x : x = 5$. Thương là $2x + 5$.
+- Dư của phép chia là $-5$. || $5x - 5 - 5(x - 1) = 0$ nên phép chia hết, dư bằng $0$.
++ $x = 1$ là một nghiệm của đa thức $A$. || $A = (x - 1)(2x + 5)$ nên tại $x = 1$ giá trị của $A$ là $0 · 7 = 0$.
+V (()=>{const A=x=>2*x*x+3*x-5;return [2/1===2,same(A,x=>(x-1)*(2*x+5)),A(1)===-5,A(1)===0]})()
+#TH t6 MH,GQ tt
+Q Một căn phòng có nền hình chữ nhật với diện tích $x^2 + 8x + 15$ (m$^2$) và chiều rộng $x + 3$ (m).
+N Hình chữ nhật cơ bản, đề đã nêu đủ kích thước
++ Chiều dài của nền phòng là $x + 5$ (m). || $(x^2 + 8x + 15) : (x + 3) = x + 5$ vì $(x + 3)(x + 5) = x^2 + 8x + 15$.
++ Chiều dài hơn chiều rộng $2$ m. || $(x + 5) - (x + 3) = 2$ (m).
+- Chu vi của nền phòng là $4x + 8$ (m). || $2(x + 3 + x + 5) = 2(2x + 8) = 4x + 16$ (m).
+- Khi $x = 1$, diện tích nền phòng là $15$ m$^2$. || $1 + 8 + 15 = 24$ (m$^2$), đúng bằng $4 · 6$.
+V (()=>{const S=x=>x*x+8*x+15;return [same(S,x=>(x+3)*(x+5)),5-3===2,same(x=>2*(2*x+8),x=>4*x+8),S(1)===15]})()
+#TH t1 TD
+Q Tìm số tự nhiên $n$, biết $15x^7 : 3x^n = 5x^4$ (với $x \ne 0$).
+A 3
+V 7-4
+E $15x^7 : 3x^n = 5x^{7 - n}$. Do đó $7 - n = 4$ và $n = 3$.
+#TH t4 TD
+Q Biết $A = (x + 2)(x - 5) + 7$. Tìm dư của phép chia đa thức $A$ cho đa thức $x + 2$.
+A 7
+V (()=>{const x=-2;return (x+2)*(x-5)+7})()
+E Từ $A = (x + 2) · (x - 5) + 7$ ta thấy khi chia $A$ cho $x + 2$ thì thương là $x - 5$, dư là $7$ (bậc $0$, nhỏ hơn bậc của $x + 2$).
+#VD t6 MH,GQ tt
+Q Cô giáo chia đều $x^2 + 9x + 18$ quyển vở cho $x + 3$ học sinh ($x$ là số tự nhiên) thì mỗi học sinh được $14$ quyển vở. Tìm $x$.
+A 8
+V [...Array(100).keys()].find(x=>(x*x+9*x+18)/(x+3)===14)
+E Mỗi học sinh được $(x^2 + 9x + 18) : (x + 3) = x + 6$ (quyển vở). Ta có $x + 6 = 14$ nên $x = 8$. Thử lại: $154$ quyển vở chia cho $11$ học sinh, mỗi em $14$ quyển.
+#VD t5 GQ
+Q Tìm số $a$ để đa thức $x^2 - 6x + a$ chia hết cho đa thức $x - 2$.
+A 8
+V -(4-12)
+E Đặt tính chia: $x^2 - 6x + a = (x - 2)(x - 4) + a - 8$. Phép chia hết khi dư $a - 8 = 0$, tức là $a = 8$.
+
+## kha ACBDDBCA đặt tính chia hai đa thức, xác định thương và dư, tìm hệ số để phép chia hết, bài toán kích thước hình chữ nhật và hình hộp.
+#NB t1 TD
+Q Kết quả của phép chia $-9x^6 : 3x^2$ là
+* $-3x^4$
+- $-3x^3$
+- $3x^4$
+- $-6x^4$
+V (()=>{const g=x=>-9*x**6/(3*x*x);return [same(x=>-3*x**4,g),same(x=>-3*x**3,g),same(x=>3*x**4,g),same(x=>-6*x**4,g)]})()
+E $-9 : 3 = -3$ và $x^6 : x^2 = x^4$ nên kết quả là $-3x^4$. Phương án @2 lấy $6 : 2$ ở số mũ.
+#TH t3 TD
+Q Thương của phép chia $(x^3 - 8) : (x - 2)$ là
+* $x^2 + 2x + 4$
+- $x^2 + 4$
+- $x^2 - 2x + 4$
+- $x^2 - 4$
+V (()=>{const g=x=>(x**3-8)/(x-2);return [same(x=>x*x+2*x+4,g),same(x=>x*x+4,g),same(x=>x*x-2*x+4,g),same(x=>x*x-4,g)]})()
+E Viết $x^3 - 8 = x^3 + 0x^2 + 0x - 8$ rồi đặt tính chia, ta được thương $x^2 + 2x + 4$, dư $0$. Thử lại: $(x - 2)(x^2 + 2x + 4) = x^3 - 8$. Phương án @2 bỏ sót hạng tử $2x$.
+#TH t2 TD
+Q Kết quả của phép chia $(5x^3 - 4x^2) : 2x^2$ là
+* $[5|2]x - 2$
+- $3x - 2$
+- $[5|2]x - 4x^2$
+- $[5|2]x + 2$
+V (()=>{const g=x=>(5*x**3-4*x*x)/(2*x*x);return [same(x=>2.5*x-2,g),same(x=>3*x-2,g),same(x=>2.5*x-4*x*x,g),same(x=>2.5*x+2,g)]})()
+E $5x^3 : 2x^2 = [5|2]x$; $-4x^2 : 2x^2 = -2$. Kết quả là $[5|2]x - 2$. Phương án @2 lấy $5 - 2 = 3$.
+#TH t4 TD
+Q Chia đa thức $2x^2 - 3x + 4$ cho đa thức $x - 2$ ta được
+* thương $2x + 1$, dư $6$
+- thương $2x + 1$, dư $2$
+- thương $2x - 7$, dư $18$
+- thương $2x - 1$, dư $2$
+V (()=>{const g=x=>2*x*x-3*x+4;return [same(x=>(x-2)*(2*x+1)+6,g),same(x=>(x-2)*(2*x+1)+2,g),same(x=>(x-2)*(2*x-7)+18,g),same(x=>(x-2)*(2*x-1)+2,g)]})()
+E $2x^2 : x = 2x$; $2x^2 - 3x + 4 - 2x(x - 2) = x + 4$; $x : x = 1$; $x + 4 - (x - 2) = 6$. Thương $2x + 1$, dư $6$. Phương án @2 tính nhầm $4 - 2$; phương án @3 cộng thay vì trừ, được $-7x$.
+#TH t4 TD
+Q Khi chia một đa thức cho đa thức $x^2 + 1$, đa thức nào sau đây có thể là dư?
+* $3x - 2$
+- $x^2$
+- $2x^3 + 1$
+- $x^2 - 1$
+V [1<2,2<2,3<2,2<2]
+E Dư khác $0$ phải có bậc nhỏ hơn bậc của đa thức chia, tức là nhỏ hơn $2$. Chỉ có $3x - 2$ (bậc $1$) thoả mãn.
+#VD t5 GQ
+Q Đa thức $3x^2 + 7x + m$ chia hết cho đa thức $x + 3$ khi $m$ bằng
+* $-6$
+- $6$
+- $-48$
+- $0$
+V -(27-21)
+E Đặt tính chia: $3x^2 + 7x + m = (x + 3)(3x - 2) + m + 6$. Phép chia hết khi $m + 6 = 0$, tức là $m = -6$. Phương án @3 ứng với phép chia cho $x - 3$.
+#VD t3 GQ
+Q Đa thức $Q$ thoả mãn $(x^2 - x + 3) · Q = x^3 - 3x^2 + 5x - 6$ là
+* $x - 2$
+- $x + 2$
+- $x - 4$
+- $x^2 - 2$
+V (()=>{const g=x=>(x**3-3*x*x+5*x-6)/(x*x-x+3);return [same(x=>x-2,g),same(x=>x+2,g),same(x=>x-4,g),same(x=>x*x-2,g)]})()
+E $Q = (x^3 - 3x^2 + 5x - 6) : (x^2 - x + 3)$. Đặt tính: $x^3 : x^2 = x$, dư thứ nhất $-2x^2 + 2x - 6$; $-2x^2 : x^2 = -2$, dư $0$. Vậy $Q = x - 2$. Phương án @3 do tính $-3x^2 - x^2 = -4x^2$.
+#VD t6 MH,GQ tt
+Q Một khu đất hình chữ nhật có diện tích $2x^2 + 11x + 12$ (m$^2$), chiều rộng $x + 4$ (m). Người ta rào xung quanh khu đất. Độ dài hàng rào (m) là
+N Hình chữ nhật cơ bản, đề đã nêu đủ kích thước
+* $6x + 14$
+- $3x + 7$
+- $2x + 3$
+- $6x + 8$
+V (()=>{const g=x=>2*(x+4+(2*x*x+11*x+12)/(x+4));return [same(x=>6*x+14,g),same(x=>3*x+7,g),same(x=>2*x+3,g),same(x=>6*x+8,g)]})()
+E Chiều dài là $(2x^2 + 11x + 12) : (x + 4) = 2x + 3$ (m). Chu vi là $2(x + 4 + 2x + 3) = 6x + 14$ (m). Phương án @2 là nửa chu vi, phương án @3 là chiều dài.
+#TH t4 TD
+Q Chia đa thức $A = x^3 + 2x^2 - x + 3$ cho đa thức $B = x^2 - 1$.
++ Thương của phép chia là $x + 2$. || $x^3 : x^2 = x$, dư thứ nhất là $2x^2 + 3$; $2x^2 : x^2 = 2$. Thương là $x + 2$.
++ Dư của phép chia là $5$. || $2x^2 + 3 - 2(x^2 - 1) = 5$, có bậc $0$ nhỏ hơn $2$ nên dừng lại.
+- Đa thức $A$ chia hết cho đa thức $B$. || Dư bằng $5$, khác $0$ nên phép chia có dư.
++ Đa thức $A - 5$ chia hết cho đa thức $B$. || $A = B(x + 2) + 5$ nên $A - 5 = B(x + 2)$ chia hết cho $B$.
+V (()=>{const A=x=>x**3+2*x*x-x+3,B=x=>x*x-1;return [same(x=>A(x)-B(x)*(x+2),()=>5),ok(A(2)-B(2)*4,5),ok(A(1),0),same(x=>A(x)-5,x=>B(x)*(x+2))]})()
+#VD t6 MH,GQ tt
+Q Một chiếc thùng dạng hình hộp chữ nhật có thể tích $x^3 + 6x^2 + 8x$ (dm$^3$), chiều cao $x$ (dm) và chiều rộng đáy $x + 2$ (dm).
+F HOP(7,5,3,{a:'?',b:'x + 2',c:'x'})
+- Diện tích đáy của chiếc thùng là $x^2 + 6x$ (dm$^2$). || $(x^3 + 6x^2 + 8x) : x = x^2 + 6x + 8$ (dm$^2$).
++ Chiều dài đáy của chiếc thùng là $x + 4$ (dm). || $(x^2 + 6x + 8) : (x + 2) = x + 4$ (dm).
++ Khi $x = 3$, thể tích của chiếc thùng là $105$ dm$^3$. || Ba kích thước là $3$; $5$; $7$ (dm) nên thể tích là $3 · 5 · 7 = 105$ (dm$^3$).
+- Chiều dài đáy luôn gấp đôi chiều rộng đáy. || Chiều dài luôn hơn chiều rộng $2$ dm; chẳng hạn khi $x = 3$, chiều dài $7$ dm, chiều rộng $5$ dm.
+V (()=>{const V=x=>x**3+6*x*x+8*x;return [same(x=>V(x)/x,x=>x*x+6*x),same(x=>V(x)/x/(x+2),x=>x+4),V(3)===105,same(x=>x+4,x=>2*(x+2))]})()
+#TH t1 TD
+Q Tìm số $a$, biết $24x^7 : (ax^3) = -6x^4$ (với $x \ne 0$).
+A -4
+V 24/-6
+E $24x^7 : (ax^3) = [24|a]x^4$. Do đó $[24|a] = -6$ và $a = -4$.
+#VD t4 GQ
+Q Đa thức $P(x) = x^2 + ax + b$ chia cho $x - 1$ có dư là $3$ và chia hết cho $x + 2$. Tính $P(3)$.
+A 15
+V (()=>{for(let a=-20;a<21;a++)for(let b=-20;b<21;b++)if(1+a+b===3&&4-2*a+b===0)return 9+3*a+b})()
+E Từ $P(x) = (x - 1) · Q(x) + 3$ suy ra $P(1) = 3$, hay $1 + a + b = 3$. $P(x)$ chia hết cho $x + 2$ nên $P(-2) = 0$, hay $4 - 2a + b = 0$. Trừ theo vế: $3a - 3 = 3$ nên $a = 2$, $b = 0$. Vậy $P(3) = 9 + 6 = 15$.
+#VD t6 MH,GQ tt
+Q Một rạp chiếu phim có $x^2 + 12x + 35$ ghế, xếp đều thành $x + 5$ hàng ($x$ là số tự nhiên). Biết mỗi hàng có $22$ ghế. Rạp có bao nhiêu hàng ghế?
+A 20
+V [...Array(100).keys()].find(x=>(x*x+12*x+35)/(x+5)===22)+5
+E Số ghế mỗi hàng là $(x^2 + 12x + 35) : (x + 5) = x + 7$. Ta có $x + 7 = 22$ nên $x = 15$. Số hàng là $x + 5 = 20$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ để giá trị của đa thức $x^2 + 3x + 8$ chia hết cho giá trị của đa thức $x + 1$ (với $x \ne -1$)?
+A 8
+V Array.from({length:201},(_,i)=>i-100).filter(x=>x!==-1&&(x*x+3*x+8)%(x+1)===0).length
+E Chia đa thức: $x^2 + 3x + 8 = (x + 1)(x + 2) + 6$. Vì $x$ nguyên nên điều kiện là $6$ chia hết cho $x + 1$. $x + 1$ nhận các giá trị $\pm 1; \pm 2; \pm 3; \pm 6$, mỗi giá trị cho một số $x$. Vậy có $8$ số.
+
+## gioi CBADBCAD chia đa thức có hệ số chưa biết, suy luận về dư, điều kiện chia hết, bài toán thực tế có dư.
+#TH t1 TD
+Q Cho đa thức $x^n + 5x^6$ ($n$ là số tự nhiên). Tất cả các giá trị của $n$ để đa thức đó chia hết cho đơn thức $3x^4$ thoả mãn điều kiện
+* $n \ge 4$
+- $n \le 4$
+- $n \ge 6$
+- $n = 4$
+E $5x^6$ chia hết cho $3x^4$ vì $6 \ge 4$. Hạng tử $x^n$ chia hết cho $3x^4$ khi $n \ge 4$. Phương án @4 đủ để chia hết nhưng chưa phải tất cả các giá trị.
+#TH t4 GQ
+Q Đa thức $A$ chia cho đa thức $x^2 - x + 1$ được thương $2x + 3$ và dư $x - 5$. Đa thức $A$ là
+* $2x^3 + x^2 - 2$
+- $2x^3 + x^2 - 2x + 8$
+- $2x^3 + x^2 - x + 3$
+- $2x^3 + 5x^2 - 2$
+V (()=>{const g=x=>(x*x-x+1)*(2*x+3)+x-5;return [same(x=>2*x**3+x*x-2,g),same(x=>2*x**3+x*x-2*x+8,g),same(x=>2*x**3+x*x-x+3,g),same(x=>2*x**3+5*x*x-2,g)]})()
+E $(x^2 - x + 1)(2x + 3) = 2x^3 + x^2 - x + 3$. Cộng với dư: $A = 2x^3 + x^2 - x + 3 + x - 5 = 2x^3 + x^2 - 2$. Phương án @2 trừ dư, phương án @3 quên cộng dư.
+#TH t3 TD
+Q Thương của phép chia $(x^4 + x^2 + 1) : (x^2 + x + 1)$ là
+* $x^2 - x + 1$
+- $x^2 + x + 1$
+- $x^2 + 1$
+- $x^2 - x - 1$
+V (()=>{const g=x=>(x**4+x*x+1)/(x*x+x+1);return [same(x=>x*x-x+1,g),same(x=>x*x+x+1,g),same(x=>x*x+1,g),same(x=>x*x-x-1,g)]})()
+E Đặt tính với $x^4 + 0x^3 + x^2 + 0x + 1$: $x^4 : x^2 = x^2$, dư thứ nhất $-x^3 + 1$; $-x^3 : x^2 = -x$, dư thứ hai $x^2 + x + 1$; $x^2 : x^2 = 1$, dư $0$. Thương là $x^2 - x + 1$.
+#VD t5 GQ
+Q Đa thức $x^3 + ax + b$ chia hết cho đa thức $x^2 - 1$. Giá trị của $a + b$ là
+* $-1$
+- $1$
+- $0$
+- $-2$
+V (()=>{for(let a=-9;a<10;a++)for(let b=-9;b<10;b++)if(1+a+b===0&&-1-a+b===0)return a+b})()
+E $x^3 + ax + b = x(x^2 - 1) + (a + 1)x + b$. Phép chia hết khi $(a + 1)x + b$ là đa thức không, tức là $a = -1$ và $b = 0$. Vậy $a + b = -1$.
+#VD t4 TD,GQ
+Q Dư của phép chia đa thức $x^{10} + x^5 + 1$ cho đa thức $x - 1$ là
+* $3$
+- $0$
+- $1$
+- $-1$
+V 1+1+1
+E Dư là một số $r$ (bậc nhỏ hơn $1$): $x^{10} + x^5 + 1 = (x - 1) · Q(x) + r$. Thay $x = 1$: $1 + 1 + 1 = 0 · Q(1) + r$ nên $r = 3$. Phương án @3 là giá trị tại $x = 0$.
+#VD t6 MH,GQ tt
+Q Thư viện xếp $2x^2 + 15x + 27$ quyển sách vào $x + 5$ ngăn sao cho các ngăn có số sách bằng nhau và nhiều nhất có thể ($x$ là số tự nhiên). Khi đó
+* mỗi ngăn có $2x + 5$ quyển, còn thừa $2$ quyển
+- mỗi ngăn có $2x + 5$ quyển, không thừa quyển nào
+- mỗi ngăn có $2x + 2$ quyển, còn thừa $5$ quyển
+- mỗi ngăn có $2x + 10$ quyển, còn thừa $2$ quyển
+V (()=>{const g=x=>2*x*x+15*x+27;return [same(x=>(x+5)*(2*x+5)+2,g),same(x=>(x+5)*(2*x+5),g),same(x=>(x+5)*(2*x+2)+5,g),same(x=>(x+5)*(2*x+10)+2,g)]})()
+E Chia đa thức: $2x^2 + 15x + 27 = (x + 5)(2x + 5) + 2$. Vì $2 < x + 5$ nên mỗi ngăn có $2x + 5$ quyển, còn thừa $2$ quyển. Phương án @3 ghi lẫn số sách và số thừa.
+#VD t5 GQ
+Q Đa thức $2x^3 - 3x^2 + ax + 6$ chia hết cho đa thức $x - 2$ khi $a$ bằng
+* $-5$
+- $5$
+- $-10$
+- $11$
+V -(16-12+6)/2
+E Nếu đa thức bằng $(x - 2) · Q(x)$ thì tại $x = 2$ nó có giá trị $0$: $16 - 12 + 2a + 6 = 0$, suy ra $2a = -10$ và $a = -5$. Thử lại: $2x^3 - 3x^2 - 5x + 6 = (x - 2)(2x^2 + x - 3)$. Phương án @3 quên chia cho $2$.
+#VDC t4 TD,GQ
+Q Đa thức $P(x)$ chia cho $x - 1$ có dư $2$, chia cho $x - 3$ có dư $6$. Dư của phép chia $P(x)$ cho đa thức $(x - 1)(x - 3)$ là
+* $2x$
+- $2x + 2$
+- $8$
+- $12$
+V (()=>{const t=r=>r(1)===2&&r(3)===6;return [t(x=>2*x),t(x=>2*x+2),t(()=>8),t(()=>12)]})()
+E $P(1) = 2$ và $P(3) = 6$. Đa thức chia có bậc $2$ nên dư có dạng $ax + b$: $P(x) = (x - 1)(x - 3) · Q(x) + ax + b$. Thay $x = 1$: $a + b = 2$; thay $x = 3$: $3a + b = 6$. Suy ra $a = 2$, $b = 0$, dư là $2x$.
+#VD t5 TD,GQ
+Q Cho đa thức $A = x^3 - 3x^2 + ax + 6$ ($a$ là số cho trước) và đa thức $B = x - 2$.
++ Dư của phép chia $A$ cho $B$ là $2a + 2$. || Dư là một số, bằng giá trị của $A$ tại $x = 2$: $8 - 12 + 2a + 6 = 2a + 2$.
++ Khi $a = -1$ thì $A$ chia hết cho $B$. || Khi $a = -1$, dư bằng $2 · (-1) + 2 = 0$.
++ Khi $a = -1$, thương của phép chia $A$ cho $B$ là $x^2 - x - 3$. || $(x - 2)(x^2 - x - 3) = x^3 - x^2 - 3x - 2x^2 + 2x + 6 = x^3 - 3x^2 - x + 6$.
+- Khi $a = 0$ thì $A$ chia hết cho $B$. || Khi $a = 0$, dư bằng $2$, khác $0$ nên $A$ không chia hết cho $B$.
+V (()=>{const A=(x,a)=>x**3-3*x*x+a*x+6;return [[0,1,5].every(a=>A(2,a)===2*a+2),A(2,-1)===0,same(x=>A(x,-1),x=>(x-2)*(x*x-x-3)),A(2,0)===0]})()
+#VD t6 MH,GQ tt
+Q Một công viên hình chữ nhật có diện tích $x^2 + 10x + 24$ (m$^2$), chiều rộng $x + 4$ (m) với $x > 0$. Người ta làm hàng rào kín quanh công viên.
+N Hình chữ nhật cơ bản, đề đã nêu đủ kích thước
++ Chiều dài của công viên là $x + 6$ (m). || $(x^2 + 10x + 24) : (x + 4) = x + 6$ vì $(x + 4)(x + 6) = x^2 + 10x + 24$.
+- Độ dài hàng rào là $2x + 10$ (m). || $2x + 10$ là nửa chu vi. Hàng rào dài $2(x + 4 + x + 6) = 4x + 20$ (m).
++ Khi $x = 16$, diện tích công viên là $440$ m$^2$. || $(16 + 4)(16 + 6) = 20 · 22 = 440$ (m$^2$).
++ Khi $x = 16$ và mỗi mét hàng rào hết $50$ nghìn đồng, tổng chi phí làm hàng rào là $4200$ nghìn đồng. || Hàng rào dài $4 · 16 + 20 = 84$ (m), chi phí $84 · 50 = 4200$ (nghìn đồng).
+V (()=>{const S=x=>x*x+10*x+24;return [same(S,x=>(x+4)*(x+6)),same(x=>2*(2*x+10),x=>2*x+10),S(16)===440,2*(20+22)*50===4200]})()
+#VD t4 GQ
+Q Phép chia đa thức $x^3 + 2x^2 - 5x + a$ cho đa thức $x + 3$ có dư là $4$. Tìm số $a$.
+A -2
+V 4-(-27+18+15)
+E $x^3 + 2x^2 - 5x + a = (x + 3) · Q(x) + 4$. Thay $x = -3$: $-27 + 18 + 15 + a = 4$, hay $6 + a = 4$. Vậy $a = -2$.
+#VD t5 TD,GQ
+Q Tìm số nguyên $x$ lớn nhất để giá trị của đa thức $3x + 5$ chia hết cho giá trị của đa thức $x - 1$ (với $x \ne 1$).
+A 9
+V Array.from({length:301},(_,i)=>i-150).filter(x=>x!==1&&(3*x+5)%(x-1)===0).pop()
+E $3x + 5 = 3(x - 1) + 8$ nên điều kiện là $8$ chia hết cho $x - 1$. Ước lớn nhất của $8$ là $8$, khi đó $x - 1 = 8$ và $x = 9$.
+#VD t6 MH,GQ tt
+Q Người ta xếp $x^2 + 8x + 20$ chiếc ghế thành $x + 3$ hàng, các hàng có số ghế bằng nhau và nhiều nhất có thể ($x$ là số tự nhiên lớn hơn $2$). Khi đó mỗi hàng có $17$ ghế và còn thừa một số ghế. Hỏi có tất cả bao nhiêu chiếc ghế?
+A 260
+V (()=>{const x=[...Array(100).keys()].find(x=>x>2&&Math.floor((x*x+8*x+20)/(x+3))===17);return x*x+8*x+20})()
+E $x^2 + 8x + 20 = (x + 3)(x + 5) + 5$. Vì $x > 2$ nên $5 < x + 3$, do đó mỗi hàng có $x + 5$ ghế và thừa $5$ ghế. Từ $x + 5 = 17$ suy ra $x = 12$. Số ghế là $15 · 17 + 5 = 260$.
+#VDC t5 TD,GQ
+Q Đa thức $x^4 + ax^2 + b$ chia hết cho đa thức $x^2 - x + 1$. Tính $a + b$.
+A 2
+V (()=>{for(let a=-9;a<10;a++)for(let b=-9;b<10;b++){const c=b;if(c-1+1===a&&1-c===0)return a+b}})()
+E Đặt tính chia: $x^4 + ax^2 + b = (x^2 - x + 1)(x^2 + x + a) + (a - 1)x + b - a$. Phép chia hết khi $a - 1 = 0$ và $b - a = 0$, tức là $a = 1$, $b = 1$. Vậy $a + b = 2$.

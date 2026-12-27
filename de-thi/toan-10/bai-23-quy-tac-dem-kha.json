@@ -1,0 +1,328 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 23. Quy tắc đếm",
+  "exams": [
+    {
+      "slug": "toan10-bai23-quy-tac-dem-kha-01",
+      "title": "Bài 23. Quy tắc đếm — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): sơ đồ hình cây, quy tắc nhân, đếm số thoả mãn điều kiện, các trường hợp có phần chung, phối hợp hai quy tắc đếm.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm bằng sơ đồ hình cây",
+          "kien_thuc": "Sơ đồ hình cây",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "An và Bình chơi cờ, mỗi ván luôn có người thắng. Ai thắng $2$ ván trước thì thắng chung cuộc và trận đấu dừng lại. Dùng sơ đồ hình cây, hãy cho biết có bao nhiêu diễn biến khác nhau của trận đấu (tính theo người thắng từng ván).",
+          "options": [
+            "$8$",
+            "$4$",
+            "$6$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[0,1],[0,1]],s=>s[0]===s[1])+bo([[0,1],[0,1],[0,1]],s=>s[0]!==s[1])})()",
+          "explanation": "Kí hiệu $A$, $B$ là người thắng ván (An, Bình). Trận đấu dừng sau $2$ ván: $AA$, $BB$. Trận đấu dừng sau $3$ ván: $ABA$, $ABB$, $BAA$, $BAB$. Vậy có $2 + 4 = 6$ diễn biến. Phương án A lấy $2^3 = 8$ vì cho rằng luôn đấu đủ $3$ ván. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một giải bóng đá có $8$ đội thi đấu vòng tròn một lượt (hai đội bất kì gặp nhau đúng một trận). Số trận đấu của giải là",
+          "options": [
+            "$28$",
+            "$56$",
+            "$64$",
+            "$36$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3,4,5,6,7,8],[1,2,3,4,5,6,7,8]],s=>s[0]<s[1])})()",
+          "explanation": "Mỗi đội đá với $7$ đội còn lại, nên nếu tính theo từng đội thì có $8 \\cdot  7 = 56$ lượt. Mỗi trận được tính hai lần (cho hai đội) nên số trận là $56 : 2 = 28$. Phương án B quên chia cho $2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số và chia hết cho $5$?",
+          "options": [
+            "$200$",
+            "$90$",
+            "$162$",
+            "$180$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(100,999,(d,n)=>n%5===0)})()",
+          "explanation": "Chữ số hàng trăm có $9$ cách, hàng chục có $10$ cách, hàng đơn vị là $0$ hoặc $5$ nên có $2$ cách. Vậy có $9 \\cdot  10 \\cdot  2 = 180$ số. Phương án A quên điều kiện chữ số hàng trăm khác $0$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số $n = 2^3 \\cdot  3^2 \\cdot  5$ có bao nhiêu ước nguyên dương?",
+          "options": [
+            "$6$",
+            "$24$",
+            "$18$",
+            "$12$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(1,360,(d,n)=>360%n===0)})()",
+          "explanation": "Mỗi ước nguyên dương của $n$ có dạng $2^a \\cdot  3^b \\cdot  5^c$ với $a \\in  \\{0; 1; 2; 3\\}$, $b \\in  \\{0; 1; 2\\}$, $c \\in  \\{0; 1\\}$. Theo quy tắc nhân có $4 \\cdot  3 \\cdot  2 = 24$ ước. Phương án A nhân các số mũ $3 \\cdot  2 \\cdot  1$ mà quên trường hợp số mũ bằng $0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Kết hợp quy tắc cộng và quy tắc nhân",
+          "kien_thuc": "Phối hợp hai quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mã kho của một cửa hàng gồm $2$ hoặc $3$ kí tự: kí tự đầu tiên là một trong $5$ chữ cái $a, b, c, d, e$; mỗi kí tự còn lại là một chữ số từ $0$ đến $9$. Cửa hàng có thể tạo được bao nhiêu mã khác nhau?",
+          "options": [
+            "$500$",
+            "$550$",
+            "$150$",
+            "$1000$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "5*10+5*10*10",
+          "explanation": "Mã có $2$ kí tự: $5 \\cdot  10 = 50$ mã. Mã có $3$ kí tự: $5 \\cdot  10 \\cdot  10 = 500$ mã. Hai trường hợp rời nhau nên có $50 + 500 = 550$ mã. Phương án A bỏ sót trường hợp mã có $2$ kí tự. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm khi các trường hợp có phần chung",
+          "kien_thuc": "Đếm số phần tử của hợp hai tập hợp",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên dương không vượt quá $100$ chia hết cho $4$ hoặc chia hết cho $6$?",
+          "options": [
+            "$41$",
+            "$49$",
+            "$25$",
+            "$33$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(1,100,(d,n)=>n%4===0||n%6===0)})()",
+          "explanation": "Có $25$ số chia hết cho $4$, $16$ số chia hết cho $6$. Số chia hết cho cả $4$ và $6$ là số chia hết cho $12$, có $8$ số. Vậy có $25 + 16 - 8 = 33$ số. Phương án A lấy $25 + 16$ mà chưa trừ phần đếm trùng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên lẻ có ba chữ số khác nhau?",
+          "options": [
+            "$320$",
+            "$360$",
+            "$405$",
+            "$450$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return so(100,999,(d,n)=>kd(d)&&n%2===1)})()",
+          "explanation": "Chọn chữ số hàng đơn vị trước: thuộc $\\{1; 3; 5; 7; 9\\}$, có $5$ cách. Chữ số hàng trăm khác $0$ và khác chữ số hàng đơn vị: $8$ cách. Chữ số hàng chục khác hai chữ số đã chọn: $8$ cách. Vậy có $5 \\cdot  8 \\cdot  8 = 320$ số. Phương án B lấy $9 \\cdot  8 \\cdot  5$, sai vì sau khi chọn hàng trăm và hàng chục thì số cách chọn chữ số lẻ ở hàng đơn vị không phải lúc nào cũng là $5$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Kết hợp quy tắc cộng và quy tắc nhân",
+          "kien_thuc": "Phối hợp hai quy tắc đếm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong hộp có $5$ chiếc bút xanh, $4$ chiếc bút đỏ và $3$ chiếc bút đen, các bút đôi một khác nhau. Số cách chọn hai chiếc bút khác màu là",
+          "options": [
+            "$60$",
+            "$12$",
+            "$47$",
+            "$66$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "5*4+5*3+4*3",
+          "explanation": "Có ba trường hợp rời nhau: xanh và đỏ có $5 \\cdot  4 = 20$ cách; xanh và đen có $5 \\cdot  3 = 15$ cách; đỏ và đen có $4 \\cdot  3 = 12$ cách. Tổng cộng $20 + 15 + 12 = 47$ cách. Phương án A lấy $5 \\cdot  4 \\cdot  3 = 60$ là số cách chọn ba bút đủ ba màu. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Đếm khi các trường hợp có phần chung",
+          "kien_thuc": "Đếm số phần tử của hợp hai tập hợp",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khảo sát $40$ học sinh về sở thích: có $24$ bạn thích đọc sách, $19$ bạn thích xem phim, trong đó $8$ bạn thích cả hai (hình bên). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-23/kha-cau-09.svg",
+          "options": [
+            "Có $16$ bạn chỉ thích đọc sách.",
+            "Có $43$ bạn thích ít nhất một trong hai hoạt động.",
+            "Có $5$ bạn không thích cả đọc sách lẫn xem phim.",
+            "Có $176$ cách chọn ra hai bạn, trong đó một bạn chỉ thích đọc sách và một bạn chỉ thích xem phim."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "[24-8===16,24+19-8===43,40-(24+19-8)===5,(24-8)*(19-8)===176]",
+          "explanation": "a) Đúng. Số bạn chỉ thích đọc sách là $24 - 8 = 16$.\nb) Sai. Phải trừ phần đếm trùng: $24 + 19 - 8 = 35$ bạn. Số $43$ còn vượt quá số học sinh được khảo sát.\nc) Đúng. $40 - 35 = 5$ bạn.\nd) Đúng. Có $16$ bạn chỉ thích đọc sách, $19 - 8 = 11$ bạn chỉ thích xem phim. Theo quy tắc nhân có $16 \\cdot  11 = 176$ cách."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5; 6$ lập các số tự nhiên có ba chữ số. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có tất cả $120$ số có ba chữ số.",
+            "Có $120$ số có ba chữ số khác nhau.",
+            "Có $60$ số chẵn có ba chữ số khác nhau.",
+            "Có $80$ số lớn hơn $400$ có ba chữ số khác nhau."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return (g=>[g(d=>true)===120,g(d=>kd(d))===120,g(d=>kd(d)&&d[2]%2===0)===60,g((d,n)=>kd(d)&&n>400)===80])(f=>so(100,999,(d,n)=>d.every(x=>x>=1&&x<=6)&&f(d,n)))})()",
+          "explanation": "a) Sai. Các chữ số được phép lặp lại nên có $6 \\cdot  6 \\cdot  6 = 216$ số.\nb) Đúng. Có $6 \\cdot  5 \\cdot  4 = 120$ số.\nc) Đúng. Hàng đơn vị có $3$ cách ($2; 4; 6$), hai chữ số còn lại có $5 \\cdot  4$ cách: $3 \\cdot  5 \\cdot  4 = 60$ số.\nd) Sai. Hàng trăm thuộc $\\{4; 5; 6\\}$: $3 \\cdot  5 \\cdot  4 = 60$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhóm học tập có $6$ bạn. Nhóm cần cử một bạn làm nhóm trưởng, một bạn làm nhóm phó và một bạn làm thư kí, mỗi bạn giữ không quá một nhiệm vụ. Hỏi có bao nhiêu cách cử?",
+          "answer": [
+            "120"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return bo([[1,2,3,4,5,6],[1,2,3,4,5,6],[1,2,3,4,5,6]],kd)})()",
+          "explanation": "Chọn nhóm trưởng có $6$ cách, chọn nhóm phó trong $5$ bạn còn lại có $5$ cách, chọn thư kí có $4$ cách. Theo quy tắc nhân có $6 \\cdot  5 \\cdot  4 = 120$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Người ta tô màu $4$ ô vuông xếp thành một hàng như hình bên, mỗi ô một màu chọn trong ba màu xanh, đỏ, vàng, sao cho hai ô cạnh nhau có màu khác nhau. Hỏi có bao nhiêu cách tô màu?",
+          "image": "hinh/bai-23/kha-cau-12.svg",
+          "answer": [
+            "24"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3],[1,2,3],[1,2,3],[1,2,3]],s=>s[0]!==s[1]&&s[1]!==s[2]&&s[2]!==s[3])})()",
+          "explanation": "Ô thứ nhất có $3$ cách tô. Mỗi ô tiếp theo phải khác màu với ô liền trước nên có $2$ cách tô. Vậy có $3 \\cdot  2 \\cdot  2 \\cdot  2 = 24$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Kết hợp quy tắc cộng và quy tắc nhân",
+          "kien_thuc": "Phối hợp hai quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mạng lưới đường giữa bốn khu du lịch $A$, $B$, $C$, $D$ được mô tả trong hình bên. Đoàn khách đi từ $A$ đến $D$, chỉ đi qua đúng một trong hai khu $B$ hoặc $C$. Hỏi đoàn khách có bao nhiêu cách chọn đường đi?",
+          "image": "hinh/bai-23/kha-cau-13.svg",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "3*2+2*4",
+          "explanation": "Theo hình, từ $A$ đến $B$ có $3$ đường, từ $B$ đến $D$ có $2$ đường, từ $A$ đến $C$ có $2$ đường, từ $C$ đến $D$ có $4$ đường. Đi qua $B$: $3 \\cdot  2 = 6$ cách. Đi qua $C$: $2 \\cdot  4 = 8$ cách. Theo quy tắc cộng có $6 + 8 = 14$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số mà tổng ba chữ số của nó là một số chẵn?",
+          "answer": [
+            "450"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(100,999,d=>(d[0]+d[1]+d[2])%2===0)})()",
+          "explanation": "Chữ số hàng trăm có $9$ cách, chữ số hàng chục có $10$ cách. Khi đã chọn hai chữ số này, chữ số hàng đơn vị phải cùng tính chẵn lẻ với tổng của chúng nên luôn có đúng $5$ cách. Vậy có $9 \\cdot  10 \\cdot  5 = 450$ số."
+        }
+      ]
+    }
+  ]
+}

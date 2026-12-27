@@ -1,0 +1,323 @@
+{
+  "grade": 10,
+  "chapter": "Chương IX. Tính xác suất theo định nghĩa cổ điển",
+  "topic": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển",
+  "exams": [
+    {
+      "slug": "toan10-bai27-thuc-hanh-tinh-xac-suat-tb-01",
+      "title": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): phương pháp tổ hợp, sơ đồ hình cây, xác suất của biến cố đối và các bài toán thực tế đơn giản.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tính xác suất qua biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": true,
+          "prompt": "Cho biến cố $E$ có $P(E) = 0{,}35$. Xác suất của biến cố đối $\\overline{E}$ là",
+          "options": [
+            "$0{,}35$",
+            "$0{,}75$",
+            "$-0{,}35$",
+            "$0{,}65$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-0.35,4)})()",
+          "explanation": "$P(\\overline{E}) = 1 - P(E) = 1 - 0{,}35 = 0{,}65$. Phương án C sai vì xác suất không thể là số âm. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tính xác suất qua biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $E$ là một biến cố liên quan đến phép thử có không gian mẫu $\\Omega$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$P(\\overline{E}) = P(E) - 1$",
+            "$P(\\overline{E}) = \\dfrac{1}{P(E)}$",
+            "$P(\\overline{E}) = 1 - P(E)$",
+            "$P(\\overline{E}) = -P(E)$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Vì $n(\\overline{E}) = n(\\Omega) - n(E)$ nên $P(\\overline{E}) = \\dfrac{n(\\Omega) - n(E)}{n(\\Omega)} = 1 - P(E)$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tính xác suất bằng tổ hợp",
+          "kien_thuc": "Sử dụng phương pháp tổ hợp để đếm kết quả",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên $3$ học sinh từ một nhóm có $10$ học sinh. Số phần tử của không gian mẫu là",
+          "options": [
+            "$120$",
+            "$720$",
+            "$30$",
+            "$1000$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(10,3,()=>true)})()",
+          "explanation": "Mỗi kết quả là một tập con gồm $3$ học sinh trong $10$ học sinh nên $n(\\Omega) = C_{10}^3 = 120$. Phương án B là $A_{10}^3$, đã kể thứ tự chọn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng tổ hợp",
+          "kien_thuc": "Sử dụng phương pháp tổ hợp để đếm kết quả",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tổ có $5$ bạn nam và $4$ bạn nữ. Cô giáo chọn ngẫu nhiên $2$ bạn trong tổ để kiểm tra bài cũ. Xác suất để cả hai bạn được chọn đều là nữ là",
+          "options": [
+            "$\\dfrac{4}{9}$",
+            "$\\dfrac{1}{6}$",
+            "$\\dfrac{5}{18}$",
+            "$\\dfrac{1}{3}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = C_9^2 = 36$. Số cách chọn hai bạn nữ là $C_4^2 = 6$. Xác suất là $\\dfrac{6}{36} = \\dfrac{1}{6}$. Phương án A là xác suất chọn được bạn nữ khi chỉ chọn một bạn; phương án C là xác suất để cả hai bạn đều là nam. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng sơ đồ hình cây",
+          "kien_thuc": "Sử dụng sơ đồ hình cây mô tả không gian mẫu",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Sơ đồ hình cây trong hình bên mô tả giới tính ba người con của một gia đình theo thứ tự sinh ($T$: con trai, $G$: con gái). Giả thiết khả năng sinh con trai và con gái là như nhau. Xác suất để gia đình đó có đúng một con trai là",
+          "image": "hinh/bai-27/tb-cau-05.svg",
+          "options": [
+            "$\\dfrac{1}{8}$",
+            "$\\dfrac{3}{8}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{1}{2}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Sơ đồ có $8$ đường đi nên $n(\\Omega) = 8$. Các kết quả có đúng một con trai là $TGG$, $GTG$, $GGT$. Xác suất là $\\dfrac{3}{8}$. Phương án C chỉ nhìn vào số con mà không đếm trên không gian mẫu. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng quy tắc nhân, hoán vị, chỉnh hợp",
+          "kien_thuc": "Đếm kết quả có thứ tự",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xếp ngẫu nhiên ba bạn An, Bình, Chi thành một hàng ngang. Xác suất để An đứng giữa Bình và Chi là",
+          "options": [
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{1}{6}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{2}{3}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = 3! = 6$. An đứng giữa thì hai bạn còn lại có $2! = 2$ cách xếp. Xác suất là $\\dfrac{2}{6} = \\dfrac{1}{3}$. Phương án B quên đổi chỗ Bình và Chi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất qua biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo ba lần liên tiếp một đồng xu cân đối. Xác suất để có ít nhất một lần xuất hiện mặt sấp là",
+          "options": [
+            "$\\dfrac{1}{8}$",
+            "$\\dfrac{3}{8}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{7}{8}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Biến cố đối là “Cả ba lần đều xuất hiện mặt ngửa”, có $1$ kết quả trong $8$ kết quả nên có xác suất $\\dfrac{1}{8}$. Vậy xác suất cần tìm là $1 - \\dfrac{1}{8} = \\dfrac{7}{8}$. Phương án B là xác suất để có đúng một lần sấp. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng tổ hợp",
+          "kien_thuc": "Sử dụng phương pháp tổ hợp để đếm kết quả",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp có $4$ viên bi đỏ và $6$ viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $2$ viên bi. Xác suất để hai viên bi lấy ra khác màu là",
+          "options": [
+            "$\\dfrac{4}{15}$",
+            "$\\dfrac{2}{15}$",
+            "$\\dfrac{8}{15}$",
+            "$\\dfrac{7}{15}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = C_{10}^2 = 45$. Số cách lấy một viên đỏ và một viên xanh là $4 \\cdot  6 = 24$. Xác suất là $\\dfrac{24}{45} = \\dfrac{8}{15}$. Phương án D là xác suất để hai viên bi cùng màu. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng sơ đồ hình cây",
+          "kien_thuc": "Sử dụng sơ đồ hình cây mô tả không gian mẫu",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có ba chiếc hộp đựng thẻ: hộp thứ nhất có ba thẻ mang số $1; 2; 3$, hộp thứ hai có hai thẻ mang số $2; 3$, hộp thứ ba có hai thẻ mang số $1; 2$. Từ mỗi hộp rút ngẫu nhiên một thẻ. Sơ đồ hình cây trong hình bên mô tả không gian mẫu. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-27/tb-cau-09.svg",
+          "options": [
+            "Không gian mẫu có $12$ phần tử.",
+            "Xác suất để ba thẻ rút ra mang cùng một số là $\\dfrac{1}{6}$.",
+            "Xác suất để trong ba thẻ rút ra không có thẻ mang số $1$ là $\\dfrac{1}{3}$.",
+            "Xác suất để trong ba thẻ rút ra có ít nhất một thẻ mang số $1$ là $\\dfrac{2}{3}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return (g=>[g(()=>true)===12,ok(g(s=>s[0]===s[1]&&s[1]===s[2])/12,1/6),ok(g(s=>!s.includes(1))/12,1/3),ok(g(s=>s.includes(1))/12,2/3)])(f=>bo([[1,2,3],[2,3],[1,2]],f))})()",
+          "explanation": "a) Đúng. Sơ đồ có $3 \\cdot  2 \\cdot  2 = 12$ đường đi nên $n(\\Omega) = 12$.\nb) Sai. Chỉ có một kết quả thuận lợi là cả ba thẻ mang số $2$ nên xác suất là $\\dfrac{1}{12}$.\nc) Đúng. Hộp thứ nhất có $2$ cách ($2; 3$), hộp thứ hai có $2$ cách, hộp thứ ba có $1$ cách ($2$): $4$ kết quả. Xác suất là $\\dfrac{4}{12} = \\dfrac{1}{3}$.\nd) Đúng. Đây là biến cố đối của biến cố “không có thẻ mang số $1$” nên xác suất là $1 - \\dfrac{1}{3} = \\dfrac{2}{3}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán xác suất trong thực tế",
+          "kien_thuc": "Mô hình hoá tình huống thực tế bằng phép thử ngẫu nhiên",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lô hàng có $10$ sản phẩm, trong đó có $8$ sản phẩm đạt chuẩn và $2$ sản phẩm bị lỗi. Nhân viên kiểm tra lấy ngẫu nhiên đồng thời $2$ sản phẩm. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số phần tử của không gian mẫu là $45$.",
+            "Xác suất để cả hai sản phẩm đều đạt chuẩn là $\\dfrac{28}{45}$.",
+            "Xác suất để có ít nhất một sản phẩm bị lỗi là $\\dfrac{28}{45}$.",
+            "Xác suất để cả hai sản phẩm đều bị lỗi là $\\dfrac{1}{45}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return (g=>[g(()=>true)===45,ok(g(k=>k===0)/45,28/45),ok(g(k=>k>0)/45,28/45),ok(g(k=>k===2)/45,1/45)])(f=>tc(10,2,s=>f(s.filter(x=>x>8).length)))})()",
+          "explanation": "a) Đúng. $n(\\Omega) = C_{10}^2 = 45$.\nb) Đúng. Có $C_8^2 = 28$ kết quả thuận lợi nên xác suất là $\\dfrac{28}{45}$.\nc) Sai. Đây là biến cố đối của biến cố “cả hai sản phẩm đều đạt chuẩn” nên xác suất là $1 - \\dfrac{28}{45} = \\dfrac{17}{45}$.\nd) Đúng. Có $C_2^2 = 1$ kết quả thuận lợi nên xác suất là $\\dfrac{1}{45}$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính xác suất qua biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho biến cố $E$ thoả mãn $P(\\overline{E}) = 4P(E)$. Tính $P(E)$ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,2",
+            "0.2"
+          ],
+          "points": 0.5,
+          "verify": "1/(1+4)",
+          "explanation": "Vì $P(\\overline{E}) = 1 - P(E)$ nên $1 - P(E) = 4P(E)$, suy ra $5P(E) = 1$ và $P(E) = 0{,}2$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng tổ hợp",
+          "kien_thuc": "Sử dụng phương pháp tổ hợp để đếm kết quả",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên hai số khác nhau từ tập hợp $\\{1; 2; 3; 4; 5\\}$. Tính xác suất để cả hai số được chọn đều là số lẻ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,3",
+            "0.3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(5,2,s=>s.every(x=>x%2))/tc(5,2,()=>true)})()",
+          "explanation": "$n(\\Omega) = C_5^2 = 10$. Có $3$ số lẻ là $1; 3; 5$ nên số cách chọn hai số lẻ là $C_3^2 = 3$. Xác suất là $\\dfrac{3}{10} = 0{,}3$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Bài toán xác suất trong thực tế",
+          "kien_thuc": "Mô hình hoá tình huống thực tế bằng phép thử ngẫu nhiên",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một trò chơi trúng thưởng, người chơi quay hai bánh xe. Bánh xe thứ nhất chia đều thành $2$ phần ghi hai loại xe đạp: xe thường và xe thể thao. Bánh xe thứ hai chia đều thành $5$ phần ghi năm màu: đen, trắng, đỏ, xanh, bạc. Kết quả của hai bánh xe cho biết loại xe và màu xe nhận được. Tính xác suất để người chơi nhận được xe thể thao màu trắng hoặc màu xanh (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,2",
+            "0.2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[0,1],[0,1,2,3,4]],s=>s[0]===1&&(s[1]===1||s[1]===3))/10})()",
+          "explanation": "Không gian mẫu có $2 \\cdot  5 = 10$ kết quả đồng khả năng. Có $2$ kết quả thuận lợi: (xe thể thao, trắng) và (xe thể thao, xanh). Xác suất là $\\dfrac{2}{10} = 0{,}2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng quy tắc nhân, hoán vị, chỉnh hợp",
+          "kien_thuc": "Đếm kết quả có thứ tự",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn Lan và bạn Mai mỗi người chọn ngẫu nhiên một ngày trong bốn ngày từ thứ Hai đến thứ Năm để trực thư viện. Tính xác suất để hai bạn trực vào hai ngày khác nhau (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,75",
+            "0.75"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3,4],[1,2,3,4]],s=>s[0]!==s[1])/16})()",
+          "explanation": "$n(\\Omega) = 4 \\cdot  4 = 16$. Số kết quả hai bạn trực khác ngày là $A_4^2 = 4 \\cdot  3 = 12$. Xác suất là $\\dfrac{12}{16} = 0{,}75$."
+        }
+      ]
+    }
+  ]
+}

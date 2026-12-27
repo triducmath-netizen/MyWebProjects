@@ -1,0 +1,317 @@
+@chapter Chương VIII. Đại số tổ hợp
+@topic Ôn tập Chương VIII. Đại số tổ hợp
+@file on-tap-chuong-8
+@slug on-tap-chuong-8
+@hinh on-tap-chuong-8
+@t1 Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây | Quy tắc đếm
+@t2 Đếm số cách sắp xếp | Hoán vị
+@t3 Đếm số cách chọn có thứ tự | Chỉnh hợp
+@t4 Đếm số cách chọn không kể thứ tự | Tổ hợp
+@t5 Khai triển nhị thức, tìm hệ số | Nhị thức Newton với số mũ 4 và 5
+@t6 Bài toán thực tế về đại số tổ hợp | Phối hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp
+
+## tb DACBCBAD quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp, nhị thức Newton và các bài toán thực tế đơn giản.
+#NB t1 TD
+Q Trên giá có $6$ cuốn sách Toán khác nhau và $4$ cuốn sách Ngữ văn khác nhau. Số cách chọn một cuốn sách trên giá là
+* $10$
+- $24$
+- $6$
+- $4$
+V 6+4
+E Chọn một cuốn sách Toán ($6$ cách) hoặc một cuốn sách Ngữ văn ($4$ cách). Theo quy tắc cộng có $6 + 4 = 10$ cách. Phương án @2 là số cách chọn hai cuốn gồm mỗi môn một cuốn.
+#NB t3 TD
+Q Số các chỉnh hợp chập $3$ của $8$ phần tử bằng
+* $8 · 7 · 6$
+- $\dfrac{8 · 7 · 6}{3 · 2 · 1}$
+- $8!$
+- $8^3$
+V [336,56,40320,512].map(v=>v===ch(8,3,()=>true))
+E $A_8^3 = 8 · 7 · 6$ (tích của $3$ số tự nhiên liên tiếp giảm dần từ $8$). Phương án @2 là $C_8^3$.
+#NB t5 TD
+Q Trong khai triển nhị thức Newton của $(a + b)^4$, hệ số của $a^2b^2$ là
+* $6$
+- $4$
+- $10$
+- $2$
+V kt(1,1,4)[2]
+E $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$ nên hệ số của $a^2b^2$ là $C_4^2 = 6$.
+#TH t2 MH tt
+Q Cô Hà cắm $4$ bông hoa khác nhau vào $4$ lọ hoa khác nhau, mỗi lọ một bông. Số cách cắm hoa là
+* $24$
+- $16$
+- $256$
+- $4$
+V ch(4,4,()=>true)
+E Mỗi cách cắm là một hoán vị của $4$ bông hoa. Vậy có $4! = 24$ cách.
+#TH t4 TD
+Q Một tập hợp có $9$ phần tử. Số tập con gồm $2$ phần tử của tập hợp đó là
+* $36$
+- $72$
+- $18$
+- $81$
+V tc(9,2,()=>true)
+E Số tập con gồm $2$ phần tử là $C_9^2 = \dfrac{9 · 8}{2} = 36$. Phương án @2 là $A_9^2$, đã kể thứ tự hai phần tử.
+#TH t3 TD
+Q Có bao nhiêu số tự nhiên có ba chữ số khác nhau được lập từ các chữ số $5; 6; 7; 8; 9$?
+* $60$
+- $10$
+- $125$
+- $15$
+V so(100,999,d=>kd(d)&&d.every(x=>x>=5))
+E Mỗi số là một chỉnh hợp chập $3$ của $5$ chữ số nên có $A_5^3 = 5 · 4 · 3 = 60$ số. Phương án @2 là $C_5^3$; phương án @3 cho phép các chữ số lặp lại.
+#TH t5 TD
+Q Khai triển của $(x - 2)^4$ là
+* $x^4 - 8x^3 + 24x^2 - 32x + 16$
+- $x^4 + 8x^3 + 24x^2 + 32x + 16$
+- $x^4 - 8x^3 + 24x^2 - 32x - 16$
+- $x^4 - 4x^3 + 6x^2 - 4x + 16$
+V (k=>[[16,-32,24,-8,1],[16,32,24,8,1],[-16,-32,24,-8,1],[16,-4,6,-4,1]].map(c=>c.every((v,i)=>v===k[i])))(kt(1,-2,4))
+E $(x - 2)^4 = x^4 + 4x^3 · (-2) + 6x^2 · (-2)^2 + 4x · (-2)^3 + (-2)^4 = x^4 - 8x^3 + 24x^2 - 32x + 16$. Phương án @3 sai dấu số hạng cuối vì $(-2)^4 = 16$.
+#TH t1 MH,GT tt
+Q Bạn Vy có $3$ chiếc áo màu trắng, xanh, vàng và $2$ chiếc quần màu đen, xám. Sơ đồ hình cây trong hình bên mô tả các cách chọn một bộ gồm một áo và một quần. Số cách chọn là
+F cay(['',['áo trắng','quần đen','quần xám'],['áo xanh','quần đen','quần xám'],['áo vàng','quần đen','quần xám']],{dx:2.9})
+* $6$
+- $5$
+- $9$
+- $8$
+V 3*2
+E Chọn áo có $3$ cách, với mỗi chiếc áo có $2$ cách chọn quần. Theo quy tắc nhân có $3 · 2 = 6$ cách, đúng bằng số ngọn của sơ đồ hình cây. Phương án @2 lấy $3 + 2$.
+#TH t4 TD
+Q Cho $8$ điểm phân biệt như hình bên, trong đó không có ba điểm nào thẳng hàng. Xét tính đúng sai của các khẳng định sau:
+F dagiac(8,'ABCDEGHK',{canh:false,R:1.9,xoay:Math.PI/8})
++ Có $28$ đoạn thẳng có hai đầu mút là hai trong $8$ điểm đó. || Có $C_8^2 = 28$ đoạn thẳng.
+- Có $28$ vectơ khác $\vec{0}$ có điểm đầu và điểm cuối là hai trong $8$ điểm đó. || Vectơ phân biệt điểm đầu, điểm cuối nên có $A_8^2 = 56$ vectơ.
++ Có $56$ tam giác có ba đỉnh là ba trong $8$ điểm đó. || Không có ba điểm nào thẳng hàng nên có $C_8^3 = 56$ tam giác.
+- Có $28$ tam giác có một đỉnh là điểm A và hai đỉnh còn lại thuộc $8$ điểm đó. || Chọn $2$ đỉnh trong $7$ điểm còn lại: $C_7^2 = 21$ tam giác.
+V [tc(8,2,()=>true)===28,ch(8,2,()=>true)===28,tc(8,3,()=>true)===56,tc(8,3,s=>s.includes(1))===28]
+#TH t6 MH,GQ tt
+Q Đội thiện nguyện của lớp 10C có $7$ bạn nam và $5$ bạn nữ. Cô chủ nhiệm chọn $3$ bạn đi trao quà. Xét tính đúng sai của các khẳng định sau:
+- Có $1320$ cách chọn $3$ bạn bất kì. || Có $C_{12}^3 = 220$ cách; $1320 = A_{12}^3$ là đã kể thứ tự.
++ Có $10$ cách chọn $3$ bạn đều là nữ. || Có $C_5^3 = 10$ cách.
++ Có $70$ cách chọn $1$ bạn nam và $2$ bạn nữ. || Có $7 · C_5^2 = 7 · 10 = 70$ cách.
++ Có $210$ cách chọn $3$ bạn trong đó có ít nhất một bạn nam. || Loại các cách chọn toàn nữ: $220 - 10 = 210$ cách.
+V (g=>[g(()=>true)===1320,g(k=>k===3)===10,g(k=>k===2)===70,g(k=>k<3)===210])(f=>tc(12,3,s=>f(s.filter(x=>x>7).length)))
+#TH t5 TD
+Q Tìm hệ số của $x^3$ trong khai triển của $(2x + 1)^4$.
+A 32
+V kt(2,1,4)[3]
+E Số hạng chứa $x^3$ là $4 · (2x)^3 · 1 = 32x^3$. Vậy hệ số của $x^3$ là $32$.
+#TH t6 MH tt
+Q Vòng bảng của một giải bóng đá có $24$ đội chia thành $6$ bảng, mỗi bảng $4$ đội đá vòng tròn một lượt (hai đội cùng bảng gặp nhau đúng một trận). Hỏi vòng bảng có tất cả bao nhiêu trận đấu?
+A 36
+V 6*tc(4,2,()=>true)
+E Mỗi bảng có $C_4^2 = 6$ trận. Có $6$ bảng nên vòng bảng có $6 · 6 = 36$ trận.
+#VD t1 GQ
+Q Từ các chữ số $0; 1; 2; 3$ có thể lập được bao nhiêu số tự nhiên chẵn có ba chữ số khác nhau?
+A 10
+V so(100,999,(d,n)=>kd(d)&&n%2===0&&d.every(x=>x<=3))
+E Hàng đơn vị là $0$: hai chữ số còn lại có $3 · 2 = 6$ cách. Hàng đơn vị là $2$: hàng trăm khác $0$ và khác $2$ nên có $2$ cách, hàng chục có $2$ cách, được $4$ số. Vậy có $6 + 4 = 10$ số.
+#VD t4 GQ
+Q Tìm số tự nhiên $n$ ($n ≥ 2$), biết $A_n^2 - C_n^2 = 15$.
+A 6
+V [...Array(50).keys()].find(n=>n>=2&&A(n,2)-C(n,2)===15)
+E $A_n^2 - C_n^2 = n(n - 1) - \dfrac{n(n - 1)}{2} = \dfrac{n(n - 1)}{2} = 15$. Suy ra $n(n - 1) = 30 = 6 · 5$ nên $n = 6$.
+
+## kha ABDCADCB lập số, sắp xếp có điều kiện, chọn nhóm, đếm hình, hệ số trong khai triển nhị thức và bài toán thực tế nhiều bước.
+#TH t1 TD
+Q Có bao nhiêu số tự nhiên chẵn có ba chữ số?
+* $450$
+- $405$
+- $500$
+- $360$
+V so(100,999,(d,n)=>n%2===0)
+E Hàng trăm có $9$ cách, hàng chục có $10$ cách, hàng đơn vị có $5$ cách ($0; 2; 4; 6; 8$). Vậy có $9 · 10 · 5 = 450$ số. Phương án @3 quên điều kiện chữ số hàng trăm khác $0$.
+#TH t4 TD
+Q Tập hợp $X$ có $10$ phần tử. Số tập con của $X$ có không quá $2$ phần tử là
+* $56$
+- $45$
+- $55$
+- $46$
+V 1+10+tc(10,2,()=>true)
+E Số tập con có $0$, $1$, $2$ phần tử lần lượt là $C_{10}^0 = 1$, $C_{10}^1 = 10$, $C_{10}^2 = 45$. Vậy có $1 + 10 + 45 = 56$ tập con. Phương án @3 quên tập rỗng.
+#VD t2 GQ
+Q Xếp $4$ bạn nam và $3$ bạn nữ thành một hàng ngang sao cho $3$ bạn nữ đứng cạnh nhau. Số cách xếp là
+* $720$
+- $144$
+- $5040$
+- $120$
+V ch(7,7,s=>{const i=[5,6,7].map(x=>s.indexOf(x));return Math.max(...i)-Math.min(...i)===2})
+E Coi $3$ bạn nữ là một nhóm, xếp nhóm này cùng $4$ bạn nam có $5! = 120$ cách. Xếp $3$ bạn nữ trong nhóm có $3! = 6$ cách. Vậy có $120 · 6 = 720$ cách. Phương án @2 lấy $4! · 3!$ vì quên chọn vị trí cho nhóm nữ; phương án @4 quên đổi chỗ các bạn nữ.
+#TH t5 TD
+Q Hệ số của $x^2$ trong khai triển của $(2x - 3)^4$ là
+* $216$
+- $-216$
+- $36$
+- $54$
+V kt(2,-3,4)[2]
+E Số hạng chứa $x^2$ là $6 · (2x)^2 · (-3)^2 = 6 · 4 · 9x^2 = 216x^2$. Phương án @2 sai dấu vì $(-3)^2 = 9 > 0$.
+#VD t3 MH,GQ tt
+Q Đội văn nghệ chuẩn bị $7$ tiết mục, trong đó có tiết mục đồng ca. Ban tổ chức chọn $3$ tiết mục và sắp xếp thứ tự biểu diễn sao cho tiết mục đồng ca mở màn. Số cách chọn và sắp xếp là
+* $30$
+- $210$
+- $35$
+- $15$
+V ch(7,3,s=>s[0]===1)
+E Tiết mục đầu tiên là đồng ca. Hai tiết mục tiếp theo được chọn có thứ tự từ $6$ tiết mục còn lại: $A_6^2 = 30$ cách. Phương án @2 là $A_7^3$, chưa xét điều kiện mở màn; phương án @4 là $C_6^2$, chưa kể thứ tự biểu diễn.
+#VD t1 GQ
+Q Có bao nhiêu số nguyên dương không vượt quá $150$ chia hết cho $3$ hoặc chia hết cho $5$?
+* $70$
+- $80$
+- $60$
+- $90$
+V so(1,150,(d,n)=>n%3===0||n%5===0)
+E Có $50$ số chia hết cho $3$, $30$ số chia hết cho $5$ và $10$ số chia hết cho cả $3$ và $5$ (chia hết cho $15$). Vậy có $50 + 30 - 10 = 70$ số. Phương án @2 chưa trừ phần đếm trùng.
+#TH t4 TD
+Q Trên đường tròn lấy $8$ điểm phân biệt như hình bên. Số tứ giác lồi có bốn đỉnh là bốn trong $8$ điểm đó là
+F dagiac(8,'ABCDEGHK',{canh:false,tron:true,R:1.9,xoay:Math.PI/8})
+* $70$
+- $56$
+- $1680$
+- $32$
+V tc(8,4,()=>true)
+E Cứ $4$ điểm phân biệt trên đường tròn xác định đúng một tứ giác lồi nhận chúng làm đỉnh. Vậy có $C_8^4 = 70$ tứ giác. Phương án @2 là số tam giác $C_8^3$; phương án @3 là $A_8^4$.
+#VD t5 GQ
+Q Biết tổng tất cả các hệ số trong khai triển của $(x + a)^5$ bằng $243$. Giá trị của số thực $a$ là
+* $2$
+- $3$
+- $1$
+- $4$
+V [...Array(20).keys()].find(a=>kt(1,a,5).reduce((x,y)=>x+y,0)===243)
+E Thay $x = 1$ thì được tổng các hệ số: $(1 + a)^5 = 243 = 3^5$. Suy ra $1 + a = 3$, tức là $a = 2$.
+#TH t5 TD
+Q Cho đa thức $P(x) = (x - 3)^5$. Xét tính đúng sai của các khẳng định sau:
++ Khai triển của $P(x)$ có $6$ số hạng. || Khai triển nhị thức có số mũ $5$ gồm $6$ số hạng, từ bậc $5$ đến bậc $0$ của $x$, các hệ số đều khác $0$.
+- Số hạng không chứa $x$ là $243$. || Số hạng không chứa $x$ là $(-3)^5 = -243$.
++ Hệ số của $x^3$ là $90$. || Số hạng chứa $x^3$ là $10 · x^3 · (-3)^2 = 90x^3$.
++ Tổng tất cả các hệ số của khai triển là $-32$. || Thay $x = 1$: $(1 - 3)^5 = (-2)^5 = -32$.
+V (k=>[k.filter(c=>c!==0).length===6,k[0]===243,k[3]===90,k.reduce((a,b)=>a+b,0)===-32])(kt(1,-3,5))
+#VD t6 MH,GQ tt
+Q Mật khẩu của một ổ khoá là một dãy gồm $3$ chữ số, mỗi chữ số từ $0$ đến $9$. Xét tính đúng sai của các khẳng định sau:
++ Có $1000$ mật khẩu khác nhau. || Mỗi vị trí có $10$ cách chọn nên có $10^3 = 1000$ mật khẩu.
+- Có $120$ mật khẩu có ba chữ số đôi một khác nhau. || Có $A_{10}^3 = 10 · 9 · 8 = 720$ mật khẩu; $120 = C_{10}^3$ là chưa kể thứ tự.
++ Có $280$ mật khẩu có ít nhất hai chữ số giống nhau. || $1000 - 720 = 280$ mật khẩu.
+- Có $300$ mật khẩu có đúng hai chữ số giống nhau. || Trong $280$ mật khẩu có ít nhất hai chữ số giống nhau, có $10$ mật khẩu có cả ba chữ số giống nhau. Vậy có $280 - 10 = 270$ mật khẩu.
+V (D=>(g=>[g(1)+g(2)+g(3)===1000,g(3)===120,g(1)+g(2)===280,g(2)===300])(m=>bo([D,D,D],s=>s.filter((x,i)=>s.indexOf(x)===i).length===m)))([0,1,2,3,4,5,6,7,8,9])
+#TH t4 MH tt
+Q Một tổ có $5$ bạn nam và $4$ bạn nữ. Cần chọn $2$ bạn nam và $2$ bạn nữ tham gia đội cờ đỏ. Hỏi có bao nhiêu cách chọn?
+A 60
+V tc(9,4,s=>s.filter(x=>x<=5).length===2)
+E Chọn $2$ bạn nam có $C_5^2 = 10$ cách, chọn $2$ bạn nữ có $C_4^2 = 6$ cách. Theo quy tắc nhân có $10 · 6 = 60$ cách.
+#VD t1 MH,GQ tt
+Q Hình bên mô tả các tuyến đường nối bốn địa điểm A, B, C, D. Một người đi từ A đến C (đi qua B hoặc đi thẳng), sau đó đi từ C đến D, không đi qua địa điểm nào quá một lần. Hỏi có bao nhiêu cách đi từ A đến D?
+F duong({A:[0,0,'w'],B:[2.8,0,'s'],C:[5.6,0,'s'],D:[8.8,0,'e']},[['A','B',3],['B','C',2],['A','C',2,2],['C','D',3]])
+A 24
+V (3*2+2)*3
+E Theo hình, từ A đến B có $3$ đường, từ B đến C có $2$ đường, đi thẳng từ A đến C có $2$ đường, từ C đến D có $3$ đường. Từ A đến C có $3 · 2 + 2 = 8$ cách. Vậy từ A đến D có $8 · 3 = 24$ cách.
+#VD t2 GQ
+Q Từ các chữ số $1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên có năm chữ số khác nhau, trong đó chữ số $1$ và chữ số $2$ đứng cạnh nhau?
+A 48
+V ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))===1)
+E Coi hai chữ số $1$, $2$ là một nhóm, xếp nhóm này với ba chữ số còn lại có $4! = 24$ cách. Đổi chỗ hai chữ số trong nhóm có $2$ cách. Vậy có $24 · 2 = 48$ số.
+#VD t5 GQ
+Q Tìm hệ số của $x^2$ trong khai triển và rút gọn của đa thức $(1 + 2x)^5 - (1 + x)^4$.
+A 34
+V kt(2,1,5)[2]-kt(1,1,4)[2]
+E Hệ số của $x^2$ trong $(1 + 2x)^5$ là $10 · 2^2 = 40$. Hệ số của $x^2$ trong $(1 + x)^4$ là $6$. Vậy hệ số cần tìm là $40 - 6 = 34$.
+
+## gioi BCADDABC lập số và sắp xếp có điều kiện, chọn nhóm có ràng buộc, đếm hình, hệ số và tổng hệ số của khai triển, chia đồ vật.
+#VD t1 GQ
+Q Từ các chữ số $0; 1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên lẻ có bốn chữ số khác nhau?
+* $144$
+- $180$
+- $156$
+- $300$
+V so(1000,9999,(d,n)=>kd(d)&&n%2===1&&d.every(x=>x<=5))
+E Hàng đơn vị là $1$, $3$ hoặc $5$: $3$ cách. Hàng nghìn khác $0$ và khác chữ số hàng đơn vị: $4$ cách. Hai hàng còn lại có $A_4^2 = 12$ cách. Vậy có $3 · 4 · 12 = 144$ số. Phương án @2 lấy $3 · A_5^3$ vì quên điều kiện chữ số hàng nghìn khác $0$; phương án @3 là số các số chẵn.
+#VD t4 GQ
+Q Một nhóm có $10$ bạn, trong đó có An và Bình. Số cách chọn $3$ bạn sao cho An và Bình không cùng được chọn là
+* $112$
+- $120$
+- $56$
+- $64$
+V tc(10,3,s=>!(s.includes(1)&&s.includes(2)))
+E Chọn $3$ bạn bất kì có $C_{10}^3 = 120$ cách. Nếu cả An và Bình được chọn thì chọn thêm $1$ bạn, có $8$ cách. Vậy có $120 - 8 = 112$ cách. Phương án @3 là số cách chọn không có cả An lẫn Bình, bỏ sót trường hợp có đúng một trong hai bạn.
+#VD t2 TD,GQ
+Q Có bao nhiêu số tự nhiên có sáu chữ số, trong đó mỗi chữ số $1$, $2$, $3$ có mặt đúng hai lần?
+* $90$
+- $720$
+- $120$
+- $15$
+V bo(Array(6).fill([1,2,3]),s=>s.filter(x=>x===1).length===2&&s.filter(x=>x===2).length===2)
+E Chọn $2$ trong $6$ vị trí cho chữ số $1$: $C_6^2 = 15$ cách. Chọn $2$ trong $4$ vị trí còn lại cho chữ số $2$: $C_4^2 = 6$ cách. Hai vị trí cuối đặt chữ số $3$. Vậy có $15 · 6 = 90$ số. Phương án @2 là $6!$, đếm lặp vì hai chữ số giống nhau đổi chỗ không tạo số mới.
+#VD t5 GQ
+Q Hệ số của $x$ trong khai triển của $\left(x^2 - \dfrac{1}{x}\right)^5$ ($x ≠ 0$) là
+* $-10$
+- $10$
+- $-5$
+- $5$
+V [0,1,2,3,4,5].filter(k=>2*(5-k)-k===1).map(k=>C(5,k)*(-1)**k)[0]
+E Các số hạng của khai triển có dạng $C_5^k (x^2)^{5 - k} · \left(-\dfrac{1}{x}\right)^k$, số mũ của $x$ là $10 - 3k$. Số hạng chứa $x$ ứng với $10 - 3k = 1$, tức là $k = 3$: $10 · x^4 · \left(-\dfrac{1}{x^3}\right) = -10x$. Phương án @2 sai dấu.
+#VD t5 TD,GQ
+Q Biết $(2x - 1)^5 = a_5x^5 + a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Giá trị của $a_5 + a_3 + a_1$ là
+* $122$
+- $-121$
+- $1$
+- $244$
+V (k=>k[1]+k[3]+k[5])(kt(2,-1,5))
+E Thay $x = 1$: tổng tất cả các hệ số là $1^5 = 1$. Thay $x = -1$: $-a_5 + a_4 - a_3 + a_2 - a_1 + a_0 = (-3)^5 = -243$. Trừ hai đẳng thức: $2(a_5 + a_3 + a_1) = 244$ nên $a_5 + a_3 + a_1 = 122$. Phương án @2 là $a_4 + a_2 + a_0$; phương án @4 quên chia cho $2$.
+#VD t4 MH,GQ tt
+Q Một bệnh viện có $6$ bác sĩ và $5$ y tá tình nguyện đi khám bệnh cho đồng bào vùng cao. Cần lập đoàn gồm $4$ người, trong đó có ít nhất $2$ bác sĩ. Số cách lập đoàn là
+* $265$
+- $150$
+- $250$
+- $330$
+V tc(11,4,s=>s.filter(x=>x<=6).length>=2)
+E Có $2$ bác sĩ, $2$ y tá: $C_6^2 · C_5^2 = 15 · 10 = 150$ cách. Có $3$ bác sĩ, $1$ y tá: $C_6^3 · 5 = 20 · 5 = 100$ cách. Có $4$ bác sĩ: $C_6^4 = 15$ cách. Vậy có $150 + 100 + 15 = 265$ cách. Phương án @3 bỏ sót trường hợp cả đoàn đều là bác sĩ.
+#VD t3 MH,GQ tt
+Q Một hàng có $6$ ghế như hình bên. Có $4$ người vào ngồi, mỗi người một ghế, sao cho hai ghế còn trống ở cạnh nhau. Số cách ngồi là
+F bang([['1','2','3','4','5','6']],{cw:Array(6).fill(0.8)})
+* $120$
+- $360$
+- $24$
+- $48$
+V ch(6,4,s=>{const t=[1,2,3,4,5,6].filter(x=>!s.includes(x));return t[1]-t[0]===1})
+E Hai ghế trống cạnh nhau có $5$ cách chọn: $(1; 2)$, $(2; 3)$, $(3; 4)$, $(4; 5)$, $(5; 6)$. Xếp $4$ người vào $4$ ghế còn lại có $4! = 24$ cách. Vậy có $5 · 24 = 120$ cách. Phương án @2 là $A_6^4$, chưa xét điều kiện hai ghế trống.
+#TH t1 TD
+Q Số $360 = 2^3 · 3^2 · 5$ có bao nhiêu ước nguyên dương chia hết cho $3$?
+* $16$
+- $24$
+- $8$
+- $12$
+V so(1,360,(d,n)=>360%n===0&&n%3===0)
+E Mỗi ước có dạng $2^a · 3^b · 5^c$; ước chia hết cho $3$ khi $b ∈ \{1; 2\}$. Có $4$ cách chọn $a$, $2$ cách chọn $b$, $2$ cách chọn $c$ nên có $4 · 2 · 2 = 16$ ước. Phương án @2 là số tất cả các ước; phương án @3 là số ước không chia hết cho $3$.
+#VD t4 GQ
+Q Trên hai đường thẳng song song lần lượt lấy $6$ điểm và $5$ điểm phân biệt như hình bên. Xét tính đúng sai của các khẳng định sau:
+F (()=>{const p={a:[-0.6,2],b:[6.1,2],c:[-0.6,0],d:[6.1,0]};['A','B','C','D','E','G'].forEach((k,i)=>{p[k]=[0.1+i*1.05,2,'n']});['M','N','P','Q','R'].forEach((k,i)=>{p[k]=[0.5+i*1.15,0,'s']});return{p,sg:['a b','c d'],u:45}})()
++ Có $30$ đoạn thẳng nối một điểm trên đường thẳng này với một điểm trên đường thẳng kia. || Theo quy tắc nhân có $6 · 5 = 30$ đoạn thẳng.
+- Có $165$ tam giác có ba đỉnh là ba trong $11$ điểm đó. || $C_{11}^3 = 165$ tính cả các bộ ba điểm thẳng hàng. Số tam giác là $C_6^2 · 5 + 6 · C_5^2 = 75 + 60 = 135$.
++ Có $150$ tứ giác lồi có bốn đỉnh là bốn trong $11$ điểm đó. || Tứ giác phải có $2$ đỉnh trên mỗi đường thẳng: $C_6^2 · C_5^2 = 15 · 10 = 150$ tứ giác lồi.
++ Có $32$ đường thẳng phân biệt đi qua ít nhất hai trong $11$ điểm đó. || Có $30$ đường thẳng nối hai điểm thuộc hai đường khác nhau (các đường này đôi một phân biệt) và $2$ đường thẳng song song đã cho: $30 + 2 = 32$.
+V [6*5===30,tc(11,3,s=>{const k=s.filter(x=>x<=6).length;return k===1||k===2})===165,tc(11,4,s=>s.filter(x=>x<=6).length===2)===150,6*5+2===32]
+#VD t6 MH,GQ tt
+Q Có $4$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang để chụp ảnh. Xét tính đúng sai của các khẳng định sau:
++ Có $5040$ cách xếp hàng tuỳ ý. || Có $7! = 5040$ cách.
+- Có $144$ cách xếp để ba bạn nữ đứng cạnh nhau. || Coi ba bạn nữ là một nhóm: có $5! · 3! = 720$ cách.
++ Có $1440$ cách xếp để hai bạn đứng ở hai đầu hàng đều là nam. || Chọn và xếp $2$ bạn nam vào hai đầu có $A_4^2 = 12$ cách, xếp $5$ bạn còn lại có $5! = 120$ cách: $12 · 120 = 1440$ cách.
+- Có $288$ cách xếp để nam và nữ đứng xen kẽ nhau. || Vì có $4$ nam và $3$ nữ nên hàng phải bắt đầu và kết thúc bằng nam, chỉ có $4! · 3! = 144$ cách.
+V [ch(7,7,()=>true)===5040,ch(7,7,s=>{const i=[5,6,7].map(x=>s.indexOf(x));return Math.max(...i)-Math.min(...i)===2})===144,ch(7,7,s=>s[0]<=4&&s[6]<=4)===1440,ch(7,7,s=>s.every((x,i)=>!i||(x<=4)!==(s[i-1]<=4)))===288]
+#VD t5 MH,GQ tt
+Q Một huyện hiện có $600$ ha rừng trồng và đặt kế hoạch mỗi năm tăng diện tích rừng trồng thêm $r\%$ so với năm trước. Dùng hai số hạng đầu tiên trong khai triển của $\left(1 + \dfrac{r}{100}\right)^4$, huyện ước tính sau $4$ năm sẽ có khoảng $696$ ha rừng trồng. Tìm $r$.
+A 4
+V rd((696/600-1)*100/4,6)
+E Sau $4$ năm diện tích rừng trồng là $600\left(1 + \dfrac{r}{100}\right)^4 ≈ 600\left(1 + \dfrac{4r}{100}\right) = 600 + 24r$ (ha). Từ $600 + 24r = 696$ suy ra $r = 4$.
+#VD t1 TD,GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số mà tích các chữ số của nó là số chẵn?
+A 775
+V so(100,999,d=>d[0]*d[1]*d[2]%2===0)
+E Có $900$ số có ba chữ số. Tích các chữ số là số lẻ khi cả ba chữ số đều lẻ: có $5 · 5 · 5 = 125$ số. Vậy có $900 - 125 = 775$ số có tích các chữ số là số chẵn.
+#VDC t4 MH,TD tt
+Q Một đội cứu trợ có $12$ người, trong đó có $6$ người biết lái xe, $5$ người biết sơ cứu và $2$ người biết cả hai việc đó. Cần cử $3$ người đi công tác sao cho trong nhóm có ít nhất một người biết lái xe và có ít nhất một người biết sơ cứu. Hỏi có bao nhiêu cách cử?
+A 166
+V tc(12,3,s=>s.some(x=>x<=6)&&s.some(x=>x>=5&&x<=9))
+E Cử $3$ người bất kì có $C_{12}^3 = 220$ cách. Có $12 - 6 = 6$ người không biết lái xe nên có $C_6^3 = 20$ cách cử nhóm không có ai biết lái xe. Có $12 - 5 = 7$ người không biết sơ cứu nên có $C_7^3 = 35$ cách cử nhóm không có ai biết sơ cứu. Số người biết ít nhất một việc là $6 + 5 - 2 = 9$ nên có $3$ người không biết việc nào, do đó có $C_3^3 = 1$ cách cử nhóm không có ai biết lái xe và cũng không có ai biết sơ cứu; cách này đã được đếm trong cả hai trường hợp trên. Số cách cử không thoả mãn là $20 + 35 - 1 = 54$. Vậy có $220 - 54 = 166$ cách.
+#VD t4 GQ
+Q Tìm số tự nhiên $n$ ($n ≥ 3$), biết $A_n^3 = 8C_n^2$.
+A 6
+V [...Array(50).keys()].find(n=>n>=3&&A(n,3)===8*C(n,2))
+E $n(n - 1)(n - 2) = 8 · \dfrac{n(n - 1)}{2} = 4n(n - 1)$. Vì $n(n - 1) > 0$ nên $n - 2 = 4$, suy ra $n = 6$.

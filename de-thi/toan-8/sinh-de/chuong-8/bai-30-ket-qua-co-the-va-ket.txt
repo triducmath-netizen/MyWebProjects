@@ -1,0 +1,317 @@
+@chapter Chương VIII. Mở đầu về tính xác suất của biến cố
+@topic Bài 30. Kết quả có thể và kết quả thuận lợi
+@file bai-30-ket-qua-co-the-va-ket
+@slug bai30-ket-qua-co-the-va-ket-qua-thuan-loi
+@hinh bai-30
+@t1 Liệt kê, đếm các kết quả có thể | Kết quả có thể của hành động, thực nghiệm
+@t2 Gieo xúc xắc, quay đĩa tròn | Kết quả thuận lợi cho một biến cố
+@t3 Lấy bóng, rút thẻ | Kết quả thuận lợi cho một biến cố
+@t4 Chọn ngẫu nhiên người, đồ vật trong thực tế | Kết quả có thể và kết quả thuận lợi trong tình huống thực tế
+@t5 Chọn ngẫu nhiên một số tự nhiên | Đếm số kết quả theo điều kiện của số
+@t6 Bài toán ngược tìm số lượng | Suy luận từ số kết quả thuận lợi
+
+## tb BCADACDB liệt kê và đếm kết quả có thể, kết quả thuận lợi khi gieo xúc xắc, quay đĩa tròn, lấy bóng, rút thẻ và chọn ngẫu nhiên một học sinh.
+#NB t1 TD
+Q Gieo một con xúc xắc sáu mặt một lần và quan sát số chấm xuất hiện. Số kết quả có thể của hành động này là
+* $6$
+- $1$
+- $3$
+- $12$
+V [1,2,3,4,5,6].length
+E Số chấm xuất hiện có thể là $1; 2; 3; 4; 5; 6$. Vậy có $6$ kết quả có thể.
+#NB t1 TD,GT
+Q Một túi đựng các viên bi có cùng kích thước như hình vẽ, gồm $3$ viên bi xanh và $2$ viên bi đỏ. Lấy ngẫu nhiên một viên bi từ trong túi. Số kết quả có thể của hành động này là
+F {bong:[['xanh','X1','X2','X3'],['do','Đ1','Đ2']]}
+* $5$
+- $2$
+- $3$
+- $6$
+V 3+2
+E Mỗi viên bi cho một kết quả có thể nên có $3 + 2 = 5$ kết quả có thể. Phương án @2 coi các viên bi cùng màu là một kết quả; thực ra đó là những kết quả khác nhau.
+#NB t2 GT
+Q Quay một lần đĩa tròn trong hình vẽ, đĩa được chia thành $8$ hình quạt như nhau. Số kết quả thuận lợi cho biến cố "Mũi tên chỉ vào hình quạt ghi số lớn hơn $5$" là
+F {dia:['1','2','3','4','5','6','7','8']}
+* $3$
+- $4$
+- $5$
+- $8$
+V [1,2,3,4,5,6,7,8].filter(x=>x>5).length
+E Các số lớn hơn $5$ trên đĩa là $6; 7; 8$. Vậy có $3$ kết quả thuận lợi. Phương án @2 tính cả số $5$.
+#NB t3 TD
+Q Rút ngẫu nhiên một tấm thẻ từ $10$ tấm thẻ ghi các số $1; 2; 3; …; 10$. Các kết quả thuận lợi cho biến cố "Rút được tấm thẻ ghi số nguyên tố" là
+* $2; 3; 5; 7$
+- $1; 2; 3; 5; 7$
+- $1; 3; 5; 7; 9$
+- $2; 3; 5; 7; 9$
+E Các số nguyên tố từ $1$ đến $10$ là $2; 3; 5; 7$. Số $1$ không là số nguyên tố; số $9 = 3 · 3$ là hợp số.
+#TH t4 MH tt
+Q Đội văn nghệ của lớp 8B có $5$ bạn nữ và $4$ bạn nam. Cô giáo chọn ngẫu nhiên một bạn trong đội làm người dẫn chương trình. Số kết quả có thể và số kết quả thuận lợi cho biến cố "Chọn được một bạn nam" lần lượt là
+* $9$ và $4$
+- $2$ và $1$
+- $9$ và $5$
+- $5$ và $4$
+E Có $5 + 4 = 9$ bạn nên có $9$ kết quả có thể. Có $4$ bạn nam nên có $4$ kết quả thuận lợi. Phương án @2 chỉ đếm theo giới tính; phương án @3 lấy số bạn nữ.
+#TH t2 TD
+Q Gieo một con xúc xắc một lần. Biến cố nào sau đây có đúng $3$ kết quả thuận lợi?
+* Số chấm xuất hiện là số lẻ
+- Số chấm xuất hiện lớn hơn $4$
+- Số chấm xuất hiện chia hết cho $3$
+- Số chấm xuất hiện nhỏ hơn $5$
+V [x=>x%2===1,x=>x>4,x=>x%3===0,x=>x<5].map(f=>[1,2,3,4,5,6].filter(f).length===3)
+E Số chấm lẻ gồm $1; 3; 5$: có $3$ kết quả. Lớn hơn $4$ gồm $5; 6$; chia hết cho $3$ gồm $3; 6$: đều có $2$ kết quả. Nhỏ hơn $5$ gồm $1; 2; 3; 4$: có $4$ kết quả.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số và nhỏ hơn $30$. Số kết quả có thể là
+* $20$
+- $19$
+- $29$
+- $30$
+V [...Array(100).keys()].filter(x=>x>=10&&x<30).length
+E Các số đó là $10; 11; …; 29$. Có $29 - 10 + 1 = 20$ số nên có $20$ kết quả có thể. Phương án @2 quên cộng $1$ khi đếm.
+#TH t3 TD
+Q Một hộp có các tấm thẻ cùng loại ghi các số $5; 6; 7; …; 20$, mỗi thẻ ghi một số. Rút ngẫu nhiên một tấm thẻ. Số kết quả thuận lợi cho biến cố "Rút được thẻ ghi số chia hết cho $4$" là
+* $4$
+- $5$
+- $3$
+- $16$
+V [...Array(21).keys()].filter(x=>x>=5&&x%4===0).length
+E Các số chia hết cho $4$ từ $5$ đến $20$ là $8; 12; 16; 20$. Có $4$ kết quả thuận lợi. Phương án @2 đếm cả số $4$; phương án @4 là số kết quả có thể.
+#TH t4 MH tt
+Q Trên giá sách của lớp có $6$ cuốn sách Toán, $4$ cuốn sách Ngữ văn và $5$ cuốn sách Tiếng Anh, các cuốn sách khác nhau. Bạn Hà lấy ngẫu nhiên một cuốn. Xét tính đúng sai của các khẳng định sau:
++ Có $15$ kết quả có thể. || $6 + 4 + 5 = 15$ cuốn sách, mỗi cuốn cho một kết quả.
+- Có $4$ kết quả thuận lợi cho biến cố "Hà lấy được sách Toán". || Có $6$ cuốn sách Toán nên có $6$ kết quả thuận lợi.
++ Có $11$ kết quả thuận lợi cho biến cố "Hà không lấy được sách Ngữ văn". || Số sách Toán và Tiếng Anh là $6 + 5 = 11$ cuốn.
+- Có $10$ kết quả thuận lợi cho biến cố "Hà lấy được sách Ngữ văn hoặc sách Tiếng Anh". || $4 + 5 = 9$ kết quả.
+V [6+4+5===15,6===4,6+5===11,4+5===10]
+#TH t2 GT
+Q Quay một lần đĩa tròn trong hình vẽ, đĩa được chia thành $12$ hình quạt như nhau ghi các số từ $1$ đến $12$, và quan sát số ghi trên hình quạt mà mũi tên chỉ vào. Xét tính đúng sai của các khẳng định sau:
+F {dia:['1','2','3','4','5','6','7','8','9','10','11','12']}
+- Có $5$ kết quả thuận lợi cho biến cố "Số được chỉ là số chẵn". || Các số chẵn là $2; 4; 6; 8; 10; 12$: có $6$ kết quả.
++ Có $4$ kết quả thuận lợi cho biến cố "Số được chỉ chia hết cho $3$". || Đó là $3; 6; 9; 12$.
++ Các kết quả thuận lợi cho biến cố "Số được chỉ là bội của $5$" là $5$ và $10$. || Trong các số từ $1$ đến $12$ chỉ có $5$ và $10$ là bội của $5$.
++ Không có kết quả nào thuận lợi cho biến cố "Số được chỉ lớn hơn $12$". || Số lớn nhất trên đĩa là $12$.
+V [6===5,Math.floor(12/3)===4,[5,10].every(x=>x%5===0)&&Math.floor(12/5)===2,true]
+#TH t1 GT
+Q Rút ngẫu nhiên một trong $7$ tấm thẻ ghi chữ cái như hình vẽ. Có bao nhiêu kết quả thuận lợi cho biến cố "Rút được tấm thẻ ghi nguyên âm"?
+F {the:[['T','O','A','N'],['H','O','C']]}
+A 3
+V ['T','O','A','N','H','O','C'].filter(c=>'OA'.includes(c)).length
+E Các tấm thẻ ghi nguyên âm là: hai tấm thẻ ghi chữ $O$ và một tấm thẻ ghi chữ $A$. Hai tấm thẻ ghi chữ $O$ là hai tấm thẻ khác nhau nên có $3$ kết quả thuận lợi.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Có bao nhiêu kết quả thuận lợi cho biến cố "Số được chọn có chữ số tận cùng là $0$"?
+A 9
+V [...Array(100).keys()].filter(x=>x>=10&&x%10===0).length
+E Các số đó là $10; 20; 30; 40; 50; 60; 70; 80; 90$. Có $9$ kết quả thuận lợi.
+#VD t6 GQ
+Q Một hộp có $20$ quả bóng cùng kích thước gồm bóng xanh và bóng đỏ, số bóng xanh gấp $3$ lần số bóng đỏ. Lấy ngẫu nhiên một quả bóng. Có bao nhiêu kết quả thuận lợi cho biến cố "Lấy được quả bóng xanh"?
+A 15
+V 20/(3+1)*3
+E Gọi $x$ là số bóng đỏ thì số bóng xanh là $3x$. Ta có $x + 3x = 20$, $x = 5$. Số bóng xanh là $15$ nên có $15$ kết quả thuận lợi.
+#VD t4 MH,GQ tt
+Q Lớp 8A có $40$ học sinh, trong đó $22$ bạn thích bóng đá, $15$ bạn thích cầu lông và $8$ bạn thích cả hai môn. Gặp ngẫu nhiên một học sinh của lớp. Có bao nhiêu kết quả thuận lợi cho biến cố "Gặp được bạn không thích môn nào trong hai môn trên"?
+A 11
+V 40-(22+15-8)
+E Số bạn thích ít nhất một môn là $22 + 15 - 8 = 29$ (vì $8$ bạn thích cả hai môn đã được tính hai lần). Số bạn không thích môn nào là $40 - 29 = 11$. Vậy có $11$ kết quả thuận lợi.
+
+## kha ADCBACBD đếm kết quả thuận lợi theo nhiều điều kiện, đọc bảng số liệu, chọn số có hai chữ số, lập số từ các chữ số cho trước và bài toán ngược.
+#NB t1 MH tt
+Q Trong giờ kiểm tra miệng, cô giáo chuẩn bị $5$ phiếu câu hỏi lí thuyết và $7$ phiếu bài tập, các phiếu có nội dung khác nhau. Bạn Minh rút ngẫu nhiên một phiếu. Số kết quả có thể là
+* $12$
+- $2$
+- $5$
+- $7$
+V 5+7
+E Mỗi phiếu cho một kết quả có thể nên có $5 + 7 = 12$ kết quả. Phương án @2 chỉ đếm số loại phiếu.
+#TH t3 GT
+Q Một hộp có $9$ quả bóng được đánh số và tô màu như hình vẽ (hàng trên màu xanh, hàng giữa màu đỏ, hàng dưới màu vàng). Lấy ngẫu nhiên một quả bóng. Số kết quả thuận lợi cho biến cố "Lấy được quả bóng ghi số lẻ và không phải màu xanh" là
+F {bong:[['xanh','1','2','3','4'],['do','5','6','7'],['vang','8','9']]}
+* $3$
+- $5$
+- $4$
+- $2$
+V [5,6,7,8,9].filter(x=>x%2===1).length
+E Các quả bóng không phải màu xanh ghi số $5; 6; 7; 8; 9$, trong đó số lẻ là $5; 7; 9$. Có $3$ kết quả thuận lợi. Phương án @2 đếm mọi quả bóng ghi số lẻ.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Số kết quả thuận lợi cho biến cố "Số được chọn chia hết cho $9$" là
+* $10$
+- $11$
+- $9$
+- $12$
+V [...Array(100).keys()].filter(x=>x>=10&&x%9===0).length
+E Các số đó là $18; 27; 36; 45; 54; 63; 72; 81; 90; 99$. Có $10$ kết quả thuận lợi. Phương án @2 đếm cả số $9$ (chỉ có một chữ số).
+#TH t2 GT,TD
+Q Đĩa tròn trong hình vẽ được chia thành $10$ hình quạt như nhau. Quay đĩa một lần và quan sát số mà mũi tên chỉ vào. Biến cố nào sau đây có đúng $4$ kết quả thuận lợi?
+F {dia:['1','2','3','4','5','6','7','8','9','10']}
+* Số được chỉ là số nguyên tố
+- Số được chỉ chia hết cho $3$
+- Số được chỉ là số chẵn
+- Số được chỉ lớn hơn $7$
+V [x=>[2,3,5,7].includes(x),x=>x%3===0,x=>x%2===0,x=>x>7].map(f=>[1,2,3,4,5,6,7,8,9,10].filter(f).length===4)
+E Số nguyên tố: $2; 3; 5; 7$ (có $4$ kết quả). Chia hết cho $3$: $3; 6; 9$. Số chẵn: $2; 4; 6; 8; 10$. Lớn hơn $7$: $8; 9; 10$.
+#TH t2 TD
+Q Gieo một con xúc xắc một lần. Các kết quả thuận lợi cho biến cố "Số chấm xuất hiện là ước của $6$" là
+* $1; 2; 3; 6$ chấm
+- $2; 3$ chấm
+- $6$ chấm
+- $2; 3; 6$ chấm
+E Các ước của $6$ là $1; 2; 3; 6$ và đều là số chấm của xúc xắc. Phương án @2 chỉ lấy các ước nguyên tố; phương án @4 quên ước $1$.
+#VD t4 MH,GQ tt
+Q Lớp 8C có $38$ học sinh, trong đó có $20$ bạn nữ. Có $6$ bạn nữ và $5$ bạn nam bị cận thị. Gọi ngẫu nhiên một học sinh của lớp. Số kết quả thuận lợi cho biến cố "Gọi được một bạn nam không bị cận thị" là
+* $13$
+- $18$
+- $27$
+- $14$
+V 38-20-5
+E Số bạn nam là $38 - 20 = 18$. Số bạn nam không bị cận thị là $18 - 5 = 13$. Phương án @2 là số bạn nam; phương án @3 là số học sinh không bị cận thị của cả lớp; phương án @4 là số bạn nữ không bị cận thị.
+#VD t6 TD,GQ
+Q Một hộp có $n$ tấm thẻ ghi các số $1; 2; 3; …; n$. Rút ngẫu nhiên một tấm thẻ. Biết có đúng $6$ kết quả thuận lợi cho biến cố "Rút được thẻ ghi số chia hết cho $5$". Giá trị lớn nhất của $n$ là
+* $34$
+- $30$
+- $35$
+- $29$
+V Math.max(...[...Array(60).keys()].filter(n=>Math.floor(n/5)===6))
+E Có đúng $6$ số chia hết cho $5$ là $5; 10; 15; 20; 25; 30$ nên $n ≥ 30$ và $n < 35$. Giá trị lớn nhất của $n$ là $34$. Phương án @2 là giá trị nhỏ nhất của $n$.
+#VD t5 TD
+Q Lập ngẫu nhiên một số tự nhiên có hai chữ số khác nhau từ các chữ số $1; 2; 3; 4$. Số kết quả có thể là
+* $12$
+- $16$
+- $6$
+- $8$
+V [1,2,3,4].flatMap(a=>[1,2,3,4].filter(b=>b!==a)).length
+E Các số lập được là $12; 13; 14; 21; 23; 24; 31; 32; 34; 41; 42; 43$. Có $12$ kết quả có thể. Phương án @2 tính cả các số có hai chữ số giống nhau.
+#VD t4 GT,GQ tt
+Q Bảng trong hình vẽ cho biết số học sinh khối 8 tham gia ba câu lạc bộ, mỗi bạn chỉ tham gia một câu lạc bộ. Chọn ngẫu nhiên một bạn trong số các bạn đó để phỏng vấn. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Câu lạc bộ','Toán','Cờ vua','Bóng rổ'],['Nam','8','10','12'],['Nữ','14','6','5']]}
++ Có $55$ kết quả có thể. || $8 + 10 + 12 + 14 + 6 + 5 = 55$.
+- Có $30$ kết quả thuận lợi cho biến cố "Chọn được một bạn nữ". || Số bạn nữ là $14 + 6 + 5 = 25$.
+- Có $10$ kết quả thuận lợi cho biến cố "Chọn được một bạn của câu lạc bộ Cờ vua". || Câu lạc bộ Cờ vua có $10 + 6 = 16$ bạn.
++ Có $18$ kết quả thuận lợi cho biến cố "Chọn được một bạn nam không thuộc câu lạc bộ Bóng rổ". || $8 + 10 = 18$ bạn.
+V [8+10+12+14+6+5===55,14+6+5===30,10+6===10,8+10===18]
+#TH t3 TD
+Q Một hộp có các tấm thẻ cùng loại ghi các số $15; 16; 17; …; 30$, mỗi thẻ ghi một số. Rút ngẫu nhiên một tấm thẻ. Xét tính đúng sai của các khẳng định sau:
+- Có $15$ kết quả có thể. || Từ $15$ đến $30$ có $30 - 15 + 1 = 16$ số.
++ Có $2$ kết quả thuận lợi cho biến cố "Rút được thẻ ghi số chính phương". || Đó là $16$ và $25$.
++ Có $4$ kết quả thuận lợi cho biến cố "Rút được thẻ ghi số nguyên tố". || Đó là $17; 19; 23; 29$.
++ Có $3$ kết quả thuận lợi cho biến cố "Rút được thẻ ghi số chia hết cho cả $2$ và $3$". || Đó là $18; 24; 30$.
+V (()=>{const S=[...Array(31).keys()].filter(x=>x>=15);const p=x=>[2,3,5].every(d=>x%d);return [S.length===15,S.filter(x=>Number.isInteger(Math.sqrt(x))).length===2,S.filter(p).length===4,S.filter(x=>x%6===0).length===3]})()
+#TH t1 TD
+Q Một con xúc xắc đặc biệt có sáu mặt ghi các số $1; 1; 2; 3; 3; 3$. Gieo con xúc xắc đó một lần. Có bao nhiêu kết quả thuận lợi cho biến cố "Mặt xuất hiện ghi số lớn hơn $1$"?
+A 4
+V [1,1,2,3,3,3].filter(x=>x>1).length
+E Có một mặt ghi số $2$ và ba mặt ghi số $3$. Các mặt này là những kết quả khác nhau nên có $1 + 3 = 4$ kết quả thuận lợi.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $1$ đến $100$. Có bao nhiêu kết quả thuận lợi cho biến cố "Số được chọn chia hết cho $3$ nhưng không chia hết cho $5$"?
+A 27
+V [...Array(101).keys()].filter(x=>x>0&&x%3===0&&x%5).length
+E Các số chia hết cho $3$ là $3; 6; …; 99$: có $33$ số. Trong đó các số chia hết cho cả $5$ (tức là chia hết cho $15$) là $15; 30; 45; 60; 75; 90$: có $6$ số. Vậy có $33 - 6 = 27$ kết quả thuận lợi.
+#VD t6 GQ
+Q Một túi có $30$ viên bi cùng kích thước gồm bi xanh, bi đỏ và bi vàng. Lấy ngẫu nhiên một viên bi. Có $12$ kết quả thuận lợi cho biến cố "Lấy được viên bi xanh". Biết số bi đỏ nhiều hơn số bi vàng $4$ viên, hỏi có bao nhiêu kết quả thuận lợi cho biến cố "Lấy được viên bi đỏ"?
+A 11
+V (30-12+4)/2
+E Có $12$ viên bi xanh nên số bi đỏ và bi vàng là $30 - 12 = 18$ viên. Gọi $x$ là số bi đỏ thì số bi vàng là $x - 4$. Ta có $x + x - 4 = 18$, $2x = 22$, $x = 11$. Vậy có $11$ kết quả thuận lợi.
+#VD t4 MH,GQ tt
+Q Căng tin bán $4$ món chính (cơm gà, cơm sườn, phở, bún) và $3$ loại đồ uống (trà, sữa đậu nành, nước cam). Bạn Nga chọn ngẫu nhiên một suất gồm một món chính và một loại đồ uống. Có bao nhiêu kết quả thuận lợi cho biến cố "Suất ăn không có trà"?
+A 8
+V 4*(3-1)
+E Suất ăn không có trà thì đồ uống là sữa đậu nành hoặc nước cam. Với mỗi loại đồ uống đó, Nga có thể ghép với một trong $4$ món chính. Vậy có $4 + 4 = 8$ kết quả thuận lợi.
+
+## gioi CADBDBAC đếm kết quả với nhiều điều kiện chia hết, hai màu bi, lập số từ các chữ số, tìm số lượng từ số kết quả thuận lợi và bài toán hai sở thích.
+#TH t1 TD
+Q Gieo đồng thời một con xúc xắc và tung một đồng xu, quan sát số chấm của xúc xắc và mặt của đồng xu. Số kết quả có thể là
+* $12$
+- $8$
+- $6$
+- $2$
+V 6*2
+E Mỗi số chấm ($6$ khả năng) có thể đi cùng mặt sấp hoặc mặt ngửa của đồng xu: $1$ chấm – sấp, $1$ chấm – ngửa, …, $6$ chấm – ngửa. Có $6 + 6 = 12$ kết quả. Phương án @2 lấy $6 + 2$.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Số kết quả thuận lợi cho biến cố "Tổng hai chữ số của số được chọn bằng $8$" là
+* $8$
+- $7$
+- $9$
+- $10$
+V [...Array(100).keys()].filter(x=>x>=10&&Math.floor(x/10)+x%10===8).length
+E Các số đó là $17; 26; 35; 44; 53; 62; 71; 80$. Có $8$ kết quả thuận lợi. Phương án @2 quên số $80$; phương án @3 tính cả $08$.
+#VD t3 TD
+Q Một hộp có $50$ tấm thẻ ghi các số từ $1$ đến $50$. Rút ngẫu nhiên một tấm thẻ. Số kết quả thuận lợi cho biến cố "Rút được thẻ ghi số chia hết cho $4$ nhưng không chia hết cho $6$" là
+* $8$
+- $12$
+- $10$
+- $4$
+V [...Array(51).keys()].filter(x=>x>0&&x%4===0&&x%6).length
+E Các số chia hết cho $4$ từ $1$ đến $50$ là $4; 8; …; 48$: có $12$ số. Trong đó $12; 24; 36; 48$ chia hết cho $6$: có $4$ số. Vậy có $12 - 4 = 8$ kết quả thuận lợi.
+#VD t6 TD,GQ
+Q Một hộp có $36$ viên bi cùng kích thước gồm bi đỏ, bi xanh và bi vàng. Lấy ngẫu nhiên một viên bi. Biến cố "Viên bi lấy được không có màu đỏ" có $24$ kết quả thuận lợi, biến cố "Viên bi lấy được không có màu xanh" có $26$ kết quả thuận lợi. Số viên bi vàng là
+* $14$
+- $12$
+- $10$
+- $22$
+V 36-(36-24)-(36-26)
+E Số bi đỏ là $36 - 24 = 12$; số bi xanh là $36 - 26 = 10$. Số bi vàng là $36 - 12 - 10 = 14$. Phương án @2 là số bi đỏ; phương án @3 là số bi xanh.
+#VD t4 MH,GQ tt
+Q Khảo sát $45$ học sinh: $28$ bạn thích đọc truyện tranh, $25$ bạn thích đọc sách khoa học, $5$ bạn không thích cả hai loại. Gặp ngẫu nhiên một bạn trong số đó. Số kết quả thuận lợi cho biến cố "Gặp được bạn thích truyện tranh nhưng không thích sách khoa học" là
+* $15$
+- $13$
+- $28$
+- $12$
+V 45-5-25
+E Số bạn thích ít nhất một loại là $45 - 5 = 40$. Số bạn chỉ thích truyện tranh là $40 - 25 = 15$. Phương án @2 là số bạn thích cả hai loại: $28 + 25 - 40 = 13$; phương án @4 là số bạn chỉ thích sách khoa học.
+#VD t2 GT,TD
+Q Quay một lần đĩa tròn được chia thành $12$ hình quạt như nhau trong hình vẽ. Số kết quả thuận lợi cho biến cố "Mũi tên chỉ vào số là ước của $12$ nhưng không phải số nguyên tố" là
+F {dia:['1','2','3','4','5','6','7','8','9','10','11','12']}
+* $4$
+- $6$
+- $3$
+- $5$
+V [1,2,3,4,6,12].filter(x=>![2,3].includes(x)).length
+E Các ước của $12$ là $1; 2; 3; 4; 6; 12$. Bỏ hai số nguyên tố $2; 3$ còn $1; 4; 6; 12$. Có $4$ kết quả thuận lợi. Phương án @3 quên số $1$.
+#VD t5 TD,GQ
+Q Lập ngẫu nhiên một số tự nhiên có hai chữ số khác nhau từ các chữ số $0; 2; 5; 7$. Số kết quả thuận lợi cho biến cố "Số lập được chia hết cho $5$" là
+* $5$
+- $6$
+- $3$
+- $9$
+V [2,5,7].flatMap(a=>[0,2,5,7].filter(b=>b!==a).map(b=>10*a+b)).filter(n=>n%5===0).length
+E Số chia hết cho $5$ có chữ số tận cùng là $0$ hoặc $5$. Tận cùng $0$: $20; 50; 70$. Tận cùng $5$: $25; 75$. Có $5$ kết quả thuận lợi. Phương án @2 tính cả $05$; phương án @4 là số kết quả có thể.
+#VDC t6 TD,GQ
+Q Một hộp có $n$ tấm thẻ ghi các số $1; 2; 3; …; n$. Rút ngẫu nhiên một tấm thẻ. Biết biến cố "Rút được thẻ ghi số chia hết cho $3$" có đúng $7$ kết quả thuận lợi và biến cố "Rút được thẻ ghi số chia hết cho $4$" có đúng $5$ kết quả thuận lợi. Có bao nhiêu giá trị của $n$ thoả mãn?
+* $3$
+- $4$
+- $2$
+- $1$
+V [...Array(60).keys()].filter(n=>Math.floor(n/3)===7&&Math.floor(n/4)===5).length
+E Có đúng $7$ số chia hết cho $3$ nên $21 ≤ n < 24$. Có đúng $5$ số chia hết cho $4$ nên $20 ≤ n < 24$. Do đó $n$ nhận các giá trị $21; 22; 23$. Có $3$ giá trị. Phương án @2 chỉ dùng điều kiện chia hết cho $4$.
+#VD t4 MH,GQ tt
+Q Một siêu thị phát $200$ phiếu bốc thăm, mỗi phiếu ghi một mã gồm ba chữ số từ $001$ đến $200$. Khách hàng bốc ngẫu nhiên một phiếu. Xét tính đúng sai của các khẳng định sau:
++ Có $200$ kết quả có thể. || Mỗi phiếu cho một kết quả.
++ Có $20$ kết quả thuận lợi cho biến cố "Mã có chữ số tận cùng là $5$". || Cứ $10$ mã liên tiếp thì có một mã tận cùng là $5$; $200 : 10 = 20$.
+- Có $3$ kết quả thuận lợi cho biến cố "Hai chữ số cuối của mã là $88$". || Chỉ có $088$ và $188$: $2$ kết quả.
++ Có đúng một kết quả thuận lợi cho biến cố "Mã gồm ba chữ số giống nhau". || Chỉ có $111$ (mã $000$ không có, $222 > 200$).
+V (()=>{const S=[...Array(201).keys()].slice(1).map(x=>String(x).padStart(3,'0'));return [S.length===200,S.filter(s=>s[2]==='5').length===20,S.filter(s=>s.slice(1)==='88').length===3,S.filter(s=>s[0]===s[1]&&s[1]===s[2]).length===1]})()
+#VD t3 TD,GT
+Q Một túi có $5$ viên bi cùng kích thước như hình vẽ: hai viên bi xanh X1, X2 và ba viên bi đỏ Đ1, Đ2, Đ3. Lấy ngẫu nhiên cùng lúc hai viên bi. Xét tính đúng sai của các khẳng định sau:
+F {bong:[['xanh','X1','X2'],['do','Đ1','Đ2','Đ3']]}
+- Có $5$ kết quả có thể. || Liệt kê: X1X2, X1Đ1, X1Đ2, X1Đ3, X2Đ1, X2Đ2, X2Đ3, Đ1Đ2, Đ1Đ3, Đ2Đ3. Có $10$ kết quả.
++ Có $1$ kết quả thuận lợi cho biến cố "Lấy được hai viên bi xanh". || Chỉ có kết quả X1X2.
+- Có $5$ kết quả thuận lợi cho biến cố "Lấy được hai viên bi khác màu". || Có $6$ kết quả: X1Đ1, X1Đ2, X1Đ3, X2Đ1, X2Đ2, X2Đ3.
++ Có $4$ kết quả thuận lợi cho biến cố "Lấy được hai viên bi cùng màu". || Đó là X1X2, Đ1Đ2, Đ1Đ3, Đ2Đ3.
+V (()=>{const B=['x1','x2','d1','d2','d3'],P=[];B.forEach((a,i)=>B.slice(i+1).forEach(b=>P.push([a,b])));return [P.length===5,P.filter(([a,b])=>a[0]==='x'&&b[0]==='x').length===1,P.filter(([a,b])=>a[0]!==b[0]).length===5,P.filter(([a,b])=>a[0]===b[0]).length===4]})()
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số tự nhiên có ba chữ số. Có bao nhiêu kết quả thuận lợi cho biến cố "Số được chọn có chữ số hàng trăm bằng chữ số hàng đơn vị"?
+A 90
+V [...Array(1000).keys()].filter(x=>x>=100&&Math.floor(x/100)===x%10).length
+E Số cần đếm có dạng $\overline{aba}$ với $a$ là một trong $9$ chữ số từ $1$ đến $9$, $b$ là một trong $10$ chữ số từ $0$ đến $9$. Với mỗi chữ số $a$ có $10$ số, nên có $9 · 10 = 90$ kết quả thuận lợi.
+#VD t3 TD,GQ
+Q Có $40$ tấm thẻ ghi các số từ $1$ đến $40$. Bạn An rút trước một tấm thẻ ghi số $17$ và giữ lại. Sau đó Bình rút ngẫu nhiên một tấm thẻ trong số các thẻ còn lại. Có bao nhiêu kết quả thuận lợi cho biến cố "Bình rút được thẻ ghi số lẻ lớn hơn số của An"?
+A 11
+V [...Array(41).keys()].filter(x=>x>17&&x%2===1).length
+E Các số lẻ lớn hơn $17$ và không vượt quá $40$ là $19; 21; …; 39$. Có $(39 - 19) : 2 + 1 = 11$ số. Vậy có $11$ kết quả thuận lợi.
+#VD t6 GQ
+Q Trong một hộp, số bi xanh gấp $3$ lần số bi đỏ và chỉ có hai loại bi đó. Nếu thêm vào hộp $6$ viên bi đỏ thì khi lấy ngẫu nhiên một viên bi, số kết quả thuận lợi cho biến cố "Lấy được bi đỏ" bằng số kết quả thuận lợi cho biến cố "Lấy được bi xanh". Hỏi lúc đầu, khi lấy ngẫu nhiên một viên bi thì có bao nhiêu kết quả có thể?
+A 12
+V 6/(3-1)*(1+3)
+E Gọi $x$ là số bi đỏ lúc đầu, số bi xanh là $3x$. Sau khi thêm: $x + 6 = 3x$, $2x = 6$, $x = 3$. Lúc đầu có $3 + 9 = 12$ viên bi nên có $12$ kết quả có thể.
+#VD t4 MH,GQ tt
+Q Ban tổ chức chọn ngẫu nhiên một ngày trong năm 2027 để tổ chức ngày hội Toán học. Có bao nhiêu kết quả thuận lợi cho biến cố "Ngày được chọn là ngày chẵn (ngày $2$, $4$, $6$,…) của một tháng có $31$ ngày"?
+A 105
+V [31,28,31,30,31,30,31,31,30,31,30,31].filter(d=>d===31).length*15
+E Các tháng có $31$ ngày là tháng $1; 3; 5; 7; 8; 10; 12$: có $7$ tháng. Mỗi tháng đó có các ngày chẵn $2; 4; …; 30$: $15$ ngày. Vậy có $7 · 15 = 105$ kết quả thuận lợi.

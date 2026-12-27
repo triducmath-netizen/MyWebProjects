@@ -1,0 +1,327 @@
+{
+  "grade": 6,
+  "chapter": "Chương VII. Số thập phân",
+  "topic": "Bài 30. Làm tròn và ước lượng",
+  "exams": [
+    {
+      "slug": "toan6-bai30-lam-tron-va-uoc-luong-gioi-01",
+      "title": "Bài 30. Làm tròn và ước lượng — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm và đếm số từ kết quả làm tròn, làm tròn nhiều lần, so sánh kết quả ước lượng với kết quả thật.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số thập phân âm",
+          "kien_thuc": "Quy tắc làm tròn số thập phân âm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn số $-1\\,299{,}96$ đến hàng phần mười ta được",
+          "options": [
+            "$-1\\,299{,}9$",
+            "$-1\\,299{,}0$",
+            "$-1\\,300{,}0$",
+            "$1\\,300{,}0$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(-1299.96,1)})()",
+          "explanation": "Làm tròn số đối $1\\,299{,}96$: chữ số hàng phần trăm là $6 > 5$ nên tăng thêm $1$ đơn vị ở hàng phần mười, $1\\,299{,}9 + 0{,}1 = 1\\,300{,}0$. Đặt dấu trừ ta được $-1\\,300{,}0$. Phương án A chỉ bỏ chữ số cuối. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số nguyên lớn nhất khi làm tròn đến hàng trăm thì được $-300$ là",
+          "options": [
+            "$-249$",
+            "$-250$",
+            "$-251$",
+            "$-349$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "Math.max(...[...Array(1000).keys()].map(i=>-i).filter(n=>-Math.round(-n/100)*100===-300))",
+          "explanation": "Số đối của số cần tìm làm tròn đến hàng trăm được $300$, tức là thuộc các số từ $250$ đến $349$. Số nguyên âm lớn nhất ứng với số đối nhỏ nhất là $250$, vậy số cần tìm là $-250$. Phương án D là số nhỏ nhất. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Làm tròn số thập phân dương",
+          "kien_thuc": "Quy tắc làm tròn số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bạn Nam làm tròn số $4{,}446$ đến hàng phần trăm, rồi lấy kết quả đó làm tròn tiếp đến hàng phần mười. Kết quả của Nam lớn hơn kết quả làm tròn trực tiếp số $4{,}446$ đến hàng phần mười bao nhiêu?",
+          "options": [
+            "$0{,}1$",
+            "$0$",
+            "$0{,}01$",
+            "$0{,}05$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(R(R(4.446,2),1)-R(4.446,1),4)})()",
+          "explanation": "Nam: $4{,}446 \\approx 4{,}45$ rồi $4{,}45 \\approx 4{,}5$. Làm tròn trực tiếp: chữ số hàng phần trăm là $4 < 5$ nên $4{,}446 \\approx 4{,}4$. Chênh lệch là $4{,}5 - 4{,}4 = 0{,}1$. Vì vậy phải làm tròn trực tiếp từ số ban đầu. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Ước lượng kết quả phép tính",
+          "kien_thuc": "Ước lượng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $2{,}9 < a < 3{,}1$. Giá trị nào sau đây có thể là giá trị của tích $4{,}2 \\cdot a$?",
+          "options": [
+            "$11{,}9$",
+            "$13{,}4$",
+            "$10{,}8$",
+            "$12{,}6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "[12.6,11.9,13.4,10.8][([12.6,11.9,13.4,10.8].map(t=>t>4.2*2.9&&t<4.2*3.1)).indexOf(true)]",
+          "explanation": "Vì $2{,}9 < a < 3{,}1$ nên tích nằm giữa $4{,}2 \\cdot 2{,}9 = 12{,}18$ và $4{,}2 \\cdot 3{,}1 = 13{,}02$. Trong bốn số chỉ có $12{,}6$ thoả mãn (khi $a = 3$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên làm tròn đến hàng trăm được $500$ và làm tròn đến hàng chục được $450$?",
+          "options": [
+            "$10$",
+            "$5$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[...Array(1000).keys()].filter(n=>Math.round(n/100)*100===500&&Math.round(n/10)*10===450).length",
+          "explanation": "Số làm tròn đến hàng chục được $450$ là các số từ $445$ đến $454$. Số làm tròn đến hàng trăm được $500$ là các số từ $450$ đến $549$. Các số thoả mãn cả hai điều kiện là $450; 451; 452; 453; 454$, có $5$ số. Phương án A chỉ xét điều kiện hàng chục. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một xe tải khi không chở hàng nặng $7{,}2$ tấn. Xe phải đi qua cây cầu chỉ cho phép xe có tổng khối lượng không quá $12$ tấn. Mỗi thùng hàng nặng $0{,}38$ tấn. Xe chở được nhiều nhất",
+          "options": [
+            "$12$ thùng",
+            "$13$ thùng",
+            "$18$ thùng",
+            "$31$ thùng"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Khối lượng hàng nhiều nhất là $12 - 7{,}2 = 4{,}8$ (tấn). $4{,}8 : 0{,}38 \\approx 12{,}6$ nhưng $13$ thùng nặng $4{,}94$ tấn, vượt quá $4{,}8$ tấn, nên chỉ chở được nhiều nhất $12$ thùng (nặng $4{,}56$ tấn). Phương án B dùng quy tắc làm tròn thông thường. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số thập phân dương",
+          "kien_thuc": "Quy tắc làm tròn số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số nào sau đây khi làm tròn đến hàng phần mười thì được kết quả lớn hơn chính số đó?",
+          "options": [
+            "$2{,}74$",
+            "$2{,}71$",
+            "$2{,}75$",
+            "$2{,}7$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[2.75,2.74,2.71,2.7][((()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return [2.75,2.74,2.71,2.7].map(x=>R(x,1)>x+1e-9)})()).indexOf(true)]",
+          "explanation": "$2{,}75 \\approx 2{,}8 > 2{,}75$. Hai số $2{,}74$ và $2{,}71$ được làm tròn xuống thành $2{,}7$; số $2{,}7$ giữ nguyên. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Làm tròn số đo đọc từ hình",
+          "kien_thuc": "Đọc số đo và làm tròn kết quả đo",
+          "nang_luc": [
+            "GT",
+            "CC"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Quan sát hình vẽ. Gọi $m$ là kết quả làm tròn độ dài đoạn thẳng $AC$ đến hàng đơn vị; $n$ là tổng của hai kết quả làm tròn độ dài $AB$ và $BC$ đến hàng đơn vị (đơn vị xentimét). Khẳng định nào sau đây đúng?",
+          "image": "hinh/bai-30/gioi-cau-08.svg",
+          "options": [
+            "$m = 9$ và $n = 9$",
+            "$m = 8$ và $n = 8$",
+            "$m = 10$ và $n = 9$",
+            "$m = 9$ và $n = 8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$AC = 9{,}8 - 1 = 8{,}8$ (cm) nên $m = 9$. $AB = 5{,}4 - 1 = 4{,}4$ (cm) và $BC = 9{,}8 - 5{,}4 = 4{,}4$ (cm), mỗi độ dài làm tròn được $4$ nên $n = 4 + 4 = 8$. Tổng các kết quả làm tròn có thể khác kết quả làm tròn của tổng. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $x$ là số thập phân có hai chữ số ở phần thập phân, làm tròn $x$ đến hàng phần mười thì được $2{,}6$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số $x$ nhỏ nhất là $2{,}55$.",
+            "Số $x$ lớn nhất là $2{,}64$.",
+            "Có $10$ số $x$ như vậy.",
+            "Tổng của số $x$ nhỏ nhất và số $x$ lớn nhất bằng $5{,}2$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (()=>{const L=[...Array(500).keys()].map(i=>i/100).filter(x=>ok(R(x,1),2.6));return [Math.min(...L)===2.55,Math.max(...L)===2.64,L.length===10,ok(Math.min(...L)+Math.max(...L),5.2)]})()})()})()",
+          "explanation": "a) Đúng. $2{,}55 \\approx 2{,}6$ còn $2{,}54 \\approx 2{,}5$.\nb) Đúng. $2{,}64 \\approx 2{,}6$ còn $2{,}65 \\approx 2{,}7$.\nc) Đúng. Từ $2{,}55$ đến $2{,}64$ có $264 - 255 + 1 = 10$ số.\nd) Sai. $2{,}55 + 2{,}64 = 5{,}19$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bác Hùng cần sơn $47{,}6$ m$^2$ tường. Mỗi hộp sơn sơn được $8{,}5$ m$^2$ và có giá $189$ nghìn đồng, cửa hàng chỉ bán nguyên hộp. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Mua $5$ hộp sơn là đủ.",
+            "Bác Hùng cần mua ít nhất $6$ hộp sơn.",
+            "Làm tròn giá một hộp đến hàng chục, số tiền mua $6$ hộp ước lượng được là $1\\,140$ nghìn đồng.",
+            "Số tiền thật để mua $6$ hộp ít hơn $1\\,140$ nghìn đồng là $6$ nghìn đồng."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "[5*8.5>=47.6,Math.ceil(47.6/8.5)===6,Math.round(189/10)*10*6===1140,1140-189*6===6]",
+          "explanation": "a) Sai. $5$ hộp sơn được $5 \\cdot 8{,}5 = 42{,}5$ (m$^2$), ít hơn $47{,}6$ m$^2$.\nb) Đúng. $6$ hộp sơn được $6 \\cdot 8{,}5 = 51$ (m$^2$), lớn hơn $47{,}6$ m$^2$, còn $5$ hộp thì chưa đủ.\nc) Đúng. $189 \\approx 190$ và $190 \\cdot 6 = 1\\,140$ (nghìn đồng).\nd) Đúng. Mỗi hộp được làm tròn lên thêm $1$ nghìn đồng nên $6$ hộp chênh lệch $6$ nghìn đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên nhỏ nhất mà khi làm tròn đến hàng nghìn thì được $8\\,000$.",
+          "answer": [
+            "7500"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(9000).keys()].find(n=>Math.round(n/1000)*1000===8000)",
+          "explanation": "Số cần tìm nhỏ hơn $8\\,000$ và được làm tròn lên nên chữ số hàng nghìn là $7$, chữ số hàng trăm ít nhất là $5$. Số nhỏ nhất là $7\\,500$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Ước lượng kết quả phép tính",
+          "kien_thuc": "Ước lượng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn mỗi số đến hàng đơn vị rồi ước lượng giá trị của biểu thức $(-3{,}6) \\cdot 9{,}7 + 7{,}4 \\cdot 2{,}8$. Kết quả ước lượng là bao nhiêu?",
+          "answer": [
+            "-19"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(-3.6,0)*R(9.7,0)+R(7.4,0)*R(2.8,0)})()",
+          "explanation": "$-3{,}6 \\approx -4$; $9{,}7 \\approx 10$; $7{,}4 \\approx 7$; $2{,}8 \\approx 3$. Kết quả ước lượng là $(-4) \\cdot 10 + 7 \\cdot 3 = -40 + 21 = -19$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mỗi bước chân của Lan dài $0{,}6$ m. Lan phải bước ít nhất bao nhiêu bước để đi hết quãng đường dài $100$ m?",
+          "answer": [
+            "167"
+          ],
+          "points": 0.5,
+          "verify": "Math.ceil(1000/6)",
+          "explanation": "$100 : 0{,}6 = 166{,}66\\ldots$ Sau $166$ bước, Lan mới đi được $166 \\cdot 0{,}6 = 99{,}6$ (m), chưa hết quãng đường. Vì vậy Lan phải bước ít nhất $167$ bước."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số học sinh khối 6 của một trường khi làm tròn đến hàng chục thì được $290$. Biết rằng khi xếp thành $8$ hàng hoặc $9$ hàng đều nhau thì vừa đủ. Tìm số học sinh khối 6 của trường đó.",
+          "answer": [
+            "288"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const L=[...Array(1000).keys()].filter(n=>Math.round(n/10)*10===290&&n%8===0&&n%9===0);return L.length===1?L[0]:NaN})()",
+          "explanation": "Số học sinh là số từ $285$ đến $294$ và là bội chung của $8$ và $9$, tức là bội của $72$: $72; 144; 216; 288; 360; \\ldots$ Chỉ có $288$ thoả mãn."
+        }
+      ]
+    }
+  ]
+}

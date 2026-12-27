@@ -1,0 +1,329 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Ôn tập Chương VIII. Đại số tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-on-tap-chuong-8-gioi-01",
+      "title": "Ôn tập Chương VIII. Đại số tổ hợp — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): lập số và sắp xếp có điều kiện, chọn nhóm có ràng buộc, đếm hình, hệ số và tổng hệ số của khai triển, chia đồ vật.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $0; 1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên lẻ có bốn chữ số khác nhau?",
+          "options": [
+            "$180$",
+            "$144$",
+            "$156$",
+            "$300$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return so(1000,9999,(d,n)=>kd(d)&&n%2===1&&d.every(x=>x<=5))})()",
+          "explanation": "Hàng đơn vị là $1$, $3$ hoặc $5$: $3$ cách. Hàng nghìn khác $0$ và khác chữ số hàng đơn vị: $4$ cách. Hai hàng còn lại có $A_4^2 = 12$ cách. Vậy có $3 \\cdot  4 \\cdot  12 = 144$ số. Phương án A lấy $3 \\cdot  A_5^3$ vì quên điều kiện chữ số hàng nghìn khác $0$; phương án C là số các số chẵn. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một nhóm có $10$ bạn, trong đó có An và Bình. Số cách chọn $3$ bạn sao cho An và Bình không cùng được chọn là",
+          "options": [
+            "$120$",
+            "$56$",
+            "$112$",
+            "$64$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(10,3,s=>!(s.includes(1)&&s.includes(2)))})()",
+          "explanation": "Chọn $3$ bạn bất kì có $C_{10}^3 = 120$ cách. Nếu cả An và Bình được chọn thì chọn thêm $1$ bạn, có $8$ cách. Vậy có $120 - 8 = 112$ cách. Phương án B là số cách chọn không có cả An lẫn Bình, bỏ sót trường hợp có đúng một trong hai bạn. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp",
+          "kien_thuc": "Hoán vị",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có sáu chữ số, trong đó mỗi chữ số $1$, $2$, $3$ có mặt đúng hai lần?",
+          "options": [
+            "$90$",
+            "$720$",
+            "$120$",
+            "$15$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo(Array(6).fill([1,2,3]),s=>s.filter(x=>x===1).length===2&&s.filter(x=>x===2).length===2)})()",
+          "explanation": "Chọn $2$ trong $6$ vị trí cho chữ số $1$: $C_6^2 = 15$ cách. Chọn $2$ trong $4$ vị trí còn lại cho chữ số $2$: $C_4^2 = 6$ cách. Hai vị trí cuối đặt chữ số $3$. Vậy có $15 \\cdot  6 = 90$ số. Phương án B là $6!$, đếm lặp vì hai chữ số giống nhau đổi chỗ không tạo số mới. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hệ số của $x$ trong khai triển của $\\left(x^2 - \\dfrac{1}{x}\\right)^5$ ($x \\ne  0$) là",
+          "options": [
+            "$10$",
+            "$-5$",
+            "$5$",
+            "$-10$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [0,1,2,3,4,5].filter(k=>2*(5-k)-k===1).map(k=>C(5,k)*(-1)**k)[0]})()",
+          "explanation": "Các số hạng của khai triển có dạng $C_5^k (x^2)^{5 - k} \\cdot  \\left(-\\dfrac{1}{x}\\right)^k$, số mũ của $x$ là $10 - 3k$. Số hạng chứa $x$ ứng với $10 - 3k = 1$, tức là $k = 3$: $10 \\cdot  x^4 \\cdot  \\left(-\\dfrac{1}{x^3}\\right) = -10x$. Phương án A sai dấu. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $(2x - 1)^5 = a_5x^5 + a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Giá trị của $a_5 + a_3 + a_1$ là",
+          "options": [
+            "$-121$",
+            "$1$",
+            "$244$",
+            "$122$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>k[1]+k[3]+k[5])(kt(2,-1,5))})()",
+          "explanation": "Thay $x = 1$: tổng tất cả các hệ số là $1^5 = 1$. Thay $x = -1$: $-a_5 + a_4 - a_3 + a_2 - a_1 + a_0 = (-3)^5 = -243$. Trừ hai đẳng thức: $2(a_5 + a_3 + a_1) = 244$ nên $a_5 + a_3 + a_1 = 122$. Phương án A là $a_4 + a_2 + a_0$; phương án C quên chia cho $2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một bệnh viện có $6$ bác sĩ và $5$ y tá tình nguyện đi khám bệnh cho đồng bào vùng cao. Cần lập đoàn gồm $4$ người, trong đó có ít nhất $2$ bác sĩ. Số cách lập đoàn là",
+          "options": [
+            "$265$",
+            "$150$",
+            "$250$",
+            "$330$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(11,4,s=>s.filter(x=>x<=6).length>=2)})()",
+          "explanation": "Có $2$ bác sĩ, $2$ y tá: $C_6^2 \\cdot  C_5^2 = 15 \\cdot  10 = 150$ cách. Có $3$ bác sĩ, $1$ y tá: $C_6^3 \\cdot  5 = 20 \\cdot  5 = 100$ cách. Có $4$ bác sĩ: $C_6^4 = 15$ cách. Vậy có $150 + 100 + 15 = 265$ cách. Phương án C bỏ sót trường hợp cả đoàn đều là bác sĩ. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một hàng có $6$ ghế như hình bên. Có $4$ người vào ngồi, mỗi người một ghế, sao cho hai ghế còn trống ở cạnh nhau. Số cách ngồi là",
+          "image": "hinh/on-tap-chuong-8/gioi-cau-07.svg",
+          "options": [
+            "$360$",
+            "$120$",
+            "$24$",
+            "$48$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(6,4,s=>{const t=[1,2,3,4,5,6].filter(x=>!s.includes(x));return t[1]-t[0]===1})})()",
+          "explanation": "Hai ghế trống cạnh nhau có $5$ cách chọn: $(1; 2)$, $(2; 3)$, $(3; 4)$, $(4; 5)$, $(5; 6)$. Xếp $4$ người vào $4$ ghế còn lại có $4! = 24$ cách. Vậy có $5 \\cdot  24 = 120$ cách. Phương án A là $A_6^4$, chưa xét điều kiện hai ghế trống. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số $360 = 2^3 \\cdot  3^2 \\cdot  5$ có bao nhiêu ước nguyên dương chia hết cho $3$?",
+          "options": [
+            "$24$",
+            "$8$",
+            "$16$",
+            "$12$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(1,360,(d,n)=>360%n===0&&n%3===0)})()",
+          "explanation": "Mỗi ước có dạng $2^a \\cdot  3^b \\cdot  5^c$; ước chia hết cho $3$ khi $b \\in  \\{1; 2\\}$. Có $4$ cách chọn $a$, $2$ cách chọn $b$, $2$ cách chọn $c$ nên có $4 \\cdot  2 \\cdot  2 = 16$ ước. Phương án A là số tất cả các ước; phương án B là số ước không chia hết cho $3$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên hai đường thẳng song song lần lượt lấy $6$ điểm và $5$ điểm phân biệt như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-8/gioi-cau-09.svg",
+          "options": [
+            "Có $30$ đoạn thẳng nối một điểm trên đường thẳng này với một điểm trên đường thẳng kia.",
+            "Có $165$ tam giác có ba đỉnh là ba trong $11$ điểm đó.",
+            "Có $150$ tứ giác lồi có bốn đỉnh là bốn trong $11$ điểm đó.",
+            "Có $32$ đường thẳng phân biệt đi qua ít nhất hai trong $11$ điểm đó."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return [6*5===30,tc(11,3,s=>{const k=s.filter(x=>x<=6).length;return k===1||k===2})===165,tc(11,4,s=>s.filter(x=>x<=6).length===2)===150,6*5+2===32]})()",
+          "explanation": "a) Đúng. Theo quy tắc nhân có $6 \\cdot  5 = 30$ đoạn thẳng.\nb) Sai. $C_{11}^3 = 165$ tính cả các bộ ba điểm thẳng hàng. Số tam giác là $C_6^2 \\cdot  5 + 6 \\cdot  C_5^2 = 75 + 60 = 135$.\nc) Đúng. Tứ giác phải có $2$ đỉnh trên mỗi đường thẳng: $C_6^2 \\cdot  C_5^2 = 15 \\cdot  10 = 150$ tứ giác lồi.\nd) Đúng. Có $30$ đường thẳng nối hai điểm thuộc hai đường khác nhau (các đường này đôi một phân biệt) và $2$ đường thẳng song song đã cho: $30 + 2 = 32$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đại số tổ hợp",
+          "kien_thuc": "Phối hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Có $4$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang để chụp ảnh. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $5040$ cách xếp hàng tuỳ ý.",
+            "Có $144$ cách xếp để ba bạn nữ đứng cạnh nhau.",
+            "Có $1440$ cách xếp để hai bạn đứng ở hai đầu hàng đều là nam.",
+            "Có $288$ cách xếp để nam và nữ đứng xen kẽ nhau."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return [ch(7,7,()=>true)===5040,ch(7,7,s=>{const i=[5,6,7].map(x=>s.indexOf(x));return Math.max(...i)-Math.min(...i)===2})===144,ch(7,7,s=>s[0]<=4&&s[6]<=4)===1440,ch(7,7,s=>s.every((x,i)=>!i||(x<=4)!==(s[i-1]<=4)))===288]})()",
+          "explanation": "a) Đúng. Có $7! = 5040$ cách.\nb) Sai. Coi ba bạn nữ là một nhóm: có $5! \\cdot  3! = 720$ cách.\nc) Đúng. Chọn và xếp $2$ bạn nam vào hai đầu có $A_4^2 = 12$ cách, xếp $5$ bạn còn lại có $5! = 120$ cách: $12 \\cdot  120 = 1440$ cách.\nd) Sai. Vì có $4$ nam và $3$ nữ nên hàng phải bắt đầu và kết thúc bằng nam, chỉ có $4! \\cdot  3! = 144$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một huyện hiện có $600$ ha rừng trồng và đặt kế hoạch mỗi năm tăng diện tích rừng trồng thêm $r\\%$ so với năm trước. Dùng hai số hạng đầu tiên trong khai triển của $\\left(1 + \\dfrac{r}{100}\\right)^4$, huyện ước tính sau $4$ năm sẽ có khoảng $696$ ha rừng trồng. Tìm $r$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd((696/600-1)*100/4,6)})()",
+          "explanation": "Sau $4$ năm diện tích rừng trồng là $600\\left(1 + \\dfrac{r}{100}\\right)^4 ≈ 600\\left(1 + \\dfrac{4r}{100}\\right) = 600 + 24r$ (ha). Từ $600 + 24r = 696$ suy ra $r = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số mà tích các chữ số của nó là số chẵn?",
+          "answer": [
+            "775"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(100,999,d=>d[0]*d[1]*d[2]%2===0)})()",
+          "explanation": "Có $900$ số có ba chữ số. Tích các chữ số là số lẻ khi cả ba chữ số đều lẻ: có $5 \\cdot  5 \\cdot  5 = 125$ số. Vậy có $900 - 125 = 775$ số có tích các chữ số là số chẵn."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đội cứu trợ có $12$ người, trong đó có $6$ người biết lái xe, $5$ người biết sơ cứu và $2$ người biết cả hai việc đó. Cần cử $3$ người đi công tác sao cho trong nhóm có ít nhất một người biết lái xe và có ít nhất một người biết sơ cứu. Hỏi có bao nhiêu cách cử?",
+          "answer": [
+            "166"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(12,3,s=>s.some(x=>x<=6)&&s.some(x=>x>=5&&x<=9))})()",
+          "explanation": "Cử $3$ người bất kì có $C_{12}^3 = 220$ cách. Có $12 - 6 = 6$ người không biết lái xe nên có $C_6^3 = 20$ cách cử nhóm không có ai biết lái xe. Có $12 - 5 = 7$ người không biết sơ cứu nên có $C_7^3 = 35$ cách cử nhóm không có ai biết sơ cứu. Số người biết ít nhất một việc là $6 + 5 - 2 = 9$ nên có $3$ người không biết việc nào, do đó có $C_3^3 = 1$ cách cử nhóm không có ai biết lái xe và cũng không có ai biết sơ cứu; cách này đã được đếm trong cả hai trường hợp trên. Số cách cử không thoả mãn là $20 + 35 - 1 = 54$. Vậy có $220 - 54 = 166$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ ($n \\ge  3$), biết $A_n^3 = 8C_n^2$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return [...Array(50).keys()].find(n=>n>=3&&A(n,3)===8*C(n,2))})()",
+          "explanation": "$n(n - 1)(n - 2) = 8 \\cdot  \\dfrac{n(n - 1)}{2} = 4n(n - 1)$. Vì $n(n - 1) > 0$ nên $n - 2 = 4$, suy ra $n = 6$."
+        }
+      ]
+    }
+  ]
+}

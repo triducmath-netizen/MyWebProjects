@@ -1,0 +1,321 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Ôn tập Chương VIII. Đại số tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-on-tap-chuong-8-tb-01",
+      "title": "Ôn tập Chương VIII. Đại số tổ hợp — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp, nhị thức Newton và các bài toán thực tế đơn giản.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên giá có $6$ cuốn sách Toán khác nhau và $4$ cuốn sách Ngữ văn khác nhau. Số cách chọn một cuốn sách trên giá là",
+          "options": [
+            "$24$",
+            "$6$",
+            "$4$",
+            "$10$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "6+4",
+          "explanation": "Chọn một cuốn sách Toán ($6$ cách) hoặc một cuốn sách Ngữ văn ($4$ cách). Theo quy tắc cộng có $6 + 4 = 10$ cách. Phương án A là số cách chọn hai cuốn gồm mỗi môn một cuốn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số các chỉnh hợp chập $3$ của $8$ phần tử bằng",
+          "options": [
+            "$8 \\cdot  7 \\cdot  6$",
+            "$\\dfrac{8 \\cdot  7 \\cdot  6}{3 \\cdot  2 \\cdot  1}$",
+            "$8!$",
+            "$8^3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$A_8^3 = 8 \\cdot  7 \\cdot  6$ (tích của $3$ số tự nhiên liên tiếp giảm dần từ $8$). Phương án B là $C_8^3$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong khai triển nhị thức Newton của $(a + b)^4$, hệ số của $a^2b^2$ là",
+          "options": [
+            "$4$",
+            "$10$",
+            "$6$",
+            "$2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(1,1,4)[2]})()",
+          "explanation": "$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$ nên hệ số của $a^2b^2$ là $C_4^2 = 6$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách sắp xếp",
+          "kien_thuc": "Hoán vị",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Cô Hà cắm $4$ bông hoa khác nhau vào $4$ lọ hoa khác nhau, mỗi lọ một bông. Số cách cắm hoa là",
+          "options": [
+            "$16$",
+            "$24$",
+            "$256$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(4,4,()=>true)})()",
+          "explanation": "Mỗi cách cắm là một hoán vị của $4$ bông hoa. Vậy có $4! = 24$ cách. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một tập hợp có $9$ phần tử. Số tập con gồm $2$ phần tử của tập hợp đó là",
+          "options": [
+            "$72$",
+            "$18$",
+            "$36$",
+            "$81$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,2,()=>true)})()",
+          "explanation": "Số tập con gồm $2$ phần tử là $C_9^2 = \\dfrac{9 \\cdot  8}{2} = 36$. Phương án A là $A_9^2$, đã kể thứ tự hai phần tử. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số khác nhau được lập từ các chữ số $5; 6; 7; 8; 9$?",
+          "options": [
+            "$10$",
+            "$60$",
+            "$125$",
+            "$15$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return so(100,999,d=>kd(d)&&d.every(x=>x>=5))})()",
+          "explanation": "Mỗi số là một chỉnh hợp chập $3$ của $5$ chữ số nên có $A_5^3 = 5 \\cdot  4 \\cdot  3 = 60$ số. Phương án A là $C_5^3$; phương án C cho phép các chữ số lặp lại. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khai triển của $(x - 2)^4$ là",
+          "options": [
+            "$x^4 - 8x^3 + 24x^2 - 32x + 16$",
+            "$x^4 + 8x^3 + 24x^2 + 32x + 16$",
+            "$x^4 - 8x^3 + 24x^2 - 32x - 16$",
+            "$x^4 - 4x^3 + 6x^2 - 4x + 16$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$(x - 2)^4 = x^4 + 4x^3 \\cdot  (-2) + 6x^2 \\cdot  (-2)^2 + 4x \\cdot  (-2)^3 + (-2)^4 = x^4 - 8x^3 + 24x^2 - 32x + 16$. Phương án C sai dấu số hạng cuối vì $(-2)^4 = 16$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn Vy có $3$ chiếc áo màu trắng, xanh, vàng và $2$ chiếc quần màu đen, xám. Sơ đồ hình cây trong hình bên mô tả các cách chọn một bộ gồm một áo và một quần. Số cách chọn là",
+          "image": "hinh/on-tap-chuong-8/tb-cau-08.svg",
+          "options": [
+            "$5$",
+            "$9$",
+            "$8$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "3*2",
+          "explanation": "Chọn áo có $3$ cách, với mỗi chiếc áo có $2$ cách chọn quần. Theo quy tắc nhân có $3 \\cdot  2 = 6$ cách, đúng bằng số ngọn của sơ đồ hình cây. Phương án A lấy $3 + 2$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $8$ điểm phân biệt như hình bên, trong đó không có ba điểm nào thẳng hàng. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-8/tb-cau-09.svg",
+          "options": [
+            "Có $28$ đoạn thẳng có hai đầu mút là hai trong $8$ điểm đó.",
+            "Có $28$ vectơ khác $\\vec{0}$ có điểm đầu và điểm cuối là hai trong $8$ điểm đó.",
+            "Có $56$ tam giác có ba đỉnh là ba trong $8$ điểm đó.",
+            "Có $28$ tam giác có một đỉnh là điểm $A$ và hai đỉnh còn lại thuộc $8$ điểm đó."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r},ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return [tc(8,2,()=>true)===28,ch(8,2,()=>true)===28,tc(8,3,()=>true)===56,tc(8,3,s=>s.includes(1))===28]})()",
+          "explanation": "a) Đúng. Có $C_8^2 = 28$ đoạn thẳng.\nb) Sai. Vectơ phân biệt điểm đầu, điểm cuối nên có $A_8^2 = 56$ vectơ.\nc) Đúng. Không có ba điểm nào thẳng hàng nên có $C_8^3 = 56$ tam giác.\nd) Sai. Chọn $2$ đỉnh trong $7$ điểm còn lại: $C_7^2 = 21$ tam giác."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về đại số tổ hợp",
+          "kien_thuc": "Phối hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đội thiện nguyện của lớp 10C có $7$ bạn nam và $5$ bạn nữ. Cô chủ nhiệm chọn $3$ bạn đi trao quà. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $1320$ cách chọn $3$ bạn bất kì.",
+            "Có $10$ cách chọn $3$ bạn đều là nữ.",
+            "Có $70$ cách chọn $1$ bạn nam và $2$ bạn nữ.",
+            "Có $210$ cách chọn $3$ bạn trong đó có ít nhất một bạn nam."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return (g=>[g(()=>true)===1320,g(k=>k===3)===10,g(k=>k===2)===70,g(k=>k<3)===210])(f=>tc(12,3,s=>f(s.filter(x=>x>7).length)))})()",
+          "explanation": "a) Sai. Có $C_{12}^3 = 220$ cách; $1320 = A_{12}^3$ là đã kể thứ tự.\nb) Đúng. Có $C_5^3 = 10$ cách.\nc) Đúng. Có $7 \\cdot  C_5^2 = 7 \\cdot  10 = 70$ cách.\nd) Đúng. Loại các cách chọn toàn nữ: $220 - 10 = 210$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm hệ số của $x^3$ trong khai triển của $(2x + 1)^4$.",
+          "answer": [
+            "32"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(2,1,4)[3]})()",
+          "explanation": "Số hạng chứa $x^3$ là $4 \\cdot  (2x)^3 \\cdot  1 = 32x^3$. Vậy hệ số của $x^3$ là $32$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về đại số tổ hợp",
+          "kien_thuc": "Phối hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Vòng bảng của một giải bóng đá có $24$ đội chia thành $6$ bảng, mỗi bảng $4$ đội đá vòng tròn một lượt (hai đội cùng bảng gặp nhau đúng một trận). Hỏi vòng bảng có tất cả bao nhiêu trận đấu?",
+          "answer": [
+            "36"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return 6*tc(4,2,()=>true)})()",
+          "explanation": "Mỗi bảng có $C_4^2 = 6$ trận. Có $6$ bảng nên vòng bảng có $6 \\cdot  6 = 36$ trận."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $0; 1; 2; 3$ có thể lập được bao nhiêu số tự nhiên chẵn có ba chữ số khác nhau?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return so(100,999,(d,n)=>kd(d)&&n%2===0&&d.every(x=>x<=3))})()",
+          "explanation": "Hàng đơn vị là $0$: hai chữ số còn lại có $3 \\cdot  2 = 6$ cách. Hàng đơn vị là $2$: hàng trăm khác $0$ và khác $2$ nên có $2$ cách, hàng chục có $2$ cách, được $4$ số. Vậy có $6 + 4 = 10$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ ($n \\ge  2$), biết $A_n^2 - C_n^2 = 15$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return [...Array(50).keys()].find(n=>n>=2&&A(n,2)-C(n,2)===15)})()",
+          "explanation": "$A_n^2 - C_n^2 = n(n - 1) - \\dfrac{n(n - 1)}{2} = \\dfrac{n(n - 1)}{2} = 15$. Suy ra $n(n - 1) = 30 = 6 \\cdot  5$ nên $n = 6$."
+        }
+      ]
+    }
+  ]
+}

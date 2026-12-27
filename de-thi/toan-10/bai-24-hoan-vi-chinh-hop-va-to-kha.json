@@ -1,0 +1,324 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-bai24-hoan-vi-chinh-hop-va-to-hop-kha-01",
+      "title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): chỉnh hợp và tổ hợp trong bài toán lập số, chọn người, sắp xếp có điều kiện, tìm n từ hệ thức, đếm hình.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên có bốn chữ số khác nhau?",
+          "options": [
+            "$15$",
+            "$1296$",
+            "$24$",
+            "$360$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(6,4,()=>true)})()",
+          "explanation": "Mỗi số là một chỉnh hợp chập $4$ của $6$ chữ số. Vậy có $A_6^4 = 6 \\cdot  5 \\cdot  4 \\cdot  3 = 360$ số. Phương án A là $C_6^4$, chưa kể thứ tự các chữ số; phương án B là $6^4$, cho phép các chữ số lặp lại. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tập hợp $X$ có $9$ phần tử, trong đó có phần tử $a$. Số tập con gồm $3$ phần tử của $X$ và chứa phần tử $a$ là",
+          "options": [
+            "$28$",
+            "$84$",
+            "$56$",
+            "$36$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,3,s=>s.includes(1))})()",
+          "explanation": "Tập con đã có phần tử $a$, cần chọn thêm $2$ phần tử từ $8$ phần tử còn lại. Vậy có $C_8^2 = 28$ tập con. Phương án B là $C_9^3$, đếm cả các tập con không chứa $a$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $C_n^2 = 45$ với $n$ là số tự nhiên, $n \\ge  2$. Giá trị của $n$ là",
+          "options": [
+            "$9$",
+            "$11$",
+            "$10$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [...Array(50).keys()].find(n=>n>=2&&C(n,2)===45)})()",
+          "explanation": "$C_n^2 = \\dfrac{n(n - 1)}{2} = 45$ nên $n(n - 1) = 90 = 10 \\cdot  9$. Suy ra $n = 10$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có $3$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang sao cho nam và nữ đứng xen kẽ nhau. Số cách xếp là",
+          "options": [
+            "$36$",
+            "$72$",
+            "$720$",
+            "$12$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(6,6,s=>s.every((x,i)=>!i||(x<=3)!==(s[i-1]<=3)))})()",
+          "explanation": "Có $2$ trường hợp: hàng bắt đầu bằng nam hoặc bắt đầu bằng nữ. Trong mỗi trường hợp, xếp $3$ nam vào $3$ vị trí của nam có $3!$ cách, xếp $3$ nữ có $3!$ cách. Vậy có $2 \\cdot  3! \\cdot  3! = 72$ cách. Phương án A bỏ sót một trong hai trường hợp. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $5$ đường thẳng song song với nhau và $4$ đường thẳng khác song song với nhau, cắt $5$ đường thẳng đó (hình bên). Số hình bình hành có các cạnh nằm trên các đường thẳng đã cho là",
+          "image": "hinh/bai-24/kha-cau-05.svg",
+          "options": [
+            "$20$",
+            "$126$",
+            "$16$",
+            "$60$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(5,2,()=>true)*tc(4,2,()=>true)})()",
+          "explanation": "Mỗi hình bình hành được tạo bởi $2$ trong $5$ đường thẳng của nhóm thứ nhất và $2$ trong $4$ đường thẳng của nhóm thứ hai. Vậy có $C_5^2 \\cdot  C_4^2 = 10 \\cdot  6 = 60$ hình. Phương án C lấy $10 + 6$ là dùng nhầm quy tắc cộng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có $5$ bạn, trong đó có An và Bình, xếp thành một hàng ngang sao cho An và Bình đứng cạnh nhau. Số cách xếp là",
+          "options": [
+            "$24$",
+            "$120$",
+            "$48$",
+            "$96$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))===1)})()",
+          "explanation": "Coi An và Bình là một nhóm, xếp nhóm này cùng $3$ bạn còn lại có $4! = 24$ cách. Đổi chỗ An và Bình trong nhóm có $2! = 2$ cách. Vậy có $24 \\cdot  2 = 48$ cách. Phương án A quên đổi chỗ An và Bình. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một ngân hàng câu hỏi có $6$ câu lí thuyết và $8$ câu bài tập. Mỗi đề kiểm tra gồm $2$ câu lí thuyết và $3$ câu bài tập, không kể thứ tự các câu. Số đề kiểm tra khác nhau có thể tạo ra là",
+          "options": [
+            "$840$",
+            "$71$",
+            "$2002$",
+            "$420$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(6,2,()=>true)*tc(8,3,()=>true)})()",
+          "explanation": "Chọn $2$ câu lí thuyết có $C_6^2 = 15$ cách, chọn $3$ câu bài tập có $C_8^3 = 56$ cách. Theo quy tắc nhân có $15 \\cdot  56 = 840$ đề. Phương án B lấy $15 + 56$; phương án C là $C_{14}^5$, không phân biệt hai loại câu hỏi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đội tình nguyện của trường có $5$ bạn nam và $6$ bạn nữ. Cần chọn $4$ bạn tham gia dọn vệ sinh bãi biển, trong đó có ít nhất $3$ bạn nữ. Số cách chọn là",
+          "options": [
+            "$100$",
+            "$115$",
+            "$330$",
+            "$160$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(11,4,s=>s.filter(x=>x>5).length>=3)})()",
+          "explanation": "Trường hợp $3$ nữ, $1$ nam: $C_6^3 \\cdot  5 = 20 \\cdot  5 = 100$ cách. Trường hợp $4$ nữ: $C_6^4 = 15$ cách. Vậy có $100 + 15 = 115$ cách. Phương án A bỏ sót trường hợp cả bốn bạn đều là nữ; phương án D lấy $C_6^3 \\cdot  8$ nên đếm lặp các cách chọn $4$ bạn nữ. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải nhận dạng mô hình đếm và lập phép tính; kí hiệu trong ý chỉ để so sánh mô hình.",
+          "prompt": "Xét các số tự nhiên có bốn chữ số khác nhau lập từ các chữ số $0; 1; 2; 3; 4; 5; 6$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số các số như vậy là $A_7^4$.",
+            "Có $720$ số như vậy.",
+            "Có $220$ số chia hết cho $5$.",
+            "Có $480$ số chẵn."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r},so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return (g=>[g(()=>true)===A(7,4),g(()=>true)===720,g((d,n)=>n%5===0)===220,g((d,n)=>n%2===0)===480])(f=>so(1000,9999,(d,n)=>kd(d)&&d.every(x=>x<=6)&&f(d,n)))})()",
+          "explanation": "a) Sai. Trong $A_7^4 = 840$ cách sắp xếp có cả những cách để chữ số $0$ ở hàng nghìn, không tạo thành số có bốn chữ số.\nb) Đúng. Hàng nghìn khác $0$ có $6$ cách, ba hàng còn lại có $A_6^3 = 120$ cách: $6 \\cdot  120 = 720$ số.\nc) Đúng. Hàng đơn vị là $0$: $A_6^3 = 120$ số. Hàng đơn vị là $5$: hàng nghìn có $5$ cách, hai hàng còn lại có $A_5^2 = 20$ cách, được $100$ số. Tổng cộng $220$ số.\nd) Sai. Hàng đơn vị là $0$: $120$ số. Hàng đơn vị là $2$, $4$, $6$: $3 \\cdot  5 \\cdot  A_5^2 = 300$ số. Tổng cộng $420$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Câu lạc bộ Tiếng Anh có $12$ thành viên, trong đó có bạn An. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $220$ cách chọn $3$ thành viên đi dự hội thảo.",
+            "Có $220$ cách chọn một chủ nhiệm, một phó chủ nhiệm và một thư kí (ba người khác nhau).",
+            "Có $660$ cách chọn một trưởng nhóm và $2$ uỷ viên (hai uỷ viên có vai trò như nhau).",
+            "Có $55$ cách chọn $3$ thành viên đi dự hội thảo trong đó có bạn An."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r},ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return [tc(12,3,()=>true)===220,ch(12,3,()=>true)===220,12*tc(11,2,()=>true)===660,tc(12,3,s=>s.includes(1))===55]})()",
+          "explanation": "a) Đúng. Có $C_{12}^3 = \\dfrac{12 \\cdot  11 \\cdot  10}{3 \\cdot  2 \\cdot  1} = 220$ cách.\nb) Sai. Ba nhiệm vụ khác nhau nên có $A_{12}^3 = 12 \\cdot  11 \\cdot  10 = 1320$ cách.\nc) Đúng. Chọn trưởng nhóm có $12$ cách, chọn $2$ uỷ viên trong $11$ người còn lại có $C_{11}^2 = 55$ cách: $12 \\cdot  55 = 660$ cách.\nd) Đúng. Chọn thêm $2$ bạn trong $11$ bạn còn lại: $C_{11}^2 = 55$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một buổi họp mặt có $12$ người. Mỗi người bắt tay đúng một lần với mỗi người còn lại. Hỏi có tất cả bao nhiêu cái bắt tay?",
+          "answer": [
+            "66"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(12,2,()=>true)})()",
+          "explanation": "Mỗi cái bắt tay ứng với một cách chọn $2$ người trong $12$ người, không kể thứ tự. Vậy có $C_{12}^2 = \\dfrac{12 \\cdot  11}{2} = 66$ cái bắt tay."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ ($n \\ge  2$), biết $A_n^2 + C_n^2 = 63$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return [...Array(50).keys()].find(n=>n>=2&&A(n,2)+C(n,2)===63)})()",
+          "explanation": "$A_n^2 + C_n^2 = n(n - 1) + \\dfrac{n(n - 1)}{2} = \\dfrac{3n(n - 1)}{2} = 63$. Suy ra $n(n - 1) = 42 = 7 \\cdot  6$ nên $n = 7$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên hai đường thẳng song song $d_1$ và $d_2$ lần lượt lấy $5$ điểm và $4$ điểm phân biệt như hình bên. Hỏi có bao nhiêu tam giác có ba đỉnh là ba trong $9$ điểm đó?",
+          "image": "hinh/bai-24/kha-cau-13.svg",
+          "answer": [
+            "70"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,3,s=>{const k=s.filter(x=>x<=5).length;return k===1||k===2})})()",
+          "explanation": "Ba đỉnh không thể cùng nằm trên một đường thẳng. Trường hợp $2$ đỉnh trên $d_1$, $1$ đỉnh trên $d_2$: $C_5^2 \\cdot  4 = 40$ tam giác. Trường hợp $1$ đỉnh trên $d_1$, $2$ đỉnh trên $d_2$: $5 \\cdot  C_4^2 = 30$ tam giác. Tổng cộng $40 + 30 = 70$ tam giác."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn Hoa xếp $3$ cuốn sách Toán, $2$ cuốn sách Vật lí và $2$ cuốn sách Hoá học (các cuốn sách đôi một khác nhau) thành một hàng trên giá sách sao cho các cuốn cùng môn đứng cạnh nhau. Hỏi có bao nhiêu cách xếp?",
+          "answer": [
+            "144"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return (m=>ch(7,7,s=>s.map(x=>m[x-1]).filter((x,i,a)=>!i||x!==a[i-1]).length===3))([0,0,0,1,1,2,2])})()",
+          "explanation": "Xếp thứ tự ba nhóm sách có $3! = 6$ cách. Trong từng nhóm: sách Toán có $3! = 6$ cách, sách Vật lí có $2! = 2$ cách, sách Hoá học có $2! = 2$ cách. Vậy có $6 \\cdot  6 \\cdot  2 \\cdot  2 = 144$ cách."
+        }
+      ]
+    }
+  ]
+}

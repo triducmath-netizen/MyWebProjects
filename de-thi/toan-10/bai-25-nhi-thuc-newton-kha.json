@@ -1,0 +1,321 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 25. Nhị thức Newton",
+  "exams": [
+    {
+      "slug": "toan10-bai25-nhi-thuc-newton-kha-01",
+      "title": "Bài 25. Nhị thức Newton — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): khai triển nhị thức có số mũ 4 và 5, tìm hệ số và tham số, tổng các hệ số, ước tính trong bài toán tăng trưởng.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức có số mũ 5",
+          "kien_thuc": "Khai triển $(a + b)^5$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khai triển của $(2x - 1)^5$ là",
+          "options": [
+            "$32x^5 + 80x^4 + 80x^3 + 40x^2 + 10x + 1$",
+            "$32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x - 1$",
+            "$2x^5 - 10x^4 + 20x^3 - 20x^2 + 10x - 1$",
+            "$32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x + 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$(2x - 1)^5 = (2x)^5 - 5(2x)^4 + 10(2x)^3 - 10(2x)^2 + 5(2x) - 1 = 32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x - 1$. Phương án C không luỹ thừa hệ số $2$ của $x$; phương án D sai dấu số hạng cuối. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hệ số của $x^3$ trong khai triển của $(3x - 2)^4$ là",
+          "options": [
+            "$216$",
+            "$-8$",
+            "$-216$",
+            "$-24$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(3,-2,4)[3]})()",
+          "explanation": "Số hạng chứa $x^3$ là $4 \\cdot  (3x)^3 \\cdot  (-2) = 4 \\cdot  27 \\cdot  (-2) x^3 = -216x^3$. Phương án A sai dấu; phương án D lấy $4 \\cdot  3 \\cdot  (-2)$ vì quên luỹ thừa số $3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức có số mũ 4",
+          "kien_thuc": "Khai triển $(a + b)^4$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Rút gọn biểu thức $(x + 3)^4 + (x - 3)^4$, ta được",
+          "options": [
+            "$2x^4 + 108x^2 + 162$",
+            "$2x^4 + 162$",
+            "$2x^4 + 54x^2 + 162$",
+            "$2x^4 + 24x^3 + 108x^2 + 216x + 162$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$(x + 3)^4 = x^4 + 12x^3 + 54x^2 + 108x + 81$ và $(x - 3)^4 = x^4 - 12x^3 + 54x^2 - 108x + 81$. Cộng lại, các số hạng bậc lẻ triệt tiêu, được $2x^4 + 108x^2 + 162$. Phương án B cho rằng $(a + b)^4 = a^4 + b^4$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $(3x - 1)^5 = a_5x^5 + a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Tổng $a_5 + a_4 + a_3 + a_2 + a_1 + a_0$ bằng",
+          "options": [
+            "$-32$",
+            "$1024$",
+            "$1$",
+            "$32$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(3,-1,5).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Thay $x = 1$ vào hai vế: $a_5 + a_4 + a_3 + a_2 + a_1 + a_0 = (3 \\cdot  1 - 1)^5 = 2^5 = 32$. Phương án B là $(3 + 1)^5$, do nhầm dấu. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong khai triển của $(x - 2y)^5$, hệ số của $x^2y^3$ là",
+          "options": [
+            "$-80$",
+            "$80$",
+            "$-10$",
+            "$40$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(1,-2,5)[2]})()",
+          "explanation": "Số hạng chứa $x^2y^3$ là $10 \\cdot  x^2 \\cdot  (-2y)^3 = 10 \\cdot  (-8) x^2y^3 = -80x^2y^3$. Phương án B sai dấu; phương án D là hệ số của $x^3y^2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hệ số của $x^2$ trong khai triển của $(1 + ax)^4$ là $54$ và $a > 0$. Giá trị của $a$ là",
+          "options": [
+            "$9$",
+            "$6$",
+            "$3$",
+            "$27$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return [...Array(40).keys()].find(a=>kt(a,1,4)[2]===54)})()",
+          "explanation": "Số hạng chứa $x^2$ là $6 \\cdot  1^2 \\cdot  (ax)^2 = 6a^2x^2$. Từ $6a^2 = 54$ suy ra $a^2 = 9$; vì $a > 0$ nên $a = 3$. Phương án A là giá trị của $a^2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số hạng không chứa $x$ trong khai triển của $\\left(x + \\dfrac{1}{x}\\right)^4$ ($x \\ne  0$) là",
+          "options": [
+            "$4$",
+            "$1$",
+            "$0$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(1,1,4)[2]})()",
+          "explanation": "$\\left(x + \\dfrac{1}{x}\\right)^4 = x^4 + 4x^3 \\cdot  \\dfrac{1}{x} + 6x^2 \\cdot  \\dfrac{1}{x^2} + 4x \\cdot  \\dfrac{1}{x^3} + \\dfrac{1}{x^4} = x^4 + 4x^2 + 6 + \\dfrac{4}{x^2} + \\dfrac{1}{x^4}$. Số hạng không chứa $x$ là $6$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức có số mũ 4",
+          "kien_thuc": "Khai triển $(a + b)^4$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hình vuông trong hình bên có độ dài cạnh bằng $(x + 2)^2$ với $x > 0$. Viết diện tích hình vuông dưới dạng đa thức của $x$ thì hệ số của $x$ là",
+          "image": "hinh/bai-25/kha-cau-08.svg",
+          "options": [
+            "$16$",
+            "$32$",
+            "$8$",
+            "$24$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(1,2,4)[1]})()",
+          "explanation": "Diện tích hình vuông là $\\left[(x + 2)^2\\right]^2 = (x + 2)^4 = x^4 + 8x^3 + 24x^2 + 32x + 16$. Hệ số của $x$ là $32$. Phương án A là số hạng tự do; phương án C là hệ số của $x^3$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết $(2 + \\sqrt{3})^4 = a + b\\sqrt{3}$ với $a$, $b$ là các số nguyên. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$a = 97$.",
+            "$b = 32$.",
+            "$(2 - \\sqrt{3})^4 = a - b\\sqrt{3}$.",
+            "$(2 + \\sqrt{3})^4 + (2 - \\sqrt{3})^4$ là một số nguyên chẵn."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>{const a=k[0]+3*k[2]+9*k[4],b=k[1]+3*k[3],m=kt(-1,2,4);return[a===97,b===32,m[0]+3*m[2]+9*m[4]===a&&m[1]+3*m[3]===-b,2*a%2===0]})(kt(1,2,4))})()",
+          "explanation": "a) Đúng. $a = 2^4 + 6 \\cdot  2^2 \\cdot  (\\sqrt{3})^2 + (\\sqrt{3})^4 = 16 + 72 + 9 = 97$.\nb) Sai. Phần chứa $\\sqrt{3}$ gồm $4 \\cdot  2^3 \\cdot  \\sqrt{3} + 4 \\cdot  2 \\cdot  (\\sqrt{3})^3 = 32\\sqrt{3} + 24\\sqrt{3} = 56\\sqrt{3}$ nên $b = 56$.\nc) Đúng. Khai triển $(2 - \\sqrt{3})^4$ chỉ khác khai triển $(2 + \\sqrt{3})^4$ ở dấu của các số hạng chứa luỹ thừa bậc lẻ của $\\sqrt{3}$.\nd) Đúng. Tổng bằng $(a + b\\sqrt{3}) + (a - b\\sqrt{3}) = 2a = 194$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một chiếc xe máy mới mua có giá $40$ triệu đồng. Giả sử sau mỗi năm sử dụng, giá trị của xe giảm $5\\%$ so với năm trước. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Sau $1$ năm, giá trị của xe là $35$ triệu đồng.",
+            "Sau $4$ năm, giá trị của xe là $40(1 - 0{,}05)^4$ triệu đồng.",
+            "Dùng hai số hạng đầu tiên trong khai triển của $(1 - 0{,}05)^4$, ta ước tính sau $4$ năm xe còn khoảng $32$ triệu đồng.",
+            "Dùng ba số hạng đầu tiên trong khai triển của $(1 - 0{,}05)^4$, ta ước tính sau $4$ năm xe còn khoảng $32{,}4$ triệu đồng."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(40*0.95,35),true,ok(40*(1-0.2),32),ok(40*(1-0.2+6*0.0025),32.4)]})()",
+          "explanation": "a) Sai. $40 \\cdot  (1 - 0{,}05) = 38$ (triệu đồng); $35$ là lấy $40 - 5$.\nb) Đúng. Mỗi năm giá trị xe được nhân với $1 - 0{,}05$ nên sau $4$ năm là $40(1 - 0{,}05)^4$ triệu đồng.\nc) Đúng. $40(1 - 0{,}05)^4 ≈ 40(1 - 4 \\cdot  0{,}05) = 40 \\cdot  0{,}8 = 32$ (triệu đồng).\nd) Sai. Số hạng thứ ba là $6 \\cdot  (0{,}05)^2 = 0{,}015$ nên giá trị ước tính là $40(1 - 0{,}2 + 0{,}015) = 40 \\cdot  0{,}815 = 32{,}6$ (triệu đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Cô Hạnh đầu tư $200$ triệu đồng vào một quỹ, giá trị khoản đầu tư mỗi năm tăng $5\\%$ so với năm trước. Sau $4$ năm, giá trị khoản đầu tư là $200(1 + 0{,}05)^4$ triệu đồng. Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0{,}05)^4$, hãy ước tính giá trị khoản đầu tư sau $4$ năm (đơn vị: triệu đồng).",
+          "answer": [
+            "240"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(200*(1+4*0.05),6)})()",
+          "explanation": "$(1 + 0{,}05)^4 ≈ 1 + 4 \\cdot  0{,}05 = 1{,}2$. Vậy sau $4$ năm giá trị khoản đầu tư khoảng $200 \\cdot  1{,}2 = 240$ (triệu đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hệ số của $x^3$ trong khai triển của $(x + a)^5$ là $40$ và $a > 0$. Tìm $a$.",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return [...Array(40).keys()].find(a=>kt(1,a,5)[3]===40)})()",
+          "explanation": "Số hạng chứa $x^3$ là $10 \\cdot  x^3 \\cdot  a^2$. Từ $10a^2 = 40$ suy ra $a^2 = 4$; vì $a > 0$ nên $a = 2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm hệ số của $x^3$ trong khai triển của đa thức $(1 + x)(1 - 2x)^4$.",
+          "answer": [
+            "-8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>k[3]+k[2])(kt(-2,1,4))})()",
+          "explanation": "$(1 - 2x)^4 = 1 - 8x + 24x^2 - 32x^3 + 16x^4$. Khi nhân với $1 + x$, số hạng chứa $x^3$ là $1 \\cdot  (-32x^3) + x \\cdot  24x^2 = -8x^3$. Vậy hệ số của $x^3$ là $-8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tỉnh hiện có $800$ nghìn dân. Giả sử mỗi năm số dân tăng $r\\%$ so với năm trước, khi đó sau $5$ năm số dân của tỉnh là $800\\left(1 + \\dfrac{r}{100}\\right)^5$ nghìn người. Dùng hai số hạng đầu tiên trong khai triển của $\\left(1 + \\dfrac{r}{100}\\right)^5$, người ta ước tính số dân sau $5$ năm khoảng $860$ nghìn người. Tìm $r$.",
+          "answer": [
+            "1,5",
+            "1.5"
+          ],
+          "points": 0.5,
+          "verify": "(860/800-1)*100/5",
+          "explanation": "$800\\left(1 + \\dfrac{r}{100}\\right)^5 ≈ 800\\left(1 + \\dfrac{5r}{100}\\right) = 800 + 40r$. Từ $800 + 40r = 860$ suy ra $r = 1{,}5$."
+        }
+      ]
+    }
+  ]
+}

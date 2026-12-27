@@ -1,0 +1,314 @@
+@chapter Chương VII. Số thập phân
+@topic Bài 30. Làm tròn và ước lượng
+@file bai-30-lam-tron-va-uoc-luong
+@slug bai30-lam-tron-va-uoc-luong
+@hinh bai-30
+@t1 Làm tròn số thập phân dương | Quy tắc làm tròn số thập phân
+@t2 Làm tròn số thập phân âm | Quy tắc làm tròn số thập phân âm
+@t3 Tìm số khi biết kết quả làm tròn | Suy luận từ quy tắc làm tròn
+@t4 Ước lượng kết quả phép tính | Ước lượng
+@t5 Làm tròn số đo đọc từ hình | Đọc số đo và làm tròn kết quả đo
+@t6 Bài toán thực tế về làm tròn, ước lượng | Vận dụng làm tròn và ước lượng vào thực tế
+
+## tb BCDADCAB làm tròn số thập phân đến một hàng cho trước, làm tròn số âm, ước lượng kết quả phép tính.
+#NB t1 TD
+Q Làm tròn số $52,364$ đến hàng phần mười ta được
+* $52,4$
+- $52,3$
+- $52,36$
+- $50$
+V R(52.364,1)
+E Chữ số hàng phần mười là $3$, chữ số ngay bên phải là $6 > 5$ nên tăng $3$ thêm $1$ đơn vị và bỏ các chữ số phía sau: $52,4$. Phương án @3 làm tròn đến hàng phần trăm; phương án @4 làm tròn đến hàng chục.
+#NB t1 TD
+Q Làm tròn số $3 274,6$ đến hàng chục ta được
+* $3 270$
+- $3 275$
+- $3 280$
+- $3 300$
+V Math.round(3274.6/10)*10
+E Chữ số hàng chục là $7$, chữ số ngay bên phải là $4 < 5$ nên giữ nguyên $7$, thay $4$ bởi $0$ và bỏ phần thập phân: $3 270$. Phương án @2 làm tròn đến hàng đơn vị; phương án @4 làm tròn đến hàng trăm.
+#NB t2 TD
+Q Làm tròn số $-7,268$ đến hàng phần trăm ta được
+* $-7,27$
+- $-7,26$
+- $-7,3$
+- $7,27$
+V R(-7.268,2)
+E Làm tròn số đối $7,268$ đến hàng phần trăm được $7,27$ (vì $8 > 5$), rồi đặt dấu trừ: $-7,27$. Phương án @4 quên dấu trừ.
+#NB t5 GT
+Q Trên trục số ở hình vẽ, đoạn từ $6$ đến $7$ được chia thành $10$ phần bằng nhau. Làm tròn số mà điểm $M$ biểu diễn đến hàng đơn vị ta được
+F {nl:{a:6,b:7,n:10,lab:[6,7],p:{M:6.2}}}
+* $6$
+- $7$
+- $6,2$
+- $10$
+V R(D.M,0)
+E Điểm $M$ biểu diễn số $6,2$. Chữ số hàng phần mười là $2 < 5$ nên làm tròn đến hàng đơn vị được $6$; trên hình, điểm $M$ gần số $6$ hơn số $7$.
+#TH t4 TD
+Q Bằng cách ước lượng, hãy cho biết số nào sau đây là kết quả của phép tính $198,6 + 403,25 + 97,9$.
+* $699,75$
+- $599,75$
+- $799,75$
+- $6 997,5$
+V R(198.6+403.25+97.9,4)
+E Ước lượng: $198,6 \approx 200$; $403,25 \approx 400$; $97,9 \approx 100$ nên tổng gần bằng $200 + 400 + 100 = 700$. Trong bốn số chỉ có $699,75$ gần $700$.
+#TH t1 TD
+Q Làm tròn số $479 633$ đến hàng nghìn ta được
+* $480 000$
+- $479 000$
+- $479 600$
+- $500 000$
+V Math.round(479633/1000)*1000
+E Chữ số hàng nghìn là $9$, chữ số ngay bên phải là $6 > 5$ nên tăng thêm $1$ đơn vị ở hàng nghìn: $479$ nghìn thành $480$ nghìn. Phương án @3 làm tròn đến hàng trăm; phương án @4 làm tròn đến hàng trăm nghìn.
+#TH t3 TD
+Q Số nào sau đây khi làm tròn đến hàng phần mười thì được $5,8$?
+* $5,76$
+- $5,74$
+- $5,85$
+- $5,7$
+V [5.76,5.74,5.85,5.7].map(x=>ok(R(x,1),5.8))
+E $5,76 \approx 5,8$ vì chữ số hàng phần trăm là $6 > 5$. Các số còn lại: $5,74 \approx 5,7$; $5,85 \approx 5,9$; còn $5,7$ giữ nguyên là $5,7$.
+#TH t6 MH tt
+Q Chia đều một sợi dây dài $8,6$ m thành $4$ đoạn bằng nhau. Độ dài mỗi đoạn (làm tròn kết quả đến hàng phần mười) là
+* $2,2$ m
+- $2,1$ m
+- $2,15$ m
+- $2$ m
+V R(8.6/4,1)
+E $8,6 : 4 = 2,15$ (m). Chữ số ngay bên phải hàng phần mười là $5$ nên tăng chữ số hàng phần mười thêm $1$ đơn vị: $2,2$ m. Phương án @3 chưa làm tròn.
+#TH t1 TD
+Q Cho số $a = 45,678$. Xét tính đúng sai của các khẳng định sau:
++ Làm tròn $a$ đến hàng đơn vị ta được $46$. || Chữ số hàng phần mười là $6 > 5$ nên $45$ tăng thành $46$.
+- Làm tròn $a$ đến hàng phần mười ta được $45,6$. || Chữ số hàng phần trăm là $7 > 5$ nên kết quả là $45,7$.
++ Làm tròn $a$ đến hàng phần trăm ta được $45,68$. || Chữ số hàng phần nghìn là $8 > 5$ nên $45,67$ tăng thành $45,68$.
++ Làm tròn $a$ đến hàng chục ta được $50$. || Chữ số hàng đơn vị là $5$ nên chữ số hàng chục $4$ tăng thành $5$, chữ số hàng đơn vị thay bởi $0$.
+V [R(45.678,0)===46,ok(R(45.678,1),45.6),ok(R(45.678,2),45.68),Math.round(45.678/10)*10===50]
+#TH t6 MH,GT tt
+Q Mẹ cho An $100$ nghìn đồng để mua $8$ quyển vở và $6$ chiếc bút. Giá mỗi quyển vở là $6,9$ nghìn đồng, giá mỗi chiếc bút là $4,8$ nghìn đồng. An làm tròn các giá này đến hàng đơn vị rồi ước lượng số tiền phải trả. Xét tính đúng sai của các khẳng định sau:
++ Giá mỗi quyển vở được làm tròn thành $7$ nghìn đồng. || Chữ số hàng phần mười của $6,9$ là $9 > 5$ nên $6,9 \approx 7$.
+- Giá mỗi chiếc bút được làm tròn thành $4$ nghìn đồng. || Chữ số hàng phần mười của $4,8$ là $8 > 5$ nên $4,8 \approx 5$.
++ Số tiền An ước lượng được là $86$ nghìn đồng. || $8 \cdot 7 + 6 \cdot 5 = 56 + 30 = 86$ (nghìn đồng).
+- Theo kết quả ước lượng, An không đủ tiền mua. || Hai giá đều được làm tròn lên nên số tiền phải trả ít hơn $86$ nghìn đồng, do đó An đủ tiền.
+V [R(6.9,0)===7,R(4.8,0)===4,8*R(6.9,0)+6*R(4.8,0)===86,8*6.9+6*4.8>100]
+#TH t2 TD
+Q Làm tròn số $-12,48$ đến hàng đơn vị ta được số nào?
+A -12
+V R(-12.48,0)
+E Số đối của $-12,48$ là $12,48$. Chữ số hàng phần mười là $4 < 5$ nên $12,48 \approx 12$. Đặt dấu trừ trước kết quả ta được $-12$.
+#TH t4 TD
+Q Ước lượng tích $19,7 \cdot 5,1$ bằng cách làm tròn mỗi thừa số đến hàng đơn vị. Kết quả ước lượng là bao nhiêu?
+A 100
+V R(19.7,0)*R(5.1,0)
+E $19,7 \approx 20$ và $5,1 \approx 5$ nên $19,7 \cdot 5,1$ gần bằng $20 \cdot 5 = 100$.
+#VD t3 TD
+Q Tìm số tự nhiên lớn nhất mà khi làm tròn đến hàng chục thì được $250$.
+A 254
+V Math.max(...[...Array(500).keys()].filter(n=>Math.round(n/10)*10===250))
+E Các số tự nhiên làm tròn đến hàng chục được $250$ là $245; 246; \ldots; 254$ (số $255$ làm tròn thành $260$). Số lớn nhất là $254$.
+#VD t6 MH,GQ tt
+Q Một xe hàng khi không chở hàng có khối lượng $12$ tấn. Mỗi thùng hàng nặng $1,4$ tấn. Một cây cầu chỉ cho phép xe có tổng khối lượng không quá $25$ tấn đi qua. Xe chở được nhiều nhất bao nhiêu thùng hàng để được phép qua cầu?
+A 9
+V Math.floor((25-12)/1.4)
+E Khối lượng hàng nhiều nhất là $25 - 12 = 13$ (tấn). Vì $1,4 \cdot 9 = 12,6 < 13$ và $1,4 \cdot 10 = 14 > 13$ nên xe chở được nhiều nhất $9$ thùng.
+
+## kha DACBADBC làm tròn trong trường hợp đặc biệt, tìm số từ kết quả làm tròn, kiểm tra phép tính bằng ước lượng.
+#TH t1 TD
+Q Làm tròn số $9,996$ đến hàng phần trăm ta được
+* $10,00$
+- $9,99$
+- $9,90$
+- $10,10$
+V R(9.996,2)
+E Chữ số hàng phần nghìn là $6 > 5$ nên tăng thêm $1$ đơn vị ở hàng phần trăm: $9,99 + 0,01 = 10,00$. Phương án @2 chỉ bỏ chữ số cuối.
+#TH t2 TD
+Q Làm tròn số $-0,45$ đến hàng phần mười ta được
+* $-0,5$
+- $-0,4$
+- $0,5$
+- $-1$
+V R(-0.45,1)
+E Làm tròn số đối: $0,45 \approx 0,5$ vì chữ số hàng phần trăm là $5$. Đặt dấu trừ ta được $-0,5$. Phương án @2 giữ nguyên chữ số hàng phần mười.
+#TH t3 TD
+Q Có bao nhiêu số tự nhiên khi làm tròn đến hàng chục thì được $130$?
+* $10$
+- $9$
+- $11$
+- $5$
+V [...Array(300).keys()].filter(n=>Math.round(n/10)*10===130).length
+E Đó là các số $125; 126; \ldots; 134$, có $134 - 125 + 1 = 10$ số. Phương án @3 tính cả số $135$, nhưng $135$ làm tròn thành $140$.
+#VD t3 TD
+Q Trong các số thập phân có hai chữ số ở phần thập phân, số nhỏ nhất làm tròn đến hàng phần mười được $3,5$ là
+* $3,45$
+- $3,46$
+- $3,40$
+- $3,54$
+V Math.min(...[...Array(500).keys()].map(i=>i/100).filter(x=>ok(R(x,1),3.5)))
+E Số cần tìm nhỏ hơn hoặc bằng $3,5$ và được làm tròn lên: chữ số hàng phần mười là $4$, chữ số hàng phần trăm ít nhất là $5$. Đó là $3,45$. Phương án @4 là số lớn nhất.
+#VD t4 TD,GQ
+Q Bốn bạn tính tích $398 \cdot 51$ và được bốn kết quả khác nhau. Bằng cách ước lượng, hãy cho biết kết quả nào đúng.
+* $20 298$
+- $2 298$
+- $12 298$
+- $200 298$
+V 398*51
+E Ước lượng: $398 \approx 400$; $51 \approx 50$ nên tích gần bằng $400 \cdot 50 = 20 000$. Chỉ có $20 298$ gần $20 000$.
+#TH t6 MH,GT tt
+Q Dân số của một tỉnh là $1 247,5$ nghìn người. Một bài báo viết "tỉnh có khoảng $1 200$ nghìn người". Bài báo đã làm tròn số liệu đến hàng nào?
+* Hàng trăm nghìn
+- Hàng chục nghìn
+- Hàng nghìn
+- Hàng triệu
+V [100,10,1,1000].map(k=>Math.round(1247.5/k)*k===1200)
+E $1 247,5$ nghìn làm tròn đến hàng trăm nghìn được $1 200$ nghìn (chữ số ngay bên phải là $4 < 5$). Nếu làm tròn đến hàng chục nghìn thì được $1 250$ nghìn, đến hàng nghìn thì được $1 248$ nghìn, đến hàng triệu thì được $1 000$ nghìn.
+#TH t5 GT,CC
+Q Dùng thước đo đoạn thẳng $AB$ như hình vẽ. Làm tròn độ dài đoạn thẳng $AB$ đến hàng đơn vị (đơn vị xentimét) ta được
+F {rul:{a:0,z:10,p:{A:1,B:7.6}}}
+* $7$ cm
+- $8$ cm
+- $6$ cm
+- $9$ cm
+V R(7.6-1,0)
+E Điểm $A$ ở vạch $1$ cm, điểm $B$ ở vạch $7,6$ cm nên $AB = 7,6 - 1 = 6,6$ (cm), làm tròn được $7$ cm. Phương án @2 làm tròn số chỉ ở điểm $B$ mà quên $A$ không ở vạch $0$.
+#VD t6 TD,MH tt
+Q Nam có $200$ nghìn đồng. Giá mỗi kilôgam táo là $65$ nghìn đồng, giỏ táo Nam muốn mua nặng $2,8$ kg. Lập luận nào sau đây đúng?
+* Đủ tiền, vì $2,8 < 3$ và $65 \cdot 3 = 195 < 200$
+- Không đủ tiền, vì $70 \cdot 3 = 210 > 200$
+- Đủ tiền, vì $2,8 > 2$ và $65 \cdot 2 = 130 < 200$
+- Không đủ tiền, vì $195$ rất gần $200$
+V [2.8<3&&65*3<200,65*2.8>200,65*2.8<65*2,65*2.8>200]
+E Nếu mua $3$ kg thì hết $195$ nghìn đồng, vẫn ít hơn $200$ nghìn đồng, nên mua $2,8$ kg chắc chắn đủ tiền. Phương án @3 làm tròn khối lượng xuống nên không kết luận được là đủ tiền; phương án @2 làm tròn lên cả hai số nên kết quả lớn hơn $200$ không chứng tỏ là thiếu tiền.
+#VD t3 TD
+Q Gọi $x$ là số thập phân có một chữ số ở phần thập phân, làm tròn $x$ đến hàng đơn vị thì được $8$. Xét tính đúng sai của các khẳng định sau:
+- $x$ có thể bằng $8,5$. || $8,5$ làm tròn đến hàng đơn vị được $9$.
++ $x$ có thể bằng $7,5$. || Chữ số hàng phần mười là $5$ nên $7,5 \approx 8$.
++ Có $10$ số $x$ như vậy. || Đó là $7,5; 7,6; \ldots; 8,4$ (tính cả $8,0$), có $10$ số.
+- Hiệu của số $x$ lớn nhất và số $x$ nhỏ nhất bằng $1$. || $8,4 - 7,5 = 0,9$.
+V (()=>{const L=[...Array(120).keys()].map(i=>i/10).filter(x=>R(x,0)===8);return [L.includes(8.5),L.includes(7.5),L.length===10,ok(Math.max(...L)-Math.min(...L),1)]})()
+#VD t6 MH,GT tt
+Q Trong một tháng, Việt Nam xuất khẩu $479 633$ tấn gạo với giá trung bình $484$ đô la một tấn. Xét tính đúng sai của các khẳng định sau:
++ Làm tròn khối lượng gạo đến hàng nghìn ta được $480 000$ tấn. || Chữ số hàng trăm là $6 > 5$ nên $479$ nghìn tăng thành $480$ nghìn.
+- Làm tròn khối lượng gạo đến hàng chục nghìn ta được $470 000$ tấn. || Chữ số hàng nghìn là $9 > 5$ nên kết quả là $480 000$ tấn.
++ Làm tròn khối lượng gạo đến hàng nghìn, làm tròn giá đến hàng trăm thì ước lượng được trị giá là $240$ triệu đô la. || $480$ nghìn $\cdot \; 500 = 240 000$ nghìn, tức là $240$ triệu (đô la).
++ Trị giá thật của lượng gạo đó nhỏ hơn $240$ triệu đô la. || Cả khối lượng và giá đều được làm tròn lên ($479 633 < 480 000$; $484 < 500$) nên tích thật nhỏ hơn kết quả ước lượng.
+V [Math.round(479633/1000)*1000===480000,Math.round(479633/10000)*10000===470000,480000*Math.round(484/100)*100===240e6,479633*484<240e6]
+#TH t1 TD
+Q Làm tròn số $35,847$ đến hàng phần mười được số $a$, đến hàng đơn vị được số $b$. Tính $a - b$.
+A -0,2
+V R(R(35.847,1)-R(35.847,0),4)
+E $a = 35,8$ (vì chữ số hàng phần trăm là $4 < 5$); $b = 36$ (vì chữ số hàng phần mười là $8 > 5$). Vậy $a - b = 35,8 - 36 = -0,2$.
+#VD t3 TD
+Q Có bao nhiêu chữ số $a$ để số $\overline{4{,}a7}$ khi làm tròn đến hàng đơn vị thì được $5$?
+A 5
+V [...Array(10).keys()].filter(a=>R(4+a/10+0.07,0)===5).length
+E Số $\overline{4{,}a7}$ làm tròn thành $5$ khi chữ số hàng phần mười lớn hơn hoặc bằng $5$. Vậy $a \in \{5; 6; 7; 8; 9\}$, có $5$ chữ số.
+#VD t6 MH,TD tt
+Q Nhà trường thuê xe $29$ chỗ dành cho học sinh để đưa $158$ học sinh đi tham quan. Cần thuê ít nhất bao nhiêu xe?
+A 6
+V Math.ceil(158/29)
+E $158 : 29$ được $5$ dư $13$. Nếu thuê $5$ xe thì còn $13$ học sinh chưa có chỗ nên cần ít nhất $6$ xe. Ở bài toán này phải lấy kết quả lên, không dùng quy tắc làm tròn thông thường.
+#TH t4 TD
+Q Làm tròn mỗi số đến hàng đơn vị rồi ước lượng giá trị của biểu thức $8,9 \cdot 6,2 - 3,7 \cdot 4,8$. Kết quả ước lượng là bao nhiêu?
+A 34
+V R(8.9,0)*R(6.2,0)-R(3.7,0)*R(4.8,0)
+E $8,9 \approx 9$; $6,2 \approx 6$; $3,7 \approx 4$; $4,8 \approx 5$. Kết quả ước lượng là $9 \cdot 6 - 4 \cdot 5 = 54 - 20 = 34$.
+
+## gioi CBADBACD tìm và đếm số từ kết quả làm tròn, làm tròn nhiều lần, so sánh kết quả ước lượng với kết quả thật.
+#TH t2 TD
+Q Làm tròn số $-1 299,96$ đến hàng phần mười ta được
+* $-1 300,0$
+- $-1 299,9$
+- $-1 299,0$
+- $1 300,0$
+V R(-1299.96,1)
+E Làm tròn số đối $1 299,96$: chữ số hàng phần trăm là $6 > 5$ nên tăng thêm $1$ đơn vị ở hàng phần mười, $1 299,9 + 0,1 = 1 300,0$. Đặt dấu trừ ta được $-1 300,0$. Phương án @2 chỉ bỏ chữ số cuối.
+#VD t3 TD,GQ
+Q Số nguyên lớn nhất khi làm tròn đến hàng trăm thì được $-300$ là
+* $-250$
+- $-249$
+- $-251$
+- $-349$
+V Math.max(...[...Array(1000).keys()].map(i=>-i).filter(n=>-Math.round(-n/100)*100===-300))
+E Số đối của số cần tìm làm tròn đến hàng trăm được $300$, tức là thuộc các số từ $250$ đến $349$. Số nguyên âm lớn nhất ứng với số đối nhỏ nhất là $250$, vậy số cần tìm là $-250$. Phương án @4 là số nhỏ nhất.
+#VD t1 TD
+Q Bạn Nam làm tròn số $4,446$ đến hàng phần trăm, rồi lấy kết quả đó làm tròn tiếp đến hàng phần mười. Kết quả của Nam lớn hơn kết quả làm tròn trực tiếp số $4,446$ đến hàng phần mười bao nhiêu?
+* $0,1$
+- $0$
+- $0,01$
+- $0,05$
+V R(R(R(4.446,2),1)-R(4.446,1),4)
+E Nam: $4,446 \approx 4,45$ rồi $4,45 \approx 4,5$. Làm tròn trực tiếp: chữ số hàng phần trăm là $4 < 5$ nên $4,446 \approx 4,4$. Chênh lệch là $4,5 - 4,4 = 0,1$. Vì vậy phải làm tròn trực tiếp từ số ban đầu.
+#VD t4 TD
+Q Biết $2,9 < a < 3,1$. Giá trị nào sau đây có thể là giá trị của tích $4,2 \cdot a$?
+* $12,6$
+- $11,9$
+- $13,4$
+- $10,8$
+V [12.6,11.9,13.4,10.8].map(t=>t>4.2*2.9&&t<4.2*3.1)
+E Vì $2,9 < a < 3,1$ nên tích nằm giữa $4,2 \cdot 2,9 = 12,18$ và $4,2 \cdot 3,1 = 13,02$. Trong bốn số chỉ có $12,6$ thoả mãn (khi $a = 3$).
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên làm tròn đến hàng trăm được $500$ và làm tròn đến hàng chục được $450$?
+* $5$
+- $10$
+- $4$
+- $6$
+V [...Array(1000).keys()].filter(n=>Math.round(n/100)*100===500&&Math.round(n/10)*10===450).length
+E Số làm tròn đến hàng chục được $450$ là các số từ $445$ đến $454$. Số làm tròn đến hàng trăm được $500$ là các số từ $450$ đến $549$. Các số thoả mãn cả hai điều kiện là $450; 451; 452; 453; 454$, có $5$ số. Phương án @2 chỉ xét điều kiện hàng chục.
+#VD t6 MH,GQ tt
+Q Một xe tải khi không chở hàng nặng $7,2$ tấn. Xe phải đi qua cây cầu chỉ cho phép xe có tổng khối lượng không quá $12$ tấn. Mỗi thùng hàng nặng $0,38$ tấn. Xe chở được nhiều nhất
+* $12$ thùng
+- $13$ thùng
+- $18$ thùng
+- $31$ thùng
+V Math.floor((12-7.2)/0.38)
+E Khối lượng hàng nhiều nhất là $12 - 7,2 = 4,8$ (tấn). $4,8 : 0,38 \approx 12,6$ nhưng $13$ thùng nặng $4,94$ tấn, vượt quá $4,8$ tấn, nên chỉ chở được nhiều nhất $12$ thùng (nặng $4,56$ tấn). Phương án @2 dùng quy tắc làm tròn thông thường.
+#TH t1 TD
+Q Số nào sau đây khi làm tròn đến hàng phần mười thì được kết quả lớn hơn chính số đó?
+* $2,75$
+- $2,74$
+- $2,71$
+- $2,7$
+V [2.75,2.74,2.71,2.7].map(x=>R(x,1)>x+1e-9)
+E $2,75 \approx 2,8 > 2,75$. Hai số $2,74$ và $2,71$ được làm tròn xuống thành $2,7$; số $2,7$ giữ nguyên.
+#VD t5 GT,CC
+Q Quan sát hình vẽ. Gọi $m$ là kết quả làm tròn độ dài đoạn thẳng $AC$ đến hàng đơn vị; $n$ là tổng của hai kết quả làm tròn độ dài $AB$ và $BC$ đến hàng đơn vị (đơn vị xentimét). Khẳng định nào sau đây đúng?
+F {rul:{a:0,z:10,p:{A:1,B:5.4,C:9.8}}}
+* $m = 9$ và $n = 8$
+- $m = 9$ và $n = 9$
+- $m = 8$ và $n = 8$
+- $m = 10$ và $n = 9$
+V (()=>{const m=R(9.8-1,0),n=R(5.4-1,0)+R(9.8-5.4,0);return [[9,8],[9,9],[8,8],[10,9]].map(([a,b])=>a===m&&b===n)})()
+E $AC = 9,8 - 1 = 8,8$ (cm) nên $m = 9$. $AB = 5,4 - 1 = 4,4$ (cm) và $BC = 9,8 - 5,4 = 4,4$ (cm), mỗi độ dài làm tròn được $4$ nên $n = 4 + 4 = 8$. Tổng các kết quả làm tròn có thể khác kết quả làm tròn của tổng.
+#VD t3 TD,GQ
+Q Gọi $x$ là số thập phân có hai chữ số ở phần thập phân, làm tròn $x$ đến hàng phần mười thì được $2,6$. Xét tính đúng sai của các khẳng định sau:
++ Số $x$ nhỏ nhất là $2,55$. || $2,55 \approx 2,6$ còn $2,54 \approx 2,5$.
++ Số $x$ lớn nhất là $2,64$. || $2,64 \approx 2,6$ còn $2,65 \approx 2,7$.
++ Có $10$ số $x$ như vậy. || Từ $2,55$ đến $2,64$ có $264 - 255 + 1 = 10$ số.
+- Tổng của số $x$ nhỏ nhất và số $x$ lớn nhất bằng $5,2$. || $2,55 + 2,64 = 5,19$.
+V (()=>{const L=[...Array(500).keys()].map(i=>i/100).filter(x=>ok(R(x,1),2.6));return [Math.min(...L)===2.55,Math.max(...L)===2.64,L.length===10,ok(Math.min(...L)+Math.max(...L),5.2)]})()
+#VDC t6 MH,GQ tt
+Q Bác Hùng cần sơn $47,6$ m$^2$ tường. Mỗi hộp sơn sơn được $8,5$ m$^2$ và có giá $189$ nghìn đồng, cửa hàng chỉ bán nguyên hộp. Xét tính đúng sai của các khẳng định sau:
+- Mua $5$ hộp sơn là đủ. || $5$ hộp sơn được $5 \cdot 8,5 = 42,5$ (m$^2$), ít hơn $47,6$ m$^2$.
++ Bác Hùng cần mua ít nhất $6$ hộp sơn. || $6$ hộp sơn được $6 \cdot 8,5 = 51$ (m$^2$), lớn hơn $47,6$ m$^2$, còn $5$ hộp thì chưa đủ.
++ Làm tròn giá một hộp đến hàng chục, số tiền mua $6$ hộp ước lượng được là $1 140$ nghìn đồng. || $189 \approx 190$ và $190 \cdot 6 = 1 140$ (nghìn đồng).
++ Số tiền thật để mua $6$ hộp ít hơn $1 140$ nghìn đồng là $6$ nghìn đồng. || Mỗi hộp được làm tròn lên thêm $1$ nghìn đồng nên $6$ hộp chênh lệch $6$ nghìn đồng.
+V [5*8.5>=47.6,Math.ceil(47.6/8.5)===6,Math.round(189/10)*10*6===1140,1140-189*6===6]
+#VD t3 TD
+Q Tìm số tự nhiên nhỏ nhất mà khi làm tròn đến hàng nghìn thì được $8 000$.
+A 7500
+V [...Array(9000).keys()].find(n=>Math.round(n/1000)*1000===8000)
+E Số cần tìm nhỏ hơn $8 000$ và được làm tròn lên nên chữ số hàng nghìn là $7$, chữ số hàng trăm ít nhất là $5$. Số nhỏ nhất là $7 500$.
+#VD t4 TD,GQ
+Q Làm tròn mỗi số đến hàng đơn vị rồi ước lượng giá trị của biểu thức $(-3,6) \cdot 9,7 + 7,4 \cdot 2,8$. Kết quả ước lượng là bao nhiêu?
+A -19
+V R(-3.6,0)*R(9.7,0)+R(7.4,0)*R(2.8,0)
+E $-3,6 \approx -4$; $9,7 \approx 10$; $7,4 \approx 7$; $2,8 \approx 3$. Kết quả ước lượng là $(-4) \cdot 10 + 7 \cdot 3 = -40 + 21 = -19$.
+#VD t6 MH,TD tt
+Q Mỗi bước chân của Lan dài $0,6$ m. Lan phải bước ít nhất bao nhiêu bước để đi hết quãng đường dài $100$ m?
+A 167
+V Math.ceil(1000/6)
+E $100 : 0,6 = 166,66\ldots$ Sau $166$ bước, Lan mới đi được $166 \cdot 0,6 = 99,6$ (m), chưa hết quãng đường. Vì vậy Lan phải bước ít nhất $167$ bước.
+#VDC t3 GQ,TD
+Q Số học sinh khối 6 của một trường khi làm tròn đến hàng chục thì được $290$. Biết rằng khi xếp thành $8$ hàng hoặc $9$ hàng đều nhau thì vừa đủ. Tìm số học sinh khối 6 của trường đó.
+A 288
+V (()=>{const L=[...Array(1000).keys()].filter(n=>Math.round(n/10)*10===290&&n%8===0&&n%9===0);return L.length===1?L[0]:NaN})()
+E Số học sinh là số từ $285$ đến $294$ và là bội chung của $8$ và $9$, tức là bội của $72$: $72; 144; 216; 288; 360; \ldots$ Chỉ có $288$ thoả mãn.

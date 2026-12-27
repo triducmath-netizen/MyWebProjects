@@ -1,0 +1,312 @@
+@chapter Chương VIII. Đại số tổ hợp
+@topic Bài 25. Nhị thức Newton
+@file bai-25-nhi-thuc-newton
+@slug bai25-nhi-thuc-newton
+@hinh bai-25
+@t1 Nhận biết công thức khai triển nhị thức Newton | Công thức khai triển $(a + b)^4$, $(a + b)^5$
+@t2 Khai triển nhị thức có số mũ 4 | Khai triển $(a + b)^4$
+@t3 Khai triển nhị thức có số mũ 5 | Khai triển $(a + b)^5$
+@t4 Tìm hệ số, số hạng trong khai triển | Xác định hệ số của luỹ thừa trong khai triển
+@t5 Tìm tham số, tính tổng các hệ số | Vận dụng khai triển nhị thức để suy luận
+@t6 Tính gần đúng và bài toán thực tế | Dùng một số số hạng đầu của khai triển để ước tính
+
+## tb ADBCDBCA công thức khai triển nhị thức Newton với số mũ 4 và 5, hệ số trong khai triển, tính gần đúng.
+#NB t1 TD
+Q Khai triển nào sau đây đúng với mọi số thực $a$, $b$?
+* $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$
+- $(a + b)^4 = a^4 + 4a^3b + 4a^2b^2 + 4ab^3 + b^4$
+- $(a + b)^4 = a^4 + 5a^3b + 10a^2b^2 + 5ab^3 + b^4$
+- $(a + b)^4 = a^4 + b^4$
+E Các hệ số trong khai triển $(a + b)^4$ lần lượt là $C_4^0 = 1$, $C_4^1 = 4$, $C_4^2 = 6$, $C_4^3 = 4$, $C_4^4 = 1$. Phương án @2 sai hệ số của $a^2b^2$.
+#NB t1 TD,GT
+Q Sơ đồ hình cây của tích $(a + b) · (a + b) · (a + b)$ được cho trong hình bên. Mỗi đường đi từ gốc đến ngọn cho một tích của ba nhãn. Có bao nhiêu tích nhận được bằng $a^2b$?
+F cay(['',['a',['a','a','b'],['b','a','b']],['b',['a','a','b'],['b','a','b']]],{dx:2,dy:0.6})
+* $3$
+- $1$
+- $2$
+- $8$
+V bo([[0,1],[0,1],[0,1]],s=>s[0]+s[1]+s[2]===1)
+E Các đường đi cho tích bằng $a^2b$ là $a · a · b$, $a · b · a$, $b · a · a$. Vậy có $3$ tích, đúng bằng hệ số của $a^2b$ trong khai triển $(a + b)^3$. Phương án @4 là số tất cả các tích.
+#NB t1 TD
+Q Trong khai triển nhị thức Newton của $(a + b)^5$, hệ số của $a^3b^2$ là
+* $10$
+- $5$
+- $6$
+- $20$
+V kt(1,1,5)[3]
+E $(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$. Hệ số của $a^3b^2$ là $C_5^2 = 10$. Phương án @3 là hệ số của $a^2b^2$ trong khai triển $(a + b)^4$.
+#TH t2 TD
+Q Khai triển của $(x + 2)^4$ là
+* $x^4 + 8x^3 + 24x^2 + 32x + 16$
+- $x^4 + 4x^3 + 6x^2 + 4x + 16$
+- $x^4 + 8x^3 + 12x^2 + 8x + 16$
+- $x^4 + 8x^3 + 24x^2 + 32x + 8$
+V (k=>[[16,32,24,8,1],[16,4,6,4,1],[16,8,12,8,1],[8,32,24,8,1]].map(c=>c.every((v,i)=>v===k[i])))(kt(1,2,4))
+E Thay $a = x$, $b = 2$ vào công thức khai triển $(a + b)^4$: $(x + 2)^4 = x^4 + 4 · x^3 · 2 + 6 · x^2 · 2^2 + 4 · x · 2^3 + 2^4 = x^4 + 8x^3 + 24x^2 + 32x + 16$. Phương án @2 quên nhân với luỹ thừa của $2$.
+#TH t3 TD
+Q Khai triển của $(x - 1)^5$ là
+* $x^5 - 5x^4 + 10x^3 - 10x^2 + 5x - 1$
+- $x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1$
+- $x^5 - 5x^4 - 10x^3 - 10x^2 - 5x - 1$
+- $x^5 - 5x^4 + 10x^3 - 10x^2 + 5x + 1$
+V (k=>[[-1,5,-10,10,-5,1],[1,5,10,10,5,1],[-1,-5,-10,-10,-5,1],[1,5,-10,10,-5,1]].map(c=>c.every((v,i)=>v===k[i])))(kt(1,-1,5))
+E Thay $a = x$, $b = -1$ vào công thức khai triển $(a + b)^5$. Luỹ thừa bậc lẻ của $-1$ bằng $-1$, luỹ thừa bậc chẵn bằng $1$ nên các dấu xen kẽ nhau: $(x - 1)^5 = x^5 - 5x^4 + 10x^3 - 10x^2 + 5x - 1$. Phương án @4 sai dấu của số hạng cuối $(-1)^5 = -1$.
+#TH t4 TD
+Q Hệ số của $x^3$ trong khai triển của $(x + 3)^4$ là
+* $12$
+- $4$
+- $3$
+- $54$
+V kt(1,3,4)[3]
+E Số hạng chứa $x^3$ là $4 · x^3 · 3 = 12x^3$ nên hệ số là $12$. Phương án @2 quên nhân với $3$; phương án @4 là hệ số của $x^2$.
+#TH t4 TD
+Q Số hạng không chứa $x$ trong khai triển của $(2x - 1)^5$ là
+* $-1$
+- $1$
+- $32$
+- $-10$
+V kt(2,-1,5)[0]
+E Số hạng không chứa $x$ là $(-1)^5 = -1$. Phương án @2 sai dấu; phương án @3 là hệ số của $x^5$.
+#TH t6 MH tt
+Q Sản lượng lúa của một hợp tác xã mỗi năm tăng $3\%$ so với năm trước nên sau $4$ năm sẽ gấp $(1 + 0,03)^4$ lần ban đầu. Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0,03)^4$, ta ước tính được sau $4$ năm sản lượng gấp ban đầu khoảng bao nhiêu lần?
+* $1,12$
+- $1,03$
+- $1,09$
+- $1,15$
+V rd(1+4*0.03,2)
+E $(1 + 0,03)^4 ≈ 1^4 + 4 · 1^3 · 0,03 = 1 + 0,12 = 1,12$. Phương án @2 chỉ tính cho một năm; phương án @4 lấy nhầm hệ số $5$ của khai triển $(a + b)^5$.
+#TH t2 TD
+Q Cho đa thức $P(x) = (2x + 1)^4$. Xét tính đúng sai của các khẳng định sau:
++ Hệ số của $x^4$ trong khai triển của $P(x)$ là $16$. || Số hạng chứa $x^4$ là $(2x)^4 = 16x^4$.
+- Hệ số của $x^2$ trong khai triển của $P(x)$ là $6$. || Số hạng chứa $x^2$ là $6 · (2x)^2 · 1^2 = 24x^2$ nên hệ số là $24$.
++ Tổng tất cả các hệ số trong khai triển của $P(x)$ là $81$. || $P(x) = 16x^4 + 32x^3 + 24x^2 + 8x + 1$, tổng các hệ số là $16 + 32 + 24 + 8 + 1 = 81$.
+- Khai triển của $P(x)$ (sau khi rút gọn) có $4$ số hạng. || Khai triển có $5$ số hạng: $16x^4$, $32x^3$, $24x^2$, $8x$ và $1$.
+V (k=>[k[4]===16,k[2]===6,k.reduce((a,b)=>a+b,0)===81,k.filter(c=>c!==0).length===4])(kt(2,1,4))
+#TH t6 MH,GQ tt
+Q Một xã hiện có $10$ nghìn dân. Giả sử mỗi năm số dân của xã tăng $1\%$ so với năm trước. Xét tính đúng sai của các khẳng định sau:
++ Sau $1$ năm, số dân của xã là $10,1$ nghìn người. || $10 · (1 + 0,01) = 10,1$ (nghìn người).
++ Sau $5$ năm, số dân của xã là $10(1 + 0,01)^5$ nghìn người. || Mỗi năm số dân được nhân với $1 + 0,01$ nên sau $5$ năm là $10(1 + 0,01)^5$ nghìn người.
++ Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0,01)^5$, ta ước tính số dân sau $5$ năm khoảng $10,5$ nghìn người. || $10(1 + 0,01)^5 ≈ 10(1 + 5 · 0,01) = 10,5$ (nghìn người).
+- Giá trị ước tính theo hai số hạng đầu tiên lớn hơn giá trị $10(1 + 0,01)^5$. || Các số hạng còn lại của khai triển đều dương mà đã bị bỏ đi, nên giá trị ước tính nhỏ hơn giá trị $10(1 + 0,01)^5$.
+V [ok(10*1.01,10.1),true,ok(10*(1+5*0.01),10.5),10*(1+5*0.01)>10*1.01**5]
+#TH t4 TD
+Q Tìm hệ số của $x^2$ trong khai triển của $(x + 2)^5$.
+A 80
+V kt(1,2,5)[2]
+E Số hạng chứa $x^2$ là $10 · x^2 · 2^3 = 80x^2$. Vậy hệ số của $x^2$ là $80$.
+#TH t4 TD
+Q Tìm hệ số của $x^2$ trong khai triển của $(1 - 3x)^4$.
+A 54
+V kt(-3,1,4)[2]
+E Số hạng chứa $x^2$ là $6 · 1^2 · (-3x)^2 = 54x^2$. Vậy hệ số của $x^2$ là $54$.
+#TH t5 TD
+Q Biết hệ số của $x^3$ trong khai triển của $(x + a)^4$ là $20$. Tìm số thực $a$.
+A 5
+V [...Array(30).keys()].find(a=>kt(1,a,4)[3]===20)
+E Số hạng chứa $x^3$ là $4 · x^3 · a = 4a x^3$. Từ $4a = 20$ suy ra $a = 5$.
+#VD t6 MH,GQ tt
+Q Bác Lâm gửi tiết kiệm $100$ triệu đồng với lãi suất $6\%$/năm, tiền lãi mỗi năm được nhập vào vốn. Sau $4$ năm, bác nhận được $100(1 + 0,06)^4$ triệu đồng. Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0,06)^4$, hãy ước tính số tiền bác nhận được sau $4$ năm (đơn vị: triệu đồng).
+A 124
+V rd(100*(1+4*0.06),6)
+E $(1 + 0,06)^4 ≈ 1 + 4 · 0,06 = 1,24$. Vậy sau $4$ năm bác Lâm nhận được khoảng $100 · 1,24 = 124$ (triệu đồng).
+
+## kha BCADACDB khai triển nhị thức có số mũ 4 và 5, tìm hệ số và tham số, tổng các hệ số, ước tính trong bài toán tăng trưởng.
+#TH t3 TD
+Q Khai triển của $(2x - 1)^5$ là
+* $32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x - 1$
+- $32x^5 + 80x^4 + 80x^3 + 40x^2 + 10x + 1$
+- $2x^5 - 10x^4 + 20x^3 - 20x^2 + 10x - 1$
+- $32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x + 1$
+V (k=>[[-1,10,-40,80,-80,32],[1,10,40,80,80,32],[-1,10,-20,20,-10,2],[1,10,-40,80,-80,32]].map(c=>c.every((v,i)=>v===k[i])))(kt(2,-1,5))
+E $(2x - 1)^5 = (2x)^5 - 5(2x)^4 + 10(2x)^3 - 10(2x)^2 + 5(2x) - 1 = 32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x - 1$. Phương án @3 không luỹ thừa hệ số $2$ của $x$; phương án @4 sai dấu số hạng cuối.
+#TH t4 TD
+Q Hệ số của $x^3$ trong khai triển của $(3x - 2)^4$ là
+* $-216$
+- $216$
+- $-8$
+- $-24$
+V kt(3,-2,4)[3]
+E Số hạng chứa $x^3$ là $4 · (3x)^3 · (-2) = 4 · 27 · (-2) x^3 = -216x^3$. Phương án @2 sai dấu; phương án @4 lấy $4 · 3 · (-2)$ vì quên luỹ thừa số $3$.
+#TH t2 TD
+Q Rút gọn biểu thức $(x + 3)^4 + (x - 3)^4$, ta được
+* $2x^4 + 108x^2 + 162$
+- $2x^4 + 162$
+- $2x^4 + 54x^2 + 162$
+- $2x^4 + 24x^3 + 108x^2 + 216x + 162$
+V (k=>[[162,0,108,0,2],[162,0,0,0,2],[162,0,54,0,2],[162,216,108,24,2]].map(c=>c.every((v,i)=>v===k[i])))((p=>p[0].map((v,i)=>v+p[1][i]))([kt(1,3,4),kt(1,-3,4)]))
+E $(x + 3)^4 = x^4 + 12x^3 + 54x^2 + 108x + 81$ và $(x - 3)^4 = x^4 - 12x^3 + 54x^2 - 108x + 81$. Cộng lại, các số hạng bậc lẻ triệt tiêu, được $2x^4 + 108x^2 + 162$. Phương án @2 cho rằng $(a + b)^4 = a^4 + b^4$.
+#TH t5 TD
+Q Biết $(3x - 1)^5 = a_5x^5 + a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Tổng $a_5 + a_4 + a_3 + a_2 + a_1 + a_0$ bằng
+* $32$
+- $-32$
+- $1024$
+- $1$
+V kt(3,-1,5).reduce((a,b)=>a+b,0)
+E Thay $x = 1$ vào hai vế: $a_5 + a_4 + a_3 + a_2 + a_1 + a_0 = (3 · 1 - 1)^5 = 2^5 = 32$. Phương án @3 là $(3 + 1)^5$, do nhầm dấu.
+#VD t4 GQ
+Q Trong khai triển của $(x - 2y)^5$, hệ số của $x^2y^3$ là
+* $-80$
+- $80$
+- $-10$
+- $40$
+V kt(1,-2,5)[2]
+E Số hạng chứa $x^2y^3$ là $10 · x^2 · (-2y)^3 = 10 · (-8) x^2y^3 = -80x^2y^3$. Phương án @2 sai dấu; phương án @4 là hệ số của $x^3y^2$.
+#VD t5 GQ
+Q Biết hệ số của $x^2$ trong khai triển của $(1 + ax)^4$ là $54$ và $a > 0$. Giá trị của $a$ là
+* $3$
+- $9$
+- $6$
+- $27$
+V [...Array(40).keys()].find(a=>kt(a,1,4)[2]===54)
+E Số hạng chứa $x^2$ là $6 · 1^2 · (ax)^2 = 6a^2x^2$. Từ $6a^2 = 54$ suy ra $a^2 = 9$; vì $a > 0$ nên $a = 3$. Phương án @2 là giá trị của $a^2$.
+#VD t4 GQ
+Q Số hạng không chứa $x$ trong khai triển của $\left(x + \dfrac{1}{x}\right)^4$ ($x ≠ 0$) là
+* $6$
+- $4$
+- $1$
+- $0$
+V kt(1,1,4)[2]
+E $\left(x + \dfrac{1}{x}\right)^4 = x^4 + 4x^3 · \dfrac{1}{x} + 6x^2 · \dfrac{1}{x^2} + 4x · \dfrac{1}{x^3} + \dfrac{1}{x^4} = x^4 + 4x^2 + 6 + \dfrac{4}{x^2} + \dfrac{1}{x^4}$. Số hạng không chứa $x$ là $6$.
+#VD t2 GQ
+Q Hình vuông trong hình bên có độ dài cạnh bằng $(x + 2)^2$ với $x > 0$. Viết diện tích hình vuông dưới dạng đa thức của $x$ thì hệ số của $x$ là
+F {p:{A:[0,2.6],B:[2.6,2.6],C:[2.6,0],D:[0,0]},fill:['A B C D'],sg:['A B','B C','C D','D A'],an:['A D C v'],tx:[[1.3,-0.4,'(x + 2)²']],u:45}
+* $32$
+- $16$
+- $8$
+- $24$
+V kt(1,2,4)[1]
+E Diện tích hình vuông là $\left[(x + 2)^2\right]^2 = (x + 2)^4 = x^4 + 8x^3 + 24x^2 + 32x + 16$. Hệ số của $x$ là $32$. Phương án @2 là số hạng tự do; phương án @3 là hệ số của $x^3$.
+#VD t5 GQ
+Q Viết $(2 + \sqrt{3})^4 = a + b\sqrt{3}$ với $a$, $b$ là các số nguyên. Xét tính đúng sai của các khẳng định sau:
++ $a = 97$. || $a = 2^4 + 6 · 2^2 · (\sqrt{3})^2 + (\sqrt{3})^4 = 16 + 72 + 9 = 97$.
+- $b = 32$. || Phần chứa $\sqrt{3}$ gồm $4 · 2^3 · \sqrt{3} + 4 · 2 · (\sqrt{3})^3 = 32\sqrt{3} + 24\sqrt{3} = 56\sqrt{3}$ nên $b = 56$.
++ $(2 - \sqrt{3})^4 = a - b\sqrt{3}$. || Khai triển $(2 - \sqrt{3})^4$ chỉ khác khai triển $(2 + \sqrt{3})^4$ ở dấu của các số hạng chứa luỹ thừa bậc lẻ của $\sqrt{3}$.
++ $(2 + \sqrt{3})^4 + (2 - \sqrt{3})^4$ là một số nguyên chẵn. || Tổng bằng $(a + b\sqrt{3}) + (a - b\sqrt{3}) = 2a = 194$.
+V (k=>{const a=k[0]+3*k[2]+9*k[4],b=k[1]+3*k[3],m=kt(-1,2,4);return[a===97,b===32,m[0]+3*m[2]+9*m[4]===a&&m[1]+3*m[3]===-b,2*a%2===0]})(kt(1,2,4))
+#TH t6 MH,GQ tt
+Q Một chiếc xe máy mới mua có giá $40$ triệu đồng. Giả sử sau mỗi năm sử dụng, giá trị của xe giảm $5\%$ so với năm trước. Xét tính đúng sai của các khẳng định sau:
+- Sau $1$ năm, giá trị của xe là $35$ triệu đồng. || $40 · (1 - 0,05) = 38$ (triệu đồng); $35$ là lấy $40 - 5$.
++ Sau $4$ năm, giá trị của xe là $40(1 - 0,05)^4$ triệu đồng. || Mỗi năm giá trị xe được nhân với $1 - 0,05$ nên sau $4$ năm là $40(1 - 0,05)^4$ triệu đồng.
++ Dùng hai số hạng đầu tiên trong khai triển của $(1 - 0,05)^4$, ta ước tính sau $4$ năm xe còn khoảng $32$ triệu đồng. || $40(1 - 0,05)^4 ≈ 40(1 - 4 · 0,05) = 40 · 0,8 = 32$ (triệu đồng).
+- Dùng ba số hạng đầu tiên trong khai triển của $(1 - 0,05)^4$, ta ước tính sau $4$ năm xe còn khoảng $32,4$ triệu đồng. || Số hạng thứ ba là $6 · (0,05)^2 = 0,015$ nên giá trị ước tính là $40(1 - 0,2 + 0,015) = 40 · 0,815 = 32,6$ (triệu đồng).
+V [ok(40*0.95,35),true,ok(40*(1-0.2),32),ok(40*(1-0.2+6*0.0025),32.4)]
+#TH t6 MH tt
+Q Cô Hạnh đầu tư $200$ triệu đồng vào một quỹ, giá trị khoản đầu tư mỗi năm tăng $5\%$ so với năm trước. Sau $4$ năm, giá trị khoản đầu tư là $200(1 + 0,05)^4$ triệu đồng. Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0,05)^4$, hãy ước tính giá trị khoản đầu tư sau $4$ năm (đơn vị: triệu đồng).
+A 240
+V rd(200*(1+4*0.05),6)
+E $(1 + 0,05)^4 ≈ 1 + 4 · 0,05 = 1,2$. Vậy sau $4$ năm giá trị khoản đầu tư khoảng $200 · 1,2 = 240$ (triệu đồng).
+#VD t5 GQ
+Q Biết hệ số của $x^3$ trong khai triển của $(x + a)^5$ là $40$ và $a > 0$. Tìm $a$.
+A 2
+V [...Array(40).keys()].find(a=>kt(1,a,5)[3]===40)
+E Số hạng chứa $x^3$ là $10 · x^3 · a^2$. Từ $10a^2 = 40$ suy ra $a^2 = 4$; vì $a > 0$ nên $a = 2$.
+#VD t4 GQ
+Q Tìm hệ số của $x^3$ trong khai triển của đa thức $(1 + x)(1 - 2x)^4$.
+A -8
+V (k=>k[3]+k[2])(kt(-2,1,4))
+E $(1 - 2x)^4 = 1 - 8x + 24x^2 - 32x^3 + 16x^4$. Khi nhân với $1 + x$, số hạng chứa $x^3$ là $1 · (-32x^3) + x · 24x^2 = -8x^3$. Vậy hệ số của $x^3$ là $-8$.
+#VD t6 MH,GQ tt
+Q Một tỉnh hiện có $800$ nghìn dân. Giả sử mỗi năm số dân tăng $r\%$ so với năm trước, khi đó sau $5$ năm số dân của tỉnh là $800\left(1 + \dfrac{r}{100}\right)^5$ nghìn người. Dùng hai số hạng đầu tiên trong khai triển của $\left(1 + \dfrac{r}{100}\right)^5$, người ta ước tính số dân sau $5$ năm khoảng $860$ nghìn người. Tìm $r$.
+A 1,5
+V (860/800-1)*100/5
+E $800\left(1 + \dfrac{r}{100}\right)^5 ≈ 800\left(1 + \dfrac{5r}{100}\right) = 800 + 40r$. Từ $800 + 40r = 860$ suy ra $r = 1,5$.
+
+## gioi CDBABACD hệ số trong tổng và tích các khai triển, tổng các hệ số bậc chẵn, tìm tham số, ước tính và so sánh trong bài toán lãi suất.
+#TH t4 TD
+Q Hệ số của $x^3$ trong khai triển của đa thức $(1 + x)^4 + (1 + x)^5$ là
+* $14$
+- $40$
+- $10$
+- $15$
+V kt(1,1,4)[3]+kt(1,1,5)[3]
+E Hệ số của $x^3$ trong $(1 + x)^4$ là $C_4^3 = 4$, trong $(1 + x)^5$ là $C_5^3 = 10$. Vậy hệ số cần tìm là $4 + 10 = 14$. Phương án @2 lấy tích $4 · 10$.
+#VD t3 GQ
+Q Giá trị của biểu thức $(1 + \sqrt{2})^5 - (1 - \sqrt{2})^5$ được viết dưới dạng $a + b\sqrt{2}$ với $a$, $b$ là các số nguyên. Khi đó
+* $a = 0$, $b = 58$
+- $a = 0$, $b = 29$
+- $a = 82$, $b = 0$
+- $a = 41$, $b = 29$
+V (k=>{const b=2*(k[1]+2*k[3]+4*k[5]);return[b===58,b===29,false,false]})(kt(1,1,5))
+E Hai khai triển chỉ khác nhau ở dấu của các số hạng chứa luỹ thừa bậc lẻ của $\sqrt{2}$, nên hiệu bằng $2\left[5\sqrt{2} + 10(\sqrt{2})^3 + (\sqrt{2})^5\right] = 2(5 + 20 + 4)\sqrt{2} = 58\sqrt{2}$. Vậy $a = 0$, $b = 58$. Phương án @2 quên nhân $2$; phương án @3 là kết quả của tổng hai luỹ thừa.
+#VD t4 GQ
+Q Số hạng không chứa $x$ trong khai triển của $\left(x^3 + \dfrac{2}{x^2}\right)^5$ ($x ≠ 0$) là
+* $80$
+- $10$
+- $40$
+- $8$
+V [0,1,2,3,4,5].filter(k=>3*(5-k)-2*k===0).map(k=>C(5,k)*2**k)[0]
+E Các số hạng của khai triển có dạng $C_5^k (x^3)^{5 - k} · \left(\dfrac{2}{x^2}\right)^k$, số mũ của $x$ là $3(5 - k) - 2k = 15 - 5k$. Số hạng không chứa $x$ ứng với $k = 3$: $10 · x^6 · \dfrac{8}{x^6} = 80$. Phương án @2 quên nhân với $2^3$.
+#VD t5 TD,GQ
+Q Biết $(2x - 3)^4 = a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Giá trị của $a_4 + a_2 + a_0$ là
+* $313$
+- $-312$
+- $626$
+- $1$
+V (k=>k[0]+k[2]+k[4])(kt(2,-3,4))
+E Thay $x = 1$: $a_4 + a_3 + a_2 + a_1 + a_0 = (-1)^4 = 1$. Thay $x = -1$: $a_4 - a_3 + a_2 - a_1 + a_0 = (-5)^4 = 625$. Cộng hai đẳng thức: $2(a_4 + a_2 + a_0) = 626$, nên $a_4 + a_2 + a_0 = 313$. Phương án @2 là $a_3 + a_1$; phương án @3 quên chia cho $2$.
+#VD t5 GQ
+Q Biết trong khai triển của $(1 + ax)^5$ với $a ≠ 0$, hệ số của $x^3$ gấp $4$ lần hệ số của $x^2$. Giá trị của $a$ là
+* $4$
+- $2$
+- $8$
+- $\dfrac{1}{4}$
+V [...Array(40).keys()].find(a=>a>0&&kt(a,1,5)[3]===4*kt(a,1,5)[2])
+E Hệ số của $x^2$ là $10a^2$, hệ số của $x^3$ là $10a^3$. Từ $10a^3 = 4 · 10a^2$ và $a ≠ 0$ suy ra $a = 4$.
+#VD t4 GQ
+Q Trong các hệ số của khai triển $(3x + 1)^4$, hệ số lớn nhất là
+* $108$
+- $81$
+- $54$
+- $12$
+V Math.max(...kt(3,1,4))
+E $(3x + 1)^4 = 81x^4 + 108x^3 + 54x^2 + 12x + 1$. Hệ số lớn nhất là $108$ (hệ số của $x^3$). Phương án @2 là hệ số của $x^4$, không phải lớn nhất.
+#VD t1 TD,GQ
+Q Biết số thực $a$ thoả mãn $C_5^0 + aC_5^1 + a^2C_5^2 + a^3C_5^3 + a^4C_5^4 + a^5C_5^5 = 243$. Giá trị của $a$ là
+* $2$
+- $3$
+- $1$
+- $4$
+V [...Array(20).keys()].find(a=>[0,1,2,3,4,5].reduce((s,k)=>s+a**k*C(5,k),0)===243)
+E Vế trái là khai triển của $(1 + a)^5$. Từ $(1 + a)^5 = 243 = 3^5$ suy ra $1 + a = 3$, tức là $a = 2$. Phương án @2 nhầm $1 + a$ với $a$.
+#TH t6 MH tt
+Q Một vật liệu bị hao mòn, sau mỗi năm khối lượng còn lại bằng $0,96$ lần khối lượng năm trước. Dùng hai số hạng đầu tiên trong khai triển của $(1 - 0,04)^5$, ta ước tính sau $5$ năm khối lượng còn lại khoảng bao nhiêu lần khối lượng ban đầu?
+* $0,8$
+- $0,96$
+- $0,2$
+- $0,84$
+V rd(1-5*0.04,6)
+E $(1 - 0,04)^5 ≈ 1 - 5 · 0,04 = 0,8$. Phương án @3 là phần hao mòn; phương án @4 lấy nhầm hệ số $4$ của khai triển $(a + b)^4$.
+#VD t5 TD,GQ
+Q Cho $(1 - 2x)^5 = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5$. Xét tính đúng sai của các khẳng định sau:
++ $a_0 = 1$. || Thay $x = 0$ vào hai vế được $a_0 = 1^5 = 1$.
+- $a_1 = 10$. || Số hạng chứa $x$ là $5 · 1^4 · (-2x) = -10x$ nên $a_1 = -10$.
++ $a_0 + a_1 + a_2 + a_3 + a_4 + a_5 = -1$. || Thay $x = 1$ vào hai vế được tổng bằng $(1 - 2)^5 = -1$.
++ $|a_0| + |a_1| + |a_2| + |a_3| + |a_4| + |a_5| = 243$. || Các hệ số có dấu xen kẽ $+$, $-$ nên tổng các giá trị tuyệt đối bằng $a_0 - a_1 + a_2 - a_3 + a_4 - a_5$, tức là giá trị tại $x = -1$: $(1 + 2)^5 = 243$.
+V (k=>[k[0]===1,k[1]===10,k.reduce((a,b)=>a+b,0)===-1,k.reduce((a,b)=>a+Math.abs(b),0)===243])(kt(-2,1,5))
+#VD t6 MH,GQ tt
+Q Anh Tuấn có $100$ triệu đồng và xem xét hai hình thức gửi tiền trong $4$ năm. Hình thức thứ nhất: lãi suất $5\%$/năm, tiền lãi mỗi năm được nhập vào vốn. Hình thức thứ hai: sau $4$ năm nhận về đúng $120$ triệu đồng. Xét tính đúng sai của các khẳng định sau:
++ Theo hình thức thứ nhất, sau $4$ năm anh Tuấn nhận được $100(1 + 0,05)^4$ triệu đồng. || Mỗi năm số tiền được nhân với $1 + 0,05$ nên sau $4$ năm là $100(1 + 0,05)^4$ triệu đồng.
++ Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0,05)^4$, ta ước tính số tiền nhận được theo hình thức thứ nhất khoảng $120$ triệu đồng. || $100(1 + 4 · 0,05) = 120$ (triệu đồng).
+- Hai hình thức đem lại số tiền như nhau. || $120$ triệu đồng chỉ là ước tính khi đã bỏ các số hạng dương còn lại của khai triển, nên hình thức thứ nhất thực tế đem lại nhiều hơn $120$ triệu đồng.
++ Dùng ba số hạng đầu tiên trong khai triển của $(1 + 0,05)^4$, ta ước tính số tiền nhận được theo hình thức thứ nhất khoảng $121,5$ triệu đồng. || $100(1 + 4 · 0,05 + 6 · 0,05^2) = 100(1 + 0,2 + 0,015) = 121,5$ (triệu đồng).
+V [true,ok(100*(1+0.2),120),ok(100*1.05**4,120),ok(100*(1+0.2+6*0.0025),121.5)]
+#VD t4 GQ
+Q Tìm hệ số của $x^4$ trong khai triển của đa thức $(3x - 1)(x + 1)^5$.
+A 25
+V (k=>3*k[3]-k[4])(kt(1,1,5))
+E Trong khai triển $(x + 1)^5$, hệ số của $x^3$ là $10$, hệ số của $x^4$ là $5$. Khi nhân với $3x - 1$, số hạng chứa $x^4$ là $3x · 10x^3 - 1 · 5x^4 = 25x^4$. Vậy hệ số của $x^4$ là $25$.
+#VD t5 GQ
+Q Biết hệ số của $x^2$ trong khai triển của đa thức $(1 + ax)(1 + x)^4$ là $26$. Tìm số thực $a$.
+A 5
+V [...Array(40).keys()].find(a=>(k=>k[2]+a*k[1])(kt(1,1,4))===26)
+E $(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$. Khi nhân với $1 + ax$, số hạng chứa $x^2$ là $6x^2 + ax · 4x = (6 + 4a)x^2$. Từ $6 + 4a = 26$ suy ra $a = 5$.
+#VDC t4 TD,GQ
+Q Tìm hệ số của $x^3$ trong khai triển của $(1 + x + x^2)^4$.
+A 16
+V bo([[0,1,2],[0,1,2],[0,1,2],[0,1,2]],s=>s[0]+s[1]+s[2]+s[3]===3)
+E Viết $(1 + x + x^2)^4 = \left[1 + x(1 + x)\right]^4 = 1 + 4x(1 + x) + 6x^2(1 + x)^2 + 4x^3(1 + x)^3 + x^4(1 + x)^4$. Số hạng chứa $x^3$ có trong $6x^2(1 + x)^2$ là $6x^2 · 2x = 12x^3$ và trong $4x^3(1 + x)^3$ là $4x^3$. Vậy hệ số của $x^3$ là $12 + 4 = 16$.
+#VD t6 MH,GQ tt
+Q Một nhà máy năm nay sản xuất được $500$ tấn sản phẩm và đặt kế hoạch mỗi năm tăng $r\%$ so với năm trước. Dùng hai số hạng đầu tiên trong khai triển của $\left(1 + \dfrac{r}{100}\right)^5$, nhà máy ước tính sau $5$ năm sản lượng đạt khoảng $650$ tấn mỗi năm. Tìm $r$.
+A 6
+V rd((650/500-1)*100/5,6)
+E Sau $5$ năm sản lượng là $500\left(1 + \dfrac{r}{100}\right)^5 ≈ 500\left(1 + \dfrac{5r}{100}\right) = 500 + 25r$ (tấn). Từ $500 + 25r = 650$ suy ra $r = 6$.

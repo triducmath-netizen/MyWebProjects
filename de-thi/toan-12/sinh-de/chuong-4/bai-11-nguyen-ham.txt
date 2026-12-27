@@ -1,0 +1,323 @@
+@chapter Chương IV. Nguyên hàm và tích phân
+@topic Bài 11. Nguyên hàm
+@file bai-11-nguyen-ham
+@slug bai11-nguyen-ham
+@hinh bai-11
+@t1 Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số | Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$
+@t2 Vận dụng tính chất cơ bản của nguyên hàm | Nguyên hàm của tổng, hiệu, tích với một hằng số khác 0
+@t3 Tìm nguyên hàm của hàm số luỹ thừa | Bảng nguyên hàm: hàm số luỹ thừa và hàm số $y = \dfrac{1}{x}$
+@t4 Tìm nguyên hàm của hàm số lượng giác, hàm số mũ | Bảng nguyên hàm: hàm số lượng giác và hàm số mũ
+@t5 Tìm hàm số khi biết đạo hàm và điều kiện cho trước | Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm
+@t6 Bài toán thực tế về nguyên hàm | Tìm đại lượng khi biết tốc độ thay đổi của nó
+
+## tb ADBCCABD khái niệm nguyên hàm, tính chất cơ bản, bảng nguyên hàm, tìm nguyên hàm khi biết một giá trị, bài toán thực tế.
+#NB t1 TD
+Q Cho hàm số $f(x)$ xác định trên khoảng $K$. Hàm số $F(x)$ được gọi là một nguyên hàm của hàm số $f(x)$ trên $K$ nếu
+* $F'(x) = f(x)$ với mọi $x ∈ K$
+- $f'(x) = F(x)$ với mọi $x ∈ K$
+- $F(x) = f(x) + C$ với mọi $x ∈ K$, $C$ là hằng số
+- $F'(x) = f'(x)$ với mọi $x ∈ K$
+E Theo định nghĩa, $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ nếu $F'(x) = f(x)$ với mọi $x$ thuộc $K$. Phương án @2 đổi ngược vai trò của $F(x)$ và $f(x)$.
+#NB t3 TD bm
+Q Họ các nguyên hàm của hàm số $f(x) = x^4$ là
+* $\dfrac{x^5}{5} + C$
+- $4x^3 + C$
+- $x^5 + C$
+- $\dfrac{x^5}{4} + C$
+V (F=>F.map(g=>[0.5,1.3,2].every(x=>Math.abs((g(x+1e-4)-g(x-1e-4))/2e-4-x**4)<1e-5)))([x=>x**5/5,x=>4*x**3,x=>x**5,x=>x**5/4])
+E Áp dụng $\displaystyle\int x^{\alpha}\,\mathrm{d}x = \dfrac{x^{\alpha + 1}}{\alpha + 1} + C$ với $\alpha = 4$, ta được $\displaystyle\int x^4\,\mathrm{d}x = \dfrac{x^5}{5} + C$. Phương án @2 là lấy đạo hàm; phương án @3 quên chia cho $5$.
+#NB t2 TD
+Q Cho $f(x)$, $g(x)$ là hai hàm số liên tục trên $K$ và $k$ là hằng số khác $0$. Khẳng định nào sau đây **sai**?
+* $\displaystyle\int f(x) · g(x)\,\mathrm{d}x = \displaystyle\int f(x)\,\mathrm{d}x · \displaystyle\int g(x)\,\mathrm{d}x$
+- $\displaystyle\int \left[f(x) + g(x)\right]\mathrm{d}x = \displaystyle\int f(x)\,\mathrm{d}x + \displaystyle\int g(x)\,\mathrm{d}x$
+- $\displaystyle\int \left[f(x) - g(x)\right]\mathrm{d}x = \displaystyle\int f(x)\,\mathrm{d}x - \displaystyle\int g(x)\,\mathrm{d}x$
+- $\displaystyle\int kf(x)\,\mathrm{d}x = k\displaystyle\int f(x)\,\mathrm{d}x$
+E Các phương án @2, @3, @4 là tính chất cơ bản của nguyên hàm. Phương án @1 sai: chẳng hạn $f(x) = g(x) = 1$ thì $\displaystyle\int 1 · 1\,\mathrm{d}x = x + C$, còn tích của hai nguyên hàm là $(x + C_1)(x + C_2)$, có bậc hai.
+#NB t4 TD bm
+Q Họ các nguyên hàm của hàm số $f(x) = e^x - \sin x$ là
+* $e^x + \cos x + C$
+- $e^x - \cos x + C$
+- $e^x + \sin x + C$
+- $\dfrac{e^{x + 1}}{x + 1} + \cos x + C$
+V (F=>F.map(g=>[0.5,1.3,2].every(x=>Math.abs((g(x+1e-4)-g(x-1e-4))/2e-4-Math.exp(x)+Math.sin(x))<1e-5)))([x=>Math.exp(x)+Math.cos(x),x=>Math.exp(x)-Math.cos(x),x=>Math.exp(x)+Math.sin(x),x=>Math.exp(x+1)/(x+1)+Math.cos(x)])
+E Ta có $\displaystyle\int e^x\,\mathrm{d}x = e^x + C$ và $\displaystyle\int \sin x\,\mathrm{d}x = -\cos x + C$ nên $\displaystyle\int \left(e^x - \sin x\right)\mathrm{d}x = e^x + \cos x + C$. Phương án @2 sai dấu nguyên hàm của $\sin x$; phương án @4 dùng nhầm công thức của hàm số luỹ thừa cho $e^x$.
+#TH t2 TD
+Q Cho $F(x)$, $G(x)$ lần lượt là một nguyên hàm của các hàm số $f(x)$, $g(x)$ trên $\mathbb{R}$. Họ các nguyên hàm của hàm số $h(x) = 2f(x) - 3g(x) + 1$ trên $\mathbb{R}$ là
+* $2F(x) - 3G(x) + x + C$
+- $2F(x) - 3G(x) + 1 + C$
+- $2F(x) + 3G(x) + x + C$
+- $2F(x) - 3G(x) + \dfrac{x^2}{2} + C$
+V (F=>F.map(h=>[0.5,1.3,2].every(x=>Math.abs((h(x+1e-4)-h(x-1e-4))/2e-4-(2*3*x*x-3*Math.cos(x)+1))<1e-5)))([x=>2*x**3-3*Math.sin(x)+x,x=>2*x**3-3*Math.sin(x)+1,x=>2*x**3+3*Math.sin(x)+x,x=>2*x**3-3*Math.sin(x)+x*x/2])
+E Theo tính chất cơ bản: $\displaystyle\int h(x)\,\mathrm{d}x = 2\displaystyle\int f(x)\,\mathrm{d}x - 3\displaystyle\int g(x)\,\mathrm{d}x + \displaystyle\int 1\,\mathrm{d}x = 2F(x) - 3G(x) + x + C$. Phương án @2 quên lấy nguyên hàm của hằng số $1$; phương án @4 lấy nhầm nguyên hàm của $1$ thành nguyên hàm của $x$.
+#TH t5 TD,GT
+Q Parabol trong hình bên là đồ thị của hàm số bậc hai $y = F(x)$. Biết $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên $\mathbb{R}$. Khẳng định nào sau đây đúng?
+F {ax:[-1.2,5.2,-1.9,4.2],u:42,xt:[[1,''],[2,''],[3,'']],yt:[-1,3],tx:[[0.72,-0.4,'1',{size:16}],[2,0.42,'2',{size:16}],[3.32,-0.4,'3',{size:16}]],fn:['x*x-4*x+3'],p:{I:[2,-1],Ix:[2,0],Iy:[0,-1]},ds:['I Ix','I Iy']}
+* $f(x) = 2x - 4$
+- $f(x) = 2x + 4$
+- $f(x) = x^2 - 4x + 3$
+- $f(x) = \dfrac{x^3}{3} - 2x^2 + 3x$
+V (F=>[x=>2*x-4,x=>2*x+4,F,x=>x**3/3-2*x*x+3*x].map(g=>[0.5,1.3,2.2].every(x=>Math.abs((F(x+1e-4)-F(x-1e-4))/2e-4-g(x))<1e-5)))(x=>(x-1)*(x-3))
+E Đồ thị cắt trục hoành tại $x = 1$, $x = 3$ và cắt trục tung tại điểm có tung độ $3$ nên $F(x) = (x - 1)(x - 3) = x^2 - 4x + 3$. Vì $F(x)$ là một nguyên hàm của $f(x)$ nên $f(x) = F'(x) = 2x - 4$. Phương án @3 nhầm $f(x)$ với $F(x)$; phương án @4 lấy nguyên hàm của $F(x)$ thay vì đạo hàm.
+#TH t3 TD
+Q Biết $\displaystyle\int \left(ax^2 + bx\right)\mathrm{d}x = 2x^3 - 5x^2 + C$ với $a$, $b$ là các số thực. Giá trị của $a + b$ bằng
+* $-4$
+- $-3$
+- $16$
+- $4$
+V 2*3+(-5)*2
+E Ta có $ax^2 + bx = \left(2x^3 - 5x^2 + C\right)' = 6x^2 - 10x$ nên $a = 6$, $b = -10$. Vậy $a + b = -4$. Phương án @2 cộng luôn các hệ số $2$ và $-5$; phương án @3 lấy nhầm $b = 10$.
+#TH t6 MH tt
+Q Một cây giống cao $20$ cm khi đem trồng. Trong $6$ tháng đầu, tốc độ tăng chiều cao của cây là $h'(t) = 4 + t$ (cm/tháng), trong đó $t$ là số tháng kể từ khi trồng và $h(t)$ (cm) là chiều cao của cây. Công thức tính chiều cao của cây trong $6$ tháng đầu là
+* $h(t) = \dfrac{t^2}{2} + 4t + 20$
+- $h(t) = \dfrac{t^2}{2} + 4t$
+- $h(t) = t^2 + 4t + 20$
+- $h(t) = t + 24$
+V [t=>t*t/2+4*t+20,t=>t*t/2+4*t,t=>t*t+4*t+20,t=>t+24].map(h=>h(0)===20&&[1,2,5].every(t=>Math.abs((h(t+1e-4)-h(t-1e-4))/2e-4-4-t)<1e-5))
+E $h(t)$ là một nguyên hàm của $h'(t)$: $h(t) = \displaystyle\int (4 + t)\,\mathrm{d}t = 4t + \dfrac{t^2}{2} + C$. Khi đem trồng, cây cao $20$ cm nên $h(0) = 20$, suy ra $C = 20$. Vậy $h(t) = \dfrac{t^2}{2} + 4t + 20$. Phương án @2 bỏ quên chiều cao ban đầu; phương án @3 quên chia cho $2$.
+#TH t5 TD,GQ
+Q Cho hàm số $f(x) = 3x^2 - 4x + 1$ và $F(x)$ là nguyên hàm của $f(x)$ trên $\mathbb{R}$ thoả mãn $F(1) = 2$. Xét tính đúng sai của các khẳng định sau:
++ $\displaystyle\int f(x)\,\mathrm{d}x = x^3 - 2x^2 + x + C$. || $\displaystyle\int \left(3x^2 - 4x + 1\right)\mathrm{d}x = 3 · \dfrac{x^3}{3} - 4 · \dfrac{x^2}{2} + x + C = x^3 - 2x^2 + x + C$.
++ $F(0) = 2$. || $F(x) = x^3 - 2x^2 + x + C$; $F(1) = 1 - 2 + 1 + C = 2$ nên $C = 2$. Do đó $F(0) = C = 2$.
+- Hàm số $G(x) = F(x) + x$ cũng là một nguyên hàm của $f(x)$ trên $\mathbb{R}$. || $G'(x) = F'(x) + 1 = f(x) + 1 ≠ f(x)$. Hai nguyên hàm của cùng một hàm số chỉ hơn kém nhau một hằng số.
++ Phương trình $F(x) = 2$ có đúng hai nghiệm phân biệt. || $F(x) = 2 \Leftrightarrow x^3 - 2x^2 + x = 0 \Leftrightarrow x(x - 1)^2 = 0 \Leftrightarrow x = 0$ hoặc $x = 1$.
+V ((f,F,d)=>[[0.3,1.7].every(x=>Math.abs(d(F,x)-f(x))<1e-5),F(1)===2&&F(0)===2,[0.3,1.7].every(x=>Math.abs(d(y=>F(y)+y,x)-f(x))<1e-5),[...Array(41)].filter((_,i)=>Math.abs(F(i/2-10)-2)<1e-9).length===2])(x=>3*x*x-4*x+1,x=>x**3-2*x*x+x+2,(g,x)=>(g(x+1e-4)-g(x-1e-4))/2e-4)
+#TH t6 MH,GQ tt
+Q Một ô tô đang chạy với vận tốc $10$ m/s thì người lái tăng tốc. Vận tốc của ô tô sau $t$ giây kể từ lúc bắt đầu tăng tốc là $v(t) = 10 + 2t$ (m/s) với $0 ≤ t ≤ 10$. Gọi $S(t)$ (mét) là quãng đường ô tô đi được sau $t$ giây kể từ lúc bắt đầu tăng tốc. Xét tính đúng sai của các khẳng định sau:
++ $S(t)$ là một nguyên hàm của $v(t)$. || Theo ý nghĩa cơ học của đạo hàm, $S'(t) = v(t)$ nên $S(t)$ là một nguyên hàm của $v(t)$.
+- $S(t) = t^2 + 10t + 10$. || $S(t) = \displaystyle\int (10 + 2t)\,\mathrm{d}t = t^2 + 10t + C$. Vì $S(0) = 0$ nên $C = 0$ và $S(t) = t^2 + 10t$.
++ Sau $5$ giây kể từ lúc bắt đầu tăng tốc, ô tô đi được $75$ m. || $S(5) = 5^2 + 10 · 5 = 75$ (m).
+- Kể từ lúc bắt đầu tăng tốc, ô tô đi hết $200$ m đầu tiên trong $9$ giây. || $S(t) = 200 \Leftrightarrow t^2 + 10t - 200 = 0 \Leftrightarrow t = 10$ hoặc $t = -20$ (loại). Ô tô cần $10$ giây, không phải $9$ giây.
+V (S=>[[1,4].every(t=>Math.abs((S(t+1e-4)-S(t-1e-4))/2e-4-10-2*t)<1e-5),S(0)===10,S(5)===75,S(9)===200])(t=>t*t+10*t)
+#TH t5 TD,GQ
+Q Cho hàm số $y = f(x)$ xác định trên khoảng $(0; +∞)$. Biết $f'(x) = 2x + \dfrac{4}{x^2}$ với mọi $x ∈ (0; +∞)$ và $f(1) = 3$. Tính $f(2)$.
+A 8
+V (g=>g(2)+3-g(1))(x=>x*x-4/x)
+E $f(x) = \displaystyle\int \left(2x + \dfrac{4}{x^2}\right)\mathrm{d}x = x^2 - \dfrac{4}{x} + C$ trên khoảng $(0; +∞)$. Từ $f(1) = 1 - 4 + C = 3$ suy ra $C = 6$. Vậy $f(2) = 4 - 2 + 6 = 8$.
+#TH t4 TD
+Q Biết $\displaystyle\int \left(3\cos x - 4\sin x\right)\mathrm{d}x = a\sin x + b\cos x + C$ với $a$, $b$ là các số nguyên. Tính $a + b$.
+A 7
+V ((a,b)=>[0.4,1.1,2.5].every(x=>Math.abs(a*Math.cos(x)-b*Math.sin(x)-3*Math.cos(x)+4*Math.sin(x))<1e-9)?a+b:NaN)(3,4)
+E Ta có $\displaystyle\int \left(3\cos x - 4\sin x\right)\mathrm{d}x = 3\sin x - 4 · (-\cos x) + C = 3\sin x + 4\cos x + C$. Do đó $a = 3$, $b = 4$ và $a + b = 7$.
+#VD t6 MH,GQ tt
+Q Một cửa hàng bán một loại áo. Gọi $R(x)$ (nghìn đồng) là doanh thu khi bán được $x$ chiếc áo. Tốc độ thay đổi của doanh thu được cho bởi $R'(x) = 200 - 0,2x$ (nghìn đồng/chiếc). Khi chưa bán được chiếc nào thì doanh thu bằng $0$. Hỏi khi bán được $100$ chiếc áo thì doanh thu của cửa hàng là bao nhiêu **triệu đồng**?
+A 19
+V Math.round(200*100-0.2*100*100/2)/1000
+E $R(x) = \displaystyle\int (200 - 0,2x)\,\mathrm{d}x = 200x - 0,1x^2 + C$. Vì $R(0) = 0$ nên $C = 0$. Khi bán được $100$ chiếc áo: $R(100) = 200 · 100 - 0,1 · 100^2 = 20\,000 - 1\,000 = 19\,000$ (nghìn đồng), tức là $19$ triệu đồng.
+#VD t5 GT,GQ
+Q Đường thẳng trong hình bên là đồ thị của hàm số $y = f(x)$. Gọi $F(x)$ là nguyên hàm của $f(x)$ trên $\mathbb{R}$ thoả mãn $F(0) = 5$. Tính $F(4)$.
+F {ax:[-1.8,4,-3.4,4],u:44,xt:[[1,''],2],yt:[-2,2],tx:[[1.28,-0.38,'1',{size:16}]],fn:['2*x-2'],p:{Q:[2,2],Qx:[2,0],Qy:[0,2]},ds:['Q Qx','Q Qy']}
+A 13
+V ((a,b)=>a*16/2+b*4+5)((0-(-2))/(1-0),-2)
+E Đường thẳng có dạng $y = ax + b$, đi qua các điểm $(0; -2)$ và $(1; 0)$ nên $b = -2$, $a = 2$, tức là $f(x) = 2x - 2$. Suy ra $F(x) = \displaystyle\int (2x - 2)\,\mathrm{d}x = x^2 - 2x + C$. Từ $F(0) = 5$ ta có $C = 5$. Vậy $F(4) = 16 - 8 + 5 = 13$.
+
+## kha CABDBADC biến đổi biểu thức trước khi tìm nguyên hàm, liên hệ giữa đồ thị hàm số và nguyên hàm, xác định hằng số, bài toán chuyển động và tăng trưởng.
+#TH t1 TD
+Q Cho $F(x)$ và $G(x)$ là hai nguyên hàm của hàm số $f(x)$ trên $\mathbb{R}$. Biết $F(1) = 5$, $G(1) = 2$ và $G(3) = 6$. Giá trị của $F(3)$ bằng
+* $9$
+- $3$
+- $6$
+- $13$
+V 6+(5-2)
+E Hai nguyên hàm của cùng một hàm số trên $\mathbb{R}$ hơn kém nhau một hằng số: $F(x) = G(x) + C$. Từ $F(1) = G(1) + C$ suy ra $C = 5 - 2 = 3$. Vậy $F(3) = G(3) + 3 = 9$. Phương án @2 lấy nhầm $F(3) = G(3) - 3$; phương án @4 cộng cả ba số đã cho.
+#TH t3 TD,GQ
+Q Biết $\displaystyle\int \dfrac{(2x - 3)^2}{x}\,\mathrm{d}x = ax^2 + bx + c\ln x + C$ trên khoảng $(0; +∞)$, với $a$, $b$, $c$ là các số nguyên. Giá trị của $a + b + c$ bằng
+* $-1$
+- $1$
+- $11$
+- $23$
+V ((a,b,c)=>[0.5,1.3,2].every(x=>Math.abs(2*a*x+b+c/x-(2*x-3)**2/x)<1e-9)?a+b+c:NaN)(2,-12,9)
+E Với $x > 0$: $\dfrac{(2x - 3)^2}{x} = \dfrac{4x^2 - 12x + 9}{x} = 4x - 12 + \dfrac{9}{x}$. Do đó $\displaystyle\int \dfrac{(2x - 3)^2}{x}\,\mathrm{d}x = 2x^2 - 12x + 9\ln x + C$, suy ra $a = 2$, $b = -12$, $c = 9$ và $a + b + c = -1$. Phương án @2 quên chia hệ số của $x^2$ cho $2$; phương án @3 bỏ sót số hạng $-12x$ khi khai triển.
+#TH t4 TD,GQ
+Q Biết $\displaystyle\int 6\sin^2\dfrac{x}{2}\,\mathrm{d}x = ax + b\sin x + C$ với $a$, $b$ là các số nguyên. Giá trị của tích $ab$ bằng
+* $-9$
+- $9$
+- $-36$
+- $36$
+V ((a,b)=>[0.5,1.3,2].every(x=>Math.abs(a+b*Math.cos(x)-6*Math.sin(x/2)**2)<1e-9)?a*b:NaN)(3,-3)
+E Dùng công thức hạ bậc: $6\sin^2\dfrac{x}{2} = 6 · \dfrac{1 - \cos x}{2} = 3 - 3\cos x$. Do đó $\displaystyle\int 6\sin^2\dfrac{x}{2}\,\mathrm{d}x = 3x - 3\sin x + C$, suy ra $a = 3$, $b = -3$ và $ab = -9$. Phương án @2 sai dấu nguyên hàm của $\cos x$; phương án @3 quên chia cho $2$ khi hạ bậc.
+#VD t5 GT,TD
+Q Parabol trong hình bên là đồ thị của hàm số $y = f(x)$. Gọi $F(x)$ là một nguyên hàm của $f(x)$ trên $\mathbb{R}$. Khẳng định nào sau đây đúng?
+F {ax:[-2.6,4.6,-4.8,3.4],u:38,xt:[[-1,''],[1,''],[3,'']],yt:[-4,[-3,'']],tx:[[-1.45,-0.45,'−1',{size:16}],[1,0.45,'1',{size:16}],[3.4,-0.45,'3',{size:16}],[-0.65,-3.05,'−3',{size:16}]],fn:['x*x-2*x-3'],p:{I:[1,-4],Ix:[1,0],Iy:[0,-4]},ds:['I Ix','I Iy']}
+* Hàm số $F(x)$ đạt cực tiểu tại $x = 3$
+- Hàm số $F(x)$ đạt cực tiểu tại $x = 1$
+- Hàm số $F(x)$ nghịch biến trên khoảng $(-∞; 1)$
+- Hàm số $F(x)$ đồng biến trên khoảng $(-1; 3)$
+V (f=>[f(2.9)<0&&f(3.1)>0,f(0.9)<0&&f(1.1)>0,[-5,-2,0].every(x=>f(x)<=0),[-0.5,1,2.5].every(x=>f(x)>=0)])(x=>x*x-2*x-3)
+E Vì $F'(x) = f(x)$ nên xét dấu $f(x)$ trên đồ thị: $f(x) > 0$ khi $x < -1$ hoặc $x > 3$; $f(x) < 0$ khi $-1 < x < 3$. Vậy $F(x)$ đồng biến trên $(-∞; -1)$ và $(3; +∞)$, nghịch biến trên $(-1; 3)$, đạt cực đại tại $x = -1$ và đạt cực tiểu tại $x = 3$. Các phương án @2 và @3 nhầm đồ thị của $f(x)$ với đồ thị của $F(x)$.
+#TH t2 TD
+Q Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ thoả mãn $\displaystyle\int f(x)\,\mathrm{d}x = x^3 - 2x + C$. Khi đó $\displaystyle\int \left[2f(x) - 6x\right]\mathrm{d}x$ bằng
+* $2x^3 - 3x^2 - 4x + C$
+- $2x^3 - 4x - 6 + C$
+- $2x^3 - 6x^2 - 4x + C$
+- $2x^3 - 3x^2 - 2x + C$
+V [x=>2*x**3-3*x*x-4*x,x=>2*x**3-4*x-6,x=>2*x**3-6*x*x-4*x,x=>2*x**3-3*x*x-2*x].map(h=>[0.5,1.3,2].every(x=>Math.abs((h(x+1e-4)-h(x-1e-4))/2e-4-(2*(3*x*x-2)-6*x))<1e-5))
+E $\displaystyle\int \left[2f(x) - 6x\right]\mathrm{d}x = 2\displaystyle\int f(x)\,\mathrm{d}x - 6\displaystyle\int x\,\mathrm{d}x = 2\left(x^3 - 2x\right) - 3x^2 + C = 2x^3 - 3x^2 - 4x + C$. Phương án @2 lấy đạo hàm của $6x$ thay vì nguyên hàm; phương án @4 chỉ nhân $2$ với số hạng đầu.
+#VD t1 TD,GQ
+Q Biết hàm số $F(x) = ax\sin x + b\cos x$ ($a$, $b$ là các số thực) là một nguyên hàm của hàm số $f(x) = 3x\cos x + \sin x$ trên $\mathbb{R}$. Giá trị của tích $ab$ bằng
+* $6$
+- $-6$
+- $12$
+- $3$
+V ((a,b)=>[0.5,1.3,2].every(x=>Math.abs(a*Math.sin(x)+a*x*Math.cos(x)-b*Math.sin(x)-3*x*Math.cos(x)-Math.sin(x))<1e-9)?a*b:NaN)(3,2)
+E $F'(x) = a\sin x + ax\cos x - b\sin x = ax\cos x + (a - b)\sin x$. Vì $F'(x) = f(x)$ với mọi $x ∈ \mathbb{R}$ nên $a = 3$ và $a - b = 1$, suy ra $b = 2$. Vậy $ab = 6$. Phương án @2 do lấy nhầm $(\cos x)' = \sin x$, dẫn tới $a + b = 1$ và $b = -2$.
+#VD t6 MH,GQ tt
+Q Từ sân thượng của một toà nhà, ở độ cao $10$ m so với mặt đất, một quả pháo hoa được bắn thẳng đứng lên trên. Vận tốc của quả pháo sau $t$ giây là $v(t) = 39,2 - 9,8t$ (m/s), chọn chiều dương hướng lên. Độ cao lớn nhất so với mặt đất mà quả pháo đạt được là
+* $88,4$ m
+- $78,4$ m
+- $166,8$ m
+- $10$ m
+V Math.round((10+39.2*4-4.9*16)*10)/10
+E Độ cao $h(t)$ của quả pháo so với mặt đất là một nguyên hàm của $v(t)$: $h(t) = 39,2t - 4,9t^2 + C$. Vì $h(0) = 10$ nên $C = 10$. Quả pháo lên cao nhất khi $v(t) = 0$, tức là $t = 4$ (giây). Khi đó $h(4) = 39,2 · 4 - 4,9 · 16 + 10 = 88,4$ (m). Phương án @2 quên độ cao ban đầu $10$ m; phương án @4 lấy sai nguyên hàm của $9,8t$ là $9,8t^2$.
+#VD t5 GQ
+Q Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 3\sqrt{x} + \dfrac{1}{\sqrt{x}}$ trên khoảng $(0; +∞)$ thoả mãn $F(1) = 5$. Giá trị của $F(4)$ bằng
+* $21$
+- $20$
+- $25$
+- $16$
+V (g=>g(4)+5-g(1))(x=>2*x*Math.sqrt(x)+2*Math.sqrt(x))
+E $F(x) = \displaystyle\int \left(3x^{\frac{1}{2}} + x^{-\frac{1}{2}}\right)\mathrm{d}x = 3 · \dfrac{2}{3}x\sqrt{x} + 2\sqrt{x} + C = 2x\sqrt{x} + 2\sqrt{x} + C$. Từ $F(1) = 4 + C = 5$ suy ra $C = 1$. Vậy $F(4) = 16 + 4 + 1 = 21$. Phương án @2 quên hằng số $C$; phương án @3 lấy nhầm $C = F(1) = 5$.
+#TH t5 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $\mathbb{R}$. Hệ số góc của tiếp tuyến của đồ thị $(C)$ tại điểm $M(x; f(x))$ bất kì thuộc $(C)$ là $k = 3x^2 - 12x + 9$. Biết $(C)$ đi qua điểm $A(0; -1)$. Xét tính đúng sai của các khẳng định sau:
++ $f(x)$ là một nguyên hàm của hàm số $g(x) = 3x^2 - 12x + 9$ trên $\mathbb{R}$. || Hệ số góc của tiếp tuyến tại $M(x; f(x))$ là $f'(x)$ nên $f'(x) = 3x^2 - 12x + 9 = g(x)$ với mọi $x ∈ \mathbb{R}$.
+- $f(x) = x^3 - 6x^2 + 9x + 1$. || $f(x) = x^3 - 6x^2 + 9x + C$; $(C)$ đi qua $A(0; -1)$ nên $f(0) = -1$, suy ra hằng số bằng $-1$ và $f(x) = x^3 - 6x^2 + 9x - 1$.
++ Giá trị cực đại của hàm số $f(x)$ bằng $3$. || $f'(x) = 3(x - 1)(x - 3)$ đổi dấu từ dương sang âm khi qua $x = 1$ nên giá trị cực đại là $f(1) = 1 - 6 + 9 - 1 = 3$.
++ Đồ thị $(C)$ cắt trục hoành tại ba điểm phân biệt. || Giá trị cực đại $f(1) = 3 > 0$ và giá trị cực tiểu $f(3) = 27 - 54 + 27 - 1 = -1 < 0$ trái dấu nhau nên phương trình $f(x) = 0$ có ba nghiệm phân biệt.
+N Hình vẽ đồ thị sẽ làm lộ giá trị cực đại và số giao điểm với trục hoành.
+V (f=>[[0.4,2.2].every(x=>Math.abs((f(x+1e-4)-f(x-1e-4))/2e-4-3*x*x+12*x-9)<1e-5),f(0)===1,f(1)===3&&f(0.9)<3&&f(1.1)<3,f(1)*f(3)<0])(x=>x**3-6*x*x+9*x-1)
+#VD t6 MH,GQ tt
+Q Trong một thí nghiệm, người ta nuôi cấy một quần thể vi khuẩn ban đầu có $500$ con. Gọi $N(t)$ là số lượng vi khuẩn sau $t$ ngày ($0 ≤ t ≤ 10$). Biết tốc độ tăng số lượng vi khuẩn là $N'(t) = 150\sqrt{t}$ (con/ngày). Xét tính đúng sai của các khẳng định sau:
+- $N'(t)$ là một nguyên hàm của $N(t)$. || Ngược lại: đạo hàm của $N(t)$ là $N'(t)$ nên $N(t)$ là một nguyên hàm của $N'(t)$.
++ $N(t) = 100t\sqrt{t} + 500$. || $N(t) = \displaystyle\int 150t^{\frac{1}{2}}\,\mathrm{d}t = 150 · \dfrac{2}{3}t\sqrt{t} + C = 100t\sqrt{t} + C$. Vì $N(0) = 500$ nên $C = 500$.
++ Sau $4$ ngày, quần thể có $1\,300$ con. || $N(4) = 100 · 4 · 2 + 500 = 1\,300$ (con).
+- Sau $9$ ngày, số lượng vi khuẩn gấp hơn $7$ lần số lượng ban đầu. || $N(9) = 100 · 9 · 3 + 500 = 3\,200$ (con), gấp $3\,200 : 500 = 6,4$ lần số lượng ban đầu.
+V (N=>[false,N(0)===500&&[1,4].every(t=>Math.abs((N(t+1e-4)-N(t-1e-4))/2e-4-150*Math.sqrt(t))<1e-4),N(4)===1300,N(9)/500>7])(t=>100*t*Math.sqrt(t)+500)
+#VD t5 GT,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $\mathbb{R}$ và $f(0) = 2$. Đồ thị của hàm số $y = f'(x)$ là parabol có đỉnh $I(1; 3)$ như hình bên. Tìm giá trị cực đại của hàm số $f(x)$.
+F {ax:[-1.4,3.6,-3.2,4.2],u:44,O:'nw',xt:[1,[2,'']],yt:[3],tx:[[2.3,0.38,'2',{size:16}]],fn:['-3*x*x+6*x'],p:{I:[1,3,'n'],Ix:[1,0],Iy:[0,3]},ds:['I Ix','I Iy']}
+A 6
+V (a=>(g=>g(2)+2-g(0))(x=>a*x**3/3-a*x*x))(3/(1*(1-2)))
+E Parabol cắt trục hoành tại $x = 0$, $x = 2$ nên $f'(x) = ax(x - 2)$; đỉnh $I(1; 3)$ cho $-a = 3$, tức là $a = -3$ và $f'(x) = -3x^2 + 6x$. Suy ra $f(x) = -x^3 + 3x^2 + C$; từ $f(0) = 2$ ta có $C = 2$. Trên hình, $f'(x)$ đổi dấu từ dương sang âm khi qua $x = 2$ nên hàm số đạt cực đại tại $x = 2$. Giá trị cực đại là $f(2) = -8 + 12 + 2 = 6$.
+#TH t4 GQ
+Q Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 3^x\ln 3 + 2x$ trên $\mathbb{R}$ thoả mãn $F(0) = 4$. Tính $F(2)$.
+A 16
+V (g=>g(2)+4-g(0))(x=>3**x+x*x)
+E $F(x) = \ln 3 · \dfrac{3^x}{\ln 3} + x^2 + C = 3^x + x^2 + C$. Từ $F(0) = 1 + C = 4$ suy ra $C = 3$. Vậy $F(2) = 9 + 4 + 3 = 16$.
+#VD t6 MH,GQ tt
+Q Một ô tô đang chạy với vận tốc không đổi $20$ m/s thì người lái phát hiện chướng ngại vật phía trước. Sau $1$ giây phản ứng (trong thời gian này ô tô vẫn chạy với vận tốc $20$ m/s), người lái đạp phanh. Kể từ lúc đạp phanh, ô tô chuyển động chậm dần với vận tốc $v(t) = 20 - 5t$ (m/s), trong đó $t$ là thời gian tính bằng giây, cho đến khi dừng hẳn. Tính quãng đường (đơn vị: mét) ô tô đi được từ lúc người lái phát hiện chướng ngại vật đến lúc dừng hẳn.
+A 60
+V 20*1+(T=>20*T-5*T*T/2)(20/5)
+E Trong $1$ giây phản ứng, ô tô đi được $20 · 1 = 20$ (m). Gọi $S(t)$ là quãng đường đi được sau $t$ giây kể từ lúc đạp phanh: $S(t) = \displaystyle\int (20 - 5t)\,\mathrm{d}t = 20t - \dfrac{5t^2}{2} + C$, với $S(0) = 0$ nên $C = 0$. Ô tô dừng khi $20 - 5t = 0$, tức là $t = 4$ (giây); $S(4) = 80 - 40 = 40$ (m). Tổng quãng đường là $20 + 40 = 60$ (m).
+#VDC t3 TD,GQ
+Q Cho hàm số $f(x)$ xác định trên $\mathbb{R} \setminus \{0\}$ thoả mãn $f'(x) = 2x - \dfrac{4}{x^2}$ với mọi $x ≠ 0$, $f(1) = 3$ và $f(-1) = 1$. Tính $f(2) + f(-2)$.
+A 10
+V (g=>g(2)+3-g(1)+g(-2)+1-g(-1))(x=>x*x+4/x)
+E Nguyên hàm của $2x - \dfrac{4}{x^2}$ trên mỗi khoảng $(-∞; 0)$, $(0; +∞)$ có dạng $x^2 + \dfrac{4}{x} + C$, nhưng hằng số trên hai khoảng có thể khác nhau.
+E Trên $(0; +∞)$: $f(x) = x^2 + \dfrac{4}{x} + C_1$; $f(1) = 5 + C_1 = 3$ nên $C_1 = -2$ và $f(2) = 4 + 2 - 2 = 4$.
+E Trên $(-∞; 0)$: $f(x) = x^2 + \dfrac{4}{x} + C_2$; $f(-1) = -3 + C_2 = 1$ nên $C_2 = 4$ và $f(-2) = 4 - 2 + 4 = 6$.
+E Vậy $f(2) + f(-2) = 10$.
+
+## gioi DBCAACDB tìm tham số để có nguyên hàm, nguyên hàm của hàm ẩn, khai thác đồ thị của đạo hàm, hàm số cho bởi nhiều công thức, bài toán chuyển động và kinh tế.
+#TH t1 TD
+Q Tìm tất cả các giá trị của tham số $m$ để hàm số $F(x) = m^2x^3 + (m + 2)x^2 + 1$ là một nguyên hàm của hàm số $f(x) = 12x^2 + 8x$ trên $\mathbb{R}$.
+* $m = 2$
+- $m = -2$
+- $m = 2$ hoặc $m = -2$
+- Không có giá trị nào của $m$
+V [[2],[-2],[2,-2],[]].map(s=>JSON.stringify([-3,-2,-1,0,1,2,3].filter(m=>3*m*m===12&&2*(m+2)===8).sort())===JSON.stringify(s.sort()))
+E $F'(x) = 3m^2x^2 + 2(m + 2)x$. $F(x)$ là một nguyên hàm của $f(x)$ khi $F'(x) = f(x)$ với mọi $x ∈ \mathbb{R}$, tức là $3m^2 = 12$ và $2(m + 2) = 8$. Điều kiện thứ nhất cho $m = \pm 2$, điều kiện thứ hai cho $m = 2$. Vậy $m = 2$. Phương án @3 chỉ xét hệ số của $x^2$ mà quên hệ số của $x$.
+#VD t2 TD,GQ
+Q Cho hai hàm số $f(x)$, $g(x)$ liên tục trên $\mathbb{R}$ thoả mãn $\displaystyle\int \left[f(x) + g(x)\right]\mathrm{d}x = x^3 + x + C$ và $\displaystyle\int \left[f(x) - g(x)\right]\mathrm{d}x = x^3 - 3x + C$. Khi đó $\displaystyle\int \left[2f(x) - 3g(x)\right]\mathrm{d}x$ bằng
+* $2x^3 - 8x + C$
+- $2x^3 + 4x + C$
+- $2x^3 - 5x + C$
+- $4x^3 - 16x + C$
+V [x=>2*x**3-8*x,x=>2*x**3+4*x,x=>2*x**3-5*x,x=>4*x**3-16*x].map(h=>[0.5,1.3,2].every(x=>{const p=3*x*x+1,q=3*x*x-3,f=(p+q)/2,g=(p-q)/2;return Math.abs((h(x+1e-4)-h(x-1e-4))/2e-4-2*f+3*g)<1e-5}))
+E Cộng và trừ hai đẳng thức: $2\displaystyle\int f(x)\,\mathrm{d}x = 2x^3 - 2x + C$ và $2\displaystyle\int g(x)\,\mathrm{d}x = 4x + C$. Do đó $\displaystyle\int f(x)\,\mathrm{d}x = x^3 - x + C$, $\displaystyle\int g(x)\,\mathrm{d}x = 2x + C$ (ta vẫn viết $C$ cho hằng số tuỳ ý). Vậy $\displaystyle\int \left[2f(x) - 3g(x)\right]\mathrm{d}x = 2\left(x^3 - x\right) - 3 · 2x + C = 2x^3 - 8x + C$. Phương án @2 sai dấu trước $3g(x)$; phương án @4 quên chia cho $2$ khi tìm $f(x)$ và $g(x)$.
+#VD t4 TD,GQ
+Q Biết $\displaystyle\int \left(2\tan x + \cot x\right)^2\mathrm{d}x = a\tan x + b\cot x + cx + C$ với $a$, $b$, $c$ là các số nguyên. Giá trị của $a + b + c$ bằng
+* $2$
+- $4$
+- $7$
+- $-2$
+V ((a,b,c)=>[0.5,1.1,2].every(x=>Math.abs(a/Math.cos(x)**2-b/Math.sin(x)**2+c-(2*Math.tan(x)+1/Math.tan(x))**2)<1e-9)?a+b+c:NaN)(4,-1,-1)
+E Vì $\tan x · \cot x = 1$ nên $(2\tan x + \cot x)^2 = 4\tan^2 x + 4 + \cot^2 x$. Mặt khác $\tan^2 x = \dfrac{1}{\cos^2 x} - 1$, $\cot^2 x = \dfrac{1}{\sin^2 x} - 1$ nên biểu thức bằng $\dfrac{4}{\cos^2 x} + \dfrac{1}{\sin^2 x} - 1$. Nguyên hàm là $4\tan x - \cot x - x + C$, suy ra $a = 4$, $b = -1$, $c = -1$ và $a + b + c = 2$. Phương án @2 sai dấu nguyên hàm của $\dfrac{1}{\sin^2 x}$; phương án @4 bỏ sót số hạng $4$ khi khai triển.
+#VD t5 GT,TD
+Q Hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $F(x)$ là một nguyên hàm của $f(x)$ trên $\mathbb{R}$. Số điểm cực trị của hàm số $G(x) = F(x) + 2x$ là
+F {ax:[-2.9,2.9,-3.6,3.6],u:46,O:'se',xt:[[-1,''],1,[2,'']],yt:[[-2,''],2],tx:[[-1,0.38,'−1',{size:16}],[2.15,0.38,'2',{size:16}],[0.32,-2.32,'−2',{size:16}]],fn:['-x*x*x+3*x'],p:{M:[1,2],Mx:[1,0],My:[0,2],N:[-1,-2],Nx:[-1,0],R:[2,-2],Rx:[2,0]},ds:['M Mx','M My','N Nx','N R','R Rx']}
+* $1$
+- $2$
+- $3$
+- $0$
+V (f=>{let n=0;for(let i=-500;i<500;i++){const u=f(i/100+0.003)+2,v=f((i+1)/100+0.003)+2;if(u*v<0)n++}return n})(x=>-x*x*x+3*x)
+E $G'(x) = F'(x) + 2 = f(x) + 2$ nên $G'(x) = 0 \Leftrightarrow f(x) = -2$. Đường thẳng $y = -2$ tiếp xúc với đồ thị tại điểm có hoành độ $-1$ và cắt đồ thị tại điểm có hoành độ $2$. Khi qua $x = -1$, $f(x) + 2$ không đổi dấu (đồ thị nằm phía trên đường thẳng $y = -2$ ở cả hai bên); khi qua $x = 2$, $f(x) + 2$ đổi dấu từ dương sang âm. Vậy $G(x)$ có đúng $1$ điểm cực trị. Phương án @2 tính cả $x = -1$; phương án @3 đếm số giao điểm của đồ thị $f(x)$ với trục hoành.
+#VD t6 MH,GQ tt
+Q Người ta theo dõi số lượt xem của một video đang được chia sẻ nhanh trên mạng xã hội. Lúc bắt đầu theo dõi, video có $1\,500$ lượt xem. Gọi $N(t)$ là số lượt xem của video sau $t$ giờ theo dõi. Trong những giờ đầu, tốc độ tăng số lượt xem là $N'(t) = 1\,000 · 2^t · \ln 2$ (lượt/giờ). Sau bao lâu kể từ lúc bắt đầu theo dõi thì video có $16\,500$ lượt xem?
+M Phải tự tìm hàm N(t) từ N'(t) và N(0) rồi mới lập được phương trình.
+* $4$ giờ
+- $3$ giờ
+- $5$ giờ
+- $15$ giờ
+V Math.round(Math.log2((16500-(1500-1000))/1000)*1e9)/1e9
+E $N(t) = \displaystyle\int 1\,000 · 2^t · \ln 2\,\mathrm{d}t = 1\,000 · 2^t + C$. Vì $N(0) = 1\,500$ nên $1\,000 + C = 1\,500$, tức là $C = 500$. Từ $1\,000 · 2^t + 500 = 16\,500$ suy ra $2^t = 16$, tức là $t = 4$. Vậy sau $4$ giờ video có $16\,500$ lượt xem. Lỗi thường gặp là lấy $C = N(0) = 1\,500$: khi đó $2^t = 15$, và nếu bỏ quên luỹ thừa thì chọn nhầm phương án @4.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x)$ có đạo hàm trên khoảng $(0; +∞)$ thoả mãn $f(x) + xf'(x) = 3x^2 - 4x$ với mọi $x > 0$ và $f(1) = 2$. Giá trị của $f(3)$ bằng
+* $4$
+- $3$
+- $12$
+- $9$
+V (g=>(g(3)+1*2-g(1))/3)(x=>x**3-2*x*x)
+E Ta có $\left[xf(x)\right]' = f(x) + xf'(x) = 3x^2 - 4x$ nên $xf(x)$ là một nguyên hàm của $3x^2 - 4x$: $xf(x) = x^3 - 2x^2 + C$. Thay $x = 1$: $f(1) = -1 + C = 2$ nên $C = 3$. Thay $x = 3$: $3f(3) = 27 - 18 + 3 = 12$, suy ra $f(3) = 4$. Phương án @2 quên hằng số $C$; phương án @3 quên chia cho $3$.
+#VD t1 TD,GQ
+Q Biết hàm số $F(x) = \left(x^2 + ax + b\right)e^x$ là một nguyên hàm của hàm số $f(x) = \left(x^2 + 6x + 1\right)e^x$ trên $\mathbb{R}$. Giá trị của tích $ab$ bằng
+* $-12$
+- $6$
+- $4$
+- $20$
+V ((a,b)=>[0.5,1.3,2].every(x=>Math.abs(2*x+a+x*x+a*x+b-x*x-6*x-1)<1e-9)?a*b:NaN)(4,-3)
+E $F'(x) = (2x + a)e^x + \left(x^2 + ax + b\right)e^x = \left[x^2 + (a + 2)x + a + b\right]e^x$. Đồng nhất với $f(x)$: $a + 2 = 6$ và $a + b = 1$, suy ra $a = 4$, $b = -3$. Vậy $ab = -12$. Phương án @2 coi nguyên hàm của $f(x)$ chính là $f(x)$ nên lấy $a = 6$, $b = 1$; phương án @4 sai dấu khi tính $b$ ($b = 5$).
+#TH t1 TD
+Q Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $\mathbb{R}$. Khẳng định nào sau đây luôn đúng?
+* Nếu $f(x) > 0$ với mọi $x ∈ \mathbb{R}$ thì $F(x)$ đồng biến trên $\mathbb{R}$
+- Nếu $f(x) > 0$ với mọi $x ∈ \mathbb{R}$ thì $F(x) > 0$ với mọi $x ∈ \mathbb{R}$
+- Nếu $f(x)$ đồng biến trên $\mathbb{R}$ thì $F(x)$ đồng biến trên $\mathbb{R}$
+- Với mỗi hằng số $k ≠ 0$, hàm số $kF(x)$ cũng là một nguyên hàm của $f(x)$ trên $\mathbb{R}$
+E Vì $F'(x) = f(x)$ nên $f(x) > 0$ với mọi $x$ kéo theo $F(x)$ đồng biến trên $\mathbb{R}$. Phương án @2 sai, chẳng hạn $f(x) = 1$, $F(x) = x$. Phương án @3 sai, chẳng hạn $f(x) = 2x$ đồng biến nhưng $F(x) = x^2$ nghịch biến trên $(-∞; 0)$. Phương án @4 sai vì $\left[kF(x)\right]' = kf(x)$, nói chung khác $f(x)$ (đúng ra phải là $F(x) + k$).
+#VD t5 GT,GQ
+Q Cho hàm số bậc ba $y = f(x)$ thoả mãn $f(2) = 3$. Đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.6,2.6,-3.9,3.9],u:44,xt:[[-1,''],[1,'']],yt:[[-3,'']],tx:[[-1.35,-0.4,'−1',{size:16}],[1.3,-0.4,'1',{size:16}],[0.38,-3.35,'−3',{size:16}]],fn:['3*x*x-3']}
++ $f'(x) = 3x^2 - 3$. || Parabol cắt trục hoành tại $x = \pm 1$ nên $f'(x) = a(x - 1)(x + 1)$; đi qua điểm $(0; -3)$ nên $-a = -3$, tức là $a = 3$. Vậy $f'(x) = 3x^2 - 3$.
+- $f(0) = 3$. || $f(x) = x^3 - 3x + C$; $f(2) = 8 - 6 + C = 3$ nên $C = 1$. Do đó $f(0) = 1$.
+- Giá trị cực đại của hàm số $f(x)$ bằng $-1$. || $f'(x)$ đổi dấu từ dương sang âm khi qua $x = -1$ nên giá trị cực đại là $f(-1) = -1 + 3 + 1 = 3$. Số $-1$ là giá trị cực tiểu $f(1)$.
++ Có đúng $3$ giá trị nguyên của tham số $m$ để phương trình $f(x) = m$ có ba nghiệm phân biệt. || Hàm số có giá trị cực đại $3$ và giá trị cực tiểu $-1$ nên phương trình có ba nghiệm phân biệt khi $-1 < m < 3$. Các giá trị nguyên là $m = 0$, $m = 1$, $m = 2$.
+V (f=>[[-1,1].every(x=>Math.abs((f(x+1e-4)-f(x-1e-4))/2e-4)<1e-5)&&Math.abs((f(1e-4)-f(-1e-4))/2e-4+3)<1e-5&&f(2)===3,f(0)===3,f(-1)===-1,[-5,-4,-3,-2,-1,0,1,2,3,4,5].filter(m=>f(1)<m&&m<f(-1)).length===3])(x=>x**3-3*x+1)
+#VD t6 MH,GQ,GT tt
+Q Trên một đoạn đường thẳng, tại thời điểm $t = 0$, xe A chạy qua xe B đang đứng yên. Xe A chạy với vận tốc không đổi; cùng lúc đó xe B xuất phát, đuổi theo cùng chiều. Đồ thị vận tốc $v$ (m/s) của hai xe theo thời gian $t$ (giây) trong $12$ giây đầu là hai đoạn thẳng như hình bên. Coi mỗi xe là một điểm. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-1.5,14,-2,27],xn:'t',yn:'v',u:14,xt:[5,12],yt:[10,24],fn:[{f:'10',a:0,b:12},{f:'2*x',a:0,b:12,c:'#c62828'}],p:{P:[5,10],Px:[5,0],Z:[12,24],Zx:[12,0],Zy:[0,24]},ds:['P Px','Z Zx','Z Zy'],tx:[[10.6,8.4,'xe A',{c:'#1565c0'}],[7.4,18.2,'xe B',{c:'#c62828'}]]}
++ Vận tốc của xe B sau $t$ giây là $v_B(t) = 2t$ (m/s) với $0 ≤ t ≤ 12$. || Đồ thị vận tốc của xe B là đoạn thẳng đi qua gốc toạ độ và điểm $(5; 10)$ nên $v_B(t) = \dfrac{10}{5}t = 2t$.
+- Sau $4$ giây, xe B đi được $32$ m. || Quãng đường xe B đi được là $S_B(t) = \displaystyle\int 2t\,\mathrm{d}t = t^2$ (vì $S_B(0) = 0$). Do đó $S_B(4) = 16$ (m).
++ Xe B đuổi kịp xe A sau $10$ giây. || Quãng đường xe A đi được là $S_A(t) = 10t$. Hai xe gặp nhau khi $t^2 = 10t$ với $t > 0$, tức là $t = 10$ (giây).
++ Trước khi xe B đuổi kịp xe A, khoảng cách lớn nhất giữa hai xe là $25$ m. || Với $0 ≤ t ≤ 10$, khoảng cách giữa hai xe là $d(t) = 10t - t^2 = 25 - (t - 5)^2 ≤ 25$, dấu bằng xảy ra khi $t = 5$ (lúc hai xe có cùng vận tốc).
+V ((A,B)=>[24/12===2&&10/5===2,B(4)===32,A(10)===B(10)&&[1,5,9].every(t=>A(t)>B(t)),Math.max(...[...Array(101)].map((_,i)=>A(i/10)-B(i/10)))===25])(t=>10*t,t=>t*t)
+#VD t3 GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm cấp hai $f''(x) = 6x$ với mọi $x ∈ \mathbb{R}$. Biết đồ thị của hàm số $f(x)$ đi qua điểm $A(1; 4)$ và tiếp tuyến của đồ thị tại $A$ có hệ số góc bằng $5$. Tính $f(2)$.
+A 13
+V ((c1)=>(c2=>8+c1*2+c2)(4-1-c1))(5-3)
+E $f'(x)$ là một nguyên hàm của $f''(x)$ nên $f'(x) = 3x^2 + C_1$. Hệ số góc của tiếp tuyến tại $A$ là $f'(1) = 3 + C_1 = 5$, suy ra $C_1 = 2$. Do đó $f(x) = \displaystyle\int \left(3x^2 + 2\right)\mathrm{d}x = x^3 + 2x + C_2$. Đồ thị đi qua $A(1; 4)$ nên $1 + 2 + C_2 = 4$, tức là $C_2 = 1$. Vậy $f(2) = 8 + 4 + 1 = 13$.
+#VD t4 TD,GQ
+Q Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 4^x\ln 4 - 6 · 2^x\ln 2$ trên $\mathbb{R}$ thoả mãn $F(0) = -1$. Tìm giá trị nhỏ nhất của hàm số $F(x)$ trên $\mathbb{R}$.
+A -5
+V (g=>Math.round((g(Math.log2(3))-1-g(0))*1e9)/1e9)(x=>4**x-6*2**x)
+E $F(x) = 4^x - 6 · 2^x + C$. Từ $F(0) = 1 - 6 + C = -1$ suy ra $C = 4$. Do đó $F(x) = \left(2^x\right)^2 - 6 · 2^x + 4 = \left(2^x - 3\right)^2 - 5 ≥ -5$. Dấu bằng xảy ra khi $2^x = 3$, tức là $x = \log_2 3$. Vậy giá trị nhỏ nhất của $F(x)$ bằng $-5$.
+#VD t6 MH,GQ tt
+Q Một cơ sở sản xuất đồ gỗ nhận thấy khi sản xuất và bán hết $x$ sản phẩm trong một tháng ($0 ≤ x ≤ 200$) thì lợi nhuận $P(x)$ (nghìn đồng) thay đổi với tốc độ $P'(x) = 60 - 0,4x$ (nghìn đồng/sản phẩm). Nếu trong tháng không sản xuất sản phẩm nào thì cơ sở lỗ $1\,500$ nghìn đồng do phải trả chi phí cố định. Lợi nhuận lớn nhất trong một tháng của cơ sở là bao nhiêu **triệu đồng**?
+A 3
+V Math.round((x=>60*x-0.2*x*x-1500)(60/0.4))/1000
+E $P(x) = \displaystyle\int (60 - 0,4x)\,\mathrm{d}x = 60x - 0,2x^2 + C$. Khi $x = 0$ cơ sở lỗ $1\,500$ nghìn đồng nên $P(0) = -1\,500$, tức là $C = -1\,500$. Ta có $P'(x) = 0 \Leftrightarrow x = 150$; $P'(x) > 0$ khi $x < 150$ và $P'(x) < 0$ khi $x > 150$ nên lợi nhuận lớn nhất là $P(150) = 9\,000 - 4\,500 - 1\,500 = 3\,000$ (nghìn đồng), tức là $3$ triệu đồng.
+#VDC t5 TD,GQ
+Q Cho hàm số $f(x) = \begin{cases} 3x^2 & \text{khi } x < 1 \\ 2x + 1 & \text{khi } x ≥ 1 \end{cases}$ và $F(x)$ là nguyên hàm của $f(x)$ trên $\mathbb{R}$ thoả mãn $F(-1) = 2$. Tính $F(3)$.
+A 14
+V ((g,h)=>h(3)-h(1)+g(1)-g(-1)+2)(x=>x**3,x=>x*x+x)
+E Hàm số $f(x)$ liên tục trên $\mathbb{R}$ (tại $x = 1$ hai biểu thức cùng có giá trị $3$) nên có nguyên hàm trên $\mathbb{R}$. Ta có $F(x) = x^3 + C_1$ khi $x < 1$ và $F(x) = x^2 + x + C_2$ khi $x ≥ 1$.
+E Từ $F(-1) = -1 + C_1 = 2$ suy ra $C_1 = 3$.
+E Vì $F(x)$ có đạo hàm trên $\mathbb{R}$ nên $F(x)$ liên tục tại $x = 1$: $1 + C_1 = 2 + C_2$, suy ra $C_2 = 2$.
+E Vậy $F(3) = 9 + 3 + 2 = 14$.

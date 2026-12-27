@@ -1,0 +1,332 @@
+{
+  "grade": 9,
+  "chapter": "Chương VII. Tần số và tần số tương đối",
+  "topic": "Ôn tập Chương VII. Tần số và tần số tương đối",
+  "exams": [
+    {
+      "slug": "toan9-on-tap-chuong-7-gioi-01",
+      "title": "Ôn tập Chương VII. Tần số và tần số tương đối — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận về tần số và cỡ mẫu, biểu đồ hình quạt tròn, so sánh hai mẫu dữ liệu, ghép nhóm và các bài toán tìm điều kiện.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bảng và biểu đồ ghép nhóm",
+          "kien_thuc": "Nhóm số liệu, giá trị đại diện, tần số tương đối ghép nhóm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết bảng tần số ghép nhóm của một mẫu số liệu mà không biết các số liệu ban đầu. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Tính được tần số tương đối của mỗi nhóm",
+            "Tính được chính xác tổng của tất cả các số liệu",
+            "Tìm được chính xác số liệu lớn nhất của mẫu",
+            "Tìm được tần số của mỗi giá trị trong mẫu"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Bảng tần số ghép nhóm cho biết tần số của mỗi nhóm và cỡ mẫu nên tính được tần số tương đối của mỗi nhóm. Bảng không cho biết từng số liệu cụ thể nên không tìm được chính xác tổng, số liệu lớn nhất hay tần số của từng giá trị. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tần số và bảng tần số",
+          "kien_thuc": "Đếm, tìm tần số; cỡ mẫu bằng tổng các tần số",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu dữ liệu có cỡ mẫu $40$ và có đúng $5$ giá trị khác nhau. Biết tần số của $5$ giá trị đó là $5$ số tự nhiên liên tiếp. Tần số lớn nhất bằng",
+          "options": [
+            "$8$",
+            "$9$",
+            "$10$",
+            "$12$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},tong=(a)=>a.reduce((x,y)=>x+y,0),day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);return ints(n=>n>4&&tong(day(n-4,n))===40)[0]})()",
+          "explanation": "Gọi tần số đứng giữa là $x$. Các tần số là $x - 2; x - 1; x; x + 1; x + 2$, có tổng $5x = 40$ nên $x = 8$. Tần số lớn nhất là $8 + 2 = 10$. Phương án A là tần số đứng giữa. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tần số tương đối",
+          "kien_thuc": "Tính tần số tương đối, tìm tần số và cỡ mẫu từ tần số tương đối",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong một mẫu dữ liệu, một giá trị có tần số tương đối đúng bằng $36\\%$. Biết cỡ mẫu lớn hơn $60$ và nhỏ hơn $90$. Tần số của giá trị đó là",
+          "options": [
+            "$36$",
+            "$27$",
+            "$18$",
+            "$75$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>60&&n<90&&ok(n*0.36,Math.round(n*0.36)),1,100).map(n=>n*0.36)[0]})()",
+          "explanation": "Ta có $36\\% = \\dfrac{9}{25}$ nên cỡ mẫu chia hết cho $25$. Trong khoảng từ $61$ đến $89$ chỉ có số $75$. Tần số của giá trị đó là $75 \\cdot  36\\% = 27$. Phương án D là cỡ mẫu. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biểu đồ hình quạt tròn",
+          "kien_thuc": "Liên hệ giữa số đo cung và tần số tương đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Chỉ dùng hiệu số đo cung đã cho để tính.",
+          "prompt": "Kết quả khảo sát về môn thể thao yêu thích của học sinh một khối (mỗi bạn chọn một môn) được biểu diễn bằng biểu đồ hình quạt tròn. Số đo cung ứng với môn bóng đá lớn hơn số đo cung ứng với môn cầu lông là $40^\\circ$ và số học sinh chọn bóng đá nhiều hơn số học sinh chọn cầu lông là $12$ bạn. Số học sinh của khối là",
+          "options": [
+            "$120$",
+            "$90$",
+            "$480$",
+            "$108$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "12*360/40",
+          "explanation": "Số học sinh tỉ lệ thuận với số đo cung: $40^\\circ$ ứng với $12$ học sinh nên $360^\\circ$ ứng với $12 \\cdot  \\dfrac{360}{40} = 108$ học sinh. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bảng và biểu đồ ghép nhóm",
+          "kien_thuc": "Nhóm số liệu, giá trị đại diện, tần số tương đối ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu được ghép thành các nhóm liên tiếp có độ dài bằng nhau. Giá trị đại diện của nhóm thứ hai và nhóm thứ tư lần lượt là $15$ và $27$. Nhóm thứ ba là",
+          "options": [
+            "$[15; 27)$",
+            "$[21; 27)$",
+            "$[17; 25)$",
+            "$[18; 24)$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Hiệu giá trị đại diện của nhóm thứ tư và nhóm thứ hai bằng hai lần độ dài mỗi nhóm nên độ dài mỗi nhóm là $(27 - 15) : 2 = 6$. Giá trị đại diện của nhóm thứ ba là $15 + 6 = 21$. Nhóm thứ ba là $[21 - 3; 21 + 3)$, tức là $[18; 24)$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán vận dụng tổng hợp",
+          "kien_thuc": "Kết hợp tần số, tần số tương đối với tính toán thực tế",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng sau cho biết số lần đạt mỗi mức điểm của hai xạ thủ Minh và Hùng. Khẳng định nào sau đây đúng?",
+          "image": "hinh/on-tap-chuong-7/gioi-cau-06.svg",
+          "options": [
+            "Tỉ lệ đạt điểm $10$ của hai người bằng nhau, điểm trung bình của Hùng cao hơn",
+            "Tỉ lệ đạt điểm $10$ của hai người bằng nhau, điểm trung bình của Minh cao hơn",
+            "Tỉ lệ đạt điểm $10$ của Hùng cao hơn, điểm trung bình của Hùng cao hơn",
+            "Tỉ lệ đạt điểm $10$ của Hùng cao hơn, điểm trung bình của Minh cao hơn"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Minh bắn $20$ lần, tỉ lệ đạt điểm $10$ là $\\dfrac{8}{20} = 40\\%$; Hùng bắn $30$ lần, tỉ lệ đạt điểm $10$ là $\\dfrac{12}{30} = 40\\%$. Điểm trung bình của Minh là $\\dfrac{16 + 90 + 80}{20} = 9{,}3$; của Hùng là $\\dfrac{48 + 108 + 120}{30} = 9{,}2$. Vậy phương án B đúng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Biểu đồ tần số dạng cột, dạng đoạn thẳng",
+          "kien_thuc": "Đọc và phân tích biểu đồ tần số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Bài toán về tỉ lệ chiều cao cột, không cần hình.",
+          "prompt": "Trong biểu đồ tần số dạng cột của một mẫu dữ liệu, cột ứng với giá trị $A$ cao gấp $2{,}5$ lần cột ứng với giá trị $B$. Biết tần số tương đối của $A$ là $35\\%$. Tần số tương đối của $B$ là",
+          "options": [
+            "14%",
+            "87,5%",
+            "25%",
+            "10%"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tần số của $A$ gấp $2{,}5$ lần tần số của $B$ nên tần số tương đối của $A$ cũng gấp $2{,}5$ lần tần số tương đối của $B$. Tần số tương đối của $B$ là $35\\% : 2{,}5 = 14\\%$. Phương án B nhân nhầm với $2{,}5$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Tần số tương đối",
+          "kien_thuc": "Tính tần số tương đối, tìm tần số và cỡ mẫu từ tần số tương đối",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lớp có từ $30$ đến $50$ học sinh, mỗi bạn chọn một câu lạc bộ. Biết đúng $\\dfrac{1}{6}$ số học sinh chọn câu lạc bộ Cờ vua, đúng $\\dfrac{2}{7}$ số học sinh chọn câu lạc bộ Bơi lội. Số học sinh chọn các câu lạc bộ khác là",
+          "options": [
+            "$19$",
+            "$42$",
+            "$23$",
+            "$30$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>=30&&n<=50&&n%6===0&&n%7===0).map(n=>n-n/6-2*n/7)[0]})()",
+          "explanation": "Số học sinh chọn mỗi câu lạc bộ là số tự nhiên nên số học sinh của lớp chia hết cho cả $6$ và $7$, tức là chia hết cho $42$. Vậy lớp có $42$ học sinh. Số bạn chọn Cờ vua là $7$, chọn Bơi lội là $12$, chọn các câu lạc bộ khác là $42 - 7 - 12 = 23$. Phương án A là tổng số bạn chọn Cờ vua và Bơi lội. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tần số và bảng tần số",
+          "kien_thuc": "Đếm, tìm tần số; cỡ mẫu bằng tổng các tần số",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc $60$ lần thu được bảng tần số sau. Biết mặt $2$ chấm xuất hiện nhiều hơn mặt $4$ chấm $4$ lần. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-7/gioi-cau-09.svg",
+          "options": [
+            "Mặt có số chấm lẻ xuất hiện $28$ lần.",
+            "Giá trị của $x$ là $8$.",
+            "Tần số tương đối của mặt $2$ chấm là $20\\%$.",
+            "Mặt có số chấm lớn hơn $4$ xuất hiện trong hơn $35\\%$ số lần gieo."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (()=>{const x=(20+4)/2;return [9+11+8===28,x===8,ok(x/60,0.2),20/60>0.35]})()})()",
+          "explanation": "a) Đúng. $9 + 11 + 8 = 28$.\nb) Sai. $x + y = 60 - (9 + 11 + 8 + 12) = 20$ và $x - y = 4$ nên $x = 12$, $y = 8$.\nc) Đúng. $\\dfrac{12}{60} \\cdot  100\\% = 20\\%$.\nd) Sai. Số lần xuất hiện mặt $5$ chấm hoặc $6$ chấm là $8 + 12 = 20$, chiếm $\\dfrac{20}{60} = \\dfrac{1}{3}$, khoảng $33{,}3\\%$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Bảng và biểu đồ ghép nhóm",
+          "kien_thuc": "Nhóm số liệu, giá trị đại diện, tần số tương đối ghép nhóm",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ tần số tương đối ghép nhóm ở hình bên cho biết thời gian chờ của $80$ khách tại một quầy giao dịch; cột của nhóm $[10; 15)$ chưa vẽ. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-7/gioi-cau-10.svg",
+          "options": [
+            "Có $32$ khách chờ từ $10$ phút đến dưới $15$ phút.",
+            "Có $75\\%$ số khách chờ dưới $15$ phút.",
+            "Tổng thời gian chờ của $80$ khách có thể bằng $1200$ phút.",
+            "Nếu có thêm $20$ khách đều chờ dưới $5$ phút thì tần số tương đối của nhóm $[0; 5)$ là $28\\%$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(80*0.4,32),10+25+40===75,8*5+20*10+32*15+12*20+8*25>1200,ok(28/100,0.28)]})()",
+          "explanation": "a) Đúng. Tần số tương đối của nhóm $[10; 15)$ là $100\\% - (10\\% + 25\\% + 15\\% + 10\\%) = 40\\%$; $80 \\cdot  40\\% = 32$.\nb) Đúng. $10\\% + 25\\% + 40\\% = 75\\%$.\nc) Sai. Tần số của năm nhóm là $8; 20; 32; 12; 8$. Tổng thời gian chờ nhỏ hơn $8 \\cdot  5 + 20 \\cdot  10 + 32 \\cdot  15 + 12 \\cdot  20 + 8 \\cdot  25 = 1160$ (phút).\nd) Đúng. Khi đó nhóm $[0; 5)$ có $8 + 20 = 28$ khách trong tổng số $100$ khách, chiếm $28\\%$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán vận dụng tổng hợp",
+          "kien_thuc": "Kết hợp tần số, tần số tương đối với tính toán thực tế",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu dữ liệu có cỡ mẫu $20$ được cho bởi bảng tần số sau. Biết số trung bình của mẫu dữ liệu bằng $6$. Tìm $x$.",
+          "image": "hinh/on-tap-chuong-7/gioi-cau-11.svg",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>x>=0&&x<=12&&5*x+48+8*(12-x)===120)[0]})()",
+          "explanation": "Ta có $x + y = 12$ và $5x + 6 \\cdot  8 + 8y = 6 \\cdot  20$, tức là $5x + 8y = 72$. Thay $y = 12 - x$ được $5x + 96 - 8x = 72$, suy ra $3x = 24$, $x = 8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Biểu đồ hình quạt tròn",
+          "kien_thuc": "Liên hệ giữa số đo cung và tần số tương đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Hình vẽ sẽ làm lộ đáp án.",
+          "prompt": "Một mẫu dữ liệu có ba giá trị với tần số lần lượt là $18; 24; 30$. Khi vẽ biểu đồ hình quạt tròn, hình quạt lớn nhất có số đo cung bằng bao nhiêu độ?",
+          "answer": [
+            "150"
+          ],
+          "points": 0.5,
+          "verify": "360*30/(18+24+30)",
+          "explanation": "Cỡ mẫu là $18 + 24 + 30 = 72$. Hình quạt lớn nhất ứng với tần số $30$, có số đo cung là $360^\\circ \\cdot  \\dfrac{30}{72} = 150^\\circ$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tần số tương đối",
+          "kien_thuc": "Tính tần số tương đối, tìm tần số và cỡ mẫu từ tần số tương đối",
+          "nang_luc": [
+            "GQ",
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Câu lạc bộ Toán có $60$ thành viên, trong đó $45\\%$ là nữ. Cần kết nạp thêm bao nhiêu bạn nữ (không kết nạp thêm bạn nam) để tỉ lệ nữ của câu lạc bộ là $50\\%$?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(k=>k>=0&&ok((27+k)/(60+k),0.5))[0]})()",
+          "explanation": "Câu lạc bộ có $60 \\cdot  45\\% = 27$ bạn nữ và $33$ bạn nam. Để tỉ lệ nữ là $50\\%$ thì số bạn nữ bằng số bạn nam, tức là $33$ bạn. Cần kết nạp thêm $33 - 27 = 6$ bạn nữ."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán vận dụng tổng hợp",
+          "kien_thuc": "Kết hợp tần số, tần số tương đối với tính toán thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một trang trại bán $200$ quả trứng gà. Tỉ lệ trứng theo khối lượng được cho trong bảng sau. Quả nặng từ $55$ g trở lên bán giá $4$ nghìn đồng, các quả còn lại bán giá $3$ nghìn đồng. Trang trại thu được bao nhiêu nghìn đồng?",
+          "image": "hinh/on-tap-chuong-7/gioi-cau-14.svg",
+          "answer": [
+            "680"
+          ],
+          "points": 0.5,
+          "verify": "200*0.4*4+200*0.6*3",
+          "explanation": "Tỉ lệ trứng nặng từ $55$ g trở lên là $25\\% + 15\\% = 40\\%$, ứng với $80$ quả; còn lại $120$ quả. Số tiền thu được là $80 \\cdot  4 + 120 \\cdot  3 = 320 + 360 = 680$ (nghìn đồng)."
+        }
+      ]
+    }
+  ]
+}

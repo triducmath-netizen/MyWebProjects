@@ -1,0 +1,327 @@
+{
+  "grade": 9,
+  "chapter": "Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+  "topic": "Bài 25. Phép thử ngẫu nhiên và không gian mẫu",
+  "exams": [
+    {
+      "slug": "toan9-bai25-phep-thu-ngau-nhien-va-khong-gian-mau-gioi-01",
+      "title": "Bài 25. Phép thử ngẫu nhiên và không gian mẫu — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): mô tả không gian mẫu khi quan sát màu, tổng, tích, phép thử chia trường hợp, xếp chỗ có điều kiện và bài toán suy ngược.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lấy lần lượt không trả lại, lấy đồng thời",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng sáu quả bóng cùng khối lượng và kích thước như hình bên: ba quả đỏ, hai quả xanh, một quả vàng. Lấy ngẫu nhiên lần lượt hai quả bóng, quả lấy ra lần đầu không trả lại vào hộp, và chỉ quan sát màu của mỗi quả theo thứ tự lấy ra. Số phần tử của không gian mẫu là",
+          "image": "hinh/bai-25/gioi-cau-01.svg",
+          "options": [
+            "$9$",
+            "$6$",
+            "$30$",
+            "$8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(['Đ','X','V'],['Đ','X','V'],(x,y)=>!(x==='V'&&y==='V'))})()",
+          "explanation": "Mỗi lần lấy có thể được màu đỏ (Đ), xanh ($X$), vàng ($V$). Bảng $3$ hàng, $3$ cột có $9$ ô. Hộp chỉ có một quả vàng nên kết quả $(V, V)$ không xảy ra. Vậy không gian mẫu có $8$ phần tử. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp và chỉ quan sát hiệu giữa số chấm lớn và số chấm nhỏ của hai lần gieo (hiệu bằng $0$ nếu hai số chấm bằng nhau). Không gian mẫu của phép thử là",
+          "options": [
+            "$\\{1; 2; 3; 4; 5\\}$",
+            "$\\{0; 1; 2; 3; 4; 5\\}$",
+            "$\\{1; 2; 3; 4; 5; 6\\}$",
+            "$\\{0; 1; 2; 3; 4; 5; 6\\}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Hiệu nhỏ nhất là $0$ (hai số chấm bằng nhau), hiệu lớn nhất là $6 - 1 = 5$. Các hiệu $1; 2; 3; 4$ đều có thể xảy ra. Vậy $\\Omega = \\{0; 1; 2; 3; 4; 5\\}$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $n$ tấm thẻ được đánh số từ $1$ đến $n$. Rút ngẫu nhiên lần lượt hai tấm thẻ, tấm thẻ rút ra lần đầu không trả lại vào hộp. Biết không gian mẫu có $72$ phần tử, giá trị của $n$ là",
+          "options": [
+            "$9$",
+            "$8$",
+            "$36$",
+            "$12$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return ints(n=>n>1&&dem(day(1,n),day(1,n),(x,y)=>x!==y)===72,1,40)[0]})()",
+          "explanation": "Bảng $n$ hàng, $n$ cột có $n^2$ ô, bỏ $n$ ô có hai số trùng nhau nên không gian mẫu có $n^2 - n$ phần tử. Ta có $n^2 - n = 72$ hay $n^2 - n - 72 = 0$, suy ra $n = 9$ hoặc $n = -8$ (loại). Vậy $n = 9$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Chọn người, xếp chỗ, lập lịch",
+          "kien_thuc": "Mô tả không gian mẫu trong tình huống thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bốn bạn An, Bình, Chi, Dũng được xếp ngẫu nhiên ngồi vào một hàng bốn ghế trong rạp chiếu phim, trong đó An có vé cố định ở ghế ngoài cùng bên trái. Số phần tử của không gian mẫu là",
+          "options": [
+            "$24$",
+            "$4$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tong=(a)=>a.reduce((x,y)=>x+y,0),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return tong([1,2,3].map(x=>dem([1,2,3],[1,2,3],(y,z)=>x!==y&&y!==z&&x!==z)))})()",
+          "explanation": "An ngồi cố định nên chỉ xếp Bình ($B$), Chi ($C$), Dũng ($D$) vào ba ghế còn lại. Các cách xếp theo thứ tự từ trái sang phải là $BCD$; $BDC$; $CBD$; $CDB$; $DBC$; $DCB$. Không gian mẫu có $6$ phần tử. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lấy lần lượt không trả lại, lấy đồng thời",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ bốn tấm thẻ ở hình bên, rút ngẫu nhiên một tấm thẻ trong ba thẻ không ghi số $0$ để làm chữ số hàng chục, rồi rút ngẫu nhiên một tấm thẻ trong ba thẻ còn lại để làm chữ số hàng đơn vị. Phép thử là quan sát số có hai chữ số tạo thành. Số phần tử của không gian mẫu là",
+          "image": "hinh/bai-25/gioi-cau-05.svg",
+          "options": [
+            "$12$",
+            "$16$",
+            "$9$",
+            "$6$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem([1,2,3],[0,1,2,3],(x,y)=>x!==y)})()",
+          "explanation": "Chữ số hàng chục là $1; 2$ hoặc $3$, chữ số hàng đơn vị khác chữ số hàng chục. Các số tạo thành là $10; 12; 13; 20; 21; 23; 30; 31; 32$, có $9$ số. Phương án A tính cả các trường hợp chữ số $0$ đứng đầu. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Quay mỗi tấm bìa ở hình bên một lần và chỉ quan sát tích của hai số mà mũi tên chỉ vào. Số phần tử của không gian mẫu là",
+          "image": "hinh/bai-25/gioi-cau-06.svg",
+          "options": [
+            "$12$",
+            "$8$",
+            "$9$",
+            "$7$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "new Set([1,2,3,4].flatMap(x=>[1,2,3].map(y=>x*y))).size",
+          "explanation": "Các tích có thể là: $1; 2; 3$ (tấm $I$ ghi $1$); $2; 4; 6$ (tấm $I$ ghi $2$); $3; 6; 9$ (tấm $I$ ghi $3$); $4; 8; 12$ (tấm $I$ ghi $4$). Các giá trị khác nhau là $1; 2; 3; 4; 6; 8; 9; 12$ nên không gian mẫu có $8$ phần tử. Phương án A đếm cả các tích trùng nhau. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bạn Minh tung một đồng xu. Nếu xuất hiện mặt sấp thì Minh gieo tiếp một con xúc xắc và quan sát số chấm; nếu xuất hiện mặt ngửa thì Minh rút một tấm thẻ từ hộp có ba tấm thẻ ghi các chữ $A$, $B$, $C$. Số phần tử của không gian mẫu là",
+          "options": [
+            "$18$",
+            "$12$",
+            "$11$",
+            "$9$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "6+3",
+          "explanation": "Nếu mặt sấp ($S$) xuất hiện, các kết quả có thể là $(S, 1); (S, 2); (S, 3); (S, 4); (S, 5); (S, 6)$. Nếu mặt ngửa ($N$) xuất hiện, các kết quả có thể là $(N, A); (N, B); (N, C)$. Vậy không gian mẫu có $6 + 3 = 9$ phần tử. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Lấy lần lượt không trả lại, lấy đồng thời",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ban tổ chức bốc thăm ngẫu nhiên cùng một lúc hai trong năm đội bóng $A$, $B$, $C$, $D$, $E$ để thi đấu trận khai mạc. Số phần tử của không gian mẫu là",
+          "options": [
+            "$10$",
+            "$20$",
+            "$25$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,5),day(1,5),(x,y)=>x<y)})()",
+          "explanation": "Trận đấu giữa $A$ và $B$ cũng là trận đấu giữa $B$ và $A$ nên không phân biệt thứ tự. Các kết quả có thể là $AB$; $AC$; $AD$; $AE$; $BC$; $BD$; $BE$; $CD$; $CE$; $DE$, có $10$ phần tử. Phương án B đếm mỗi trận hai lần. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Không gian mẫu của phép thử gồm hai hành động",
+          "kien_thuc": "Lập bảng, viết kết quả dạng cặp",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ở đậu Hà Lan, màu hạt do hai gene $A$, a và dạng hạt do hai gene $B$, b quy định. Cho lai cây bố có kiểu gene (Aa, Bb) với cây mẹ có kiểu gene (Aa, bb); với mỗi tính trạng, cây con nhận ngẫu nhiên một gene từ cây bố và một gene từ cây mẹ. Viết gene của cây bố trước. Xét tính đúng sai của các khẳng định sau về kiểu gene của cây con:",
+          "options": [
+            "Có bốn kiểu gene ứng với màu hạt là $AA$; Aa; aA; aa.",
+            "Không gian mẫu của phép thử có $16$ phần tử.",
+            "($AA$, $BB$) không phải là một kết quả có thể.",
+            "Có đúng hai phần tử của không gian mẫu có kiểu gene màu hạt là aa."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return (()=>{const m=['AA','Aa','aA','aa'],d=['Bb','bb'];return [new Set(['A','a'].flatMap(x=>['A','a'].map(y=>x+y))).size===4,dem(m,d,()=>true)===16,!d.includes('BB'),dem(m,d,x=>x==='aa')===2]})()})()",
+          "explanation": "a) Đúng. Cây bố và cây mẹ đều có thể cho gene $A$ hoặc a.\nb) Sai. Cây mẹ chỉ cho gene b nên có hai kiểu gene ứng với dạng hạt là Bb; bb. Bảng có $4$ hàng, $2$ cột nên không gian mẫu có $8$ phần tử.\nc) Đúng. Cây mẹ có kiểu gene bb nên cây con không thể có kiểu gene $BB$.\nd) Đúng. Đó là (aa, Bb) và (aa, bb)."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Lấy lần lượt không trả lại, lấy đồng thời",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $6$ tấm thẻ cùng loại, ghi các số từ $1$ đến $6$. Rút ngẫu nhiên lần lượt hai tấm thẻ, tấm thẻ rút ra lần đầu không trả lại vào hộp. Gọi $(a, b)$ là cặp số ghi trên hai thẻ theo thứ tự rút ra. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Không gian mẫu của phép thử có $30$ phần tử.",
+            "Có $18$ phần tử của không gian mẫu mà $a > b$.",
+            "Có $6$ phần tử của không gian mẫu mà cả $a$ và $b$ đều là số lẻ.",
+            "Có $4$ phần tử của không gian mẫu mà $a + b = 7$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return (()=>{const d=day(1,6),c=f=>dem(d,d,(x,y)=>x!==y&&f(x,y));return [c(()=>true)===30,c((x,y)=>x>y)===18,c((x,y)=>x%2&&y%2)===6,c((x,y)=>x+y===7)===4]})()})()",
+          "explanation": "a) Đúng. Bảng $6$ hàng, $6$ cột có $36$ ô, bỏ $6$ ô có $a = b$ còn $30$ ô.\nb) Sai. Các cặp $(a, b)$ và $(b, a)$ đi đôi với nhau nên số phần tử có $a > b$ bằng số phần tử có $a < b$, đều bằng $30 : 2 = 15$.\nc) Đúng. Đó là $(1, 3); (3, 1); (1, 5); (5, 1); (3, 5); (5, 3)$.\nd) Sai. Đó là $(1, 6); (6, 1); (2, 5); (5, 2); (3, 4); (4, 3)$, có $6$ phần tử."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Không gian mẫu của phép thử gồm hai hành động",
+          "kien_thuc": "Lập bảng, viết kết quả dạng cặp",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp, gọi $a$, $b$ là số chấm xuất hiện ở lần thứ nhất và lần thứ hai. Có bao nhiêu phần tử $(a, b)$ của không gian mẫu mà $a$ chia hết cho $b$?",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,6),day(1,6),(x,y)=>x%y===0)})()",
+          "explanation": "Với $b = 1$, $a$ có $6$ giá trị; $b = 2$: $a \\in  \\{2; 4; 6\\}$; $b = 3$: $a \\in  \\{3; 6\\}$; $b = 4$: $a = 4$; $b = 5$: $a = 5$; $b = 6$: $a = 6$. Có tất cả $6 + 3 + 2 + 1 + 1 + 1 = 14$ phần tử."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Chọn người, xếp chỗ, lập lịch",
+          "kien_thuc": "Mô tả không gian mẫu trong tình huống thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đội văn nghệ có $4$ bạn nam và $5$ bạn nữ. Cô giáo chọn ngẫu nhiên một bạn nam và một bạn nữ để dẫn chương trình, nhưng không ghép bạn nam tên Huy với bạn nữ tên Linh. Không gian mẫu của phép thử có bao nhiêu phần tử?",
+          "answer": [
+            "19"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,4),day(1,5),(x,y)=>!(x===1&&y===1))})()",
+          "explanation": "Bảng các cặp (nam, nữ) có $4$ hàng, $5$ cột, gồm $20$ ô. Bỏ ô (Huy, Linh) còn $19$ ô. Vậy không gian mẫu có $19$ phần tử."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp $I$ đựng $n$ tấm thẻ đánh số từ $1$ đến $n$, hộp $II$ đựng nhiều hơn hộp $I$ $3$ tấm thẻ và cũng được đánh số liên tiếp từ $1$. Rút ngẫu nhiên từ mỗi hộp một tấm thẻ và quan sát hai số ghi trên hai thẻ. Biết không gian mẫu có $40$ phần tử, tìm $n$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return ints(n=>n>0&&dem(day(1,n),day(1,n+3),()=>true)===40,1,40)[0]})()",
+          "explanation": "Bảng các kết quả có $n$ hàng và $n + 3$ cột nên $n(n + 3) = 40$ hay $n^2 + 3n - 40 = 0$. Phương trình này có hai nghiệm $n = 5$ và $n = -8$ (loại). Vậy $n = 5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm yếu tố chưa biết và phép thử nhiều trường hợp",
+          "kien_thuc": "Suy ngược từ số phần tử của không gian mẫu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tung một đồng xu nhiều lần liên tiếp cho đến khi xuất hiện mặt ngửa hoặc đã tung đủ $4$ lần thì dừng lại. Quan sát dãy các mặt xuất hiện. Không gian mẫu của phép thử có bao nhiêu phần tử?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let n=0;const g=(k)=>{n++;if(k<4)g(k+1);else n++};g(1);return n})()",
+          "explanation": "Kí hiệu $S$ là mặt sấp, $N$ là mặt ngửa. Nếu dừng ở lần thứ nhất, thứ hai, thứ ba ta được $N; SN; SSN$. Nếu tung đến lần thứ tư thì được $SSSN$ hoặc $SSSS$. Vậy $\\Omega = \\{N; SN; SSN; SSSN; SSSS\\}$, có $5$ phần tử."
+        }
+      ]
+    }
+  ]
+}

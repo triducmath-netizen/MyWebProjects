@@ -1,0 +1,331 @@
+{
+  "grade": 12,
+  "chapter": "Chương IV. Nguyên hàm và tích phân",
+  "topic": "Bài 11. Nguyên hàm",
+  "exams": [
+    {
+      "slug": "toan12-bai11-nguyen-ham-gioi-01",
+      "title": "Bài 11. Nguyên hàm — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm tham số để có nguyên hàm, nguyên hàm của hàm ẩn, khai thác đồ thị của đạo hàm, hàm số cho bởi nhiều công thức, bài toán chuyển động và kinh tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số",
+          "kien_thuc": "Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để hàm số $F(x) = m^2x^3 + (m + 2)x^2 + 1$ là một nguyên hàm của hàm số $f(x) = 12x^2 + 8x$ trên $\\mathbb{R}$.",
+          "options": [
+            "$m = -2$",
+            "$m = 2$ hoặc $m = -2$",
+            "Không có giá trị nào của $m$",
+            "$m = 2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$F'(x) = 3m^2x^2 + 2(m + 2)x$. $F(x)$ là một nguyên hàm của $f(x)$ khi $F'(x) = f(x)$ với mọi $x \\in  \\mathbb{R}$, tức là $3m^2 = 12$ và $2(m + 2) = 8$. Điều kiện thứ nhất cho $m = \\pm 2$, điều kiện thứ hai cho $m = 2$. Vậy $m = 2$. Phương án B chỉ xét hệ số của $x^2$ mà quên hệ số của $x$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận dụng tính chất cơ bản của nguyên hàm",
+          "kien_thuc": "Nguyên hàm của tổng, hiệu, tích với một hằng số khác 0",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai hàm số $f(x)$, $g(x)$ liên tục trên $\\mathbb{R}$ thoả mãn $\\displaystyle\\int \\left[f(x) + g(x)\\right]\\mathrm{d}x = x^3 + x + C$ và $\\displaystyle\\int \\left[f(x) - g(x)\\right]\\mathrm{d}x = x^3 - 3x + C$. Khi đó $\\displaystyle\\int \\left[2f(x) - 3g(x)\\right]\\mathrm{d}x$ bằng",
+          "options": [
+            "$2x^3 + 4x + C$",
+            "$2x^3 - 8x + C$",
+            "$2x^3 - 5x + C$",
+            "$4x^3 - 16x + C$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Cộng và trừ hai đẳng thức: $2\\displaystyle\\int f(x)\\,\\mathrm{d}x = 2x^3 - 2x + C$ và $2\\displaystyle\\int g(x)\\,\\mathrm{d}x = 4x + C$. Do đó $\\displaystyle\\int f(x)\\,\\mathrm{d}x = x^3 - x + C$, $\\displaystyle\\int g(x)\\,\\mathrm{d}x = 2x + C$ (ta vẫn viết $C$ cho hằng số tuỳ ý). Vậy $\\displaystyle\\int \\left[2f(x) - 3g(x)\\right]\\mathrm{d}x = 2\\left(x^3 - x\\right) - 3 \\cdot  2x + C = 2x^3 - 8x + C$. Phương án A sai dấu trước $3g(x)$; phương án D quên chia cho $2$ khi tìm $f(x)$ và $g(x)$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm nguyên hàm của hàm số lượng giác, hàm số mũ",
+          "kien_thuc": "Bảng nguyên hàm: hàm số lượng giác và hàm số mũ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\displaystyle\\int \\left(2\\tan x + \\cot x\\right)^2\\mathrm{d}x = a\\tan x + b\\cot x + cx + C$ với $a$, $b$, $c$ là các số nguyên. Giá trị của $a + b + c$ bằng",
+          "options": [
+            "$4$",
+            "$7$",
+            "$2$",
+            "$-2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "((a,b,c)=>[0.5,1.1,2].every(x=>Math.abs(a/Math.cos(x)**2-b/Math.sin(x)**2+c-(2*Math.tan(x)+1/Math.tan(x))**2)<1e-9)?a+b+c:NaN)(4,-1,-1)",
+          "explanation": "Vì $\\tan x \\cdot  \\cot x = 1$ nên $(2\\tan x + \\cot x)^2 = 4\\tan^2 x + 4 + \\cot^2 x$. Mặt khác $\\tan^2 x = \\dfrac{1}{\\cos^2 x} - 1$, $\\cot^2 x = \\dfrac{1}{\\sin^2 x} - 1$ nên biểu thức bằng $\\dfrac{4}{\\cos^2 x} + \\dfrac{1}{\\sin^2 x} - 1$. Nguyên hàm là $4\\tan x - \\cot x - x + C$, suy ra $a = 4$, $b = -1$, $c = -1$ và $a + b + c = 2$. Phương án A sai dấu nguyên hàm của $\\dfrac{1}{\\sin^2 x}$; phương án D bỏ sót số hạng $4$ khi khai triển. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$. Số điểm cực trị của hàm số $G(x) = F(x) + 2x$ là",
+          "image": "hinh/bai-11/gioi-cau-04.svg",
+          "options": [
+            "$1$",
+            "$2$",
+            "$3$",
+            "$0$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(f=>{let n=0;for(let i=-500;i<500;i++){const u=f(i/100+0.003)+2,v=f((i+1)/100+0.003)+2;if(u*v<0)n++}return n})(x=>-x*x*x+3*x)",
+          "explanation": "$G'(x) = F'(x) + 2 = f(x) + 2$ nên $G'(x) = 0 \\Leftrightarrow f(x) = -2$. Đường thẳng $y = -2$ tiếp xúc với đồ thị tại điểm có hoành độ $-1$ và cắt đồ thị tại điểm có hoành độ $2$. Khi qua $x = -1$, $f(x) + 2$ không đổi dấu (đồ thị nằm phía trên đường thẳng $y = -2$ ở cả hai bên); khi qua $x = 2$, $f(x) + 2$ đổi dấu từ dương sang âm. Vậy $G(x)$ có đúng $1$ điểm cực trị. Phương án B tính cả $x = -1$; phương án C đếm số giao điểm của đồ thị $f(x)$ với trục hoành. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải tự tìm hàm N(t) từ N'(t) và N(0) rồi mới lập được phương trình.",
+          "prompt": "Người ta theo dõi số lượt xem của một video đang được chia sẻ nhanh trên mạng xã hội. Lúc bắt đầu theo dõi, video có $1\\,500$ lượt xem. Gọi $N(t)$ là số lượt xem của video sau $t$ giờ theo dõi. Trong những giờ đầu, tốc độ tăng số lượt xem là $N'(t) = 1\\,000 \\cdot  2^t \\cdot  \\ln 2$ (lượt/giờ). Sau bao lâu kể từ lúc bắt đầu theo dõi thì video có $16\\,500$ lượt xem?",
+          "options": [
+            "$4$ giờ",
+            "$3$ giờ",
+            "$5$ giờ",
+            "$15$ giờ"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$N(t) = \\displaystyle\\int 1\\,000 \\cdot  2^t \\cdot  \\ln 2\\,\\mathrm{d}t = 1\\,000 \\cdot  2^t + C$. Vì $N(0) = 1\\,500$ nên $1\\,000 + C = 1\\,500$, tức là $C = 500$. Từ $1\\,000 \\cdot  2^t + 500 = 16\\,500$ suy ra $2^t = 16$, tức là $t = 4$. Vậy sau $4$ giờ video có $16\\,500$ lượt xem. Lỗi thường gặp là lấy $C = N(0) = 1\\,500$: khi đó $2^t = 15$, và nếu bỏ quên luỹ thừa thì chọn nhầm phương án D. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x)$ có đạo hàm trên khoảng $(0; +\\infty )$ thoả mãn $f(x) + xf'(x) = 3x^2 - 4x$ với mọi $x > 0$ và $f(1) = 2$. Giá trị của $f(3)$ bằng",
+          "options": [
+            "$3$",
+            "$12$",
+            "$4$",
+            "$9$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(g=>(g(3)+1*2-g(1))/3)(x=>x**3-2*x*x)",
+          "explanation": "Ta có $\\left[xf(x)\\right]' = f(x) + xf'(x) = 3x^2 - 4x$ nên $xf(x)$ là một nguyên hàm của $3x^2 - 4x$: $xf(x) = x^3 - 2x^2 + C$. Thay $x = 1$: $f(1) = -1 + C = 2$ nên $C = 3$. Thay $x = 3$: $3f(3) = 27 - 18 + 3 = 12$, suy ra $f(3) = 4$. Phương án A quên hằng số $C$; phương án B quên chia cho $3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số",
+          "kien_thuc": "Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hàm số $F(x) = \\left(x^2 + ax + b\\right)e^x$ là một nguyên hàm của hàm số $f(x) = \\left(x^2 + 6x + 1\\right)e^x$ trên $\\mathbb{R}$. Giá trị của tích $ab$ bằng",
+          "options": [
+            "$6$",
+            "$4$",
+            "$20$",
+            "$-12$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "((a,b)=>[0.5,1.3,2].every(x=>Math.abs(2*x+a+x*x+a*x+b-x*x-6*x-1)<1e-9)?a*b:NaN)(4,-3)",
+          "explanation": "$F'(x) = (2x + a)e^x + \\left(x^2 + ax + b\\right)e^x = \\left[x^2 + (a + 2)x + a + b\\right]e^x$. Đồng nhất với $f(x)$: $a + 2 = 6$ và $a + b = 1$, suy ra $a = 4$, $b = -3$. Vậy $ab = -12$. Phương án A coi nguyên hàm của $f(x)$ chính là $f(x)$ nên lấy $a = 6$, $b = 1$; phương án C sai dấu khi tính $b$ ($b = 5$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số",
+          "kien_thuc": "Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$. Khẳng định nào sau đây luôn đúng?",
+          "options": [
+            "Nếu $f(x) > 0$ với mọi $x \\in  \\mathbb{R}$ thì $F(x) > 0$ với mọi $x \\in  \\mathbb{R}$",
+            "Nếu $f(x) > 0$ với mọi $x \\in  \\mathbb{R}$ thì $F(x)$ đồng biến trên $\\mathbb{R}$",
+            "Nếu $f(x)$ đồng biến trên $\\mathbb{R}$ thì $F(x)$ đồng biến trên $\\mathbb{R}$",
+            "Với mỗi hằng số $k \\ne  0$, hàm số $kF(x)$ cũng là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Vì $F'(x) = f(x)$ nên $f(x) > 0$ với mọi $x$ kéo theo $F(x)$ đồng biến trên $\\mathbb{R}$. Phương án A sai, chẳng hạn $f(x) = 1$, $F(x) = x$. Phương án C sai, chẳng hạn $f(x) = 2x$ đồng biến nhưng $F(x) = x^2$ nghịch biến trên $(-\\infty ; 0)$. Phương án D sai vì $\\left[kF(x)\\right]' = kf(x)$, nói chung khác $f(x)$ (đúng ra phải là $F(x) + k$). Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số bậc ba $y = f(x)$ thoả mãn $f(2) = 3$. Đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-11/gioi-cau-09.svg",
+          "options": [
+            "$f'(x) = 3x^2 - 3$.",
+            "$f(0) = 3$.",
+            "Giá trị cực đại của hàm số $f(x)$ bằng $-1$.",
+            "Có đúng $3$ giá trị nguyên của tham số $m$ để phương trình $f(x) = m$ có ba nghiệm phân biệt."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(f=>[[-1,1].every(x=>Math.abs((f(x+1e-4)-f(x-1e-4))/2e-4)<1e-5)&&Math.abs((f(1e-4)-f(-1e-4))/2e-4+3)<1e-5&&f(2)===3,f(0)===3,f(-1)===-1,[-5,-4,-3,-2,-1,0,1,2,3,4,5].filter(m=>f(1)<m&&m<f(-1)).length===3])(x=>x**3-3*x+1)",
+          "explanation": "a) Đúng. Parabol cắt trục hoành tại $x = \\pm 1$ nên $f'(x) = a(x - 1)(x + 1)$; đi qua điểm $(0; -3)$ nên $-a = -3$, tức là $a = 3$. Vậy $f'(x) = 3x^2 - 3$.\nb) Sai. $f(x) = x^3 - 3x + C$; $f(2) = 8 - 6 + C = 3$ nên $C = 1$. Do đó $f(0) = 1$.\nc) Sai. $f'(x)$ đổi dấu từ dương sang âm khi qua $x = -1$ nên giá trị cực đại là $f(-1) = -1 + 3 + 1 = 3$. Số $-1$ là giá trị cực tiểu $f(1)$.\nd) Đúng. Hàm số có giá trị cực đại $3$ và giá trị cực tiểu $-1$ nên phương trình có ba nghiệm phân biệt khi $-1 < m < 3$. Các giá trị nguyên là $m = 0$, $m = 1$, $m = 2$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trên một đoạn đường thẳng, tại thời điểm $t = 0$, xe $A$ chạy qua xe $B$ đang đứng yên. Xe $A$ chạy với vận tốc không đổi; cùng lúc đó xe $B$ xuất phát, đuổi theo cùng chiều. Đồ thị vận tốc $v$ (m/s) của hai xe theo thời gian $t$ (giây) trong $12$ giây đầu là hai đoạn thẳng như hình bên. Coi mỗi xe là một điểm. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-11/gioi-cau-10.svg",
+          "options": [
+            "Vận tốc của xe $B$ sau $t$ giây là $v_B(t) = 2t$ (m/s) với $0 \\le  t \\le  12$.",
+            "Sau $4$ giây, xe $B$ đi được $32$ m.",
+            "Xe $B$ đuổi kịp xe $A$ sau $10$ giây.",
+            "Trước khi xe $B$ đuổi kịp xe $A$, khoảng cách lớn nhất giữa hai xe là $25$ m."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "((A,B)=>[24/12===2&&10/5===2,B(4)===32,A(10)===B(10)&&[1,5,9].every(t=>A(t)>B(t)),Math.max(...[...Array(101)].map((_,i)=>A(i/10)-B(i/10)))===25])(t=>10*t,t=>t*t)",
+          "explanation": "a) Đúng. Đồ thị vận tốc của xe $B$ là đoạn thẳng đi qua gốc toạ độ và điểm $(5; 10)$ nên $v_B(t) = \\dfrac{10}{5}t = 2t$.\nb) Sai. Quãng đường xe $B$ đi được là $S_B(t) = \\displaystyle\\int 2t\\,\\mathrm{d}t = t^2$ (vì $S_B(0) = 0$). Do đó $S_B(4) = 16$ (m).\nc) Đúng. Quãng đường xe $A$ đi được là $S_A(t) = 10t$. Hai xe gặp nhau khi $t^2 = 10t$ với $t > 0$, tức là $t = 10$ (giây).\nd) Đúng. Với $0 \\le  t \\le  10$, khoảng cách giữa hai xe là $d(t) = 10t - t^2 = 25 - (t - 5)^2 \\le  25$, dấu bằng xảy ra khi $t = 5$ (lúc hai xe có cùng vận tốc)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm nguyên hàm của hàm số luỹ thừa",
+          "kien_thuc": "Bảng nguyên hàm: hàm số luỹ thừa và hàm số $y = \\dfrac{1}{x}$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm cấp hai $f''(x) = 6x$ với mọi $x \\in  \\mathbb{R}$. Biết đồ thị của hàm số $f(x)$ đi qua điểm $A(1; 4)$ và tiếp tuyến của đồ thị tại $A$ có hệ số góc bằng $5$. Tính $f(2)$.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "((c1)=>(c2=>8+c1*2+c2)(4-1-c1))(5-3)",
+          "explanation": "$f'(x)$ là một nguyên hàm của $f''(x)$ nên $f'(x) = 3x^2 + C_1$. Hệ số góc của tiếp tuyến tại $A$ là $f'(1) = 3 + C_1 = 5$, suy ra $C_1 = 2$. Do đó $f(x) = \\displaystyle\\int \\left(3x^2 + 2\\right)\\mathrm{d}x = x^3 + 2x + C_2$. Đồ thị đi qua $A(1; 4)$ nên $1 + 2 + C_2 = 4$, tức là $C_2 = 1$. Vậy $f(2) = 8 + 4 + 1 = 13$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm nguyên hàm của hàm số lượng giác, hàm số mũ",
+          "kien_thuc": "Bảng nguyên hàm: hàm số lượng giác và hàm số mũ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 4^x\\ln 4 - 6 \\cdot  2^x\\ln 2$ trên $\\mathbb{R}$ thoả mãn $F(0) = -1$. Tìm giá trị nhỏ nhất của hàm số $F(x)$ trên $\\mathbb{R}$.",
+          "answer": [
+            "-5"
+          ],
+          "points": 0.5,
+          "verify": "(g=>Math.round((g(Math.log2(3))-1-g(0))*1e9)/1e9)(x=>4**x-6*2**x)",
+          "explanation": "$F(x) = 4^x - 6 \\cdot  2^x + C$. Từ $F(0) = 1 - 6 + C = -1$ suy ra $C = 4$. Do đó $F(x) = \\left(2^x\\right)^2 - 6 \\cdot  2^x + 4 = \\left(2^x - 3\\right)^2 - 5 \\ge  -5$. Dấu bằng xảy ra khi $2^x = 3$, tức là $x = \\log_2 3$. Vậy giá trị nhỏ nhất của $F(x)$ bằng $-5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cơ sở sản xuất đồ gỗ nhận thấy khi sản xuất và bán hết $x$ sản phẩm trong một tháng ($0 \\le  x \\le  200$) thì lợi nhuận $P(x)$ (nghìn đồng) thay đổi với tốc độ $P'(x) = 60 - 0{,}4x$ (nghìn đồng/sản phẩm). Nếu trong tháng không sản xuất sản phẩm nào thì cơ sở lỗ $1\\,500$ nghìn đồng do phải trả chi phí cố định. Lợi nhuận lớn nhất trong một tháng của cơ sở là bao nhiêu **triệu đồng**?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "Math.round((x=>60*x-0.2*x*x-1500)(60/0.4))/1000",
+          "explanation": "$P(x) = \\displaystyle\\int (60 - 0{,}4x)\\,\\mathrm{d}x = 60x - 0{,}2x^2 + C$. Khi $x = 0$ cơ sở lỗ $1\\,500$ nghìn đồng nên $P(0) = -1\\,500$, tức là $C = -1\\,500$. Ta có $P'(x) = 0 \\Leftrightarrow x = 150$; $P'(x) > 0$ khi $x < 150$ và $P'(x) < 0$ khi $x > 150$ nên lợi nhuận lớn nhất là $P(150) = 9\\,000 - 4\\,500 - 1\\,500 = 3\\,000$ (nghìn đồng), tức là $3$ triệu đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x) = \\begin{cases} 3x^2 & \\text{khi } x < 1 \\\\ 2x + 1 & \\text{khi } x \\ge  1 \\end{cases}$ và $F(x)$ là nguyên hàm của $f(x)$ trên $\\mathbb{R}$ thoả mãn $F(-1) = 2$. Tính $F(3)$.",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "((g,h)=>h(3)-h(1)+g(1)-g(-1)+2)(x=>x**3,x=>x*x+x)",
+          "explanation": "Hàm số $f(x)$ liên tục trên $\\mathbb{R}$ (tại $x = 1$ hai biểu thức cùng có giá trị $3$) nên có nguyên hàm trên $\\mathbb{R}$. Ta có $F(x) = x^3 + C_1$ khi $x < 1$ và $F(x) = x^2 + x + C_2$ khi $x \\ge  1$.\nTừ $F(-1) = -1 + C_1 = 2$ suy ra $C_1 = 3$.\nVì $F(x)$ có đạo hàm trên $\\mathbb{R}$ nên $F(x)$ liên tục tại $x = 1$: $1 + C_1 = 2 + C_2$, suy ra $C_2 = 2$.\nVậy $F(3) = 9 + 3 + 2 = 14$."
+        }
+      ]
+    }
+  ]
+}

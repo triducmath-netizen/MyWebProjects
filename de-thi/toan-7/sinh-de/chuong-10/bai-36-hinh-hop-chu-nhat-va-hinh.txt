@@ -1,0 +1,343 @@
+@chapter Chương X. Một số hình khối trong thực tiễn
+@topic Bài 36. Hình hộp chữ nhật và hình lập phương
+@file bai-36-hinh-hop-chu-nhat-va-hinh
+@slug bai36-hinh-hop-chu-nhat-va-hinh
+@hinh bai-36
+@t1 Nhận biết các yếu tố của hình hộp chữ nhật, hình lập phương | Mặt, đỉnh, cạnh, đường chéo
+@t2 Tính diện tích xung quanh, tổng diện tích các mặt | Diện tích xung quanh của hình hộp chữ nhật và hình lập phương
+@t3 Tính thể tích | Thể tích của hình hộp chữ nhật và hình lập phương
+@t4 Hình khai triển, ghép khối, cắt khối | Quan hệ giữa hình khối và các mặt của nó
+@t5 Tìm kích thước khi biết diện tích hoặc thể tích | Vận dụng ngược công thức
+@t6 Bài toán thực tế | Vận dụng diện tích xung quanh, thể tích vào thực tế
+
+## tb ACDBBDCA nhận biết các yếu tố của hình hộp chữ nhật, hình lập phương; áp dụng công thức tính diện tích xung quanh, thể tích.
+#NB t1 TD
+Q Hình hộp chữ nhật có bao nhiêu cạnh?
+F HOP(5,3,3,{ten:1})
+* $12$
+- $8$
+- $6$
+- $4$
+V 4*3
+E Hình hộp chữ nhật có $6$ mặt, $8$ đỉnh, $12$ cạnh và $4$ đường chéo.
+#NB t1 TD
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ như hình vẽ. Đoạn thẳng nào sau đây là một đường chéo của hình hộp chữ nhật?
+F HOP(5,3,3,{ten:1})
+* $AC'$
+- $AB'$
+- $A'D$
+- $AC$
+E Đường chéo của hình hộp chữ nhật nối hai đỉnh không cùng nằm trên một mặt, ví dụ $AC'$. Các đoạn thẳng $AB'$, $A'D$, $AC$ chỉ là đường chéo của các mặt.
+#NB t3 GQ
+Q Thể tích của hình lập phương có cạnh $5$ cm bằng
+* $125$ cm$^3$
+- $25$ cm$^3$
+- $150$ cm$^3$
+- $100$ cm$^3$
+V [125,25,150,100].map(v=>v===5**3)
+E Thể tích là $V = 5^3 = 125$ (cm$^3$). Phương án @3 là số đo tổng diện tích sáu mặt, phương án @4 là số đo diện tích xung quanh.
+#NB t2 TD
+Q Hình hộp chữ nhật có chiều dài $a$, chiều rộng $b$ và chiều cao $c$ (cùng đơn vị đo) như hình vẽ. Diện tích xung quanh của hình hộp chữ nhật là
+F HOP(5,3,3,{a:'a',b:'b',c:'c'})
+* $2(a + b)c$
+- $(a + b)c$
+- $2(ab + bc + ca)$
+- $abc$
+V (()=>{const T=[[5,3,2],[7,4,3]];return [(a,b,c)=>2*(a+b)*c,(a,b,c)=>(a+b)*c,(a,b,c)=>2*(a*b+b*c+c*a),(a,b,c)=>a*b*c].map(f=>T.every(t=>f(...t)===2*t[0]*t[2]+2*t[1]*t[2]))})()
+E Diện tích xung quanh bằng chu vi đáy nhân với chiều cao: $2(a + b)c$. Phương án @3 là tổng diện tích sáu mặt, phương án @4 là thể tích.
+#TH t2 GQ
+Q Diện tích xung quanh của hình hộp chữ nhật trong hình vẽ là
+F HOP(8,5,4,{a:'8 cm',b:'5 cm',c:'4 cm'})
+* $104$ cm$^2$
+- $184$ cm$^2$
+- $160$ cm$^2$
+- $52$ cm$^2$
+V [104,184,160,52].map(v=>v===2*(8+5)*4)
+E Diện tích xung quanh là $2 · (8 + 5) · 4 = 104$ (cm$^2$). Phương án @2 tính cả hai mặt đáy, phương án @4 quên nhân $2$ khi tính chu vi đáy.
+#TH t4 GQ,TD
+Q Tấm bìa trong hình vẽ gồm $6$ hình vuông bằng nhau, gấp theo các nét đứt thì được một hình lập phương. Diện tích của tấm bìa là
+F {p:{a:[1,0],b:[2,0],c:[2,2],e:[3,2],f:[3,3],g:[2,3],h:[2,4],i:[1,4],j:[1,3],k:[0,3],l:[0,2],m:[1,2],n:[1,1],o:[2,1]},sg:['a b','b c','c e','e f','f g','g h','h i','i j','j k','k l','l m','m a'],ds:['n o','m c','j g','m j','c g'],tx:[[1.5,-0.3,'4 cm']]}
+* $96$ cm$^2$
+- $64$ cm$^2$
+- $16$ cm$^2$
+- $24$ cm$^2$
+V [96,64,16,24].map(v=>v===6*16)
+E Mỗi hình vuông có cạnh $4$ cm, diện tích $4^2 = 16$ (cm$^2$). Tấm bìa gồm $6$ hình vuông nên có diện tích $6 · 16 = 96$ (cm$^2$). Phương án @2 chỉ tính bốn mặt xung quanh.
+#TH t6 MH,GQ tt
+Q Một hộp sữa có dạng hình hộp chữ nhật với các kích thước bên trong như hình vẽ. Khi đầy, hộp chứa được bao nhiêu mi-li-lít sữa? ($1$ ml $= 1$ cm$^3$)
+F HOP(6,5,10,{a:'6 cm',b:'5 cm',c:'10 cm'})
+* $300$ ml
+- $220$ ml
+- $280$ ml
+- $30$ ml
+V [300,220,280,30].map(v=>v===6*5*10)
+E Thể tích của hộp là $6 · 5 · 10 = 300$ (cm$^3$), tức là $300$ ml. Phương án @2 là số đo diện tích xung quanh, phương án @3 là số đo tổng diện tích các mặt.
+#TH t5 GQ
+Q Hình hộp chữ nhật trong hình vẽ có thể tích $90$ cm$^3$. Chiều cao của hình hộp chữ nhật là
+F HOP(6,5,3,{a:'6 cm',b:'5 cm',c:'?'})
+* $3$ cm
+- $15$ cm
+- $18$ cm
+- $9$ cm
+V [3,15,18,9].map(v=>v===90/(6*5))
+E Chiều cao bằng thể tích chia cho diện tích đáy: $90 : (6 · 5) = 3$ (cm). Phương án @2 và @3 mới chỉ chia cho một kích thước.
+#TH t1 TD,GQ
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $BC = 6$ cm, $AB = 4$ cm, $AA' = 5$ cm.
+F HOP(6,4,5,{ten:1})
++ Hình hộp chữ nhật có $4$ đường chéo. || Bốn đường chéo là $AC'$, $BD'$, $CA'$, $DB'$.
++ $CC' = 5$ cm. || Các cạnh bên bằng nhau nên $CC' = AA' = 5$ cm.
+- Mặt $BCC'B'$ có diện tích $24$ cm$^2$. || Mặt $BCC'B'$ là hình chữ nhật có hai cạnh $BC = 6$ cm và $CC' = 5$ cm nên có diện tích $6 · 5 = 30$ (cm$^2$).
+- Diện tích xung quanh của hình hộp chữ nhật là $50$ cm$^2$. || Diện tích xung quanh là $2 · (6 + 4) · 5 = 100$ (cm$^2$).
+V [true,5===5,6*5===24,2*(6+4)*5===50]
+#TH t6 MH,GQ tt
+Q Một bể cá bằng kính không có nắp, dạng hình hộp chữ nhật với các kích thước như hình vẽ (bỏ qua độ dày của kính).
+F HOP(80,40,50,{a:'80 cm',b:'40 cm',c:'50 cm'})
++ Diện tích kính làm bốn mặt xung quanh là $12\,000$ cm$^2$. || $2 · (80 + 40) · 50 = 12\,000$ (cm$^2$).
++ Bể chứa được nhiều nhất $160$ lít nước. || Thể tích bể là $80 · 40 · 50 = 160\,000$ (cm$^3$) $= 160$ (dm$^3$) $= 160$ lít.
+- Diện tích kính cần dùng để làm bể là $18\,400$ cm$^2$. || Bể không có nắp nên chỉ thêm một mặt đáy: $12\,000 + 80 · 40 = 15\,200$ (cm$^2$). Kết quả $18\,400$ cm$^2$ đã tính cả nắp.
++ Khi mực nước cao $40$ cm thì trong bể có $128$ lít nước. || $80 · 40 · 40 = 128\,000$ (cm$^3$) $= 128$ lít.
+V [2*120*50===12000,80*40*50/1000===160,12000+3200===18400,80*40*40/1000===128]
+#TH t3 GQ
+Q Một hình lập phương có diện tích xung quanh là $36$ cm$^2$. Tính thể tích của hình lập phương (theo cm$^3$).
+A 27
+V Math.sqrt(36/4)**3
+E Gọi cạnh là $a$ (cm). Ta có $4a^2 = 36$ nên $a^2 = 9$, suy ra $a = 3$. Thể tích là $3^3 = 27$ (cm$^3$).
+#TH t2 GQ
+Q Một hình hộp chữ nhật có chiều dài $7$ cm, chiều rộng $3$ cm và chiều cao $2,5$ cm. Tính diện tích xung quanh của hình hộp chữ nhật (theo cm$^2$).
+F HOP(7,3,2.5,{a:'7 cm',b:'3 cm',c:'2,5 cm'})
+A 50
+V 2*(7+3)*2.5
+E Diện tích xung quanh là $2 · (7 + 3) · 2,5 = 50$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Một chiếc hộp dạng hình hộp chữ nhật có các kích thước bên trong như hình vẽ. Người ta xếp vào hộp các khối ru-bích hình lập phương cạnh $4$ cm. Hộp chứa được nhiều nhất bao nhiêu khối ru-bích?
+F HOP(24,16,8,{a:'24 cm',b:'16 cm',c:'8 cm'})
+A 48
+V (24/4)*(16/4)*(8/4)
+E Theo chiều dài xếp được $24 : 4 = 6$ khối, theo chiều rộng $16 : 4 = 4$ khối, theo chiều cao $8 : 4 = 2$ lớp. Hộp chứa được nhiều nhất $6 · 4 · 2 = 48$ khối.
+#VD t5 GQ,TD
+Q Hình hộp chữ nhật có diện tích xung quanh $112$ cm$^2$, chiều cao $7$ cm và chiều dài $5$ cm. Tính chiều rộng của hình hộp chữ nhật (theo cm).
+N Bài tính ngược từ công thức, số liệu đã đủ trong lời
+A 3
+V 112/7/2-5
+E Chu vi đáy là $112 : 7 = 16$ (cm), nửa chu vi đáy là $8$ cm. Chiều rộng là $8 - 5 = 3$ (cm).
+
+## kha BADCACDB tính ngược kích thước, ghép và cắt khối, hình khai triển, bài toán chứa nước và sơn tường.
+#NB t1 TD
+Q Phát biểu nào sau đây về hình lập phương là sai?
+* Hình lập phương có $8$ cạnh
+- Hình lập phương có $8$ đỉnh
+- Hình lập phương có $6$ mặt đều là hình vuông
+- Hình lập phương có $4$ đường chéo
+V [8!==12,8!==8,6!==6,4!==4]
+E Hình lập phương có $12$ cạnh, $8$ đỉnh, $6$ mặt và $4$ đường chéo nên phát biểu ở phương án @1 là sai.
+#TH t3 GQ
+Q Một hình lập phương có diện tích xung quanh là $100$ cm$^2$. Thể tích của hình lập phương là
+* $125$ cm$^3$
+- $25$ cm$^3$
+- $150$ cm$^3$
+- $500$ cm$^3$
+V [125,25,150,500].map(v=>v===Math.sqrt(100/4)**3)
+E $4a^2 = 100$ nên $a^2 = 25$, $a = 5$ (cm). Thể tích là $5^3 = 125$ (cm$^3$). Phương án @3 là số đo tổng diện tích sáu mặt.
+#TH t5 GQ
+Q Hình hộp chữ nhật trong hình vẽ có đáy là hình vuông cạnh $4$ cm và thể tích $96$ cm$^3$. Chiều cao của hình hộp chữ nhật là
+F HOP(4,4,6,{a:'4 cm',b:'4 cm',c:'?'})
+* $6$ cm
+- $24$ cm
+- $12$ cm
+- $8$ cm
+V [6,24,12,8].map(v=>v===96/16)
+E Diện tích đáy là $4^2 = 16$ (cm$^2$). Chiều cao là $96 : 16 = 6$ (cm). Phương án @2 chỉ chia thể tích cho một cạnh đáy.
+#TH t4 GQ
+Q Ghép hai hình lập phương cạnh $3$ cm được một hình hộp chữ nhật như hình vẽ. Tổng diện tích sáu mặt của hình hộp chữ nhật là
+F (()=>{const r=HOP(6,3,3,{b:'3 cm',c:'3 cm'}),L=r.tx.length;const k=4.4/(6+1.26),x=3*k,s=[1.26*k,0.96*k];Object.assign(r.p,{z0:[x,0],z1:[x,x],z2:[x+s[0],x+s[1]]});r.sg.push('z0 z1','z1 z2');return r})()
+* $90$ cm$^2$
+- $108$ cm$^2$
+- $99$ cm$^2$
+- $72$ cm$^2$
+V [90,108,99,72].map(v=>v===2*(6*3+6*3+3*3))
+E Mỗi hình lập phương có sáu mặt, tổng diện tích $6 · 9 = 54$ (cm$^2$). Khi ghép, hai mặt bị che khuất nên tổng diện tích là $2 · 54 - 2 · 9 = 90$ (cm$^2$). Phương án @2 quên trừ hai mặt bị ghép, phương án @3 chỉ trừ một mặt.
+#VD t3 TD,GQ
+Q Một hình hộp chữ nhật được tăng chiều dài lên gấp $2$ lần, chiều rộng lên gấp $3$ lần và giảm chiều cao đi $2$ lần. Khi đó thể tích của nó
+N Câu so sánh thể tích khi các kích thước thay đổi, không cần hình
+* tăng gấp $3$ lần
+- tăng gấp $6$ lần
+- tăng gấp $12$ lần
+- không thay đổi
+V [3,6,12,1].map(v=>v===2*3/2)
+E Thể tích mới là $2a · 3b · [c|2] = 3abc$, gấp $3$ lần thể tích ban đầu. Phương án @3 nhân cả ba số $2 · 3 · 2$, phương án @2 quên việc giảm chiều cao.
+#VD t6 MH,GQ tt
+Q Một bể nước dạng hình hộp chữ nhật có các kích thước bên trong như hình vẽ, lúc đầu không có nước. Phải đổ vào bể bao nhiêu thùng nước, mỗi thùng $20$ lít, thì bể đầy? ($1$ m$^3$ $= 1\,000$ lít)
+F HOP(2,1.5,1,{a:'2 m',b:'1,5 m',c:'1 m'})
+* $150$ thùng
+- $15$ thùng
+- $350$ thùng
+- $300$ thùng
+V [150,15,350,300].map(v=>v===2*1.5*1*1000/20)
+E Thể tích bể là $2 · 1,5 · 1 = 3$ (m$^3$) $= 3\,000$ lít. Số thùng nước là $3\,000 : 20 = 150$. Phương án @3 dùng nhầm số đo diện tích xung quanh ($7$ m$^2$).
+#TH t2 TD,GQ
+Q Nếu cạnh của một hình lập phương tăng lên gấp $3$ lần thì diện tích xung quanh của nó tăng lên gấp
+* $9$ lần
+- $3$ lần
+- $27$ lần
+- $12$ lần
+V [9,3,27,12].map(v=>v===4*(3*7)**2/(4*49))
+E Diện tích xung quanh lúc đầu là $4a^2$, lúc sau là $4 · (3a)^2 = 36a^2 = 9 · 4a^2$, tức là tăng gấp $9$ lần. Phương án @3 là số lần tăng của thể tích.
+#VD t4 GT,GQ
+Q Từ một tấm bìa hình chữ nhật kích thước $30$ cm và $20$ cm, người ta cắt bỏ ở bốn góc bốn hình vuông cạnh $5$ cm rồi gấp theo các nét đứt thành một chiếc hộp không nắp (hình vẽ). Thể tích của chiếc hộp là
+F {p:{a:[0.8,0],b:[4,0],c:[4,0.8],e:[4.8,0.8],f:[4.8,2.4],g:[4,2.4],h:[4,3.2],i:[0.8,3.2],j:[0.8,2.4],k:[0,2.4],l:[0,0.8],m:[0.8,0.8],A1:[0,0],B1:[4.8,0],C1:[4.8,3.2],E1:[0,3.2]},sg:['a b','b c','c e','e f','f g','g h','h i','i j','j k','k l','l m','m a'],ds:['m c','c g','g j','j m','a A1','A1 l','b B1','B1 e','h C1','C1 f','i E1','E1 k'],tx:[[-0.55,0.4,'5 cm'],[2.4,-0.6,'30 cm'],[5.75,1.6,'20 cm']],dm:['A1 B1 _ -0.3','B1 C1 _ -0.35']}
+* $1\,000$ cm$^3$
+- $3\,000$ cm$^3$
+- $1\,875$ cm$^3$
+- $2\,000$ cm$^3$
+V [1000,3000,1875,2000].map(v=>v===(30-10)*(20-10)*5)
+E Đáy hộp có kích thước $30 - 2 · 5 = 20$ (cm) và $20 - 2 · 5 = 10$ (cm), chiều cao hộp là $5$ cm. Thể tích là $20 · 10 · 5 = 1\,000$ (cm$^3$). Phương án @3 chỉ trừ $5$ cm ở mỗi chiều.
+#TH t2 GQ
+Q Cho hình hộp chữ nhật có các kích thước như hình vẽ.
+F HOP(9,6,4,{a:'9 cm',b:'6 cm',c:'4 cm'})
++ Diện tích xung quanh của hình hộp chữ nhật là $120$ cm$^2$. || $2 · (9 + 6) · 4 = 120$ (cm$^2$).
+- Tổng diện tích sáu mặt của hình hộp chữ nhật là $174$ cm$^2$. || Phải cộng cả hai mặt đáy: $120 + 2 · 9 · 6 = 228$ (cm$^2$). Kết quả $174$ cm$^2$ chỉ cộng một mặt đáy.
++ Thể tích của hình hộp chữ nhật là $216$ cm$^3$. || $9 · 6 · 4 = 216$ (cm$^3$).
++ Hình lập phương có cùng thể tích với hình hộp chữ nhật này thì có cạnh $6$ cm. || $6^3 = 216$ nên cạnh của hình lập phương là $6$ cm.
+V [2*15*4===120,120+108===174,9*6*4===216,6**3===216]
+#VD t6 MH,GQ tt
+Q Một phòng học có dạng hình hộp chữ nhật với các kích thước như hình vẽ. Tổng diện tích các cửa là $10$ m$^2$. Người ta sơn trần nhà và mặt trong của bốn bức tường (không sơn cửa).
+F HOP(8,6,3.5,{a:'8 m',b:'6 m',c:'3,5 m'})
++ Diện tích xung quanh của phòng học (tính cả cửa) là $98$ m$^2$. || $2 · (8 + 6) · 3,5 = 98$ (m$^2$).
++ Diện tích cần sơn là $136$ m$^2$. || Trần nhà có diện tích $8 · 6 = 48$ (m$^2$). Diện tích cần sơn là $98 + 48 - 10 = 136$ (m$^2$).
+- Nếu mỗi ki-lô-gam sơn sơn được $8$ m$^2$ thì chỉ cần $12$ kg sơn là đủ. || Cần $136 : 8 = 17$ (kg) sơn.
+- Nếu phòng có $40$ học sinh thì trung bình mỗi em có hơn $5$ m$^3$ không khí. || Thể tích phòng là $8 · 6 · 3,5 = 168$ (m$^3$), trung bình mỗi em có $168 : 40 = 4,2$ (m$^3$) $< 5$ m$^3$.
+V [2*14*3.5===98,98+48-10===136,136/8<=12,8*6*3.5/40>5]
+#TH t1 GQ,TD
+Q Một hình hộp chữ nhật có ba kích thước là $5$ cm, $4$ cm, $3$ cm. Tính tổng độ dài tất cả các cạnh của hình hộp chữ nhật (theo cm).
+F HOP(5,4,3,{a:'5 cm',b:'4 cm',c:'3 cm'})
+A 48
+V 4*(5+4+3)
+E Hình hộp chữ nhật có $12$ cạnh, gồm $4$ cạnh dài $5$ cm, $4$ cạnh dài $4$ cm và $4$ cạnh dài $3$ cm. Tổng độ dài là $4 · (5 + 4 + 3) = 48$ (cm).
+#VD t6 MH,GQ tt
+Q Một bể kính dạng hình hộp chữ nhật có đáy là hình chữ nhật kích thước $50$ cm và $30$ cm, mực nước trong bể cao $20$ cm (hình vẽ). Người ta thả vào bể một hòn đá thì hòn đá chìm hoàn toàn và mực nước dâng lên đến $22,4$ cm. Tính thể tích của hòn đá (theo dm$^3$).
+F HOP(50,30,35,{a:'50 cm',b:'30 cm',nuoc:20/35})
+A 3,6
+V 50*30*(22.4-20)/1000
+E Mực nước dâng thêm $22,4 - 20 = 2,4$ (cm). Thể tích hòn đá bằng thể tích phần nước dâng lên: $50 · 30 · 2,4 = 3\,600$ (cm$^3$) $= 3,6$ (dm$^3$).
+#VD t5 GQ
+Q Một hình hộp chữ nhật có chiều dài gấp đôi chiều rộng, chiều cao $4$ cm và diện tích xung quanh $96$ cm$^2$. Tính thể tích của hình hộp chữ nhật (theo cm$^3$).
+N Bài tìm kích thước theo điều kiện, số liệu đã đủ trong lời
+A 128
+V (()=>{const b=96/4/2/3;return 2*b*b*4})()
+E Nửa chu vi đáy là $96 : 4 : 2 = 12$ (cm). Chiều dài gấp đôi chiều rộng nên chiều rộng là $12 : 3 = 4$ (cm), chiều dài là $8$ cm. Thể tích là $8 · 4 · 4 = 128$ (cm$^3$).
+#VDC t4 TD,GQ
+Q Một khối gỗ hình lập phương cạnh $5$ cm được sơn đỏ cả sáu mặt rồi cưa thành các khối lập phương nhỏ cạnh $1$ cm. Có bao nhiêu khối nhỏ được sơn đỏ đúng hai mặt?
+A 36
+V (()=>{let n=0;for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let k=0;k<5;k++)if([i,j,k].filter(t=>t===0||t===4).length===2)n++;return n})()
+E Các khối nhỏ được sơn đúng hai mặt nằm dọc theo các cạnh của khối gỗ, trừ các khối ở đỉnh (được sơn ba mặt). Mỗi cạnh có $5 - 2 = 3$ khối như vậy. Hình lập phương có $12$ cạnh nên có $12 · 3 = 36$ khối.
+
+## gioi CDABDBAC tìm kích thước theo nhiều điều kiện, ghép và cắt khối, thay đổi kích thước, bài toán mực nước và xếp hàng.
+#TH t3 GQ
+Q Tổng diện tích sáu mặt của một hình lập phương là $54$ cm$^2$. Thể tích của hình lập phương là
+* $27$ cm$^3$
+- $54$ cm$^3$
+- $81$ cm$^3$
+- $9$ cm$^3$
+V [27,54,81,9].map(v=>v===Math.sqrt(54/6)**3)
+E $6a^2 = 54$ nên $a^2 = 9$, $a = 3$ (cm). Thể tích là $3^3 = 27$ (cm$^3$). Phương án @4 mới là số đo diện tích một mặt.
+#TH t5 GQ
+Q Hình hộp chữ nhật trong hình vẽ có đáy là hình vuông, chiều cao $10$ cm và diện tích xung quanh $120$ cm$^2$. Thể tích của hình hộp chữ nhật là
+F HOP(3,3,10,{c:'10 cm'})
+* $90$ cm$^3$
+- $30$ cm$^3$
+- $360$ cm$^3$
+- $120$ cm$^3$
+V [90,30,360,120].map(v=>v===(120/10/4)**2*10)
+E Chu vi đáy là $120 : 10 = 12$ (cm), cạnh đáy là $12 : 4 = 3$ (cm). Thể tích là $3^2 · 10 = 90$ (cm$^3$). Phương án @2 quên bình phương cạnh đáy.
+#VD t5 TD,GQ
+Q Một hình hộp chữ nhật có ba mặt cùng chứa một đỉnh với diện tích lần lượt là $6$ cm$^2$, $10$ cm$^2$, $15$ cm$^2$ (hình vẽ). Thể tích của hình hộp chữ nhật là
+F HOP(5,3,2,{})
+* $30$ cm$^3$
+- $31$ cm$^3$
+- $62$ cm$^3$
+- $900$ cm$^3$
+V [30,31,62,900].map(v=>v===Math.sqrt(6*10*15))
+E Gọi ba kích thước là $a$, $b$, $c$ (cm) với $ab = 15$, $ac = 10$, $bc = 6$. Nhân vế với vế: $(abc)^2 = 15 · 10 · 6 = 900 = 30^2$ nên $abc = 30$. Vậy thể tích là $30$ cm$^3$. Phương án @4 quên rằng $900$ là bình phương của thể tích.
+#VD t6 MH,GQ tt
+Q Thùng của một xe đông lạnh có dạng hình hộp chữ nhật với các kích thước bên trong như hình vẽ. Người ta xếp kín thùng xe bằng các hộp hàng giống nhau dạng hình hộp chữ nhật kích thước $50$ cm, $40$ cm, $25$ cm. Thùng xe chứa được nhiều nhất bao nhiêu hộp hàng?
+F HOP(5,2,2,{a:'5 m',b:'2 m',c:'2 m'})
+* $400$
+- $40$
+- $800$
+- $200$
+V (500/50)*(200/40)*(200/25)
+E Thể tích thùng xe là $5 · 2 · 2 = 20$ (m$^3$), thể tích mỗi hộp là $0,5 · 0,4 · 0,25 = 0,05$ (m$^3$) nên chứa được không quá $20 : 0,05 = 400$ hộp. Xếp được đúng $400$ hộp vì $5 : 0,5 = 10$; $2 : 0,4 = 5$; $2 : 0,25 = 8$ và $10 · 5 · 8 = 400$.
+#VD t4 TD,GQ
+Q Từ một khối gỗ hình lập phương cạnh $4$ cm, người ta đục bỏ ở một đỉnh một khối lập phương cạnh $1$ cm (hình vẽ). Tổng diện tích bề mặt của khối gỗ còn lại là
+F {p:{a:[0,0],b:[3.2,0],c:[3.2,2.4],e:[2.4,2.4],f:[2.4,3.2],g:[0,3.2],s:[1.3,4.2],t:[4.5,4.2],u:[4.5,1],v:[1.3,1],h:[2.725,3.45],i:[3.525,3.45],j:[3.525,2.65],k:[2.725,2.65]},sg:['a b','b c','c e','e f','f g','g a','g s','s t','t u','u b','f h','h i','i j','j c','i t','e k','k h','k j'],ds:['a v','v u','v s'],tx:[[1.6,-0.3,'4 cm'],[-0.5,1.6,'4 cm']]}
+* $96$ cm$^2$
+- $93$ cm$^2$
+- $99$ cm$^2$
+- $90$ cm$^2$
+V [96,93,99,90].map(v=>v===6*16-3+3)
+E Khối lập phương ban đầu có tổng diện tích các mặt $6 · 4^2 = 96$ (cm$^2$). Khi đục, bề mặt mất đi $3$ hình vuông cạnh $1$ cm nhưng lại xuất hiện thêm $3$ hình vuông cạnh $1$ cm ở phía trong. Vậy tổng diện tích bề mặt vẫn là $96$ cm$^2$.
+#VD t3 GQ,TD
+Q Một hình lập phương có cạnh $x$ (cm). Nếu tăng cạnh thêm $1$ cm thì thể tích (cm$^3$) tăng thêm
+* $3x^2 + 3x + 1$
+- $1$
+- $3x^2 + 1$
+- $x^2 + x + 1$
+V [x=>3*x*x+3*x+1,x=>1,x=>3*x*x+1,x=>x*x+x+1].map(f=>[1,2,5].every(x=>f(x)===(x+1)**3-x**3))
+E Thể tích tăng thêm là $(x + 1)^3 - x^3$. Ta có $(x + 1)^3 = (x + 1)(x + 1)(x + 1) = (x^2 + 2x + 1)(x + 1) = x^3 + 3x^2 + 3x + 1$ nên phần tăng thêm là $3x^2 + 3x + 1$.
+#VD t6 MH,GQ tt
+Q Một bể hình lập phương cạnh $6$ dm (đo bên trong) đang chứa nước, mực nước cao $3$ dm như hình vẽ. Người ta thả vào bể $36$ viên gạch đặc, mỗi viên có dạng hình hộp chữ nhật kích thước $2$ dm, $1$ dm, $0,5$ dm, gạch chìm hoàn toàn trong nước. Khi đó mực nước cách miệng bể
+F HOP(6,6,6,{a:'6 dm',nuoc:0.5})
+* $2$ dm
+- $4$ dm
+- $1$ dm
+- $3$ dm
+V [2,4,1,3].map(v=>v===6-(3+36*2*1*0.5/36))
+E Thể tích $36$ viên gạch là $36 · 2 · 1 · 0,5 = 36$ (dm$^3$). Mực nước dâng thêm $36 : (6 · 6) = 1$ (dm), lúc này cao $3 + 1 = 4$ (dm). Mực nước cách miệng bể $6 - 4 = 2$ (dm). Phương án @2 là chiều cao mực nước, không phải khoảng cách đến miệng bể.
+#VDC t4 TD,GQ
+Q Một khối gỗ hình lập phương có cạnh là một số tự nhiên (cm) được sơn cả sáu mặt rồi cưa thành các khối lập phương nhỏ cạnh $1$ cm. Biết có đúng $54$ khối nhỏ được sơn một mặt. Số khối nhỏ cưa được là
+* $125$
+- $64$
+- $216$
+- $27$
+V (()=>{for(let n=3;n<20;n++)if(6*(n-2)**2===54)return n**3})()
+E Gọi cạnh khối gỗ là $n$ (cm). Các khối nhỏ được sơn một mặt nằm ở phía trong mỗi mặt, mỗi mặt có $(n - 2)^2$ khối. Ta có $6(n - 2)^2 = 54$ nên $(n - 2)^2 = 9$, $n - 2 = 3$, $n = 5$. Số khối nhỏ là $5^3 = 125$. Phương án @4 lấy nhầm $n - 2$ làm cạnh khối gỗ.
+#VD t5 GQ,TD
+Q Một hình hộp chữ nhật có chiều rộng, chiều dài, chiều cao lần lượt tỉ lệ với $2$; $3$; $4$ và có thể tích $192$ cm$^3$.
+F HOP(6,4,8,{})
++ Chiều cao của hình hộp chữ nhật là $8$ cm. || Đặt ba kích thước là $2k$, $3k$, $4k$ ($k > 0$). Ta có $24k^3 = 192$ nên $k^3 = 8$, $k = 2$. Ba kích thước là $4$ cm, $6$ cm, $8$ cm.
++ Diện tích xung quanh của hình hộp chữ nhật là $160$ cm$^2$. || $2 · (4 + 6) · 8 = 160$ (cm$^2$).
+- Tổng diện tích sáu mặt của hình hộp chữ nhật là $184$ cm$^2$. || $160 + 2 · 4 · 6 = 208$ (cm$^2$). Kết quả $184$ cm$^2$ chỉ cộng một mặt đáy.
+- Tổng độ dài các cạnh của hình hộp chữ nhật là $36$ cm. || Có $12$ cạnh nên tổng độ dài là $4 · (4 + 6 + 8) = 72$ (cm).
+V (()=>{const k=Math.round(Math.cbrt(192/24)),a=2*k,b=3*k,c=4*k;return [c===8,2*(a+b)*c===160,2*(a*b+b*c+c*a)===184,4*(a+b+c)===36]})()
+#VD t6 MH,GQ tt
+Q Một bể nước bằng inox dạng hình hộp chữ nhật có các kích thước bên trong như hình vẽ, lúc đầu không có nước. Một vòi nước chảy vào bể, mỗi phút được $16$ lít.
+F HOP(1.2,0.8,1,{a:'1,2 m',b:'0,8 m',c:'1 m'})
++ Bể chứa được nhiều nhất $960$ lít nước. || $1,2 · 0,8 · 1 = 0,96$ (m$^3$) $= 960$ lít.
+- Sau $30$ phút, mực nước trong bể cao $0,6$ m. || Sau $30$ phút có $30 · 16 = 480$ lít $= 0,48$ m$^3$ nước. Mực nước cao $0,48 : (1,2 · 0,8) = 0,5$ (m).
++ Bể đầy sau đúng $1$ giờ. || $960 : 16 = 60$ (phút) $= 1$ giờ.
++ Khi bể đầy, nếu dùng $192$ lít nước thì mực nước hạ xuống $0,2$ m. || $192$ lít $= 0,192$ m$^3$ và $0,192 : 0,96 = 0,2$ (m).
+V [ok(1.2*0.8*1000,960),ok(0.48/0.96,0.6),960/16===60,ok(0.192/0.96,0.2)]
+#VD t6 MH,TD tt
+Q Có hai hộp quà giống nhau dạng hình hộp chữ nhật kích thước $10$ cm, $6$ cm, $4$ cm (hình vẽ). Người ta ghép hai hộp sát nhau thành một hình hộp chữ nhật rồi gói kín bằng giấy. Diện tích giấy ít nhất cần dùng (không tính mép gấp) là bao nhiêu cm$^2$?
+F HOP(10,6,4,{a:'10 cm',b:'6 cm',c:'4 cm'})
+A 376
+V (()=>{const S=2*(60+24+40)*2;return Math.min(S-120,S-80,S-48)})()
+E Tổng diện tích các mặt của mỗi hộp là $2 · (10 · 6 + 6 · 4 + 10 · 4) = 248$ (cm$^2$). Khi ghép, hai mặt áp vào nhau không cần giấy, nên cần ghép hai mặt lớn nhất ($10 · 6 = 60$ cm$^2$). Diện tích giấy ít nhất là $2 · 248 - 2 · 60 = 376$ (cm$^2$).
+#VD t2 GQ,TD
+Q Một hình hộp chữ nhật có thể tích $120$ cm$^3$. Nếu tăng chiều cao thêm $2$ cm (giữ nguyên đáy) thì thể tích tăng thêm $48$ cm$^3$ và diện tích xung quanh tăng thêm $40$ cm$^2$. Tính diện tích xung quanh của hình hộp chữ nhật ban đầu (theo cm$^2$).
+N Bài suy luận từ sự thay đổi chiều cao, số liệu đã đủ trong lời
+A 100
+V (40/2)*(120/(48/2))
+E Diện tích đáy là $48 : 2 = 24$ (cm$^2$) nên chiều cao ban đầu là $120 : 24 = 5$ (cm). Chu vi đáy là $40 : 2 = 20$ (cm). Diện tích xung quanh ban đầu là $20 · 5 = 100$ (cm$^2$).
+#VD t3 GQ,MH
+Q Một bình dạng hình hộp chữ nhật có đáy $40$ cm $×$ $25$ cm đang chứa nước với mực nước cao $12$ cm (hình vẽ). Đổ hết nước sang một bình khác không có nước, dạng hình hộp chữ nhật có đáy $30$ cm $×$ $20$ cm và đủ cao để nước không tràn. Mực nước trong bình thứ hai cao bao nhiêu xăng-ti-mét?
+F HOP(40,25,24,{a:'40 cm',b:'25 cm',nuoc:0.5})
+A 20
+V 40*25*12/(30*20)
+E Thể tích nước là $40 · 25 · 12 = 12\,000$ (cm$^3$). Mực nước trong bình thứ hai cao $12\,000 : (30 · 20) = 20$ (cm).
+#VDC t5 TD,GQ
+Q Một hình hộp chữ nhật có ba kích thước (cm) là ba số tự nhiên khác nhau, đều lớn hơn $1$ và có thể tích $42$ cm$^3$. Tính tổng diện tích sáu mặt của hình hộp chữ nhật (theo cm$^2$).
+N Bài suy luận trên số tự nhiên, không cần hình
+A 82
+V (()=>{const r=[];for(let a=2;a<42;a++)for(let b=a+1;b<42;b++)for(let c=b+1;c<42;c++)if(a*b*c===42)r.push(2*(a*b+b*c+c*a));return r.length===1?r[0]:NaN})()
+E $42 = 2 · 3 · 7$ nên ba số tự nhiên khác nhau lớn hơn $1$ có tích $42$ chỉ có thể là $2$; $3$; $7$. Tổng diện tích sáu mặt là $2 · (2 · 3 + 3 · 7 + 2 · 7) = 2 · 41 = 82$ (cm$^2$).

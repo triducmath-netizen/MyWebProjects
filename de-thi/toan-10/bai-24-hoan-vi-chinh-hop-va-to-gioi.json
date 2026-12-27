@@ -1,0 +1,328 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-bai24-hoan-vi-chinh-hop-va-to-hop-gioi-01",
+      "title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): sắp xếp và lựa chọn có điều kiện, đếm hình, chia nhóm, phương trình chứa số chỉnh hợp và tổ hợp, bài toán thực tế tổng hợp.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5; 6; 7$ có thể lập được bao nhiêu số tự nhiên có bốn chữ số khác nhau và có mặt chữ số $1$?",
+          "options": [
+            "$480$",
+            "$120$",
+            "$840$",
+            "$360$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(7,4,s=>s.includes(1))})()",
+          "explanation": "Chọn vị trí cho chữ số $1$ có $4$ cách. Ba vị trí còn lại chọn từ $6$ chữ số khác $1$, có $A_6^3 = 120$ cách. Vậy có $4 \\cdot  120 = 480$ số. Phương án B quên chọn vị trí cho chữ số $1$; phương án D là số các số không có chữ số $1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có $5$ bạn, trong đó có Mai và Lan, xếp thành một hàng dọc sao cho Mai và Lan không đứng cạnh nhau. Số cách xếp là",
+          "options": [
+            "$48$",
+            "$96$",
+            "$72$",
+            "$60$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))>1)})()",
+          "explanation": "Có $5! = 120$ cách xếp tuỳ ý. Số cách xếp Mai và Lan đứng cạnh nhau là $2 \\cdot  4! = 48$. Vậy có $120 - 48 = 72$ cách. Phương án A là số cách xếp hai bạn đứng cạnh nhau; phương án B quên nhân $2$ khi đổi chỗ hai bạn. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa giác đều có $10$ đỉnh như hình bên. Có bao nhiêu tam giác có ba đỉnh là đỉnh của đa giác và có đúng một cạnh là cạnh của đa giác?",
+          "image": "hinh/bai-24/gioi-cau-03.svg",
+          "options": [
+            "$80$",
+            "$60$",
+            "$50$",
+            "$120$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(10,3,s=>[[0,1],[1,2],[0,2]].filter(([i,j])=>{const d=s[j]-s[i];return d===1||d===9}).length===1)})()",
+          "explanation": "Chọn một cạnh của đa giác làm cạnh của tam giác: $10$ cách. Đỉnh còn lại không được là hai đầu mút của cạnh đó và không được kề với hai đầu mút ấy (nếu kề thì tam giác có hai cạnh là cạnh của đa giác), nên có $10 - 4 = 6$ cách. Vậy có $10 \\cdot  6 = 60$ tam giác. Phương án A lấy $10 \\cdot  8$ vì quên loại hai đỉnh kề; phương án D là số tất cả các tam giác. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $A_n^3 = 20n$ với $n$ là số tự nhiên, $n \\ge  3$. Giá trị của $n$ là",
+          "options": [
+            "$5$",
+            "$7$",
+            "$20$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return [...Array(60).keys()].find(n=>n>=3&&A(n,3)===20*n)})()",
+          "explanation": "$A_n^3 = n(n - 1)(n - 2) = 20n$. Vì $n > 0$ nên $(n - 1)(n - 2) = 20 = 5 \\cdot  4$. Suy ra $n - 1 = 5$, tức là $n = 6$. Phương án A nhầm $n - 1$ với $n$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lớp chia $9$ học sinh thành ba nhóm: nhóm quét sân có $4$ bạn, nhóm tưới cây có $3$ bạn, nhóm lau bảng có $2$ bạn. Số cách chia là",
+          "options": [
+            "$136$",
+            "$315$",
+            "$1260$",
+            "$2520$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,4,()=>true)*tc(5,3,()=>true)*tc(2,2,()=>true)})()",
+          "explanation": "Chọn $4$ bạn quét sân có $C_9^4 = 126$ cách, chọn $3$ trong $5$ bạn còn lại để tưới cây có $C_5^3 = 10$ cách, $2$ bạn cuối cùng lau bảng. Vậy có $126 \\cdot  10 = 1260$ cách. Phương án A lấy $126 + 10$ là dùng nhầm quy tắc cộng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đội văn nghệ có $6$ bạn nam và $5$ bạn nữ. Cần chọn $5$ bạn để diễn một tiết mục sao cho có cả nam và nữ. Số cách chọn là",
+          "options": [
+            "$461$",
+            "$455$",
+            "$456$",
+            "$462$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(11,5,s=>{const k=s.filter(x=>x<=6).length;return k>0&&k<5})})()",
+          "explanation": "Chọn $5$ bạn bất kì có $C_{11}^5 = 462$ cách. Chọn $5$ bạn toàn nam có $C_6^5 = 6$ cách, toàn nữ có $C_5^5 = 1$ cách. Vậy có $462 - 6 - 1 = 455$ cách. Phương án A chỉ loại trường hợp toàn nữ; phương án C chỉ loại trường hợp toàn nam. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VDC",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp, công thức tính $A_n^k$",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một dãy có $8$ chiếc ghế như hình bên. Có $3$ bạn vào ngồi, mỗi bạn một ghế, sao cho không có hai bạn nào ngồi cạnh nhau. Số cách ngồi là",
+          "image": "hinh/bai-24/gioi-cau-07.svg",
+          "options": [
+            "$120$",
+            "$336$",
+            "$20$",
+            "$56$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(8,3,s=>Math.abs(s[0]-s[1])>1&&Math.abs(s[1]-s[2])>1&&Math.abs(s[0]-s[2])>1)})()",
+          "explanation": "Khi ba bạn đã ngồi thì còn $5$ ghế trống. Xếp $5$ ghế trống thành hàng, chúng tạo ra $6$ khoảng (kể cả hai đầu); mỗi bạn cùng ghế của mình ở một khoảng khác nhau. Số cách xếp $3$ bạn vào $3$ trong $6$ khoảng là $A_6^3 = 6 \\cdot  5 \\cdot  4 = 120$. Phương án B là $A_8^3$, chưa xét điều kiện; phương án C là $C_6^3$, chưa kể thứ tự ba bạn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $10$ đường thẳng phân biệt trong mặt phẳng, trong đó không có hai đường nào song song và không có ba đường nào đồng quy. Số giao điểm của các đường thẳng đó là",
+          "options": [
+            "$90$",
+            "$10$",
+            "$100$",
+            "$45$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(10,2,()=>true)})()",
+          "explanation": "Hai đường thẳng bất kì cắt nhau tại một điểm; vì không có ba đường nào đồng quy nên các giao điểm này đôi một khác nhau. Vậy có $C_{10}^2 = 45$ giao điểm. Phương án A là $A_{10}^2$, đếm mỗi giao điểm hai lần. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xét các số tự nhiên có ba chữ số khác nhau lập từ các chữ số $1; 2; 3; \\ldots; 9$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $504$ số như vậy.",
+            "Có $84$ số mà chữ số hàng trăm nhỏ hơn chữ số hàng chục, chữ số hàng chục nhỏ hơn chữ số hàng đơn vị.",
+            "Có $252$ số có tổng ba chữ số là số chẵn.",
+            "Có $420$ số có cả chữ số chẵn và chữ số lẻ."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return [ch(9,3,()=>true)===504,ch(9,3,s=>s[0]<s[1]&&s[1]<s[2])===84,ch(9,3,s=>(s[0]+s[1]+s[2])%2===0)===252,ch(9,3,s=>{const k=s.filter(x=>x%2).length;return k>0&&k<3})===420]})()",
+          "explanation": "a) Đúng. Có $A_9^3 = 9 \\cdot  8 \\cdot  7 = 504$ số.\nb) Đúng. Mỗi bộ $3$ chữ số khác nhau chỉ có một cách xếp theo thứ tự tăng dần nên có $C_9^3 = 84$ số.\nc) Sai. Ba chữ số đều chẵn: $C_4^3 = 4$ bộ. Một chữ số chẵn, hai chữ số lẻ: $4 \\cdot  C_5^2 = 40$ bộ. Mỗi bộ xếp được $3! = 6$ số nên có $44 \\cdot  6 = 264$ số.\nd) Đúng. Loại các số toàn chữ số lẻ ($A_5^3 = 60$ số) và toàn chữ số chẵn ($A_4^3 = 24$ số): $504 - 60 - 24 = 420$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đội bóng có $2$ thủ môn, $5$ hậu vệ, $5$ tiền vệ và $3$ tiền đạo. Mỗi đội hình ra sân gồm $1$ thủ môn, $2$ hậu vệ, $3$ tiền vệ và $1$ tiền đạo. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $10$ cách chọn các hậu vệ ra sân.",
+            "Có $600$ đội hình có thể ra sân.",
+            "Nếu hậu vệ Nam chắc chắn ra sân thì có $300$ đội hình.",
+            "Nếu tiền vệ Dũng và tiền đạo Hùng không cùng ra sân thì có $360$ đội hình."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [C(5,2)===10,2*C(5,2)*C(5,3)*3===600,2*4*C(5,3)*3===300,2*C(5,2)*C(5,3)*3-2*C(5,2)*C(4,2)===360]})()",
+          "explanation": "a) Đúng. Có $C_5^2 = 10$ cách.\nb) Đúng. Có $2 \\cdot  C_5^2 \\cdot  C_5^3 \\cdot  3 = 2 \\cdot  10 \\cdot  10 \\cdot  3 = 600$ đội hình.\nc) Sai. Chỉ cần chọn thêm $1$ hậu vệ trong $4$ người còn lại: $2 \\cdot  4 \\cdot  10 \\cdot  3 = 240$ đội hình.\nd) Sai. Số đội hình có cả Dũng và Hùng: $2 \\cdot  10 \\cdot  C_4^2 \\cdot  1 = 120$. Vậy số đội hình mà hai người không cùng ra sân là $600 - 120 = 480$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một chú kiến bò trên lưới ô vuông từ điểm $A$ đến điểm $B$ như hình bên, chỉ đi theo các cạnh của lưới, mỗi bước đi sang phải hoặc đi lên một đơn vị. Hỏi chú kiến có bao nhiêu đường đi khác nhau?",
+          "image": "hinh/bai-24/gioi-cau-11.svg",
+          "answer": [
+            "35"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo(Array(7).fill([0,1]),s=>s.filter(x=>x===1).length===3)})()",
+          "explanation": "Lưới có chiều ngang $4$ đơn vị, chiều dọc $3$ đơn vị nên mỗi đường đi gồm $7$ bước, trong đó có $3$ bước đi lên và $4$ bước sang phải. Đường đi hoàn toàn xác định khi chọn được $3$ trong $7$ bước là bước đi lên. Vậy có $C_7^3 = 35$ đường đi."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ ($n \\ge  3$), biết $C_n^3 = 2C_n^2$.",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [...Array(60).keys()].find(n=>n>=3&&C(n,3)===2*C(n,2))})()",
+          "explanation": "$\\dfrac{n(n - 1)(n - 2)}{6} = 2 \\cdot  \\dfrac{n(n - 1)}{2}$. Vì $n(n - 1) > 0$ nên $\\dfrac{n - 2}{6} = 1$, suy ra $n = 8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3$ có thể lập được bao nhiêu số tự nhiên có năm chữ số, trong đó chữ số $1$ có mặt đúng ba lần, các chữ số $2$ và $3$ mỗi chữ số có mặt đúng một lần?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo(Array(5).fill([1,2,3]),s=>s.filter(x=>x===1).length===3&&s.filter(x=>x===2).length===1)})()",
+          "explanation": "Chọn $3$ trong $5$ vị trí để đặt chữ số $1$: $C_5^3 = 10$ cách. Hai vị trí còn lại xếp chữ số $2$ và $3$: $2! = 2$ cách. Vậy có $10 \\cdot  2 = 20$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Có $4$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang để chụp ảnh kỉ yếu sao cho không có hai bạn nữ nào đứng cạnh nhau. Hỏi có bao nhiêu cách xếp?",
+          "answer": [
+            "1440"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(7,7,s=>s.every((x,i)=>!i||x<=4||s[i-1]<=4))})()",
+          "explanation": "Xếp $4$ bạn nam thành hàng có $4! = 24$ cách. Bốn bạn nam tạo ra $5$ khoảng (kể cả hai đầu hàng), xếp $3$ bạn nữ vào $3$ khoảng khác nhau có $A_5^3 = 60$ cách. Vậy có $24 \\cdot  60 = 1440$ cách."
+        }
+      ]
+    }
+  ]
+}

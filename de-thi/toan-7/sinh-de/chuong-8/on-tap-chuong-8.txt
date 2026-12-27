@@ -1,0 +1,316 @@
+@chapter Chương VIII. Làm quen với biến cố và xác suất của biến cố
+@topic Ôn tập Chương VIII. Làm quen với biến cố và xác suất của biến cố
+@file on-tap-chuong-8
+@slug on-tap-chuong-8
+@hinh on-tap-chuong-8
+@t1 Phân loại biến cố | Biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên
+@t2 Tìm điều kiện để biến cố thuộc một loại | Suy luận về các khả năng có thể xảy ra
+@t3 So sánh khả năng xảy ra của các biến cố | Ý nghĩa của xác suất
+@t4 Xác suất của biến cố chắc chắn, biến cố không thể | Xác suất bằng 1 và xác suất bằng 0
+@t5 Xác suất của các biến cố đồng khả năng | Xác suất bằng một phần k khi có k biến cố đồng khả năng
+@t6 Bài toán thực tế | Vận dụng biến cố và xác suất vào thực tế
+
+## tb CBADDBCA phân loại biến cố, so sánh khả năng xảy ra, xác suất của biến cố chắc chắn, không thể và đồng khả năng.
+#NB t1 TD
+Q Chọn ngẫu nhiên một số trong các số $2$; $3$; $5$; $7$. Biến cố "Chọn được số nguyên tố" là
+* biến cố chắc chắn
+- biến cố không thể
+- biến cố ngẫu nhiên
+- biến cố có xác suất bằng $[1|4]$
+E Cả bốn số $2$; $3$; $5$; $7$ đều là số nguyên tố nên biến cố luôn xảy ra. Phương án @4 là xác suất chọn được một số cụ thể.
+#NB t4 TD
+Q Xác suất của biến cố không thể bằng
+* $0$
+- $1$
+- $[1|2]$
+- $-1$
+V [0,1,0.5,-1].map(v=>v===0)
+E Khả năng xảy ra của biến cố không thể là $0\%$ nên xác suất bằng $0$. Phương án @2 là xác suất của biến cố chắc chắn.
+#NB t3 TD
+Q Bốn biến cố M, N, P, Q có xác suất lần lượt là $0,3$; $0,75$; $0,5$; $0,1$. Biến cố nào có nhiều khả năng xảy ra nhất?
+* N
+- M
+- P
+- Q
+V [0.75,0.3,0.5,0.1].map(v=>v===Math.max(0.75,0.3,0.5,0.1))
+E Xác suất càng lớn thì biến cố càng có nhiều khả năng xảy ra. Vì $0,75$ là số lớn nhất nên biến cố N có nhiều khả năng xảy ra nhất.
+#NB t5 TD
+Q Một túi đựng $4$ viên bi cùng kích thước có màu xanh, đỏ, vàng, trắng, mỗi màu một viên. Lấy ngẫu nhiên một viên bi. Xác suất lấy được viên bi đỏ là
+* $[1|4]$
+- $[1|2]$
+- $[1|3]$
+- $1$
+V [1/4,1/2,1/3,1].map(v=>ok(v,1/4))
+E Bốn biến cố lấy được từng viên bi đồng khả năng và luôn xảy ra đúng một biến cố nên xác suất là $[1|4]$.
+#TH t1 TD
+Q Một túi đựng các thẻ ghi số $4$; $8$; $12$; $16$; $20$. Rút ngẫu nhiên một thẻ. Biến cố nào sau đây là biến cố không thể?
+* "Rút được thẻ ghi số lẻ"
+- "Rút được thẻ ghi số chia hết cho $4$"
+- "Rút được thẻ ghi số chia hết cho $5$"
+- "Rút được thẻ ghi số có hai chữ số"
+V [x=>x%2===1,x=>x%4===0,x=>x%5===0,x=>x>9].map(f=>![4,8,12,16,20].some(f))
+E Các số trên thẻ đều là số chẵn nên không thể rút được số lẻ. Phương án @2 là biến cố chắc chắn; phương án @3 xảy ra khi rút thẻ $20$; phương án @4 xảy ra khi rút thẻ $12$; $16$ hoặc $20$.
+#TH t3 TD
+Q Một thùng kín đựng $6$ quả bóng đỏ, $9$ quả bóng xanh và $15$ quả bóng vàng cùng kích thước. Lấy ngẫu nhiên một quả bóng. Khả năng lấy được quả bóng màu nào lớn nhất?
+* Màu vàng
+- Màu xanh
+- Màu đỏ
+- Ba màu có khả năng như nhau
+V [15>9&&15>6,9>15,6>15,6===9]
+E Các quả bóng cùng kích thước nên màu nào có nhiều bóng nhất thì khả năng lấy được lớn nhất. $15 > 9 > 6$ nên đó là màu vàng.
+#TH t6 GT,MH tt
+Q Quầy trò chơi ở hội chợ có vòng quay chia thành $8$ phần bằng nhau như hình vẽ. Người chơi quay vào phần ghi số $6$ thì được thưởng một con gấu bông. Xác suất để người chơi được thưởng gấu bông sau một lần quay là
+F {quay:['1','2','3','4','5','6','7','8'],kim:0}
+* $[1|8]$
+- $[1|6]$
+- $[6|8]$
+- $[1|2]$
+V [1/8,1/6,6/8,1/2].map(v=>ok(v,1/8))
+E Tám phần bằng nhau nên có $8$ biến cố đồng khả năng, xác suất vào phần ghi số $6$ là $[1|8]$. Phương án @2 lấy nhầm số $6$ ghi trên vòng quay.
+#TH t5 TD
+Q Một đội văn nghệ có $6$ bạn nam và $6$ bạn nữ. Chọn ngẫu nhiên một bạn dẫn chương trình. Xác suất chọn được bạn nữ là
+* $[1|2]$
+- $[1|6]$
+- $[1|12]$
+- $1$
+V [1/2,1/6,1/12,1].map(v=>ok(v,6/12))
+E Số bạn nam bằng số bạn nữ nên hai biến cố "Chọn được bạn nam", "Chọn được bạn nữ" đồng khả năng, xác suất mỗi biến cố là $[1|2]$. Phương án @3 là xác suất chọn được một bạn cụ thể.
+#TH t5 TD
+Q Gieo một con xúc xắc cân đối.
++ Biến cố "Số chấm xuất hiện lớn hơn $0$" có xác suất bằng $1$. || Số chấm ít nhất là $1$ nên đây là biến cố chắc chắn.
++ Biến cố "Số chấm xuất hiện chia hết cho $7$" có xác suất bằng $0$. || Các số từ $1$ đến $6$ không chia hết cho $7$ nên đây là biến cố không thể.
++ Hai biến cố "Số chấm xuất hiện là $1$" và "Số chấm xuất hiện là $6$" đồng khả năng. || Xúc xắc cân đối nên mỗi mặt có khả năng xuất hiện như nhau, xác suất đều bằng $[1|6]$.
+- Biến cố "Số chấm xuất hiện là $6$" có xác suất lớn hơn $[1|6]$. || Sáu mặt đồng khả năng nên xác suất này đúng bằng $[1|6]$.
+V (()=>{const s=[1,2,3,4,5,6],p=f=>s.filter(f).length/6;return [p(x=>x>0)===1,p(x=>x%7===0)===0,p(x=>x===1)===p(x=>x===6),p(x=>x===6)>1/6]})()
+#TH t6 GT,MH tt
+Q Bản tin thời tiết cho biết khả năng có mưa trong ba ngày tới như bảng sau.
+F {tab:[['Ngày','10/3','11/3','12/3'],['Khả năng mưa','90%','50%','0%']]}
++ Trong ba ngày, ngày 10/3 có nhiều khả năng mưa nhất. || $90\% > 50\% > 0\%$ nên khả năng mưa ngày 10/3 lớn nhất.
++ Ngày 11/3, khả năng có mưa và khả năng không có mưa như nhau. || Khả năng có mưa là $50\%$ nên khả năng không có mưa cũng là $50\%$.
+- Ngày 10/3 chắc chắn có mưa. || Xác suất có mưa là $90\%$, chưa phải $100\%$ nên vẫn có thể không mưa.
++ Theo dự báo, "Ngày 12/3 có mưa" có xác suất bằng $0$. || Khả năng có mưa ngày 12/3 là $0\%$ nên xác suất bằng $0$.
+V [Math.max(90,50,0)===90,50===100-50,90===100,0===0]
+#TH t5 TD
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $21$ đến $30$. Tính xác suất chọn được số chia hết cho $9$ (viết kết quả dưới dạng số thập phân).
+A 0,1
+V [21,22,23,24,25,26,27,28,29,30].filter(x=>x%9===0).length/10
+E Từ $21$ đến $30$ có $10$ số, trong đó chỉ có $27$ chia hết cho $9$. Mười biến cố chọn từng số đồng khả năng nên xác suất là $[1|10] = 0,1$.
+#TH t2 TD
+Q Một hộp đựng $3$ viên bi trắng và $5$ viên bi đen. Phải lấy ra cùng lúc ít nhất bao nhiêu viên bi để chắc chắn có viên bi trắng?
+A 6
+V 5+1
+E Nếu lấy $5$ viên thì có thể cả $5$ viên đều đen. Nếu lấy $6$ viên thì phải có ít nhất $1$ viên trắng. Vậy cần lấy ít nhất $6$ viên.
+#VD t6 MH,TD tt
+Q Cô giáo chuẩn bị $28$ hộp quà nhìn bên ngoài giống hệt nhau, gồm $7$ hộp đựng bút, $7$ hộp đựng vở, $7$ hộp đựng thước và $7$ hộp đựng truyện. Bạn Nam chọn ngẫu nhiên một hộp đầu tiên. Tính xác suất để Nam nhận được truyện (viết kết quả dưới dạng số thập phân).
+A 0,25
+V 7/28
+E Mỗi loại quà đều có $7$ hộp nên bốn biến cố nhận được bút, vở, thước, truyện đồng khả năng và luôn xảy ra đúng một biến cố. Xác suất để Nam nhận được truyện là $[1|4] = 0,25$.
+#VD t5 GQ
+Q Một hộp đựng $8$ quả cầu vàng, $3$ quả cầu đỏ và một số quả cầu xanh cùng kích thước. Lấy ngẫu nhiên một quả, xác suất lấy được quả cầu vàng là $[1|2]$. Tìm số quả cầu xanh.
+A 5
+V 8-3
+E Xác suất lấy được quả vàng là $[1|2]$ khi số quả vàng bằng số quả không phải màu vàng. Vậy số quả đỏ và xanh là $8$, số quả xanh là $8 - 3 = 5$.
+
+## kha ADCBCABD phân loại biến cố, chia các kết quả thành nhóm đồng khả năng để tính xác suất, tìm số lượng theo xác suất.
+#NB t1 TD
+Q Gieo đồng thời hai con xúc xắc. Biến cố nào sau đây là biến cố chắc chắn?
+* "Tổng số chấm xuất hiện không vượt quá $12$"
+- "Tổng số chấm xuất hiện lớn hơn $12$"
+- "Hai con xúc xắc có cùng số chấm"
+- "Tổng số chấm xuất hiện bằng $12$"
+V (()=>{const s=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.push([a,b]);return [([a,b])=>a+b<=12,([a,b])=>a+b>12,([a,b])=>a===b,([a,b])=>a+b===12].map(f=>s.every(f))})()
+E Mỗi con có nhiều nhất $6$ chấm nên tổng không vượt quá $12$. Phương án @2 là biến cố không thể; phương án @3 và @4 là biến cố ngẫu nhiên.
+#TH t4 TD
+Q Chọn ngẫu nhiên một số trong các số $4$; $6$; $8$; $9$. Xác suất chọn được số nguyên tố là
+* $0$
+- $[1|4]$
+- $[1|2]$
+- $1$
+V [0,1/4,1/2,1].map(v=>ok(v,[4,6,8,9].filter(x=>[2,3,5,7].includes(x)).length/4))
+E $4$; $6$; $8$; $9$ đều là hợp số nên "Chọn được số nguyên tố" là biến cố không thể, xác suất bằng $0$. Phương án @2 nhầm $9$ là số nguyên tố.
+#TH t5 TD
+Q Một hộp đựng $9$ thẻ giống nhau ghi các số từ $1$ đến $9$. Rút ngẫu nhiên một thẻ. Xác suất rút được số chia cho $3$ dư $1$ là
+* $[1|3]$
+- $[1|9]$
+- $[1|4]$
+- $[1|2]$
+V [1/3,1/9,1/4,1/2].map(v=>ok(v,3/9))
+E Các số chia hết cho $3$: $3; 6; 9$; chia $3$ dư $1$: $1; 4; 7$; chia $3$ dư $2$: $2; 5; 8$. Mỗi nhóm có $3$ thẻ nên ba biến cố đồng khả năng, xác suất là $[1|3]$.
+#TH t3 TD
+Q Rút ngẫu nhiên một thẻ từ hộp có $10$ thẻ giống nhau ghi các số từ $1$ đến $10$. Biến cố nào sau đây có nhiều khả năng xảy ra nhất?
+* "Rút được số lớn hơn $3$"
+- "Rút được số chẵn"
+- "Rút được số nguyên tố"
+- "Rút được số chia hết cho $3$"
+V (()=>{const s=[1,2,3,4,5,6,7,8,9,10],c=[x=>x>3,x=>x%2===0,x=>[2,3,5,7].includes(x),x=>x%3===0].map(f=>s.filter(f).length);return c.map(v=>v===Math.max(...c))})()
+E Từ $1$ đến $10$ có $7$ số lớn hơn $3$, $5$ số chẵn, $4$ số nguyên tố và $3$ số chia hết cho $3$. Biến cố ở phương án @1 ứng với nhiều thẻ nhất nên có nhiều khả năng xảy ra nhất.
+#TH t2 TD
+Q Chọn ngẫu nhiên một số trong bốn số $6$; $12$; $18$; $x$. Biến cố "Số được chọn chia hết cho $6$" là biến cố ngẫu nhiên khi $x$ bằng
+* $20$
+- $24$
+- $30$
+- $36$
+V [20,24,30,36].find(x=>x%6!==0)
+E Ba số $6$; $12$; $18$ đều chia hết cho $6$. Biến cố là ngẫu nhiên khi có số không chia hết cho $6$, tức là $x$ không chia hết cho $6$. Chỉ có $20$ thoả mãn.
+#VD t6 GT,MH tt
+Q Vòng quay may mắn của một cửa hàng được chia thành $8$ phần bằng nhau, mỗi phần ghi giá trị phiếu quà tặng (nghìn đồng) như hình vẽ. Khách quay một lần. Xác suất nhận được phiếu $200$ nghìn đồng là
+F {quay:['100','200','300','400','100','200','300','400'],kim:6,mau:['#ffd6d6','#d9ecff','#fff1c2','#d8f2dc']}
+* $[1|4]$
+- $[1|8]$
+- $[1|2]$
+- $[1|3]$
+V [1/4,1/8,1/2,1/3].map(v=>ok(v,2/8))
+E Mỗi giá trị $100$; $200$; $300$; $400$ chiếm $2$ phần nên bốn biến cố nhận được từng loại phiếu đồng khả năng. Xác suất là $[1|4]$. Phương án @2 là xác suất quay vào đúng một phần cụ thể.
+#VD t2 TD
+Q Một túi đựng $7$ viên bi đỏ và $5$ viên bi xanh. Phải lấy ra cùng lúc ít nhất bao nhiêu viên bi để biến cố "Lấy được cả hai màu" là biến cố chắc chắn?
+* $8$
+- $6$
+- $7$
+- $12$
+V Math.max(7,5)+1
+E Lấy $7$ viên thì có thể cả $7$ viên đều đỏ. Lấy $8$ viên thì phải có viên xanh (vì chỉ có $7$ viên đỏ) và có viên đỏ (vì chỉ có $5$ viên xanh). Phương án @2 chỉ bảo đảm có viên bi đỏ.
+#VD t5 TD,GQ
+Q Từ ba chữ số $1$; $2$; $3$, viết tất cả các số có ba chữ số khác nhau rồi chọn ngẫu nhiên một số. Xác suất chọn được số chẵn là
+* $[1|3]$
+- $[1|2]$
+- $[1|6]$
+- $[2|3]$
+V (()=>{const s=[123,132,213,231,312,321],v=s.filter(x=>x%2===0).length/6;return [1/3,1/2,1/6,2/3].map(t=>ok(t,v))})()
+E Có $6$ số: $123$; $132$; $213$; $231$; $312$; $321$. Chữ số tận cùng là $1$; $2$; $3$ đều ứng với $2$ số nên ba biến cố này đồng khả năng. Số chẵn khi tận cùng là $2$, xác suất là $[1|3]$. Phương án @2 nghĩ rằng số chẵn và số lẻ nhiều như nhau.
+#TH t5 TD
+Q Một hộp đựng $20$ thẻ giống nhau ghi các số từ $1$ đến $20$. Rút ngẫu nhiên một thẻ.
++ Xác suất rút được số chẵn là $[1|2]$. || Có $10$ số chẵn và $10$ số lẻ nên hai biến cố đồng khả năng.
++ Xác suất rút được số chia hết cho $4$ là $[1|4]$. || Chia các số theo số dư khi chia cho $4$ được $4$ nhóm, mỗi nhóm $5$ số, nên bốn biến cố đồng khả năng.
++ Xác suất rút được số $20$ là $[1|20]$. || Hai mươi thẻ có khả năng được rút như nhau.
+- Xác suất rút được số lớn hơn $20$ là $[1|20]$. || Không có thẻ nào ghi số lớn hơn $20$ nên đây là biến cố không thể, xác suất bằng $0$.
+V (()=>{const s=Array.from({length:20},(_,i)=>i+1),p=f=>s.filter(f).length/20;return [ok(p(x=>x%2===0),1/2),ok(p(x=>x%4===0),1/4),ok(p(x=>x===20),1/20),ok(p(x=>x>20),1/20)]})()
+#VD t6 MH,TD tt
+Q Cô Mai có $6$ chiếc chìa khoá giống nhau nhưng chỉ có một chiếc mở được cửa. Cô thử ngẫu nhiên từng chiếc, chiếc nào không mở được thì để riêng ra.
++ Xác suất để cô Mai mở được cửa ngay lần thử đầu tiên là $[1|6]$. || Sáu chiếc chìa khoá có khả năng được chọn như nhau.
+- Khi hai lần đầu đều không mở được, xác suất để lần thứ ba mở được cửa là $[1|6]$. || Còn lại $4$ chiếc có khả năng như nhau, trong đó có chiếc đúng, nên xác suất là $[1|4]$.
++ Biến cố "Mở được cửa sau nhiều nhất $6$ lần thử" là biến cố chắc chắn. || Có $6$ chiếc và mỗi chiếc chỉ thử một lần nên sau nhiều nhất $6$ lần thử phải gặp chiếc đúng.
++ Nếu trước khi thử, cô Mai bỏ ra được một chiếc chắc chắn không đúng thì xác suất mở được cửa ngay lần đầu là $[1|5]$. || Còn $5$ chiếc có khả năng như nhau, trong đó có chiếc đúng.
+V [ok(1/6,1/6),ok(1/(6-2),1/6),6>=6,ok(1/(6-1),1/5)]
+#TH t4 TD
+Q Một hộp đựng $10$ quả cầu xanh cùng kích thước được đánh số từ $1$ đến $10$. Lấy ngẫu nhiên một quả. Gọi $a$, $b$, $c$ lần lượt là xác suất của các biến cố "Lấy được quả cầu xanh", "Lấy được quả cầu đỏ", "Lấy được quả cầu ghi số $8$". Tính $a + b + c$.
+A 1,1
+V 1+0+1/10
+E Tất cả các quả cầu đều màu xanh nên $a = 1$, $b = 0$. Mười quả cầu có khả năng được lấy như nhau nên $c = [1|10] = 0,1$. Vậy $a + b + c = 1,1$.
+#VD t5 GQ
+Q Một hộp đựng $8$ thẻ giống nhau ghi các số từ $1$ đến $8$. Cần bỏ thêm vào hộp bao nhiêu thẻ cùng loại ghi các số $9$; $10$; $11$; … để xác suất rút được thẻ ghi số $1$ là $0,05$?
+A 12
+V Math.round(1/0.05)-8
+E Hộp có $n$ thẻ thì xác suất rút được thẻ ghi số $1$ là $[1|n]$. Từ $[1|n] = 0,05 = [1|20]$ suy ra $n = 20$. Cần thêm $20 - 8 = 12$ (thẻ).
+#VD t6 MH,GQ tt
+Q Một câu lạc bộ có $30$ thành viên, trong đó có $12$ bạn nữ. Cần kết nạp thêm bao nhiêu bạn nữ để khi chọn ngẫu nhiên một thành viên, xác suất chọn được bạn nữ là $[1|2]$?
+A 6
+V (30-12)-12
+E Số bạn nam là $30 - 12 = 18$. Xác suất chọn được bạn nữ là $[1|2]$ khi số bạn nữ bằng số bạn nam, tức là $18$ bạn. Cần kết nạp thêm $18 - 12 = 6$ (bạn nữ).
+#VDC t5 TD,GQ
+Q An và Bình, mỗi bạn viết ngẫu nhiên ra giấy một trong các số $1$; $2$; $3$; $4$; $5$ mà không cho nhau biết. Tính xác suất để hai bạn viết cùng một số (viết kết quả dưới dạng số thập phân).
+A 0,2
+V (()=>{let n=0;for(let a=1;a<6;a++)for(let b=1;b<6;b++)if(a===b)n++;return n/25})()
+E Dù An viết số nào, Bình có $5$ khả năng như nhau, trong đó đúng một khả năng trùng với số của An. Vậy xác suất là $[1|5] = 0,2$.
+
+## gioi BCADACDB suy luận về biến cố, chia nhóm đồng khả năng để tính xác suất, tìm số lượng, bài toán thực tế.
+#TH t1 TD
+Q Chọn một số tự nhiên $n$ bất kì. Biến cố nào sau đây là biến cố không thể?
+* "$n^2$ có chữ số tận cùng là $8$"
+- "$n^2$ có chữ số tận cùng là $6$"
+- "$n^2$ có chữ số tận cùng là $9$"
+- "$n^2$ chia hết cho $5$"
+V (()=>{const s=[...Array(100).keys()];return [n=>n*n%10===8,n=>n*n%10===6,n=>n*n%10===9,n=>n*n%5===0].map(f=>!s.some(f))})()
+E Chữ số tận cùng của $n^2$ chỉ có thể là $0$; $1$; $4$; $5$; $6$; $9$ nên không thể là $8$. Các biến cố khác xảy ra chẳng hạn với $n = 4$; $n = 3$; $n = 5$.
+#TH t4 TD
+Q Vẽ một tam giác bất kì. Xác suất của biến cố "Tam giác đó có hai góc tù" là
+N Câu lí thuyết về tổng ba góc, vẽ hình không giúp thêm
+* $0$
+- $1$
+- $[1|2]$
+- $[1|3]$
+V [0,1,0.5,1/3].map(v=>v===0)
+E Hai góc tù có tổng lớn hơn 180°, trong khi tổng ba góc của tam giác bằng 180°. Đây là biến cố không thể nên xác suất bằng $0$.
+#TH t6 MH tt
+Q Một công ty chọn ngẫu nhiên một tháng trong năm để tổ chức tri ân khách hàng. Xác suất để tháng được chọn thuộc quý I (tháng Một, tháng Hai, tháng Ba) là
+* $[1|4]$
+- $[1|3]$
+- $[1|12]$
+- $[3|4]$
+V [1/4,1/3,1/12,3/4].map(v=>ok(v,3/12))
+E Một năm có $4$ quý, mỗi quý có $3$ tháng nên bốn biến cố "Tháng được chọn thuộc quý I", "… quý II", "… quý III", "… quý IV" đồng khả năng. Xác suất là $[1|4]$. Phương án @3 là xác suất chọn được một tháng cụ thể.
+#VD t2 TD
+Q Một hộp đựng $30$ thẻ ghi các số từ $1$ đến $30$, mỗi thẻ ghi một số. Phải rút ra cùng lúc ít nhất bao nhiêu thẻ để chắc chắn có thẻ ghi số chia hết cho $5$?
+* $25$
+- $24$
+- $7$
+- $6$
+V Array.from({length:30},(_,i)=>i+1).filter(x=>x%5).length+1
+E Có $6$ số chia hết cho $5$, còn $24$ số không chia hết cho $5$. Rút $24$ thẻ thì có thể không có số nào chia hết cho $5$; rút $25$ thẻ thì chắc chắn có. Phương án @2 chưa chắc chắn.
+#TH t3 GT,TD
+Q Có bốn hộp, mỗi hộp đựng $6$ quả cầu cùng kích thước với số lượng từng màu như bảng sau. Lấy ngẫu nhiên một quả cầu từ một hộp. Lấy từ hộp nào thì khả năng được quả cầu đỏ lớn nhất?
+F {tab:[['Hộp','I','II','III','IV'],['Số quả đỏ','3','4','1','2'],['Số quả xanh','3','2','5','4']]}
+* Hộp II
+- Hộp I
+- Hộp III
+- Hộp IV
+V [4,3,1,2].map(v=>v===Math.max(4,3,1,2))
+E Các hộp đều có $6$ quả cầu nên hộp có nhiều quả đỏ nhất thì khả năng lấy được quả đỏ lớn nhất. Hộp II có $4$ quả đỏ, nhiều nhất trong bốn hộp.
+#VD t5 GQ
+Q Một hộp đựng $n$ thẻ giống nhau ghi các số từ $1$ đến $n$. Nếu bỏ thêm vào hộp một thẻ cùng loại ghi số $n + 1$ thì xác suất rút được thẻ ghi số $1$ là $[1|13]$. Trước khi thêm thẻ, xác suất rút được số chẵn là
+* $[1|2]$
+- $[1|12]$
+- $[1|13]$
+- $[1|6]$
+V (()=>{const n=13-1,v=Math.floor(n/2)/n;return [1/2,1/12,1/13,1/6].map(t=>ok(t,v))})()
+E Sau khi thêm có $n + 1 = 13$ thẻ nên $n = 12$. Từ $1$ đến $12$ có $6$ số chẵn và $6$ số lẻ nên hai biến cố rút được số chẵn, số lẻ đồng khả năng, xác suất là $[1|2]$. Phương án @2 là xác suất rút được một thẻ cụ thể.
+#VD t5 TD
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $1$ đến $40$. Xác suất chọn được số chia cho $8$ dư $3$ là
+* $[1|8]$
+- $[3|8]$
+- $[1|5]$
+- $[1|40]$
+V (()=>{const v=Array.from({length:40},(_,i)=>i+1).filter(x=>x%8===3).length/40;return [1/8,3/8,1/5,1/40].map(t=>ok(t,v))})()
+E Chia các số theo số dư khi chia cho $8$ được $8$ nhóm, mỗi nhóm có $40 : 8 = 5$ số. Tám biến cố tương ứng đồng khả năng nên xác suất là $[1|8]$. Phương án @3 nhầm số phần tử của mỗi nhóm với số nhóm.
+#VDC t5 TD,GQ
+Q Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm xuất hiện chia hết cho $6$ là
+* $[1|6]$
+- $[1|36]$
+- $[1|3]$
+- $[1|12]$
+V (()=>{let n=0;for(let a=1;a<7;a++)for(let b=1;b<7;b++)if((a+b)%6===0)n++;return [1/6,1/36,1/3,1/12].map(v=>ok(v,n/36))})()
+E Dù con thứ nhất ra mấy chấm, trong $6$ mặt đồng khả năng của con thứ hai luôn có đúng một mặt làm cho tổng chia hết cho $6$ (ra $1$ cần $5$; ra $2$ cần $4$; ra $3$ cần $3$; ra $4$ cần $2$; ra $5$ cần $1$; ra $6$ cần $6$). Vậy xác suất là $[1|6]$.
+#VD t5 GT,TD
+Q Một vòng quay được chia thành $10$ phần bằng nhau ghi các số từ $1$ đến $10$ như hình vẽ. Quay mũi tên một lần.
+F {quay:['1','2','3','4','5','6','7','8','9','10'],kim:8}
++ Xác suất để mũi tên chỉ vào phần ghi số không vượt quá $5$ là $[1|2]$. || Có $5$ phần ghi số không vượt quá $5$ và $5$ phần ghi số lớn hơn $5$ nên hai biến cố đồng khả năng.
++ Xác suất để mũi tên chỉ vào phần ghi số $10$ là $[1|10]$. || Mười phần bằng nhau nên có $10$ biến cố đồng khả năng.
+- Hai biến cố "Chỉ số chia hết cho $3$" và "Chỉ số chia hết cho $4$" đồng khả năng. || Có $3$ số chia hết cho $3$ ($3; 6; 9$) nhưng chỉ có $2$ số chia hết cho $4$ ($4; 8$).
++ Xác suất để mũi tên chỉ vào phần ghi số lớn hơn $10$ là $0$. || Không có phần nào ghi số lớn hơn $10$ nên đây là biến cố không thể.
+V (()=>{const s=[1,2,3,4,5,6,7,8,9,10],c=f=>s.filter(f).length;return [ok(c(x=>x<=5)/10,1/2),ok(c(x=>x===10)/10,1/10),c(x=>x%3===0)===c(x=>x%4===0),c(x=>x>10)===0]})()
+#VD t6 MH,TD tt
+Q Trong trò chơi "Tìm kho báu", một bảng có $16$ ô bằng nhau xếp thành $4$ hàng, mỗi hàng $4$ ô. Kho báu được giấu ngẫu nhiên sau một ô. Người chơi lật từng ô cho đến khi thấy kho báu.
++ Xác suất để kho báu nằm ở hàng thứ nhất là $[1|4]$. || Mỗi hàng có $4$ ô nên bốn biến cố kho báu nằm ở từng hàng đồng khả năng.
+- Xác suất để người chơi lật trúng kho báu ngay ô đầu tiên là $[1|4]$. || Có $16$ ô đồng khả năng nên xác suất là $[1|16]$.
++ Khi ô thứ nhất không có kho báu, xác suất để ô thứ hai có kho báu là $[1|15]$. || Còn $15$ ô có khả năng chứa kho báu như nhau.
+- Biến cố "Lật được ô có kho báu sau nhiều nhất $15$ lần lật" là biến cố chắc chắn. || Kho báu có thể nằm ở ô cuối cùng, khi đó phải lật đến lần thứ $16$ mới thấy.
+V [ok(4/16,1/4),ok(1/16,1/4),ok(1/(16-1),1/15),15>=16]
+#VD t5 GQ,TD
+Q Một túi đựng $10$ viên bi cùng kích thước gồm hai màu đỏ và xanh. Sau khi bỏ thêm vào túi $4$ viên bi đỏ, xác suất lấy được viên bi đỏ khi lấy ngẫu nhiên một viên là $[1|2]$. Lúc đầu trong túi có bao nhiêu viên bi đỏ?
+A 3
+V (10-4)/2
+E Gọi số bi đỏ lúc đầu là $x$, số bi xanh là $10 - x$. Sau khi thêm, số bi đỏ bằng số bi xanh: $x + 4 = 10 - x$, suy ra $2x = 6$ và $x = 3$.
+#VD t2 TD,GQ
+Q Một hộp đựng các thẻ ghi số $1$; $2$; $3$; …; $n$, mỗi thẻ ghi một số. Rút ngẫu nhiên một thẻ. Biết biến cố "Rút được số chia hết cho $8$" là biến cố ngẫu nhiên, biến cố "Rút được số chia hết cho $9$" là biến cố không thể. Tìm $n$.
+A 8
+V (()=>{const r=[...Array(60).keys()].filter(n=>n>=8&&n<9);return r.length===1?r[0]:NaN})()
+E Biến cố thứ nhất có thể xảy ra nên hộp phải có thẻ $8$, tức là $n \ge 8$. Biến cố thứ hai không thể xảy ra nên hộp không có thẻ $9$, tức là $n < 9$. Vậy $n = 8$.
+#VD t6 MH,TD tt
+Q Một siêu thị phát $500$ phiếu bốc thăm giống nhau ghi các số từ $1$ đến $500$. Phiếu có chữ số tận cùng là $7$ thì trúng thưởng. Cô Hạnh bốc ngẫu nhiên một phiếu đầu tiên. Tính xác suất để cô Hạnh trúng thưởng (viết kết quả dưới dạng số thập phân).
+A 0,1
+V Array.from({length:500},(_,i)=>i+1).filter(x=>x%10===7).length/500
+E Chia $500$ phiếu thành $10$ nhóm theo chữ số tận cùng $0$; $1$; …; $9$, mỗi nhóm có $50$ phiếu. Mười biến cố bốc được phiếu thuộc từng nhóm đồng khả năng nên xác suất trúng thưởng là $[1|10] = 0,1$.
+#VDC t5 TD,GQ
+Q Hoa và Lan, mỗi bạn chọn ngẫu nhiên một chữ số từ $0$ đến $9$ mà không cho nhau biết. Tính xác suất để tổng hai chữ số được chọn chia hết cho $10$ (viết kết quả dưới dạng số thập phân).
+A 0,1
+V (()=>{let n=0;for(let a=0;a<10;a++)for(let b=0;b<10;b++)if((a+b)%10===0)n++;return n/100})()
+E Nếu Hoa chọn $0$ thì Lan phải chọn $0$; nếu Hoa chọn $a \ne 0$ thì Lan phải chọn $10 - a$. Như vậy, dù Hoa chọn chữ số nào, trong $10$ khả năng như nhau của Lan luôn có đúng một khả năng thoả mãn. Xác suất là $[1|10] = 0,1$.

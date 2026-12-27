@@ -1,0 +1,341 @@
+{
+  "grade": 6,
+  "chapter": "Chương IX. Dữ liệu và xác suất thực nghiệm",
+  "topic": "Bài 39. Bảng thống kê và biểu đồ tranh",
+  "exams": [
+    {
+      "slug": "toan6-bai39-bang-thong-ke-va-bieu-do-tranh-gioi-01",
+      "title": "Bài 39. Bảng thống kê và biểu đồ tranh — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm nhiều số liệu còn thiếu, chọn biểu tượng phù hợp, suy luận từ biểu đồ tranh và bảng thống kê.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc biểu đồ tranh",
+          "kien_thuc": "Biểu đồ tranh, ý nghĩa của mỗi biểu tượng",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây cho biết số cây bốn tổ trồng được. Có bao nhiêu tổ trồng được ít hơn $25$ cây?",
+          "image": "hinh/bai-39/gioi-cau-01.svg",
+          "options": [
+            "$3$",
+            "$2$",
+            "$1$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const D=[2.5,4,3,1.5],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return C(D,x=>x*8<25)})()",
+          "explanation": "Số cây của bốn tổ lần lượt là $20; 32; 24; 12$. Các tổ trồng ít hơn $25$ cây là Tổ 1, Tổ 3, Tổ 4. Có $3$ tổ. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Chọn biểu tượng, tính số biểu tượng khi vẽ biểu đồ tranh",
+          "kien_thuc": "Vẽ biểu đồ tranh",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số học sinh giỏi của năm lớp lần lượt là $18; \\; 27; \\; 30; \\; 33; \\; 42$. Khi vẽ biểu đồ tranh với mỗi biểu tượng ứng với $6$ học sinh, có bao nhiêu lớp phải dùng đến nửa biểu tượng?",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[18,27,30,33,42].filter(x=>x%6===3).length",
+          "explanation": "$18 : 6 = 3$; $27 : 6 = 4{,}5$; $30 : 6 = 5$; $33 : 6 = 5{,}5$; $42 : 6 = 7$. Có $2$ lớp phải dùng nửa biểu tượng (lớp có $27$ và lớp có $33$ học sinh giỏi). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc bảng thống kê",
+          "kien_thuc": "Bảng thống kê",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi số máy tính bán được trong bốn quý của một cửa hàng, hai số liệu bị mờ. Biết cả năm cửa hàng bán được $100$ máy và số máy bán được ở quý 2 gấp đôi quý 4. Số máy bán được ở quý 2 là",
+          "image": "hinh/bai-39/gioi-cau-03.svg",
+          "options": [
+            "$14$",
+            "$28$",
+            "$21$",
+            "$42$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const D=[[1,2,3,4],[31,\"?\",27,\"?\"]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (100-D[1][0]-D[1][2])*2/3})()",
+          "explanation": "Quý 2 và quý 4 bán được $100 - 31 - 27 = 42$ (máy). Số máy quý 2 gấp đôi quý 4 nên quý 2 chiếm $\\dfrac{2}{3}$ của $42$, tức là $28$ máy. Phương án A là số máy của quý 4; phương án D là tổng của hai quý. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc biểu đồ tranh",
+          "kien_thuc": "Biểu đồ tranh, ý nghĩa của mỗi biểu tượng",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây cho biết số quyển vở hai lớp quyên góp, nhưng số vở ứng với mỗi biểu tượng bị mờ. Biết lớp 6B quyên góp nhiều hơn lớp 6A là $12$ quyển vở. Số quyển vở lớp 6A quyên góp là",
+          "image": "hinh/bai-39/gioi-cau-04.svg",
+          "options": [
+            "$40$",
+            "$8$",
+            "$24$",
+            "$28$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=[3.5,5],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return 12/(D[1]-D[0])*D[0]})()",
+          "explanation": "Lớp 6B hơn lớp 6A $5 - 3{,}5 = 1{,}5$ biểu tượng, ứng với $12$ quyển. Mỗi biểu tượng ứng với $12 : 1{,}5 = 8$ (quyển). Lớp 6A quyên góp $3{,}5 \\cdot 8 = 28$ (quyển). Phương án A là số vở của lớp 6B; phương án B là số vở ứng với một biểu tượng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, phân tích dữ liệu",
+          "kien_thuc": "Phân tích dữ liệu từ bảng thống kê",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi khối lượng và giá bán ba loại quả của một cửa hàng trong một ngày. Loại quả thu được nhiều tiền nhất là",
+          "image": "hinh/bai-39/gioi-cau-05.svg",
+          "options": [
+            "táo",
+            "cam",
+            "lê",
+            "cam và lê (bằng nhau và nhiều nhất)"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tiền cam: $20 \\cdot 30 = 600$; tiền táo: $15 \\cdot 45 = 675$; tiền lê: $12 \\cdot 50 = 600$ (nghìn đồng). Táo thu được nhiều tiền nhất, dù khối lượng bán không nhiều nhất và giá không cao nhất. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập bảng thống kê từ dãy dữ liệu",
+          "kien_thuc": "Đếm và tổng hợp dữ liệu vào bảng thống kê",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số quyển truyện mà $12$ bạn đã đọc trong tháng được ghi lại như sau: $2; \\; 1; \\; 3; \\; 0; \\; 2; \\; 1; \\; 4; \\; 2; \\; 0; \\; 1; \\; 2; \\; 3$. Cả $12$ bạn đã đọc tất cả bao nhiêu quyển truyện?",
+          "options": [
+            "$12$",
+            "$19$",
+            "$10$",
+            "$21$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "[2,1,3,0,2,1,4,2,0,1,2,3].reduce((a,b)=>a+b,0)",
+          "explanation": "Lập bảng thống kê: đọc $0$ quyển có $2$ bạn; $1$ quyển có $3$ bạn; $2$ quyển có $4$ bạn; $3$ quyển có $2$ bạn; $4$ quyển có $1$ bạn. Tổng số quyển là $1 \\cdot 3 + 2 \\cdot 4 + 3 \\cdot 2 + 4 \\cdot 1 = 21$. Phương án C là tổng $0 + 1 + 2 + 3 + 4$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Chọn biểu tượng, tính số biểu tượng khi vẽ biểu đồ tranh",
+          "kien_thuc": "Vẽ biểu đồ tranh",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số học sinh dự thi của ba trường lần lượt là $45; \\; 60; \\; 75$. Bạn Hoa vẽ biểu đồ tranh chỉ dùng các biểu tượng nguyên vẹn. Để số biểu tượng phải vẽ là ít nhất thì mỗi biểu tượng ứng với bao nhiêu học sinh?",
+          "options": [
+            "$5$",
+            "$30$",
+            "$15$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[...Array(45).keys()].filter(k=>k>0&&45%k===0&&60%k===0&&75%k===0).pop()",
+          "explanation": "Số học sinh ứng với mỗi biểu tượng là ước chung của $45; 60; 75$. Muốn số biểu tượng ít nhất thì chọn ước chung lớn nhất, bằng $15$ (khi đó cần $3 + 4 + 5 = 12$ biểu tượng). Phương án B không được vì $45$ không chia hết cho $30$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc biểu đồ tranh",
+          "kien_thuc": "Biểu đồ tranh, ý nghĩa của mỗi biểu tượng",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong bốn ngày, trung bình mỗi ngày có $65$ lượt ô tô vào một bãi đỗ xe. Biểu đồ tranh dưới đây chưa vẽ các biểu tượng của ngày Thứ Năm. Số biểu tượng cần vẽ cho ngày Thứ Năm là",
+          "image": "hinh/bai-39/gioi-cau-08.svg",
+          "options": [
+            "$60$",
+            "$3$",
+            "$4$",
+            "$2{,}5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const D=[3,4.5,2.5,3],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (65*4-(D[0]+D[1]+D[2])*20)/20})()",
+          "explanation": "Tổng số lượt ô tô trong bốn ngày là $65 \\cdot 4 = 260$. Ba ngày đầu có $(3 + 4{,}5 + 2{,}5) \\cdot 20 = 200$ lượt. Thứ Năm có $260 - 200 = 60$ lượt, ứng với $60 : 20 = 3$ biểu tượng. Phương án A là số lượt ô tô. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đọc bảng thống kê",
+          "kien_thuc": "Bảng thống kê",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi điểm kiểm tra môn Toán của lớp 6A. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-39/gioi-cau-09.svg",
+          "options": [
+            "Lớp 6A có $40$ học sinh.",
+            "Có $9$ học sinh đạt điểm dưới $7$.",
+            "Số học sinh đạt từ $8$ điểm trở lên chiếm $57{,}5$% số học sinh cả lớp.",
+            "Điểm có nhiều học sinh đạt nhất là điểm $10$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (()=>{const D=[[5,6,7,8,9,10],[3,6,8,10,9,4]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return [S(D[1])===40,D[1][0]+D[1][1]===9,ok((D[1][3]+D[1][4]+D[1][5])/40,0.575),D[0][D[1].indexOf(Math.max(...D[1]))]===10]})()})()",
+          "explanation": "a) Đúng. $3 + 6 + 8 + 10 + 9 + 4 = 40$ (học sinh).\nb) Đúng. $3 + 6 = 9$ (học sinh).\nc) Đúng. $\\dfrac{10 + 9 + 4}{40} \\cdot 100\\% = \\dfrac{23}{40} \\cdot 100\\% = 57{,}5\\%$.\nd) Sai. $10$ là số học sinh đạt điểm $8$; điểm $8$ có nhiều học sinh đạt nhất, còn điểm $10$ chỉ có $4$ học sinh."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế với bảng thống kê, biểu đồ tranh",
+          "kien_thuc": "Vận dụng dữ liệu vào thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây cho biết môn thể thao yêu thích của học sinh lớp 6B, mỗi bạn chọn đúng một môn. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-39/gioi-cau-10.svg",
+          "options": [
+            "Lớp 6B có $48$ học sinh.",
+            "Số bạn chọn cầu lông nhiều hơn tổng số bạn chọn bơi và cờ vua.",
+            "Nếu dùng mỗi biểu tượng ứng với $2$ học sinh thì cần vẽ tất cả $24$ biểu tượng.",
+            "Nếu $3$ bạn đổi từ bóng đá sang cầu lông thì hai môn này có số bạn chọn bằng nhau."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const D=[5,3.5,2.5,1],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return [S(D)*4===48,D[1]>D[2]+D[3],S(D)*4/2===24,D[0]*4-3===D[1]*4+3]})()",
+          "explanation": "a) Đúng. $20 + 14 + 10 + 4 = 48$ (học sinh).\nb) Sai. Cầu lông có $14$ bạn; bơi và cờ vua có $10 + 4 = 14$ bạn, hai số bằng nhau.\nc) Đúng. $48 : 2 = 24$ (biểu tượng).\nd) Đúng. $20 - 3 = 17$ và $14 + 3 = 17$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đọc bảng thống kê",
+          "kien_thuc": "Bảng thống kê",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi số anh chị em ruột của $35$ học sinh lớp 6C, một số liệu bị mờ. Tổng số anh chị em ruột của tất cả $35$ học sinh đó là bao nhiêu?",
+          "image": "hinh/bai-39/gioi-cau-11.svg",
+          "answer": [
+            "31"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[0,1,2,3],[14,13,\"?\",2]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D[1][1]+2*(35-14-13-2)+3*D[1][3]})()",
+          "explanation": "Số học sinh có $2$ anh chị em ruột là $35 - 14 - 13 - 2 = 6$. Tổng số anh chị em ruột là $0 \\cdot 14 + 1 \\cdot 13 + 2 \\cdot 6 + 3 \\cdot 2 = 31$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "So sánh, phân tích dữ liệu",
+          "kien_thuc": "Phân tích dữ liệu từ bảng thống kê",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi số học sinh tham gia hội khoẻ của một trường qua ba năm. Số học sinh tham gia năm $2024$ tăng bao nhiêu phần trăm so với năm $2023$?",
+          "image": "hinh/bai-39/gioi-cau-12.svg",
+          "answer": [
+            "25"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[2023,2024,2025],[160,200,230]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (D[1][1]-D[1][0])/D[1][0]*100})()",
+          "explanation": "Số học sinh tăng thêm là $200 - 160 = 40$. Tỉ lệ tăng là $\\dfrac{40}{160} \\cdot 100\\% = 25\\%$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với bảng thống kê, biểu đồ tranh",
+          "kien_thuc": "Vận dụng dữ liệu vào thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây cho biết số phiếu khen của ba bạn. Cứ $5$ phiếu khen thì đổi được $1$ quyển vở và các bạn không gộp phiếu với nhau. Ba bạn đổi được nhiều nhất tất cả bao nhiêu quyển vở?",
+          "image": "hinh/bai-39/gioi-cau-13.svg",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[6,8.5,4],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return S(D.map(x=>Math.floor(x*4/5)))})()",
+          "explanation": "An có $24$ phiếu, đổi được $4$ quyển (dư $4$ phiếu); Bình có $34$ phiếu, đổi được $6$ quyển (dư $4$ phiếu); Chi có $16$ phiếu, đổi được $3$ quyển (dư $1$ phiếu). Tổng cộng $4 + 6 + 3 = 13$ (quyển)."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Chọn biểu tượng, tính số biểu tượng khi vẽ biểu đồ tranh",
+          "kien_thuc": "Vẽ biểu đồ tranh",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây biểu diễn số học sinh của hai câu lạc bộ, số học sinh ứng với mỗi biểu tượng bị mờ. Biết hai câu lạc bộ có tất cả $84$ học sinh. Nếu vẽ lại biểu đồ với mỗi biểu tượng ứng với $4$ học sinh thì câu lạc bộ Cờ vua cần bao nhiêu biểu tượng?",
+          "image": "hinh/bai-39/gioi-cau-14.svg",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[6,4.5],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return 84/S(D)*D[1]/4})()",
+          "explanation": "Có tất cả $6 + 4{,}5 = 10{,}5$ biểu tượng ứng với $84$ học sinh nên mỗi biểu tượng ứng với $84 : 10{,}5 = 8$ (học sinh). Câu lạc bộ Cờ vua có $4{,}5 \\cdot 8 = 36$ học sinh. Khi mỗi biểu tượng ứng với $4$ học sinh thì cần $36 : 4 = 9$ biểu tượng."
+        }
+      ]
+    }
+  ]
+}

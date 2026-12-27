@@ -1,0 +1,323 @@
+@chapter Chương VII. Số thập phân
+@topic Bài 28. Số thập phân
+@file bai-28-so-thap-phan
+@slug bai28-so-thap-phan
+@hinh bai-28
+@t1 Viết phân số thập phân dưới dạng số thập phân và ngược lại | Phân số thập phân, số thập phân âm, số thập phân dương
+@t2 Nhận biết cấu tạo của số thập phân | Phần số nguyên, phần thập phân, các hàng của số thập phân
+@t3 Tìm số đối của số thập phân | Số đối của một số thập phân
+@t4 So sánh, sắp xếp số thập phân | Quy tắc so sánh hai số thập phân
+@t5 Đọc số thập phân trên trục số | Biểu diễn số thập phân
+@t6 Bài toán thực tế với số thập phân | Ý nghĩa của số thập phân âm, so sánh số thập phân trong thực tế
+
+## tb CABDBDAC viết phân số thập phân dưới dạng số thập phân, tìm số đối, đọc trục số, so sánh và sắp xếp số thập phân.
+#NB t1 TD bm
+Q Phân số thập phân $[-35|100]$ viết dưới dạng số thập phân là
+* $-0,35$
+- $-3,5$
+- $-0,035$
+- $0,35$
+V -35/100
+E Mẫu số là $100$ nên phần thập phân có hai chữ số: $[-35|100] = -0,35$. Phương án @2 ứng với $[-35|10]$; phương án @3 ứng với $[-35|1000]$.
+#NB t3 TD
+Q Số đối của $-7,25$ là
+* $7,25$
+- $-7,25$
+- $-25,7$
+- $25,7$
+V 7.25
+E Hai số $-7,25$ và $7,25$ chỉ khác nhau về dấu nên là hai số đối nhau.
+#NB t2 TD
+Q Trong số thập phân $-326,058$, chữ số ở hàng phần trăm là
+* $5$
+- $3$
+- $0$
+- $8$
+V Number(String(326.058).split('.')[1][1])
+E Sau dấu phẩy lần lượt là hàng phần mười (chữ số $0$), hàng phần trăm (chữ số $5$), hàng phần nghìn (chữ số $8$). Phương án @2 là chữ số hàng trăm.
+#NB t4 TD
+Q Khẳng định nào sau đây đúng?
+* $-25,3 < 1,5$
+- $-2,4 < -4,2$
+- $0 < -0,1$
+- $-7,6 > -7,52$
+V [-25.3<1.5,-2.4<-4.2,0<-0.1,-7.6>-7.52]
+E Số thập phân âm luôn nhỏ hơn số thập phân dương nên $-25,3 < 1,5$. Phương án @2 sai vì $2,4 < 4,2$ nên $-2,4 > -4,2$; phương án @4 sai vì $7,6 > 7,52$ nên $-7,6 < -7,52$.
+#TH t5 GT,TD
+Q Trên trục số ở hình vẽ, đoạn từ $-1$ đến $0$ được chia thành $10$ phần bằng nhau. Điểm $A$ biểu diễn số nào?
+F {nl:{a:-1,b:0,n:10,lab:[-1,0],p:{A:-0.3}}}
+* $-0,3$
+- $-0,7$
+- $0,3$
+- $-0,03$
+V D.A
+E Mỗi phần ứng với $0,1$. Điểm $A$ nằm bên trái số $0$ và cách số $0$ ba phần nên biểu diễn số $-0,3$. Phương án @2 đếm từ $-1$.
+#TH t1 TD
+Q Số $-0,05$ viết dưới dạng phân số thập phân là
+* $[-5|100]$
+- $[-5|10]$
+- $[-5|1000]$
+- $[5|100]$
+V -0.05
+E Phần thập phân của $-0,05$ có hai chữ số nên mẫu số là $100$: $-0,05 = [-5|100]$. Phương án @2 bằng $-0,5$; phương án @3 bằng $-0,005$.
+#TH t4 TD
+Q Dãy nào sau đây sắp xếp các số theo thứ tự từ bé đến lớn?
+* $-5,3; \; -5,27; \; 0; \; 0,09$
+- $-5,27; \; -5,3; \; 0; \; 0,09$
+- $0; \; 0,09; \; -5,27; \; -5,3$
+- $0,09; \; 0; \; -5,27; \; -5,3$
+V [[-5.3,-5.27,0,0.09],[-5.27,-5.3,0,0.09],[0,0.09,-5.27,-5.3],[0.09,0,-5.27,-5.3]].map(a=>a.every((x,i)=>!i||a[i-1]<x))
+E Vì $5,3 > 5,27$ nên $-5,3 < -5,27$. Số âm nhỏ hơn $0$, số dương lớn hơn $0$ nên $-5,3 < -5,27 < 0 < 0,09$. Phương án @2 so sánh nhầm hai số âm.
+#TH t6 GT,MH tt
+Q Nhiệt kế ở hình vẽ đo nhiệt độ ngoài trời tại một vùng núi. Nhiệt độ mà nhiệt kế chỉ là
+F {thm:{a:-3,b:2,st:1,n:5,v:-1.4}}
+* $-1,4°\text{C}$
+- $-1,2°\text{C}$
+- $-1,6°\text{C}$
+- $-0,6°\text{C}$
+V D
+E Khoảng cách giữa hai số liền nhau được chia thành $5$ phần nên mỗi vạch nhỏ ứng với $0,2°\text{C}$. Mực chất lỏng ở dưới số $-1$ hai vạch nên nhiệt độ là $-1,4°\text{C}$. Phương án @2 coi mỗi vạch nhỏ ứng với $0,1°\text{C}$.
+#TH t2 TD
+Q Cho số thập phân $a = -12,408$. Xét tính đúng sai của các khẳng định sau:
++ Phần thập phân của $a$ gồm ba chữ số. || Sau dấu phẩy là các chữ số $4; 0; 8$.
+- Chữ số hàng phần trăm của $a$ là $4$. || $4$ là chữ số hàng phần mười, chữ số hàng phần trăm là $0$.
++ Số đối của $a$ là $12,408$. || $-12,408$ và $12,408$ là hai số đối nhau.
++ $a > -12,48$. || Vì $12,408 < 12,48$ nên $-12,408 > -12,48$.
+V ['408'.length===3,'408'[1]==='4',-(-12.408)===12.408,-12.408>-12.48]
+#TH t6 MH,GT tt
+Q Bảng dưới đây ghi nhiệt độ thấp nhất trong một ngày mùa đông tại bốn nơi. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Địa điểm','Mẫu Sơn','Sa Pa','Pha Đin','Hà Nội'],['Nhiệt độ (°C)','−2,6','−1,8','−4,2','8,5']]}
++ Pha Đin có nhiệt độ thấp nhất trong bốn nơi. || $-4,2$ là số nhỏ nhất trong bốn số ở bảng.
+- Nhiệt độ ở Sa Pa thấp hơn nhiệt độ ở Mẫu Sơn. || Vì $1,8 < 2,6$ nên $-1,8 > -2,6$; nhiệt độ ở Sa Pa cao hơn.
++ Có ba nơi có nhiệt độ dưới $0°\text{C}$. || Đó là Mẫu Sơn, Sa Pa và Pha Đin.
+- Sắp xếp nhiệt độ từ thấp đến cao ta được thứ tự: Pha Đin, Sa Pa, Mẫu Sơn, Hà Nội. || Vì $-4,2 < -2,6 < -1,8 < 8,5$ nên thứ tự đúng là Pha Đin, Mẫu Sơn, Sa Pa, Hà Nội.
+V (()=>{const [m,s,p,h]=D[1];return [Math.min(m,s,p,h)===p,s<m,D[1].filter(x=>x<0).length===3,p<s&&s<m&&m<h]})()
+#TH t1 TD
+Q Tìm số nguyên $a$, biết $-0,08 = [a|100]$.
+A -8
+V Math.round(-0.08*100)
+E $-0,08 = [-8|100]$ nên $a = -8$.
+#TH t4 TD
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-3,5 < x < 2,1$?
+A 6
+V [...Array(21).keys()].map(i=>i-10).filter(x=>x>-3.5&&x<2.1).length
+E Các số nguyên lớn hơn $-3,5$ và nhỏ hơn $2,1$ là $-3; -2; -1; 0; 1; 2$. Có $6$ số.
+#VD t4 TD,GQ
+Q Có bao nhiêu chữ số $a$ thoả mãn $-\overline{7{,}a2} > -7,15$?
+A 2
+V [...Array(10).keys()].filter(a=>-(7+a/10+0.02)>-7.15).length
+E $-\overline{7{,}a2} > -7,15$ khi $\overline{7{,}a2} < 7,15$. Với $a = 0$ có $7,02 < 7,15$; với $a = 1$ có $7,12 < 7,15$; với $a \ge 2$ thì $\overline{7{,}a2} > 7,15$. Vậy có $2$ chữ số $a$.
+#VD t6 MH,TD tt
+Q Một chất ở thể lỏng sẽ chuyển sang thể rắn khi nhiệt độ hạ xuống tới nhiệt độ đông đặc của nó. Bảng dưới đây ghi nhiệt độ đông đặc của bốn chất. Ở nhiệt độ $-40°\text{C}$, có bao nhiêu chất trong bảng ở thể rắn?
+F {tab:[['Chất','Rượu','Nước','Thuỷ ngân','Nước biển'],['Nhiệt độ đông đặc (°C)','−117','0','−38,83','−1,9']]}
+A 3
+V C(D[1],x=>-40<=x)
+E Một chất ở thể rắn khi nhiệt độ thấp hơn nhiệt độ đông đặc của nó. Ta có $-40 < -38,83 < -1,9 < 0$ nên thuỷ ngân, nước biển và nước ở thể rắn; còn $-40 > -117$ nên rượu vẫn ở thể lỏng. Vậy có $3$ chất.
+
+## kha BCADCDBA đọc trục số, tìm chữ số chưa biết, đếm số thập phân theo điều kiện và so sánh số thập phân âm trong thực tế.
+#TH t1 TD
+Q Trong các phân số $[-6|10]; \; [-60|100]; \; [-6|100]; \; [-600|1000]; \; [6|-10]$, có bao nhiêu phân số bằng $-0,6$?
+* $4$
+- $3$
+- $5$
+- $2$
+V [-6/10,-60/100,-6/100,-600/1000,6/-10].filter(x=>Math.abs(x+0.6)<1e-9).length
+E $[-6|10] = [-60|100] = [-600|1000] = [6|-10] = -0,6$; còn $[-6|100] = -0,06$. Vậy có $4$ phân số. Phương án @2 bỏ sót $[6|-10]$.
+#TH t5 GT,TD
+Q Trên trục số ở hình vẽ, đoạn từ $-2$ đến $-1$ được chia thành $10$ phần bằng nhau. Hai điểm $A$ và $B$ lần lượt biểu diễn hai số
+F {nl:{a:-2,b:-1,n:10,lab:[-2,-1],p:{A:-1.7,B:-1.2}}}
+* $-1,7$ và $-1,2$
+- $-2,3$ và $-2,8$
+- $-1,3$ và $-1,8$
+- $-1,7$ và $-1,8$
+V [ok(D.A,-1.7)&&ok(D.B,-1.2),ok(D.A,-2.3),ok(D.A,-1.3),ok(D.B,-1.8)]
+E Mỗi phần ứng với $0,1$. Điểm $B$ ở bên trái số $-1$ hai phần nên biểu diễn $-1,2$; điểm $A$ ở bên trái số $-1$ bảy phần nên biểu diễn $-1,7$. Phương án @3 đếm số phần từ $-2$ rồi ghép sai dấu và phần số nguyên.
+#TH t4 TD
+Q Số lớn nhất trong các số $-3,14; \; -3,041; \; -3,4; \; -3,104$ là
+* $-3,041$
+- $-3,14$
+- $-3,4$
+- $-3,104$
+V Math.max(-3.14,-3.041,-3.4,-3.104)
+E Trong các số $3,14; 3,041; 3,4; 3,104$ số nhỏ nhất là $3,041$, do đó $-3,041$ là số lớn nhất trong các số đã cho. Phương án @3 là số nhỏ nhất.
+#VD t4 TD
+Q Có bao nhiêu chữ số $x$ thoả mãn $-\overline{6{,}4x} < -6,45$?
+* $4$
+- $5$
+- $3$
+- $6$
+V [...Array(10).keys()].filter(x=>x>5).length
+E $-\overline{6{,}4x} < -6,45$ khi $\overline{6{,}4x} > 6,45$, tức là $x > 5$. Vậy $x \in \{6; 7; 8; 9\}$, có $4$ chữ số. Phương án @2 đếm các chữ số nhỏ hơn $5$ hoặc tính cả $5$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số thập phân có đúng một chữ số ở phần thập phân, lớn hơn $-2$ và nhỏ hơn $-1$?
+* $9$
+- $10$
+- $8$
+- $11$
+V [...Array(21).keys()].filter(i=>-i/10>-2&&-i/10<-1).length
+E Đó là các số $-1,9; -1,8; \ldots; -1,1$, có $9$ số. Phương án @4 tính cả $-2,0$ và $-1,0$, nhưng hai số này không thoả mãn điều kiện.
+#TH t3 TD
+Q Gọi $a$ là số đối của $-2,5$, $b$ là số đối của $3,1$ và $c = 0$. Khẳng định nào sau đây đúng?
+* $b < c < a$
+- $a < c < b$
+- $c < a < b$
+- $a < b < c$
+V (()=>{const a=2.5,b=-3.1,c=0;return [b<c&&c<a,a<c&&c<b,c<a&&a<b,a<b&&b<c]})()
+E $a = 2,5$ và $b = -3,1$. Vì $-3,1 < 0 < 2,5$ nên $b < c < a$. Phương án @2 so sánh các số ban đầu mà quên lấy số đối.
+#VD t6 MH,GT tt
+Q Bảng dưới đây ghi độ cao (so với mực nước biển) của bốn tàu thăm dò đáy biển. Thứ tự các tàu từ sâu nhất đến gần mặt nước nhất là
+F {tab:[['Tàu','Tàu 1','Tàu 2','Tàu 3','Tàu 4'],['Độ cao (km)','−0,32','−0,27','−0,305','−0,3']]}
+* Tàu 1, Tàu 3, Tàu 4, Tàu 2
+- Tàu 2, Tàu 4, Tàu 3, Tàu 1
+- Tàu 3, Tàu 1, Tàu 4, Tàu 2
+- Tàu 1, Tàu 4, Tàu 3, Tàu 2
+V [[1,3,4,2],[2,4,3,1],[3,1,4,2],[1,4,3,2]].map(o=>o.every((x,i)=>!i||D[1][o[i-1]-1]<D[1][x-1]))
+E Tàu càng sâu thì độ cao càng nhỏ. Vì $0,32 > 0,305 > 0,3 > 0,27$ nên $-0,32 < -0,305 < -0,3 < -0,27$. Thứ tự cần tìm là Tàu 1, Tàu 3, Tàu 4, Tàu 2. Phương án @2 xếp ngược; phương án @3 cho rằng $0,305 > 0,32$ vì có nhiều chữ số hơn.
+#VD t2 TD,GQ
+Q Dùng cả bốn chữ số $0; 2; 5; 8$, mỗi chữ số một lần, để viết số thập phân âm có phần số nguyên gồm hai chữ số và phần thập phân gồm hai chữ số. Số lớn nhất viết được là
+* $-20,58$
+- $-85,20$
+- $-25,08$
+- $-20,85$
+V (()=>{const r=[];const p=(a,l)=>l.length?l.forEach((x,i)=>p(a+x,l.filter((_,j)=>j!=i))):a[0]!='0'&&r.push(-Number(a.slice(0,2)+'.'+a.slice(2)));p('',['0','2','5','8']);return Math.max(...r)})()
+E Số âm lớn nhất khi số đối của nó nhỏ nhất. Chữ số hàng chục phải khác $0$ nên chọn $2$, tiếp theo lần lượt là $0; 5; 8$. Số cần tìm là $-20,58$. Phương án @2 là số nhỏ nhất viết được.
+#VD t4 TD
+Q Cho ba số $a = -3,07$; $b = [-37|10]$; $c = [-307|1000]$. Xét tính đúng sai của các khẳng định sau:
++ $b = -3,7$. || Mẫu số là $10$ nên phần thập phân có một chữ số: $[-37|10] = -3,7$.
++ $c > a$. || $c = -0,307$ và $0,307 < 3,07$ nên $-0,307 > -3,07$.
++ $b < a < c$. || $-3,7 < -3,07 < -0,307$.
+- Số đối của $a$ lớn hơn số đối của $b$. || Số đối của $a$ là $3,07$, số đối của $b$ là $3,7$ và $3,07 < 3,7$.
+V (()=>{const a=-3.07,b=-37/10,c=-307/1000;return [b===-3.7,c>a,b<a&&a<c,-a>-b]})()
+#TH t6 MH,GT tt
+Q Bảng dưới đây ghi lợi nhuận của một cửa hàng trong bốn tháng (lợi nhuận âm nghĩa là bị lỗ). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tháng','1','2','3','4'],['Lợi nhuận (triệu đồng)','−4,5','−4,05','3,2','−0,9']]}
+- Cửa hàng bị lỗ trong đúng hai tháng. || Lợi nhuận âm ở các tháng $1; 2; 4$ nên cửa hàng lỗ ba tháng.
++ Tháng 1 cửa hàng lỗ nhiều nhất. || $-4,5$ là số nhỏ nhất trong bảng.
++ Tháng 2 cửa hàng lỗ nhiều hơn tháng 4. || $-4,05 < -0,9$ nên tháng 2 lỗ nhiều hơn.
+- Sắp xếp lợi nhuận từ thấp đến cao ta được thứ tự các tháng: 1; 2; 3; 4. || Vì $-4,5 < -4,05 < -0,9 < 3,2$ nên thứ tự đúng là tháng 1; 2; 4; 3.
+V (()=>{const v=D[1];return [v.filter(x=>x<0).length===2,Math.min(...v)===v[0],v[1]<v[3],v.every((x,i)=>!i||v[i-1]<x)]})()
+#TH t1 TD
+Q Biết $-2,75 = [a|100] = [b|1000]$ với $a$ và $b$ là các số nguyên. Tính $a - b$.
+A 2475
+V -275-(-2750)
+E $-2,75 = [-275|100] = [-2750|1000]$ nên $a = -275$, $b = -2750$. Do đó $a - b = -275 + 2750 = 2475$.
+#VD t4 TD
+Q Có bao nhiêu số nguyên $x$ lớn hơn $-4,2$ và nhỏ hơn số đối của $-1,9$?
+A 6
+V [...Array(31).keys()].map(i=>i-15).filter(x=>x>-4.2&&x<1.9).length
+E Số đối của $-1,9$ là $1,9$. Các số nguyên lớn hơn $-4,2$ và nhỏ hơn $1,9$ là $-4; -3; -2; -1; 0; 1$. Có $6$ số.
+#VD t4 TD,GQ
+Q Có bao nhiêu chữ số $a$ thoả mãn $-3,5 < -\overline{3{,}a1} < -3,15$?
+A 3
+V [...Array(10).keys()].filter(a=>{const s=3+a/10+0.01;return s<3.5&&s>3.15}).length
+E Điều kiện đã cho nghĩa là $3,15 < \overline{3{,}a1} < 3,5$. Thử các chữ số: $3,11 < 3,15$ (loại); $3,21; 3,31; 3,41$ thoả mãn; $3,51 > 3,5$ (loại). Vậy $a \in \{2; 3; 4\}$, có $3$ chữ số.
+#VD t6 MH,GT tt
+Q Một xưởng cơ khí đo sai lệch chiều dài của sáu chi tiết so với bản vẽ, kết quả ghi trong bảng (số âm nghĩa là ngắn hơn bản vẽ). Chi tiết đạt yêu cầu nếu sai lệch lớn hơn $-0,11$ mm và nhỏ hơn $0,1$ mm. Có bao nhiêu chi tiết đạt yêu cầu?
+F {tab:[['Chi tiết','1','2','3','4','5','6'],['Sai lệch (mm)','−0,12','0,08','−0,05','0,11','−0,1','0,04']]}
+A 4
+V C(D[1],x=>x>-0.11&&x<0.1)
+E Chi tiết 1 có $-0,12 < -0,11$ và chi tiết 4 có $0,11 > 0,1$ nên không đạt. Các chi tiết 2; 3; 5; 6 có sai lệch $0,08; -0,05; -0,1; 0,04$ đều nằm giữa $-0,11$ và $0,1$. Vậy có $4$ chi tiết đạt yêu cầu.
+
+## gioi ADBCADCB suy luận về so sánh số thập phân âm, đếm số thập phân và chữ số theo điều kiện, đọc bảng số liệu thực tế.
+#TH t5 GT,TD
+Q Trên trục số ở hình vẽ, đoạn từ $-0,5$ đến $-0,4$ được chia thành $10$ phần bằng nhau. Điểm $M$ biểu diễn số nào?
+F {nl:{a:-0.5,b:-0.4,n:10,lab:[-0.5,-0.4],p:{M:-0.43}}}
+* $-0,43$
+- $-0,47$
+- $-0,57$
+- $-0,7$
+V D.M
+E Mỗi phần ứng với $0,01$. Điểm $M$ ở bên trái số $-0,4$ ba phần nên biểu diễn số $-0,43$. Phương án @2 đếm số phần từ $-0,5$; phương án @4 coi mỗi phần là $0,1$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số lớn hơn $-1,3$, nhỏ hơn $-1,1$ và viết được dưới dạng số thập phân có hai chữ số ở phần thập phân?
+* $19$
+- $18$
+- $20$
+- $21$
+V [...Array(200).keys()].filter(i=>i>110&&i<130).length
+E Viết $-1,3 = -1,30$ và $-1,1 = -1,10$. Các số cần tìm là $-1,29; -1,28; \ldots; -1,11$, có $129 - 111 + 1 = 19$ số. Phương án @2 bỏ sót số $-1,20$; phương án @4 tính cả hai số $-1,30$ và $-1,10$.
+#VD t4 TD
+Q Cho hai số thập phân $a$ và $b$ thoả mãn $a < b < 0$. Khẳng định nào sau đây luôn đúng?
+* $-a > -b$
+- $-a < -b$
+- $-a < 0$
+- $-b < a$
+V (()=>{const T=[[-2.5,-1.2],[-7.1,-0.3],[-0.2,-0.15]];return [T.every(([a,b])=>-a>-b),T.every(([a,b])=>-a<-b),T.every(([a])=>-a<0),T.every(([a,b])=>-b<a)]})()
+E Lấy ví dụ $a = -2,5$ và $b = -1,2$ thì $-a = 2,5$ và $-b = 1,2$. Khi so sánh hai số âm, số nào nhỏ hơn thì có số đối lớn hơn, nên $a < b < 0$ cho $-a > -b > 0$. Phương án @3 và phương án @4 sai vì số đối của một số âm là số dương.
+#VD t2 TD,GQ
+Q Dùng cả bốn chữ số $1; 3; 4; 7$, mỗi chữ số một lần, để viết số thập phân âm có đúng ba chữ số ở phần thập phân. Số nhỏ nhất viết được là
+* $-7,431$
+- $-1,347$
+- $-7,134$
+- $-7,413$
+V (()=>{const r=[];const p=(a,l)=>l.length?l.forEach((x,i)=>p(a+x,l.filter((_,j)=>j!=i))):r.push(-Number(a[0]+'.'+a.slice(1)));p('',['1','3','4','7']);return Math.min(...r)})()
+E Số âm nhỏ nhất khi số đối của nó lớn nhất. Các chữ số xếp giảm dần từ hàng đơn vị: $7; 4; 3; 1$, ta được $-7,431$. Phương án @2 là số lớn nhất viết được.
+#VD t4 TD,GQ
+Q Có bao nhiêu chữ số $a$ thoả mãn $[-27|10] < -\overline{2{,}a5} < [-23|10]$?
+* $4$
+- $3$
+- $5$
+- $2$
+V [...Array(10).keys()].filter(a=>{const s=2+a/10+0.05;return s>2.3&&s<2.7}).length
+E Viết lại điều kiện: $-2,7 < -\overline{2{,}a5} < -2,3$, tức là $2,3 < \overline{2{,}a5} < 2,7$. Các số thoả mãn là $2,35; 2,45; 2,55; 2,65$ nên $a \in \{3; 4; 5; 6\}$, có $4$ chữ số. Phương án @2 bỏ sót $a = 3$ do cho rằng $2,35 < 2,3$ hoặc chỉ xét chữ số nằm giữa $3$ và $7$.
+#VD t6 MH,GT tt
+Q Nước đóng băng ở $0°\text{C}$. Bảng dưới đây ghi nhiệt độ lúc $6$ giờ sáng trong bốn ngày ở một vùng núi. Ngày nào có nhiệt độ gần nhiệt độ đóng băng của nước nhất?
+F {tab:[['Ngày','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],['Nhiệt độ (°C)','−0,8','1,1','−0,75','0,9']]}
+* Thứ Tư
+- Thứ Hai
+- Thứ Ba
+- Thứ Năm
+V [2,0,1,3].map(i=>Math.abs(D[1][i])===Math.min(...D[1].map(Math.abs)))
+E Khoảng cách từ mỗi nhiệt độ đến $0$ lần lượt là $0,8; 1,1; 0,75; 0,9$. Số nhỏ nhất là $0,75$ nên ngày cần tìm là Thứ Tư. Phương án @2 chọn số âm nhỏ nhất, là ngày lạnh nhất chứ không phải ngày có nhiệt độ gần $0°\text{C}$ nhất.
+#TH t1 TD
+Q Phân số nào sau đây không bằng $-3,06$?
+* $[-36|10]$
+- $[-306|100]$
+- $[-3060|1000]$
+- $[306|-100]$
+V [!ok(-36/10,-3.06),!ok(-306/100,-3.06),!ok(-3060/1000,-3.06),!ok(306/-100,-3.06)]
+E $[-306|100] = [-3060|1000] = [306|-100] = -3,06$; còn $[-36|10] = -3,6$ nên không bằng $-3,06$.
+#VD t3 TD,GQ
+Q Biết số đối của số nguyên $x$ lớn hơn $-2,6$ và nhỏ hơn $3,4$. Tổng của tất cả các số nguyên $x$ như vậy bằng
+* $-3$
+- $3$
+- $0$
+- $6$
+V [...Array(41).keys()].map(i=>i-20).filter(x=>-x>-2.6&&-x<3.4).reduce((a,b)=>a+b,0)
+E $-x$ là số nguyên nằm giữa $-2,6$ và $3,4$ nên $-x \in \{-2; -1; 0; 1; 2; 3\}$, suy ra $x \in \{2; 1; 0; -1; -2; -3\}$. Tổng các số $x$ bằng $-3$. Phương án @2 là tổng các số $-x$; phương án @4 là số các giá trị của $x$.
+#VD t4 TD,GQ
+Q Xét các số thập phân $x$ có đúng một chữ số ở phần thập phân và thoả mãn $-1,9 < x < -1,3$. Xét tính đúng sai của các khẳng định sau:
+- Số $x$ nhỏ nhất là $-1,4$. || Các số thoả mãn là $-1,8; -1,7; -1,6; -1,5; -1,4$; số nhỏ nhất là $-1,8$, còn $-1,4$ là số lớn nhất.
++ $-1,6$ là một trong các số $x$. || $1,3 < 1,6 < 1,9$ nên $-1,9 < -1,6 < -1,3$.
++ Có $5$ số $x$ như vậy. || Đó là $-1,8; -1,7; -1,6; -1,5; -1,4$.
++ Số đối của mỗi số $x$ đều lớn hơn $1,3$. || $x < -1,3$ nên số đối của $x$ lớn hơn $1,3$.
+V (()=>{const L=[...Array(40).keys()].map(i=>-i/10).filter(x=>x>-1.9&&x<-1.3);return [Math.min(...L)===-1.4,L.includes(-1.6),L.length===5,L.every(x=>-x>1.3)]})()
+#VD t6 MH,TD tt
+Q Một chất chuyển từ thể lỏng sang thể rắn khi nhiệt độ hạ xuống tới nhiệt độ đông đặc của nó. Bảng dưới đây ghi nhiệt độ đông đặc của bốn chất. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Chất','Rượu','Thuỷ ngân','Nước biển','Nước'],['Nhiệt độ đông đặc (°C)','−117','−38,83','−1,9','0']]}
++ Ở $-38,9°\text{C}$, thuỷ ngân ở thể rắn. || Vì $38,9 > 38,83$ nên $-38,9 < -38,83$: nhiệt độ đã thấp hơn nhiệt độ đông đặc của thuỷ ngân.
+- Ở $-100°\text{C}$, rượu ở thể rắn. || $-100 > -117$ nên rượu chưa đông đặc.
+- Ở $-2°\text{C}$, nước biển chưa đông đặc. || $-2 < -1,9$ nên nước biển đã đông đặc.
++ Ở $-20°\text{C}$, có đúng hai chất trong bảng ở thể rắn. || $-20 < -1,9 < 0$ nên nước biển và nước ở thể rắn; $-20 > -38,83 > -117$ nên thuỷ ngân và rượu chưa đông đặc.
+V (()=>{const [r,h,b,n]=D[1];return [-38.9<h,-100<r,-2>b,D[1].filter(x=>-20<x).length===2]})()
+#VD t4 TD
+Q Tìm số nguyên $x$ lớn nhất thoả mãn $x < -7,04$.
+A -8
+V Math.max(...[...Array(41).keys()].map(i=>i-20).filter(x=>x<-7.04))
+E Vì $7 < 7,04 < 8$ nên $-8 < -7,04 < -7$. Số nguyên lớn nhất nhỏ hơn $-7,04$ là $-8$. Số $-7$ không thoả mãn vì $-7 > -7,04$.
+#VD t1 TD,GQ
+Q Có bao nhiêu phân số có mẫu số bằng $100$, tử số là số nguyên, lớn hơn $-0,1$ và nhỏ hơn $0,05$?
+A 14
+V [...Array(61).keys()].map(i=>i-30).filter(k=>k>-10&&k<5).length
+E $-0,1 = [-10|100]$ và $0,05 = [5|100]$. Tử số $k$ thoả mãn $-10 < k < 5$ nên $k \in \{-9; -8; \ldots; 4\}$. Có $9$ số âm, số $0$ và $4$ số dương, tất cả là $14$ phân số.
+#VDC t2 TD,GQ
+Q Dùng cả bốn chữ số $0; 1; 2; 3$, mỗi chữ số một lần, để viết các số thập phân âm có phần số nguyên gồm hai chữ số và phần thập phân gồm hai chữ số. Trong các số viết được, có bao nhiêu số lớn hơn $-13$?
+A 4
+V (()=>{const r=[];const p=(a,l)=>l.length?l.forEach((x,i)=>p(a+x,l.filter((_,j)=>j!=i))):a[0]!='0'&&r.push(-Number(a.slice(0,2)+'.'+a.slice(2)));p('',['0','1','2','3']);return r.filter(x=>x>-13).length})()
+E Số viết được lớn hơn $-13$ khi số đối của nó nhỏ hơn $13$. Chữ số hàng chục khác $0$ nên phải là $1$, phần số nguyên là $10$ hoặc $12$ (nếu là $13$ thì số đối lớn hơn $13$). Các số cần tìm là $-10,23; -10,32; -12,03; -12,30$. Có $4$ số.
+#VD t6 MH,GT tt
+Q Bảng dưới đây ghi nhiệt độ thấp nhất của tám ngày mùa đông ở một trạm khí tượng. Có bao nhiêu ngày nhiệt độ thấp nhất nhỏ hơn $-1,5°\text{C}$ nhưng không nhỏ hơn $-3°\text{C}$?
+F {tab:[['Ngày','1','2','3','4','5','6','7','8'],['Nhiệt độ (°C)','−1,4','−2,05','−3','−3,2','−1,52','−2,5','−2,9','−1,5']]}
+A 5
+V C(D[1],x=>x<-1.5&&x>=-3)
+E Cần đếm các số nhỏ hơn $-1,5$ và lớn hơn hoặc bằng $-3$: $-2,05; -3; -1,52; -2,5; -2,9$. Các số $-1,4$ và $-1,5$ không nhỏ hơn $-1,5$; số $-3,2$ nhỏ hơn $-3$. Vậy có $5$ ngày.

@@ -1,0 +1,324 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 23. Quy tắc đếm",
+  "exams": [
+    {
+      "slug": "toan10-bai23-quy-tac-dem-tb-01",
+      "title": "Bài 23. Quy tắc đếm — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): quy tắc cộng, quy tắc nhân, sơ đồ hình cây, lập số tự nhiên, bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Áp dụng quy tắc cộng",
+          "kien_thuc": "Quy tắc cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một công việc có thể thực hiện theo một trong hai phương án. Phương án một có $m$ cách thực hiện, phương án hai có $n$ cách thực hiện (không trùng với cách nào của phương án một). Số cách thực hiện công việc là",
+          "options": [
+            "$m \\cdot n$",
+            "$m + n$",
+            "$m^n$",
+            "$m \\cdot n - 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Công việc được hoàn thành theo một trong hai phương án rời nhau nên áp dụng quy tắc cộng: có $m + n$ cách. Phương án A là quy tắc nhân, chỉ dùng khi công việc gồm hai công đoạn liên tiếp. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một công việc phải hoàn thành qua hai công đoạn liên tiếp. Công đoạn một có $4$ cách thực hiện, với mỗi cách đó có $5$ cách thực hiện công đoạn hai. Số cách thực hiện công việc là",
+          "options": [
+            "$9$",
+            "$25$",
+            "$16$",
+            "$20$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3,4],[1,2,3,4,5]])})()",
+          "explanation": "Theo quy tắc nhân, số cách thực hiện công việc là $4 \\cdot  5 = 20$. Phương án A lấy $4 + 5 = 9$ là nhầm sang quy tắc cộng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Áp dụng quy tắc cộng",
+          "kien_thuc": "Quy tắc cộng",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một quán ăn sáng có $4$ loại bánh mì và $3$ loại xôi. Bạn Lan muốn chọn đúng một món để ăn sáng. Số cách chọn của Lan là",
+          "options": [
+            "$7$",
+            "$12$",
+            "$4$",
+            "$3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "4+3",
+          "explanation": "Lan chọn bánh mì ($4$ cách) hoặc chọn xôi ($3$ cách). Theo quy tắc cộng có $4 + 3 = 7$ cách. Phương án B lấy $4 \\cdot  3 = 12$ là số cách chọn khi ăn cả một bánh mì và một xôi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm bằng sơ đồ hình cây",
+          "kien_thuc": "Sơ đồ hình cây",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Sơ đồ hình cây trong hình bên mô tả các loại vé tàu mà một ga bán ra. Số loại vé khác nhau của ga đó là",
+          "image": "hinh/bai-23/tb-cau-04.svg",
+          "options": [
+            "$5$",
+            "$4$",
+            "$7$",
+            "$12$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "2+(2+3)",
+          "explanation": "Mỗi loại vé ứng với một đường đi từ gốc đến ngọn của sơ đồ. Vé ngồi có $2$ loại; vé nằm có $2 + 3 = 5$ loại. Vậy có tất cả $2 + 5 = 7$ loại vé. Phương án A chỉ đếm vé nằm. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Từ địa điểm $A$ đến địa điểm $B$ có $4$ con đường, từ địa điểm $B$ đến địa điểm $C$ có $2$ con đường (hình bên). Bạn Minh đi từ $A$ đến $C$ và phải đi qua $B$. Số cách chọn đường đi là",
+          "image": "hinh/bai-23/tb-cau-05.svg",
+          "options": [
+            "$6$",
+            "$16$",
+            "$8$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3,4],[1,2]])})()",
+          "explanation": "Minh thực hiện hai công đoạn: đi từ $A$ đến $B$ ($4$ cách), rồi đi từ $B$ đến $C$ ($2$ cách). Theo quy tắc nhân có $4 \\cdot  2 = 8$ cách. Phương án A lấy $4 + 2$ là dùng nhầm quy tắc cộng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên có hai chữ số khác nhau?",
+          "options": [
+            "$20$",
+            "$25$",
+            "$10$",
+            "$9$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return so(10,99,d=>kd(d)&&d.every(x=>x>=1&&x<=5))})()",
+          "explanation": "Chữ số hàng chục có $5$ cách chọn; chữ số hàng đơn vị khác chữ số hàng chục nên có $4$ cách chọn. Vậy có $5 \\cdot  4 = 20$ số. Phương án B không loại các số có hai chữ số giống nhau như $11$, $22$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số mà chữ số hàng chục là số lẻ, chữ số hàng đơn vị là số chẵn?",
+          "options": [
+            "$20$",
+            "$10$",
+            "$45$",
+            "$25$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(10,99,d=>d[0]%2===1&&d[1]%2===0)})()",
+          "explanation": "Chữ số hàng chục thuộc $\\{1; 3; 5; 7; 9\\}$: $5$ cách. Chữ số hàng đơn vị thuộc $\\{0; 2; 4; 6; 8\\}$: $5$ cách. Vậy có $5 \\cdot  5 = 25$ số. Phương án A quên chữ số $0$ là số chẵn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm khi các trường hợp có phần chung",
+          "kien_thuc": "Đếm số phần tử của hợp hai tập hợp",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong lớp 10A có $18$ bạn thích bóng đá, $15$ bạn thích cầu lông, trong đó có $7$ bạn thích cả hai môn. Số bạn thích ít nhất một trong hai môn đó là",
+          "image": "hinh/bai-23/tb-cau-08.svg",
+          "options": [
+            "$33$",
+            "$26$",
+            "$40$",
+            "$19$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "18+15-7",
+          "explanation": "Nếu lấy $18 + 15 = 33$ thì $7$ bạn thích cả hai môn bị đếm hai lần. Vậy số bạn thích ít nhất một môn là $18 + 15 - 7 = 26$. Phương án A chưa trừ phần đếm trùng. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Đếm số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng quy tắc đếm để lập số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xét các số tự nhiên có ba chữ số được lập từ các chữ số $0; 1; 2; 3; 4$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $4$ cách chọn chữ số hàng trăm.",
+            "Có tất cả $125$ số có ba chữ số.",
+            "Có $48$ số có ba chữ số khác nhau.",
+            "Có $36$ số chẵn có ba chữ số khác nhau."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r},so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r},kd=d=>d.every((x,i)=>d.indexOf(x)===i);return (g=>[bo([[1,2,3,4]])===4,g(d=>true)===125,g(d=>kd(d))===48,g(d=>kd(d)&&d[2]%2===0)===36])(f=>so(100,999,d=>d.every(x=>x<=4)&&f(d)))})()",
+          "explanation": "a) Đúng. Chữ số hàng trăm khác $0$ nên thuộc $\\{1; 2; 3; 4\\}$, có $4$ cách.\nb) Sai. Có $4 \\cdot  5 \\cdot  5 = 100$ số; $125 = 5 \\cdot  5 \\cdot  5$ là tính cả trường hợp chữ số hàng trăm bằng $0$.\nc) Đúng. Hàng trăm có $4$ cách, hàng chục có $4$ cách, hàng đơn vị có $3$ cách: $4 \\cdot  4 \\cdot  3 = 48$ số.\nd) Sai. Nếu hàng đơn vị là $0$: có $4 \\cdot  3 = 12$ số. Nếu hàng đơn vị là $2$ hoặc $4$: có $2 \\cdot  3 \\cdot  3 = 18$ số. Tổng cộng $12 + 18 = 30$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Kết hợp quy tắc cộng và quy tắc nhân",
+          "kien_thuc": "Phối hợp hai quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà hàng có $3$ món khai vị, $5$ món chính, $2$ loại kem và $4$ loại bánh ngọt. Món tráng miệng là một loại kem hoặc một loại bánh ngọt. Một thực đơn gồm một món khai vị, một món chính và một món tráng miệng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $6$ cách chọn một món tráng miệng.",
+            "Có $15$ cách chọn một món khai vị và một món chính.",
+            "Có $14$ thực đơn khác nhau.",
+            "Nếu món tráng miệng phải là kem thì có $30$ thực đơn khác nhau."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "[2+4===6,3*5===15,3*5*(2+4)===14,3*5*2===30]",
+          "explanation": "a) Đúng. Chọn kem ($2$ cách) hoặc bánh ngọt ($4$ cách): $2 + 4 = 6$ cách.\nb) Đúng. Theo quy tắc nhân có $3 \\cdot  5 = 15$ cách.\nc) Sai. Thực đơn gồm ba công đoạn chọn món nên có $3 \\cdot  5 \\cdot  6 = 90$ thực đơn; $14 = 3 + 5 + 6$ là dùng nhầm quy tắc cộng.\nd) Đúng. Khi đó có $3 \\cdot  5 \\cdot  2 = 30$ thực đơn."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một người gieo một đồng xu $4$ lần liên tiếp, sau mỗi lần gieo ghi lại kết quả là sấp hay ngửa. Hỏi có bao nhiêu dãy kết quả có thể xảy ra?",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[0,1],[0,1],[0,1],[0,1]])})()",
+          "explanation": "Mỗi lần gieo có $2$ khả năng: sấp hoặc ngửa. Theo quy tắc nhân, số dãy kết quả là $2 \\cdot  2 \\cdot  2 \\cdot  2 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc cộng",
+          "kien_thuc": "Quy tắc cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên dương không vượt quá $40$ chia hết cho $7$ hoặc chia hết cho $11$?",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(1,40,(d,n)=>n%7===0||n%11===0)})()",
+          "explanation": "Các số chia hết cho $7$: $7; 14; 21; 28; 35$, có $5$ số. Các số chia hết cho $11$: $11; 22; 33$, có $3$ số. Không có số nào thuộc cả hai nhóm nên theo quy tắc cộng có $5 + 3 = 8$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Áp dụng quy tắc nhân",
+          "kien_thuc": "Quy tắc nhân",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Các ghế trong một phòng chiếu phim được gắn nhãn gồm một chữ cái in hoa trong $8$ chữ cái đầu của bảng chữ cái tiếng Anh, tiếp theo là một số nguyên từ $1$ đến $15$. Hỏi có thể gắn nhãn khác nhau cho nhiều nhất bao nhiêu ghế?",
+          "answer": [
+            "120"
+          ],
+          "points": 0.5,
+          "verify": "8*15",
+          "explanation": "Chọn chữ cái có $8$ cách, chọn số có $15$ cách. Theo quy tắc nhân có $8 \\cdot  15 = 120$ nhãn, tức là gắn được cho nhiều nhất $120$ ghế."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Kết hợp quy tắc cộng và quy tắc nhân",
+          "kien_thuc": "Phối hợp hai quy tắc đếm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Các con đường nối ba địa điểm $A$, $B$, $C$ được mô tả trong hình bên: từ $A$ đến $B$ có $3$ đường, từ $B$ đến $C$ có $3$ đường và có $2$ đường đi thẳng từ $A$ đến $C$ không qua $B$. Hỏi có bao nhiêu cách đi từ $A$ đến $C$, biết không đi qua địa điểm nào quá một lần?",
+          "image": "hinh/bai-23/tb-cau-14.svg",
+          "answer": [
+            "11"
+          ],
+          "points": 0.5,
+          "verify": "3*3+2",
+          "explanation": "Trường hợp đi qua $B$: có $3 \\cdot  3 = 9$ cách. Trường hợp đi thẳng: có $2$ cách. Hai trường hợp rời nhau nên theo quy tắc cộng có $9 + 2 = 11$ cách."
+        }
+      ]
+    }
+  ]
+}

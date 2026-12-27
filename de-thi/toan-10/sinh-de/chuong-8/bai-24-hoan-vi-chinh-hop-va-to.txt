@@ -1,0 +1,318 @@
+@chapter Chương VIII. Đại số tổ hợp
+@topic Bài 24. Hoán vị, chỉnh hợp và tổ hợp
+@file bai-24-hoan-vi-chinh-hop-va-to
+@slug bai24-hoan-vi-chinh-hop-va-to-hop
+@hinh bai-24
+@t1 Đếm số cách sắp xếp bằng hoán vị | Hoán vị, công thức $P_n = n!$
+@t2 Đếm số cách chọn có thứ tự | Chỉnh hợp, công thức tính $A_n^k$
+@t3 Đếm số cách chọn không kể thứ tự | Tổ hợp, công thức tính $C_n^k$
+@t4 Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp | Mối liên hệ $A_n^k = k! \cdot C_n^k$, tìm $n$ từ hệ thức
+@t5 Lập số tự nhiên thoả mãn điều kiện | Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số
+@t6 Bài toán đếm trong thực tế | Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm
+
+## tb CBDAADBC công thức tính số hoán vị, chỉnh hợp, tổ hợp; phân biệt chỉnh hợp với tổ hợp; bài toán đếm đơn giản.
+#NB t1 TD
+Q Số các hoán vị của một tập hợp có $n$ phần tử ($n ≥ 1$) là
+* $n!$
+- $n^n$
+- $2n$
+- $n(n - 1)$
+E Số các hoán vị của tập hợp có $n$ phần tử là $P_n = n! = n · (n - 1) \cdots 2 · 1$.
+#NB t2 TD
+Q Với $k$, $n$ là các số tự nhiên và $1 ≤ k ≤ n$, số các chỉnh hợp chập $k$ của $n$ phần tử được tính bằng công thức
+* $A_n^k = \dfrac{n!}{(n - k)!}$
+- $A_n^k = \dfrac{n!}{(n - k)! \, k!}$
+- $A_n^k = \dfrac{n!}{k!}$
+- $A_n^k = \dfrac{(n - k)!}{n!}$
+E Theo định nghĩa, $A_n^k = n(n - 1) \cdots (n - k + 1) = \dfrac{n!}{(n - k)!}$. Phương án @2 là công thức tính số tổ hợp $C_n^k$.
+#NB t1 MH tt
+Q Có $5$ bạn học sinh xếp thành một hàng dọc để vào lớp. Số cách xếp hàng là
+* $120$
+- $25$
+- $5$
+- $60$
+V ch(5,5,()=>true)
+E Mỗi cách xếp $5$ bạn thành một hàng dọc là một hoán vị của $5$ bạn. Vậy có $5! = 5 · 4 · 3 · 2 · 1 = 120$ cách.
+#TH t3 MH tt
+Q Một tổ có $8$ học sinh. Cô giáo cần chọn $3$ bạn trong tổ để cùng trực nhật. Số cách chọn là
+* $56$
+- $336$
+- $24$
+- $512$
+V tc(8,3,()=>true)
+E Ba bạn được chọn có vai trò như nhau nên mỗi cách chọn là một tổ hợp chập $3$ của $8$. Số cách chọn là $C_8^3 = \dfrac{8 · 7 · 6}{3 · 2 · 1} = 56$. Phương án @2 là $A_8^3$, đã kể cả thứ tự chọn.
+#TH t4 TD,MH
+Q Số cách thực hiện công việc nào sau đây bằng $C_{10}^3$?
+M Câu yêu cầu nhận dạng mô hình đếm, không tính giá trị.
+* Chọn $3$ bạn từ $10$ bạn để cùng tham gia đội văn nghệ
+- Trao ba giải nhất, nhì, ba cho $3$ bạn trong $10$ bạn dự thi
+- Chọn một lớp trưởng, một lớp phó, một thủ quỹ từ $10$ bạn
+- Xếp $3$ bạn trong $10$ bạn vào ba chiếc ghế được đánh số
+E Chọn $3$ bạn cùng vào đội văn nghệ thì không cần xếp thứ tự nên số cách chọn là $C_{10}^3$. Ba công việc còn lại đều phân biệt nhiệm vụ hoặc vị trí của từng bạn được chọn nên số cách thực hiện là $A_{10}^3$.
+#TH t3 TD
+Q Cho $7$ điểm phân biệt như hình bên, trong đó không có ba điểm nào thẳng hàng. Số đoạn thẳng có hai đầu mút là hai trong $7$ điểm đó là
+F {p:{A:[0,1.6,'nw'],B:[1.7,2.5,'n'],C:[3.6,2.1,'ne'],D:[4.3,0.4,'e'],E:[3,-0.9,'s'],G:[1.2,-0.7,'s'],H:[2.1,0.9,'n']},u:45}
+* $21$
+- $42$
+- $14$
+- $49$
+V tc(7,2,()=>true)
+E Mỗi đoạn thẳng ứng với một cách chọn $2$ điểm không kể thứ tự từ $7$ điểm. Vậy có $C_7^2 = \dfrac{7 · 6}{2} = 21$ đoạn thẳng. Phương án @2 là $A_7^2$, đếm mỗi đoạn thẳng hai lần.
+#TH t2 MH tt
+Q Có $10$ thí sinh dự thi hùng biện. Ban giám khảo trao một giải nhất, một giải nhì và một giải ba cho ba thí sinh khác nhau. Số kết quả trao giải có thể xảy ra là
+* $720$
+- $120$
+- $30$
+- $1000$
+V ch(10,3,()=>true)
+E Ba giải khác nhau nên mỗi kết quả là một chỉnh hợp chập $3$ của $10$. Số kết quả là $A_{10}^3 = 10 · 9 · 8 = 720$. Phương án @2 là $C_{10}^3$, chưa phân biệt các giải.
+#TH t4 TD
+Q Với $k$, $n$ là các số tự nhiên và $1 ≤ k ≤ n$, hệ thức nào sau đây đúng?
+* $A_n^k = k! · C_n^k$
+- $C_n^k = k! · A_n^k$
+- $A_n^k = (n - k)! · C_n^k$
+- $A_n^k = k · C_n^k$
+V (h=>h.map(f=>[[5,2],[6,3],[7,3]].every(([n,k])=>f(n,k))))([(n,k)=>A(n,k)===gt(k)*C(n,k),(n,k)=>C(n,k)===gt(k)*A(n,k),(n,k)=>A(n,k)===gt(n-k)*C(n,k),(n,k)=>A(n,k)===k*C(n,k)])
+E Chọn ra $k$ phần tử ($C_n^k$ cách) rồi xếp thứ tự chúng ($k!$ cách) thì được một chỉnh hợp chập $k$ của $n$. Do đó $A_n^k = k! · C_n^k$.
+#TH t5 TD
+Q Cho tập hợp $X = \{1; 2; 3; 4; 5; 6; 7\}$. Xét tính đúng sai của các khẳng định sau:
+M Phải nhận dạng mô hình đếm và lập phép tính; kí hiệu trong ý chỉ để so sánh mô hình.
++ Mỗi số có $7$ chữ số khác nhau lập từ các phần tử của $X$ ứng với một hoán vị của $X$. || Mỗi số như vậy là một cách sắp xếp thứ tự cả $7$ phần tử của $X$, tức là một hoán vị.
+- Số các số có ba chữ số khác nhau lập từ các phần tử của $X$ là $C_7^3$. || Các chữ số có thứ tự nên số các số là $A_7^3 = 210$, không phải $C_7^3 = 35$.
++ Tập hợp $X$ có $35$ tập con gồm ba phần tử. || Số tập con gồm ba phần tử là $C_7^3 = \dfrac{7 · 6 · 5}{3 · 2 · 1} = 35$.
+- Có $90$ số lẻ có ba chữ số khác nhau lập từ các phần tử của $X$. || Hàng đơn vị có $4$ cách ($1; 3; 5; 7$), hai chữ số còn lại có $A_6^2 = 30$ cách. Vậy có $4 · 30 = 120$ số.
+V [true,ch(7,3,()=>true)===C(7,3),tc(7,3,()=>true)===35,ch(7,3,s=>s[2]%2===1)===90]
+#TH t6 MH,GQ tt
+Q Một câu lạc bộ cờ vua có $6$ bạn nam và $4$ bạn nữ. Huấn luyện viên chọn $4$ bạn đi thi đấu. Xét tính đúng sai của các khẳng định sau:
++ Có $210$ cách chọn $4$ bạn bất kì. || Có $C_{10}^4 = 210$ cách.
++ Có $15$ cách chọn $4$ bạn đều là nam. || Có $C_6^4 = 15$ cách.
+- Có $21$ cách chọn $2$ bạn nam và $2$ bạn nữ. || Chọn $2$ nam có $C_6^2 = 15$ cách, chọn $2$ nữ có $C_4^2 = 6$ cách. Theo quy tắc nhân có $15 · 6 = 90$ cách; $21 = 15 + 6$ là dùng nhầm quy tắc cộng.
++ Có $195$ cách chọn $4$ bạn trong đó có ít nhất một bạn nữ. || Lấy tất cả các cách chọn trừ đi các cách chọn toàn nam: $210 - 15 = 195$ cách.
+V (g=>[g(()=>true)===210,g(k=>k===0)===15,g(k=>k===2)===21,g(k=>k>0)===195])(f=>tc(10,4,s=>f(s.filter(x=>x>6).length)))
+#TH t1 MH tt
+Q Trong một cuộc thi điền kinh có $6$ vận động viên chạy trên $6$ đường chạy, mỗi người một đường. Hỏi có bao nhiêu cách xếp các vận động viên vào các đường chạy?
+A 720
+V ch(6,6,()=>true)
+E Mỗi cách xếp $6$ vận động viên vào $6$ đường chạy là một hoán vị của $6$ phần tử. Vậy có $6! = 720$ cách.
+#TH t4 TD
+Q Tìm số tự nhiên $n$ ($n ≥ 2$), biết $A_n^2 = 56$.
+A 8
+V [...Array(50).keys()].find(n=>n>=2&&A(n,2)===56)
+E $A_n^2 = n(n - 1) = 56 = 8 · 7$. Suy ra $n^2 - n - 56 = 0$, nên $n = 8$ (nhận) hoặc $n = -7$ (loại). Vậy $n = 8$.
+#VD t3 GQ
+Q Lục giác lồi trong hình bên có bao nhiêu đường chéo?
+F dagiac(6,'ABCDEG',{xoay:Math.PI/6})
+A 9
+V tc(6,2,()=>true)-6
+E Nối hai đỉnh bất kì của lục giác được $C_6^2 = 15$ đoạn thẳng, trong đó có $6$ đoạn là cạnh. Vậy số đường chéo là $15 - 6 = 9$.
+#VD t3 GQ
+Q Một hộp có $5$ viên bi xanh và $4$ viên bi đỏ, các viên bi đôi một khác nhau. Hỏi có bao nhiêu cách chọn ra $3$ viên bi gồm $2$ viên bi xanh và $1$ viên bi đỏ?
+A 40
+V tc(9,3,s=>s.filter(x=>x<=5).length===2)
+E Chọn $2$ viên bi xanh có $C_5^2 = 10$ cách, chọn $1$ viên bi đỏ có $4$ cách. Theo quy tắc nhân có $10 · 4 = 40$ cách.
+
+## kha DACBDCAB chỉnh hợp và tổ hợp trong bài toán lập số, chọn người, sắp xếp có điều kiện, tìm n từ hệ thức, đếm hình.
+#TH t5 TD
+Q Từ các chữ số $1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên có bốn chữ số khác nhau?
+* $360$
+- $15$
+- $1296$
+- $24$
+V ch(6,4,()=>true)
+E Mỗi số là một chỉnh hợp chập $4$ của $6$ chữ số. Vậy có $A_6^4 = 6 · 5 · 4 · 3 = 360$ số. Phương án @2 là $C_6^4$, chưa kể thứ tự các chữ số; phương án @3 là $6^4$, cho phép các chữ số lặp lại.
+#TH t3 TD
+Q Cho tập hợp $X$ có $9$ phần tử, trong đó có phần tử $a$. Số tập con gồm $3$ phần tử của $X$ và chứa phần tử $a$ là
+* $28$
+- $84$
+- $56$
+- $36$
+V tc(9,3,s=>s.includes(1))
+E Tập con đã có phần tử $a$, cần chọn thêm $2$ phần tử từ $8$ phần tử còn lại. Vậy có $C_8^2 = 28$ tập con. Phương án @2 là $C_9^3$, đếm cả các tập con không chứa $a$.
+#TH t4 TD
+Q Biết $C_n^2 = 45$ với $n$ là số tự nhiên, $n ≥ 2$. Giá trị của $n$ là
+* $10$
+- $9$
+- $11$
+- $5$
+V [...Array(50).keys()].find(n=>n>=2&&C(n,2)===45)
+E $C_n^2 = \dfrac{n(n - 1)}{2} = 45$ nên $n(n - 1) = 90 = 10 · 9$. Suy ra $n = 10$.
+#VD t1 GQ
+Q Có $3$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang sao cho nam và nữ đứng xen kẽ nhau. Số cách xếp là
+* $72$
+- $36$
+- $720$
+- $12$
+V ch(6,6,s=>s.every((x,i)=>!i||(x<=3)!==(s[i-1]<=3)))
+E Có $2$ trường hợp: hàng bắt đầu bằng nam hoặc bắt đầu bằng nữ. Trong mỗi trường hợp, xếp $3$ nam vào $3$ vị trí của nam có $3!$ cách, xếp $3$ nữ có $3!$ cách. Vậy có $2 · 3! · 3! = 72$ cách. Phương án @2 bỏ sót một trong hai trường hợp.
+#VD t3 GQ
+Q Cho $5$ đường thẳng song song với nhau và $4$ đường thẳng khác song song với nhau, cắt $5$ đường thẳng đó (hình bên). Số hình bình hành có các cạnh nằm trên các đường thẳng đã cho là
+F (()=>{const p={},sg=[];for(let i=0;i<5;i++){p['a'+i]=[-0.6+i*0.35-0.3,i*0.7];p['b'+i]=[5.2+i*0.35-0.3,i*0.7];sg.push('a'+i+' b'+i)}for(let j=0;j<4;j++){p['c'+j]=[0.2+j*1.35-0.25,-0.5];p['d'+j]=[0.2+j*1.35+1.65,3.3];sg.push('c'+j+' d'+j)}return{p,sg,u:45}})()
+* $60$
+- $20$
+- $126$
+- $16$
+V tc(5,2,()=>true)*tc(4,2,()=>true)
+E Mỗi hình bình hành được tạo bởi $2$ trong $5$ đường thẳng của nhóm thứ nhất và $2$ trong $4$ đường thẳng của nhóm thứ hai. Vậy có $C_5^2 · C_4^2 = 10 · 6 = 60$ hình. Phương án @4 lấy $10 + 6$ là dùng nhầm quy tắc cộng.
+#VD t1 GQ
+Q Có $5$ bạn, trong đó có An và Bình, xếp thành một hàng ngang sao cho An và Bình đứng cạnh nhau. Số cách xếp là
+* $48$
+- $24$
+- $120$
+- $96$
+V ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))===1)
+E Coi An và Bình là một nhóm, xếp nhóm này cùng $3$ bạn còn lại có $4! = 24$ cách. Đổi chỗ An và Bình trong nhóm có $2! = 2$ cách. Vậy có $24 · 2 = 48$ cách. Phương án @2 quên đổi chỗ An và Bình.
+#TH t6 MH tt
+Q Một ngân hàng câu hỏi có $6$ câu lí thuyết và $8$ câu bài tập. Mỗi đề kiểm tra gồm $2$ câu lí thuyết và $3$ câu bài tập, không kể thứ tự các câu. Số đề kiểm tra khác nhau có thể tạo ra là
+* $840$
+- $71$
+- $2002$
+- $420$
+V tc(6,2,()=>true)*tc(8,3,()=>true)
+E Chọn $2$ câu lí thuyết có $C_6^2 = 15$ cách, chọn $3$ câu bài tập có $C_8^3 = 56$ cách. Theo quy tắc nhân có $15 · 56 = 840$ đề. Phương án @2 lấy $15 + 56$; phương án @3 là $C_{14}^5$, không phân biệt hai loại câu hỏi.
+#VD t3 MH,GQ tt
+Q Đội tình nguyện của trường có $5$ bạn nam và $6$ bạn nữ. Cần chọn $4$ bạn tham gia dọn vệ sinh bãi biển, trong đó có ít nhất $3$ bạn nữ. Số cách chọn là
+* $115$
+- $100$
+- $330$
+- $160$
+V tc(11,4,s=>s.filter(x=>x>5).length>=3)
+E Trường hợp $3$ nữ, $1$ nam: $C_6^3 · 5 = 20 · 5 = 100$ cách. Trường hợp $4$ nữ: $C_6^4 = 15$ cách. Vậy có $100 + 15 = 115$ cách. Phương án @2 bỏ sót trường hợp cả bốn bạn đều là nữ; phương án @4 lấy $C_6^3 · 8$ nên đếm lặp các cách chọn $4$ bạn nữ.
+#VD t5 GQ
+Q Xét các số tự nhiên có bốn chữ số khác nhau lập từ các chữ số $0; 1; 2; 3; 4; 5; 6$. Xét tính đúng sai của các khẳng định sau:
+M Phải nhận dạng mô hình đếm và lập phép tính; kí hiệu trong ý chỉ để so sánh mô hình.
+- Số các số như vậy là $A_7^4$. || Trong $A_7^4 = 840$ cách sắp xếp có cả những cách để chữ số $0$ ở hàng nghìn, không tạo thành số có bốn chữ số.
++ Có $720$ số như vậy. || Hàng nghìn khác $0$ có $6$ cách, ba hàng còn lại có $A_6^3 = 120$ cách: $6 · 120 = 720$ số.
++ Có $220$ số chia hết cho $5$. || Hàng đơn vị là $0$: $A_6^3 = 120$ số. Hàng đơn vị là $5$: hàng nghìn có $5$ cách, hai hàng còn lại có $A_5^2 = 20$ cách, được $100$ số. Tổng cộng $220$ số.
+- Có $480$ số chẵn. || Hàng đơn vị là $0$: $120$ số. Hàng đơn vị là $2$, $4$, $6$: $3 · 5 · A_5^2 = 300$ số. Tổng cộng $420$ số.
+V (g=>[g(()=>true)===A(7,4),g(()=>true)===720,g((d,n)=>n%5===0)===220,g((d,n)=>n%2===0)===480])(f=>so(1000,9999,(d,n)=>kd(d)&&d.every(x=>x<=6)&&f(d,n)))
+#TH t6 MH tt
+Q Câu lạc bộ Tiếng Anh có $12$ thành viên, trong đó có bạn An. Xét tính đúng sai của các khẳng định sau:
++ Có $220$ cách chọn $3$ thành viên đi dự hội thảo. || Có $C_{12}^3 = \dfrac{12 · 11 · 10}{3 · 2 · 1} = 220$ cách.
+- Có $220$ cách chọn một chủ nhiệm, một phó chủ nhiệm và một thư kí (ba người khác nhau). || Ba nhiệm vụ khác nhau nên có $A_{12}^3 = 12 · 11 · 10 = 1320$ cách.
++ Có $660$ cách chọn một trưởng nhóm và $2$ uỷ viên (hai uỷ viên có vai trò như nhau). || Chọn trưởng nhóm có $12$ cách, chọn $2$ uỷ viên trong $11$ người còn lại có $C_{11}^2 = 55$ cách: $12 · 55 = 660$ cách.
++ Có $55$ cách chọn $3$ thành viên đi dự hội thảo trong đó có bạn An. || Chọn thêm $2$ bạn trong $11$ bạn còn lại: $C_{11}^2 = 55$ cách.
+V [tc(12,3,()=>true)===220,ch(12,3,()=>true)===220,12*tc(11,2,()=>true)===660,tc(12,3,s=>s.includes(1))===55]
+#TH t3 MH tt
+Q Trong một buổi họp mặt có $12$ người. Mỗi người bắt tay đúng một lần với mỗi người còn lại. Hỏi có tất cả bao nhiêu cái bắt tay?
+A 66
+V tc(12,2,()=>true)
+E Mỗi cái bắt tay ứng với một cách chọn $2$ người trong $12$ người, không kể thứ tự. Vậy có $C_{12}^2 = \dfrac{12 · 11}{2} = 66$ cái bắt tay.
+#VD t4 GQ
+Q Tìm số tự nhiên $n$ ($n ≥ 2$), biết $A_n^2 + C_n^2 = 63$.
+A 7
+V [...Array(50).keys()].find(n=>n>=2&&A(n,2)+C(n,2)===63)
+E $A_n^2 + C_n^2 = n(n - 1) + \dfrac{n(n - 1)}{2} = \dfrac{3n(n - 1)}{2} = 63$. Suy ra $n(n - 1) = 42 = 7 · 6$ nên $n = 7$.
+#VD t3 GQ
+Q Trên hai đường thẳng song song $d_1$ và $d_2$ lần lượt lấy $5$ điểm và $4$ điểm phân biệt như hình bên. Hỏi có bao nhiêu tam giác có ba đỉnh là ba trong $9$ điểm đó?
+F {p:{a:[-0.7,2],b:[5.8,2],c:[-0.7,0],d:[5.8,0],A:[0,2,'n'],B:[1.2,2,'n'],C:[2.4,2,'n'],D:[3.6,2,'n'],E:[4.8,2,'n'],M:[0.4,0,'s'],N:[1.9,0,'s'],P:[3.3,0,'s'],Q:[4.6,0,'s']},sg:['a b','c d'],tx:[[6.15,2,'d₁'],[6.15,0,'d₂']],u:45}
+A 70
+V tc(9,3,s=>{const k=s.filter(x=>x<=5).length;return k===1||k===2})
+E Ba đỉnh không thể cùng nằm trên một đường thẳng. Trường hợp $2$ đỉnh trên $d_1$, $1$ đỉnh trên $d_2$: $C_5^2 · 4 = 40$ tam giác. Trường hợp $1$ đỉnh trên $d_1$, $2$ đỉnh trên $d_2$: $5 · C_4^2 = 30$ tam giác. Tổng cộng $40 + 30 = 70$ tam giác.
+#VD t6 MH,GQ tt
+Q Bạn Hoa xếp $3$ cuốn sách Toán, $2$ cuốn sách Vật lí và $2$ cuốn sách Hoá học (các cuốn sách đôi một khác nhau) thành một hàng trên giá sách sao cho các cuốn cùng môn đứng cạnh nhau. Hỏi có bao nhiêu cách xếp?
+A 144
+V (m=>ch(7,7,s=>s.map(x=>m[x-1]).filter((x,i,a)=>!i||x!==a[i-1]).length===3))([0,0,0,1,1,2,2])
+E Xếp thứ tự ba nhóm sách có $3! = 6$ cách. Trong từng nhóm: sách Toán có $3! = 6$ cách, sách Vật lí có $2! = 2$ cách, sách Hoá học có $2! = 2$ cách. Vậy có $6 · 6 · 2 · 2 = 144$ cách.
+
+## gioi ACBDCBAD sắp xếp và lựa chọn có điều kiện, đếm hình, chia nhóm, phương trình chứa số chỉnh hợp và tổ hợp, bài toán thực tế tổng hợp.
+#VD t5 GQ
+Q Từ các chữ số $1; 2; 3; 4; 5; 6; 7$ có thể lập được bao nhiêu số tự nhiên có bốn chữ số khác nhau và có mặt chữ số $1$?
+* $480$
+- $120$
+- $840$
+- $360$
+V ch(7,4,s=>s.includes(1))
+E Chọn vị trí cho chữ số $1$ có $4$ cách. Ba vị trí còn lại chọn từ $6$ chữ số khác $1$, có $A_6^3 = 120$ cách. Vậy có $4 · 120 = 480$ số. Phương án @2 quên chọn vị trí cho chữ số $1$; phương án @4 là số các số không có chữ số $1$.
+#VD t1 GQ
+Q Có $5$ bạn, trong đó có Mai và Lan, xếp thành một hàng dọc sao cho Mai và Lan không đứng cạnh nhau. Số cách xếp là
+* $72$
+- $48$
+- $96$
+- $60$
+V ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))>1)
+E Có $5! = 120$ cách xếp tuỳ ý. Số cách xếp Mai và Lan đứng cạnh nhau là $2 · 4! = 48$. Vậy có $120 - 48 = 72$ cách. Phương án @2 là số cách xếp hai bạn đứng cạnh nhau; phương án @3 quên nhân $2$ khi đổi chỗ hai bạn.
+#VDC t3 TD,GQ
+Q Cho đa giác đều có $10$ đỉnh như hình bên. Có bao nhiêu tam giác có ba đỉnh là đỉnh của đa giác và có đúng một cạnh là cạnh của đa giác?
+F dagiac(10,'',{R:2.1})
+* $60$
+- $80$
+- $50$
+- $120$
+V tc(10,3,s=>[[0,1],[1,2],[0,2]].filter(([i,j])=>{const d=s[j]-s[i];return d===1||d===9}).length===1)
+E Chọn một cạnh của đa giác làm cạnh của tam giác: $10$ cách. Đỉnh còn lại không được là hai đầu mút của cạnh đó và không được kề với hai đầu mút ấy (nếu kề thì tam giác có hai cạnh là cạnh của đa giác), nên có $10 - 4 = 6$ cách. Vậy có $10 · 6 = 60$ tam giác. Phương án @2 lấy $10 · 8$ vì quên loại hai đỉnh kề; phương án @4 là số tất cả các tam giác.
+#VD t4 GQ
+Q Biết $A_n^3 = 20n$ với $n$ là số tự nhiên, $n ≥ 3$. Giá trị của $n$ là
+* $6$
+- $5$
+- $7$
+- $20$
+V [...Array(60).keys()].find(n=>n>=3&&A(n,3)===20*n)
+E $A_n^3 = n(n - 1)(n - 2) = 20n$. Vì $n > 0$ nên $(n - 1)(n - 2) = 20 = 5 · 4$. Suy ra $n - 1 = 5$, tức là $n = 6$. Phương án @2 nhầm $n - 1$ với $n$.
+#VD t6 MH,GQ tt
+Q Một lớp chia $9$ học sinh thành ba nhóm: nhóm quét sân có $4$ bạn, nhóm tưới cây có $3$ bạn, nhóm lau bảng có $2$ bạn. Số cách chia là
+* $1260$
+- $136$
+- $315$
+- $2520$
+V tc(9,4,()=>true)*tc(5,3,()=>true)*tc(2,2,()=>true)
+E Chọn $4$ bạn quét sân có $C_9^4 = 126$ cách, chọn $3$ trong $5$ bạn còn lại để tưới cây có $C_5^3 = 10$ cách, $2$ bạn cuối cùng lau bảng. Vậy có $126 · 10 = 1260$ cách. Phương án @2 lấy $126 + 10$ là dùng nhầm quy tắc cộng.
+#VD t3 MH,GQ tt
+Q Đội văn nghệ có $6$ bạn nam và $5$ bạn nữ. Cần chọn $5$ bạn để diễn một tiết mục sao cho có cả nam và nữ. Số cách chọn là
+* $455$
+- $461$
+- $456$
+- $462$
+V tc(11,5,s=>{const k=s.filter(x=>x<=6).length;return k>0&&k<5})
+E Chọn $5$ bạn bất kì có $C_{11}^5 = 462$ cách. Chọn $5$ bạn toàn nam có $C_6^5 = 6$ cách, toàn nữ có $C_5^5 = 1$ cách. Vậy có $462 - 6 - 1 = 455$ cách. Phương án @2 chỉ loại trường hợp toàn nữ; phương án @3 chỉ loại trường hợp toàn nam.
+#VDC t2 MH,GQ tt
+Q Một dãy có $8$ chiếc ghế như hình bên. Có $3$ bạn vào ngồi, mỗi bạn một ghế, sao cho không có hai bạn nào ngồi cạnh nhau. Số cách ngồi là
+F bang([['1','2','3','4','5','6','7','8']],{cw:Array(8).fill(0.8)})
+* $120$
+- $336$
+- $20$
+- $56$
+V ch(8,3,s=>Math.abs(s[0]-s[1])>1&&Math.abs(s[1]-s[2])>1&&Math.abs(s[0]-s[2])>1)
+E Khi ba bạn đã ngồi thì còn $5$ ghế trống. Xếp $5$ ghế trống thành hàng, chúng tạo ra $6$ khoảng (kể cả hai đầu); mỗi bạn cùng ghế của mình ở một khoảng khác nhau. Số cách xếp $3$ bạn vào $3$ trong $6$ khoảng là $A_6^3 = 6 · 5 · 4 = 120$. Phương án @2 là $A_8^3$, chưa xét điều kiện; phương án @3 là $C_6^3$, chưa kể thứ tự ba bạn.
+#TH t3 TD
+Q Cho $10$ đường thẳng phân biệt trong mặt phẳng, trong đó không có hai đường nào song song và không có ba đường nào đồng quy. Số giao điểm của các đường thẳng đó là
+* $45$
+- $90$
+- $10$
+- $100$
+V tc(10,2,()=>true)
+E Hai đường thẳng bất kì cắt nhau tại một điểm; vì không có ba đường nào đồng quy nên các giao điểm này đôi một khác nhau. Vậy có $C_{10}^2 = 45$ giao điểm. Phương án @2 là $A_{10}^2$, đếm mỗi giao điểm hai lần.
+#VD t5 GQ
+Q Xét các số tự nhiên có ba chữ số khác nhau lập từ các chữ số $1; 2; 3; \ldots; 9$. Xét tính đúng sai của các khẳng định sau:
++ Có $504$ số như vậy. || Có $A_9^3 = 9 · 8 · 7 = 504$ số.
++ Có $84$ số mà chữ số hàng trăm nhỏ hơn chữ số hàng chục, chữ số hàng chục nhỏ hơn chữ số hàng đơn vị. || Mỗi bộ $3$ chữ số khác nhau chỉ có một cách xếp theo thứ tự tăng dần nên có $C_9^3 = 84$ số.
+- Có $252$ số có tổng ba chữ số là số chẵn. || Ba chữ số đều chẵn: $C_4^3 = 4$ bộ. Một chữ số chẵn, hai chữ số lẻ: $4 · C_5^2 = 40$ bộ. Mỗi bộ xếp được $3! = 6$ số nên có $44 · 6 = 264$ số.
++ Có $420$ số có cả chữ số chẵn và chữ số lẻ. || Loại các số toàn chữ số lẻ ($A_5^3 = 60$ số) và toàn chữ số chẵn ($A_4^3 = 24$ số): $504 - 60 - 24 = 420$ số.
+V [ch(9,3,()=>true)===504,ch(9,3,s=>s[0]<s[1]&&s[1]<s[2])===84,ch(9,3,s=>(s[0]+s[1]+s[2])%2===0)===252,ch(9,3,s=>{const k=s.filter(x=>x%2).length;return k>0&&k<3})===420]
+#VD t6 MH,GQ tt
+Q Một đội bóng có $2$ thủ môn, $5$ hậu vệ, $5$ tiền vệ và $3$ tiền đạo. Mỗi đội hình ra sân gồm $1$ thủ môn, $2$ hậu vệ, $3$ tiền vệ và $1$ tiền đạo. Xét tính đúng sai của các khẳng định sau:
++ Có $10$ cách chọn các hậu vệ ra sân. || Có $C_5^2 = 10$ cách.
++ Có $600$ đội hình có thể ra sân. || Có $2 · C_5^2 · C_5^3 · 3 = 2 · 10 · 10 · 3 = 600$ đội hình.
+- Nếu hậu vệ Nam chắc chắn ra sân thì có $300$ đội hình. || Chỉ cần chọn thêm $1$ hậu vệ trong $4$ người còn lại: $2 · 4 · 10 · 3 = 240$ đội hình.
+- Nếu tiền vệ Dũng và tiền đạo Hùng không cùng ra sân thì có $360$ đội hình. || Số đội hình có cả Dũng và Hùng: $2 · 10 · C_4^2 · 1 = 120$. Vậy số đội hình mà hai người không cùng ra sân là $600 - 120 = 480$.
+V [C(5,2)===10,2*C(5,2)*C(5,3)*3===600,2*4*C(5,3)*3===300,2*C(5,2)*C(5,3)*3-2*C(5,2)*C(4,2)===360]
+#VD t3 GQ
+Q Một chú kiến bò trên lưới ô vuông từ điểm A đến điểm B như hình bên, chỉ đi theo các cạnh của lưới, mỗi bước đi sang phải hoặc đi lên một đơn vị. Hỏi chú kiến có bao nhiêu đường đi khác nhau?
+F {g:[0,0,4,3],p:{A:[0,0,'sw'],B:[4,3,'ne']},u:45}
+A 35
+V bo(Array(7).fill([0,1]),s=>s.filter(x=>x===1).length===3)
+E Lưới có chiều ngang $4$ đơn vị, chiều dọc $3$ đơn vị nên mỗi đường đi gồm $7$ bước, trong đó có $3$ bước đi lên và $4$ bước sang phải. Đường đi hoàn toàn xác định khi chọn được $3$ trong $7$ bước là bước đi lên. Vậy có $C_7^3 = 35$ đường đi.
+#VD t4 GQ
+Q Tìm số tự nhiên $n$ ($n ≥ 3$), biết $C_n^3 = 2C_n^2$.
+A 8
+V [...Array(60).keys()].find(n=>n>=3&&C(n,3)===2*C(n,2))
+E $\dfrac{n(n - 1)(n - 2)}{6} = 2 · \dfrac{n(n - 1)}{2}$. Vì $n(n - 1) > 0$ nên $\dfrac{n - 2}{6} = 1$, suy ra $n = 8$.
+#VD t5 GQ
+Q Từ các chữ số $1; 2; 3$ có thể lập được bao nhiêu số tự nhiên có năm chữ số, trong đó chữ số $1$ có mặt đúng ba lần, các chữ số $2$ và $3$ mỗi chữ số có mặt đúng một lần?
+A 20
+V bo(Array(5).fill([1,2,3]),s=>s.filter(x=>x===1).length===3&&s.filter(x=>x===2).length===1)
+E Chọn $3$ trong $5$ vị trí để đặt chữ số $1$: $C_5^3 = 10$ cách. Hai vị trí còn lại xếp chữ số $2$ và $3$: $2! = 2$ cách. Vậy có $10 · 2 = 20$ số.
+#VD t6 MH,GQ tt
+Q Có $4$ bạn nam và $3$ bạn nữ xếp thành một hàng ngang để chụp ảnh kỉ yếu sao cho không có hai bạn nữ nào đứng cạnh nhau. Hỏi có bao nhiêu cách xếp?
+A 1440
+V ch(7,7,s=>s.every((x,i)=>!i||x<=4||s[i-1]<=4))
+E Xếp $4$ bạn nam thành hàng có $4! = 24$ cách. Bốn bạn nam tạo ra $5$ khoảng (kể cả hai đầu hàng), xếp $3$ bạn nữ vào $3$ khoảng khác nhau có $A_5^3 = 60$ cách. Vậy có $24 · 60 = 1440$ cách.

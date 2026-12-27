@@ -1,0 +1,337 @@
+@chapter Chương VII. Tần số và tần số tương đối
+@topic Bài 22. Bảng tần số và biểu đồ tần số
+@file bai-22-bang-tan-so-va-bieu-do
+@slug bai22-bang-tan-so-va-bieu-do-tan-so
+@hinh bai-22
+@t1 Nhận biết mẫu dữ liệu, cỡ mẫu, tần số | Tần số là số lần xuất hiện của một giá trị trong mẫu dữ liệu
+@t2 Lập và hoàn thiện bảng tần số | Đếm tần số từ dãy dữ liệu; tổng các tần số bằng cỡ mẫu
+@t3 Đọc và phân tích bảng tần số | Ý nghĩa của tần số trong thực tiễn
+@t4 Biểu đồ tần số dạng cột | Đọc, nhận biết biểu đồ tần số dạng cột
+@t5 Biểu đồ tần số dạng đoạn thẳng | Đọc biểu đồ tần số dạng đoạn thẳng
+@t6 Bài toán vận dụng tần số | Kết hợp tần số với tính toán, lập phương trình
+
+## tb CADBADCB khái niệm tần số, cỡ mẫu, đọc và hoàn thiện bảng tần số, đọc biểu đồ tần số dạng cột và dạng đoạn thẳng.
+#NB t1 TD
+Q Tần số của một giá trị trong mẫu dữ liệu là
+* số lần xuất hiện của giá trị đó trong mẫu dữ liệu
+- số các giá trị khác nhau của mẫu dữ liệu
+- tổng của tất cả các giá trị trong mẫu dữ liệu
+- giá trị lớn nhất của mẫu dữ liệu
+E Theo định nghĩa, tần số của một giá trị là số lần xuất hiện giá trị đó trong mẫu dữ liệu.
+#NB t3 GT tt
+Q Bảng tần số sau cho biết cỡ áo đồng phục của học sinh lớp 9A. Tần số của cỡ L là
+F {tab:[['Cỡ áo','S','M','L','XL'],['Tần số','6','14','9','3']]}
+* $9$
+- $14$
+- $3$
+- $32$
+V [6,14,9,3][2]
+E Ở cột ghi cỡ L, tần số tương ứng là $9$, tức là có $9$ học sinh mặc áo cỡ L.
+#NB t4 GT tt
+Q Biểu đồ tần số ở hình bên cho biết môn thể thao yêu thích của học sinh lớp 9B (mỗi bạn chọn một môn). Số học sinh chọn môn cầu lông là
+F {cot:{x:['Bóng đá','Cầu lông','Bơi','Cờ vua'],y:[12,9,6,3],st:3,so:false,yn:'Số học sinh',xn:'Môn thể thao',td:'Môn thể thao yêu thích'}}
+* $9$
+- $12$
+- $6$
+- $3$
+V [12,9,6,3][1]
+E Cột ứng với môn cầu lông có chiều cao ứng với số $9$ trên trục đứng. Vậy có $9$ học sinh chọn môn cầu lông.
+#TH t1 TD
+Q Cho dãy dữ liệu: 5; 7; 6; 7; 8; 7; 5; 9; 8; 7; 6; 8. Tần số của giá trị $7$ là
+* $4$
+- $3$
+- $7$
+- $12$
+V [5,7,6,7,8,7,5,9,8,7,6,8].filter(x=>x===7).length
+E Giá trị $7$ xuất hiện $4$ lần trong dãy dữ liệu nên tần số của nó là $4$. Phương án @4 là cỡ mẫu.
+#TH t1 TD,GT tt
+Q Bảng tần số sau cho biết số quyển sách mỗi bạn trong một câu lạc bộ đã đọc trong tháng. Cỡ mẫu là
+F {tab:[['Số quyển sách','0','1','2','3','4'],['Tần số','3','8','11','6','2']]}
+* $30$
+- $5$
+- $10$
+- $11$
+V tong([3,8,11,6,2])
+E Cỡ mẫu bằng tổng các tần số: $3 + 8 + 11 + 6 + 2 = 30$. Phương án @2 là số các giá trị khác nhau; phương án @3 là tổng các giá trị $0; 1; 2; 3; 4$.
+#TH t5 GT,TD tt
+Q Biểu đồ tần số dạng đoạn thẳng ở hình bên cho biết số bàn thắng của một đội bóng trong các trận đấu của một mùa giải. Số trận đội bóng ghi được ít nhất $3$ bàn thắng là
+F {dt:{x:['0','1','2','3','4'],y:[2,5,7,4,2],st:2,yn:'Số trận',xn:'Số bàn thắng'}}
+* $6$
+- $4$
+- $13$
+- $2$
+V 4+2
+E Có $4$ trận ghi được $3$ bàn và $2$ trận ghi được $4$ bàn. Số trận ghi được ít nhất $3$ bàn là $4 + 2 = 6$. Phương án @2 chỉ tính các trận ghi đúng $3$ bàn.
+#TH t4 TD
+Q Biểu đồ nào sau đây là biểu đồ tần số?
+N Câu hỏi nhận biết khái niệm qua mô tả, không cần hình.
+* Biểu đồ cột cho biết số học sinh của lớp 9C sinh trong mỗi tháng
+- Biểu đồ cột cho biết nhiệt độ trung bình tháng Sáu ở ba thành phố
+- Biểu đồ cột cho biết chiều cao của năm bạn trong một tổ
+- Biểu đồ cột cho biết giá bán một kilôgam của bốn loại quả
+E Biểu đồ tần số biểu diễn số lần xuất hiện của mỗi giá trị trong mẫu dữ liệu. Ở phương án @1, các giá trị là tháng sinh, chiều cao mỗi cột là số học sinh sinh trong tháng đó (tần số). Ba biểu đồ còn lại biểu diễn nhiệt độ, chiều cao, giá tiền chứ không phải số lần xuất hiện.
+#TH t2 TD tt
+Q Khảo sát phương tiện đến trường của $40$ học sinh (mỗi bạn dùng một loại), người ta thu được bảng tần số sau. Số thích hợp thay cho dấu "?" là
+F {tab:[['Phương tiện','Xe đạp','Đi bộ','Xe buýt','Ô tô'],['Tần số','16','9','?','4']]}
+* $11$
+- $10$
+- $29$
+- $13$
+V 40-16-9-4
+E Tổng các tần số bằng cỡ mẫu $40$ nên số cần tìm là $40 - (16 + 9 + 4) = 40 - 29 = 11$. Phương án @3 là tổng các tần số đã biết.
+#TH t2 TD,GQ tt
+Q Cỡ giày của $20$ đôi giày bán được trong ngày ở một cửa hàng được ghi lại như sau: 38; 39; 37; 38; 40; 38; 39; 37; 38; 39; 36; 38; 39; 40; 38; 37; 39; 38; 36; 39. Xét tính đúng sai của các khẳng định sau:
++ Mẫu dữ liệu có $5$ giá trị khác nhau. || Các giá trị khác nhau là $36; 37; 38; 39; 40$.
+- Tần số của cỡ $39$ là $7$. || Cỡ $39$ xuất hiện $6$ lần.
++ Cỡ $38$ được bán nhiều nhất. || Tần số của các cỡ $36; 37; 38; 39; 40$ lần lượt là $2; 3; 7; 6; 2$ nên cỡ $38$ có tần số lớn nhất.
+- Có $7$ đôi giày bán được có cỡ lớn hơn $38$. || Số đôi cỡ $39$ và cỡ $40$ là $6 + 2 = 8$.
+V (()=>{const d=[38,39,37,38,40,38,39,37,38,39,36,38,39,40,38,37,39,38,36,39],t=v=>d.filter(x=>x===v).length;return [d.length===20&&[36,37,38,39,40].every(v=>t(v)>0),t(39)===7,[36,37,39,40].every(v=>t(v)<t(38)),t(39)+t(40)===7]})()
+#TH t4 GT,TD tt
+Q Biểu đồ tần số ở hình bên biểu diễn điểm kiểm tra môn Toán của học sinh lớp 9D. Xét tính đúng sai của các khẳng định sau:
+F {cot:{x:['5','6','7','8','9','10'],y:[2,5,8,10,6,1],st:2,yn:'Số học sinh',xn:'Điểm',td:'Điểm kiểm tra môn Toán'}}
++ Có $32$ học sinh làm bài kiểm tra. || $2 + 5 + 8 + 10 + 6 + 1 = 32$.
++ Điểm $8$ có tần số lớn nhất. || Cột ứng với điểm $8$ cao nhất, tần số là $10$.
+- Có $6$ học sinh đạt từ $9$ điểm trở lên. || Số học sinh đạt $9$ điểm hoặc $10$ điểm là $6 + 1 = 7$.
++ Số học sinh đạt từ $7$ điểm trở lên nhiều hơn $3$ lần số học sinh dưới $7$ điểm. || Có $8 + 10 + 6 + 1 = 25$ bạn đạt từ $7$ điểm trở lên, $2 + 5 = 7$ bạn dưới $7$ điểm. Vì $25 > 3 · 7 = 21$ nên khẳng định đúng.
+V [tong([2,5,8,10,6,1])===32,Math.max(2,5,8,10,6,1)===10,6+1===6,8+10+6+1>3*7]
+#TH t1 TD
+Q Mười lăm chữ số đầu tiên của số $\pi$ là: 3; 1; 4; 1; 5; 9; 2; 6; 5; 3; 5; 8; 9; 7; 9. Tính tần số của chữ số $5$ trong dãy trên.
+A 3
+V [3,1,4,1,5,9,2,6,5,3,5,8,9,7,9].filter(x=>x===5).length
+E Chữ số $5$ xuất hiện ở các vị trí thứ $5$, thứ $9$ và thứ $11$. Vậy tần số của chữ số $5$ là $3$.
+#VD t6 GQ,MH tt
+Q Bảng tần số sau cho biết số lần đến thư viện trong tuần của các bạn lớp 9E. Tính tổng số lượt đến thư viện của cả lớp trong tuần đó.
+F {tab:[['Số lần đến thư viện','0','1','2','3'],['Số học sinh','6','12','9','5']]}
+A 45
+V 0*6+1*12+2*9+3*5
+E Có $12$ bạn đến $1$ lần, $9$ bạn đến $2$ lần, $5$ bạn đến $3$ lần. Tổng số lượt là $0 · 6 + 1 · 12 + 2 · 9 + 3 · 5 = 12 + 18 + 15 = 45$.
+#TH t5 GT tt
+Q Biểu đồ tần số ở hình bên cho biết số ô tô mỗi loại đi qua một trạm thu phí trong $30$ phút. Tính hiệu giữa tần số lớn nhất và tần số nhỏ nhất.
+F {dt:{x:['Xe 4 chỗ','Xe 7 chỗ','Xe 16 chỗ','Xe tải'],y:[12,15,6,9],st:3,so:false,yn:'Số xe',xn:'Loại xe'}}
+A 9
+V Math.max(12,15,6,9)-Math.min(12,15,6,9)
+E Từ biểu đồ, tần số của xe $4$ chỗ, xe $7$ chỗ, xe $16$ chỗ, xe tải lần lượt là $12; 15; 6; 9$. Hiệu cần tìm là $15 - 6 = 9$.
+#VD t6 GQ,TD
+Q Bảng tần số sau thống kê điểm kiểm tra của $36$ học sinh, có hai tần số bị mờ. Biết tần số của điểm $8$ gấp đôi tần số của điểm $9$. Tính tần số của điểm $8$.
+F {tab:[['Điểm','7','8','9','10'],['Tần số','8','?','?','4']]}
+A 16
+V (36-8-4)/3*2
+E Gọi tần số của điểm $9$ là $x$ thì tần số của điểm $8$ là $2x$. Ta có $8 + 2x + x + 4 = 36$ nên $3x = 24$, $x = 8$. Tần số của điểm $8$ là $2 · 8 = 16$.
+
+## kha BDACCABD cỡ mẫu, lập bảng tần số từ dãy dữ liệu, tìm tần số chưa biết, số trung bình từ bảng tần số, phân tích biểu đồ.
+#TH t1 TD tt
+Q Để tìm hiểu số giờ ngủ mỗi đêm của $480$ học sinh khối 9, bạn Lan hỏi $45$ bạn được chọn ngẫu nhiên trong khối và ghi lại câu trả lời của từng bạn. Cỡ mẫu của mẫu dữ liệu Lan thu được là
+* $45$
+- $480$
+- $435$
+- $525$
+V 45
+E Mẫu dữ liệu gồm các câu trả lời Lan thu được từ $45$ bạn nên cỡ mẫu là $45$. Phương án @2 là số học sinh cả khối, không phải số giá trị của mẫu dữ liệu.
+#TH t2 TD tt
+Q Kết quả xếp loại rèn luyện của $12$ bạn trong tổ được ghi lại như sau: Tốt, Khá, Tốt, Đạt, Khá, Tốt, Tốt, Khá, Đạt, Tốt, Khá, Đạt. Tần số của các giá trị Tốt, Khá, Đạt lần lượt là
+* $5; 4; 3$
+- $4; 5; 3$
+- $5; 3; 4$
+- $6; 4; 2$
+V (()=>{const s='TKTDKTTKDTKD',c=k=>[...s].filter(x=>x===k).length,r=[c('T'),c('K'),c('D')];return [[5,4,3],[4,5,3],[5,3,4],[6,4,2]].map(p=>eq(p,r))})()
+E Trong dãy có $5$ lần Tốt, $4$ lần Khá và $3$ lần Đạt; tổng là $5 + 4 + 3 = 12$, đúng bằng cỡ mẫu.
+#TH t4 GT,TD tt
+Q Biểu đồ tần số ở hình bên biểu diễn số học sinh khối 9 đăng kí bốn câu lạc bộ, trong đó cột của câu lạc bộ Võ thuật chưa vẽ. Biết có tất cả $45$ học sinh đăng kí, mỗi bạn đăng kí một câu lạc bộ. Số học sinh đăng kí câu lạc bộ Võ thuật là
+F {cot:{x:['Tiếng Anh','Nghệ thuật','Võ thuật','Cờ vua'],y:[14,10,null,8],st:2,yn:'Số học sinh',xn:'Câu lạc bộ'}}
+* $13$
+- $12$
+- $32$
+- $11$
+V 45-14-10-8
+E Tổng các tần số bằng $45$ nên số học sinh đăng kí câu lạc bộ Võ thuật là $45 - (14 + 10 + 8) = 13$.
+#VD t6 GQ tt
+Q Bảng tần số sau cho biết số bàn thắng trong mỗi trận của một đội bóng. Trung bình mỗi trận đội bóng ghi được bao nhiêu bàn thắng?
+F {tab:[['Số bàn thắng','0','1','2','3'],['Số trận','3','6','7','4']]}
+* $1,6$
+- $1,5$
+- $8$
+- $2$
+V (6+14+12)/20
+E Số trận là $3 + 6 + 7 + 4 = 20$. Tổng số bàn thắng là $0 · 3 + 1 · 6 + 2 · 7 + 3 · 4 = 32$. Trung bình mỗi trận đội ghi được $32 : 20 = 1,6$ bàn. Phương án @2 lấy trung bình cộng của $0; 1; 2; 3$ mà không xét tần số.
+#TH t5 GT
+Q Biểu đồ tần số dạng đoạn thẳng ở hình bên biểu diễn một mẫu dữ liệu gồm các giá trị $1; 2; 3; 4$. Tần số của các giá trị $1; 2; 3; 4$ lần lượt là
+F {dt:{x:['1','2','3','4'],y:[4,10,6,8],st:2,so:false,yn:'Tần số',xn:'Giá trị',w:90}}
+* $4; 10; 6; 8$
+- $4; 6; 10; 8$
+- $8; 6; 10; 4$
+- $4; 10; 8; 6$
+V [[4,10,6,8],[4,6,10,8],[8,6,10,4],[4,10,8,6]].map(p=>eq(p,[4,10,6,8]))
+E Chiếu từng điểm trên biểu đồ sang trục đứng: điểm ứng với giá trị $1$ ở mức $4$, giá trị $2$ ở mức $10$, giá trị $3$ ở mức $6$, giá trị $4$ ở mức $8$.
+#VD t3 GT,GQ tt
+Q Biểu đồ tranh sau biểu diễn số học sinh chọn các môn thể thao, mỗi dấu ● biểu diễn $3$ học sinh. Cỡ mẫu của mẫu dữ liệu được biểu diễn là
+F {tab:[['Bơi','● ● ● ● ●'],['Bóng rổ','● ● ● ●'],['Cầu lông','● ●'],['Đá cầu','● ● ●']]}
+* $42$
+- $14$
+- $45$
+- $39$
+V 3*(5+4+2+3)
+E Biểu đồ có $5 + 4 + 2 + 3 = 14$ dấu ●, mỗi dấu biểu diễn $3$ học sinh nên cỡ mẫu là $14 · 3 = 42$. Phương án @2 chỉ đếm số dấu.
+#VD t6 TD,GQ
+Q Một mẫu dữ liệu có cỡ mẫu bằng $60$ và chỉ có ba giá trị khác nhau với các tần số tỉ lệ với $2; 3; 5$. Tần số lớn nhất là
+* $30$
+- $20$
+- $12$
+- $18$
+V 60*5/10
+E Tổng các tần số là $60$ nên tần số lớn nhất bằng $60 · \dfrac{5}{2 + 3 + 5} = 30$. Phương án @3 và @4 là hai tần số còn lại.
+#VD t1 TD
+Q Cho dãy dữ liệu: 2; 3; 5; 3; 2; 5; 3; $x$; 5; 2. Biết $5$ là giá trị duy nhất có tần số lớn nhất. Giá trị của $x$ là
+* $5$
+- $3$
+- $2$
+- $4$
+V [5,3,2,4].filter(x=>{const d=[2,3,5,3,2,5,3,x,5,2],t=v=>d.filter(y=>y===v).length;return [2,3,4].every(v=>t(v)<t(5))})[0]
+E Không kể $x$, các giá trị $2$, $3$, $5$ đều có tần số bằng $3$. Để $5$ là giá trị duy nhất có tần số lớn nhất thì $x = 5$, khi đó tần số của $5$ là $4$.
+#TH t4 GT,TD tt
+Q Biểu đồ tần số ở hình bên cho biết số ngày bạn Mai sử dụng mỗi loại phương tiện để đến trường trong một tháng (mỗi ngày dùng một loại). Xét tính đúng sai của các khẳng định sau:
+F {cot:{x:['Xe buýt','Xe máy','Xe đạp','Đi bộ'],y:[9,4,8,3],st:2,yn:'Số ngày',xn:'Phương tiện',td:'Phương tiện đến trường của Mai'}}
++ Trong tháng đó, Mai đến trường $24$ ngày. || $9 + 4 + 8 + 3 = 24$ (ngày).
+- Số ngày đi xe đạp gấp đôi số ngày đi bộ. || Số ngày đi xe đạp là $8$, số ngày đi bộ là $3$; $8 \ne 2 · 3$.
+- Số ngày đi xe buýt chiếm hơn một nửa số ngày đến trường. || Một nửa số ngày đến trường là $12$ ngày, mà số ngày đi xe buýt là $9 < 12$.
++ Nếu có $3$ ngày Mai đổi từ đi xe máy sang đi xe đạp thì xe đạp là phương tiện có tần số lớn nhất. || Khi đó số ngày đi xe đạp là $8 + 3 = 11$, lớn hơn số ngày của các phương tiện khác ($9; 1; 3$).
+V [9+4+8+3===24,8===2*3,9>12,8+3>9]
+#VD t5 GT,GQ tt
+Q Biểu đồ tần số dạng đoạn thẳng ở hình bên biểu diễn kết quả các lần bắn của một vận động viên. Xét tính đúng sai của các khẳng định sau:
+F {dt:{x:['7','8','9','10'],y:[3,6,9,7],st:2,yn:'Số lần bắn',xn:'Điểm',w:90}}
++ Vận động viên đã bắn $25$ lần. || $3 + 6 + 9 + 7 = 25$ (lần).
+- Có $15$ lần bắn đạt từ $9$ điểm trở lên. || Số lần đạt $9$ điểm hoặc $10$ điểm là $9 + 7 = 16$.
++ Tổng số điểm của các lần bắn là $220$. || $7 · 3 + 8 · 6 + 9 · 9 + 10 · 7 = 21 + 48 + 81 + 70 = 220$.
++ Điểm trung bình của mỗi lần bắn lớn hơn $8,5$. || Điểm trung bình là $220 : 25 = 8,8 > 8,5$.
+V [3+6+9+7===25,9+7===15,21+48+81+70===220,(21+48+81+70)/25>8.5]
+#TH t3 GT tt
+Q Bảng tần số sau cho biết số quyển vở mỗi bạn lớp 9A quyên góp. Có bao nhiêu bạn quyên góp ít nhất $3$ quyển vở?
+F {tab:[['Số quyển vở','1','2','3','4','5'],['Số học sinh','7','12','9','6','2']]}
+A 17
+V 9+6+2
+E Các bạn quyên góp ít nhất $3$ quyển là các bạn góp $3$, $4$ hoặc $5$ quyển: $9 + 6 + 2 = 17$ (bạn).
+#VD t6 MH,GQ tt
+Q Biểu đồ tần số ở hình bên cho biết số cốc nước cam mỗi cỡ một quán bán được trong buổi sáng. Giá một cốc cỡ nhỏ, cỡ vừa, cỡ lớn lần lượt là $20$ nghìn đồng, $25$ nghìn đồng, $30$ nghìn đồng. Quán thu được bao nhiêu nghìn đồng?
+F {cot:{x:['Nhỏ','Vừa','Lớn'],y:[12,20,8],st:4,yn:'Số cốc',xn:'Cỡ cốc',w:96}}
+A 980
+V 20*12+25*20+30*8
+E Số tiền thu được là $20 · 12 + 25 · 20 + 30 · 8 = 240 + 500 + 240 = 980$ (nghìn đồng).
+#VD t2 GQ,TD
+Q Bảng tần số sau thống kê điểm thi của $50$ học sinh. Tìm $x$.
+F {tab:[['Điểm','6','7','8','9','10'],['Tần số','5','x','x + 4','14','3']]}
+A 12
+V (50-5-4-14-3)/2
+E Tổng các tần số bằng cỡ mẫu: $5 + x + (x + 4) + 14 + 3 = 50$, tức là $2x + 26 = 50$. Suy ra $x = 12$.
+#VD t1 TD
+Q Dãy dữ liệu 4; 5; 6; 5; 4; 6; 6; $a$; $b$ chỉ có ba giá trị khác nhau là $4$, $5$, $6$ và ba giá trị này có tần số bằng nhau. Tính $a + b$.
+A 9
+V dem([4,5,6],[4,5,6],(a,b)=>a<=b&&[4,5,6].every(v=>[4,5,6,5,4,6,6,a,b].filter(x=>x===v).length===3))===1?4+5:0
+E Dãy có $9$ số liệu nên mỗi giá trị có tần số $9 : 3 = 3$. Không kể $a$ và $b$, tần số của $4; 5; 6$ lần lượt là $2; 2; 3$. Do đó trong hai số $a$, $b$ có một số bằng $4$ và một số bằng $5$. Vậy $a + b = 4 + 5 = 9$.
+
+## gioi ADCBBACD phân tích, suy luận với tần số, tìm giá trị chưa biết theo điều kiện, số trung bình, bài toán bình chọn và kiểm tra chất lượng.
+#TH t1 TD
+Q Khẳng định nào sau đây sai?
+N Câu hỏi lí thuyết về bảng và biểu đồ tần số.
+* Trong một bảng tần số, các giá trị của mẫu dữ liệu luôn là số
+- Tổng các tần số trong bảng tần số bằng cỡ mẫu
+- Trong biểu đồ tần số dạng cột, trục đứng biểu diễn tần số
+- Biểu đồ tần số dạng đoạn thẳng có được bằng cách nối các điểm liên tiếp với nhau
+E Các giá trị trong bảng tần số có thể không phải là số, ví dụ: tên loại phương tiện, mức đánh giá Tốt, Khá, Đạt. Vậy khẳng định ở phương án @1 sai. Các khẳng định còn lại đúng.
+#VD t2 GQ,TD tt
+Q Kết quả gieo một con xúc xắc nhiều lần được cho trong bảng tần số sau. Biết số lần xuất hiện mặt có số chấm chẵn bằng số lần xuất hiện mặt có số chấm lẻ, và mặt $3$ chấm xuất hiện nhiều hơn mặt $5$ chấm $3$ lần. Giá trị của $x$ là
+F {tab:[['Số chấm','1','2','3','4','5','6'],['Tần số','4','6','x','5','y','4']]}
+* $7$
+- $4$
+- $11$
+- $8$
+V (6+5+4-4+3)/2
+E Số lần xuất hiện mặt chẵn là $6 + 5 + 4 = 15$ nên $4 + x + y = 15$, tức là $x + y = 11$. Lại có $x - y = 3$. Suy ra $x = 7$, $y = 4$. Phương án @2 là giá trị của $y$.
+#VD t6 GQ
+Q Bảng tần số sau thống kê điểm của một nhóm học sinh. Biết điểm trung bình của nhóm là $8,4$. Giá trị của $x$ là
+F {tab:[['Điểm','7','8','9','10'],['Tần số','3','x','5','2']]}
+* $5$
+- $4$
+- $6$
+- $10$
+V [5,4,6,10].filter(x=>ok((21+8*x+45+20)/(10+x),8.4))[0]
+E Tổng số điểm là $7 · 3 + 8x + 9 · 5 + 10 · 2 = 86 + 8x$, số học sinh là $10 + x$. Ta có $86 + 8x = 8,4(10 + x)$ hay $0,4x = 2$. Suy ra $x = 5$.
+#TH t5 GT,TD
+Q Biểu đồ tần số ở hình bên biểu diễn một mẫu dữ liệu gồm các giá trị $1; 2; 3; 4; 5$. Giá trị nào có tần số gấp $3$ lần tần số của giá trị $5$?
+F {dt:{x:['1','2','3','4','5'],y:[8,14,10,12,4],st:2,so:false,yn:'Tần số',xn:'Giá trị'}}
+* $4$
+- $1$
+- $2$
+- $3$
+V [8,14,10,12,4].indexOf(3*4)+1
+E Tần số của giá trị $5$ là $4$ nên cần tìm giá trị có tần số $3 · 4 = 12$. Trên biểu đồ, giá trị $4$ có tần số $12$.
+#TH t3 GT,GQ tt
+Q Bảng sau cho biết số học sinh đạt điểm $8$, $9$, $10$ trong bài kiểm tra Toán của hai lớp. Số học sinh của cả hai lớp đạt từ $9$ điểm trở lên là
+F {tab:[['Điểm','8','9','10'],['Lớp 9A','10','8','6'],['Lớp 9B','12','7','9']]}
+* $30$
+- $14$
+- $16$
+- $52$
+V 8+6+7+9
+E Lớp 9A có $8 + 6 = 14$ bạn, lớp 9B có $7 + 9 = 16$ bạn đạt từ $9$ điểm trở lên. Cả hai lớp có $14 + 16 = 30$ bạn. Phương án @4 tính cả các bạn đạt điểm $8$.
+#VD t1 TD
+Q Bạn Nam viết liên tiếp các số tự nhiên từ $1$ đến $50$. Trong dãy các chữ số thu được, tần số của chữ số $3$ là
+* $15$
+- $14$
+- $5$
+- $10$
+V [...day(1,50).join('')].filter(c=>c==='3').length
+E Ở hàng đơn vị, chữ số $3$ có trong các số $3; 13; 23; 33; 43$: $5$ lần. Ở hàng chục, chữ số $3$ có trong các số từ $30$ đến $39$: $10$ lần. Tần số của chữ số $3$ là $5 + 10 = 15$. Phương án @2 đếm số $33$ chỉ một lần.
+#VD t6 TD
+Q Một mẫu dữ liệu có cỡ mẫu bằng $10$ và có đúng $4$ giá trị khác nhau. Biết tần số của $4$ giá trị đó đôi một khác nhau. Tần số lớn nhất bằng
+* $4$
+- $5$
+- $7$
+- $6$
+V (()=>{const r=[];for(let a=1;a<9;a++)for(let b=a+1;b<9;b++)for(let c=b+1;c<9;c++){const d=10-a-b-c;if(d>c)r.push(d)}return r.length===1?r[0]:-1})()
+E Bốn tần số là bốn số nguyên dương khác nhau có tổng bằng $10$. Vì $1 + 2 + 3 + 4 = 10$ là tổng nhỏ nhất của bốn số nguyên dương khác nhau nên các tần số phải là $1; 2; 3; 4$. Tần số lớn nhất bằng $4$.
+#VD t2 TD,GQ tt
+Q Bảng tần số sau cho biết số giờ tự học mỗi ngày của các bạn trong lớp. Biết $3$ giờ là giá trị duy nhất có tần số lớn nhất và lớp có nhiều hơn $32$ học sinh. Số giá trị có thể của $x$ là
+F {tab:[['Số giờ tự học','1','2','3','4'],['Số học sinh','8','x','11','5']]}
+* $2$
+- $3$
+- $1$
+- $4$
+V cnt(x=>x>=0&&x<11&&8+x+11+5>32)
+E Vì tần số của giá trị $3$ lớn nhất và duy nhất nên $x < 11$. Số học sinh của lớp là $24 + x > 32$ nên $x > 8$. Vậy $x = 9$ hoặc $x = 10$: có $2$ giá trị. Phương án @2 tính cả $x = 11$.
+#VD t6 MH,GQ tt
+Q Lớp 9A có $40$ học sinh, mỗi bạn bình chọn đúng một địa điểm dã ngoại. Kết quả được cho trong bảng tần số sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Địa điểm','Huế','Đà Nẵng','Sa Pa','Hạ Long'],['Số bạn chọn','x','2x','10','x + 2']]}
++ Giá trị của $x$ là $7$. || $x + 2x + 10 + (x + 2) = 40$ hay $4x + 12 = 40$, suy ra $x = 7$.
++ Đà Nẵng được nhiều bạn chọn nhất. || Số bạn chọn Huế, Đà Nẵng, Sa Pa, Hạ Long lần lượt là $7; 14; 10; 9$.
+- Số bạn chọn Sa Pa ít hơn tổng số bạn chọn Huế và Hạ Long là $7$ bạn. || Tổng số bạn chọn Huế và Hạ Long là $7 + 9 = 16$; $16 - 10 = 6$ (bạn).
+- Nếu $3$ bạn chọn Đà Nẵng đổi sang chọn Sa Pa thì Đà Nẵng vẫn được chọn nhiều nhất. || Khi đó Đà Nẵng có $14 - 3 = 11$ bạn chọn, Sa Pa có $10 + 3 = 13$ bạn chọn.
+V (()=>{const x=(40-12)/4;return [x===7,2*x>Math.max(x,10,x+2),x+x+2-10===7,2*x-3>13]})()
+#VD t4 GT,GQ tt
+Q Kiểm tra $50$ hộp trứng, người ta ghi lại số quả trứng bị vỡ trong mỗi hộp và vẽ được biểu đồ tần số ở hình bên. Xét tính đúng sai của các khẳng định sau:
+F {cot:{x:['0','1','2','3','4'],y:[24,13,8,4,1],st:5,yn:'Số hộp',xn:'Số trứng vỡ trong hộp'}}
+- Có $24$ hộp có trứng bị vỡ. || $24$ là số hộp không có trứng vỡ. Số hộp có trứng vỡ là $13 + 8 + 4 + 1 = 26$.
++ Tổng số trứng bị vỡ là $45$ quả. || $1 · 13 + 2 · 8 + 3 · 4 + 4 · 1 = 13 + 16 + 12 + 4 = 45$ (quả).
+- Trung bình mỗi hộp có nhiều hơn $1$ quả trứng bị vỡ. || Trung bình mỗi hộp có $45 : 50 = 0,9$ quả bị vỡ.
++ Nếu chỉ trả lại các hộp có từ $3$ quả vỡ trở lên thì còn $45$ hộp được giữ lại. || Số hộp trả lại là $4 + 1 = 5$, số hộp giữ lại là $50 - 5 = 45$.
+V [13+8+4+1===24,13+16+12+4===45,45/50>1,24+13+8===45]
+#VD t4 GT,GQ
+Q Một mẫu dữ liệu có cỡ mẫu bằng $36$ và bốn giá trị A, B, C, D. Biểu đồ tần số ở hình bên mới vẽ được hai cột. Biết tần số của C gấp $3$ lần tần số của D. Tính tần số của C.
+F {cot:{x:['A','B','C','D'],y:[9,11,null,null],st:3,yn:'Tần số',xn:'Giá trị'}}
+A 12
+V (36-9-11)/4*3
+E Tổng tần số của C và D là $36 - (9 + 11) = 16$. Gọi tần số của D là $x$ thì $3x + x = 16$, $x = 4$. Tần số của C là $3 · 4 = 12$.
+#VD t6 MH,GQ tt
+Q Trong một buổi chiếu phim, rạp bán được $120$ vé gồm hai loại: vé trẻ em giá $30$ nghìn đồng và vé người lớn giá $50$ nghìn đồng, thu được $5$ triệu đồng. Khi lập bảng tần số cho loại vé bán được, tần số của vé người lớn là bao nhiêu?
+A 70
+V (5000-30*120)/20
+E Gọi số vé trẻ em và số vé người lớn lần lượt là $x$ và $y$. Ta có $x + y = 120$ và $30x + 50y = 5000$. Từ phương trình thứ nhất, $x = 120 - y$; thay vào phương trình thứ hai: $3600 + 20y = 5000$, suy ra $y = 70$. Tần số của vé người lớn là $70$.
+#VDC t1 TD,GQ
+Q Một dãy dữ liệu gồm số $1$ xuất hiện $1$ lần, số $2$ xuất hiện $2$ lần, số $3$ xuất hiện $3$ lần và cứ tiếp tục như vậy đến số $n$ xuất hiện $n$ lần. Biết cỡ mẫu là $55$. Tìm $n$.
+A 10
+V ints(n=>n>0&&n*(n+1)/2===55)[0]
+E Cỡ mẫu bằng tổng các tần số: $1 + 2 + 3 + \ldots + n = \dfrac{n(n + 1)}{2} = 55$. Suy ra $n(n + 1) = 110 = 10 · 11$, hay $n^2 + n - 110 = 0$, có nghiệm $n = 10$ (nhận) và $n = -11$ (loại). Vậy $n = 10$.
+#VD t6 GQ
+Q Bảng tần số sau cho biết điểm của $20$ bài kiểm tra đầu tiên được chấm. Chấm thêm $5$ bài nữa, cả $5$ bài đều đạt $9$ điểm. Tính điểm trung bình của $25$ bài đã chấm.
+F {tab:[['Điểm','7','8','9'],['Tần số','6','8','6']]}
+A 8,2
+V (7*6+8*8+9*(6+5))/25
+E Sau khi chấm thêm, tần số của điểm $9$ là $6 + 5 = 11$. Điểm trung bình là $\dfrac{7 · 6 + 8 · 8 + 9 · 11}{25} = \dfrac{42 + 64 + 99}{25} = \dfrac{205}{25} = 8,2$.

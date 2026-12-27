@@ -1,0 +1,308 @@
+@chapter Chương IX. Tính xác suất theo định nghĩa cổ điển
+@topic Bài 26. Biến cố và định nghĩa cổ điển của xác suất
+@file bai-26-bien-co-va-dinh-nghia-co
+@slug bai26-bien-co-va-dinh-nghia-co-dien
+@hinh bai-26
+@t1 Mô tả không gian mẫu của phép thử | Phép thử ngẫu nhiên, không gian mẫu
+@t2 Xác định biến cố là tập con của không gian mẫu | Biến cố, kết quả thuận lợi
+@t3 Xác định biến cố đối | Biến cố đối
+@t4 Tính xác suất khi chọn một đối tượng | Định nghĩa cổ điển của xác suất
+@t5 Tính xác suất khi phép thử gồm hai hay nhiều hành động | Liệt kê, lập bảng mô tả không gian mẫu
+@t6 Vận dụng ý nghĩa thực tế của xác suất | Nguyên lí xác suất bé, ước tính số lần xảy ra của biến cố
+
+## tb CBADBACD không gian mẫu, biến cố, biến cố đối, định nghĩa cổ điển của xác suất, ý nghĩa thực tế của xác suất.
+#NB t1 TD
+Q Gieo một con xúc xắc $6$ mặt và quan sát số chấm xuất hiện trên con xúc xắc. Không gian mẫu của phép thử là
+* $\Omega = \{1; 2; 3; 4; 5; 6\}$
+- $\Omega = \{6\}$
+- $\Omega = \{1; 6\}$
+- $\Omega = \{0; 1; 2; 3; 4; 5; 6\}$
+E Không gian mẫu là tập hợp tất cả các kết quả có thể xảy ra. Số chấm có thể là $1$, $2$, $3$, $4$, $5$ hoặc $6$ nên $\Omega = \{1; 2; 3; 4; 5; 6\}$. Phương án @4 sai vì con xúc xắc không có mặt $0$ chấm.
+#NB t1 TD
+Q Gieo một đồng xu hai lần liên tiếp. Kí hiệu S là mặt sấp, N là mặt ngửa. Không gian mẫu của phép thử là
+* $\Omega = \{SS; SN; NS; NN\}$
+- $\Omega = \{SS; SN; NN\}$
+- $\Omega = \{S; N\}$
+- $\Omega = \{SN; NS\}$
+E Kết quả gồm mặt xuất hiện ở lần gieo thứ nhất và lần gieo thứ hai theo thứ tự nên có bốn kết quả: $SS$, $SN$, $NS$, $NN$. Phương án @2 không phân biệt $SN$ và $NS$.
+#NB t3 TD
+Q Một hộp chứa các viên bi xanh, bi đỏ và bi vàng. Lấy ngẫu nhiên một viên bi từ hộp. Gọi $E$ là biến cố: “Lấy được viên bi đỏ”. Biến cố đối của $E$ là biến cố
+* “Lấy được viên bi xanh hoặc bi vàng”
+- “Lấy được viên bi xanh”
+- “Lấy được viên bi vàng”
+- “Không lấy được viên bi xanh”
+E Biến cố đối của $E$ là “$E$ không xảy ra”, tức là viên bi lấy được không có màu đỏ, nên có màu xanh hoặc màu vàng. Phương án @2 và @3 mới chỉ là một phần của biến cố đối.
+#NB t4 TD
+Q Cho phép thử có không gian mẫu $\Omega$ gồm các kết quả đồng khả năng và $E$ là một biến cố liên quan đến phép thử. Xác suất của $E$ được tính bằng công thức
+* $P(E) = \dfrac{n(E)}{n(\Omega)}$
+- $P(E) = \dfrac{n(\Omega)}{n(E)}$
+- $P(E) = n(E) · n(\Omega)$
+- $P(E) = n(\Omega) - n(E)$
+E Theo định nghĩa cổ điển, xác suất của $E$ bằng tỉ số giữa số phần tử của tập $E$ và số phần tử của không gian mẫu: $P(E) = \dfrac{n(E)}{n(\Omega)}$. Phương án @2 đảo ngược tử và mẫu.
+#TH t2 TD
+Q Rút ngẫu nhiên một tấm thẻ từ hộp có $12$ tấm thẻ được đánh số từ $1$ đến $12$. Gọi $E$ là biến cố: “Số ghi trên thẻ là số nguyên tố”. Biến cố $E$ là tập hợp nào sau đây?
+* $\{2; 3; 5; 7; 11\}$
+- $\{1; 2; 3; 5; 7; 11\}$
+- $\{3; 5; 7; 9; 11\}$
+- $\{2; 3; 5; 7; 9; 11\}$
+E Các số nguyên tố từ $1$ đến $12$ là $2$, $3$, $5$, $7$, $11$. Phương án @2 sai vì $1$ không phải số nguyên tố; phương án @3 và @4 sai vì $9 = 3 · 3$ không phải số nguyên tố.
+#TH t4 MH tt
+Q Trong buổi liên hoan, lớp 10A có $20$ phiếu bốc thăm đánh số từ $1$ đến $20$. Phiếu trúng thưởng là phiếu có số chia hết cho $3$. Bạn Hà bốc ngẫu nhiên một phiếu đầu tiên. Xác suất để Hà trúng thưởng là
+* $\dfrac{3}{10}$
+- $\dfrac{1}{3}$
+- $\dfrac{7}{20}$
+- $\dfrac{1}{5}$
+V so(1,20,(d,n)=>n%3===0)/20
+E Không gian mẫu có $20$ phần tử. Các số chia hết cho $3$ là $3; 6; 9; 12; 15; 18$, có $6$ số. Xác suất là $\dfrac{6}{20} = \dfrac{3}{10}$. Phương án @2 cho rằng cứ ba số liên tiếp có một số chia hết cho $3$ nên xác suất luôn là $\dfrac{1}{3}$, nhưng $20$ không chia hết cho $3$.
+#TH t6 TD
+Q Phát biểu nào sau đây là nội dung của nguyên lí xác suất bé?
+* Nếu một biến cố có xác suất rất bé thì trong một phép thử biến cố đó sẽ không xảy ra
+- Nếu một biến cố có xác suất rất bé thì xác suất của nó bằng $0$
+- Mọi biến cố có xác suất nhỏ hơn $0,5$ đều không xảy ra trong một phép thử
+- Nếu một biến cố có xác suất rất bé thì nó không bao giờ xảy ra dù thực hiện bao nhiêu phép thử
+E Nguyên lí xác suất bé nói về việc thực hiện một phép thử: biến cố có xác suất rất bé thì trong một phép thử biến cố đó sẽ không xảy ra. Phương án @2 sai vì xác suất rất bé vẫn có thể khác $0$; phương án @4 sai vì khi thực hiện rất nhiều phép thử, biến cố vẫn có thể xảy ra.
+#TH t5 TD
+Q Gieo đồng thời hai đồng xu cân đối. Xác suất để có một đồng xu xuất hiện mặt sấp và một đồng xu xuất hiện mặt ngửa là
+* $\dfrac{1}{2}$
+- $\dfrac{1}{4}$
+- $\dfrac{1}{3}$
+- $\dfrac{3}{4}$
+V bo([[0,1],[0,1]],s=>s[0]!==s[1])/4
+E Không gian mẫu $\Omega = \{SS; SN; NS; NN\}$ có $4$ kết quả đồng khả năng. Có $2$ kết quả thuận lợi là $SN$, $NS$ nên xác suất là $\dfrac{2}{4} = \dfrac{1}{2}$. Phương án @3 coi $SN$ và $NS$ là một kết quả.
+#TH t5 TD,GT
+Q Gieo đồng thời một con xúc xắc cân đối và một đồng xu cân đối. Bảng bên mô tả không gian mẫu (S: mặt sấp, N: mặt ngửa). Gọi $A$ là biến cố: “Đồng xu xuất hiện mặt sấp”, $B$ là biến cố: “Đồng xu xuất hiện mặt sấp và số chấm trên con xúc xắc là số chẵn”. Xét tính đúng sai của các khẳng định sau:
+F bang([['','1','2','3','4','5','6'],['S','S1','S2','S3','S4','S5','S6'],['N','N1','N2','N3','N4','N5','N6']],{dau:true,cw:[0.9,1,1,1,1,1,1]})
++ Không gian mẫu có $12$ phần tử. || Bảng có $2 · 6 = 12$ ô, mỗi ô là một kết quả có thể.
++ Xác suất của biến cố $A$ là $\dfrac{1}{2}$. || Có $6$ kết quả thuận lợi (hàng S) nên $P(A) = \dfrac{6}{12} = \dfrac{1}{2}$.
+- Xác suất của biến cố $B$ là $\dfrac{1}{2}$. || $B = \{S2; S4; S6\}$ nên $P(B) = \dfrac{3}{12} = \dfrac{1}{4}$.
++ Biến cố đối của $A$ là biến cố: “Đồng xu xuất hiện mặt ngửa”. || $A$ không xảy ra khi và chỉ khi đồng xu xuất hiện mặt ngửa.
+V (g=>[g(()=>true)===12,ok(g(s=>s[0]===0)/12,1/2),ok(g(s=>s[0]===0&&s[1]%2===0)/12,1/2),g(s=>s[0]!==0)===g(s=>s[0]===1)])(f=>bo([[0,1],[1,2,3,4,5,6]],f))
+#TH t4 MH tt
+Q Phần thưởng trong một chương trình khuyến mãi của siêu thị gồm $8$ loại: ti vi, tủ lạnh, máy tính, bếp từ, quạt điện, bàn ghế, bộ bát đĩa, xe đạp. Bác Hùng được chọn ngẫu nhiên một loại phần thưởng. Gọi $D$ là biến cố: “Bác Hùng chọn được đồ dùng chạy bằng điện”. Xét tính đúng sai của các khẳng định sau:
++ Không gian mẫu của phép thử có $8$ phần tử. || Mỗi loại phần thưởng là một kết quả có thể nên $n(\Omega) = 8$.
+- Biến cố $D$ có $4$ kết quả thuận lợi. || Có $5$ đồ dùng chạy bằng điện: ti vi, tủ lạnh, máy tính, bếp từ, quạt điện.
++ Xác suất của biến cố $D$ là $\dfrac{5}{8}$. || $n(D) = 5$, $n(\Omega) = 8$ nên $P(D) = \dfrac{5}{8}$.
+- Biến cố đối của $D$ là biến cố: “Bác Hùng chọn được xe đạp”. || Biến cố đối của $D$ gồm cả ba kết quả: bàn ghế, bộ bát đĩa, xe đạp.
+V (d=>{const n=d.length,k=d.filter(x=>x).length;return[n===8,k===4,ok(k/n,5/8),n-k===1]})([1,1,1,1,1,0,0,0])
+#TH t5 TD
+Q Có hai túi đựng thẻ. Túi thứ nhất có bốn thẻ đánh số $1; 2; 3; 4$, túi thứ hai có ba thẻ đánh số $1; 2; 3$. Rút ngẫu nhiên từ mỗi túi một thẻ. Gọi $E$ là biến cố: “Tổng hai số trên hai thẻ bằng $5$”. Tính số phần tử của tập hợp $E$.
+A 3
+V bo([[1,2,3,4],[1,2,3]],s=>s[0]+s[1]===5)
+E Kí hiệu $(i; j)$ là kết quả rút được thẻ số $i$ ở túi thứ nhất và thẻ số $j$ ở túi thứ hai. Ta có $E = \{(2; 3); (3; 2); (4; 1)\}$ nên $n(E) = 3$.
+#TH t4 TD
+Q Chọn ngẫu nhiên một số nguyên dương không lớn hơn $25$. Tính xác suất để số được chọn là số chính phương (viết kết quả dưới dạng số thập phân).
+A 0,2
+V so(1,25,(d,n)=>Math.sqrt(n)%1===0)/25
+E Không gian mẫu có $25$ phần tử. Các số chính phương là $1; 4; 9; 16; 25$, có $5$ số. Xác suất là $\dfrac{5}{25} = 0,2$.
+#TH t6 MH tt
+Q Xác suất nảy mầm của một loại hạt giống là $0,9$. Người ta gieo $500$ hạt giống loại đó. Dựa vào ý nghĩa thực tế của xác suất, hãy ước tính số hạt nảy mầm.
+A 450
+V rd(500*0.9,6)
+E Coi việc gieo mỗi hạt là một phép thử. Số hạt nảy mầm xấp xỉ $500 · 0,9 = 450$ (hạt).
+#VD t5 GQ
+Q Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất để tích số chấm xuất hiện trên hai con xúc xắc là số lẻ (viết kết quả dưới dạng số thập phân).
+A 0,25
+V xx(2,s=>s[0]*s[1]%2===1)/36
+E Không gian mẫu có $6 · 6 = 36$ kết quả đồng khả năng. Tích là số lẻ khi cả hai số chấm đều lẻ, mỗi số thuộc $\{1; 3; 5\}$, nên có $3 · 3 = 9$ kết quả thuận lợi. Xác suất là $\dfrac{9}{36} = 0,25$.
+
+## kha ADCBCABD không gian mẫu và biến cố của phép thử nhiều bước, biến cố đối, tính xác suất bằng liệt kê và lập bảng, ước tính trong thực tế.
+#TH t1 TD
+Q Một phép thử gồm ba lần gieo một đồng xu, sau đó gieo một con xúc xắc $6$ mặt, ghi lại kết quả theo thứ tự. Số phần tử của không gian mẫu là
+* $48$
+- $12$
+- $14$
+- $36$
+V bo([[0,1],[0,1],[0,1],[1,2,3,4,5,6]])
+E Mỗi lần gieo đồng xu có $2$ khả năng, gieo xúc xắc có $6$ khả năng. Theo quy tắc nhân, $n(\Omega) = 2 · 2 · 2 · 6 = 48$. Phương án @2 lấy tổng $2 + 2 + 2 + 6$.
+#TH t2 TD
+Q Gieo một đồng xu ba lần liên tiếp. Gọi $E$ là biến cố: “Có đúng hai lần xuất hiện mặt ngửa”. Biến cố $E$ là tập hợp nào sau đây (S: mặt sấp, N: mặt ngửa)?
+* $\{SNN; NSN; NNS\}$
+- $\{SNN; NNS\}$
+- $\{SSN; SNS; NSS\}$
+- $\{SNN; NSN; NNS; NNN\}$
+E Mỗi kết quả thuận lợi có đúng hai chữ N và một chữ S; chữ S có thể ở vị trí thứ nhất, thứ hai hoặc thứ ba: $SNN$, $NSN$, $NNS$. Phương án @3 là trường hợp có đúng một lần ngửa; phương án @4 là trường hợp có ít nhất hai lần ngửa.
+#TH t3 TD
+Q Gieo đồng thời hai con xúc xắc. Gọi $E$ là biến cố: “Có ít nhất một con xúc xắc xuất hiện mặt $6$ chấm”. Biến cố đối của $E$ là biến cố
+* “Không có con xúc xắc nào xuất hiện mặt $6$ chấm”
+- “Cả hai con xúc xắc đều xuất hiện mặt $6$ chấm”
+- “Có đúng một con xúc xắc xuất hiện mặt $6$ chấm”
+- “Có nhiều nhất một con xúc xắc xuất hiện mặt $6$ chấm”
+V [s=>s.every(x=>x!==6),s=>s.every(x=>x===6),s=>s.filter(x=>x===6).length===1,s=>s.filter(x=>x===6).length<=1].map(f=>xx(2,s=>f(s)===s.includes(6))===0)
+E “$E$ không xảy ra” nghĩa là không có con xúc xắc nào xuất hiện mặt $6$ chấm. Phương án @4 sai vì khi có đúng một con xuất hiện mặt $6$ chấm thì $E$ vẫn xảy ra.
+#TH t4 TD
+Q Chọn ngẫu nhiên một số nguyên dương không lớn hơn $30$. Xác suất để số được chọn chia hết cho $2$ hoặc chia hết cho $5$ là
+* $\dfrac{3}{5}$
+- $\dfrac{7}{10}$
+- $\dfrac{1}{10}$
+- $\dfrac{1}{2}$
+V so(1,30,(d,n)=>n%2===0||n%5===0)/30
+E Từ $1$ đến $30$ có $15$ số chia hết cho $2$, $6$ số chia hết cho $5$, $3$ số chia hết cho cả $2$ và $5$. Số kết quả thuận lợi là $15 + 6 - 3 = 18$, xác suất là $\dfrac{18}{30} = \dfrac{3}{5}$. Phương án @2 đếm trùng các số chia hết cho $10$.
+#VD t5 GQ
+Q Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm xuất hiện bằng $4$ hoặc bằng $6$ là
+* $\dfrac{2}{9}$
+- $\dfrac{1}{6}$
+- $\dfrac{5}{36}$
+- $\dfrac{1}{4}$
+V xx(2,s=>[4,6].includes(s[0]+s[1]))/36
+E Không gian mẫu có $36$ kết quả. Tổng bằng $4$: $(1; 3)$, $(2; 2)$, $(3; 1)$, có $3$ kết quả. Tổng bằng $6$: $(1; 5)$, $(2; 4)$, $(3; 3)$, $(4; 2)$, $(5; 1)$, có $5$ kết quả. Xác suất là $\dfrac{3 + 5}{36} = \dfrac{2}{9}$. Phương án @3 chỉ tính trường hợp tổng bằng $6$.
+#VD t5 GQ
+Q Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tích số chấm xuất hiện nhỏ hơn $6$ là
+* $\dfrac{5}{18}$
+- $\dfrac{7}{18}$
+- $\dfrac{1}{4}$
+- $\dfrac{1}{6}$
+V xx(2,s=>s[0]*s[1]<6)/36
+E Các kết quả thuận lợi: số chấm con thứ nhất bằng $1$ thì con thứ hai thuộc $\{1; 2; 3; 4; 5\}$ ($5$ kết quả); bằng $2$ thì con thứ hai thuộc $\{1; 2\}$ ($2$ kết quả); bằng $3$, $4$ hoặc $5$ thì con thứ hai bằng $1$ ($3$ kết quả). Có $10$ kết quả nên xác suất là $\dfrac{10}{36} = \dfrac{5}{18}$. Phương án @2 tính cả các kết quả có tích bằng $6$.
+#VD t5 MH,GQ tt
+Q Trên một con phố có $4$ quán ăn. An và Bình không hẹn trước, mỗi bạn chọn ngẫu nhiên một quán để ăn trưa. Xác suất để hai bạn vào cùng một quán là
+* $\dfrac{1}{4}$
+- $\dfrac{1}{16}$
+- $\dfrac{1}{2}$
+- $\dfrac{3}{4}$
+V bo([[1,2,3,4],[1,2,3,4]],s=>s[0]===s[1])/16
+E Mỗi bạn có $4$ cách chọn nên $n(\Omega) = 4 · 4 = 16$. Hai bạn vào cùng một quán có $4$ kết quả thuận lợi (cùng vào quán thứ nhất, thứ hai, thứ ba hoặc thứ tư). Xác suất là $\dfrac{4}{16} = \dfrac{1}{4}$. Phương án @2 là xác suất để cả hai cùng vào một quán định trước.
+#TH t6 TD,MH
+Q Phát biểu nào sau đây đúng?
+* Xác suất của một biến cố được coi là rất bé hay không phụ thuộc vào từng trường hợp cụ thể
+- Mọi biến cố có xác suất $0,001$ đều được coi là có xác suất rất bé
+- Xác suất cháy nổ động cơ máy bay bằng $0,001$ được coi là rất bé
+- Biến cố có xác suất rất bé là biến cố không thể
+E Trong thực tế, xác suất được coi là bé hay không phụ thuộc vào từng trường hợp. Chẳng hạn, xác suất một chiếc điện thoại bị lỗi kĩ thuật là $0,001$ thì được coi là rất bé, nhưng xác suất cháy nổ động cơ máy bay là $0,001$ thì không được coi là rất bé. Phương án @4 sai vì biến cố không thể có xác suất bằng $0$.
+#VD t5 GQ,GT
+Q Một vòng quay được chia thành $8$ phần bằng nhau, đánh số từ $1$ đến $8$ như hình bên. Quay hai lần liên tiếp, mỗi lần ghi lại số mà mũi tên chỉ vào khi vòng quay dừng (mũi tên không chỉ vào vạch chia). Xét tính đúng sai của các khẳng định sau:
+F quat([1,2,3,4,5,6,7,8])
++ Không gian mẫu có $64$ phần tử. || Mỗi lần quay có $8$ khả năng nên $n(\Omega) = 8 · 8 = 64$.
++ Xác suất để tổng hai số ghi được bằng $9$ là $\dfrac{1}{8}$. || Các kết quả thuận lợi: $(1; 8)$, $(2; 7)$, …, $(8; 1)$, có $8$ kết quả. Xác suất là $\dfrac{8}{64} = \dfrac{1}{8}$.
+- Xác suất để hai lần quay ghi được cùng một số là $\dfrac{1}{64}$. || Có $8$ kết quả $(1; 1)$, $(2; 2)$, …, $(8; 8)$ nên xác suất là $\dfrac{8}{64} = \dfrac{1}{8}$.
+- Xác suất để số ghi được ở lần thứ hai lớn hơn số ghi được ở lần thứ nhất là $\dfrac{1}{2}$. || Trong $64$ kết quả có $8$ kết quả hai số bằng nhau; $56$ kết quả còn lại chia đều cho hai trường hợp lớn hơn và nhỏ hơn. Xác suất là $\dfrac{28}{64} = \dfrac{7}{16}$.
+V (D=>(g=>[g(()=>true)===64,ok(g(s=>s[0]+s[1]===9)/64,1/8),ok(g(s=>s[0]===s[1])/64,1/64),ok(g(s=>s[1]>s[0])/64,1/2)])(f=>bo([D,D],f)))([1,2,3,4,5,6,7,8])
+#TH t4 MH,GT tt
+Q Bảng bên cho biết số học sinh bị cận thị và không bị cận thị của lớp 10A. Chọn ngẫu nhiên một học sinh của lớp. Xét tính đúng sai của các khẳng định sau:
+F bang([['','Cận thị','Không cận thị'],['Nam','8','14'],['Nữ','10','8']],{dau:true})
++ Xác suất để chọn được một bạn nữ là $0,45$. || Lớp có $8 + 14 + 10 + 8 = 40$ học sinh, trong đó có $10 + 8 = 18$ bạn nữ. Xác suất là $\dfrac{18}{40} = 0,45$.
+- Xác suất để chọn được một bạn bị cận thị là $0,4$. || Có $8 + 10 = 18$ bạn bị cận thị nên xác suất là $\dfrac{18}{40} = 0,45$.
++ Xác suất để chọn được một bạn nam không bị cận thị là $0,35$. || Có $14$ bạn nam không bị cận thị nên xác suất là $\dfrac{14}{40} = 0,35$.
+- Biến cố đối của biến cố: “Chọn được một bạn nam bị cận thị” là biến cố: “Chọn được một bạn nữ không bị cận thị”. || Biến cố đối là “Không chọn được bạn nam bị cận thị”, gồm cả các bạn nam không bị cận thị và tất cả các bạn nữ.
+V (([a,b],[c,d])=>{const n=a+b+c+d;return[ok((c+d)/n,0.45),ok((a+c)/n,0.4),ok(b/n,0.35),n-a===d]})([8,14],[10,8])
+#VD t5 GQ
+Q Có hai túi đựng thẻ. Túi thứ nhất có $5$ thẻ đánh số từ $1$ đến $5$, túi thứ hai có $4$ thẻ đánh số từ $1$ đến $4$. Rút ngẫu nhiên từ mỗi túi một thẻ. Tính xác suất để số trên thẻ rút từ túi thứ nhất lớn hơn số trên thẻ rút từ túi thứ hai (viết kết quả dưới dạng số thập phân).
+A 0,5
+V bo([[1,2,3,4,5],[1,2,3,4]],s=>s[0]>s[1])/20
+E $n(\Omega) = 5 · 4 = 20$. Nếu thẻ ở túi thứ hai mang số $1$, $2$, $3$, $4$ thì số cách chọn thẻ ở túi thứ nhất mang số lớn hơn lần lượt là $4$, $3$, $2$, $1$. Có $4 + 3 + 2 + 1 = 10$ kết quả thuận lợi nên xác suất là $\dfrac{10}{20} = 0,5$.
+#TH t6 MH tt
+Q Giả thiết rằng xác suất sinh con gái là $0,488$. Trong một năm, tại một địa phương có $976$ bé gái được sinh ra. Dựa vào ý nghĩa thực tế của xác suất, hãy ước tính tổng số trẻ được sinh ra ở địa phương đó trong năm.
+A 2000
+V rd(976/0.488,6)
+E Gọi $n$ là số trẻ được sinh ra. Số bé gái xấp xỉ $n · 0,488$ nên $n ≈ \dfrac{976}{0,488} = 2000$ (trẻ).
+#VD t4 GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Tính xác suất để tổng hai chữ số của số đó bằng $9$ (viết kết quả dưới dạng số thập phân).
+A 0,1
+V so(10,99,d=>d[0]+d[1]===9)/90
+E Có $90$ số tự nhiên có hai chữ số. Các số có tổng hai chữ số bằng $9$ là $18; 27; 36; 45; 54; 63; 72; 81; 90$, có $9$ số. Xác suất là $\dfrac{9}{90} = 0,1$.
+#VD t4 GQ
+Q Một hộp đựng $12$ viên bi đỏ và một số viên bi xanh, các viên bi có cùng kích thước và khối lượng. Lấy ngẫu nhiên một viên bi, biết xác suất lấy được viên bi đỏ là $0,3$. Hỏi hộp có bao nhiêu viên bi xanh?
+A 28
+V rd(12/0.3-12,6)
+E Gọi $n$ là số viên bi trong hộp. Ta có $\dfrac{12}{n} = 0,3$ nên $n = 40$. Số viên bi xanh là $40 - 12 = 28$.
+
+## gioi BDACADBC xác suất liên quan đến phương trình và tính chất của số, biến cố đối, trò chơi, biểu đồ Ven, ước tính trong thực tế.
+#VDC t5 TD,GQ
+Q Gieo hai lần liên tiếp một con xúc xắc cân đối. Gọi $b$, $c$ lần lượt là số chấm xuất hiện ở lần gieo thứ nhất và lần gieo thứ hai. Xác suất để phương trình $x^2 + bx + c = 0$ có nghiệm là
+* $\dfrac{19}{36}$
+- $\dfrac{17}{36}$
+- $\dfrac{1}{2}$
+- $\dfrac{5}{9}$
+V xx(2,s=>s[0]*s[0]>=4*s[1])/36
+E Phương trình có nghiệm khi $b^2 - 4c ≥ 0$, tức là $c ≤ \dfrac{b^2}{4}$. Với $b = 1$: không có $c$; $b = 2$: $1$ giá trị; $b = 3$: $2$ giá trị; $b = 4$: $4$ giá trị; $b = 5$ hoặc $b = 6$: mỗi trường hợp $6$ giá trị. Có $1 + 2 + 4 + 6 + 6 = 19$ kết quả thuận lợi trong $36$ kết quả nên xác suất là $\dfrac{19}{36}$. Phương án @2 chỉ tính trường hợp có hai nghiệm phân biệt.
+#VD t3 TD,GQ
+Q Gieo hai lần liên tiếp một con xúc xắc. Gọi $A$ là biến cố: “Tích số chấm xuất hiện trong hai lần gieo là số chẵn”. Số phần tử của biến cố đối $\overline{A}$ là
+* $9$
+- $27$
+- $18$
+- $6$
+V xx(2,s=>s[0]*s[1]%2===1)
+E $\overline{A}$ là biến cố: “Tích số chấm là số lẻ”, xảy ra khi cả hai lần đều xuất hiện số chấm lẻ. Vậy $\overline{A}$ có $3 · 3 = 9$ phần tử. Phương án @2 là số phần tử của $A$.
+#VD t5 GQ
+Q Gieo một đồng xu cân đối bốn lần liên tiếp. Xác suất để số lần xuất hiện mặt sấp nhiều hơn số lần xuất hiện mặt ngửa là
+* $\dfrac{5}{16}$
+- $\dfrac{1}{2}$
+- $\dfrac{3}{8}$
+- $\dfrac{11}{16}$
+V bo([[0,1],[0,1],[0,1],[0,1]],s=>s[0]+s[1]+s[2]+s[3]>2)/16
+E $n(\Omega) = 2^4 = 16$. Mặt sấp xuất hiện nhiều hơn khi có $3$ lần sấp ($SSSN$, $SSNS$, $SNSS$, $NSSS$) hoặc $4$ lần sấp ($SSSS$). Có $5$ kết quả thuận lợi nên xác suất là $\dfrac{5}{16}$. Phương án @2 quên rằng có trường hợp số lần sấp bằng số lần ngửa.
+#VD t4 GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất để số được chọn chia hết cho $3$ hoặc chia hết cho $5$ là
+* $\dfrac{7}{15}$
+- $\dfrac{8}{15}$
+- $\dfrac{1}{15}$
+- $\dfrac{2}{5}$
+V so(10,99,(d,n)=>n%3===0||n%5===0)/90
+E Trong $90$ số có hai chữ số, có $30$ số chia hết cho $3$, $18$ số chia hết cho $5$, $6$ số chia hết cho $15$. Số kết quả thuận lợi là $30 + 18 - 6 = 42$, xác suất là $\dfrac{42}{90} = \dfrac{7}{15}$. Phương án @2 quên trừ các số chia hết cho $15$.
+#VD t5 MH,GQ tt
+Q An và Bình chơi một trò chơi: mỗi bạn gieo một con xúc xắc cân đối, ai có số chấm lớn hơn thì thắng, nếu bằng nhau thì hoà. Xác suất để An thắng trong một lượt chơi là
+* $\dfrac{5}{12}$
+- $\dfrac{1}{2}$
+- $\dfrac{1}{6}$
+- $\dfrac{7}{12}$
+V xx(2,s=>s[0]>s[1])/36
+E Có $36$ kết quả, trong đó có $6$ kết quả hoà. $30$ kết quả còn lại chia đều cho hai trường hợp An thắng và Bình thắng, mỗi trường hợp $15$ kết quả. Xác suất An thắng là $\dfrac{15}{36} = \dfrac{5}{12}$. Phương án @2 quên trường hợp hoà.
+#TH t6 MH tt
+Q Xác suất để một bóng đèn do nhà máy sản xuất bị lỗi là $0,0005$. Dựa vào ý nghĩa thực tế của xác suất, trong $4000$ bóng đèn do nhà máy sản xuất, số bóng bị lỗi ước tính khoảng
+* $2$ bóng
+- $20$ bóng
+- $5$ bóng
+- $8$ bóng
+V rd(4000*0.0005,6)
+E Coi việc kiểm tra mỗi bóng đèn là một phép thử. Số bóng bị lỗi xấp xỉ $4000 · 0,0005 = 2$ (bóng). Phương án @2 đặt sai vị trí dấu phẩy thập phân.
+#VD t5 GQ
+Q Một hộp có $6$ tấm thẻ đánh số từ $1$ đến $6$. Rút ngẫu nhiên đồng thời hai tấm thẻ. Xác suất để tổng hai số trên hai thẻ là số chẵn là
+* $\dfrac{2}{5}$
+- $\dfrac{3}{5}$
+- $\dfrac{1}{2}$
+- $\dfrac{1}{5}$
+V tc(6,2,s=>(s[0]+s[1])%2===0)/tc(6,2,()=>true)
+E Không gian mẫu gồm các tập con có $2$ phần tử của $\{1; 2; 3; 4; 5; 6\}$, có $15$ phần tử. Tổng chẵn khi hai số cùng chẵn: $\{2; 4\}$, $\{2; 6\}$, $\{4; 6\}$ hoặc cùng lẻ: $\{1; 3\}$, $\{1; 5\}$, $\{3; 5\}$. Có $6$ kết quả nên xác suất là $\dfrac{6}{15} = \dfrac{2}{5}$. Phương án @2 là xác suất để tổng là số lẻ.
+#TH t3 TD
+Q Chọn ngẫu nhiên một số từ tập hợp $\Omega = \{1; 2; 3; \ldots; 10\}$. Gọi $E$ là biến cố: “Số được chọn là số nguyên tố hoặc là số chẵn”. Biến cố đối $\overline{E}$ là tập hợp nào sau đây?
+* $\{1; 9\}$
+- $\{9\}$
+- $\{1; 3; 5; 7; 9\}$
+- $\{1; 4; 6; 8; 9; 10\}$
+V [[1,9],[9],[1,3,5,7,9],[1,4,6,8,9,10]].map(a=>a.join()===[1,2,3,4,5,6,7,8,9,10].filter(n=>![2,3,5,7].includes(n)&&n%2).join())
+E Các số nguyên tố trong $\Omega$ là $2$, $3$, $5$, $7$; các số chẵn là $2$, $4$, $6$, $8$, $10$. Vậy $E = \{2; 3; 4; 5; 6; 7; 8; 10\}$ và $\overline{E} = \{1; 9\}$. Phương án @2 nhầm $1$ là số nguyên tố.
+#VD t5 GQ
+Q Gieo đồng thời hai con xúc xắc cân đối. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để tổng số chấm xuất hiện là số nguyên tố là $\dfrac{5}{12}$. || Tổng bằng $2$, $3$, $5$, $7$, $11$ có lần lượt $1$, $2$, $4$, $6$, $2$ kết quả, tổng cộng $15$ kết quả. Xác suất là $\dfrac{15}{36} = \dfrac{5}{12}$.
+- Xác suất để có ít nhất một con xúc xắc xuất hiện mặt $6$ chấm là $\dfrac{1}{3}$. || Các kết quả thuận lợi: $(6; 1)$, …, $(6; 6)$ và $(1; 6)$, …, $(5; 6)$, có $6 + 5 = 11$ kết quả. Xác suất là $\dfrac{11}{36}$.
++ Xác suất để tổng số chấm xuất hiện là số chẵn là $\dfrac{1}{2}$. || Hai số chấm cùng chẵn có $9$ kết quả, cùng lẻ có $9$ kết quả. Xác suất là $\dfrac{18}{36} = \dfrac{1}{2}$.
++ Xác suất để tích số chấm xuất hiện chia hết cho $6$ là $\dfrac{5}{12}$. || Có ít nhất một mặt $6$ chấm: $11$ kết quả. Không có mặt $6$ chấm thì phải có một số bằng $3$ và một số thuộc $\{2; 4\}$: $4$ kết quả. Xác suất là $\dfrac{15}{36} = \dfrac{5}{12}$.
+V [ok(xx(2,s=>[2,3,5,7,11].includes(s[0]+s[1]))/36,5/12),ok(xx(2,s=>s.includes(6))/36,1/3),ok(xx(2,s=>(s[0]+s[1])%2===0)/36,1/2),ok(xx(2,s=>s[0]*s[1]%6===0)/36,5/12)]
+#VD t4 MH,GT tt
+Q Khảo sát $50$ học sinh khối 10, có $28$ bạn biết bơi, $22$ bạn biết chơi cầu lông, trong đó có $10$ bạn biết cả hai môn (hình bên). Chọn ngẫu nhiên một học sinh trong số đó. Xét tính đúng sai của các khẳng định sau:
+F ven('Bơi','Cầu lông',['','10',''],'50 bạn')
++ Xác suất để chọn được bạn chỉ biết bơi là $0,36$. || Có $28 - 10 = 18$ bạn chỉ biết bơi nên xác suất là $\dfrac{18}{50} = 0,36$.
+- Xác suất để chọn được bạn biết ít nhất một trong hai môn là $1$. || Có $28 + 22 - 10 = 40$ bạn biết ít nhất một môn nên xác suất là $\dfrac{40}{50} = 0,8$. Kết quả $1$ là do cộng $28 + 22$ mà quên trừ phần đếm trùng.
++ Xác suất để chọn được bạn không biết môn nào trong hai môn là $0,2$. || Có $50 - 40 = 10$ bạn nên xác suất là $\dfrac{10}{50} = 0,2$.
+- Xác suất để chọn được bạn biết đúng một trong hai môn là $0,8$. || Có $18 + 12 = 30$ bạn biết đúng một môn nên xác suất là $\dfrac{30}{50} = 0,6$.
+V [ok((28-10)/50,0.36),ok((28+22-10)/50,1),ok((50-40)/50,0.2),ok((28+22-20)/50,0.8)]
+#VD t4 GQ
+Q Một hộp đựng $5$ viên bi đỏ và một số viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên một viên bi thì xác suất lấy được viên bi đỏ là $0,2$. Cần bỏ thêm vào hộp bao nhiêu viên bi đỏ cùng loại để xác suất lấy được viên bi đỏ là $0,5$?
+A 15
+V [...Array(60).keys()].find(k=>(5+k)/(25+k)===0.5)
+E Số viên bi trong hộp lúc đầu là $5 : 0,2 = 25$, gồm $5$ viên đỏ và $20$ viên xanh. Để xác suất lấy được bi đỏ là $0,5$ thì số bi đỏ phải bằng số bi xanh, tức là $20$ viên. Vậy cần bỏ thêm $20 - 5 = 15$ viên bi đỏ.
+#VD t5 GQ
+Q Gieo hai lần liên tiếp một con xúc xắc cân đối. Số chấm ở lần gieo thứ nhất là chữ số hàng chục, số chấm ở lần gieo thứ hai là chữ số hàng đơn vị của một số có hai chữ số. Tính xác suất để số nhận được chia hết cho $4$ (viết kết quả dưới dạng số thập phân).
+A 0,25
+V xx(2,s=>(10*s[0]+s[1])%4===0)/36
+E Có $36$ kết quả đồng khả năng. Các số chia hết cho $4$ có hai chữ số đều thuộc $\{1; 2; 3; 4; 5; 6\}$ là $12; 16; 24; 32; 36; 44; 52; 56; 64$, có $9$ số. Xác suất là $\dfrac{9}{36} = 0,25$.
+#VD t5 GQ,GT
+Q Chọn ngẫu nhiên một trong $25$ điểm được đánh dấu trong hình bên, đó là các điểm có hoành độ và tung độ đều thuộc tập hợp $\{-2; -1; 0; 1; 2\}$. Tính xác suất để khoảng cách từ điểm được chọn đến gốc toạ độ không vượt quá $2$ (viết kết quả dưới dạng số thập phân).
+F (()=>{const ci=[];for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)ci.push([x,y,0.06,'#c62828'],[x,y,0.03,'#c62828']);return{g:[-2,-2,2,2],ax:[-2.8,2.9,-2.7,2.9],xt:[-2,-1,1,2],yt:[-2,-1,1,2],ci,u:48}})()
+A 0,52
+V bo([[-2,-1,0,1,2],[-2,-1,0,1,2]],s=>s[0]*s[0]+s[1]*s[1]<=4)/25
+E Điểm $(x; y)$ thoả mãn khi $x^2 + y^2 ≤ 4$. Với $x = 0$: $y$ nhận $5$ giá trị. Với $x = 1$ hoặc $x = -1$: $y^2 ≤ 3$ nên $y$ nhận $3$ giá trị. Với $x = 2$ hoặc $x = -2$: $y = 0$. Có $5 + 2 · 3 + 2 · 1 = 13$ điểm thoả mãn nên xác suất là $\dfrac{13}{25} = 0,52$.
+#VD t6 MH,GQ tt
+Q Tại một gian hàng trò chơi của hội chợ, người chơi trả $10$ nghìn đồng cho mỗi lượt và nhận được phần quà trị giá $50$ nghìn đồng nếu thắng. Xác suất thắng của mỗi lượt là $0,15$. Dựa vào ý nghĩa thực tế của xác suất, hãy ước tính số tiền gian hàng thu được sau $200$ lượt chơi khi đã trừ giá trị các phần quà (đơn vị: nghìn đồng).
+A 500
+V rd(200*10-200*0.15*50,6)
+E Số tiền thu từ $200$ lượt chơi là $200 · 10 = 2000$ (nghìn đồng). Số lượt thắng xấp xỉ $200 · 0,15 = 30$, giá trị phần quà khoảng $30 · 50 = 1500$ (nghìn đồng). Vậy gian hàng thu được khoảng $2000 - 1500 = 500$ (nghìn đồng).

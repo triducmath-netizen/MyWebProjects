@@ -1,0 +1,335 @@
+{
+  "grade": 6,
+  "chapter": "Chương IX. Dữ liệu và xác suất thực nghiệm",
+  "topic": "Ôn tập Chương IX. Dữ liệu và xác suất thực nghiệm",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-chuong-9-kha-01",
+      "title": "Ôn tập Chương IX. Dữ liệu và xác suất thực nghiệm — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): ôn tập cả chương: đánh giá dữ liệu, tìm số liệu còn thiếu, phân tích biểu đồ, đếm kết quả làm cho sự kiện xảy ra và tính xác suất thực nghiệm.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết, đánh giá, thu thập dữ liệu",
+          "kien_thuc": "Dữ liệu và thu thập dữ liệu",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bạn Phong ghi lại tên một số con vật sống dưới nước: cá voi, tôm, cua, hổ, mực, đại bàng, cá heo. Có bao nhiêu dữ liệu không hợp lí?",
+          "options": [
+            "$2$",
+            "$1$",
+            "$3$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "[1,1,1,0,1,0,1].filter(x=>!x).length",
+          "explanation": "Hổ sống trên cạn, đại bàng là loài chim, đều không sống dưới nước. Cá voi, cá heo tuy là thú nhưng sống dưới nước. Vậy có $2$ dữ liệu không hợp lí. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc và phân tích bảng thống kê, biểu đồ tranh",
+          "kien_thuc": "Bảng thống kê và biểu đồ tranh",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ tranh dưới đây cho biết số bông hoa giấy ba lớp làm được. Ba lớp làm được tất cả bao nhiêu bông hoa?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-02.svg",
+          "options": [
+            "$54$",
+            "$60$",
+            "$57$",
+            "$9{,}5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const D=[2.5,4,3],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return S(D)*6})()",
+          "explanation": "Số bông hoa: 6A có $2 \\cdot 6 + 3 = 15$ bông, 6B có $4 \\cdot 6 = 24$ bông, 6C có $3 \\cdot 6 = 18$ bông. Tổng là $15 + 24 + 18 = 57$ (bông). Phương án A bỏ qua nửa biểu tượng; phương án B coi nửa biểu tượng là cả biểu tượng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Kết quả có thể và sự kiện",
+          "kien_thuc": "Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Quay mũi tên của tấm bìa dưới đây và quan sát số ở ô mà mũi tên chỉ vào. Có bao nhiêu kết quả có thể làm cho sự kiện \"Mũi tên chỉ vào ô ghi số nguyên tố\" xảy ra?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-03.svg",
+          "options": [
+            "$5$",
+            "$6$",
+            "$3$",
+            "$4$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=[\"2\",\"4\",\"7\",\"9\",\"11\",\"15\",\"17\",\"20\"],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return C(D,x=>[2,3,5,7,11,13,17,19].includes(+x))})()",
+          "explanation": "Các số nguyên tố trên tấm bìa là $2; 7; 11; 17$. Có $4$ kết quả. Các số $9$ và $15$ là số lẻ nhưng là hợp số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc và phân tích biểu đồ cột",
+          "kien_thuc": "Biểu đồ cột",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ cột dưới đây cho biết số học sinh mỗi mức điểm của một lớp có $40$ học sinh; cột của mức \"Khá\" chưa được vẽ. Số học sinh mức \"Khá\" chiếm bao nhiêu phần trăm số học sinh của lớp?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-04.svg",
+          "options": [
+            "$16$%",
+            "$40$%",
+            "$60$%",
+            "$24$%"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Số học sinh mức \"Khá\" là $40 - 11 - 10 - 3 = 16$. Tỉ số phần trăm là $\\dfrac{16}{40} = 40\\%$. Phương án A lấy nhầm số học sinh làm số phần trăm; phương án C là tỉ số phần trăm của ba mức còn lại. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc và phân tích biểu đồ cột kép",
+          "kien_thuc": "Biểu đồ cột kép",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ cột kép dưới đây cho biết số sản phẩm loại $I$ và loại $II$ của ba tổ. Tổ nào có tỉ lệ sản phẩm loại $I$ (so với tổng số sản phẩm của tổ) cao nhất?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-05.svg",
+          "options": [
+            "Tổ 1",
+            "Tổ 2",
+            "Tổ 3",
+            "Ba tổ có tỉ lệ bằng nhau"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Tỉ lệ sản phẩm loại $I$: Tổ 1 là $\\dfrac{30}{40} = 75\\%$; Tổ 2 là $\\dfrac{24}{30} = 80\\%$; Tổ 3 là $\\dfrac{35}{50} = 70\\%$. Tổ 2 có tỉ lệ cao nhất. Phương án C chọn theo số sản phẩm loại $I$ nhiều nhất. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất thực nghiệm",
+          "kien_thuc": "Xác suất thực nghiệm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc $90$ lần. Xác suất thực nghiệm của sự kiện \"Số chấm xuất hiện là số chẵn\" là $\\dfrac{8}{15}$. Số lần xuất hiện số chấm lẻ là",
+          "options": [
+            "$48$",
+            "$45$",
+            "$6$",
+            "$42$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(90-90*8/15,4)})()",
+          "explanation": "Số lần xuất hiện số chấm chẵn là $90 \\cdot \\dfrac{8}{15} = 48$. Số lần xuất hiện số chấm lẻ là $90 - 48 = 42$. Phương án A là số lần xuất hiện số chấm chẵn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Kết quả có thể và sự kiện",
+          "kien_thuc": "Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp dưới đây có các quả bóng cùng kích thước. Lấy ra cùng lúc hai quả bóng. Sự kiện nào sau đây không thể xảy ra?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-07.svg",
+          "options": [
+            "Lấy được hai quả bóng đỏ",
+            "Lấy được hai quả bóng xanh",
+            "Lấy được hai quả bóng khác màu",
+            "Lấy được hai quả bóng vàng"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Trong hộp chỉ có một quả bóng đỏ nên không thể lấy được cùng lúc hai quả bóng đỏ. Các sự kiện còn lại đều có thể xảy ra. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác suất thực nghiệm",
+          "kien_thuc": "Xác suất thực nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai thùng quả của một cửa hàng được kiểm tra: thùng thứ nhất có $50$ quả thì $4$ quả hỏng, thùng thứ hai có $80$ quả thì $6$ quả hỏng. So sánh xác suất thực nghiệm của sự kiện \"Quả bị hỏng\" ở hai thùng, khẳng định nào sau đây đúng?",
+          "options": [
+            "Thùng thứ hai cao hơn",
+            "Hai thùng bằng nhau",
+            "Thùng thứ nhất cao hơn",
+            "Thùng thứ hai cao hơn vì có nhiều quả hỏng hơn"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Thùng thứ nhất: $\\dfrac{4}{50} = 8\\%$; thùng thứ hai: $\\dfrac{6}{80} = 7{,}5\\%$. Vì $8\\% > 7{,}5\\%$ nên thùng thứ nhất cao hơn, dù thùng thứ hai có nhiều quả hỏng hơn. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đọc và phân tích biểu đồ cột",
+          "kien_thuc": "Biểu đồ cột",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ cột dưới đây cho biết số khách của một nhà hàng trong bốn ngày. Trung bình mỗi khách trả $120$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-9/kha-cau-09.svg",
+          "options": [
+            "Cả bốn ngày nhà hàng có $300$ khách.",
+            "Số khách tăng liên tục trong bốn ngày.",
+            "Ngày Thứ Sáu số khách tăng $30$% so với ngày Thứ Năm.",
+            "Ngày Thứ Năm nhà hàng thu được khoảng $6$ triệu đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (()=>{const D=[50,65,95,90],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return [S(D)===300,D[3]>D[2]&&D[2]>D[1]&&D[1]>D[0],ok(D[1]/D[0],1.3),D[0]*120===6000]})()})()",
+          "explanation": "a) Đúng. $50 + 65 + 95 + 90 = 300$ (khách).\nb) Sai. Từ Thứ Bảy sang Chủ nhật, số khách giảm từ $95$ xuống $90$.\nc) Đúng. $\\dfrac{65 - 50}{50} = \\dfrac{15}{50} = 30\\%$.\nd) Đúng. $50 \\cdot 120 = 6\\,000$ (nghìn đồng), tức là $6$ triệu đồng."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Kết quả có thể và sự kiện",
+          "kien_thuc": "Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp dưới đây có các tấm thẻ ghi số. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-9/kha-cau-10.svg",
+          "options": [
+            "Có $8$ kết quả có thể.",
+            "Có $4$ kết quả làm cho sự kiện \"Số ghi trên thẻ chia hết cho $3$\" xảy ra.",
+            "Nếu rút được thẻ ghi số $15$ thì sự kiện \"Số ghi trên thẻ là số nguyên tố\" xảy ra.",
+            "Sự kiện \"Số ghi trên thẻ lớn hơn $10$\" chắc chắn xảy ra."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const v=[11,12,13,14,15,16,17,18];return [v.length===8,v.filter(x=>x%3===0).length===4,false,v.every(x=>x>10)]})()",
+          "explanation": "a) Đúng. Trong hộp có $8$ thẻ ghi các số khác nhau từ $11$ đến $18$.\nb) Sai. Chỉ có $12; 15; 18$, tức là $3$ kết quả.\nc) Sai. $15 = 3 \\cdot 5$ là hợp số nên sự kiện không xảy ra.\nd) Đúng. Mọi thẻ đều ghi số lớn hơn $10$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đọc và phân tích bảng thống kê, biểu đồ tranh",
+          "kien_thuc": "Bảng thống kê và biểu đồ tranh",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi số quyển sách mỗi bạn trong một nhóm đã đọc trong tháng. Có bao nhiêu bạn đã đọc ít nhất $3$ quyển sách?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-11.svg",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[1,2,3,4,5],[6,9,7,5,2]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D[1][2]+D[1][3]+D[1][4]})()",
+          "explanation": "Số bạn đọc ít nhất $3$ quyển là số bạn đọc $3; 4$ hoặc $5$ quyển: $7 + 5 + 2 = 14$ (bạn)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đọc và phân tích biểu đồ cột kép",
+          "kien_thuc": "Biểu đồ cột kép",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ cột kép dưới đây cho biết số tiền tiết kiệm của Mai và Nam trong ba tháng. Sau ba tháng, hai bạn góp chung tiền để mua một bộ sách giá $400$ nghìn đồng. Hai bạn còn thiếu bao nhiêu nghìn đồng?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-12.svg",
+          "answer": [
+            "50"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[50,70,60],[40,55,75]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return 400-S(D[0])-S(D[1])})()",
+          "explanation": "Mai tiết kiệm được $50 + 70 + 60 = 180$, Nam tiết kiệm được $40 + 55 + 75 = 170$ (nghìn đồng). Hai bạn có $180 + 170 = 350$, còn thiếu $400 - 350 = 50$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác suất thực nghiệm",
+          "kien_thuc": "Xác suất thực nghiệm",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi kết quả gieo một con xúc xắc. Xác suất thực nghiệm của sự kiện \"Số chấm xuất hiện là ước của $6$\" là bao nhiêu phần trăm?",
+          "image": "hinh/on-tap-chuong-9/kha-cau-13.svg",
+          "answer": [
+            "68"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[1,2,3,4,5,6],[9,6,8,10,6,11]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R((D[1][0]+D[1][1]+D[1][2]+D[1][5])/S(D[1])*100,4)})()",
+          "explanation": "Tổng số lần gieo là $9 + 6 + 8 + 10 + 6 + 11 = 50$. Các ước của $6$ là $1; 2; 3; 6$, xuất hiện $9 + 6 + 8 + 11 = 34$ lần. Xác suất thực nghiệm là $\\dfrac{34}{50} = 68\\%$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Kết quả có thể và sự kiện",
+          "kien_thuc": "Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bốn bạn An, Bình, Chi, Dũng cùng một nhóm. Cô giáo chọn hai bạn: một bạn làm nhóm trưởng và một bạn làm thư kí. Có bao nhiêu kết quả có thể?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "4*3",
+          "explanation": "Có $4$ cách chọn nhóm trưởng. Với mỗi cách chọn đó, có $3$ cách chọn thư kí trong ba bạn còn lại. Có $4 \\cdot 3 = 12$ kết quả có thể."
+        }
+      ]
+    }
+  ]
+}
