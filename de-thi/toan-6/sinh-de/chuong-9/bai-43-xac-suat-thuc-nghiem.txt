@@ -1,0 +1,330 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 43. Xác suất thực nghiệm
+@file bai-43-xac-suat-thuc-nghiem
+@slug bai43-xac-suat-thuc-nghiem
+@hinh bai-43
+@t1 Khả năng xảy ra của một sự kiện | Khả năng xảy ra là một số từ 0 đến 1
+@t2 Tính xác suất thực nghiệm | Xác suất thực nghiệm
+@t3 Tính xác suất thực nghiệm từ bảng, biểu đồ | Xác suất thực nghiệm
+@t4 Tìm số lần khi biết xác suất thực nghiệm | Xác suất thực nghiệm
+@t5 So sánh khả năng xảy ra của các sự kiện | So sánh xác suất thực nghiệm
+@t6 Bài toán thực tế về xác suất thực nghiệm | Vận dụng xác suất thực nghiệm vào thực tế
+
+## tb ABDCCADB nhận biết khả năng xảy ra của một sự kiện, tính xác suất thực nghiệm từ số lần thực hiện và từ bảng thống kê.
+#NB t1 TD
+Q Khả năng xảy ra của một sự kiện bằng $0$ có nghĩa là
+* sự kiện đó không bao giờ xảy ra
+- sự kiện đó chắc chắn xảy ra
+- sự kiện đó ít khi xảy ra nhưng vẫn có thể xảy ra
+- sự kiện đó thường xuyên xảy ra
+E Khả năng xảy ra của một sự kiện được thể hiện bằng một số từ $0$ đến $1$. Số $0$ ứng với sự kiện không bao giờ xảy ra, số $1$ ứng với sự kiện chắc chắn xảy ra.
+#NB t1 TD
+Q Gieo một con xúc xắc. Sự kiện nào sau đây có khả năng xảy ra bằng $1$?
+* Số chấm xuất hiện nhỏ hơn $7$
+- Số chấm xuất hiện bằng $7$
+- Số chấm xuất hiện là số chẵn
+- Số chấm xuất hiện bằng $1$
+E Số chấm xuất hiện chỉ có thể là $1; 2; 3; 4; 5; 6$, đều nhỏ hơn $7$, nên sự kiện đó chắc chắn xảy ra và có khả năng xảy ra bằng $1$.
+#NB t2 TD
+Q Tung một đồng xu $20$ lần, có $9$ lần xuất hiện mặt sấp. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" là
+* $[9|20]$
+- $[11|20]$
+- $[20|9]$
+- $[9|11]$
+V 9/20
+E Xác suất thực nghiệm bằng tỉ số giữa số lần sự kiện xảy ra và tổng số lần thực hiện, tức là $[9|20]$. Phương án @2 là xác suất thực nghiệm của sự kiện "Xuất hiện mặt ngửa".
+#NB t2 TD
+Q Số nào sau đây không thể là xác suất thực nghiệm của một sự kiện?
+* $[5|4]$
+- $[3|4]$
+- $0$
+- $1$
+V [5/4,3/4,0,1].map(x=>x<0||x>1)
+E Số lần sự kiện xảy ra không vượt quá tổng số lần thực hiện nên xác suất thực nghiệm là một số từ $0$ đến $1$. Vì $[5|4] > 1$ nên $[5|4]$ không thể là xác suất thực nghiệm.
+#TH t3 GT
+Q Bảng dưới đây ghi kết quả tung một đồng xu của bạn Mai (mỗi gạch ứng với một lần). Xác suất thực nghiệm của sự kiện "Xuất hiện mặt ngửa" là
+F {tly:{h:['Mặt','Số lần'],r:[['Sấp',12],['Ngửa',8]]}}
+* $[2|5]$
+- $[3|5]$
+- $[2|3]$
+- $[1|2]$
+V D[1]/S(D)
+E Mai đã tung $12 + 8 = 20$ lần, trong đó có $8$ lần xuất hiện mặt ngửa. Xác suất thực nghiệm là $[8|20] = [2|5]$. Phương án @3 lấy số lần ngửa chia cho số lần sấp.
+#TH t3 GT
+Q Bạn Nam quay mũi tên của một tấm bìa $50$ lần và ghi kết quả vào bảng dưới đây. Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu xanh" là
+F {tab:[['Màu','Đỏ','Xanh','Vàng'],['Số lần','13','20','17']]}
+* $40$%
+- $20$%
+- $60$%
+- $34$%
+V D[1][1]/S(D[1])*100
+E Có $20$ lần mũi tên chỉ vào ô màu xanh trong $50$ lần quay. Xác suất thực nghiệm là $[20|50] = 40\%$. Phương án @2 lấy nhầm số lần làm số phần trăm.
+#TH t6 MH,GQ tt
+Q Trong một buổi tập, bạn Khang ném bóng vào rổ $25$ lần, có $17$ lần trúng. Xác suất thực nghiệm của sự kiện "Khang ném không trúng" là
+* $[8|25]$
+- $[17|25]$
+- $[8|17]$
+- $[17|42]$
+V (25-17)/25
+E Số lần ném không trúng là $25 - 17 = 8$. Xác suất thực nghiệm là $[8|25]$. Phương án @2 là xác suất thực nghiệm của sự kiện "Khang ném trúng".
+#TH t5 TD
+Q Khả năng xảy ra của bốn sự kiện I, II, III, IV lần lượt là $0,2; \; 0,85; \; 0,5; \; 0,09$. Sự kiện nào có nhiều khả năng xảy ra nhất?
+* Sự kiện II
+- Sự kiện I
+- Sự kiện III
+- Sự kiện IV
+V [1,0,2,3].map(i=>[0.2,0.85,0.5,0.09][i]===Math.max(0.2,0.85,0.5,0.09))
+E Số thể hiện khả năng xảy ra càng gần $1$ thì sự kiện càng có nhiều khả năng xảy ra. Ta có $0,85 > 0,5 > 0,2 > 0,09$ nên đó là sự kiện II.
+#TH t6 GT,GQ tt
+Q Bạn Hoa ghi lại giờ đến trạm của chuyến xe buýt buổi sáng trong $30$ ngày. Kết quả được cho trong bảng dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Xe đến trạm','Đúng giờ','Muộn','Sớm'],['Số ngày','21','6','3']]}
++ Xác suất thực nghiệm của sự kiện "Xe đến đúng giờ" là $[7|10]$. || $[21|30] = [7|10]$.
+- Xác suất thực nghiệm của sự kiện "Xe đến muộn" là $[1|6]$. || $[6|30] = [1|5]$.
++ Xác suất thực nghiệm của sự kiện "Xe đến sớm" là $10$%. || $[3|30] = [1|10] = 10\%$.
++ Theo kết quả trên, sự kiện "Xe đến đúng giờ" có nhiều khả năng xảy ra hơn sự kiện "Xe đến muộn". || $[21|30] > [6|30]$.
+V [ok(D[1][0]/30,0.7),ok(D[1][1]/30,1/6),ok(D[1][2]/30,0.1),D[1][0]>D[1][1]]
+#TH t3 GT,GQ
+Q Bạn Phúc gieo một con xúc xắc $50$ lần và ghi kết quả vào bảng dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Số chấm','1','2','3','4','5','6'],['Số lần','8','9','10','7','6','10']]}
++ Xác suất thực nghiệm của sự kiện "Xuất hiện mặt $6$ chấm" là $[1|5]$. || $[10|50] = [1|5]$.
++ Có $26$ lần số chấm xuất hiện là số chẵn. || $9 + 7 + 10 = 26$ (lần).
+- Xác suất thực nghiệm của sự kiện "Số chấm xuất hiện là số lẻ" là $[1|2]$. || Số lần xuất hiện số chấm lẻ là $8 + 10 + 6 = 24$, xác suất thực nghiệm là $[24|50] = [12|25]$.
+- Mặt $5$ chấm có xác suất thực nghiệm lớn nhất. || Mặt $5$ chấm chỉ xuất hiện $6$ lần, ít nhất trong các mặt.
+V [ok(D[1][5]/50,0.2),D[1][1]+D[1][3]+D[1][5]===26,ok((D[1][0]+D[1][2]+D[1][4])/50,0.5),D[1][4]===Math.max(...D[1])]
+#TH t2 TD
+Q Tung một đồng xu $40$ lần, có $22$ lần xuất hiện mặt sấp. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt ngửa" là bao nhiêu phần trăm?
+A 45
+V R((40-22)/40*100,4)
+E Số lần xuất hiện mặt ngửa là $40 - 22 = 18$. Xác suất thực nghiệm là $[18|40] = 45\%$.
+#TH t3 GT
+Q Hộp dưới đây có các quả bóng cùng kích thước. Bạn Lan lấy ngẫu nhiên một quả bóng, ghi lại màu rồi trả lại hộp, lặp lại $25$ lần thì được $9$ lần bóng đỏ, $16$ lần bóng xanh. Xác suất thực nghiệm của sự kiện "Lấy được bóng xanh" là bao nhiêu? (Viết kết quả dưới dạng số thập phân)
+F {box:[['đỏ',2],['xanh',3]]}
+A 0,64
+V 16/25
+E Lan lấy được bóng xanh $16$ lần trong $25$ lần. Xác suất thực nghiệm là $[16|25] = 0,64$. (Xác suất thực nghiệm tính theo số lần lấy, không tính theo số bóng trong hộp.)
+#VD t4 TD,GQ
+Q Bạn Tú quay mũi tên của một tấm bìa $60$ lần. Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu đỏ" là $0,3$. Mũi tên đã chỉ vào ô màu đỏ bao nhiêu lần?
+A 18
+V R(60*0.3,4)
+E Số lần mũi tên chỉ vào ô màu đỏ là $60 \cdot 0,3 = 18$ (lần).
+#VD t6 MH,GQ tt
+Q Một nhà máy kiểm tra $200$ chiếc bút thì có $6$ chiếc bị lỗi. Xác suất thực nghiệm của sự kiện "Chiếc bút bị lỗi" là bao nhiêu phần trăm?
+A 3
+V R(6/200*100,4)
+E Xác suất thực nghiệm là $[6|200] = [3|100] = 3\%$.
+
+## kha DCBACDAB tính xác suất thực nghiệm từ bảng và biểu đồ, tìm số lần khi biết xác suất thực nghiệm, so sánh khả năng xảy ra của các sự kiện.
+#TH t1 GT,TD
+Q Hộp dưới đây có các quả bóng cùng kích thước. Lấy ngẫu nhiên một quả bóng từ hộp. Khẳng định nào sau đây đúng?
+F {box:[['đỏ',4],['vàng',2]]}
+* Khả năng lấy được quả bóng đỏ hoặc vàng bằng $1$
+- Khả năng lấy được quả bóng đỏ bằng $1$
+- Khả năng lấy được quả bóng vàng bằng $0$
+- Khả năng lấy được quả bóng xanh bằng $1$
+E Trong hộp chỉ có bóng đỏ và bóng vàng nên chắc chắn lấy được bóng đỏ hoặc vàng. Có thể lấy được bóng vàng nên khả năng lấy được bóng vàng khác $0$, khả năng lấy được bóng đỏ khác $1$; khả năng lấy được bóng xanh bằng $0$.
+#TH t3 GT
+Q Bạn Hà gieo một con xúc xắc nhiều lần và ghi kết quả vào bảng (mỗi gạch ứng với một lần). Xác suất thực nghiệm của sự kiện "Số chấm xuất hiện nhỏ hơn $3$" là
+F {tly:{h:['Số chấm','Số lần'],r:[['1',5],['2',7],['3',8],['4',6],['5',4],['6',10]]}}
+* $30$%
+- $50$%
+- $12$%
+- $17,5$%
+V R((D[0]+D[1])/S(D)*100,4)
+E Hà đã gieo $5 + 7 + 8 + 6 + 4 + 10 = 40$ lần. Số chấm nhỏ hơn $3$ là $1$ hoặc $2$, xuất hiện $5 + 7 = 12$ lần. Xác suất thực nghiệm là $[12|40] = 30\%$. Phương án @2 tính cả mặt $3$ chấm.
+#TH t3 GT
+Q Biểu đồ cột dưới đây cho biết kết quả quay mũi tên của một tấm bìa. Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu vàng" là
+F {bar:{t:'Kết quả quay mũi tên',y:'Số lần',x:'Màu',c:['Đỏ','Xanh','Vàng','Tím'],v:[16,24,28,12],step:4}}
+* $[7|20]$
+- $[7|13]$
+- $[3|10]$
+- $[1|4]$
+V D[2]/S(D)
+E Tổng số lần quay là $16 + 24 + 28 + 12 = 80$. Xác suất thực nghiệm là $[28|80] = [7|20]$. Phương án @2 lấy $28$ chia cho số lần chỉ vào các ô màu khác.
+#VD t4 TD,GQ
+Q Một xạ thủ bắn một số lần vào bia, có $36$ lần trúng tâm. Xác suất thực nghiệm của sự kiện "Bắn trúng tâm" là $0,72$. Xạ thủ đã bắn tất cả bao nhiêu lần?
+* $50$
+- $26$
+- $72$
+- $64$
+V R(36/0.72,4)
+E Tổng số lần bắn là $36 : 0,72 = 50$ (lần). Phương án @2 tính nhầm $36 \cdot 0,72$.
+#VD t5 GT,GQ
+Q Bốn bạn tập ném bóng vào rổ, kết quả được cho trong bảng dưới đây. Bạn nào có xác suất thực nghiệm ném trúng cao nhất?
+F {tab:[['Tên','An','Bình','Chi','Dũng'],['Số lần ném','20','25','40','50'],['Số lần trúng','13','18','26','33']]}
+* Bình
+- An
+- Chi
+- Dũng
+V (()=>{const e=D[1].map((x,i)=>D[2][i]/x),M=Math.max(...e);return [1,0,2,3].map(i=>e[i]===M)})()
+E Xác suất thực nghiệm ném trúng: An $[13|20] = 65\%$; Bình $[18|25] = 72\%$; Chi $[26|40] = 65\%$; Dũng $[33|50] = 66\%$. Bình cao nhất. Phương án @4 chọn theo số lần trúng nhiều nhất.
+#VD t6 GT,GQ tt
+Q Một cửa hàng ghi lại cỡ áo mà $80$ khách hàng đã mua trong bảng dưới đây, một số liệu bị mờ. Xác suất thực nghiệm của sự kiện "Khách mua áo cỡ L" là
+F {tab:[['Cỡ áo','S','M','L','XL'],['Số khách','14','30','?','12']]}
+* $30$%
+- $24$%
+- $70$%
+- $37,5$%
+V R((80-D[1][0]-D[1][1]-D[1][3])/80*100,4)
+E Số khách mua áo cỡ L là $80 - 14 - 30 - 12 = 24$. Xác suất thực nghiệm là $[24|80] = 30\%$. Phương án @2 lấy nhầm số khách làm số phần trăm; phương án @4 ứng với cỡ M.
+#TH t2 TD
+Q Bạn Lan và bạn Mai cùng tung một đồng xu. Lan tung $20$ lần được $11$ lần sấp, Mai tung $50$ lần được $26$ lần sấp. Khẳng định nào sau đây đúng?
+* Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" theo kết quả của hai bạn khác nhau
+- Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" theo kết quả của hai bạn bằng nhau vì cùng một đồng xu
+- Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" theo kết quả của Mai lớn hơn vì Mai có nhiều lần sấp hơn
+- Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" theo kết quả của Lan là $[11|9]$
+V [11/20!==26/50,11/20===26/50,26/50>11/20,false]
+E Theo kết quả của Lan là $[11|20] = 55\%$, của Mai là $[26|50] = 52\%$. Xác suất thực nghiệm phụ thuộc vào người thực hiện và số lần thực hiện nên có thể khác nhau.
+#VD t3 GT,GQ
+Q Bảng dưới đây ghi kết quả $100$ lần gieo cùng lúc hai con xúc xắc và tính tổng số chấm. Xác suất thực nghiệm của sự kiện "Tổng số chấm lớn hơn $8$" là
+F {tab:[['Tổng số chấm','2 đến 4','5','6','7','8','9','10 đến 12'],['Số lần','15','12','14','17','13','11','18']]}
+* $29$%
+- $42$%
+- $11$%
+- $18$%
+V R((D[1][5]+D[1][6])/S(D[1])*100,4)
+E Tổng lớn hơn $8$ gồm tổng bằng $9$ và tổng từ $10$ đến $12$, xảy ra $11 + 18 = 29$ lần trong $100$ lần. Xác suất thực nghiệm là $[29|100] = 29\%$. Phương án @2 tính cả tổng bằng $8$.
+#VD t6 GT,GQ tt
+Q Một phòng khám ghi lại kết quả đo thị lực của $120$ học sinh trong bảng dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Kết quả','Không cận thị','Cận thị nhẹ','Cận thị vừa','Cận thị nặng'],['Số học sinh','72','30','12','6']]}
++ Xác suất thực nghiệm của sự kiện "Học sinh không bị cận thị" là $60$%. || $[72|120] = 60\%$.
+- Xác suất thực nghiệm của sự kiện "Học sinh bị cận thị" là $25$%. || Số học sinh bị cận thị là $30 + 12 + 6 = 48$, xác suất thực nghiệm là $[48|120] = 40\%$; $25\%$ chỉ ứng với cận thị nhẹ.
++ Xác suất thực nghiệm của sự kiện "Học sinh bị cận thị nặng" là $0,05$. || $[6|120] = 0,05$.
+- Xác suất thực nghiệm của sự kiện "Học sinh bị cận thị vừa" gấp ba lần của sự kiện "Học sinh bị cận thị nặng". || $12 : 6 = 2$ nên chỉ gấp hai lần.
+V [ok(D[1][0]/120,0.6),ok((D[1][1]+D[1][2]+D[1][3])/120,0.25),ok(D[1][3]/120,0.05),D[1][2]===3*D[1][3]]
+#TH t3 GT,GQ
+Q Bạn Quân quay mũi tên của tấm bìa dưới đây $60$ lần. Kết quả: ô số $1$ có $11$ lần, ô số $2$ có $18$ lần, ô số $3$ có $16$ lần, còn lại là ô số $4$. Xét tính đúng sai của các khẳng định sau:
+F {spin:{s:['1','2','3','4'],a:1}}
++ Mũi tên chỉ vào ô số $4$ đúng $15$ lần. || $60 - 11 - 18 - 16 = 15$ (lần).
++ Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô số $2$" là $[3|10]$. || $[18|60] = [3|10]$.
++ Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô ghi số chẵn" là $55$%. || Số lần chỉ vào ô số $2$ hoặc $4$ là $18 + 15 = 33$; $[33|60] = 55\%$.
+- Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô ghi số lẻ" là $[1|2]$. || Số lần chỉ vào ô số $1$ hoặc $3$ là $11 + 16 = 27$; $[27|60] = [9|20]$.
+V [60-11-18-16===15,ok(18/60,0.3),ok((18+15)/60,0.55),ok(27/60,0.5)]
+#TH t3 GT
+Q Bảng dưới đây ghi kết quả các trận đấu của một đội bóng trong mùa giải. Xác suất thực nghiệm của sự kiện "Đội bóng không thua" là bao nhiêu phần trăm?
+F {tab:[['Kết quả','Thắng','Hoà','Thua'],['Số trận','13','6','6']]}
+A 76
+V R((D[1][0]+D[1][1])/S(D[1])*100,4)
+E Đội bóng đá $13 + 6 + 6 = 25$ trận, trong đó không thua $13 + 6 = 19$ trận. Xác suất thực nghiệm là $[19|25] = 76\%$.
+#VD t4 GT,GQ
+Q Bạn Vân tung một đồng xu $80$ lần. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" là $[9|20]$. Số lần xuất hiện mặt ngửa nhiều hơn số lần xuất hiện mặt sấp bao nhiêu lần?
+A 8
+V 80-2*(80*9/20)
+E Số lần xuất hiện mặt sấp là $80 \cdot [9|20] = 36$. Số lần xuất hiện mặt ngửa là $80 - 36 = 44$. Hiệu là $44 - 36 = 8$ (lần).
+#VD t6 MH,GQ tt
+Q Người ta kiểm tra ngẫu nhiên $150$ quả trứng thì có $6$ quả bị hỏng. Nếu xác suất thực nghiệm của sự kiện "Quả trứng bị hỏng" vẫn như vậy thì trong $2 000$ quả trứng có khoảng bao nhiêu quả bị hỏng?
+A 80
+V 2000*6/150
+E Xác suất thực nghiệm là $[6|150] = [1|25]$. Trong $2 000$ quả trứng có khoảng $2 000 \cdot [1|25] = 80$ quả bị hỏng.
+#VD t2 TD,GQ
+Q Trong $30$ lần gieo đầu tiên của một con xúc xắc có $4$ lần xuất hiện mặt $6$ chấm. Gieo tiếp $20$ lần nữa thì có thêm $6$ lần xuất hiện mặt $6$ chấm. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt $6$ chấm" sau tất cả các lần gieo là bao nhiêu? (Viết kết quả dưới dạng số thập phân)
+A 0,2
+V (4+6)/(30+20)
+E Tổng số lần gieo là $30 + 20 = 50$, mặt $6$ chấm xuất hiện $4 + 6 = 10$ lần. Xác suất thực nghiệm là $[10|50] = 0,2$.
+
+## gioi CADBBDCA vận dụng xác suất thực nghiệm để tìm số liệu chưa biết, ước lượng trong thực tế và so sánh khả năng xảy ra của các sự kiện.
+#TH t5 GT,GQ
+Q Bảng dưới đây ghi kết quả gieo một con xúc xắc $60$ lần. Sự kiện nào sau đây có xác suất thực nghiệm lớn nhất?
+F {tab:[['Số chấm','1','2','3','4','5','6'],['Số lần','14','8','9','11','7','11']]}
+* Số chấm xuất hiện nhỏ hơn $4$
+- Số chấm xuất hiện là số chẵn
+- Số chấm xuất hiện lớn hơn $3$
+- Số chấm xuất hiện là số nguyên tố
+V (()=>{const v=D[1],e=[v[0]+v[1]+v[2],v[1]+v[3]+v[5],v[3]+v[4]+v[5],v[1]+v[2]+v[4]],M=Math.max(...e);return e.map(x=>x===M)})()
+E Số lần xảy ra: nhỏ hơn $4$ là $14 + 8 + 9 = 31$; số chẵn là $8 + 11 + 11 = 30$; lớn hơn $3$ là $11 + 7 + 11 = 29$; số nguyên tố là $8 + 9 + 7 = 24$. Cùng tổng số lần gieo nên sự kiện xảy ra nhiều lần nhất có xác suất thực nghiệm lớn nhất.
+#VD t4 GT,GQ
+Q Trong hộp có các quả bóng đỏ, xanh, vàng. Bạn Minh lấy ngẫu nhiên một quả, ghi lại màu rồi trả lại hộp, lặp lại $80$ lần. Kết quả được cho trong bảng dưới đây, hai số liệu bị mờ. Biết xác suất thực nghiệm của sự kiện "Lấy được bóng đỏ" là $35$%. Số lần lấy được bóng vàng là
+F {tab:[['Màu','Đỏ','Xanh','Vàng'],['Số lần','?','33','?']]}
+* $19$
+- $28$
+- $47$
+- $12$
+V R(80-80*0.35-D[1][1],4)
+E Số lần lấy được bóng đỏ là $80 \cdot 35\% = 28$. Số lần lấy được bóng vàng là $80 - 28 - 33 = 19$. Phương án @2 là số lần lấy được bóng đỏ; phương án @4 lấy nhầm $35$ làm số lần lấy được bóng đỏ.
+#VD t2 TD,GQ
+Q Bạn Sơn đã ném bóng vào rổ $20$ lần, có $9$ lần trúng. Sơn ném tiếp $10$ lần nữa. Để xác suất thực nghiệm của sự kiện "Ném trúng" sau $30$ lần ném đúng bằng $[1|2]$ thì trong $10$ lần ném tiếp theo, số lần trúng phải là
+* $6$
+- $5$
+- $15$
+- $1$
+V 30/2-9
+E Sau $30$ lần ném phải có $30 \cdot [1|2] = 15$ lần trúng. Số lần trúng trong $10$ lần sau là $15 - 9 = 6$. Phương án @3 là tổng số lần trúng; phương án @2 là một nửa của $10$ lần sau.
+#VD t6 MH,GQ tt
+Q Để ước lượng số cá trong hồ, người ta bắt $60$ con, đánh dấu rồi thả lại. Vài ngày sau, bắt ngẫu nhiên $50$ con thì thấy có $4$ con được đánh dấu. Coi tỉ lệ cá được đánh dấu trong hồ bằng xác suất thực nghiệm của sự kiện "Bắt được cá có đánh dấu". Số cá trong hồ khoảng
+* $750$ con
+- $240$ con
+- $3 000$ con
+- $200$ con
+V 60/(4/50)
+E Xác suất thực nghiệm bắt được cá có đánh dấu là $[4|50] = [2|25]$. Như vậy $60$ con cá được đánh dấu chiếm khoảng $[2|25]$ số cá trong hồ. Số cá trong hồ khoảng $60 : [2|25] = 750$ (con).
+#VD t3 GT,GQ
+Q Hai bạn An và Bình cùng gieo một con xúc xắc, số lần xuất hiện mặt $6$ chấm và các mặt khác được cho trong biểu đồ cột kép dưới đây. Gộp kết quả của hai bạn, xác suất thực nghiệm của sự kiện "Xuất hiện mặt $6$ chấm" là
+F {bar:{t:'Kết quả gieo xúc xắc',y:'Số lần',x:'Tên',c:['An','Bình'],v:[[7,11],[33,49]],leg:['Mặt 6 chấm','Mặt khác'],step:10}}
+* $18$%
+- $36$%
+- $17,5$%
+- $22$%
+V R(S(D[0])/(S(D[0])+S(D[1]))*100,4)
+E Hai bạn gieo tất cả $7 + 33 + 11 + 49 = 100$ lần, mặt $6$ chấm xuất hiện $7 + 11 = 18$ lần. Xác suất thực nghiệm là $[18|100] = 18\%$. Phương án @3 chỉ tính kết quả của An ($[7|40]$).
+#VD t6 GT,GQ tt
+Q Một cửa hàng thống kê loại trà mà $120$ khách đã mua trong bảng dưới đây. Ngày mai cửa hàng dự kiến có $200$ khách, mỗi khách mua một cốc. Dựa vào xác suất thực nghiệm, cửa hàng nên chuẩn bị khoảng bao nhiêu cốc trà đào?
+F {tab:[['Loại trà','Trà đào','Trà chanh','Trà sữa'],['Số khách','42','33','45']]}
+* $70$
+- $42$
+- $84$
+- $75$
+V R(D[1][0]/S(D[1])*200,4)
+E Xác suất thực nghiệm của sự kiện "Khách mua trà đào" là $[42|120] = [7|20]$. Với $200$ khách, cần khoảng $200 \cdot [7|20] = 70$ cốc trà đào. Phương án @4 là số cốc trà sữa cần chuẩn bị.
+#VD t5 GT,GQ
+Q Ba bạn Hùng, Lâm, Nam luyện sút phạt đền. Kết quả được cho trong bảng dưới đây. Sắp xếp các bạn theo thứ tự xác suất thực nghiệm sút thành công giảm dần là
+F {tab:[['Tên','Hùng','Lâm','Nam'],['Số lần sút','30','25','40'],['Số lần thành công','21','18','29']]}
+* Nam, Lâm, Hùng
+- Nam, Hùng, Lâm
+- Hùng, Lâm, Nam
+- Lâm, Nam, Hùng
+V (()=>{const e=D[1].map((x,i)=>[D[2][i]/x,'HLN'[i]]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');return ['NLH','NHL','HLN','LNH'].map(s=>s===e)})()
+E Hùng: $[21|30] = 70\%$; Lâm: $[18|25] = 72\%$; Nam: $[29|40] = 72,5\%$. Vì $72,5\% > 72\% > 70\%$ nên thứ tự giảm dần là Nam, Lâm, Hùng. Phương án @2 xếp theo số lần thành công.
+#VD t4 TD,GQ
+Q Bạn Trang tung một đồng xu một số lần. Số lần xuất hiện mặt sấp nhiều hơn số lần xuất hiện mặt ngửa là $6$ lần và xác suất thực nghiệm của sự kiện "Xuất hiện mặt sấp" là $55$%. Trang đã tung đồng xu bao nhiêu lần?
+* $60$
+- $55$
+- $33$
+- $120$
+V R(6/(0.55-0.45),4)
+E Xác suất thực nghiệm của sự kiện "Xuất hiện mặt ngửa" là $100\% - 55\% = 45\%$. Số lần sấp nhiều hơn số lần ngửa $6$ lần, ứng với $55\% - 45\% = 10\%$ tổng số lần. Tổng số lần tung là $6 : 10\% = 60$. Phương án @3 là số lần xuất hiện mặt sấp.
+#VD t6 GT,GQ tt
+Q Một trạm khí tượng ghi lại số ngày mưa trong bốn tháng, kết quả được cho trong bảng dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tháng','Tháng 6','Tháng 7','Tháng 8','Tháng 9'],['Số ngày trong tháng','30','31','31','30'],['Số ngày mưa','12','16','18','15']]}
++ Xác suất thực nghiệm của sự kiện "Ngày có mưa" trong tháng 6 là $40$%. || $[12|30] = 40\%$.
++ Xác suất thực nghiệm của sự kiện "Ngày có mưa" tính chung cả bốn tháng là $50$%. || Bốn tháng có $30 + 31 + 31 + 30 = 122$ ngày, trong đó có $12 + 16 + 18 + 15 = 61$ ngày mưa; $[61|122] = 50\%$.
+- Trong tháng 7, sự kiện "Ngày không mưa" có xác suất thực nghiệm lớn hơn sự kiện "Ngày có mưa". || Tháng 7 có $31 - 16 = 15$ ngày không mưa, ít hơn $16$ ngày mưa.
++ Tháng có xác suất thực nghiệm của sự kiện "Ngày có mưa" lớn nhất là tháng 8. || Tháng 8 là $[18|31] > [1|2]$ và $[18|31] > [16|31]$; tháng 9 là $[15|30] = [1|2]$; tháng 6 là $[12|30] < [1|2]$.
+V (()=>{const e=D[1].map((x,i)=>D[2][i]/x);return [ok(e[0],0.4),ok(S(D[2])/S(D[1]),0.5),15>16,Math.max(...e)===e[2]]})()
+#VDC t3 GT,GQ
+Q Bạn Kiên quay mũi tên của một tấm bìa $50$ lần, kết quả được cho trong biểu đồ dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Kết quả 50 lần quay',y:'Số lần',x:'Màu',c:['Đỏ','Xanh','Vàng','Tím'],v:[13,17,8,12],step:5}}
+- Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu xanh" là $17$%. || $[17|50] = 34\%$.
++ Xác suất thực nghiệm của sự kiện "Mũi tên không chỉ vào ô màu tím" là $0,76$. || $[50 - 12|50] = [38|50] = 0,76$.
+- Nếu quay thêm $10$ lần và cả $10$ lần mũi tên đều chỉ vào ô màu vàng thì xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu vàng" là $36$%. || Khi đó số lần chỉ vào ô màu vàng là $18$ trong tổng số $60$ lần; $[18|60] = 30\%$.
++ Nếu quay thêm $10$ lần và không lần nào mũi tên chỉ vào ô màu tím thì xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu tím" giảm đi $4$% (từ $24$% xuống $20$%). || Trước đó là $[12|50] = 24\%$, sau đó là $[12|60] = 20\%$.
+V [ok(D[1]/50,0.17),ok((50-D[3])/50,0.76),ok((D[2]+10)/60,0.36),ok(D[3]/50,0.24)&&ok(D[3]/60,0.2)]
+#VD t2 TD,GQ
+Q Một con xúc xắc được gieo $75$ lần. Xác suất thực nghiệm của sự kiện "Số chấm xuất hiện là số chẵn" là $0,48$ và mặt $1$ chấm, mặt $3$ chấm xuất hiện tất cả $24$ lần. Mặt $5$ chấm xuất hiện bao nhiêu lần?
+A 15
+V R(75-75*0.48-24,4)
+E Số lần xuất hiện số chấm chẵn là $75 \cdot 0,48 = 36$. Số lần xuất hiện số chấm lẻ là $75 - 36 = 39$. Mặt $5$ chấm xuất hiện $39 - 24 = 15$ (lần).
+#VD t6 MH,GQ tt
+Q Bác Hải gieo thử $160$ hạt giống thì có $136$ hạt nảy mầm. Dựa vào xác suất thực nghiệm này, bác cần gieo khoảng bao nhiêu hạt để có $425$ hạt nảy mầm?
+A 500
+V R(425/(136/160),4)
+E Xác suất thực nghiệm của sự kiện "Hạt nảy mầm" là $[136|160] = [17|20]$. Số hạt cần gieo khoảng $425 : [17|20] = 425 \cdot [20|17] = 500$ (hạt).
+#VD t5 GT,GQ
+Q Bạn Long luyện ném phi tiêu trong ba tuần, kết quả được cho trong bảng dưới đây. Tính chung cả ba tuần, xác suất thực nghiệm của sự kiện "Ném trúng vòng $10$" là bao nhiêu phần trăm?
+F {tab:[['Tuần','1','2','3'],['Số lần ném','40','60','100'],['Số lần trúng vòng 10','10','21','45']]}
+A 38
+V R(S(D[2])/S(D[1])*100,4)
+E Cả ba tuần Long ném $40 + 60 + 100 = 200$ lần, trúng vòng $10$ là $10 + 21 + 45 = 76$ lần. Xác suất thực nghiệm là $[76|200] = 38\%$.
+#VDC t4 TD,GQ
+Q Bạn Thảo đã ném bóng $40$ lần, có $22$ lần trúng. Thảo ném tiếp và tất cả các lần ném tiếp theo đều trúng. Cần ném tiếp ít nhất bao nhiêu lần để xác suất thực nghiệm của sự kiện "Ném trúng" đạt từ $70$% trở lên?
+A 20
+V [...Array(100).keys()].find(k=>(22+k)*10>=7*(40+k))
+E Số lần ném không trúng luôn là $40 - 22 = 18$ lần. Muốn xác suất thực nghiệm ném trúng từ $70\%$ trở lên thì $18$ lần không trúng chiếm nhiều nhất $30\%$ tổng số lần ném. Khi $18$ lần chiếm đúng $30\%$ thì tổng số lần ném là $18 : 30\% = 60$. Vậy cần ném tiếp ít nhất $60 - 40 = 20$ lần.

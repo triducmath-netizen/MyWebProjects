@@ -1,0 +1,331 @@
+@chapter Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn
+@topic Ôn tập Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn
+@file on-tap-chuong-6
+@slug on-tap-chuong-6
+@hinh on-tap-chuong-6
+@t1 Giá trị và hệ số của hàm số y = ax² | Tính giá trị, xác định hệ số a, dấu của a
+@t2 Đồ thị của hàm số y = ax² | Đọc đồ thị, tính đối xứng, điểm thuộc parabol
+@t3 Phương trình bậc hai và biệt thức | Công thức nghiệm, điều kiện có nghiệm, số nghiệm
+@t4 Định lí Viète và ứng dụng | Tổng và tích hai nghiệm, biểu thức đối xứng, lập phương trình
+@t5 Giải bài toán bằng cách lập phương trình | Chọn ẩn, lập và giải phương trình bậc hai, đối chiếu điều kiện
+@t6 Bài toán thực tế về hàm số y = ax² và phương trình bậc hai | Mô hình hoá tình huống thực tế
+
+## tb BCADDBAC giá trị và đồ thị hàm số bậc hai dạng đơn giản, biệt thức, định lí Viète, lập phương trình và tình huống thực tế.
+#NB t1 TD bm
+Q Cho hàm số $y = -5x^2$. Giá trị của $y$ khi $x = 2$ là
+* $-20$
+- $20$
+- $-10$
+- $-100$
+V -5*2*2
+E Thay $x = 2$: $y = -5 · 2^2 = -5 · 4 = -20$. Phương án @4 sai vì tính $(-5 · 2)^2$ rồi thêm dấu trừ.
+#NB t2 GT,TD
+Q Đường cong ở hình bên là đồ thị của hàm số nào sau đây?
+F {u:44,ax:[-3.6,3.6,-4.6,1.2],g:[-3,-4,3,1],xt:[-2,2],yt:[-2],fn:['-0.5*x*x'],p:{A:[2,-2,'ne'],B:[-2,-2,'nw']}}
+* $y = -\dfrac{1}{2}x^2$
+- $y = \dfrac{1}{2}x^2$
+- $y = -2x^2$
+- $y = -x^2$
+V [-0.5,0.5,-2,-1].map(a=>ok(a*4,-2))
+E Đồ thị nằm phía dưới trục hoành nên $a < 0$. Đồ thị đi qua điểm $(2; -2)$ nên $a · 2^2 = -2$, suy ra $a = -\dfrac{1}{2}$.
+#NB t3 TD bm
+Q Biệt thức $\Delta$ của phương trình $3x^2 - 7x + 2 = 0$ bằng
+* $25$
+- $73$
+- $43$
+- $-31$
+V 49-4*3*2
+E $\Delta = b^2 - 4ac = (-7)^2 - 4 · 3 · 2 = 49 - 24 = 25$. Phương án @2 cộng nhầm $24$; phương án @4 lấy $b = -7$ thay cho $b^2$.
+#TH t3 TD
+Q Phương trình nào sau đây có nghiệm kép?
+* $x^2 - 14x + 49 = 0$
+- $x^2 + 49 = 0$
+- $x^2 - 49 = 0$
+- $x^2 - 7x = 0$
+V [[1,-14,49],[1,0,49],[1,0,-49],[1,-7,0]].map(c=>ok(c[1]*c[1]-4*c[0]*c[2],0))
+E Phương trình $x^2 - 14x + 49 = 0$ có $\Delta' = (-7)^2 - 49 = 0$ nên có nghiệm kép $x = 7$. Phương trình ở phương án @2 vô nghiệm; hai phương trình còn lại có hai nghiệm phân biệt.
+#TH t4 TD,GQ
+Q Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 + 8x - 5 = 0$. Giá trị của biểu thức $x_1 + x_2 + x_1x_2$ là
+* $-13$
+- $13$
+- $3$
+- $-3$
+V -8+(-5)
+M Phải dùng định lí Viète, hai nghiệm là số vô tỉ.
+E Vì $ac < 0$ nên phương trình có hai nghiệm phân biệt. Theo định lí Viète: $x_1 + x_2 = -8$, $x_1x_2 = -5$. Do đó $x_1 + x_2 + x_1x_2 = -8 + (-5) = -13$. Phương án @3 quên dấu trừ ở tổng hai nghiệm.
+#TH t4 TD
+Q Phương trình bậc hai nhận hai số $3$ và $-8$ làm nghiệm là
+* $x^2 + 5x - 24 = 0$
+- $x^2 - 5x - 24 = 0$
+- $x^2 + 5x + 24 = 0$
+- $x^2 - 11x - 24 = 0$
+V [[5,-24],[-5,-24],[5,24],[-11,-24]].map(c=>ok(9+3*c[0]+c[1],0)&&ok(64-8*c[0]+c[1],0))
+E Tổng hai số là $3 + (-8) = -5$, tích hai số là $3 · (-8) = -24$. Hai số là nghiệm của phương trình $x^2 - (-5)x - 24 = 0$, tức là $x^2 + 5x - 24 = 0$.
+#TH t5 MH tt
+Q Một phòng học có nền hình chữ nhật với chu vi $30$ m và diện tích $54$ m$^2$ (hình bên). Gọi chiều rộng của nền phòng là $x$ (m). Phương trình để tìm $x$ là
+F {u:32,p:{A:[0,0],B:[9,0],C:[9,6],D:[0,6]},fill:['A B C D'],sg:['A B','B C','C D','D A'],tx:[[4.5,3,'54 m²',{size:20}],[-0.6,3,'x',{it:true,size:21}]]}
+* $x(15 - x) = 54$
+- $x(30 - x) = 54$
+- $x(15 + x) = 54$
+- $2x(15 - x) = 54$
+V [x=>x*(15-x),x=>x*(30-x),x=>x*(15+x),x=>2*x*(15-x)].map(f=>ok(f(6),54))
+E Nửa chu vi là $30 : 2 = 15$ (m) nên chiều dài là $15 - x$ (m). Diện tích bằng $54$ m$^2$ nên $x(15 - x) = 54$. Phương án @2 dùng nhầm cả chu vi thay cho nửa chu vi.
+#TH t6 MH,GQ tt
+Q Một viên bi lăn không vận tốc đầu trên một máng nghiêng dài $10$ m. Quãng đường viên bi lăn được sau $t$ giây là $s = 0,5t^2$ (m). Thời gian để viên bi lăn được $8$ m là
+* $4$ giây
+- $16$ giây
+- $2$ giây
+- $8$ giây
+V Math.sqrt(8/0.5)
+E Ta có $0,5t^2 = 8$ nên $t^2 = 16$. Vì $t > 0$ nên $t = 4$ (giây). Phương án @2 quên khai căn bậc hai.
+#TH t2 TD,GT
+Q Cho hàm số $y = \dfrac{1}{3}x^2$ có đồ thị $(P)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {u:34,ax:[-4.8,4.8,-0.9,5.6],xt:[-3,3],yt:[3],fn:['x*x/3'],p:{M:[3,3,'se'],Q:[-3,3],R:[0,3]},ds:['Q M'],tx:[[-4.5,4.2,'(P)',{it:true}]]}
++ $(P)$ nằm phía trên trục hoành và O là điểm thấp nhất của $(P)$. || Vì $a = \dfrac{1}{3} > 0$ nên đồ thị nằm phía trên trục hoành, đỉnh O là điểm thấp nhất.
+- Điểm $A(-3; -3)$ thuộc $(P)$. || Khi $x = -3$ thì $y = \dfrac{1}{3} · (-3)^2 = 3 \ne -3$.
++ Trên $(P)$ có đúng hai điểm có tung độ bằng $12$. || $\dfrac{1}{3}x^2 = 12$ khi $x^2 = 36$, tức là $x = 6$ hoặc $x = -6$. Hai điểm đó là $(6; 12)$ và $(-6; 12)$.
+- Khi giá trị của $x$ tăng lên $3$ lần thì giá trị tương ứng của $y$ cũng tăng lên $3$ lần (với $x \ne 0$). || Thay $x$ bởi $3x$ ta được $\dfrac{1}{3}(3x)^2 = 9 · \dfrac{1}{3}x^2$ nên $y$ tăng lên $9$ lần.
+V [1/3>0,ok(9/3,-3),rts(1/3,0,-12).length===2,ok((3*2)**2/3,3*4/3)]
+#TH t6 MH,GQ tt
+Q Một cửa hàng ước tính: nếu bán $x$ chiếc áo phông mỗi tháng thì giá bán mỗi chiếc là $p = 100 - 0,5x$ (nghìn đồng), nên doanh thu mỗi tháng là $R = x(100 - 0,5x)$ (nghìn đồng). Xét tính đúng sai của các khẳng định sau:
+- Nếu bán $40$ chiếc áo thì giá mỗi chiếc là $90$ nghìn đồng. || $p = 100 - 0,5 · 40 = 80$ (nghìn đồng).
++ Nếu bán $40$ chiếc áo thì doanh thu là $3,2$ triệu đồng. || $R = 40 · 80 = 3200$ (nghìn đồng), tức là $3,2$ triệu đồng.
++ Để doanh thu đạt $4,8$ triệu đồng thì $x$ là nghiệm của phương trình $x^2 - 200x + 9600 = 0$. || $x(100 - 0,5x) = 4800$ hay $0,5x^2 - 100x + 4800 = 0$. Nhân hai vế với $2$ được $x^2 - 200x + 9600 = 0$.
++ Nếu doanh thu đạt $4,8$ triệu đồng và số áo bán được ít hơn $100$ chiếc thì cửa hàng đã bán $80$ chiếc. || Phương trình $x^2 - 200x + 9600 = 0$ có $\Delta' = 100^2 - 9600 = 400$, hai nghiệm là $120$ và $80$. Vì $x < 100$ nên $x = 80$.
+M Phải tự lập phương trình từ tình huống doanh thu.
+V [ok(100-20,90),ok(40*(100-20),3200),rts(1,-200,9600).every(x=>ok(x*(100-0.5*x),4800)),eq(rts(1,-200,9600).filter(x=>x<100),[80])]
+#TH t1 TD
+Q Biết đồ thị của hàm số $y = ax^2$ $(a \ne 0)$ đi qua điểm $M(-4; 8)$. Tìm hệ số $a$.
+N Chỉ cần thay toạ độ điểm vào công thức, không cần hình.
+A 0,5
+V 8/16
+E Đồ thị đi qua $M(-4; 8)$ nên $8 = a · (-4)^2$, tức là $16a = 8$. Suy ra $a = 0,5$.
+#TH t3 TD
+Q Biết phương trình $x^2 + mx - 18 = 0$ (ẩn $x$) có một nghiệm bằng $3$. Tìm $m$.
+A 3
+V (18-9)/3
+E Thay $x = 3$ vào phương trình: $9 + 3m - 18 = 0$, suy ra $3m = 9$ và $m = 3$.
+#VD t4 TD,GQ
+Q Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 - 3x - 2 = 0$. Không giải phương trình, tính $x_1^2 + x_2^2$.
+A 13
+V 9-2*(-2)
+M Phải biến đổi rồi dùng định lí Viète, hai nghiệm là số vô tỉ.
+E Vì $ac < 0$ nên phương trình có hai nghiệm phân biệt. Theo định lí Viète: $x_1 + x_2 = 3$, $x_1x_2 = -2$. Vậy $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 9 + 4 = 13$.
+#VD t5 MH,GQ
+Q Hai số tự nhiên hơn kém nhau $5$ đơn vị và có tích bằng $126$. Tìm số lớn hơn.
+A 14
+V rts(1,-5,-126)[1]
+E Gọi số lớn hơn là $x$ ($x > 5$), số còn lại là $x - 5$. Ta có $x(x - 5) = 126$ hay $x^2 - 5x - 126 = 0$. $\Delta = 25 + 504 = 529 = 23^2$ nên $x = \dfrac{5 + 23}{2} = 14$ (thoả mãn) hoặc $x = \dfrac{5 - 23}{2} = -9$ (loại). Số lớn hơn là $14$.
+
+## kha DACBBDCA điều kiện về hệ số và nghiệm, đọc đồ thị, biểu thức đối xứng của hai nghiệm, bài toán chuyển động, hầm parabol và khung tranh.
+#TH t1 TD
+Q Đồ thị của hàm số $y = (3 - 2m)x^2$ $\left(m \ne \dfrac{3}{2}\right)$ nằm phía dưới trục hoành (trừ điểm O) khi
+N Câu hỏi về dấu của hệ số, hình sẽ làm lộ đáp án.
+* $m > \dfrac{3}{2}$
+- $m < \dfrac{3}{2}$
+- $m > \dfrac{2}{3}$
+- $m < -\dfrac{3}{2}$
+V sol(m=>3-2*m<0,[m=>m>1.5,m=>m<1.5,m=>m>2/3,m=>m<-1.5])
+E Đồ thị nằm phía dưới trục hoành khi $3 - 2m < 0$, tức là $2m > 3$ hay $m > \dfrac{3}{2}$. Phương án @2 quên đổi chiều bất đẳng thức khi chia cho số âm.
+#TH t2 GT,TD
+Q Trong hình bên, đường thẳng song song với trục hoành cắt parabol $y = ax^2$ tại hai điểm A và B. Biết $AB = 4$ và điểm B có tung độ bằng $3$. Hệ số $a$ bằng
+F {u:42,ax:[-3.4,3.4,-0.9,4.6],yt:[[3,'3','r']],fn:['0.75*x*x'],p:{A:[-2,3,'sw'],B:[2,3,'se'],C:[-3.2,3],D:[3.2,3]},sg:['C D']}
+* $\dfrac{3}{4}$
+- $\dfrac{4}{3}$
+- $\dfrac{3}{16}$
+- $\dfrac{3}{2}$
+V 3/2**2
+E Hai điểm A, B đối xứng với nhau qua trục tung và $AB = 4$ nên B có hoành độ bằng $2$, tức là $B(2; 3)$. Do đó $3 = a · 2^2$, suy ra $a = \dfrac{3}{4}$. Phương án @3 lấy nhầm hoành độ của B bằng $4$.
+#TH t4 TD
+Q Phương trình nào sau đây có hai nghiệm trái dấu?
+* $2x^2 - 9x - 4 = 0$
+- $x^2 + 9x + 4 = 0$
+- $x^2 - 2x + 4 = 0$
+- $4x^2 - 9x + 2 = 0$
+V [[2,-9,-4],[1,9,4],[1,-2,4],[4,-9,2]].map(c=>{const r=rts(...c);return r.length===2&&r[0]*r[1]<0})
+E Phương trình $2x^2 - 9x - 4 = 0$ có $a$ và $c$ trái dấu nên $\Delta > 0$ và tích hai nghiệm $\dfrac{c}{a} = -2 < 0$: hai nghiệm trái dấu. Các phương trình ở @2 và @4 có hai nghiệm cùng dấu (tích dương), phương trình ở @3 vô nghiệm.
+#VD t3 TD,GQ
+Q Phương trình $x^2 - 2(m + 1)x + m^2 + 5 = 0$ (ẩn $x$) có nghiệm kép khi $m$ bằng
+* $2$
+- $-2$
+- $4$
+- $-3$
+V [2,-2,4,-3].filter(m=>ok((m+1)**2-m*m-5,0))[0]
+E $\Delta' = (m + 1)^2 - (m^2 + 5) = 2m - 4$. Phương trình có nghiệm kép khi $\Delta' = 0$, tức là $2m - 4 = 0$ hay $m = 2$.
+#TH t4 TD
+Q Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 - 6x + 4 = 0$. Giá trị của $(x_1 + 1)(x_2 + 1)$ là
+* $11$
+- $-1$
+- $10$
+- $5$
+V 4+6+1
+M Phải khai triển rồi dùng định lí Viète.
+E $\Delta' = 9 - 4 = 5 > 0$. Theo định lí Viète: $x_1 + x_2 = 6$, $x_1x_2 = 4$. Ta có $(x_1 + 1)(x_2 + 1) = x_1x_2 + (x_1 + x_2) + 1 = 4 + 6 + 1 = 11$. Phương án @2 lấy nhầm $x_1 + x_2 = -6$.
+#VD t4 GQ,TD
+Q Phương trình $x^2 - 5x + m - 1 = 0$ (ẩn $x$) có hai nghiệm $x_1$, $x_2$ thoả mãn $x_1^2 + x_2^2 = 17$ khi $m$ bằng
+* $5$
+- $4$
+- $3$
+- $-3$
+V [5,4,3,-3].filter(m=>25-4*(m-1)>=0&&ok(25-2*(m-1),17))[0]
+E Phương trình có nghiệm khi $\Delta = 25 - 4(m - 1) = 29 - 4m \ge 0$. Theo định lí Viète, $x_1^2 + x_2^2 = 5^2 - 2(m - 1) = 27 - 2m$. Ta có $27 - 2m = 17$ nên $m = 5$; khi đó $\Delta = 9 > 0$ (thoả mãn). Phương án @2 là giá trị của $m - 1$.
+#VD t5 MH,GQ tt
+Q Một ô tô khách đi từ thành phố A đến thành phố B cách nhau $100$ km. Sau đó $20$ phút, một ô tô con cũng đi từ A đến B trên cùng tuyến đường với vận tốc lớn hơn vận tốc của ô tô khách $10$ km/h. Hai xe đến B cùng một lúc. Vận tốc của ô tô khách là
+* $50$ km/h
+- $60$ km/h
+- $40$ km/h
+- $55$ km/h
+V [50,60,40,55].filter(x=>ok(100/x-100/(x+10),1/3))[0]
+E Gọi vận tốc của ô tô khách là $x$ (km/h, $x > 0$), của ô tô con là $x + 10$ (km/h). Đổi $20$ phút bằng $\dfrac{1}{3}$ giờ. Ta có $\dfrac{100}{x} - \dfrac{100}{x + 10} = \dfrac{1}{3}$, suy ra $x(x + 10) = 3000$ hay $x^2 + 10x - 3000 = 0$. $\Delta' = 25 + 3000 = 55^2$ nên $x = 50$ (thoả mãn) hoặc $x = -60$ (loại). Phương án @2 là vận tốc của ô tô con.
+#TH t6 MH tt
+Q Mặt cắt qua trục của một chảo thu tín hiệu có dạng parabol $y = ax^2$ như hình bên (đơn vị trên các trục là cm). Biết đường kính miệng chảo là $120$ cm và độ sâu của chảo là $20$ cm. Hệ số $a$ bằng
+F {u:62,ax:[-3.7,3.7,-0.5,2.3],fn:[{f:'x*x/9',a:-3,b:3}],p:{A:[-3,1],B:[3,1],C:[3,0]},ds:['A B','B C'],dm:['A B _ 0.45','B C 20_cm 0.35'],tx:[[0.65,1.68,'120 cm',{c:'#1565c0'}]]}
+* $\dfrac{1}{180}$
+- $\dfrac{1}{720}$
+- $\dfrac{1}{3}$
+- $\dfrac{1}{60}$
+V 20/60**2
+E Bán kính miệng chảo là $120 : 2 = 60$ (cm) nên parabol đi qua điểm $(60; 20)$. Do đó $20 = a · 60^2$, suy ra $a = \dfrac{20}{3600} = \dfrac{1}{180}$. Phương án @2 dùng nhầm đường kính $120$ cm làm hoành độ.
+#VD t4 TD,GQ
+Q Cho phương trình $x^2 - 2mx + m^2 - 4 = 0$ (ẩn $x$, $m$ là tham số). Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 0$, phương trình có hai nghiệm là $2$ và $-2$. || Khi $m = 0$, phương trình trở thành $x^2 - 4 = 0$, có hai nghiệm $x = 2$ và $x = -2$.
++ Phương trình luôn có hai nghiệm phân biệt với mọi giá trị của $m$. || $\Delta' = (-m)^2 - (m^2 - 4) = 4 > 0$ với mọi $m$.
+- Tích hai nghiệm của phương trình bằng $4 - m^2$. || Theo định lí Viète, tích hai nghiệm bằng $m^2 - 4$.
+- Có đúng một giá trị của $m$ để hai nghiệm $x_1$, $x_2$ thoả mãn $x_1^2 + x_2^2 = 26$. || $x_1^2 + x_2^2 = (2m)^2 - 2(m^2 - 4) = 2m^2 + 8$. Từ $2m^2 + 8 = 26$ suy ra $m^2 = 9$, có hai giá trị $m = 3$ và $m = -3$.
+V [eq(rts(1,0,-4),[-2,2]),[-3,0,1,5].every(m=>rts(1,-2*m,m*m-4).length===2),same(m=>m*m-4,m=>4-m*m),cnt(m=>{const r=rts(1,-2*m,m*m-4);return ok(r[0]**2+r[1]**2,26)})===1]
+#VD t6 MH,GQ tt
+Q Mặt cắt của một hầm đường bộ có dạng parabol $y = ax^2$ với đỉnh O là điểm cao nhất như hình bên (đơn vị trên các trục là mét). Chân hầm rộng $AB = 12$ m, hầm cao $6$ m, mặt đường AB nằm ngang. Xét tính đúng sai của các khẳng định sau:
+F {u:34,ax:[-7.4,7.4,-7.2,1.3],O:'ne',fn:[{f:'-x*x/6',a:-6,b:6}],p:{A:[-6,-6,'nw'],B:[6,-6,'ne'],H:[0,-6],K:[6,0]},sg:['A B'],dm:['A B _ -0.7'],ds:['K B'],tx:[[1.3,-7.25,'12 m',{c:'#1565c0'}],[6.8,-3,'6 m',{c:'#1565c0'}]]}
++ Hệ số $a$ bằng $-\dfrac{1}{6}$. || Điểm $B(6; -6)$ thuộc parabol nên $-6 = a · 6^2$, suy ra $a = -\dfrac{1}{6}$.
+- Tại vị trí trên mặt đường cách chính giữa hầm $3$ m, chiều cao của hầm là $4$ m. || Khi $x = 3$ thì $y = -\dfrac{1}{6} · 9 = -1,5$. Chiều cao của hầm tại đó là $6 - 1,5 = 4,5$ (m).
++ Một xe tải có thùng hình hộp chữ nhật rộng $4$ m, nóc cao $5$ m so với mặt đường, đi chính giữa hầm thì không chạm vào hầm. || Tại mép thùng xe, $x = 2$ nên $y = -\dfrac{4}{6} = -\dfrac{2}{3}$. Chiều cao của hầm tại đó là $6 - \dfrac{2}{3} = \dfrac{16}{3} > 5$ (m) nên xe đi qua được.
+- Hai bóng đèn gắn ở hai bên vách hầm, cùng ở độ cao $4,5$ m so với mặt đường, cách nhau $3$ m. || Độ cao $4,5$ m ứng với $y = -1,5$. Từ $-\dfrac{1}{6}x^2 = -1,5$ được $x^2 = 9$, $x = 3$ hoặc $x = -3$. Hai bóng đèn cách nhau $6$ m.
+V [ok(-6/36,-1/6),ok(6-9/6,4),6-4/6>5,ok(2*Math.sqrt(1.5*6),3)]
+#VD t2 TD,GQ
+Q Hai điểm A và B thuộc parabol $y = 2x^2$, có cùng tung độ và $AB = 3$ (hình bên). Tính tung độ của điểm A.
+F {u:42,ax:[-3.2,3.2,-0.8,5.8],fn:['2*x*x'],p:{A:[-1.5,4.5,'w'],B:[1.5,4.5,'e']},sg:['A B']}
+A 4,5
+V 2*1.5**2
+E Hai điểm A, B thuộc parabol và có cùng tung độ nên đối xứng với nhau qua trục tung. Vì $AB = 3$ nên hoành độ của chúng là $1,5$ và $-1,5$. Tung độ của A là $2 · (-1,5)^2 = 2 · 2,25 = 4,5$.
+#TH t3 TD
+Q Có bao nhiêu giá trị nguyên dương của $m$ để phương trình $x^2 - 8x + 2m = 0$ (ẩn $x$) có hai nghiệm phân biệt?
+A 7
+V cnt(m=>m>0&&16-2*m>0)
+E $\Delta' = (-4)^2 - 2m = 16 - 2m$. Phương trình có hai nghiệm phân biệt khi $16 - 2m > 0$, tức là $m < 8$. Vì $m$ nguyên dương nên $m ∈ \{1; 2; 3; 4; 5; 6; 7\}$, có $7$ giá trị.
+#VD t5 MH,GQ
+Q Một số tự nhiên có hai chữ số, tổng hai chữ số bằng $10$. Tích hai chữ số của số đó nhỏ hơn số đó $12$ đơn vị. Tìm số tự nhiên đó.
+A 28
+V ints(n=>n>9&&Math.floor(n/10)+n%10===10&&n-Math.floor(n/10)*(n%10)===12,10,99)[0]
+E Gọi chữ số hàng chục là $x$ ($x$ nguyên, $1 \le x \le 9$), chữ số hàng đơn vị là $10 - x$. Số đã cho là $10x + (10 - x) = 9x + 10$. Ta có $9x + 10 - x(10 - x) = 12$ hay $x^2 - x - 2 = 0$. Phương trình có $a - b + c = 0$ nên $x = -1$ (loại) hoặc $x = 2$. Số cần tìm là $28$.
+#VD t5 MH,GQ tt
+Q Một bức tranh hình chữ nhật kích thước $30$ cm × $20$ cm được lồng trong một khung có viền rộng đều $x$ (cm) như hình bên. Biết diện tích của cả bức tranh và khung là $816$ cm$^2$. Tính $x$.
+F {u:11,p:{A:[0,0],B:[34,0],C:[34,24],D:[0,24],E:[2,2],F:[32,2],G:[32,22],H:[2,22],I:[2,12],J:[0,12]},fill:['A B C D'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],tx:[[17,3.9,'30 cm'],[28,12,'20 cm'],[17,13,'Tranh'],[1,12,'x',{it:true,size:19}],[33,12,'x',{it:true,size:19}],[17,1,'x',{it:true,size:19}]]}
+A 2
+V rts(4,100,600-816)[1]
+E Kích thước của cả khung là $30 + 2x$ (cm) và $20 + 2x$ (cm), $x > 0$. Ta có $(30 + 2x)(20 + 2x) = 816$ hay $4x^2 + 100x - 216 = 0$, tức là $x^2 + 25x - 54 = 0$. $\Delta = 625 + 216 = 841 = 29^2$ nên $x = 2$ (thoả mãn) hoặc $x = -27$ (loại). Vậy $x = 2$.
+
+## gioi CBDACDAB biện luận nghiệm theo tham số, tính diện tích trên parabol, lập phương trình có nghiệm cho trước, bài toán khối lượng riêng, rào vườn và lợi nhuận.
+#TH t1 TD
+Q Cho hàm số $y = (m^2 - 2m + 3)x^2$ với $m$ là tham số. Khẳng định nào sau đây đúng về đồ thị của hàm số?
+N Hệ số phụ thuộc tham số, hình sẽ làm lộ đáp án.
+* Nằm phía trên trục hoành (trừ điểm O) với mọi giá trị của $m$
+- Nằm phía dưới trục hoành (trừ điểm O) với mọi giá trị của $m$
+- Chỉ nằm phía trên trục hoành (trừ điểm O) khi $m > 1$
+- Có thể trùng với trục hoành với một giá trị của $m$
+V [day(-50,50).every(m=>m*m-2*m+3>0),day(-50,50).every(m=>m*m-2*m+3<0),day(-50,50).every(m=>(m*m-2*m+3>0)===(m>1)),rts(1,-2,3).length>0]
+E Ta có $m^2 - 2m + 3 = (m - 1)^2 + 2 > 0$ với mọi $m$. Hệ số luôn dương nên đồ thị luôn nằm phía trên trục hoành (trừ điểm O).
+#VD t2 GQ,TD
+Q Hai điểm A và B thuộc parabol $y = \dfrac{1}{2}x^2$ có hoành độ lần lượt là $-2$ và $4$ (hình bên). Diện tích tam giác OAB bằng
+F {u:34,ax:[-4,5,-1,9.2],xt:[-2,4],fn:['x*x/2'],p:{A:[-2,2,'w'],B:[4,8,'e'],O1:[0,0],C:[-2,0],D:[4,0]},fill:['O1 A B'],sg:['O1 A','O1 B','A B'],ds:['A C','B D']}
+* $12$
+- $24$
+- $6$
+- $16$
+V Math.abs(-2*8-4*2)/2
+E $A(-2; 2)$, $B(4; 8)$. Gọi C, D là hình chiếu của A, B trên trục hoành: $C(-2; 0)$, $D(4; 0)$. Diện tích hình thang vuông $ACDB$ là $\dfrac{(2 + 8) · 6}{2} = 30$; diện tích hai tam giác vuông OAC và OBD là $\dfrac{2 · 2}{2} = 2$ và $\dfrac{4 · 8}{2} = 16$. Vậy diện tích tam giác OAB là $30 - 2 - 16 = 12$.
+#VD t3 TD,GQ
+Q Số giá trị nguyên của $m$ thoả mãn $-5 \le m \le 5$ để phương trình $mx^2 - 4x + 1 = 0$ (ẩn $x$) có hai nghiệm phân biệt là
+* $8$
+- $9$
+- $10$
+- $7$
+V cnt(m=>m!==0&&4-m>0,-5,5)
+E Phương trình có hai nghiệm phân biệt khi $m \ne 0$ và $\Delta' = 4 - m > 0$, tức là $m \ne 0$ và $m < 4$. Kết hợp $-5 \le m \le 5$ được $m ∈ \{-5; -4; -3; -2; -1; 1; 2; 3\}$, có $8$ giá trị. Phương án @2 quên điều kiện $m \ne 0$.
+#VD t4 TD,GQ
+Q Phương trình $x^2 - (m^2 - 9)x + m - 1 = 0$ (ẩn $x$) có hai nghiệm phân biệt đối nhau khi và chỉ khi
+* $m = -3$
+- $m = 3$
+- $m = 3$ hoặc $m = -3$
+- $m = 1$
+V [eq(ints(m=>ok(m*m,9)&&(m*m-9)**2-4*(m-1)>0),[-3]),false,false,false]
+E Hai nghiệm đối nhau nên tổng bằng $0$: $m^2 - 9 = 0$, suy ra $m = 3$ hoặc $m = -3$. Với $m = 3$, phương trình là $x^2 + 2 = 0$, vô nghiệm (loại). Với $m = -3$, phương trình là $x^2 - 4 = 0$, có hai nghiệm $2$ và $-2$ (thoả mãn). Phương án @3 quên kiểm tra điều kiện có nghiệm.
+#VD t4 GQ,TD
+Q Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2 - 5x + 3 = 0$. Phương trình bậc hai có hai nghiệm $x_1 + 2$ và $x_2 + 2$ là
+* $x^2 - 9x + 17 = 0$
+- $x^2 + 9x + 17 = 0$
+- $x^2 - 9x + 13 = 0$
+- $x^2 - 7x + 5 = 0$
+M Phải lập phương trình mới bằng định lí Viète.
+V [[-9,17],[9,17],[-9,13],[-7,5]].map(c=>rts(1,-5,3).every(x=>Math.abs((x+2)**2+c[0]*(x+2)+c[1])<1e-9))
+E Theo định lí Viète: $x_1 + x_2 = 5$, $x_1x_2 = 3$. Tổng hai nghiệm mới là $5 + 4 = 9$; tích hai nghiệm mới là $(x_1 + 2)(x_2 + 2) = x_1x_2 + 2(x_1 + x_2) + 4 = 3 + 10 + 4 = 17$. Phương trình cần tìm là $x^2 - 9x + 17 = 0$. Phương án @3 quên cộng $4$ khi tính tích.
+#VD t5 MH,GQ tt
+Q Có hai miếng kim loại: miếng thứ nhất nặng $800$ g, miếng thứ hai nặng $720$ g. Thể tích của miếng thứ nhất lớn hơn thể tích của miếng thứ hai $20$ cm$^3$, nhưng khối lượng riêng của miếng thứ nhất nhỏ hơn khối lượng riêng của miếng thứ hai $1$ g/cm$^3$. Khối lượng riêng của miếng thứ nhất là
+* $8$ g/cm$^3$
+- $9$ g/cm$^3$
+- $5$ g/cm$^3$
+- $10$ g/cm$^3$
+V [8,9,5,10].filter(x=>ok(800/x-720/(x+1),20))[0]
+E Gọi khối lượng riêng của miếng thứ nhất là $x$ (g/cm$^3$, $x > 0$), của miếng thứ hai là $x + 1$. Ta có $\dfrac{800}{x} - \dfrac{720}{x + 1} = 20$, suy ra $800(x + 1) - 720x = 20x(x + 1)$ hay $x^2 - 3x - 40 = 0$. $\Delta = 9 + 160 = 13^2$ nên $x = 8$ (thoả mãn) hoặc $x = -5$ (loại). Phương án @2 là khối lượng riêng của miếng thứ hai.
+#TH t6 MH,TD tt
+Q Công suất toả nhiệt $P$ (oát) của một dây dẫn có điện trở không đổi phụ thuộc cường độ dòng điện $I$ (ampe) theo công thức $P = RI^2$ ($R$ là hằng số dương). Nếu cường độ dòng điện tăng thêm $50\%$ thì công suất toả nhiệt tăng thêm
+* 125%
+- 50%
+- 225%
+- 100%
+V (1.5**2-1)*100
+E Cường độ dòng điện mới là $1,5I$ nên công suất mới là $R(1,5I)^2 = 2,25RI^2 = 225\% · P$. Công suất tăng thêm $225\% - 100\% = 125\%$. Phương án @3 là tỉ số giữa công suất mới và công suất cũ, chưa trừ $100\%$.
+#VD t3 TD,GQ
+Q Gọi $x_0$ là nghiệm dương của phương trình $x^2 + 2x - 4 = 0$. Giá trị của biểu thức $x_0^3 + 2x_0^2 - 4x_0 + 7$ là
+* $7$
+- $0$
+- $4$
+- $11$
+V rd(rts(1,2,-4)[1]**3+2*rts(1,2,-4)[1]**2-4*rts(1,2,-4)[1]+7,6)
+M Cần nhận ra nhân tử chung, nghiệm là số vô tỉ.
+E Vì $x_0$ là nghiệm nên $x_0^2 + 2x_0 - 4 = 0$. Ta có $x_0^3 + 2x_0^2 - 4x_0 + 7 = x_0(x_0^2 + 2x_0 - 4) + 7 = 0 + 7 = 7$.
+#VDC t4 TD,GQ
+Q Cho phương trình $x^2 - (2m + 1)x + m^2 + m = 0$ (ẩn $x$, $m$ là tham số). Xét tính đúng sai của các khẳng định sau:
++ Phương trình có hai nghiệm phân biệt với mọi giá trị của $m$. || $\Delta = (2m + 1)^2 - 4(m^2 + m) = 1 > 0$ với mọi $m$.
++ Phương trình có hai nghiệm trái dấu khi và chỉ khi $-1 < m < 0$. || Hai nghiệm là $m$ và $m + 1$. Vì $m < m + 1$ nên hai nghiệm trái dấu khi và chỉ khi $m < 0 < m + 1$, tức là $-1 < m < 0$.
+- Có đúng một giá trị của $m$ để tổng bình phương hai nghiệm bằng $13$. || $m^2 + (m + 1)^2 = 13$ hay $m^2 + m - 6 = 0$, có hai giá trị $m = 2$ và $m = -3$.
++ Giá trị nhỏ nhất của tích hai nghiệm là $-\dfrac{1}{4}$. || Tích hai nghiệm bằng $m^2 + m = \left(m + \dfrac{1}{2}\right)^2 - \dfrac{1}{4} \ge -\dfrac{1}{4}$, dấu bằng xảy ra khi $m = -\dfrac{1}{2}$.
+V [[-3,0,2.5].every(m=>rts(1,-2*m-1,m*m+m).length===2),sol(m=>m*(m+1)<0,[m=>m>-1&&m<0])[0],cnt(m=>m*m+(m+1)**2===13)===1,ok(Math.min(...day(-400,400).map(i=>(i/100)**2+i/100)),-0.25)]
+#VD t6 MH,GQ tt
+Q Bác Tâm dùng $40$ m lưới để rào một mảnh vườn hình chữ nhật, một cạnh của vườn sát bức tường nên không cần rào (hình bên). Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với tường, $0 < x < 20$. Xét tính đúng sai của các khẳng định sau:
+F {u:15,p:{A:[0,0],B:[20,0],C:[20,10],D:[0,10],E:[-3,10],F:[23,10],G:[23,11.4],H:[-3,11.4]},fill:['E F G H'],sg:['A B','B C','A D','E F','F G','G H','H E'],tx:[[10,10.7,'Tường'],[10,5,'Vườn'],[-1.2,5,'x',{it:true,size:21}],[21.2,5,'x',{it:true,size:21}]]}
++ Cạnh song song với tường dài $40 - 2x$ (m). || Lưới dùng cho hai cạnh vuông góc với tường và một cạnh song song với tường nên cạnh này dài $40 - 2x$ (m).
+- Diện tích vườn bằng $150$ m$^2$ chỉ khi $x = 5$. || $x(40 - 2x) = 150$ hay $x^2 - 20x + 75 = 0$, có hai nghiệm $x = 5$ và $x = 15$, đều thoả mãn $0 < x < 20$.
++ Có đúng một giá trị của $x$ để diện tích vườn bằng $200$ m$^2$. || $x(40 - 2x) = 200$ hay $x^2 - 20x + 100 = 0$, có nghiệm kép $x = 10$ (thoả mãn).
+- Bác Tâm có thể rào được mảnh vườn có diện tích $210$ m$^2$. || $x(40 - 2x) = 210$ hay $x^2 - 20x + 105 = 0$, có $\Delta' = 100 - 105 < 0$ nên phương trình vô nghiệm.
+V [ok(2*7+(40-2*7),40),rts(2,-40,150).filter(x=>x>0&&x<20).length===1,rts(2,-40,200).length===1,rts(2,-40,210).length>0]
+#VDC t2 GQ,TD
+Q Đường thẳng $y = m$ $(m > 0)$ song song với trục hoành và cắt parabol $y = \dfrac{1}{4}x^2$ tại hai điểm A, B (hình bên). Biết diện tích tam giác OAB bằng $16$. Tìm $m$.
+F {u:32,ax:[-5.4,5.4,-0.9,6.2],fn:['x*x/4'],p:{A:[-4,4,'nne'],B:[4,4,'nnw'],O1:[0,0],C:[-5.2,4],D:[5.2,4]},fill:['O1 A B'],sg:['C D','O1 A','O1 B'],tx:[[0.45,4.4,'m',{it:true,size:19}]]}
+A 4
+V ints(m=>m>0&&ok(2*Math.sqrt(m)*m,16))[0]
+E Gọi hoành độ của B là $t$ ($t > 0$) thì A có hoành độ $-t$ và $m = \dfrac{t^2}{4}$. Ta có $AB = 2t$, khoảng cách từ O đến AB bằng $m$ nên diện tích tam giác OAB là $\dfrac{1}{2} · 2t · \dfrac{t^2}{4} = \dfrac{t^3}{4}$. Từ $\dfrac{t^3}{4} = 16$ được $t^3 = 64$, $t = 4$. Vậy $m = \dfrac{4^2}{4} = 4$.
+#VD t3 TD,GQ
+Q Có bao nhiêu giá trị nguyên dương của $m$ để phương trình $(x - 1)(x^2 - 4x + m) = 0$ (ẩn $x$) có ba nghiệm phân biệt?
+A 2
+V cnt(m=>m>0&&4-m>0&&1-4+m!==0)
+E Phương trình có ba nghiệm phân biệt khi $x^2 - 4x + m = 0$ có hai nghiệm phân biệt khác $1$. Ta cần $\Delta' = 4 - m > 0$ và $1 - 4 + m \ne 0$, tức là $m < 4$ và $m \ne 3$. Vì $m$ nguyên dương nên $m = 1$ hoặc $m = 2$: có $2$ giá trị.
+#VD t4 TD,GQ
+Q Tìm $m$ để phương trình $x^2 - 7x + m = 0$ (ẩn $x$) có hai nghiệm dương $x_1$, $x_2$ thoả mãn $\sqrt{x_1} + \sqrt{x_2} = 3$.
+A 1
+V ints(m=>m>0&&49-4*m>=0&&ok(7+2*Math.sqrt(m),9))[0]
+E Theo định lí Viète: $x_1 + x_2 = 7$, $x_1x_2 = m$. Bình phương hai vế của $\sqrt{x_1} + \sqrt{x_2} = 3$ được $x_1 + x_2 + 2\sqrt{x_1x_2} = 9$, tức là $7 + 2\sqrt{m} = 9$. Suy ra $\sqrt{m} = 1$, $m = 1$. Khi đó $\Delta = 49 - 4 = 45 > 0$, tổng và tích hai nghiệm đều dương nên hai nghiệm dương (thoả mãn).
+#VDC t5 MH,GQ tt
+Q Một cửa hàng nhập bưởi với giá $30$ nghìn đồng một quả. Nếu bán với giá $50$ nghìn đồng một quả thì mỗi ngày bán được $40$ quả; cứ giảm giá bán mỗi quả $1$ nghìn đồng thì mỗi ngày bán thêm được $10$ quả. Để mỗi ngày lãi $1,4$ triệu đồng và bán được nhiều hơn $120$ quả thì giá bán một quả bưởi là bao nhiêu nghìn đồng?
+A 40
+V 50-ints(x=>x>=0&&x<20&&(20-x)*(40+10*x)===1400&&40+10*x>120)[0]
+E Gọi số tiền giảm giá mỗi quả là $x$ (nghìn đồng, $0 \le x < 20$). Mỗi quả lãi $20 - x$ (nghìn đồng), mỗi ngày bán được $40 + 10x$ quả. Ta có $(20 - x)(40 + 10x) = 1400$ hay $x^2 - 16x + 60 = 0$, có hai nghiệm $x = 6$ và $x = 10$. Với $x = 6$, bán được $100$ quả (loại); với $x = 10$, bán được $140$ quả (thoả mãn). Giá bán một quả là $50 - 10 = 40$ (nghìn đồng).

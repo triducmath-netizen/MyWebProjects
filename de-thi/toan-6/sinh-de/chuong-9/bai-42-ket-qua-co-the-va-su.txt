@@ -1,0 +1,327 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm
+@file bai-42-ket-qua-co-the-va-su
+@slug bai42-ket-qua-co-the-va-su-kien
+@hinh bai-42
+@t1 Liệt kê các kết quả có thể | Kết quả có thể của trò chơi, thí nghiệm
+@t2 Đếm số kết quả có thể | Kết quả có thể của trò chơi, thí nghiệm
+@t3 Xét một sự kiện có xảy ra hay không | Sự kiện trong trò chơi, thí nghiệm
+@t4 Tìm các kết quả làm cho sự kiện xảy ra | Sự kiện trong trò chơi, thí nghiệm
+@t5 Trò chơi với xúc xắc, vòng quay, tính điểm | Kết quả có thể và sự kiện
+@t6 Bài toán thực tế về kết quả có thể và sự kiện | Vận dụng vào thực tế
+
+## tb CADBDBAC liệt kê, đếm các kết quả có thể của trò chơi đơn giản và xét một sự kiện có xảy ra hay không.
+#NB t1 TD
+Q Gieo một con xúc xắc và quan sát số chấm xuất hiện. Tất cả các kết quả có thể là
+* $1; \; 2; \; 3; \; 4; \; 5; \; 6$
+- $0; \; 1; \; 2; \; 3; \; 4; \; 5; \; 6$
+- $1; \; 2; \; 3; \; 4; \; 5$
+- $1; \; 6$
+E Con xúc xắc có sáu mặt, số chấm trên các mặt là $1; 2; 3; 4; 5; 6$. Không có mặt nào $0$ chấm.
+#NB t1 TD
+Q Tung một đồng xu và quan sát mặt xuất hiện. Các kết quả có thể là
+* mặt sấp, mặt ngửa
+- chỉ có mặt sấp
+- chỉ có mặt ngửa
+- mặt sấp, mặt ngửa, mặt đỏ
+E Đồng xu có hai mặt là mặt sấp và mặt ngửa nên có hai kết quả có thể.
+#NB t1 GT
+Q Quay mũi tên của tấm bìa dưới đây và quan sát xem khi dừng lại mũi tên chỉ vào ô màu nào. Các kết quả có thể là
+F {spin:{s:['Đỏ','Xanh','Vàng','Tím'],a:0}}
+* đỏ, xanh, vàng, tím
+- đỏ, xanh, vàng
+- đỏ, xanh, vàng, trắng
+- chỉ có đỏ
+E Tấm bìa được chia thành bốn ô màu đỏ, xanh, vàng, tím nên có bốn kết quả có thể.
+#NB t3 GT
+Q Bạn Lan quay mũi tên trên tấm bìa ghi các số từ $1$ đến $6$. Khi dừng lại, mũi tên ở vị trí như hình dưới đây. Kết quả của lần quay này là số nào?
+F {spin:{s:['1','2','3','4','5','6'],a:4}}
+* $5$
+- $4$
+- $6$
+- $1$
+V +D[4]
+E Mũi tên chỉ vào ô ghi số $5$ nên kết quả của lần quay là số $5$.
+#TH t1 GT
+Q Hộp dưới đây có các quả bóng cùng kích thước. Không nhìn vào hộp, lấy ra một quả bóng và quan sát màu của nó. Các kết quả có thể là
+F {box:[['xanh',3],['đỏ',2],['vàng',1]]}
+* xanh, đỏ, vàng
+- xanh, đỏ
+- xanh, đỏ, trắng
+- chỉ có xanh vì bóng xanh nhiều nhất
+E Trong hộp có bóng của ba màu xanh, đỏ, vàng nên quả bóng lấy ra có thể có một trong ba màu đó, kể cả màu vàng chỉ có một quả.
+#TH t2 GT
+Q Hộp dưới đây có các tấm thẻ ghi số. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Có bao nhiêu kết quả có thể?
+F {box:[['3','the'],['5','the'],['8','the'],['9','the'],['12','the'],['15','the'],['20','the']]}
+* $7$
+- $20$
+- $6$
+- $15$
+V D.length
+E Trong hộp có $7$ tấm thẻ ghi bảy số khác nhau là $3; 5; 8; 9; 12; 15; 20$ nên có $7$ kết quả có thể. Phương án @2 nhầm với số lớn nhất ghi trên thẻ.
+#TH t3 MH,TD tt
+Q Hai bạn Hùng và Mai chơi oẳn tù tì với luật: búa thắng kéo, kéo thắng giấy, giấy thắng búa. Trong một lượt, Hùng ra búa, Mai ra kéo. Sự kiện nào sau đây xảy ra?
+* Hùng thắng
+- Mai thắng
+- Hai bạn hoà
+- Hai bạn ra giống nhau
+E Hùng ra búa, Mai ra kéo; búa thắng kéo nên sự kiện "Hùng thắng" xảy ra.
+#TH t3 GT
+Q Bạn Nam gieo một con xúc xắc và mặt xuất hiện như hình dưới đây. Sự kiện nào sau đây xảy ra?
+F {dice:[4]}
+* Số chấm xuất hiện là số chẵn
+- Số chấm xuất hiện lớn hơn $4$
+- Số chấm xuất hiện là số nguyên tố
+- Số chấm xuất hiện chia hết cho $3$
+V [D[0]%2===0,D[0]>4,[2,3,5].includes(D[0]),D[0]%3===0]
+E Số chấm xuất hiện là $4$. Số $4$ là số chẵn, không lớn hơn $4$, không phải số nguyên tố và không chia hết cho $3$.
+#TH t6 MH,TD tt
+Q Trong một trò chơi truyền hình có ba ô cửa số $1; 2; 3$. Sau một ô cửa có phần thưởng, sau hai ô cửa còn lại không có gì. Người chơi chọn một ô cửa. Biết phần thưởng ở sau ô cửa số $2$. Xét tính đúng sai của các khẳng định sau:
++ Có ba kết quả có thể khi người chơi chọn ô cửa. || Người chơi có thể chọn ô cửa số $1$, số $2$ hoặc số $3$.
+- Nếu người chơi chọn ô cửa số $3$ thì sự kiện "Người chơi nhận được phần thưởng" xảy ra. || Phần thưởng ở sau ô cửa số $2$ nên sự kiện đó không xảy ra.
++ Nếu người chơi chọn ô cửa số $2$ thì sự kiện "Người chơi nhận được phần thưởng" xảy ra. || Phần thưởng ở sau đúng ô cửa số $2$.
++ Có hai cách chọn ô cửa làm cho người chơi không nhận được phần thưởng. || Đó là chọn ô cửa số $1$ hoặc số $3$.
+V [[1,2,3].length===3,3===2,2===2,[1,2,3].filter(x=>x!==2).length===2]
+#TH t3 GT,TD
+Q Bạn An gieo một con xúc xắc và mặt xuất hiện như hình dưới đây. Xét xem các sự kiện sau xảy ra (Đúng) hay không xảy ra (Sai):
+F {dice:[5]}
++ Số chấm xuất hiện là số lẻ. || $5$ là số lẻ nên sự kiện xảy ra.
++ Số chấm xuất hiện là số nguyên tố. || $5$ là số nguyên tố nên sự kiện xảy ra.
+- Số chấm xuất hiện nhỏ hơn $5$. || $5$ không nhỏ hơn $5$ nên sự kiện không xảy ra.
+- Số chấm xuất hiện là ước của $6$. || Các ước của $6$ là $1; 2; 3; 6$, không có $5$ nên sự kiện không xảy ra.
+V [D[0]%2===1,[2,3,5].includes(D[0]),D[0]<5,6%D[0]===0]
+#TH t4 GT
+Q Quay mũi tên của tấm bìa dưới đây và quan sát số ở ô mà mũi tên chỉ vào khi dừng lại. Có bao nhiêu kết quả có thể làm cho sự kiện "Mũi tên chỉ vào ô ghi số lớn hơn $5$" xảy ra?
+F {spin:{s:['1','2','3','4','5','6','7','8'],a:1}}
+A 3
+V C(D,x=>+x>5)
+E Các số lớn hơn $5$ trên tấm bìa là $6; 7; 8$. Có $3$ kết quả.
+#TH t2 TD
+Q Chọn ngẫu nhiên một chữ cái trong từ "THANH NHAN" và quan sát xem đó là chữ cái nào. Có bao nhiêu kết quả có thể?
+A 4
+V new Set('THANHNHAN').size
+E Các chữ cái khác nhau trong từ đã cho là T, H, A, N. Có $4$ kết quả có thể.
+#VD t2 GT,TD
+Q Hộp dưới đây có ba quả bóng. Lấy ra cùng lúc hai quả bóng và quan sát màu của chúng. Có bao nhiêu kết quả có thể?
+F {box:[['đỏ',1],['xanh',1],['vàng',1]]}
+A 3
+V 3*2/2
+E Các kết quả có thể là: đỏ và xanh; đỏ và vàng; xanh và vàng. Có $3$ kết quả.
+#VD t6 MH,TD tt
+Q Căng tin có ba loại bánh (bánh mì, bánh bao, bánh ngọt) và hai loại nước (sữa, nước cam). Bạn Hoa mua một loại bánh và một loại nước. Có bao nhiêu kết quả có thể cho cách chọn của Hoa?
+A 6
+V 3*2
+E Với mỗi loại bánh, Hoa có $2$ cách chọn nước: (bánh mì, sữa); (bánh mì, nước cam); (bánh bao, sữa); (bánh bao, nước cam); (bánh ngọt, sữa); (bánh ngọt, nước cam). Có $3 \cdot 2 = 6$ kết quả.
+
+## kha BCDACBDA tìm các kết quả làm cho sự kiện xảy ra, đếm kết quả có thể khi thực hiện hai hành động và tính điểm trong trò chơi.
+#TH t3 GT
+Q Hộp dưới đây có các quả bóng cùng kích thước. Lấy ngẫu nhiên một quả bóng từ hộp. Sự kiện nào sau đây không thể xảy ra?
+F {box:[['đỏ',2],['xanh',3],['trắng',1]]}
+* Lấy được quả bóng vàng
+- Lấy được quả bóng trắng
+- Lấy được quả bóng không phải màu xanh
+- Lấy được quả bóng đỏ hoặc xanh
+E Trong hộp không có quả bóng vàng nên sự kiện "Lấy được quả bóng vàng" không thể xảy ra. Các sự kiện còn lại đều có thể xảy ra.
+#TH t3 GT,TD
+Q Bạn Bình quay mũi tên trên tấm bìa, khi dừng lại mũi tên ở vị trí như hình dưới đây. Sự kiện nào sau đây xảy ra?
+F {spin:{s:['4','9','15','7','12','20'],a:2}}
+* Mũi tên chỉ vào ô ghi số chia hết cho $5$
+- Mũi tên chỉ vào ô ghi số nguyên tố
+- Mũi tên chỉ vào ô ghi số chẵn
+- Mũi tên chỉ vào ô ghi số lớn hơn $15$
+V (()=>{const x=+D[2];return [x%5===0,[7].includes(x),x%2===0,x>15]})()
+E Mũi tên chỉ vào ô ghi số $15$. Số $15$ chia hết cho $5$, là hợp số, là số lẻ và không lớn hơn $15$.
+#TH t4 TD
+Q Gieo một con xúc xắc. Các kết quả có thể làm cho sự kiện "Số chấm xuất hiện là số nguyên tố" xảy ra là
+* $2; \; 3; \; 5$
+- $1; \; 2; \; 3; \; 5$
+- $1; \; 3; \; 5$
+- $3; \; 5$
+V ['2;3;5','1;2;3;5','1;3;5','3;5'].map(s=>s===[1,2,3,4,5,6].filter(x=>[2,3,5].includes(x)).join(';'))
+E Các số nguyên tố trong các số từ $1$ đến $6$ là $2; 3; 5$. Số $1$ không phải là số nguyên tố.
+#VD t2 TD
+Q Tung một đồng xu hai lần liên tiếp và ghi lại mặt xuất hiện ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể?
+* $4$
+- $2$
+- $3$
+- $6$
+V 2*2
+E Viết S là mặt sấp, N là mặt ngửa. Các kết quả có thể là SS, SN, NS, NN. Có $4$ kết quả. Phương án @3 coi SN và NS là một.
+#VD t4 GT
+Q Hộp dưới đây có các tấm thẻ ghi số từ $1$ đến $12$. Rút ngẫu nhiên một tấm thẻ. Có bao nhiêu kết quả có thể làm cho sự kiện "Số ghi trên thẻ là ước của $12$" xảy ra?
+F {box:[['1','the'],['2','the'],['3','the'],['4','the'],['5','the'],['6','the'],['7','the'],['8','the'],['9','the'],['10','the'],['11','the'],['12','the']]}
+* $6$
+- $4$
+- $5$
+- $12$
+V [1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>12%x===0).length
+E Các ước của $12$ là $1; 2; 3; 4; 6; 12$. Có $6$ kết quả. Phương án @2 bỏ sót số $1$ và số $12$.
+#VD t6 MH,TD tt
+Q Tổ 1 có ba bạn nam là Hùng, Dũng, Quân và hai bạn nữ là Lan, Mai muốn dẫn chương trình. Cô giáo chọn một bạn nam và một bạn nữ. Có bao nhiêu kết quả có thể?
+* $6$
+- $5$
+- $10$
+- $3$
+V 3*2
+E Mỗi bạn nam có thể ghép với Lan hoặc Mai: Hùng – Lan, Hùng – Mai, Dũng – Lan, Dũng – Mai, Quân – Lan, Quân – Mai. Có $6$ kết quả. Phương án @2 cộng $3 + 2$ thay vì ghép từng cặp.
+#TH t3 GT,TD
+Q Bạn Việt gieo hai con xúc xắc và hai mặt xuất hiện như hình dưới đây. Sự kiện nào sau đây xảy ra?
+F {dice:[3,5]}
+* Tổng số chấm xuất hiện bằng $8$
+- Tổng số chấm xuất hiện là số lẻ
+- Tích số chấm xuất hiện là số chẵn
+- Có ít nhất một con xúc xắc xuất hiện mặt $6$ chấm
+V [D[0]+D[1]===8,(D[0]+D[1])%2===1,D[0]*D[1]%2===0,D.includes(6)]
+E Hai mặt xuất hiện là $3$ chấm và $5$ chấm. Tổng là $3 + 5 = 8$ (số chẵn), tích là $3 \cdot 5 = 15$ (số lẻ), không có mặt $6$ chấm.
+#VD t2 GT,TD
+Q Hộp dưới đây có bốn quả bóng. Lấy ra cùng lúc hai quả bóng và quan sát màu của chúng. Có bao nhiêu kết quả có thể về màu của hai quả bóng?
+F {box:[['đỏ',2],['xanh',1],['vàng',1]]}
+* $4$
+- $3$
+- $6$
+- $2$
+V (()=>{const b=['d','d','x','v'],s=new Set();for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)s.add([b[i],b[j]].sort().join(''));return s.size})()
+E Các kết quả có thể về màu là: hai quả đỏ; một đỏ và một xanh; một đỏ và một vàng; một xanh và một vàng. Có $4$ kết quả. Phương án @2 bỏ sót trường hợp hai quả đỏ.
+#TH t6 GT,TD tt
+Q Một cửa hàng cho mỗi khách mua hàng quay tấm bìa dưới đây một lần, mũi tên chỉ vào ô nào thì khách được giảm giá theo số phần trăm ghi ở ô đó (ô ghi $0$% là không được giảm). Xét tính đúng sai của các khẳng định sau:
+F {spin:{s:['5%','0%','10%','5%','20%','0%'],a:3}}
+- Có $6$ mức giảm giá khác nhau có thể nhận được. || Các mức có thể là $0\%; 5\%; 10\%; 20\%$, chỉ có $4$ mức khác nhau.
++ Có $2$ ô làm cho sự kiện "Khách không được giảm giá" xảy ra. || Có $2$ ô ghi $0\%$.
++ Có $2$ ô làm cho sự kiện "Khách được giảm từ $10\%$ trở lên" xảy ra. || Đó là ô ghi $10\%$ và ô ghi $20\%$.
+- Sự kiện "Khách được giảm $15\%$" có thể xảy ra. || Không có ô nào ghi $15\%$.
+V (()=>{const v=['5%','0%','10%','5%','20%','0%'].map(x=>parseInt(x));return [new Set(v).size===6,v.filter(x=>x===0).length===2,v.filter(x=>x>=10).length===2,v.includes(15)]})()
+#TH t4 GT
+Q Hộp dưới đây có các tấm thẻ ghi số từ $1$ đến $10$. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Xét tính đúng sai của các khẳng định sau:
+F {box:[['1','the'],['2','the'],['3','the'],['4','the'],['5','the'],['6','the'],['7','the'],['8','the'],['9','the'],['10','the']]}
++ Có $10$ kết quả có thể. || Số ghi trên thẻ có thể là một trong các số từ $1$ đến $10$.
++ Có $4$ kết quả làm cho sự kiện "Số ghi trên thẻ là số nguyên tố" xảy ra. || Đó là $2; 3; 5; 7$.
+- Có $4$ kết quả làm cho sự kiện "Số ghi trên thẻ chia hết cho $3$" xảy ra. || Chỉ có $3; 6; 9$, tức là $3$ kết quả.
++ Nếu rút được thẻ ghi số $9$ thì sự kiện "Số ghi trên thẻ là hợp số" xảy ra. || $9 = 3 \cdot 3$ nên $9$ là hợp số.
+V [D.length===10,[1,2,3,4,5,6,7,8,9,10].filter(x=>[2,3,5,7].includes(x)).length===4,[1,2,3,4,5,6,7,8,9,10].filter(x=>x%3===0).length===4,9%3===0]
+#TH t2 TD
+Q Gieo cùng lúc hai con xúc xắc và tính tổng số chấm xuất hiện. Tổng này có thể nhận bao nhiêu giá trị khác nhau?
+A 11
+V (()=>{const s=new Set();for(let i=1;i<7;i++)for(let j=1;j<7;j++)s.add(i+j);return s.size})()
+E Tổng nhỏ nhất là $1 + 1 = 2$, lớn nhất là $6 + 6 = 12$, và mọi số tự nhiên từ $2$ đến $12$ đều có thể xảy ra. Có $12 - 2 + 1 = 11$ giá trị.
+#VD t2 GT,TD
+Q Từ ba tấm thẻ dưới đây, rút lần lượt hai tấm rồi xếp cạnh nhau từ trái sang phải theo thứ tự rút để được một số có hai chữ số. Có bao nhiêu kết quả có thể?
+F {box:[['1','the'],['4','the'],['7','the']]}
+A 6
+V 3*2
+E Các số có thể nhận được là $14; 17; 41; 47; 71; 74$. Có $6$ kết quả.
+#VD t5 GT,GQ
+Q Trong một trò chơi, bạn Minh gieo một con xúc xắc ba lần. Mỗi lần xuất hiện mặt có số chấm chẵn thì được cộng $10$ điểm, xuất hiện mặt có số chấm lẻ thì bị trừ $5$ điểm. Kết quả ba lần gieo như hình dưới đây. Minh được tất cả bao nhiêu điểm?
+F {dice:[6,3,2]}
+A 15
+V S(D.map(x=>x%2?-5:10))
+E Lần thứ nhất ($6$ chấm) được $10$ điểm, lần thứ hai ($3$ chấm) bị trừ $5$ điểm, lần thứ ba ($2$ chấm) được $10$ điểm. Tổng là $10 - 5 + 10 = 15$ (điểm).
+#VD t6 MH,GQ tt
+Q Trong một giải bóng đá, mỗi trận thắng được $3$ điểm, hoà được $1$ điểm, thua được $0$ điểm. Đội lớp 6A đá hai trận. Tổng số điểm của đội có thể nhận bao nhiêu giá trị khác nhau?
+A 6
+V (()=>{const s=new Set();for(const a of [0,1,3])for(const b of [0,1,3])s.add(a+b);return s.size})()
+E Tổng số điểm có thể là: $0 + 0 = 0$; $0 + 1 = 1$; $1 + 1 = 2$; $0 + 3 = 3$; $1 + 3 = 4$; $3 + 3 = 6$. Có $6$ giá trị khác nhau.
+
+## gioi DABCADBC đếm kết quả có thể của trò chơi nhiều bước, tìm kết quả làm cho sự kiện xảy ra và suy luận để sự kiện luôn xảy ra.
+#TH t3 GT,TD
+Q Hộp dưới đây có năm quả bóng. Lấy ra cùng lúc bốn quả bóng. Sự kiện nào sau đây luôn xảy ra?
+F {box:[['đỏ',3],['xanh',2]]}
+* Có ít nhất hai quả bóng đỏ
+- Có đúng ba quả bóng đỏ
+- Có đúng hai quả bóng xanh
+- Bốn quả bóng cùng màu
+E Lấy bốn quả tức là để lại một quả. Nếu để lại quả đỏ thì lấy được $2$ đỏ, $2$ xanh; nếu để lại quả xanh thì lấy được $3$ đỏ, $1$ xanh. Trong cả hai trường hợp đều có ít nhất hai quả đỏ.
+#VD t4 TD
+Q Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện "Tổng số chấm của hai lần gieo bằng $9$" xảy ra?
+* $4$
+- $2$
+- $3$
+- $5$
+V (()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if(i+j===9)n++;return n})()
+E Các kết quả (lần một, lần hai) là $(3; 6)$, $(4; 5)$, $(5; 4)$, $(6; 3)$. Có $4$ kết quả. Phương án @2 không phân biệt thứ tự hai lần gieo.
+#VD t2 TD
+Q Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện "Tích số chấm của hai lần gieo là số lẻ" xảy ra?
+* $9$
+- $6$
+- $18$
+- $3$
+V (()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if(i*j%2)n++;return n})()
+E Tích là số lẻ khi cả hai lần đều xuất hiện số chấm lẻ. Mỗi lần có $3$ kết quả lẻ là $1; 3; 5$ nên có $3 \cdot 3 = 9$ kết quả.
+#VD t4 GT,TD
+Q Từ ba tấm thẻ dưới đây, rút hai tấm rồi xếp cạnh nhau để được một số có hai chữ số (chữ số hàng chục khác $0$). Có bao nhiêu kết quả có thể làm cho sự kiện "Số nhận được chia hết cho $5$" xảy ra?
+F {box:[['0','the'],['2','the'],['5','the']]}
+* $3$
+- $4$
+- $2$
+- $1$
+V (()=>{let n=0;for(const a of [0,2,5])for(const b of [0,2,5])if(a!==b&&a&&(10*a+b)%5===0)n++;return n})()
+E Các số có thể nhận được là $20; 25; 50; 52$. Trong đó $20; 25; 50$ chia hết cho $5$. Có $3$ kết quả. Phương án @2 là số kết quả có thể của cách xếp.
+#VD t6 MH,TD tt
+Q Năm lớp 6A, 6B, 6C, 6D, 6E thi đấu bóng đá, mỗi trận có hai lớp gặp nhau. Ban tổ chức bốc thăm hai lớp đá trận mở màn. Có bao nhiêu kết quả có thể?
+* $10$
+- $20$
+- $5$
+- $25$
+V 5*4/2
+E Các cặp có thể là: 6A gặp một trong $4$ lớp còn lại; 6B gặp 6C, 6D, 6E; 6C gặp 6D, 6E; 6D gặp 6E. Có $4 + 3 + 2 + 1 = 10$ kết quả. Phương án @2 tính mỗi cặp hai lần.
+#VD t3 GT,TD
+Q Hộp dưới đây có các quả bóng cùng kích thước. Không nhìn vào hộp, phải lấy ra cùng lúc ít nhất bao nhiêu quả bóng để sự kiện "Có hai quả bóng cùng màu" luôn xảy ra?
+F {box:[['đỏ',4],['xanh',3],['vàng',2]]}
+* $4$
+- $2$
+- $3$
+- $5$
+V 3+1
+E Nếu chỉ lấy $3$ quả thì có thể được ba màu khác nhau. Nếu lấy $4$ quả thì vì chỉ có ba màu nên luôn có hai quả cùng màu. Vậy phải lấy ít nhất $4$ quả.
+#VD t5 GT,TD
+Q Quay mũi tên của tấm bìa dưới đây hai lần và ghi lại số ở ô mà mũi tên chỉ vào trong lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện "Tổng hai số nhận được lớn hơn $6$" xảy ra?
+F {spin:{s:['1','2','3','4'],a:1}}
+* $3$
+- $2$
+- $6$
+- $4$
+V (()=>{let n=0;for(let i=1;i<5;i++)for(let j=1;j<5;j++)if(i+j>6)n++;return n})()
+E Các kết quả (lần một, lần hai) có tổng lớn hơn $6$ là $(3; 4)$, $(4; 3)$, $(4; 4)$. Có $3$ kết quả. Phương án @3 tính cả các kết quả có tổng bằng $6$.
+#VD t6 MH,TD tt
+Q An và Bình chơi oẳn tù tì, mỗi bạn ra một trong ba kiểu: búa, kéo, giấy. Búa thắng kéo, kéo thắng giấy, giấy thắng búa; hai bạn ra giống nhau thì hoà. Trong một lượt chơi, có bao nhiêu kết quả có thể làm cho sự kiện "Hai bạn không hoà" xảy ra?
+* $6$
+- $9$
+- $3$
+- $2$
+V 3*3-3
+E Mỗi bạn có $3$ cách ra nên có $3 \cdot 3 = 9$ kết quả có thể. Có $3$ kết quả hoà (búa – búa, kéo – kéo, giấy – giấy). Vậy có $9 - 3 = 6$ kết quả không hoà. Phương án @3 là số kết quả hoà.
+#VD t6 GQ,TD tt
+Q Trong một trò chơi cờ có các ô đánh số từ $1$ đến $20$, mỗi lượt người chơi gieo một con xúc xắc và đi số bước bằng số chấm xuất hiện. Ai đến đúng ô $20$ thì thắng; nếu số chấm lớn hơn số bước còn lại thì đứng yên. Bạn Hà đang ở ô $16$. Xét tính đúng sai của các khẳng định sau:
++ Để thắng ngay ở lượt tiếp theo, Hà phải gieo được mặt $4$ chấm. || Từ ô $16$ đến ô $20$ còn $20 - 16 = 4$ bước.
++ Có $2$ kết quả gieo làm cho sự kiện "Hà đứng yên trong lượt tiếp theo" xảy ra. || Đó là $5$ chấm và $6$ chấm.
+- Sau lượt tiếp theo, Hà có thể ở ô $15$. || Hà chỉ có thể tiến hoặc đứng yên nên không thể lùi về ô $15$.
++ Sau lượt tiếp theo, Hà có thể ở một trong $5$ ô khác nhau. || Gieo được $1; 2; 3; 4$ chấm thì Hà đến ô $17; 18; 19; 20$; gieo được $5$ hoặc $6$ chấm thì Hà vẫn ở ô $16$.
+V (()=>{const p=[1,2,3,4,5,6].map(k=>16+k>20?16:16+k);return [20-16===4,p.filter(x=>x===16).length===2,p.includes(15),new Set(p).size===5]})()
+#VDC t4 GT,TD
+Q Hộp dưới đây có năm tấm thẻ. Rút cùng lúc hai tấm thẻ. Xét tính đúng sai của các khẳng định sau:
+F {box:[['1','the'],['2','the'],['3','the'],['4','the'],['5','the']]}
+- Có $20$ kết quả có thể. || Rút cùng lúc nên không kể thứ tự. Các cặp là $1$ với $2; 3; 4; 5$; $2$ với $3; 4; 5$; $3$ với $4; 5$; $4$ với $5$. Có $4 + 3 + 2 + 1 = 10$ kết quả.
++ Có $4$ kết quả làm cho sự kiện "Tổng hai số trên thẻ là số chẵn" xảy ra. || Đó là các cặp $1$ và $3$; $1$ và $5$; $3$ và $5$; $2$ và $4$.
+- Có $3$ kết quả làm cho sự kiện "Tổng hai số trên thẻ bằng $6$" xảy ra. || Chỉ có các cặp $1$ và $5$; $2$ và $4$ (chỉ có một thẻ ghi số $3$).
++ Có $7$ kết quả làm cho sự kiện "Tích hai số trên thẻ là số chẵn" xảy ra. || Tích lẻ khi cả hai số đều lẻ, có $3$ cặp. Vậy có $10 - 3 = 7$ cặp có tích chẵn.
+V (()=>{const p=[];for(let i=1;i<6;i++)for(let j=i+1;j<6;j++)p.push([i,j]);const n=f=>p.filter(f).length;return [p.length===20,n(([a,b])=>(a+b)%2===0)===4,n(([a,b])=>a+b===6)===3,n(([a,b])=>a*b%2===0)===7]})()
+#VD t2 TD
+Q Tung một đồng xu ba lần liên tiếp và ghi lại mặt xuất hiện ở từng lần theo thứ tự. Có bao nhiêu kết quả có thể?
+A 8
+V 2*2*2
+E Viết S là mặt sấp, N là mặt ngửa. Các kết quả có thể là SSS, SSN, SNS, SNN, NSS, NSN, NNS, NNN. Có $8$ kết quả.
+#VD t6 MH,GQ tt
+Q Bạn Nga quên chữ số cuối của mã khoá gồm ba chữ số, chỉ nhớ hai chữ số đầu là $4$ và $7$, và cả mã là một số có ba chữ số chia hết cho $3$. Có bao nhiêu kết quả có thể cho chữ số cuối?
+A 3
+V [0,1,2,3,4,5,6,7,8,9].filter(x=>(470+x)%3===0).length
+E Tổng các chữ số phải chia hết cho $3$. Vì $4 + 7 = 11$ nên chữ số cuối có thể là $1; 4; 7$ (tổng lần lượt bằng $12; 15; 18$). Có $3$ kết quả có thể.
+#VD t4 TD
+Q Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện "Tổng số chấm của hai lần gieo chia hết cho $4$" xảy ra?
+A 9
+V (()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if((i+j)%4===0)n++;return n})()
+E Tổng chia hết cho $4$ khi tổng bằng $4; 8; 12$. Tổng bằng $4$: $(1; 3), (2; 2), (3; 1)$; tổng bằng $8$: $(2; 6), (3; 5), (4; 4), (5; 3), (6; 2)$; tổng bằng $12$: $(6; 6)$. Có $3 + 5 + 1 = 9$ kết quả.
+#VDC t5 GT,GQ
+Q Trong một trò chơi, bạn Khôi quay mũi tên của tấm bìa dưới đây ba lần. Mỗi lần Khôi được số điểm bằng số ở ô mà mũi tên chỉ vào. Tổng số điểm của Khôi sau ba lần quay có thể nhận bao nhiêu giá trị khác nhau?
+F {spin:{s:['1','2','4'],a:0}}
+A 9
+V (()=>{const s=new Set(),v=[1,2,4];for(const a of v)for(const b of v)for(const c of v)s.add(a+b+c);return s.size})()
+E Các tổng có thể là: $1 + 1 + 1 = 3$; $1 + 1 + 2 = 4$; $1 + 2 + 2 = 5$; $2 + 2 + 2 = 6$; $1 + 1 + 4 = 6$; $1 + 2 + 4 = 7$; $2 + 2 + 4 = 8$; $1 + 4 + 4 = 9$; $2 + 4 + 4 = 10$; $4 + 4 + 4 = 12$. Giá trị $6$ xuất hiện hai lần nên có $9$ giá trị khác nhau.

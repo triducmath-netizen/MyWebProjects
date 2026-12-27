@@ -1,0 +1,345 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 41. Biểu đồ cột kép
+@file bai-41-bieu-do-cot-kep
+@slug bai41-bieu-do-cot-kep
+@hinh bai-41
+@t1 Đọc số liệu từ biểu đồ cột kép | Biểu đồ cột kép, chú giải
+@t2 So sánh hai nhóm dữ liệu | Phân tích số liệu với biểu đồ cột kép
+@t3 Vẽ biểu đồ cột kép | Ghép hai biểu đồ cột cùng loại, tô màu, chú giải
+@t4 Nhận xét xu hướng của hai nhóm | Phân tích số liệu với biểu đồ cột kép
+@t5 Tính toán với số liệu từ biểu đồ cột kép | Tổng, hiệu, tỉ số, tỉ số phần trăm
+@t6 Bài toán thực tế với biểu đồ cột kép | Vận dụng biểu đồ cột kép vào thực tế
+
+## tb DBCACADB đọc biểu đồ cột kép, so sánh từng cặp số liệu và nắm cách vẽ biểu đồ cột kép.
+#NB t1 GT
+Q Biểu đồ cột kép dưới đây cho biết số bài điểm giỏi môn Ngữ văn và môn Toán của bốn tổ. Tổ 2 có bao nhiêu bài điểm giỏi môn Toán?
+F {bar:{t:'Số bài điểm giỏi của bốn tổ',y:'Số bài',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3','Tổ 4'],v:[[9,11,16,12],[8,7,12,15]],leg:['Ngữ văn','Toán'],step:4}}
+* $7$
+- $11$
+- $8$
+- $18$
+V D[1][1]
+E Theo chú giải, cột màu cam biểu diễn môn Toán. Ở Tổ 2, cột này ứng với số $7$. Phương án @2 là số bài điểm giỏi môn Ngữ văn của Tổ 2.
+#NB t3 TD
+Q Biểu đồ cột kép thích hợp nhất để
+* so sánh từng cặp số liệu của hai nhóm dữ liệu cùng loại
+- ghi lại một số liệu duy nhất
+- ghi tên các bạn trong lớp
+- vẽ đường đi từ nhà đến trường
+E Biểu đồ cột kép ghép hai biểu đồ cột cùng loại, hai cột của cùng một đối tượng đứng cạnh nhau nên dễ so sánh từng cặp số liệu.
+#NB t3 TD
+Q Khi vẽ biểu đồ cột kép, để phân biệt hai nhóm dữ liệu, ta cần
+* tô hai màu khác nhau cho hai nhóm cột và ghi chú giải
+- vẽ các cột của nhóm thứ hai rộng gấp đôi nhóm thứ nhất
+- vẽ hai nhóm cột trên hai biểu đồ khác nhau
+- vẽ mọi cột cao bằng nhau
+E Các cột cùng một nhóm được tô cùng một màu, hai nhóm tô hai màu khác nhau, kèm chú giải cho biết mỗi màu ứng với nhóm nào.
+#NB t2 GT
+Q Biểu đồ cột kép dưới đây cho biết số bé trai và số bé gái ở ba lớp mẫu giáo. Lớp nào có ít bé gái nhất?
+F {bar:{t:'Số bé trai và bé gái',y:'Số bé',x:'Lớp',c:['Lớp Mầm','Lớp Chồi','Lớp Lá'],v:[[9,6,7],[5,8,4]],leg:['Bé trai','Bé gái'],step:2}}
+* Lớp Lá
+- Lớp Mầm
+- Lớp Chồi
+- Cả ba lớp có số bé gái bằng nhau
+V [D[1][2]===Math.min(...D[1])&&C(D[1],x=>x===4)===1,D[1][0]===4,D[1][1]===4,false]
+E Số bé gái của các lớp Mầm, Chồi, Lá lần lượt là $5; 8; 4$. Lớp Lá có ít bé gái nhất.
+#TH t2 GT
+Q Biểu đồ cột kép dưới đây cho biết số huy chương của hai trường trong một hội thao. Loại huy chương mà trường B có nhiều hơn trường A là
+F {bar:{t:'Số huy chương của hai trường',y:'Số huy chương',x:'Loại huy chương',c:['Vàng','Bạc','Đồng'],v:[[12,9,7],[10,6,11]],leg:['Trường A','Trường B'],step:2}}
+* huy chương đồng
+- huy chương vàng
+- huy chương bạc
+- huy chương vàng và huy chương bạc
+V [D[1][2]>D[0][2],D[1][0]>D[0][0],D[1][1]>D[0][1],D[1][0]>D[0][0]&&D[1][1]>D[0][1]]
+E So sánh từng cặp cột: vàng $12 > 10$; bạc $9 > 6$; đồng $7 < 11$. Chỉ có số huy chương đồng của trường B nhiều hơn trường A.
+#TH t5 GT
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của ba lớp. Lớp 6B có tất cả bao nhiêu học sinh?
+F {bar:{t:'Số học sinh nam và nữ',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C'],v:[[20,18,22],[19,23,17]],leg:['Nam','Nữ'],step:5}}
+* $41$
+- $39$
+- $23$
+- $60$
+V D[0][1]+D[1][1]
+E Lớp 6B có $18$ học sinh nam và $23$ học sinh nữ, tất cả là $18 + 23 = 41$ học sinh. Phương án @2 là số học sinh của lớp 6A (và lớp 6C); phương án @4 là tổng số học sinh nam của ba lớp.
+#TH t4 GT,TD tt
+Q Biểu đồ cột kép dưới đây cho biết số quạt trần và quạt cây một cửa hàng bán được trong bốn tháng. Nhận xét nào sau đây đúng?
+F {bar:{t:'Số quạt bán được',y:'Số quạt',x:'Tháng',c:['Tháng 4','Tháng 5','Tháng 6','Tháng 7'],v:[[10,14,18,23],[15,25,32,40]],leg:['Quạt trần','Quạt cây'],step:10}}
+* Tháng nào số quạt cây bán được cũng nhiều hơn số quạt trần
+- Tháng nào số quạt trần bán được cũng nhiều hơn số quạt cây
+- Số quạt cây bán được giảm dần từ tháng 4 đến tháng 7
+- Tháng 5 bán được nhiều quạt cây nhất
+V [D[0].every((x,i)=>D[1][i]>x),D[0].every((x,i)=>D[1][i]<x),D[1].every((x,i)=>!i||x<D[1][i-1]),D[1][1]===Math.max(...D[1])]
+E Từng tháng ta có $15 > 10$; $25 > 14$; $32 > 18$; $40 > 23$ nên quạt cây luôn bán được nhiều hơn. Số quạt cây tăng dần và nhiều nhất vào tháng 7.
+#TH t3 GT
+Q Bảng dưới đây ghi số học sinh thích hai môn thể thao của ba lớp. Vẽ biểu đồ cột kép biểu diễn bảng này, mỗi lớp ứng với một cặp cột. Biểu đồ có tất cả bao nhiêu cột?
+F {tab:[['Lớp','6A','6B','6C'],['Bóng đá','15','18','12'],['Cầu lông','10','9','14']]}
+* $6$
+- $3$
+- $2$
+- $5$
+V D[1].length+D[2].length
+E Mỗi lớp có một cặp cột gồm $2$ cột, có $3$ lớp nên biểu đồ có $3 \cdot 2 = 6$ cột.
+#TH t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của lớp 6A tham gia các môn thể thao, mỗi bạn tham gia đúng một môn. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Môn thể thao của lớp 6A',y:'Số học sinh',x:'Môn',c:['Bóng đá','Cầu lông','Bơi','Nhảy dây'],v:[[10,5,4,1],[2,6,5,7]],leg:['Nam','Nữ'],step:2}}
++ Môn bóng đá có số học sinh nam nhiều hơn số học sinh nữ. || $10 > 2$.
+- Môn nhảy dây có $7$ học sinh nam tham gia. || Có $7$ học sinh nữ và $1$ học sinh nam tham gia nhảy dây.
++ Môn cầu lông có tất cả $11$ học sinh tham gia. || $5 + 6 = 11$ (học sinh).
++ Lớp 6A có số học sinh nam bằng số học sinh nữ. || Nam: $10 + 5 + 4 + 1 = 20$; nữ: $2 + 6 + 5 + 7 = 20$.
+V [D[0][0]>D[1][0],D[0][3]===7,D[0][1]+D[1][1]===11,S(D[0])===S(D[1])]
+#TH t2 GT,TD
+Q Biểu đồ cột kép dưới đây cho biết số bàn thắng của hai cầu thủ An và Bình trong bốn mùa giải. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Số bàn thắng của hai cầu thủ',y:'Số bàn thắng',x:'Mùa giải',c:['Mùa 1','Mùa 2','Mùa 3','Mùa 4'],v:[[8,12,9,15],[10,7,9,11]],leg:['An','Bình'],step:5}}
++ Mùa 3 hai cầu thủ có số bàn thắng bằng nhau. || Cả hai đều ghi $9$ bàn.
+- Mùa giải nào An cũng ghi nhiều bàn thắng hơn Bình. || Mùa 1 An ghi $8$ bàn, ít hơn Bình ($10$ bàn).
++ Mùa 4 An ghi nhiều hơn Bình $4$ bàn. || $15 - 11 = 4$ (bàn).
+- Cả bốn mùa Bình ghi được $44$ bàn. || $10 + 7 + 9 + 11 = 37$ (bàn); $44$ là tổng số bàn của An.
+V [D[0][2]===D[1][2],D[0].every((x,i)=>x>D[1][i]),D[0][3]-D[1][3]===4,S(D[1])===44]
+#TH t1 GT
+Q Biểu đồ cột kép dưới đây cho biết số giờ học thêm Tiếng Anh và môn Tin học của bốn bạn trong một tháng. Bạn học nhiều giờ Tin học nhất đã học bao nhiêu giờ Tin học?
+F {bar:{t:'Số giờ học trong tháng',y:'Số giờ',x:'Tên',c:['Hà','Lâm','Minh','Nga'],v:[[16,12,18,10],[8,14,11,13]],leg:['Tiếng Anh','Tin học'],step:4}}
+A 14
+V Math.max(...D[1])
+E Số giờ học Tin học của Hà, Lâm, Minh, Nga lần lượt là $8; 14; 11; 13$. Nhiều nhất là $14$ giờ (bạn Lâm).
+#TH t2 GT
+Q Biểu đồ cột kép dưới đây cho biết số sản phẩm hai tổ làm được trong bốn ngày. Có bao nhiêu ngày Tổ 1 làm được nhiều sản phẩm hơn Tổ 2?
+F {bar:{t:'Số sản phẩm của hai tổ',y:'Số sản phẩm',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[[20,25,18,30],[22,21,16,24]],leg:['Tổ 1','Tổ 2'],step:5}}
+A 3
+V C(D[0],(x,i)=>x>D[1][i])
+E So sánh từng ngày: $20 < 22$; $25 > 21$; $18 > 16$; $30 > 24$. Có $3$ ngày Tổ 1 làm được nhiều hơn.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số cây hai lớp trồng được trong ba đợt. Cả ba đợt, lớp 6A trồng được nhiều hơn lớp 6B bao nhiêu cây?
+F {bar:{t:'Số cây trồng được',y:'Số cây',x:'Đợt',c:['Đợt 1','Đợt 2','Đợt 3'],v:[[30,45,40],[35,28,32]],leg:['6A','6B'],step:10}}
+A 20
+V S(D[0])-S(D[1])
+E Lớp 6A trồng được $30 + 45 + 40 = 115$ (cây), lớp 6B trồng được $35 + 28 + 32 = 95$ (cây). Lớp 6A trồng nhiều hơn $115 - 95 = 20$ (cây).
+#VD t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số vé trẻ em và vé người lớn một công viên bán được trong ba ngày. Ngày bán được nhiều vé nhất (tính cả hai loại) đã bán được bao nhiêu vé?
+F {bar:{t:'Số vé bán được',y:'Số vé',x:'Ngày',c:['Thứ Sáu','Thứ Bảy','Chủ nhật'],v:[[40,75,80],[35,60,50]],leg:['Trẻ em','Người lớn'],step:20}}
+A 135
+V Math.max(...D[0].map((x,i)=>x+D[1][i]))
+E Số vé bán được của ba ngày lần lượt là $40 + 35 = 75$; $75 + 60 = 135$; $80 + 50 = 130$. Nhiều nhất là $135$ vé (Thứ Bảy).
+
+## kha CBADDCAB đọc biểu đồ cột kép không ghi số liệu trên cột, tìm số liệu còn thiếu, so sánh và nhận xét xu hướng của hai nhóm.
+#TH t1 GT
+Q Biểu đồ cột kép dưới đây cho biết lượng mưa của hai địa phương trong bốn tháng. Tháng 7, lượng mưa ở địa phương A nhiều hơn địa phương B bao nhiêu milimét?
+F {bar:{t:'Lượng mưa của hai địa phương',y:'mm',x:'Tháng',c:['Tháng 5','Tháng 6','Tháng 7','Tháng 8'],v:[[120,180,260,240],[80,160,200,280]],leg:['Địa phương A','Địa phương B'],step:40,lb:0}}
+* $60$
+- $20$
+- $40$
+- $260$
+V D[0][2]-D[1][2]
+E Tháng 7, địa phương A có đỉnh cột nằm chính giữa vạch $240$ và $280$, tức là $260$ mm; địa phương B có $200$ mm. Hiệu là $260 - 200 = 60$ (mm).
+#TH t3 TD
+Q Hai biểu đồ cột nào sau đây có thể ghép thành một biểu đồ cột kép?
+* Biểu đồ số học sinh giỏi của các lớp 6A, 6B, 6C ở học kì I và biểu đồ số học sinh giỏi của các lớp 6A, 6B, 6C ở học kì II
+- Biểu đồ số học sinh của các lớp 6A, 6B, 6C và biểu đồ nhiệt độ của các ngày trong tuần
+- Biểu đồ lượng mưa của các tháng và biểu đồ số bàn thắng của các đội bóng
+- Biểu đồ chiều cao của các bạn trong tổ và biểu đồ số cây của các khu vườn
+E Hai biểu đồ ghép được khi có cùng loại số liệu và cùng các đối tượng trên trục ngang. Chỉ có hai biểu đồ về số học sinh giỏi của cùng ba lớp thoả mãn.
+#TH t4 GT,TD
+Q Biểu đồ cột kép dưới đây cho biết số học sinh đi học bằng xe đạp và xe buýt của một trường qua bốn năm. Nhận xét nào sau đây đúng?
+F {bar:{t:'Phương tiện đến trường',y:'Số học sinh',x:'Năm',c:['2022','2023','2024','2025'],v:[[160,145,130,110],[60,80,105,140]],leg:['Xe đạp','Xe buýt'],step:40}}
+* Số học sinh đi xe đạp giảm, số học sinh đi xe buýt tăng qua các năm
+- Số học sinh đi xe đạp và xe buýt đều tăng qua các năm
+- Năm nào số học sinh đi xe đạp cũng nhiều hơn số học sinh đi xe buýt
+- Số học sinh đi xe đạp tăng, số học sinh đi xe buýt giảm qua các năm
+V (()=>{const u=(a)=>a[0]<a[1]&&a[1]<a[2]&&a[2]<a[3], g=(a)=>u([...a].reverse()), p=D[0], q=D[1]; return [g(p)&&u(q),u(p)&&u(q),p.every((x,i)=>x>q[i]),u(p)&&g(q)];})()
+E Xe đạp: $160 > 145 > 130 > 110$ (giảm); xe buýt: $60 < 80 < 105 < 140$ (tăng). Năm 2025, số học sinh đi xe buýt ($140$) nhiều hơn đi xe đạp ($110$) nên phương án @3 sai.
+#VD t2 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số điểm của hai đội trong bốn vòng thi. Vòng thi có số điểm của hai đội chênh lệch nhiều nhất là
+F {bar:{t:'Số điểm của hai đội',y:'Số điểm',x:'Vòng thi',c:['Vòng 1','Vòng 2','Vòng 3','Vòng 4'],v:[[35,40,28,45],[30,31,39,38]],leg:['Đội Xanh','Đội Đỏ'],step:10}}
+* Vòng 3
+- Vòng 1
+- Vòng 2
+- Vòng 4
+V (()=>{const e=D[0].map((x,i)=>Math.abs(x-D[1][i])),M=Math.max(...e);return [2,0,1,3].map(i=>e[i]===M)})()
+E Chênh lệch ở các vòng lần lượt là $35 - 30 = 5$; $40 - 31 = 9$; $39 - 28 = 11$; $45 - 38 = 7$. Lớn nhất là $11$ điểm ở Vòng 3.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số quyển sách hai lớp quyên góp trong ba tuần; cột của lớp 6B ở Tuần 3 chưa được vẽ. Biết sau ba tuần hai lớp quyên góp được số sách bằng nhau. Số quyển sách lớp 6B quyên góp trong Tuần 3 là
+F {bar:{t:'Số sách quyên góp',y:'Số quyển',x:'Tuần',c:['Tuần 1','Tuần 2','Tuần 3'],v:[[25,30,20],[18,28,0]],leg:['6A','6B'],step:5,q:[5]}}
+* $29$
+- $20$
+- $46$
+- $75$
+V S(D[0])-S(D[1])
+E Lớp 6A quyên góp được $25 + 30 + 20 = 75$ quyển. Hai tuần đầu lớp 6B được $18 + 28 = 46$ quyển, nên Tuần 3 lớp 6B được $75 - 46 = 29$ quyển.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số tiền thu và chi của một quán ăn trong ba tháng. Tháng nào quán lãi nhiều nhất (tiền lãi bằng tiền thu trừ tiền chi)?
+F {bar:{t:'Tiền thu và chi của quán ăn',y:'Triệu đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3'],v:[[90,75,100],[62,40,71]],leg:['Thu','Chi'],step:20}}
+* Tháng 2
+- Tháng 1
+- Tháng 3
+- Tháng 1 và tháng 3 lãi bằng nhau và nhiều nhất
+V (()=>{const e=D[0].map((x,i)=>x-D[1][i]),M=Math.max(...e);return [e[1]===M,e[0]===M,e[2]===M,e[0]===M&&e[2]===M]})()
+E Tiền lãi: tháng 1 là $90 - 62 = 28$; tháng 2 là $75 - 40 = 35$; tháng 3 là $100 - 71 = 29$ (triệu đồng). Tháng 2 lãi nhiều nhất dù tiền thu ít nhất.
+#TH t2 GT
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của bốn câu lạc bộ. Có bao nhiêu câu lạc bộ có số học sinh nữ nhiều hơn số học sinh nam?
+F {bar:{t:'Số học sinh của các câu lạc bộ',y:'Số học sinh',x:'Câu lạc bộ',c:['Cờ vua','Vẽ','Hát','Bơi'],v:[[14,6,8,12],[9,12,15,12]],leg:['Nam','Nữ'],step:5}}
+* $2$
+- $3$
+- $1$
+- $4$
+V C(D[1],(x,i)=>x>D[0][i])
+E Câu lạc bộ Vẽ ($12 > 6$) và câu lạc bộ Hát ($15 > 8$) có nhiều học sinh nữ hơn. Câu lạc bộ Bơi có số nam và số nữ bằng nhau. Phương án @2 tính nhầm cả câu lạc bộ Bơi.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của ba lớp. Lớp nào có tỉ lệ học sinh nữ (so với số học sinh của lớp) lớn nhất?
+F {bar:{t:'Số học sinh nam và nữ',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C'],v:[[22,15,24],[18,15,16]],leg:['Nam','Nữ'],step:5}}
+* 6B
+- 6A
+- 6C
+- Ba lớp có tỉ lệ học sinh nữ bằng nhau
+V (()=>{const e=D[1].map((x,i)=>x/(x+D[0][i])),M=Math.max(...e);return [e[1]===M,e[0]===M,e[2]===M,e[0]===e[1]&&e[1]===e[2]]})()
+E Tỉ lệ học sinh nữ: 6A là $[18|40] = 45\%$; 6B là $[15|30] = 50\%$; 6C là $[16|40] = 40\%$. Lớp 6B có tỉ lệ lớn nhất dù số học sinh nữ ít nhất. Phương án @2 chọn theo số học sinh nữ nhiều nhất.
+#VD t6 GT,GQ tt
+Q Một cửa hàng ghi lại số xe đạp và xe đạp điện bán được trong bốn quý của năm như biểu đồ dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Số xe bán được trong năm',y:'Số xe',x:'Quý',c:['Quý 1','Quý 2','Quý 3','Quý 4'],v:[[30,40,50,20],[15,20,35,30]],leg:['Xe đạp','Xe đạp điện'],step:10}}
++ Quý 3 cửa hàng bán được nhiều xe nhất. || Số xe bốn quý lần lượt là $45; 60; 85; 50$.
++ Cả năm cửa hàng bán được $240$ xe. || $45 + 60 + 85 + 50 = 240$ (xe).
+- Quý nào số xe đạp bán được cũng nhiều hơn số xe đạp điện. || Quý 4 bán được $20$ xe đạp, ít hơn $30$ xe đạp điện.
+- Quý 2 số xe đạp bán được gấp ba lần số xe đạp điện. || $40 : 20 = 2$ (lần).
+V (()=>{const s=D[0].map((x,i)=>x+D[1][i]);return [Math.max(...s)===s[2],S(s)===240,D[0].every((x,i)=>x>D[1][i]),D[0][1]===3*D[1][1]]})()
+#TH t2 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết xếp loại học lực của hai lớp 6A và 6B. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Xếp loại học lực',y:'Số học sinh',x:'Mức',c:['Tốt','Khá','Đạt','Chưa đạt'],v:[[12,16,9,3],[10,18,10,2]],leg:['6A','6B'],step:4}}
++ Hai lớp có số học sinh bằng nhau. || 6A: $12 + 16 + 9 + 3 = 40$; 6B: $10 + 18 + 10 + 2 = 40$.
+- Số học sinh mức "Tốt" của lớp 6A chiếm $12$% số học sinh lớp 6A. || $[12|40] \cdot 100\% = 30\%$.
+- Tổng số học sinh mức "Tốt" và "Khá" của lớp 6A nhiều hơn lớp 6B. || 6A: $12 + 16 = 28$; 6B: $10 + 18 = 28$, hai lớp bằng nhau.
++ Cả hai lớp có $5$ học sinh ở mức "Chưa đạt". || $3 + 2 = 5$ (học sinh).
+V [S(D[0])===S(D[1]),ok(D[0][0]/40,0.12),D[0][0]+D[0][1]>D[1][0]+D[1][1],D[0][3]+D[1][3]===5]
+#TH t1 GT
+Q Biểu đồ cột kép dưới đây cho biết thời gian (đơn vị phút) Nam và Hùng chơi thể thao trong bốn ngày. Tổng thời gian chơi thể thao của Hùng trong bốn ngày là bao nhiêu phút?
+F {bar:{t:'Thời gian chơi thể thao',y:'Phút',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[[40,30,50,60],[30,45,20,55]],leg:['Nam','Hùng'],step:10,lb:0}}
+A 150
+V S(D[1])
+E Thời gian của Hùng trong bốn ngày lần lượt là $30; 45; 20; 55$ (phút). Tổng là $30 + 45 + 20 + 55 = 150$ (phút).
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số học sinh tham gia hai môn bơi và cờ vua của ba khối lớp. Số học sinh khối 6 tham gia bơi chiếm bao nhiêu phần trăm tổng số học sinh tham gia bơi của cả ba khối?
+F {bar:{t:'Số học sinh tham gia hai môn',y:'Số học sinh',x:'Khối',c:['Khối 6','Khối 7','Khối 8'],v:[[45,30,25],[20,35,15]],leg:['Bơi','Cờ vua'],step:10}}
+A 45
+V R(D[0][0]/S(D[0])*100,4)
+E Số học sinh tham gia bơi của ba khối là $45 + 30 + 25 = 100$. Khối 6 chiếm $[45|100] \cdot 100\% = 45\%$.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số cốc trà và số cốc nước cam một quán bán được trong ba ngày. Mỗi cốc trà giá $10$ nghìn đồng, mỗi cốc nước cam giá $20$ nghìn đồng. Ngày Thứ Bảy quán thu được bao nhiêu nghìn đồng?
+F {bar:{t:'Số cốc đồ uống bán được',y:'Số cốc',x:'Ngày',c:['Thứ Sáu','Thứ Bảy','Chủ nhật'],v:[[25,32,40],[18,24,30]],leg:['Trà','Nước cam'],step:10}}
+A 800
+V D[0][1]*10+D[1][1]*20
+E Ngày Thứ Bảy bán $32$ cốc trà và $24$ cốc nước cam, thu được $32 \cdot 10 + 24 \cdot 20 = 320 + 480 = 800$ (nghìn đồng).
+#VD t3 TD,CC
+Q Khi vẽ biểu đồ cột kép, trên trục dọc cứ $1$ cm ứng với $4$ học sinh. Hai cột của lớp 6A biểu diễn $26$ học sinh nam và $18$ học sinh nữ. Hai cột đó cao hơn kém nhau bao nhiêu xentimét?
+A 2
+V (26-18)/4
+E Chênh lệch số học sinh là $26 - 18 = 8$ (học sinh), ứng với $8 : 4 = 2$ (cm).
+
+## gioi ADCBBCDA phân tích đồng thời hai nhóm số liệu, tìm số liệu còn thiếu từ nhiều điều kiện và giải bài toán thực tế từ biểu đồ cột kép.
+#TH t2 GT,TD
+Q Biểu đồ cột kép dưới đây cho biết nhiệt độ cao nhất và thấp nhất trong năm ngày. Ngày có chênh lệch nhiệt độ lớn nhất là
+F {bar:{t:'Nhiệt độ trong ngày',y:'°C',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],v:[[32,34,30,29,33],[24,25,19,22,26]],leg:['Cao nhất','Thấp nhất'],step:5}}
+* Thứ Tư
+- Thứ Ba
+- Thứ Sáu
+- Thứ Hai
+V (()=>{const e=D[0].map((x,i)=>x-D[1][i]),M=Math.max(...e);return [2,1,4,0].map(i=>e[i]===M)})()
+E Chênh lệch của các ngày lần lượt là $8; 9; 11; 7; 7$ (độ C). Lớn nhất là $11$ độ C vào Thứ Tư. Phương án @2 là ngày có nhiệt độ cao nhất.
+#VD t4 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số khách trong nước và nước ngoài của một bảo tàng qua bốn tháng. Nhận xét nào sau đây đúng?
+F {bar:{t:'Số khách đến bảo tàng',y:'Số khách (trăm người)',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[[20,26,24,30],[8,11,15,19]],leg:['Trong nước','Nước ngoài'],step:5}}
+* Tổng số khách của mỗi tháng đều tăng so với tháng trước
+- Số khách trong nước mỗi tháng đều tăng so với tháng trước
+- Chênh lệch giữa số khách trong nước và nước ngoài tăng qua từng tháng
+- Tháng nào số khách trong nước cũng gấp đôi số khách nước ngoài
+V (()=>{const u=a=>a.every((x,i)=>!i||x>a[i-1]);return [u(D[0].map((x,i)=>x+D[1][i])),u(D[0]),u(D[0].map((x,i)=>x-D[1][i])),D[0].every((x,i)=>x===2*D[1][i])]})()
+E Tổng số khách là $28; 37; 39; 49$ (trăm người), luôn tăng. Tháng 3 số khách trong nước giảm từ $26$ xuống $24$; chênh lệch là $12; 15; 9; 11$, không tăng qua từng tháng; $20$ không gấp đôi $8$.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của ba lớp; cột nữ của lớp 6C chưa được vẽ. Biết số học sinh nữ chiếm $48$% số học sinh của cả ba lớp và cả ba lớp có $125$ học sinh. Số học sinh nữ của lớp 6C là
+F {bar:{t:'Số học sinh nam và nữ',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C'],v:[[20,24,21],[22,17,0]],leg:['Nam','Nữ'],step:5,q:[5]}}
+* $21$
+- $60$
+- $39$
+- $24$
+V R(125*0.48,4)-S(D[1])
+E Số học sinh nữ của ba lớp là $125 \cdot 48\% = 60$. Lớp 6C có $60 - 22 - 17 = 21$ học sinh nữ. Kiểm tra: số nam là $20 + 24 + 21 = 65$ và $65 + 60 = 125$. Phương án @2 là số nữ của cả ba lớp.
+#VD t2 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số bài làm đúng của Việt và Hoà trong bốn tuần, mỗi tuần mỗi bạn làm $20$ bài. Kể từ tuần nào thì tổng số bài làm đúng của Hoà (tính từ Tuần 1) nhiều hơn của Việt?
+F {bar:{t:'Số bài làm đúng',y:'Số bài',x:'Tuần',c:['Tuần 1','Tuần 2','Tuần 3','Tuần 4'],v:[[15,13,14,16],[11,14,18,19]],leg:['Việt','Hoà'],step:5}}
+* Tuần 3
+- Tuần 2
+- Tuần 4
+- Tuần 1
+V (()=>{let a=0,b=0,k=-1;D[0].forEach((x,i)=>{a+=x;b+=D[1][i];if(k<0&&b>a)k=i;});return [2,1,3,0].map(i=>i===k)})()
+E Tổng số bài đúng tính từ Tuần 1 của Việt là $15; 28; 42; 58$; của Hoà là $11; 25; 43; 62$. Đến Tuần 3, $43 > 42$ nên tổng của Hoà bắt đầu nhiều hơn. Phương án @2 chỉ so sánh số bài riêng của từng tuần.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số học sinh giỏi học kì I và học kì II của bốn lớp. Lớp có số học sinh giỏi tăng với tỉ lệ phần trăm lớn nhất là
+F {bar:{t:'Số học sinh giỏi',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C','6D'],v:[[10,20,16,12],[15,27,20,17]],leg:['Học kì I','Học kì II'],step:5}}
+* 6A
+- 6B
+- 6C
+- 6D
+V (()=>{const e=D[1].map((x,i)=>x/D[0][i]),M=Math.max(...e);return e.map(x=>x===M)})()
+E Tỉ lệ tăng: 6A là $[5|10] = 50\%$; 6B là $[7|20] = 35\%$; 6C là $[4|16] = 25\%$; 6D là $[5|12]$ (khoảng $41,7\%$). Lớp 6A tăng với tỉ lệ lớn nhất. Phương án @2 là lớp tăng nhiều học sinh nhất ($7$ học sinh).
+#VD t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số tiền thu và chi của một cửa hàng trong bốn tháng; cột thu của tháng 4 chưa được vẽ. Muốn cả bốn tháng cửa hàng lãi $60$ triệu đồng thì tiền thu của tháng 4 phải là
+F {bar:{t:'Tiền thu và chi của cửa hàng',y:'Triệu đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],v:[[50,65,70,0],[45,40,58,52]],leg:['Thu','Chi'],step:10,q:[3]}}
+* $70$ triệu đồng
+- $18$ triệu đồng
+- $60$ triệu đồng
+- $112$ triệu đồng
+V 60+S(D[1])-S(D[0])
+E Tổng chi bốn tháng là $45 + 40 + 58 + 52 = 195$ (triệu đồng). Muốn lãi $60$ triệu đồng thì tổng thu phải là $195 + 60 = 255$ (triệu đồng). Ba tháng đầu thu được $50 + 65 + 70 = 185$ (triệu đồng) nên tháng 4 phải thu $255 - 185 = 70$ (triệu đồng). Phương án @2 là tiền lãi phải có của riêng tháng 4.
+#VD t3 GT,TD
+Q Bảng dưới đây ghi số học sinh khối 6 tham gia hội thao. Bạn Mai muốn vẽ biểu đồ cột kép để dễ so sánh số học sinh nam với số học sinh nữ trong từng lớp. Mai nên vẽ như thế nào?
+F {tab:[['Lớp','6A','6B','6C','6D'],['Nam','15','12','18','14'],['Nữ','13','16','11','14']]}
+* Trên trục ngang ghi bốn lớp, mỗi lớp có hai cột nam và nữ đứng cạnh nhau, hai màu khác nhau
+- Trên trục ngang ghi nam và nữ, mỗi nhóm có bốn cột của bốn lớp đứng cạnh nhau
+- Trên trục ngang ghi bốn lớp, mỗi lớp có một cột biểu diễn tổng số học sinh nam và nữ
+- Vẽ tám cột cùng một màu theo thứ tự số liệu tăng dần
+E Muốn so sánh nam với nữ trong từng lớp thì hai cột nam, nữ của cùng một lớp phải đứng cạnh nhau. Cách nhóm theo nam, nữ thuận tiện cho việc so sánh các lớp với nhau; hai cách ở phương án @3 và phương án @4 không so sánh được nam với nữ.
+#VD t6 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số cơm hộp loại thường và loại đặc biệt một quán bán được trong ba ngày. Hộp thường giá $30$ nghìn đồng, hộp đặc biệt giá $50$ nghìn đồng. Ngày thu được nhiều tiền nhất, quán thu được bao nhiêu nghìn đồng?
+F {bar:{t:'Số cơm hộp bán được',y:'Số hộp',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư'],v:[[40,50,35],[20,12,24]],leg:['Loại thường','Loại đặc biệt'],step:10}}
+* $2 250$
+- $2 200$
+- $2 100$
+- $6 550$
+V Math.max(...D[0].map((x,i)=>x*30+D[1][i]*50))
+E Tiền thu Thứ Hai: $40 \cdot 30 + 20 \cdot 50 = 2 200$; Thứ Ba: $50 \cdot 30 + 12 \cdot 50 = 2 100$; Thứ Tư: $35 \cdot 30 + 24 \cdot 50 = 2 250$ (nghìn đồng). Nhiều nhất là $2 250$ nghìn đồng. Phương án @4 là tổng tiền thu của cả ba ngày.
+#VD t5 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số bạn nam và nữ lớp 6B chọn địa điểm tham quan, mỗi bạn chọn đúng một địa điểm. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Địa điểm tham quan lớp 6B chọn',y:'Số học sinh',x:'Địa điểm',c:['Bảo tàng','Vườn thú','Làng nghề'],v:[[6,9,5],[8,4,8]],leg:['Nam','Nữ'],step:2}}
+- Lớp 6B có số học sinh nam nhiều hơn số học sinh nữ. || Nam: $6 + 9 + 5 = 20$; nữ: $8 + 4 + 8 = 20$, hai số bằng nhau.
++ Bảo tàng được nhiều bạn chọn nhất. || Số bạn chọn bảo tàng, vườn thú, làng nghề lần lượt là $14; 13; 13$.
++ Số bạn nam chọn vườn thú chiếm $45$% số bạn nam của lớp. || $[9|20] \cdot 100\% = 45\%$.
++ Nếu $2$ bạn nam đổi từ bảo tàng sang làng nghề thì làng nghề được nhiều bạn chọn nhất. || Khi đó bảo tàng có $12$ bạn, vườn thú có $13$ bạn, làng nghề có $15$ bạn.
+V (()=>{const s=D[0].map((x,i)=>x+D[1][i]);return [S(D[0])>S(D[1]),s[0]>s[1]&&s[0]>s[2],ok(D[0][1]/S(D[0]),0.45),s[2]+2>s[1]&&s[2]+2>s[0]-2]})()
+#VDC t2 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết sản lượng lúa vụ xuân và vụ mùa của một hợp tác xã qua bốn năm. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Sản lượng lúa của hợp tác xã',y:'Tấn',x:'Năm',c:['2022','2023','2024','2025'],v:[[60,66,63,72],[40,44,57,48]],leg:['Vụ xuân','Vụ mùa'],step:20}}
++ Năm 2024 và năm 2025 có tổng sản lượng cả năm bằng nhau. || $63 + 57 = 120$ (tấn); $72 + 48 = 120$ (tấn).
++ Năm 2023, sản lượng của cả hai vụ đều tăng $10$% so với năm 2022. || $[66 - 60|60] = 10\%$ và $[44 - 40|40] = 10\%$.
+- Sản lượng vụ xuân tăng liên tục qua các năm. || Năm 2024 giảm từ $66$ tấn xuống $63$ tấn.
+- Trung bình mỗi năm hợp tác xã thu được $120$ tấn lúa. || Tổng cả bốn năm là $100 + 110 + 120 + 120 = 450$ (tấn), trung bình mỗi năm $450 : 4 = 112,5$ (tấn).
+V (()=>{const s=D[0].map((x,i)=>x+D[1][i]);return [s[2]===s[3],ok(D[0][1]/D[0][0],1.1)&&ok(D[1][1]/D[1][0],1.1),D[0].every((x,i)=>!i||x>D[0][i-1]),S(s)/4===120]})()
+#VD t1 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số phút đọc sách của hai chị em trong năm ngày. Có bao nhiêu ngày tổng thời gian đọc sách của hai chị em từ $80$ phút trở lên?
+F {bar:{t:'Thời gian đọc sách của hai chị em',y:'Phút',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],v:[[45,30,50,40,55],[30,45,30,45,35]],leg:['Chị','Em'],step:10,lb:0}}
+A 3
+V C(D[0],(x,i)=>x+D[1][i]>=80)
+E Tổng thời gian các ngày lần lượt là $75; 75; 80; 85; 90$ (phút). Có $3$ ngày từ $80$ phút trở lên.
+#VD t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số điểm của hai đội trong ba vòng thi; cột của Đội B ở Vòng 3 chưa được vẽ. Đội B cần đạt ít nhất bao nhiêu điểm ở Vòng 3 để tổng điểm nhiều hơn Đội A? (Điểm là số tự nhiên)
+F {bar:{t:'Số điểm của hai đội',y:'Số điểm',x:'Vòng thi',c:['Vòng 1','Vòng 2','Vòng 3'],v:[[42,38,45],[36,40,0]],leg:['Đội A','Đội B'],step:10,q:[5]}}
+A 50
+V S(D[0])-S(D[1])+1
+E Đội A có $42 + 38 + 45 = 125$ điểm. Đội B đã có $36 + 40 = 76$ điểm. Để bằng Đội A cần thêm $125 - 76 = 49$ điểm, nên để nhiều hơn cần ít nhất $50$ điểm.
+#VD t4 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số thành viên của hai câu lạc bộ trong ba năm. Nếu mỗi năm tiếp theo số thành viên của mỗi câu lạc bộ vẫn tăng đều như vậy thì đến năm nào hai câu lạc bộ có số thành viên bằng nhau?
+F {bar:{t:'Số thành viên của hai câu lạc bộ',y:'Số thành viên',x:'Năm',c:['2023','2024','2025'],v:[[40,44,48],[25,32,39]],leg:['Cờ vua','Bóng rổ'],step:10}}
+A 2028
+V 2025+(D[0][2]-D[1][2])/((D[1][1]-D[1][0])-(D[0][1]-D[0][0]))
+E Mỗi năm câu lạc bộ Cờ vua tăng $4$ người, câu lạc bộ Bóng rổ tăng $7$ người nên khoảng cách giảm $3$ người mỗi năm. Năm 2025 chênh lệch $48 - 39 = 9$ người, cần thêm $9 : 3 = 3$ năm. Đó là năm $2028$ (hai câu lạc bộ cùng có $60$ người).
+#VDC t5 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số viên bi của ba bạn trước và sau một trò chơi, trong đó các bạn chỉ thắng hoặc thua bi của nhau; hai cột chưa được vẽ. Biết sau trò chơi số bi của Cường gấp đôi số bi của Bảo. Sau trò chơi Cường có bao nhiêu viên bi?
+F {bar:{t:'Số viên bi trước và sau trò chơi',y:'Số viên',x:'Tên',c:['An','Bảo','Cường'],v:[[20,24,16],[18,0,0]],leg:['Trước','Sau'],step:5,q:[4,5]}}
+A 28
+V (S(D[0])-D[1][0])/3*2
+E Tổng số bi của ba bạn không đổi, bằng $20 + 24 + 16 = 60$ (viên). Sau trò chơi, Bảo và Cường có $60 - 18 = 42$ (viên). Số bi của Cường gấp đôi Bảo nên Bảo có $42 : 3 = 14$ (viên), Cường có $28$ (viên).

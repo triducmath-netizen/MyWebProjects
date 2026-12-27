@@ -1,0 +1,329 @@
+{
+  "grade": 12,
+  "chapter": "Chương IV. Nguyên hàm và tích phân",
+  "topic": "Bài 11. Nguyên hàm",
+  "exams": [
+    {
+      "slug": "toan12-bai11-nguyen-ham-kha-01",
+      "title": "Bài 11. Nguyên hàm — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): biến đổi biểu thức trước khi tìm nguyên hàm, liên hệ giữa đồ thị hàm số và nguyên hàm, xác định hằng số, bài toán chuyển động và tăng trưởng.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số",
+          "kien_thuc": "Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $F(x)$ và $G(x)$ là hai nguyên hàm của hàm số $f(x)$ trên $\\mathbb{R}$. Biết $F(1) = 5$, $G(1) = 2$ và $G(3) = 6$. Giá trị của $F(3)$ bằng",
+          "options": [
+            "$3$",
+            "$6$",
+            "$9$",
+            "$13$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "6+(5-2)",
+          "explanation": "Hai nguyên hàm của cùng một hàm số trên $\\mathbb{R}$ hơn kém nhau một hằng số: $F(x) = G(x) + C$. Từ $F(1) = G(1) + C$ suy ra $C = 5 - 2 = 3$. Vậy $F(3) = G(3) + 3 = 9$. Phương án A lấy nhầm $F(3) = G(3) - 3$; phương án D cộng cả ba số đã cho. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm nguyên hàm của hàm số luỹ thừa",
+          "kien_thuc": "Bảng nguyên hàm: hàm số luỹ thừa và hàm số $y = \\dfrac{1}{x}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\displaystyle\\int \\dfrac{(2x - 3)^2}{x}\\,\\mathrm{d}x = ax^2 + bx + c\\ln x + C$ trên khoảng $(0; +\\infty )$, với $a$, $b$, $c$ là các số nguyên. Giá trị của $a + b + c$ bằng",
+          "options": [
+            "$-1$",
+            "$1$",
+            "$11$",
+            "$23$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "((a,b,c)=>[0.5,1.3,2].every(x=>Math.abs(2*a*x+b+c/x-(2*x-3)**2/x)<1e-9)?a+b+c:NaN)(2,-12,9)",
+          "explanation": "Với $x > 0$: $\\dfrac{(2x - 3)^2}{x} = \\dfrac{4x^2 - 12x + 9}{x} = 4x - 12 + \\dfrac{9}{x}$. Do đó $\\displaystyle\\int \\dfrac{(2x - 3)^2}{x}\\,\\mathrm{d}x = 2x^2 - 12x + 9\\ln x + C$, suy ra $a = 2$, $b = -12$, $c = 9$ và $a + b + c = -1$. Phương án B quên chia hệ số của $x^2$ cho $2$; phương án C bỏ sót số hạng $-12x$ khi khai triển. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm nguyên hàm của hàm số lượng giác, hàm số mũ",
+          "kien_thuc": "Bảng nguyên hàm: hàm số lượng giác và hàm số mũ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\displaystyle\\int 6\\sin^2\\dfrac{x}{2}\\,\\mathrm{d}x = ax + b\\sin x + C$ với $a$, $b$ là các số nguyên. Giá trị của tích $ab$ bằng",
+          "options": [
+            "$9$",
+            "$-9$",
+            "$-36$",
+            "$36$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "((a,b)=>[0.5,1.3,2].every(x=>Math.abs(a+b*Math.cos(x)-6*Math.sin(x/2)**2)<1e-9)?a*b:NaN)(3,-3)",
+          "explanation": "Dùng công thức hạ bậc: $6\\sin^2\\dfrac{x}{2} = 6 \\cdot  \\dfrac{1 - \\cos x}{2} = 3 - 3\\cos x$. Do đó $\\displaystyle\\int 6\\sin^2\\dfrac{x}{2}\\,\\mathrm{d}x = 3x - 3\\sin x + C$, suy ra $a = 3$, $b = -3$ và $ab = -9$. Phương án A sai dấu nguyên hàm của $\\cos x$; phương án C quên chia cho $2$ khi hạ bậc. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Parabol trong hình bên là đồ thị của hàm số $y = f(x)$. Gọi $F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$. Khẳng định nào sau đây đúng?",
+          "image": "hinh/bai-11/kha-cau-04.svg",
+          "options": [
+            "Hàm số $F(x)$ đạt cực tiểu tại $x = 1$",
+            "Hàm số $F(x)$ nghịch biến trên khoảng $(-\\infty ; 1)$",
+            "Hàm số $F(x)$ đồng biến trên khoảng $(-1; 3)$",
+            "Hàm số $F(x)$ đạt cực tiểu tại $x = 3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Vì $F'(x) = f(x)$ nên xét dấu $f(x)$ trên đồ thị: $f(x) > 0$ khi $x < -1$ hoặc $x > 3$; $f(x) < 0$ khi $-1 < x < 3$. Vậy $F(x)$ đồng biến trên $(-\\infty ; -1)$ và $(3; +\\infty )$, nghịch biến trên $(-1; 3)$, đạt cực đại tại $x = -1$ và đạt cực tiểu tại $x = 3$. Các phương án A và B nhầm đồ thị của $f(x)$ với đồ thị của $F(x)$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Vận dụng tính chất cơ bản của nguyên hàm",
+          "kien_thuc": "Nguyên hàm của tổng, hiệu, tích với một hằng số khác 0",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ thoả mãn $\\displaystyle\\int f(x)\\,\\mathrm{d}x = x^3 - 2x + C$. Khi đó $\\displaystyle\\int \\left[2f(x) - 6x\\right]\\mathrm{d}x$ bằng",
+          "options": [
+            "$2x^3 - 4x - 6 + C$",
+            "$2x^3 - 3x^2 - 4x + C$",
+            "$2x^3 - 6x^2 - 4x + C$",
+            "$2x^3 - 3x^2 - 2x + C$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$\\displaystyle\\int \\left[2f(x) - 6x\\right]\\mathrm{d}x = 2\\displaystyle\\int f(x)\\,\\mathrm{d}x - 6\\displaystyle\\int x\\,\\mathrm{d}x = 2\\left(x^3 - 2x\\right) - 3x^2 + C = 2x^3 - 3x^2 - 4x + C$. Phương án A lấy đạo hàm của $6x$ thay vì nguyên hàm; phương án D chỉ nhân $2$ với số hạng đầu. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết nguyên hàm, họ các nguyên hàm của một hàm số",
+          "kien_thuc": "Khái niệm nguyên hàm: $F'(x) = f(x)$ với mọi $x$ thuộc $K$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hàm số $F(x) = ax\\sin x + b\\cos x$ ($a$, $b$ là các số thực) là một nguyên hàm của hàm số $f(x) = 3x\\cos x + \\sin x$ trên $\\mathbb{R}$. Giá trị của tích $ab$ bằng",
+          "options": [
+            "$6$",
+            "$-6$",
+            "$12$",
+            "$3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "((a,b)=>[0.5,1.3,2].every(x=>Math.abs(a*Math.sin(x)+a*x*Math.cos(x)-b*Math.sin(x)-3*x*Math.cos(x)-Math.sin(x))<1e-9)?a*b:NaN)(3,2)",
+          "explanation": "$F'(x) = a\\sin x + ax\\cos x - b\\sin x = ax\\cos x + (a - b)\\sin x$. Vì $F'(x) = f(x)$ với mọi $x \\in  \\mathbb{R}$ nên $a = 3$ và $a - b = 1$, suy ra $b = 2$. Vậy $ab = 6$. Phương án B do lấy nhầm $(\\cos x)' = \\sin x$, dẫn tới $a + b = 1$ và $b = -2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Từ sân thượng của một toà nhà, ở độ cao $10$ m so với mặt đất, một quả pháo hoa được bắn thẳng đứng lên trên. Vận tốc của quả pháo sau $t$ giây là $v(t) = 39{,}2 - 9{,}8t$ (m/s), chọn chiều dương hướng lên. Độ cao lớn nhất so với mặt đất mà quả pháo đạt được là",
+          "options": [
+            "$78{,}4$ m",
+            "$166{,}8$ m",
+            "$10$ m",
+            "$88{,}4$ m"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Độ cao $h(t)$ của quả pháo so với mặt đất là một nguyên hàm của $v(t)$: $h(t) = 39{,}2t - 4{,}9t^2 + C$. Vì $h(0) = 10$ nên $C = 10$. Quả pháo lên cao nhất khi $v(t) = 0$, tức là $t = 4$ (giây). Khi đó $h(4) = 39{,}2 \\cdot  4 - 4{,}9 \\cdot  16 + 10 = 88{,}4$ (m). Phương án A quên độ cao ban đầu $10$ m; phương án C lấy sai nguyên hàm của $9{,}8t$ là $9{,}8t^2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 3\\sqrt{x} + \\dfrac{1}{\\sqrt{x}}$ trên khoảng $(0; +\\infty )$ thoả mãn $F(1) = 5$. Giá trị của $F(4)$ bằng",
+          "options": [
+            "$20$",
+            "$25$",
+            "$21$",
+            "$16$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(g=>g(4)+5-g(1))(x=>2*x*Math.sqrt(x)+2*Math.sqrt(x))",
+          "explanation": "$F(x) = \\displaystyle\\int \\left(3x^{\\frac{1}{2}} + x^{-\\frac{1}{2}}\\right)\\mathrm{d}x = 3 \\cdot  \\dfrac{2}{3}x\\sqrt{x} + 2\\sqrt{x} + C = 2x\\sqrt{x} + 2\\sqrt{x} + C$. Từ $F(1) = 4 + C = 5$ suy ra $C = 1$. Vậy $F(4) = 16 + 4 + 1 = 21$. Phương án A quên hằng số $C$; phương án B lấy nhầm $C = F(1) = 5$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Hình vẽ đồ thị sẽ làm lộ giá trị cực đại và số giao điểm với trục hoành.",
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$. Hệ số góc của tiếp tuyến của đồ thị $(C)$ tại điểm $M(x; f(x))$ bất kì thuộc $(C)$ là $k = 3x^2 - 12x + 9$. Biết $(C)$ đi qua điểm $A(0; -1)$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$f(x)$ là một nguyên hàm của hàm số $g(x) = 3x^2 - 12x + 9$ trên $\\mathbb{R}$.",
+            "$f(x) = x^3 - 6x^2 + 9x + 1$.",
+            "Giá trị cực đại của hàm số $f(x)$ bằng $3$.",
+            "Đồ thị $(C)$ cắt trục hoành tại ba điểm phân biệt."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(f=>[[0.4,2.2].every(x=>Math.abs((f(x+1e-4)-f(x-1e-4))/2e-4-3*x*x+12*x-9)<1e-5),f(0)===1,f(1)===3&&f(0.9)<3&&f(1.1)<3,f(1)*f(3)<0])(x=>x**3-6*x*x+9*x-1)",
+          "explanation": "a) Đúng. Hệ số góc của tiếp tuyến tại $M(x; f(x))$ là $f'(x)$ nên $f'(x) = 3x^2 - 12x + 9 = g(x)$ với mọi $x \\in  \\mathbb{R}$.\nb) Sai. $f(x) = x^3 - 6x^2 + 9x + C$; $(C)$ đi qua $A(0; -1)$ nên $f(0) = -1$, suy ra hằng số bằng $-1$ và $f(x) = x^3 - 6x^2 + 9x - 1$.\nc) Đúng. $f'(x) = 3(x - 1)(x - 3)$ đổi dấu từ dương sang âm khi qua $x = 1$ nên giá trị cực đại là $f(1) = 1 - 6 + 9 - 1 = 3$.\nd) Đúng. Giá trị cực đại $f(1) = 3 > 0$ và giá trị cực tiểu $f(3) = 27 - 54 + 27 - 1 = -1 < 0$ trái dấu nhau nên phương trình $f(x) = 0$ có ba nghiệm phân biệt."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một thí nghiệm, người ta nuôi cấy một quần thể vi khuẩn ban đầu có $500$ con. Gọi $N(t)$ là số lượng vi khuẩn sau $t$ ngày ($0 \\le  t \\le  10$). Biết tốc độ tăng số lượng vi khuẩn là $N'(t) = 150\\sqrt{t}$ (con/ngày). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$N'(t)$ là một nguyên hàm của $N(t)$.",
+            "$N(t) = 100t\\sqrt{t} + 500$.",
+            "Sau $4$ ngày, quần thể có $1\\,300$ con.",
+            "Sau $9$ ngày, số lượng vi khuẩn gấp hơn $7$ lần số lượng ban đầu."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(N=>[false,N(0)===500&&[1,4].every(t=>Math.abs((N(t+1e-4)-N(t-1e-4))/2e-4-150*Math.sqrt(t))<1e-4),N(4)===1300,N(9)/500>7])(t=>100*t*Math.sqrt(t)+500)",
+          "explanation": "a) Sai. Ngược lại: đạo hàm của $N(t)$ là $N'(t)$ nên $N(t)$ là một nguyên hàm của $N'(t)$.\nb) Đúng. $N(t) = \\displaystyle\\int 150t^{\\frac{1}{2}}\\,\\mathrm{d}t = 150 \\cdot  \\dfrac{2}{3}t\\sqrt{t} + C = 100t\\sqrt{t} + C$. Vì $N(0) = 500$ nên $C = 500$.\nc) Đúng. $N(4) = 100 \\cdot  4 \\cdot  2 + 500 = 1\\,300$ (con).\nd) Sai. $N(9) = 100 \\cdot  9 \\cdot  3 + 500 = 3\\,200$ (con), gấp $3\\,200 : 500 = 6{,}4$ lần số lượng ban đầu."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hàm số khi biết đạo hàm và điều kiện cho trước",
+          "kien_thuc": "Xác định hằng số $C$, liên hệ giữa đồ thị hàm số và nguyên hàm",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$ và $f(0) = 2$. Đồ thị của hàm số $y = f'(x)$ là parabol có đỉnh $I(1; 3)$ như hình bên. Tìm giá trị cực đại của hàm số $f(x)$.",
+          "image": "hinh/bai-11/kha-cau-11.svg",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(a=>(g=>g(2)+2-g(0))(x=>a*x**3/3-a*x*x))(3/(1*(1-2)))",
+          "explanation": "Parabol cắt trục hoành tại $x = 0$, $x = 2$ nên $f'(x) = ax(x - 2)$; đỉnh $I(1; 3)$ cho $-a = 3$, tức là $a = -3$ và $f'(x) = -3x^2 + 6x$. Suy ra $f(x) = -x^3 + 3x^2 + C$; từ $f(0) = 2$ ta có $C = 2$. Trên hình, $f'(x)$ đổi dấu từ dương sang âm khi qua $x = 2$ nên hàm số đạt cực đại tại $x = 2$. Giá trị cực đại là $f(2) = -8 + 12 + 2 = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm nguyên hàm của hàm số lượng giác, hàm số mũ",
+          "kien_thuc": "Bảng nguyên hàm: hàm số lượng giác và hàm số mũ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $F(x)$ là nguyên hàm của hàm số $f(x) = 3^x\\ln 3 + 2x$ trên $\\mathbb{R}$ thoả mãn $F(0) = 4$. Tính $F(2)$.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(g=>g(2)+4-g(0))(x=>3**x+x*x)",
+          "explanation": "$F(x) = \\ln 3 \\cdot  \\dfrac{3^x}{\\ln 3} + x^2 + C = 3^x + x^2 + C$. Từ $F(0) = 1 + C = 4$ suy ra $C = 3$. Vậy $F(2) = 9 + 4 + 3 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nguyên hàm",
+          "kien_thuc": "Tìm đại lượng khi biết tốc độ thay đổi của nó",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một ô tô đang chạy với vận tốc không đổi $20$ m/s thì người lái phát hiện chướng ngại vật phía trước. Sau $1$ giây phản ứng (trong thời gian này ô tô vẫn chạy với vận tốc $20$ m/s), người lái đạp phanh. Kể từ lúc đạp phanh, ô tô chuyển động chậm dần với vận tốc $v(t) = 20 - 5t$ (m/s), trong đó $t$ là thời gian tính bằng giây, cho đến khi dừng hẳn. Tính quãng đường (đơn vị: mét) ô tô đi được từ lúc người lái phát hiện chướng ngại vật đến lúc dừng hẳn.",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "20*1+(T=>20*T-5*T*T/2)(20/5)",
+          "explanation": "Trong $1$ giây phản ứng, ô tô đi được $20 \\cdot  1 = 20$ (m). Gọi $S(t)$ là quãng đường đi được sau $t$ giây kể từ lúc đạp phanh: $S(t) = \\displaystyle\\int (20 - 5t)\\,\\mathrm{d}t = 20t - \\dfrac{5t^2}{2} + C$, với $S(0) = 0$ nên $C = 0$. Ô tô dừng khi $20 - 5t = 0$, tức là $t = 4$ (giây); $S(4) = 80 - 40 = 40$ (m). Tổng quãng đường là $20 + 40 = 60$ (m)."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm nguyên hàm của hàm số luỹ thừa",
+          "kien_thuc": "Bảng nguyên hàm: hàm số luỹ thừa và hàm số $y = \\dfrac{1}{x}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x)$ xác định trên $\\mathbb{R} \\setminus \\{0\\}$ thoả mãn $f'(x) = 2x - \\dfrac{4}{x^2}$ với mọi $x \\ne  0$, $f(1) = 3$ và $f(-1) = 1$. Tính $f(2) + f(-2)$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(g=>g(2)+3-g(1)+g(-2)+1-g(-1))(x=>x*x+4/x)",
+          "explanation": "Nguyên hàm của $2x - \\dfrac{4}{x^2}$ trên mỗi khoảng $(-\\infty ; 0)$, $(0; +\\infty )$ có dạng $x^2 + \\dfrac{4}{x} + C$, nhưng hằng số trên hai khoảng có thể khác nhau.\nTrên $(0; +\\infty )$: $f(x) = x^2 + \\dfrac{4}{x} + C_1$; $f(1) = 5 + C_1 = 3$ nên $C_1 = -2$ và $f(2) = 4 + 2 - 2 = 4$.\nTrên $(-\\infty ; 0)$: $f(x) = x^2 + \\dfrac{4}{x} + C_2$; $f(-1) = -3 + C_2 = 1$ nên $C_2 = 4$ và $f(-2) = 4 - 2 + 4 = 6$.\nVậy $f(2) + f(-2) = 10$."
+        }
+      ]
+    }
+  ]
+}

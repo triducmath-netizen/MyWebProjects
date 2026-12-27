@@ -1,0 +1,332 @@
+@chapter Chương VII. Tần số và tần số tương đối
+@topic Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+@file bai-24-bang-tan-so-tan-so-tuong
+@slug bai24-bang-tan-so-tan-so-tuong-doi-ghep-nhom
+@hinh bai-24
+@t1 Nhóm số liệu và tần số của nhóm | Nhóm [a; b) gồm các số liệu lớn hơn hoặc bằng a và nhỏ hơn b
+@t2 Bảng tần số và bảng tần số tương đối ghép nhóm | Lập, đọc, hoàn thiện bảng ghép nhóm
+@t3 Biểu đồ tần số tương đối ghép nhóm dạng cột | Đọc biểu đồ gồm các cột kề nhau
+@t4 Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng | Giá trị đại diện của nhóm, đọc biểu đồ dạng đoạn thẳng
+@t5 Vận dụng bảng và biểu đồ ghép nhóm | Phân tích số liệu thực tế từ bảng, biểu đồ ghép nhóm
+@t6 Tìm yếu tố chưa biết của bảng ghép nhóm | Lập phương trình từ tần số, tần số tương đối, giá trị đại diện
+
+## tb ACDBCABD nhóm số liệu, giá trị đại diện, đọc và lập bảng tần số ghép nhóm, tần số tương đối ghép nhóm, đọc biểu đồ dạng cột và dạng đoạn thẳng.
+#NB t1 TD
+Q Nhóm số liệu $[20; 30)$ gồm các số liệu
+* lớn hơn hoặc bằng $20$ và nhỏ hơn $30$
+- lớn hơn $20$ và nhỏ hơn hoặc bằng $30$
+- lớn hơn $20$ và nhỏ hơn $30$
+- lớn hơn hoặc bằng $20$ và nhỏ hơn hoặc bằng $30$
+E Nhóm $[a; b)$ gồm các số liệu lớn hơn hoặc bằng $a$ và nhỏ hơn $b$. Vậy nhóm $[20; 30)$ chứa số $20$ nhưng không chứa số $30$.
+#NB t4 TD bm
+Q Để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng, giá trị đại diện cho nhóm số liệu $[12; 18)$ là
+* $15$
+- $12$
+- $18$
+- $6$
+V (12+18)/2
+E Giá trị đại diện của nhóm $[12; 18)$ là $\dfrac{12 + 18}{2} = 15$. Phương án @4 là độ dài của nhóm.
+#NB t2 GT tt
+Q Bảng tần số ghép nhóm sau cho biết chiều cao của các học sinh lớp 9A. Số học sinh có chiều cao từ $160$ cm đến dưới $165$ cm là
+F {tab:[['Chiều cao (cm)','[150; 155)','[155; 160)','[160; 165)','[165; 170)'],['Số học sinh','4','11','17','8']]}
+* $17$
+- $11$
+- $8$
+- $25$
+V [4,11,17,8][2]
+E Chiều cao từ $160$ cm đến dưới $165$ cm ứng với nhóm $[160; 165)$, có tần số $17$.
+#TH t1 TD
+Q Khi ghép các số liệu thành các nhóm $[35; 40)$, $[40; 45)$, $[45; 50)$, $[50; 55)$, số liệu $45$ thuộc nhóm nào?
+* $[45; 50)$
+- $[40; 45)$
+- $[50; 55)$
+- cả hai nhóm $[40; 45)$ và $[45; 50)$
+V [[45,50],[40,45],[50,55]].map(p=>45>=p[0]&&45<p[1]).concat([false])
+E Nhóm $[45; 50)$ gồm các số liệu lớn hơn hoặc bằng $45$ và nhỏ hơn $50$ nên chứa $45$. Nhóm $[40; 45)$ chỉ gồm các số liệu nhỏ hơn $45$ nên không chứa $45$.
+#TH t2 GQ tt
+Q Bảng tần số ghép nhóm sau cho biết thời gian chạy $100$ m của $40$ học sinh lớp 9B. Tần số tương đối của nhóm $[15; 17)$ là
+F {tab:[['Thời gian (giây)','[13; 15)','[15; 17)','[17; 19)','[19; 21)'],['Số học sinh','6','18','12','4']]}
+* 45%
+- 18%
+- 30%
+- 40%
+V 18/40*100
+E Tần số tương đối của nhóm $[15; 17)$ là $\dfrac{18}{40} · 100\% = 45\%$. Phương án @2 lấy nhầm tần số làm số phần trăm.
+#TH t3 GT tt
+Q Biểu đồ tần số tương đối ghép nhóm ở hình bên cho biết thời gian đi từ nhà đến trường của học sinh lớp 9C. Tỉ lệ học sinh đi đến trường trong thời gian dưới $15$ phút là
+F {cot:{ke:[5,10,15,20,25],y:[15,40,30,15],st:10,pt:1,yn:'Tần số tương đối',xn:'Thời gian (phút)',w:82}}
+* 55%
+- 40%
+- 30%
+- 85%
+V 15+40
+E Các nhóm có thời gian dưới $15$ phút là $[5; 10)$ và $[10; 15)$, tổng tỉ lệ là $15\% + 40\% = 55\%$. Phương án @4 cộng thêm cả nhóm $[15; 20)$.
+#TH t3 TD
+Q Trong biểu đồ tần số tương đối ghép nhóm dạng cột (các nhóm số liệu có độ dài bằng nhau),
+* các cột kề nhau, chiều cao mỗi cột biểu diễn tần số tương đối của nhóm
+- các cột kề nhau, chiều cao mỗi cột biểu diễn giá trị đại diện của nhóm
+- các cột rời nhau, chiều cao mỗi cột biểu diễn độ dài của nhóm
+- các cột kề nhau, chiều cao các cột luôn bằng nhau
+E Biểu đồ tần số tương đối ghép nhóm dạng cột gồm các cột liền nhau, chiều cao mỗi cột biểu diễn tần số tương đối của nhóm số liệu tương ứng.
+#TH t1 TD
+Q Cho dãy số liệu: 3; 7; 12; 9; 15; 5; 11; 8; 14; 6; 10; 13. Tần số của nhóm $[5; 10)$ là
+* $5$
+- $6$
+- $4$
+- $7$
+V [3,7,12,9,15,5,11,8,14,6,10,13].filter(x=>x>=5&&x<10).length
+E Các số liệu lớn hơn hoặc bằng $5$ và nhỏ hơn $10$ là $7; 9; 5; 8; 6$, có $5$ số liệu. Phương án @2 tính cả số $10$; phương án @3 bỏ sót số $5$.
+#TH t2 GQ,TD tt
+Q Thử nghiệm $50$ bóng đèn cùng loại, người ta thu được bảng tần số ghép nhóm về tuổi thọ của bóng đèn như sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tuổi thọ (năm)','[1; 2)','[2; 3)','[3; 4)','[4; 5)'],['Số bóng đèn','6','14','20','10']]}
++ Nhóm $[3; 4)$ có tần số lớn nhất. || Tần số của nhóm $[3; 4)$ là $20$, lớn hơn tần số của các nhóm khác.
+- Tần số tương đối của nhóm $[2; 3)$ là $14\%$. || $\dfrac{14}{50} · 100\% = 28\%$.
++ Có $60\%$ số bóng đèn có tuổi thọ từ $3$ năm trở lên. || $\dfrac{20 + 10}{50} · 100\% = 60\%$.
+- Giá trị đại diện của nhóm $[4; 5)$ là $4$. || Giá trị đại diện là $\dfrac{4 + 5}{2} = 4,5$.
+V [20>Math.max(6,14,10),ok(14/50,0.14),ok(30/50,0.6),ok(4.5,4)]
+#TH t3 GT,GQ tt
+Q Biểu đồ ở hình bên biểu diễn tần số tương đối ghép nhóm về chiều cao của $40$ cây chè giống. Xét tính đúng sai của các khẳng định sau:
+F {cot:{ke:[30,34,38,42,46],y:[20,35,30,15],st:10,pt:1,yn:'Tần số tương đối',xn:'Chiều cao (cm)',w:82,td:'Chiều cao của cây chè giống'}}
++ Nhóm $[34; 38)$ có tần số tương đối lớn nhất. || Cột ứng với nhóm $[34; 38)$ cao nhất, tần số tương đối là $35\%$.
++ Có $8$ cây có chiều cao từ $30$ cm đến dưới $34$ cm. || $40 · 20\% = 8$ (cây).
++ Tỉ lệ cây có chiều cao từ $38$ cm trở lên là $45\%$. || $30\% + 15\% = 45\%$.
+- Có $15$ cây có chiều cao từ $42$ cm đến dưới $46$ cm. || $40 · 15\% = 6$ (cây).
+V [35>Math.max(20,30,15),ok(40*0.2,8),30+15===45,ok(40*0.15,15)]
+#TH t4 TD
+Q Nhóm số liệu $[a; b)$ có độ dài bằng $6$ và giá trị đại diện bằng $27$. Tìm $a$.
+A 24
+V 27-6/2
+E Ta có $b - a = 6$ và $\dfrac{a + b}{2} = 27$, tức là $a + b = 54$. Suy ra $a = \dfrac{54 - 6}{2} = 24$ (khi đó $b = 30$).
+#TH t2 TD tt
+Q Bảng tần số tương đối ghép nhóm sau cho biết thời gian dùng mạng Internet mỗi ngày của học sinh khối 9 ở một trường. Số phần trăm thích hợp thay cho dấu "?" là bao nhiêu?
+F {tab:[['Thời gian (giờ)','[0; 0,5)','[0,5; 1)','[1; 1,5)','[1,5; 2)','[2; 2,5)'],['Tỉ lệ','15%','27%','?','18%','17%']]}
+A 23
+V 100-15-27-18-17
+E Tổng các tần số tương đối bằng $100\%$ nên số cần tìm là $100 - (15 + 27 + 18 + 17) = 100 - 77 = 23$.
+#TH t5 MH tt
+Q Một cuộc điều tra thu về $400$ phiếu trả lời hợp lệ về thời gian tập thể dục mỗi ngày. Trong bảng tần số tương đối ghép nhóm, nhóm $[30; 45)$ (phút) có tần số tương đối là $35\%$. Có bao nhiêu phiếu ghi thời gian từ $30$ phút đến dưới $45$ phút?
+A 140
+V rd(400*0.35,6)
+E Tần số của nhóm $[30; 45)$ là $400 · 35\% = 140$. Vậy có $140$ phiếu.
+#VD t4 GT,GQ tt
+Q Biểu đồ tần số ghép nhóm dạng đoạn thẳng ở hình bên cho biết thời gian của $50$ cuộc gọi điện thoại; trên trục ngang là giá trị đại diện của các nhóm $[0; 2)$, $[2; 4)$, $[4; 6)$, $[6; 8)$, $[8; 10)$. Tỉ lệ cuộc gọi kéo dài từ $4$ phút trở lên là bao nhiêu phần trăm?
+F {dt:{x:['1','3','5','7','9'],y:[4,12,18,10,6],st:3,yn:'Số cuộc gọi',xn:'Thời gian (phút)'}}
+A 68
+V (18+10+6)/50*100
+E Các nhóm $[4; 6)$, $[6; 8)$, $[8; 10)$ có giá trị đại diện là $5; 7; 9$ và tần số là $18; 10; 6$. Số cuộc gọi kéo dài từ $4$ phút trở lên là $18 + 10 + 6 = 34$, chiếm $\dfrac{34}{50} · 100\% = 68\%$.
+
+## kha DBCAACBD ghép nhóm dãy số liệu, đọc biểu đồ ghép nhóm, suy luận từ bảng ghép nhóm, tìm tần số chưa biết và vận dụng thực tế.
+#TH t1 TD tt
+Q Chất lượng không khí được xếp theo chỉ số AQI: Tốt nếu từ $0$ đến dưới $50$; Trung bình nếu từ $50$ đến dưới $100$; Kém nếu từ $100$ đến dưới $150$; Xấu nếu từ $150$ đến dưới $200$. Một ngày có chỉ số AQI bằng $100$ thì chất lượng không khí ngày đó ở mức
+* Kém
+- Trung bình
+- Tốt
+- Xấu
+V [[100,150],[50,100],[0,50],[150,200]].map(p=>100>=p[0]&&100<p[1])
+E Số $100$ thuộc nhóm $[100; 150)$ và không thuộc nhóm $[50; 100)$ nên chất lượng không khí ở mức Kém.
+#TH t2 GQ
+Q Cho dãy số liệu: 41; 45; 50; 44; 52; 47; 49; 55; 43; 50; 58; 46; 53; 48; 42; 54. Tần số của các nhóm $[40; 45)$, $[45; 50)$, $[50; 55)$, $[55; 60)$ lần lượt là
+* $4; 5; 5; 2$
+- $5; 6; 4; 1$
+- $4; 6; 4; 2$
+- $4; 5; 4; 3$
+V (()=>{const d=[41,45,50,44,52,47,49,55,43,50,58,46,53,48,42,54],r=[40,45,50,55].map(a=>d.filter(x=>x>=a&&x<a+5).length);return [[4,5,5,2],[5,6,4,1],[4,6,4,2],[4,5,4,3]].map(p=>eq(p,r))})()
+E Nhóm $[40; 45)$ gồm $41; 44; 43; 42$; nhóm $[45; 50)$ gồm $45; 47; 49; 46; 48$; nhóm $[50; 55)$ gồm $50; 52; 50; 53; 54$; nhóm $[55; 60)$ gồm $55; 58$. Các tần số lần lượt là $4; 5; 5; 2$. Phương án @2 xếp nhầm số liệu bằng đầu mút phải vào nhóm.
+#TH t4 TD
+Q Trong một bảng tần số tương đối ghép nhóm, nhóm $[20; 25)$ có tần số tương đối $30\%$. Khi vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng (trục đứng tính theo %), điểm ứng với nhóm này là
+* $(22,5; 30)$
+- $(20; 30)$
+- $(25; 30)$
+- $(5; 30)$
+V [[22.5,30],[20,30],[25,30],[5,30]].map(p=>ok(p[0],(20+25)/2)&&p[1]===30)
+E Giá trị đại diện của nhóm $[20; 25)$ là $\dfrac{20 + 25}{2} = 22,5$. Điểm cần tìm là $(22,5; 30)$.
+#VD t3 GT,GQ tt
+Q Biểu đồ tần số tương đối ghép nhóm ở hình bên cho biết tuổi của $150$ người tham gia một câu lạc bộ đi bộ; cột của nhóm $[40; 50)$ chưa vẽ. Số người có tuổi từ $40$ đến dưới $50$ là
+F {cot:{ke:[20,30,40,50,60,70],y:[12,28,null,20,6],st:10,top:40,pt:1,yn:'Tần số tương đối',xn:'Tuổi',w:68}}
+* $51$
+- $34$
+- $60$
+- $48$
+V rd(150*(100-12-28-20-6)/100,6)
+E Tần số tương đối của nhóm $[40; 50)$ là $100\% - (12\% + 28\% + 20\% + 6\%) = 34\%$. Số người thuộc nhóm này là $150 · 34\% = 51$. Phương án @2 lấy nhầm số phần trăm.
+#TH t5 GQ tt
+Q Lương tháng của $200$ công nhân một nhà máy được cho trong bảng tần số ghép nhóm sau. Tỉ lệ công nhân có lương dưới $10$ triệu đồng là
+F {tab:[['Lương (triệu đồng)','[6; 8)','[8; 10)','[10; 12)','[12; 14)','[14; 16)'],['Số công nhân','24','46','70','40','20']]}
+* 35%
+- 23%
+- 70%
+- 12%
+V (24+46)/200*100
+E Số công nhân có lương dưới $10$ triệu đồng là $24 + 46 = 70$, chiếm $\dfrac{70}{200} · 100\% = 35\%$. Phương án @2 chỉ tính nhóm $[8; 10)$; phương án @3 lấy nhầm số công nhân làm số phần trăm.
+#VD t1 TD tt
+Q Bảng tần số ghép nhóm sau cho biết chiều cao của các học sinh lớp 9D. Chỉ dựa vào bảng này, khẳng định nào sau đây chắc chắn đúng?
+F {tab:[['Chiều cao (cm)','[148; 154)','[154; 160)','[160; 166)','[166; 172)'],['Số học sinh','5','12','16','7']]}
+* Có đúng $17$ bạn cao dưới $160$ cm
+- Có ít nhất một bạn cao đúng $160$ cm
+- Bạn thấp nhất lớp cao $148$ cm
+- Có đúng $23$ bạn cao trên $160$ cm
+E Các bạn cao dưới $160$ cm thuộc hai nhóm đầu, có $5 + 12 = 17$ bạn nên phương án @1 đúng. Bảng ghép nhóm không cho biết số liệu cụ thể của từng bạn nên không thể khẳng định có bạn cao đúng $160$ cm hay bạn thấp nhất cao $148$ cm. Ở phương án @4, $23$ là số bạn cao từ $160$ cm trở lên, trong đó có thể có bạn cao đúng $160$ cm.
+#VD t6 GQ
+Q Cho bảng tần số ghép nhóm sau, biết cỡ mẫu bằng $60$. Tần số tương đối của nhóm $[10; 20)$ là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','x','2x','15','9']]}
+* 40%
+- 24%
+- 20%
+- 25%
+V (60-15-9)/3*2/60*100
+E Ta có $x + 2x + 15 + 9 = 60$ nên $3x = 36$, $x = 12$. Tần số của nhóm $[10; 20)$ là $24$, tần số tương đối là $\dfrac{24}{60} · 100\% = 40\%$. Phương án @2 lấy nhầm tần số; phương án @3 là tần số tương đối của nhóm $[0; 10)$.
+#VD t4 TD
+Q Một mẫu số liệu được ghép thành các nhóm có độ dài bằng nhau. Giá trị đại diện của nhóm thứ nhất và nhóm thứ hai lần lượt là $12,5$ và $17,5$. Nhóm thứ nhất là
+* $[10; 15)$
+- $[12,5; 17,5)$
+- $[7,5; 12,5)$
+- $[12; 13)$
+V [[10,15],[12.5,17.5],[7.5,12.5],[12,13]].map(p=>ok(p[0]+p[1],25)&&ok(p[1]-p[0],5))
+E Các nhóm kề nhau có độ dài bằng nhau nên độ dài mỗi nhóm bằng hiệu hai giá trị đại diện liên tiếp: $17,5 - 12,5 = 5$. Nhóm thứ nhất có đầu mút trái $12,5 - 2,5 = 10$ và đầu mút phải $12,5 + 2,5 = 15$.
+#VD t5 GQ,TD tt
+Q Thời gian chờ mua vé xem bóng đá của $120$ cổ động viên được cho trong bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Thời gian (phút)','[0; 5)','[5; 10)','[10; 15)','[15; 20)','[20; 25)'],['Số cổ động viên','12','30','42','24','12']]}
++ Tần số tương đối của nhóm $[5; 10)$ là $25\%$. || $\dfrac{30}{120} · 100\% = 25\%$.
+- Có $70\%$ số cổ động viên phải chờ từ $10$ phút trở lên. || Số người chờ từ $10$ phút trở lên là $42 + 24 + 12 = 78$, chiếm $\dfrac{78}{120} · 100\% = 65\%$.
++ Nhóm có nhiều cổ động viên nhất chiếm $35\%$. || Nhóm $[10; 15)$ có $42$ người, chiếm $\dfrac{42}{120} · 100\% = 35\%$.
++ Trong biểu đồ tần số tương đối ghép nhóm dạng cột, cột của nhóm $[15; 20)$ cao gấp đôi cột của nhóm $[0; 5)$. || Tần số tương đối của hai nhóm là $20\%$ và $10\%$ nên chiều cao hai cột gấp đôi nhau.
+V [ok(30/120,0.25),ok(78/120,0.7),ok(42/120,0.35),24===2*12]
+#VD t4 GT,GQ tt
+Q Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng ở hình bên cho biết thời gian dùng điện thoại mỗi ngày của $80$ học sinh. Các nhóm số liệu có độ dài bằng $1$ giờ, trên trục ngang là giá trị đại diện của các nhóm. Xét tính đúng sai của các khẳng định sau:
+F {dt:{x:['0,5','1,5','2,5','3,5'],y:[20,35,30,15],st:10,pt:1,yn:'Tần số tương đối',xn:'Thời gian (giờ)',w:92}}
+- Nhóm số liệu thứ hai là $[1,5; 2,5)$. || Nhóm có giá trị đại diện $1,5$ và độ dài $1$ là $[1; 2)$.
++ Có $28$ học sinh dùng điện thoại từ $1$ giờ đến dưới $2$ giờ mỗi ngày. || $80 · 35\% = 28$.
++ Có $36$ học sinh dùng điện thoại từ $2$ giờ trở lên mỗi ngày. || Tỉ lệ là $30\% + 15\% = 45\%$; $80 · 45\% = 36$.
+- Có học sinh dùng điện thoại đúng $4$ giờ mỗi ngày. || Nhóm cuối cùng là $[3; 4)$, chỉ gồm các số liệu nhỏ hơn $4$; tổng tỉ lệ của bốn nhóm đã là $100\%$ nên không có học sinh nào dùng từ $4$ giờ trở lên.
+V [1.5===1.5-0.5,ok(80*0.35,28),ok(80*0.45,36),20+35+30+15<100]
+#TH t2 GQ
+Q Cho bảng tần số ghép nhóm sau. Tần số tương đối của nhóm $[2; 4)$ là bao nhiêu phần trăm?
+F {tab:[['Nhóm','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Tần số','9','27','24','12']]}
+A 12,5
+V 9/(9+27+24+12)*100
+E Cỡ mẫu là $9 + 27 + 24 + 12 = 72$. Tần số tương đối của nhóm $[2; 4)$ là $\dfrac{9}{72} · 100\% = 12,5\%$.
+#VD t3 GT,GQ tt
+Q Biểu đồ tần số ghép nhóm dạng cột ở hình bên cho biết khối lượng của các quả bưởi trong một thùng. Nhóm có nhiều quả nhất chiếm bao nhiêu phần trăm số quả bưởi trong thùng?
+F {cot:{ke:['0,8','1,0','1,2','1,4','1,6'],y:[5,12,15,8],st:5,yn:'Số quả',xn:'Khối lượng (kg)',w:82}}
+A 37,5
+V 15/(5+12+15+8)*100
+E Thùng có $5 + 12 + 15 + 8 = 40$ quả bưởi. Nhóm có nhiều quả nhất gồm $15$ quả, chiếm $\dfrac{15}{40} · 100\% = 37,5\%$.
+#VD t6 GQ
+Q Trong một mẫu số liệu ghép nhóm, nhóm $[20; 30)$ có tần số $18$ và tần số tương đối $30\%$; nhóm $[30; 40)$ có tần số tương đối $25\%$. Tính tần số của nhóm $[30; 40)$.
+A 15
+V 18/0.3*0.25
+E Cỡ mẫu là $18 : 30\% = 60$. Tần số của nhóm $[30; 40)$ là $60 · 25\% = 15$.
+#VD t5 MH,GQ tt
+Q Đo chiều dài của $80$ củ cà rốt được chọn ngẫu nhiên trong một ruộng, người ta thu được bảng tần số ghép nhóm sau. Củ dài từ $18$ cm trở lên được xếp loại một. Dựa vào bảng, hãy ước lượng số củ loại một trong $400$ củ cà rốt của ruộng đó.
+F {tab:[['Chiều dài (cm)','[15; 16)','[16; 17)','[17; 18)','[18; 19)','[19; 20)'],['Số củ','6','14','30','25','5']]}
+A 150
+V 400*(25+5)/80
+E Tỉ lệ củ loại một trong mẫu là $\dfrac{25 + 5}{80} · 100\% = 37,5\%$. Trong $400$ củ có khoảng $400 · 37,5\% = 150$ củ loại một.
+
+## gioi CADBBDAC suy luận về nhóm số liệu, tìm nhóm và tần số chưa biết, ghép lại nhóm, so sánh hai mẫu, đánh giá từ bảng ghép nhóm.
+#TH t1 TD
+Q Nhóm số liệu có độ dài bằng $8$ và giá trị đại diện bằng $24$ là
+* $[20; 28)$
+- $[16; 32)$
+- $[24; 32)$
+- $[16; 24)$
+V [[20,28],[16,32],[24,32],[16,24]].map(p=>p[1]-p[0]===8&&p[0]+p[1]===48)
+E Đầu mút trái là $24 - 8 : 2 = 20$, đầu mút phải là $24 + 8 : 2 = 28$. Nhóm $[16; 32)$ có giá trị đại diện $24$ nhưng độ dài bằng $16$.
+#VD t6 GQ
+Q Cho bảng tần số tương đối ghép nhóm sau. Tần số tương đối của nhóm $[10; 15)$ là
+F {tab:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số tương đối','x%','2x%','(x + 20)%','(x − 5)%']]}
+* 37%
+- 17%
+- 34%
+- 35%
+V (100-15)/5+20
+E Ta có $x + 2x + (x + 20) + (x - 5) = 100$ hay $5x = 85$, suy ra $x = 17$. Tần số tương đối của nhóm $[10; 15)$ là $17\% + 20\% = 37\%$. Phương án @2 là giá trị của $x$, phương án @3 là tần số tương đối của nhóm $[5; 10)$.
+#VD t1 TD,GQ
+Q Dãy số liệu gồm các số nguyên 12; 15; 18; 21; 24; 17; $a$ được ghép thành ba nhóm $[10; 15)$, $[15; 20)$, $[20; 25)$. Biết tần số của nhóm $[15; 20)$ gấp đôi tần số của nhóm $[20; 25)$. Có bao nhiêu giá trị có thể của $a$?
+* $5$
+- $4$
+- $6$
+- $3$
+V cnt(a=>{const d=[12,15,18,21,24,17,a],t=(p,q)=>d.filter(x=>x>=p&&x<q).length;return a>=10&&a<25&&t(15,20)===2*t(20,25)})
+E Không kể $a$, tần số của ba nhóm lần lượt là $1; 3; 2$. Nếu $a$ thuộc nhóm $[15; 20)$ thì hai tần số là $4$ và $2$ (thoả mãn). Nếu $a$ thuộc nhóm khác thì không thoả mãn ($3$ và $2$, hoặc $3$ và $3$). Vậy $a ∈ \{15; 16; 17; 18; 19\}$, có $5$ giá trị. Phương án @3 tính cả $a = 20$.
+#TH t3 TD
+Q Trong một biểu đồ tần số tương đối ghép nhóm dạng cột (các nhóm có độ dài bằng nhau), cột cao $4,5$ cm biểu diễn tần số tương đối $30\%$. Cột cao $3$ cm biểu diễn tần số tương đối
+N Bài toán về tỉ lệ chiều cao cột, không cần hình.
+* 20%
+- 15%
+- 45%
+- 25%
+V 30*3/4.5
+E Chiều cao cột tỉ lệ thuận với tần số tương đối. Cột cao $3$ cm biểu diễn $30\% · \dfrac{3}{4,5} = 20\%$.
+#VD t5 GQ,GT tt
+Q Một kĩ sư trồng cùng một giống cây keo trong nhà kính và ngoài trời. Chiều cao (cm) của các cây sau hai tháng được ghi lại trong bảng sau. Tỉ lệ cây cao từ $20$ cm trở lên ở nhà kính lớn hơn tỉ lệ đó ở ngoài trời là
+F {tab:[['Chiều cao (cm)','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Nhà kính','5','10','20','15'],['Ngoài trời','10','18','8','4']]}
+* 40%
+- 23%
+- 30%
+- 70%
+V rd((20+15)/50*100-(8+4)/40*100,6)
+E Nhà kính có $50$ cây, trong đó $35$ cây cao từ $20$ cm trở lên, chiếm $70\%$. Ngoài trời có $40$ cây, trong đó $12$ cây cao từ $20$ cm trở lên, chiếm $30\%$. Hai tỉ lệ hơn kém nhau $70\% - 30\% = 40\%$. Phương án @2 lấy hiệu số cây $35 - 12$.
+#VD t4 GT,TD
+Q Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng ở hình bên ghi giá trị đúng (không làm tròn) của các tần số tương đối. Cỡ mẫu nhỏ nhất có thể là
+F {dt:{x:['5','15','25','35'],y:[12.5,37.5,30,20],st:10,pt:1,yn:'Tần số tương đối',xn:'Giá trị đại diện',w:104}}
+* $40$
+- $80$
+- $8$
+- $20$
+V ints(n=>n>0&&[0.125,0.375,0.3,0.2].every(f=>ok(n*f,Math.round(n*f))),1,100)[0]
+E Các tần số tương đối là $\dfrac{1}{8}; \dfrac{3}{8}; \dfrac{3}{10}; \dfrac{1}{5}$. Tần số của mỗi nhóm là số tự nhiên nên cỡ mẫu chia hết cho $8$, $10$ và $5$. Số nguyên dương nhỏ nhất như vậy là $40$ (khi đó các tần số là $5; 15; 12; 8$).
+#VD t2 TD
+Q Một mẫu số liệu được cho bởi bảng tần số ghép nhóm sau, không cho biết các số liệu ban đầu. Từ bảng này chắc chắn lập được bảng tần số ghép nhóm với các nhóm nào sau đây?
+F {tab:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','8','14','10','8']]}
+* $[0; 10)$, $[10; 20)$
+- $[0; 4)$, $[4; 8)$, $[8; 12)$, $[12; 16)$, $[16; 20)$
+- $[0; 2,5)$, $[2,5; 5)$, …, $[17,5; 20)$
+- $[0; 8)$, $[8; 16)$, $[16; 24)$
+V [[0,10,20],[0,4,8,12,16,20],[0,2.5,5,17.5,20],[0,8,16,24]].map(p=>p.every(x=>x%5===0))
+E Gộp hai nhóm liên tiếp ta được nhóm $[0; 10)$ có tần số $8 + 14 = 22$, nhóm $[10; 20)$ có tần số $10 + 8 = 18$. Với các cách chia còn lại, có đầu mút nằm bên trong một nhóm cũ (chẳng hạn $4$; $2,5$; $8$) nên không biết có bao nhiêu số liệu của nhóm cũ thuộc nhóm mới.
+#VD t2 GQ
+Q Một mẫu số liệu ghép nhóm có cỡ mẫu $40$, trong đó nhóm $[50; 60)$ có tần số tương đối $30\%$. Bổ sung thêm $10$ số liệu, trong đó có $8$ số liệu thuộc nhóm $[50; 60)$. Khi đó tần số tương đối của nhóm $[50; 60)$ là
+* 40%
+- 38%
+- 50%
+- 80%
+V (40*0.3+8)/50*100
+E Lúc đầu tần số của nhóm là $40 · 30\% = 12$. Sau khi bổ sung, tần số là $12 + 8 = 20$, cỡ mẫu là $50$, tần số tương đối là $\dfrac{20}{50} · 100\% = 40\%$. Phương án @3 lấy $20$ chia cho cỡ mẫu cũ.
+#VD t2 GQ,TD tt
+Q Nhịp tim (lần/phút) của $20$ học sinh lúc nghỉ ngơi được ghi lại như sau: 62; 58; 71; 65; 60; 69; 74; 66; 63; 70; 55; 68; 64; 72; 61; 67; 59; 65; 73; 60. Ghép dãy số liệu thành các nhóm $[55; 60)$, $[60; 65)$, $[65; 70)$, $[70; 75)$. Xét tính đúng sai của các khẳng định sau:
+- Nhóm $[60; 65)$ có tần số là $8$. || Nhóm này gồm $62; 60; 63; 64; 61; 60$ nên có tần số $6$ (hai số liệu $65$ thuộc nhóm $[65; 70)$).
++ Tần số tương đối của nhóm $[70; 75)$ là $25\%$. || Nhóm này gồm $71; 74; 70; 72; 73$, tần số tương đối là $\dfrac{5}{20} · 100\% = 25\%$.
++ Trong biểu đồ tần số ghép nhóm dạng cột, hai cột của nhóm $[60; 65)$ và nhóm $[65; 70)$ cao bằng nhau. || Nhóm $[65; 70)$ gồm $65; 69; 66; 68; 67; 65$, có tần số $6$, bằng tần số của nhóm $[60; 65)$.
+- Nếu ghép thành hai nhóm $[55; 65)$ và $[65; 75)$ thì hai nhóm có tần số bằng nhau. || Tần số của hai nhóm là $3 + 6 = 9$ và $6 + 5 = 11$.
+V (()=>{const d=[62,58,71,65,60,69,74,66,63,70,55,68,64,72,61,67,59,65,73,60],t=(p,q)=>d.filter(x=>x>=p&&x<q).length;return [t(60,65)===8,d.length===20&&ok(t(70,75)/20,0.25),t(60,65)===t(65,70),t(55,65)===t(65,75)]})()
+#VDC t6 GQ,TD tt
+Q Thời gian tự học mỗi ngày của $40$ học sinh lớp 9A được cho trong bảng tần số ghép nhóm sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Thời gian (giờ)','[0; 1)','[1; 2)','[2; 3)','[3; 4)'],['Số học sinh','x','2x','x + 6','6']]}
++ Giá trị của $x$ là $7$. || $x + 2x + (x + 6) + 6 = 40$ hay $4x = 28$, suy ra $x = 7$.
+- Nhóm $[2; 3)$ có tần số tương đối lớn nhất. || Tần số của bốn nhóm là $7; 14; 13; 6$ nên nhóm $[1; 2)$ có tần số tương đối lớn nhất.
++ Có $47,5\%$ số học sinh tự học từ $2$ giờ trở lên mỗi ngày. || $\dfrac{13 + 6}{40} · 100\% = 47,5\%$.
++ Tổng thời gian tự học mỗi ngày của cả lớp chắc chắn ít hơn $98$ giờ. || Thời gian của mỗi bạn nhỏ hơn đầu mút phải của nhóm chứa nó, nên tổng nhỏ hơn $7 · 1 + 14 · 2 + 13 · 3 + 6 · 4 = 98$ (giờ).
+V (()=>{const x=(40-12)/4;return [x===7,x+6>2*x,ok((x+12)/40,0.475),x*1+2*x*2+(x+6)*3+24<=98]})()
+#VD t6 TD,GQ
+Q Một mẫu số liệu được ghép thành $5$ nhóm liên tiếp có độ dài bằng nhau. Giá trị đại diện của nhóm thứ nhất là $3$, của nhóm thứ năm là $23$. Tìm đầu mút phải của nhóm thứ năm.
+A 25,5
+V 23+(23-3)/4/2
+E Độ dài mỗi nhóm bằng hiệu hai giá trị đại diện liên tiếp: $(23 - 3) : 4 = 5$. Đầu mút phải của nhóm thứ năm là $23 + 5 : 2 = 25,5$.
+#VD t3 GT,GQ tt
+Q Biểu đồ tần số tương đối ghép nhóm ở hình bên cho biết quãng đường đi làm của $250$ nhân viên một công ty; hai cột cuối chưa vẽ. Biết số nhân viên thuộc nhóm $[10; 15)$ gấp đôi số nhân viên thuộc nhóm $[15; 20)$. Có bao nhiêu nhân viên có quãng đường đi làm từ $10$ km đến dưới $15$ km?
+F {cot:{ke:[0,5,10,15,20],y:[10,30,null,null],st:10,top:40,pt:1,yn:'Tần số tương đối',xn:'Quãng đường (km)',w:82}}
+A 100
+V (100-10-30)*2/3*250/100
+E Tổng tần số tương đối của hai nhóm cuối là $100\% - 10\% - 30\% = 60\%$. Nhóm $[10; 15)$ có tần số tương đối $60\% · \dfrac{2}{3} = 40\%$. Số nhân viên cần tìm là $250 · 40\% = 100$.
+#VDC t5 GQ,TD tt
+Q Kết quả thi thử của $80$ học sinh được cho trong bảng tần số ghép nhóm sau. Nếu có thêm một số học sinh dự thi và tất cả các bạn này đều đạt từ $80$ điểm trở lên thì cần thêm ít nhất bao nhiêu bạn để tỉ lệ học sinh đạt từ $80$ điểm trở lên không nhỏ hơn $40\%$?
+F {tab:[['Điểm','[50; 60)','[60; 70)','[70; 80)','[80; 90)','[90; 100)'],['Số học sinh','8','20','32','14','6']]}
+A 20
+V ints(k=>k>=0&&20+k>=0.4*(80+k)-1e-9)[0]
+E Có $14 + 6 = 20$ bạn đạt từ $80$ điểm trở lên. Gọi số bạn thêm vào là $k$ ($k$ nguyên dương). Ta cần $\dfrac{20 + k}{80 + k} \ge 0,4$, tức là $20 + k \ge 32 + 0,4k$ hay $0,6k \ge 12$, suy ra $k \ge 20$. Vậy cần thêm ít nhất $20$ bạn.
+#VD t1 TD tt
+Q Chiều cao của các học sinh lớp 9B (tính theo cm, là số nguyên) được ghép thành các nhóm $[150; 155)$, $[155; 160)$, $[160; 165)$, $[165; 170)$. Bạn An thuộc nhóm $[150; 155)$, bạn Bình thuộc nhóm $[165; 170)$. Bạn Bình cao hơn bạn An nhiều nhất bao nhiêu xăngtimét?
+A 19
+V Math.max(...day(165,169))-Math.min(...day(150,154))
+E Chiều cao của An là số nguyên từ $150$ đến $154$, chiều cao của Bình là số nguyên từ $165$ đến $169$. Hiệu lớn nhất là $169 - 150 = 19$ (cm).

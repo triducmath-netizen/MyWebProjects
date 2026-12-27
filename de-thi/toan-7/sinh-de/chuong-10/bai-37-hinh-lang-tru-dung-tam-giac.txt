@@ -1,0 +1,349 @@
+@chapter Chương X. Một số hình khối trong thực tiễn
+@topic Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác
+@file bai-37-hinh-lang-tru-dung-tam-giac
+@slug bai37-hinh-lang-tru-dung-tam-giac
+@hinh bai-37
+@t1 Nhận biết các yếu tố của hình lăng trụ đứng | Mặt đáy, mặt bên, cạnh đáy, cạnh bên, đỉnh, chiều cao
+@t2 Tính diện tích xung quanh, tổng diện tích các mặt | Diện tích xung quanh bằng chu vi đáy nhân chiều cao
+@t3 Tính thể tích | Thể tích bằng diện tích đáy nhân chiều cao
+@t4 Hình khai triển, ghép khối, cắt khối | Quan hệ giữa hình lăng trụ đứng và các hình khối khác
+@t5 Tìm kích thước khi biết diện tích hoặc thể tích | Vận dụng ngược công thức
+@t6 Bài toán thực tế | Vận dụng diện tích xung quanh, thể tích vào thực tế
+
+## tb DABCCADB nhận biết các yếu tố của hình lăng trụ đứng tam giác, tứ giác; áp dụng công thức tính diện tích xung quanh, thể tích.
+#NB t1 TD
+Q Các mặt bên của hình lăng trụ đứng tam giác là
+F LD([[0,0],[1.2,-2],[3.5,0]],2.8,{})
+* các hình chữ nhật
+- các hình tam giác
+- các hình thang cân
+- các hình tròn
+E Hình lăng trụ đứng tam giác có hai mặt đáy là hai tam giác, ba mặt bên là ba hình chữ nhật.
+#NB t1 TD
+Q Cho hình lăng trụ đứng tam giác $ABC.A'B'C'$ như hình vẽ. Đoạn thẳng nào sau đây là một cạnh bên?
+F LD([[0,0],[1.2,-2],[3.5,0]],2.8,{ten:[["A'","B'","C'"],['A','B','C']],huong:{"B'":'se'}})
+* $BB'$
+- $AB$
+- $A'C'$
+- $BC$
+E Các cạnh bên là $AA'$, $BB'$, $CC'$. Các đoạn thẳng $AB$, $A'C'$, $BC$ là cạnh đáy.
+#NB t3 TD
+Q Hình lăng trụ đứng có diện tích đáy $S$, chu vi đáy $C$ và chiều cao $h$. Thể tích của hình lăng trụ đứng là
+N Câu hỏi công thức chung cho mọi lăng trụ đứng, không cần hình
+* $V = S · h$
+- $V = C · h$
+- $V = [1|2] S · h$
+- $V = 2S · h$
+E Thể tích hình lăng trụ đứng bằng diện tích đáy nhân với chiều cao: $V = S · h$. Phương án @2 là công thức diện tích xung quanh.
+#NB t2 GQ
+Q Một hình lăng trụ đứng tứ giác có chu vi đáy $12$ cm và chiều cao $5$ cm. Diện tích xung quanh của hình lăng trụ đó là
+N Áp dụng trực tiếp công thức với chu vi đáy cho sẵn
+* $60$ cm$^2$
+- $30$ cm$^2$
+- $120$ cm$^2$
+- $17$ cm$^2$
+V [60,30,120,17].map(v=>v===12*5)
+E Diện tích xung quanh bằng chu vi đáy nhân với chiều cao: $12 · 5 = 60$ (cm$^2$).
+#TH t2 GQ
+Q Hình lăng trụ đứng tam giác trong hình vẽ có diện tích xung quanh là
+F LN([[0,0],[6,0],[1,4.899]],10,{e:{0:'6 cm',1:'7 cm',2:'5 cm'},h:'10 cm',hi:1})
+* $180$ cm$^2$
+- $90$ cm$^2$
+- $210$ cm$^2$
+- $300$ cm$^2$
+V [180,90,210,300].map(v=>v===(5+6+7)*10)
+E Chu vi đáy là $5 + 6 + 7 = 18$ (cm). Diện tích xung quanh là $18 · 10 = 180$ (cm$^2$). Phương án @2 dùng nửa chu vi đáy, phương án @3 lấy tích các cạnh đáy.
+#TH t3 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là tam giác vuông với hai cạnh góc vuông $3$ cm, $4$ cm và chiều cao $6$ cm. Thể tích của hình lăng trụ là
+F LN([[0,0],[4,0],[0,3]],6,{e:{0:'4 cm',2:'3 cm'},h:'6 cm',hi:1,vuong:[0]})
+* $36$ cm$^3$
+- $72$ cm$^3$
+- $24$ cm$^3$
+- $42$ cm$^3$
+V [36,72,24,42].map(v=>v===3*4/2*6)
+E Diện tích đáy là $[1|2] · 3 · 4 = 6$ (cm$^2$). Thể tích là $6 · 6 = 36$ (cm$^3$). Phương án @2 quên nhân $[1|2]$ khi tính diện tích tam giác.
+#TH t4 GT,TD
+Q Cắt hình lăng trụ đứng có đáy là tam giác đều theo một cạnh bên rồi trải ba mặt bên ra mặt phẳng, ta được hình chữ nhật như hình vẽ (các nét đứt là cạnh bên). Độ dài cạnh đáy của hình lăng trụ là
+F {p:{a:[0,0],b:[1.7,0],c:[3.4,0],e:[5.1,0],f:[5.1,2.72],g:[3.4,2.72],h:[1.7,2.72],i:[0,2.72]},sg:['a b','b c','c e','e f','f g','g h','h i','i a'],ds:['b h','c g'],dm:['a e _ -0.35'],tx:[[2.55,-0.7,'15 cm'],[-0.5,1.36,'8 cm']]}
+* $5$ cm
+- $15$ cm
+- $8$ cm
+- $7,5$ cm
+V [5,15,8,7.5].map(v=>v===15/3)
+E Cạnh $15$ cm của hình chữ nhật bằng chu vi đáy, gồm ba cạnh bằng nhau của tam giác đều. Độ dài cạnh đáy là $15 : 3 = 5$ (cm). Phương án @3 là chiều cao của hình lăng trụ.
+#TH t6 MH,GQ tt
+Q Một chiếc lều trại có dạng hình lăng trụ đứng tam giác với các kích thước như hình vẽ. Thể tích phần không gian bên trong lều là
+F LN([[0,0],[2,0],[1,1.5]],3,{e:{0:'2 m'},h:'3 m',hi:1,cao:[2,[1,0],'1,5 m']})
+* $4,5$ m$^3$
+- $9$ m$^3$
+- $3$ m$^3$
+- $6,5$ m$^3$
+V [4.5,9,3,6.5].map(v=>ok(v,2*1.5/2*3))
+E Diện tích đáy (mặt trước của lều) là $[1|2] · 2 · 1,5 = 1,5$ (m$^2$). Thể tích là $1,5 · 3 = 4,5$ (m$^3$). Phương án @2 quên nhân $[1|2]$.
+#TH t1 TD
+Q Cho hình lăng trụ đứng tứ giác $ABCD.A'B'C'D'$ có $AA' = 7$ cm như hình vẽ.
+F LD([[0,0],[1.7,-2.2],[3.6,-1.8],[4,0.3]],3,{ten:[["A'","B'","C'","D'"],['A','B','C','D']],huong:{"B'":'se',"C'":'se'}})
++ Hình lăng trụ có $8$ đỉnh và $12$ cạnh. || Mỗi đáy có $4$ đỉnh, $4$ cạnh, thêm $4$ cạnh bên: có $8$ đỉnh, $12$ cạnh.
++ $CC' = 7$ cm. || Các cạnh bên của hình lăng trụ đứng bằng nhau nên $CC' = AA' = 7$ cm.
+- $ABCD$ là một mặt bên của hình lăng trụ. || $ABCD$ là một mặt đáy. Các mặt bên là $ABB'A'$, $BCC'B'$, $CDD'C'$, $DAA'D'$.
++ Hai mặt $ABCD$ và $A'B'C'D'$ song song với nhau. || Hai mặt đáy của hình lăng trụ đứng song song với nhau.
+V [4*2===8&&4*3===12,true,false,true]
+#TH t6 MH,GQ tt
+Q Giá đỡ của một quyển lịch để bàn được làm bằng bìa, có dạng hình lăng trụ đứng tam giác với các kích thước như hình vẽ. Phần bìa chỉ gồm ba mặt bên (hai đầu để trống).
+F LN([[0,0],[8,0],[4,17.55]],25,{e:{0:'8 cm',1:'18 cm',2:'18 cm'},h:'25 cm',hi:1})
++ Chu vi đáy của hình lăng trụ là $44$ cm. || $18 + 18 + 8 = 44$ (cm).
+- Mỗi mặt bên dùng để treo các tờ lịch có diện tích $225$ cm$^2$. || Mặt đó là hình chữ nhật kích thước $18$ cm và $25$ cm, diện tích $18 · 25 = 450$ (cm$^2$).
++ Diện tích bìa để làm một giá đỡ là $1\,100$ cm$^2$. || Diện tích xung quanh là $44 · 25 = 1\,100$ (cm$^2$).
+- Dùng $2$ m$^2$ bìa là đủ để làm $20$ giá đỡ như vậy. || $20$ giá đỡ cần $20 · 1\,100 = 22\,000$ (cm$^2$) $= 2,2$ (m$^2$) $> 2$ m$^2$.
+V [18+18+8===44,18*25===225,44*25===1100,20*1100<=20000]
+#TH t3 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang với hai cạnh đáy $6$ cm, $4$ cm và chiều cao của hình thang là $3$ cm. Chiều cao của hình lăng trụ là $8$ cm. Tính thể tích của hình lăng trụ (theo cm$^3$).
+F LN([[0,0],[6,0],[5.2,3],[1.2,3]],8,{e:{0:'6 cm'},f:{2:'4 cm'},h:'8 cm',hi:1,cao:[3,[1.2,0],'3 cm']})
+A 120
+V (6+4)*3/2*8
+E Diện tích đáy là $[1|2] · (6 + 4) · 3 = 15$ (cm$^2$). Thể tích là $15 · 8 = 120$ (cm$^3$).
+#TH t5 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là tam giác vuông với hai cạnh góc vuông $4$ cm, $6$ cm và có thể tích $84$ cm$^3$. Tính chiều cao của hình lăng trụ (theo cm).
+F LN([[0,0],[6,0],[0,4]],7,{e:{0:'6 cm',2:'4 cm'},h:'?',hi:1,vuong:[0]})
+A 7
+V 84/(4*6/2)
+E Diện tích đáy là $[1|2] · 4 · 6 = 12$ (cm$^2$). Chiều cao là $84 : 12 = 7$ (cm).
+#VD t6 MH,GQ tt
+Q Một khúc gỗ dùng để chặn bánh xe có dạng hình lăng trụ đứng, đáy là hình thang cân với cạnh bên $15$ cm và các kích thước khác như hình vẽ. Người ta sơn các mặt xung quanh khúc gỗ (không sơn hai đầu hình thang cân). Mỗi mét vuông sơn hết $40$ nghìn đồng. Chi phí sơn khúc gỗ là bao nhiêu nghìn đồng?
+F LN([[0,0],[40,0],[30,11.18],[10,11.18]],50,{e:{0:'40 cm',3:'15 cm'},f:{2:'20 cm'},h:'50 cm',hi:1})
+A 18
+V (40+20+15+15)*50/10000*40
+E Chu vi đáy là $40 + 20 + 2 · 15 = 90$ (cm). Diện tích cần sơn là $90 · 50 = 4\,500$ (cm$^2$) $= 0,45$ (m$^2$). Chi phí là $0,45 · 40 = 18$ (nghìn đồng).
+#VD t5 GQ
+Q Một hình lăng trụ đứng có đáy là tam giác đều, chiều cao $10$ cm và diện tích xung quanh $180$ cm$^2$. Tính độ dài cạnh đáy (theo cm).
+F LN([[0,0],[6,0],[3,5.196]],10,{e:{0:'?'},h:'10 cm',hi:1})
+A 6
+V 180/10/3
+E Chu vi đáy là $180 : 10 = 18$ (cm). Đáy là tam giác đều nên cạnh đáy dài $18 : 3 = 6$ (cm).
+
+## kha CBDABACD tính diện tích xung quanh, thể tích với đáy là tam giác, hình thang, hình thoi; cắt ghép khối và bài toán thực tế.
+#NB t1 TD
+Q Hình lăng trụ đứng tam giác có tất cả bao nhiêu cạnh (cả cạnh đáy và cạnh bên)?
+F LD([[0,0],[1.2,-2],[3.5,0]],2.8,{})
+* $9$
+- $6$
+- $12$
+- $5$
+V 3*3
+E Có $3 + 3 = 6$ cạnh đáy và $3$ cạnh bên, tất cả là $9$ cạnh. Phương án @2 là số đỉnh, phương án @4 là số mặt.
+#TH t2 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang cân. Diện tích xung quanh của hình lăng trụ là
+F LN([[0,0],[10,0],[7,4],[3,4]],12,{e:{0:'10 cm',3:'5 cm'},f:{2:'4 cm'},h:'12 cm',hi:1})
+* $288$ cm$^2$
+- $336$ cm$^2$
+- $228$ cm$^2$
+- $144$ cm$^2$
+V [288,336,228,144].map(v=>v===(10+4+5+5)*12)
+E Hình thang cân có hai cạnh bên bằng nhau nên chu vi đáy là $10 + 4 + 5 + 5 = 24$ (cm). Diện tích xung quanh là $24 · 12 = 288$ (cm$^2$). Phương án @3 chỉ cộng một cạnh bên của hình thang.
+#TH t3 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là tam giác vuông. Thể tích của hình lăng trụ là
+F LN([[0,0],[8,0],[0,5]],10,{e:{0:'8 cm',2:'5 cm'},h:'10 cm',hi:1,vuong:[0]})
+* $200$ cm$^3$
+- $400$ cm$^3$
+- $130$ cm$^3$
+- $40$ cm$^3$
+V [200,400,130,40].map(v=>v===8*5/2*10)
+E Diện tích đáy là $[1|2] · 8 · 5 = 20$ (cm$^2$). Thể tích là $20 · 10 = 200$ (cm$^3$). Phương án @2 quên nhân $[1|2]$.
+#TH t1 TD
+Q Phát biểu nào sau đây về hình lăng trụ đứng tam giác là sai?
+N Câu hỏi về tính chất chung, vẽ hình có thể gợi ý đáp án
+* Ba mặt bên luôn bằng nhau
+- Hai mặt đáy song song với nhau
+- Các cạnh bên bằng nhau
+- Các mặt bên là hình chữ nhật
+E Ba mặt bên có cùng chiều cao nhưng cạnh đáy có thể khác nhau, nên ba mặt bên chỉ bằng nhau khi đáy là tam giác đều. Các phát biểu còn lại đều đúng.
+#VD t5 GQ
+Q Hình lăng trụ đứng tam giác trong hình vẽ có diện tích xung quanh $150$ cm$^2$. Độ dài cạnh còn lại của đáy là
+F LN([[0,0],[10,0],[4.25,5.56]],6,{e:{0:'?',1:'8 cm',2:'7 cm'},h:'6 cm',hi:1})
+* $10$ cm
+- $25$ cm
+- $15$ cm
+- $9$ cm
+V [10,25,15,9].map(v=>v===150/6-7-8)
+E Chu vi đáy là $150 : 6 = 25$ (cm). Cạnh còn lại dài $25 - 7 - 8 = 10$ (cm). Phương án @2 là chu vi đáy.
+#VD t6 MH,GQ tt
+Q Người ta đào một đoạn mương dài $50$ m, mặt cắt là hình thang với các kích thước như hình vẽ (chiều dài của mương không vẽ đúng tỉ lệ). Thể tích đất phải đào là
+F LN([[0.3,0],[1.2,0],[1.5,1],[0,1]],50,{hv:3,e:{0:'0,9 m'},f:{2:'1,5 m'},h:'50 m',hi:1,cao:[0,[0.3,1],'1 m',2]})
+* $60$ m$^3$
+- $120$ m$^3$
+- $75$ m$^3$
+- $45$ m$^3$
+V [60,120,75,45].map(v=>ok(v,(0.9+1.5)*1/2*50))
+E Đoạn mương có dạng hình lăng trụ đứng, đáy là hình thang có diện tích $[1|2] · (1,5 + 0,9) · 1 = 1,2$ (m$^2$). Thể tích đất phải đào là $1,2 · 50 = 60$ (m$^3$). Phương án @2 quên nhân $[1|2]$, phương án @3 và @4 coi mặt cắt là hình chữ nhật.
+#TH t3 TD
+Q Giữ nguyên đáy của một hình lăng trụ đứng và tăng chiều cao lên gấp $3$ lần. Khi đó
+N Câu so sánh khi chiều cao thay đổi, không cần hình
+* diện tích xung quanh và thể tích đều tăng gấp $3$ lần
+- diện tích xung quanh tăng gấp $3$ lần, thể tích tăng gấp $9$ lần
+- diện tích xung quanh tăng gấp $9$ lần, thể tích tăng gấp $3$ lần
+- diện tích xung quanh và thể tích đều tăng gấp $9$ lần
+V [[3,3],[3,9],[9,3],[9,9]].map(([a,b])=>a===3&&b===3)
+E Chu vi đáy và diện tích đáy không đổi. Diện tích xung quanh $C · h$ và thể tích $S · h$ đều tỉ lệ thuận với chiều cao $h$ nên cùng tăng gấp $3$ lần.
+#VD t4 TD,GQ
+Q Một khối gỗ hình hộp chữ nhật $ABCD.A'B'C'D'$ có $BC = 6$ cm, $AB = 4$ cm, $AA' = 5$ cm. Cắt khối gỗ theo mặt phẳng chứa $BD$ và $B'D'$ (hình vẽ) được hai hình lăng trụ đứng tam giác. Thể tích của mỗi hình lăng trụ đó là
+F (()=>{const r=HOP(6,4,5,{ten:1});r.sg.push("B' D'");r.ds.push('B D');return r})()
+* $60$ cm$^3$
+- $120$ cm$^3$
+- $40$ cm$^3$
+- $30$ cm$^3$
+V [60,120,40,30].map(v=>v===6*4/2*5)
+E Đáy của mỗi hình lăng trụ là tam giác vuông có hai cạnh góc vuông $6$ cm và $4$ cm, diện tích $[1|2] · 6 · 4 = 12$ (cm$^2$). Thể tích là $12 · 5 = 60$ (cm$^3$), bằng một nửa thể tích khối gỗ. Phương án @2 là thể tích cả khối gỗ.
+#TH t2 GQ
+Q Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác $ABC$ vuông tại $A$, $AB = 6$ cm, $AC = 8$ cm, $BC = 10$ cm và $AA' = 12$ cm.
+F LN([[0,0],[8,0],[0,6]],12,{ten:[['A','C','B'],["A'","C'","B'"]],vuong:[0]})
++ Diện tích một mặt đáy là $24$ cm$^2$. || $[1|2] · 6 · 8 = 24$ (cm$^2$).
++ Diện tích xung quanh của hình lăng trụ là $288$ cm$^2$. || $(6 + 8 + 10) · 12 = 288$ (cm$^2$).
+- Thể tích của hình lăng trụ là $576$ cm$^3$. || $24 · 12 = 288$ (cm$^3$). Kết quả $576$ do quên nhân $[1|2]$ khi tính diện tích đáy.
+- Tổng diện tích tất cả các mặt của hình lăng trụ là $312$ cm$^2$. || Có hai mặt đáy nên tổng diện tích là $288 + 2 · 24 = 336$ (cm$^2$).
+V [6*8/2===24,24*12===288,24*12===576,288+48===312]
+#VD t6 MH,GQ tt
+Q Một bể bơi có dạng hình lăng trụ đứng, đáy là hình thang vuông (thành bên của bể) như hình vẽ: bể dài $10$ m, rộng $6$ m, chỗ nông nhất sâu $1$ m, chỗ sâu nhất $3$ m.
+F LN([[0,0],[10,2],[10,3],[0,3]],6,{e:{3:'3 m'},f:{1:'1 m',2:'10 m'},h:'6 m',hi:1,vuong:[2,3]})
+- Diện tích thành bên hình thang vuông của bể là $40$ m$^2$. || $[1|2] · (1 + 3) · 10 = 20$ (m$^2$).
++ Bể chứa được nhiều nhất $120$ m$^3$ nước. || $20 · 6 = 120$ (m$^3$).
++ Nếu mỗi giờ bơm được $8$ m$^3$ nước vào bể không có nước thì sau $15$ giờ bể đầy. || $120 : 8 = 15$ (giờ).
++ Khi trong bể có $90$ m$^3$ nước thì cần bơm thêm đúng $[1|4]$ dung tích bể nữa để bể đầy. || Cần bơm thêm $120 - 90 = 30$ (m$^3$) và $30 : 120 = [1|4]$.
+V [(1+3)*10/2===40,20*6===120,120/8===15,(120-90)/120===1/4]
+#TH t2 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thoi cạnh $5$ cm và chiều cao $8$ cm. Tính diện tích xung quanh của hình lăng trụ (theo cm$^2$).
+F LD([[0,0],[2,-1.5],[4,0],[2,1.5]],4,{f:{1:'5 cm'},h:'8 cm',hi:2})
+A 160
+V 4*5*8
+E Hình thoi có bốn cạnh bằng nhau nên chu vi đáy là $4 · 5 = 20$ (cm). Diện tích xung quanh là $20 · 8 = 160$ (cm$^2$).
+#VD t5 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang vuông và có thể tích $180$ cm$^3$. Tính chiều cao của hình lăng trụ (theo cm).
+F LN([[0,0],[8,0],[4,5],[0,5]],6,{e:{0:'8 cm',3:'5 cm'},f:{2:'4 cm'},h:'?',hi:1,vuong:[0,3]})
+A 6
+V 180/((8+4)*5/2)
+E Diện tích đáy là $[1|2] · (8 + 4) · 5 = 30$ (cm$^2$). Chiều cao của hình lăng trụ là $180 : 30 = 6$ (cm).
+#VD t6 MH,GQ tt
+Q Người ta đổ một con dốc bằng bê tông đặc để dắt xe lên thềm nhà. Con dốc có dạng hình lăng trụ đứng, đáy là tam giác vuông với các kích thước như hình vẽ. Mỗi mét khối bê tông nặng $2,4$ tấn. Con dốc nặng bao nhiêu tấn?
+F LN([[0,0],[2,0],[2,0.3]],1.5,{e:{0:'2 m'},f:{1:'0,3 m'},h:'1,5 m',hi:1,vuong:[1]})
+A 1,08
+V 2*0.3/2*1.5*2.4
+E Diện tích đáy là $[1|2] · 2 · 0,3 = 0,3$ (m$^2$). Thể tích con dốc là $0,3 · 1,5 = 0,45$ (m$^3$). Khối lượng là $0,45 · 2,4 = 1,08$ (tấn).
+#VD t4 MH,GQ tt
+Q Một nhà kính trồng rau có dạng ghép bởi một hình hộp chữ nhật và một hình lăng trụ đứng tam giác ở phần mái như hình vẽ. Phần mái cao $1,6$ m (tính từ đỉnh mái xuống mặt trên của phần hình hộp). Tính thể tích của nhà kính (theo m$^3$).
+F (()=>{const r=LN([[0,0],[5,0],[5,3],[2.5,4.6],[0,3]],8,{e:{0:'5 m',4:'3 m'},h:'8 m',hi:1});r.ds.push('v4 v2');return r})()
+A 152
+V 8*5*3+5*1.6/2*8
+E Phần hình hộp chữ nhật có thể tích $8 · 5 · 3 = 120$ (m$^3$). Phần mái là hình lăng trụ đứng có diện tích đáy $[1|2] · 5 · 1,6 = 4$ (m$^2$) và chiều cao $8$ m, thể tích $4 · 8 = 32$ (m$^3$). Thể tích nhà kính là $120 + 32 = 152$ (m$^3$).
+
+## gioi ACBDCDAB suy luận về số đỉnh, cạnh, mặt; tìm kích thước theo nhiều điều kiện; cắt ghép khối và bài toán thực tế nhiều bước.
+#TH t1 TD
+Q Tổng số đỉnh, số cạnh và số mặt (kể cả mặt đáy) của một hình lăng trụ đứng tứ giác là
+N Câu yêu cầu tự đếm, vẽ hình sẽ làm lộ cách đếm
+* $26$
+- $20$
+- $24$
+- $18$
+V 8+12+6
+E Hình lăng trụ đứng tứ giác có $8$ đỉnh, $12$ cạnh và $6$ mặt (hai mặt đáy, bốn mặt bên). Tổng là $8 + 12 + 6 = 26$. Phương án @3 quên hai mặt đáy.
+#TH t2 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là tam giác vuông. Tổng diện tích tất cả các mặt của hình lăng trụ là
+F LN([[0,0],[12,0],[0,9]],10,{e:{0:'12 cm',1:'15 cm',2:'9 cm'},h:'10 cm',hi:1,vuong:[0]})
+* $468$ cm$^2$
+- $360$ cm$^2$
+- $414$ cm$^2$
+- $576$ cm$^2$
+V [468,360,414,576].map(v=>v===(9+12+15)*10+2*54)
+E Diện tích xung quanh là $(9 + 12 + 15) · 10 = 360$ (cm$^2$). Diện tích một đáy là $[1|2] · 9 · 12 = 54$ (cm$^2$). Tổng diện tích các mặt là $360 + 2 · 54 = 468$ (cm$^2$). Phương án @3 chỉ cộng một mặt đáy, phương án @4 quên nhân $[1|2]$ khi tính diện tích đáy.
+#VD t5 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang và có thể tích $240$ cm$^3$. Độ dài cạnh đáy còn lại của hình thang là
+F LN([[0,0],[8,0],[6,5],[2,5]],8,{e:{0:'?'},f:{2:'4 cm'},h:'8 cm',hi:1,cao:[3,[2,0],'5 cm']})
+* $8$ cm
+- $12$ cm
+- $26$ cm
+- $2$ cm
+V [8,12,26,2].map(v=>v===240/8*2/5-4)
+E Diện tích đáy là $240 : 8 = 30$ (cm$^2$). Tổng hai cạnh đáy của hình thang là $30 · 2 : 5 = 12$ (cm). Cạnh đáy còn lại dài $12 - 4 = 8$ (cm). Phương án @4 quên nhân $2$ khi tìm tổng hai đáy.
+#VD t6 MH,GQ tt
+Q Một chiếc lều có dạng hình lăng trụ đứng tam giác, mặt trước là tam giác cân với các kích thước như hình vẽ. Người ta dùng vải làm hai mái, trải đáy và may kín hai mặt trước, sau. Diện tích vải cần dùng (không tính mép may) là
+F LN([[0,0],[3,0],[1.5,2]],4,{e:{0:'3 m',2:'2,5 m'},h:'4 m',hi:1,cao:[2,[1.5,0],'2 m']})
+* $38$ m$^2$
+- $32$ m$^2$
+- $35$ m$^2$
+- $26$ m$^2$
+V [38,32,35,26].map(v=>v===(2.5*2+3)*4+2*3*2/2)
+E Hai mái và đáy lều là ba mặt bên của hình lăng trụ, có tổng diện tích $(2,5 + 2,5 + 3) · 4 = 32$ (m$^2$). Hai mặt trước, sau có tổng diện tích $2 · [1|2] · 3 · 2 = 6$ (m$^2$). Diện tích vải là $32 + 6 = 38$ (m$^2$). Phương án @4 quên phần trải đáy.
+#VD t4 TD,GQ
+Q Có hai khối gỗ giống nhau dạng hình lăng trụ đứng, đáy là tam giác vuông với các kích thước như hình vẽ. Ghép hai khối gỗ được một hình hộp chữ nhật có hai kích thước đáy $4$ cm, $3$ cm và chiều cao $10$ cm. Diện tích xung quanh của hình hộp chữ nhật đó là
+F LN([[0,0],[4,0],[0,3]],10,{e:{0:'4 cm',1:'5 cm',2:'3 cm'},h:'10 cm',hi:1,vuong:[0]})
+* $140$ cm$^2$
+- $240$ cm$^2$
+- $120$ cm$^2$
+- $190$ cm$^2$
+V [140,240,120,190].map(v=>v===2*(3+4)*10)
+E Diện tích xung quanh của hình hộp chữ nhật là $2 · (4 + 3) · 10 = 140$ (cm$^2$). Phương án @2 cộng diện tích xung quanh của hai khối gỗ mà quên rằng hai mặt bên $5$ cm $×$ $10$ cm đã ghép vào nhau.
+#VD t3 TD
+Q Đáy của một hình lăng trụ đứng là tam giác có một cạnh $a$ và chiều cao tương ứng $h_a$. Nếu tăng cạnh $a$ lên gấp $2$ lần, tăng $h_a$ lên gấp $3$ lần và giảm chiều cao của hình lăng trụ đi $4$ lần thì thể tích của hình lăng trụ
+N Câu so sánh thể tích khi kích thước thay đổi, không cần hình
+* tăng gấp $1,5$ lần
+- tăng gấp $6$ lần
+- tăng gấp $24$ lần
+- giảm đi $1,5$ lần
+V [1.5,6,24,1/1.5].map(v=>ok(v,2*3/4))
+E Diện tích đáy tăng gấp $2 · 3 = 6$ lần, chiều cao giảm $4$ lần nên thể tích tăng gấp $6 : 4 = 1,5$ lần. Phương án @2 quên việc giảm chiều cao của hình lăng trụ.
+#VD t6 MH,GQ tt
+Q Một đoạn đê dài $40$ m có dạng hình lăng trụ đứng, mặt cắt là hình thang với các kích thước như hình vẽ (chiều dài đoạn đê không vẽ đúng tỉ lệ). Đất đắp đê được chở bằng xe tải, mỗi chuyến $6$ m$^3$. Số chuyến xe cần dùng để chở đủ đất đắp đoạn đê là
+F LN([[0,0],[8,0],[6,3],[2,3]],40,{hv:12,e:{0:'8 m'},f:{2:'4 m'},h:'40 m',hi:1,cao:[3,[2,0],'3 m']})
+* $120$
+- $240$
+- $160$
+- $80$
+V (8+4)*3/2*40/6
+E Diện tích mặt cắt là $[1|2] · (8 + 4) · 3 = 18$ (m$^2$). Thể tích đất là $18 · 40 = 720$ (m$^3$). Số chuyến xe là $720 : 6 = 120$. Phương án @2 quên nhân $[1|2]$, phương án @3 và @4 coi mặt cắt là hình chữ nhật.
+#VDC t5 GQ,TD
+Q Một hình lăng trụ đứng có đáy là tam giác vuông với ba cạnh tỉ lệ với $3$; $4$; $5$ (hình vẽ), chiều cao $5$ cm và diện tích xung quanh $180$ cm$^2$. Thể tích của hình lăng trụ là
+F LN([[0,0],[12,0],[0,9]],5,{h:'5 cm',hi:1,vuong:[0]})
+* $270$ cm$^3$
+- $540$ cm$^3$
+- $180$ cm$^3$
+- $450$ cm$^3$
+V (()=>{const k=180/5/12;return [270,540,180,450].map(v=>v===3*k*4*k/2*5)})()
+E Chu vi đáy là $180 : 5 = 36$ (cm). Ba cạnh đáy là $3k$, $4k$, $5k$ với $12k = 36$ nên $k = 3$, ba cạnh là $9$ cm, $12$ cm, $15$ cm. Cạnh $15$ cm lớn nhất là cạnh huyền nên diện tích đáy là $[1|2] · 9 · 12 = 54$ (cm$^2$). Thể tích là $54 · 5 = 270$ (cm$^3$).
+#VD t4 GQ,TD
+Q Khối gỗ hình hộp chữ nhật $ABCD.A'B'C'D'$ có $BC = 8$ cm, $AB = 6$ cm, $BD = 10$ cm và $AA' = 12$ cm. Người ta cắt khối gỗ theo mặt phẳng chứa $BD$ và $B'D'$ (hình vẽ) thành hai hình lăng trụ đứng tam giác.
+F (()=>{const r=HOP(8,6,12,{ten:1});r.sg.push("B' D'");r.ds.push('B D');return r})()
++ Mỗi hình lăng trụ có thể tích $288$ cm$^3$. || Diện tích đáy là $[1|2] · 8 · 6 = 24$ (cm$^2$), thể tích là $24 · 12 = 288$ (cm$^3$).
++ Mỗi hình lăng trụ có diện tích xung quanh $288$ cm$^2$. || $(8 + 6 + 10) · 12 = 288$ (cm$^2$).
+- Tổng diện tích xung quanh của hai hình lăng trụ bằng diện tích xung quanh của khối gỗ. || Tổng của hai hình lăng trụ là $2 · 288 = 576$ (cm$^2$), còn diện tích xung quanh của khối gỗ là $2 · (8 + 6) · 12 = 336$ (cm$^2$).
++ Mặt cắt $BDD'B'$ là hình chữ nhật có diện tích $120$ cm$^2$. || $BDD'B'$ là mặt bên của hình lăng trụ nên là hình chữ nhật, diện tích $10 · 12 = 120$ (cm$^2$).
+V [8*6/2*12===288,(8+6+10)*12===288,2*288===2*(8+6)*12,10*12===120]
+#VD t6 MH,GQ tt
+Q Một nhà kho dài $10$ m gồm phần thân dạng hình hộp chữ nhật và phần mái dạng hình lăng trụ đứng tam giác như hình vẽ. Mặt trước của phần mái là tam giác cân có cạnh đáy $6$ m, cạnh bên $5$ m và chiều cao $4$ m.
+F (()=>{const r=LN([[0,0],[6,0],[6,4],[3,8],[0,4]],10,{e:{0:'6 m',3:'5 m',4:'4 m'},h:'10 m',hi:1});r.ds.push('v4 v2');return r})()
+- Thể tích của nhà kho là $480$ m$^3$. || Phần thân: $10 · 6 · 4 = 240$ (m$^3$). Phần mái: $[1|2] · 6 · 4 · 10 = 120$ (m$^3$). Tổng là $360$ m$^3$.
++ Diện tích tôn để lợp hai mái (không tính phần chồng mí) là $100$ m$^2$. || Mỗi mái là hình chữ nhật $5$ m $×$ $10$ m nên hai mái có diện tích $2 · 5 · 10 = 100$ (m$^2$).
+- Tổng diện tích các bức tường kể cả hai phần tam giác ở đầu hồi là $128$ m$^2$. || Bốn bức tường của phần thân: $2 · (10 + 6) · 4 = 128$ (m$^2$). Cộng thêm hai tam giác: $128 + 2 · 12 = 152$ (m$^2$).
++ Nếu mỗi mét vuông tôn giá $150$ nghìn đồng thì tiền mua tôn lợp hai mái là $15$ triệu đồng. || $100 · 150 = 15\,000$ (nghìn đồng) $= 15$ (triệu đồng).
+V [240+120===480,2*5*10===100,128+24===128,100*150===15000]
+#VD t3 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thoi cạnh $5$ cm, hai đường chéo $6$ cm và $8$ cm. Biết diện tích xung quanh của hình lăng trụ là $100$ cm$^2$. Tính thể tích của hình lăng trụ (theo cm$^3$).
+F (()=>{const r=LD([[0,0],[4,-3],[8,0],[4,3]],5,{k:0.6,f:{1:'5 cm'}});r.ds.push('w0 w2','w1 w3');return r})()
+A 120
+V 6*8/2*(100/20)
+E Chu vi đáy là $4 · 5 = 20$ (cm) nên chiều cao là $100 : 20 = 5$ (cm). Diện tích hình thoi là $[1|2] · 6 · 8 = 24$ (cm$^2$). Thể tích là $24 · 5 = 120$ (cm$^3$).
+#VD t5 GQ,MH
+Q Một khối kim loại dạng hình hộp chữ nhật có ba kích thước $12$ cm, $5$ cm, $4$ cm được nung chảy và đúc thành một khối dạng hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $6$ cm, $8$ cm (hình vẽ). Coi thể tích kim loại không đổi. Tính chiều cao của hình lăng trụ (theo cm).
+F LN([[0,0],[8,0],[0,6]],10,{e:{0:'8 cm',2:'6 cm'},h:'?',hi:1,vuong:[0]})
+A 10
+V 12*5*4/(6*8/2)
+E Thể tích khối kim loại là $12 · 5 · 4 = 240$ (cm$^3$). Diện tích đáy hình lăng trụ là $[1|2] · 6 · 8 = 24$ (cm$^2$). Chiều cao là $240 : 24 = 10$ (cm).
+#VD t6 MH,GQ tt
+Q Một thanh sô-cô-la đặc có dạng hình lăng trụ đứng tam giác với các kích thước như hình vẽ. Mỗi xăng-ti-mét khối sô-cô-la nặng $1,2$ g. Thanh sô-cô-la nặng bao nhiêu gam?
+F LN([[0,0],[3.5,0],[1.75,3]],20,{hv:11,e:{0:'3,5 cm'},h:'20 cm',hi:1,cao:[2,[1.75,0],'3 cm']})
+A 126
+V 3.5*3/2*20*1.2
+E Diện tích đáy là $[1|2] · 3,5 · 3 = 5,25$ (cm$^2$). Thể tích là $5,25 · 20 = 105$ (cm$^3$). Khối lượng là $105 · 1,2 = 126$ (g).
+#VDC t2 TD,GQ
+Q Một hình lăng trụ đứng tam giác có chiều cao $10$ cm, diện tích xung quanh $90$ cm$^2$ và ba cạnh đáy có độ dài (cm) là các số tự nhiên. Có bao nhiêu bộ ba độ dài cạnh đáy khác nhau (không kể thứ tự)?
+N Bài suy luận trên bất đẳng thức tam giác, có nhiều hình dạng đáy
+A 3
+V (()=>{let n=0;for(let a=1;a<9;a++)for(let b=a;b<9;b++){const c=9-a-b;if(c>=b&&a+b>c)n++}return n})()
+E Chu vi đáy là $90 : 10 = 9$ (cm). Theo bất đẳng thức tam giác, cạnh lớn nhất nhỏ hơn nửa chu vi $4,5$ nên không quá $4$. Các bộ ba số tự nhiên có tổng $9$ và số lớn nhất không quá $4$ là $(4; 4; 1)$, $(4; 3; 2)$, $(3; 3; 3)$. Vậy có $3$ bộ.

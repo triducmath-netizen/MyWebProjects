@@ -1,0 +1,324 @@
+{
+  "grade": 6,
+  "chapter": "Chương VII. Số thập phân",
+  "topic": "Bài 30. Làm tròn và ước lượng",
+  "exams": [
+    {
+      "slug": "toan6-bai30-lam-tron-va-uoc-luong-kha-01",
+      "title": "Bài 30. Làm tròn và ước lượng — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): làm tròn trong trường hợp đặc biệt, tìm số từ kết quả làm tròn, kiểm tra phép tính bằng ước lượng.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số thập phân dương",
+          "kien_thuc": "Quy tắc làm tròn số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn số $9{,}996$ đến hàng phần trăm ta được",
+          "options": [
+            "$9{,}99$",
+            "$9{,}90$",
+            "$10{,}10$",
+            "$10{,}00$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(9.996,2)})()",
+          "explanation": "Chữ số hàng phần nghìn là $6 > 5$ nên tăng thêm $1$ đơn vị ở hàng phần trăm: $9{,}99 + 0{,}01 = 10{,}00$. Phương án A chỉ bỏ chữ số cuối. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số thập phân âm",
+          "kien_thuc": "Quy tắc làm tròn số thập phân âm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn số $-0{,}45$ đến hàng phần mười ta được",
+          "options": [
+            "$-0{,}5$",
+            "$-0{,}4$",
+            "$0{,}5$",
+            "$-1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(-0.45,1)})()",
+          "explanation": "Làm tròn số đối: $0{,}45 \\approx 0{,}5$ vì chữ số hàng phần trăm là $5$. Đặt dấu trừ ta được $-0{,}5$. Phương án B giữ nguyên chữ số hàng phần mười. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên khi làm tròn đến hàng chục thì được $130$?",
+          "options": [
+            "$9$",
+            "$11$",
+            "$10$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[...Array(300).keys()].filter(n=>Math.round(n/10)*10===130).length",
+          "explanation": "Đó là các số $125; 126; \\ldots; 134$, có $134 - 125 + 1 = 10$ số. Phương án B tính cả số $135$, nhưng $135$ làm tròn thành $140$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong các số thập phân có hai chữ số ở phần thập phân, số nhỏ nhất làm tròn đến hàng phần mười được $3{,}5$ là",
+          "options": [
+            "$3{,}46$",
+            "$3{,}45$",
+            "$3{,}40$",
+            "$3{,}54$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return Math.min(...[...Array(500).keys()].map(i=>i/100).filter(x=>ok(R(x,1),3.5)))})()})()",
+          "explanation": "Số cần tìm nhỏ hơn hoặc bằng $3{,}5$ và được làm tròn lên: chữ số hàng phần mười là $4$, chữ số hàng phần trăm ít nhất là $5$. Đó là $3{,}45$. Phương án D là số lớn nhất. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Ước lượng kết quả phép tính",
+          "kien_thuc": "Ước lượng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bốn bạn tính tích $398 \\cdot 51$ và được bốn kết quả khác nhau. Bằng cách ước lượng, hãy cho biết kết quả nào đúng.",
+          "options": [
+            "$20\\,298$",
+            "$2\\,298$",
+            "$12\\,298$",
+            "$200\\,298$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "398*51",
+          "explanation": "Ước lượng: $398 \\approx 400$; $51 \\approx 50$ nên tích gần bằng $400 \\cdot 50 = 20\\,000$. Chỉ có $20\\,298$ gần $20\\,000$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Dân số của một tỉnh là $1\\,247{,}5$ nghìn người. Một bài báo viết \"tỉnh có khoảng $1\\,200$ nghìn người\". Bài báo đã làm tròn số liệu đến hàng nào?",
+          "options": [
+            "Hàng chục nghìn",
+            "Hàng nghìn",
+            "Hàng triệu",
+            "Hàng trăm nghìn"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$1\\,247{,}5$ nghìn làm tròn đến hàng trăm nghìn được $1\\,200$ nghìn (chữ số ngay bên phải là $4 < 5$). Nếu làm tròn đến hàng chục nghìn thì được $1\\,250$ nghìn, đến hàng nghìn thì được $1\\,248$ nghìn, đến hàng triệu thì được $1\\,000$ nghìn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số đo đọc từ hình",
+          "kien_thuc": "Đọc số đo và làm tròn kết quả đo",
+          "nang_luc": [
+            "GT",
+            "CC"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng thước đo đoạn thẳng $AB$ như hình vẽ. Làm tròn độ dài đoạn thẳng $AB$ đến hàng đơn vị (đơn vị xentimét) ta được",
+          "image": "hinh/bai-30/kha-cau-07.svg",
+          "options": [
+            "$8$ cm",
+            "$7$ cm",
+            "$6$ cm",
+            "$9$ cm"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Điểm $A$ ở vạch $1$ cm, điểm $B$ ở vạch $7{,}6$ cm nên $AB = 7{,}6 - 1 = 6{,}6$ (cm), làm tròn được $7$ cm. Phương án A làm tròn số chỉ ở điểm $B$ mà quên $A$ không ở vạch $0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "TD",
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Nam có $200$ nghìn đồng. Giá mỗi kilôgam táo là $65$ nghìn đồng, giỏ táo Nam muốn mua nặng $2{,}8$ kg. Lập luận nào sau đây đúng?",
+          "options": [
+            "Không đủ tiền, vì $70 \\cdot 3 = 210 > 200$",
+            "Đủ tiền, vì $2{,}8 > 2$ và $65 \\cdot 2 = 130 < 200$",
+            "Đủ tiền, vì $2{,}8 < 3$ và $65 \\cdot 3 = 195 < 200$",
+            "Không đủ tiền, vì $195$ rất gần $200$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Nếu mua $3$ kg thì hết $195$ nghìn đồng, vẫn ít hơn $200$ nghìn đồng, nên mua $2{,}8$ kg chắc chắn đủ tiền. Phương án B làm tròn khối lượng xuống nên không kết luận được là đủ tiền; phương án A làm tròn lên cả hai số nên kết quả lớn hơn $200$ không chứng tỏ là thiếu tiền. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $x$ là số thập phân có một chữ số ở phần thập phân, làm tròn $x$ đến hàng đơn vị thì được $8$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$x$ có thể bằng $8{,}5$.",
+            "$x$ có thể bằng $7{,}5$.",
+            "Có $10$ số $x$ như vậy.",
+            "Hiệu của số $x$ lớn nhất và số $x$ nhỏ nhất bằng $1$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (()=>{const L=[...Array(120).keys()].map(i=>i/10).filter(x=>R(x,0)===8);return [L.includes(8.5),L.includes(7.5),L.length===10,ok(Math.max(...L)-Math.min(...L),1)]})()})()})()",
+          "explanation": "a) Sai. $8{,}5$ làm tròn đến hàng đơn vị được $9$.\nb) Đúng. Chữ số hàng phần mười là $5$ nên $7{,}5 \\approx 8$.\nc) Đúng. Đó là $7{,}5; 7{,}6; \\ldots; 8{,}4$ (tính cả $8{,}0$), có $10$ số.\nd) Sai. $8{,}4 - 7{,}5 = 0{,}9$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một tháng, Việt Nam xuất khẩu $479\\,633$ tấn gạo với giá trung bình $484$ đô la một tấn. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Làm tròn khối lượng gạo đến hàng nghìn ta được $480\\,000$ tấn.",
+            "Làm tròn khối lượng gạo đến hàng chục nghìn ta được $470\\,000$ tấn.",
+            "Làm tròn khối lượng gạo đến hàng nghìn, làm tròn giá đến hàng trăm thì ước lượng được trị giá là $240$ triệu đô la.",
+            "Trị giá thật của lượng gạo đó nhỏ hơn $240$ triệu đô la."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "[Math.round(479633/1000)*1000===480000,Math.round(479633/10000)*10000===470000,480000*Math.round(484/100)*100===240e6,479633*484<240e6]",
+          "explanation": "a) Đúng. Chữ số hàng trăm là $6 > 5$ nên $479$ nghìn tăng thành $480$ nghìn.\nb) Sai. Chữ số hàng nghìn là $9 > 5$ nên kết quả là $480\\,000$ tấn.\nc) Đúng. $480$ nghìn $\\cdot \\; 500 = 240\\,000$ nghìn, tức là $240$ triệu (đô la).\nd) Đúng. Cả khối lượng và giá đều được làm tròn lên ($479\\,633 < 480\\,000$; $484 < 500$) nên tích thật nhỏ hơn kết quả ước lượng."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Làm tròn số thập phân dương",
+          "kien_thuc": "Quy tắc làm tròn số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn số $35{,}847$ đến hàng phần mười được số $a$, đến hàng đơn vị được số $b$. Tính $a - b$.",
+          "answer": [
+            "-0,2",
+            "-0.2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(R(35.847,1)-R(35.847,0),4)})()",
+          "explanation": "$a = 35{,}8$ (vì chữ số hàng phần trăm là $4 < 5$); $b = 36$ (vì chữ số hàng phần mười là $8 > 5$). Vậy $a - b = 35{,}8 - 36 = -0{,}2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm số khi biết kết quả làm tròn",
+          "kien_thuc": "Suy luận từ quy tắc làm tròn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu chữ số $a$ để số $\\overline{4{,}a7}$ khi làm tròn đến hàng đơn vị thì được $5$?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return [...Array(10).keys()].filter(a=>R(4+a/10+0.07,0)===5).length})()",
+          "explanation": "Số $\\overline{4{,}a7}$ làm tròn thành $5$ khi chữ số hàng phần mười lớn hơn hoặc bằng $5$. Vậy $a \\in \\{5; 6; 7; 8; 9\\}$, có $5$ chữ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về làm tròn, ước lượng",
+          "kien_thuc": "Vận dụng làm tròn và ước lượng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Nhà trường thuê xe $29$ chỗ dành cho học sinh để đưa $158$ học sinh đi tham quan. Cần thuê ít nhất bao nhiêu xe?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "Math.ceil(158/29)",
+          "explanation": "$158 : 29$ được $5$ dư $13$. Nếu thuê $5$ xe thì còn $13$ học sinh chưa có chỗ nên cần ít nhất $6$ xe. Ở bài toán này phải lấy kết quả lên, không dùng quy tắc làm tròn thông thường."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Ước lượng kết quả phép tính",
+          "kien_thuc": "Ước lượng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn mỗi số đến hàng đơn vị rồi ước lượng giá trị của biểu thức $8{,}9 \\cdot 6{,}2 - 3{,}7 \\cdot 4{,}8$. Kết quả ước lượng là bao nhiêu?",
+          "answer": [
+            "34"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=null,S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return R(8.9,0)*R(6.2,0)-R(3.7,0)*R(4.8,0)})()",
+          "explanation": "$8{,}9 \\approx 9$; $6{,}2 \\approx 6$; $3{,}7 \\approx 4$; $4{,}8 \\approx 5$. Kết quả ước lượng là $9 \\cdot 6 - 4 \\cdot 5 = 54 - 20 = 34$."
+        }
+      ]
+    }
+  ]
+}

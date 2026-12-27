@@ -1,0 +1,344 @@
+@chapter Chương X. Một số hình khối trong thực tiễn
+@topic Ôn tập Chương X. Một số hình khối trong thực tiễn
+@file on-tap-chuong-10
+@slug on-tap-chuong-10
+@hinh on-tap-chuong-10
+@t1 Nhận biết các yếu tố của hình khối | Hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng
+@t2 Tính diện tích xung quanh, tổng diện tích các mặt | Công thức diện tích xung quanh
+@t3 Tính thể tích | Công thức thể tích
+@t4 Hình khai triển, ghép khối, cắt khối | Quan hệ giữa các hình khối
+@t5 Tìm kích thước khi biết diện tích hoặc thể tích | Vận dụng ngược công thức
+@t6 Bài toán thực tế | Vận dụng hình khối vào thực tế
+
+## tb BDACADCB nhận biết các hình khối, áp dụng công thức tính diện tích xung quanh, thể tích của hình hộp chữ nhật, hình lập phương và hình lăng trụ đứng.
+#NB t1 TD
+Q Hình hộp chữ nhật có bao nhiêu đỉnh?
+F HOP(5,3,2.6,{})
+* $8$
+- $6$
+- $12$
+- $4$
+V 4*2
+E Hình hộp chữ nhật có $8$ đỉnh, $6$ mặt, $12$ cạnh và $4$ đường chéo.
+#NB t1 TD
+Q Hình lăng trụ đứng tam giác có tất cả bao nhiêu mặt (kể cả mặt đáy)?
+F LD([[0,0],[1.6,-2.2],[3.4,0]],2.6,{})
+* $5$
+- $3$
+- $6$
+- $9$
+V 3+2
+E Có $2$ mặt đáy và $3$ mặt bên, tất cả là $5$ mặt. Phương án @2 quên hai mặt đáy, phương án @3 là số đỉnh, phương án @4 là số cạnh.
+#NB t2 TD
+Q Diện tích xung quanh của hình lập phương cạnh $a$ là
+* $4a^2$
+- $6a^2$
+- $a^3$
+- $a^2$
+E Diện tích xung quanh gồm $4$ mặt, mỗi mặt có diện tích $a^2$ nên bằng $4a^2$. Phương án @2 là tổng diện tích sáu mặt, phương án @3 là thể tích.
+#TH t2 GQ
+Q Một hình lăng trụ đứng có đáy là tứ giác với độ dài các cạnh $3$ cm, $4$ cm, $5$ cm, $6$ cm và có chiều cao $7$ cm. Diện tích xung quanh của hình lăng trụ là
+N Tứ giác đáy không xác định duy nhất hình dạng, chỉ cần chu vi
+* $126$ cm$^2$
+- $63$ cm$^2$
+- $84$ cm$^2$
+- $360$ cm$^2$
+V [126,63,84,360].map(v=>v===(3+4+5+6)*7)
+E Chu vi đáy là $3 + 4 + 5 + 6 = 18$ (cm). Diện tích xung quanh là $18 · 7 = 126$ (cm$^2$). Phương án @2 dùng nửa chu vi đáy, phương án @4 nhân các cạnh đáy với nhau.
+#TH t3 GQ
+Q Hình lăng trụ đứng tam giác trong hình vẽ có thể tích là
+F LN([[0,0],[8,0],[3,5]],9,{e:{0:'8 cm'},h:'9 cm',hi:1,cao:[2,[3,0],'5 cm']})
+* $180$ cm$^3$
+- $360$ cm$^3$
+- $117$ cm$^3$
+- $20$ cm$^3$
+V [180,360,117,20].map(v=>v===8*5/2*9)
+E Diện tích đáy là $[1|2] · 8 · 5 = 20$ (cm$^2$). Thể tích là $20 · 9 = 180$ (cm$^3$). Phương án @2 quên nhân $[1|2]$, phương án @4 mới là diện tích đáy.
+#TH t6 MH,GQ tt
+Q Một viên gạch đặc dạng hình hộp chữ nhật có các kích thước như hình vẽ. Thể tích của viên gạch là
+F HOP(20,10,6,{a:'20 cm',b:'10 cm',c:'6 cm'})
+* $1,2$ dm$^3$
+- $12$ dm$^3$
+- $0,12$ dm$^3$
+- $3,6$ dm$^3$
+V [1.2,12,0.12,3.6].map(v=>ok(v,20*10*6/1000))
+E Thể tích là $20 · 10 · 6 = 1\,200$ (cm$^3$) $= 1,2$ (dm$^3$) vì $1$ dm$^3$ $= 1\,000$ cm$^3$. Phương án @2 và @3 đổi đơn vị sai, phương án @4 dùng nhầm diện tích xung quanh ($360$ cm$^2$).
+#TH t5 GQ
+Q Một hình lập phương có thể tích $8$ cm$^3$. Tổng diện tích sáu mặt của hình lập phương là
+* $24$ cm$^2$
+- $16$ cm$^2$
+- $12$ cm$^2$
+- $4$ cm$^2$
+V [24,16,12,4].map(v=>v===6*Math.round(Math.cbrt(8))**2)
+E Vì $2^3 = 8$ nên cạnh hình lập phương là $2$ cm. Tổng diện tích sáu mặt là $6 · 2^2 = 24$ (cm$^2$). Phương án @2 là diện tích xung quanh.
+#TH t4 GT,TD
+Q Tấm bìa trong hình vẽ được gấp theo các nét đứt để tạo thành một hình khối. Hình khối đó là
+F {p:{a:[0,0],b:[1.8,0],c:[4.05,0],e:[5.4,0],f:[5.4,1.8],g:[4.05,1.8],h:[1.8,1.8],i:[0,1.8],t:[3.24,2.88],u:[3.24,-1.08]},sg:['a b','c e','e f','f g','h i','i a','h t','t g','b u','u c'],ds:['b h','c g','h g','b c']}
+* hình lăng trụ đứng tam giác
+- hình hộp chữ nhật
+- hình lập phương
+- hình lăng trụ đứng tứ giác
+E Tấm bìa gồm ba hình chữ nhật (ba mặt bên) và hai hình tam giác (hai mặt đáy) nên gấp lại được hình lăng trụ đứng tam giác.
+#TH t3 GQ
+Q Cho hình hộp chữ nhật có các kích thước như hình vẽ.
+F HOP(12,5,4,{a:'12 cm',b:'5 cm',c:'4 cm'})
++ Diện tích xung quanh của hình hộp chữ nhật là $136$ cm$^2$. || $2 · (12 + 5) · 4 = 136$ (cm$^2$).
++ Thể tích của hình hộp chữ nhật là $240$ cm$^3$. || $12 · 5 · 4 = 240$ (cm$^3$).
+- Tổng diện tích sáu mặt của hình hộp chữ nhật là $196$ cm$^2$. || Phải cộng hai mặt đáy: $136 + 2 · 12 · 5 = 256$ (cm$^2$).
++ Mặt có diện tích lớn nhất của hình hộp chữ nhật có diện tích $60$ cm$^2$. || Các mặt có diện tích $12 · 5 = 60$ (cm$^2$), $12 · 4 = 48$ (cm$^2$), $5 · 4 = 20$ (cm$^2$).
+V [2*17*4===136,12*5*4===240,136+120===196,Math.max(60,48,20)===60]
+#TH t6 MH,GQ tt
+Q Một thùng đựng nước không nắp dạng hình hộp chữ nhật được làm bằng inox với các kích thước như hình vẽ (bỏ qua độ dày của inox và các mối hàn).
+F HOP(1.5,1,0.8,{a:'1,5 m',b:'1 m',c:'0,8 m'})
++ Diện tích xung quanh của thùng là $4$ m$^2$. || $2 · (1,5 + 1) · 0,8 = 4$ (m$^2$).
+- Thùng chứa được nhiều nhất $120$ lít nước. || $1,5 · 1 · 0,8 = 1,2$ (m$^3$) $= 1\,200$ lít.
++ Diện tích inox dùng để làm thùng là $5,5$ m$^2$. || Thùng không nắp nên cộng thêm một mặt đáy: $4 + 1,5 · 1 = 5,5$ (m$^2$).
+- Nếu mỗi mét vuông inox giá $600$ nghìn đồng thì tiền mua inox là $2,4$ triệu đồng. || $5,5 · 600 = 3\,300$ (nghìn đồng) $= 3,3$ (triệu đồng). Kết quả $2,4$ triệu đồng chưa tính mặt đáy.
+V [ok(2*2.5*0.8,4),ok(1.2*1000,120),ok(4+1.5,5.5),ok(5.5*0.6,2.4)]
+#TH t3 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang vuông. Tính thể tích của hình lăng trụ (theo cm$^3$).
+F LN([[0,0],[9,0],[5,4],[0,4]],10,{e:{0:'9 cm',3:'4 cm'},f:{2:'5 cm'},h:'10 cm',hi:1,vuong:[0,3]})
+A 280
+V (9+5)*4/2*10
+E Diện tích đáy là $[1|2] · (9 + 5) · 4 = 28$ (cm$^2$). Thể tích là $28 · 10 = 280$ (cm$^3$).
+#TH t5 GQ
+Q Một hình hộp chữ nhật có chiều dài $7$ cm, chiều rộng $5$ cm và thể tích $105$ cm$^3$. Tính chiều cao của hình hộp chữ nhật (theo cm).
+F HOP(7,5,3,{a:'7 cm',b:'5 cm',c:'?'})
+A 3
+V 105/(7*5)
+E Chiều cao là $105 : (7 · 5) = 3$ (cm).
+#VD t6 MH,GQ tt
+Q Người ta xây một bức tường dạng hình hộp chữ nhật dài $4$ m, dày $20$ cm, cao $1,2$ m bằng các viên gạch hình lập phương cạnh $20$ cm (bỏ qua mạch vữa). Cần dùng bao nhiêu viên gạch?
+F HOP(4,0.6,1.2,{a:'4 m',b:'20 cm',c:'1,2 m'})
+A 120
+V (400/20)*(20/20)*(120/20)
+E Theo chiều dài cần $400 : 20 = 20$ viên, theo chiều cao cần $120 : 20 = 6$ hàng, bức tường dày đúng một viên gạch. Số gạch là $20 · 6 = 120$ (viên).
+#VD t5 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là tam giác vuông và có diện tích xung quanh $216$ cm$^2$. Tính chiều cao của hình lăng trụ (theo cm).
+F LN([[0,0],[8,0],[0,6]],9,{e:{0:'8 cm',1:'10 cm',2:'6 cm'},h:'?',hi:1,vuong:[0]})
+A 9
+V 216/(6+8+10)
+E Chu vi đáy là $6 + 8 + 10 = 24$ (cm). Chiều cao là $216 : 24 = 9$ (cm).
+
+## kha DBCAACBD phối hợp các công thức, tìm kích thước, ghép và cắt khối, bài toán chứa nước, sơn tường.
+#NB t1 TD
+Q Phát biểu nào sau đây đúng?
+N Câu so sánh các loại hình khối, vẽ một hình sẽ gây hiểu lầm
+* Hình hộp chữ nhật cũng là hình lăng trụ đứng tứ giác
+- Hình lăng trụ đứng tam giác có $6$ cạnh
+- Mọi hình lăng trụ đứng tứ giác đều là hình hộp chữ nhật
+- Hình lập phương có $8$ cạnh
+E Hình hộp chữ nhật có đáy là hình chữ nhật (một tứ giác) và các mặt bên là hình chữ nhật nên là hình lăng trụ đứng tứ giác. Phương án @3 sai vì đáy có thể là hình thang; hình lăng trụ đứng tam giác có $9$ cạnh, hình lập phương có $12$ cạnh.
+#TH t3 GQ
+Q Tổng độ dài tất cả các cạnh của một hình lập phương là $72$ cm. Thể tích của hình lập phương là
+* $216$ cm$^3$
+- $36$ cm$^3$
+- $144$ cm$^3$
+- $729$ cm$^3$
+V [216,36,144,729].map(v=>v===(72/12)**3)
+E Hình lập phương có $12$ cạnh bằng nhau nên mỗi cạnh dài $72 : 12 = 6$ (cm). Thể tích là $6^3 = 216$ (cm$^3$). Phương án @4 nghĩ nhầm hình lập phương có $8$ cạnh.
+#TH t4 GQ
+Q Xếp ba hình lập phương cạnh $2$ cm thành một hàng, ta được một hình hộp chữ nhật như hình vẽ. Tổng diện tích sáu mặt của hình hộp chữ nhật là
+F (()=>{const r=HOP(6,2,2,{b:'2 cm',c:'2 cm'}),k=4.4/(6+0.84),s=[0.84*k,0.64*k];[2,4].forEach((x,i)=>{Object.assign(r.p,{['y'+i]:[x*k,0],['z'+i]:[x*k,2*k],['t'+i]:[x*k+s[0],2*k+s[1]]});r.sg.push(`y${i} z${i}`,`z${i} t${i}`)});return r})()
+* $56$ cm$^2$
+- $72$ cm$^2$
+- $64$ cm$^2$
+- $48$ cm$^2$
+V [56,72,64,48].map(v=>v===2*(6*2+6*2+2*2))
+E Hình hộp chữ nhật có ba kích thước $6$ cm, $2$ cm, $2$ cm nên tổng diện tích sáu mặt là $2 · (6 · 2 + 6 · 2 + 2 · 2) = 56$ (cm$^2$). Phương án @2 cộng diện tích của ba hình lập phương mà quên các mặt bị che khuất, phương án @4 chỉ là diện tích bốn mặt.
+#TH t5 GQ
+Q Hình lăng trụ đứng tam giác trong hình vẽ có thể tích $120$ cm$^3$. Độ dài cạnh đáy chưa biết là
+F LN([[0,0],[8,0],[3.4,6]],5,{e:{0:'?'},h:'5 cm',hi:1,cao:[2,[3.4,0],'6 cm']})
+* $8$ cm
+- $4$ cm
+- $24$ cm
+- $20$ cm
+V [8,4,24,20].map(v=>v===120/5*2/6)
+E Diện tích đáy là $120 : 5 = 24$ (cm$^2$). Cạnh đáy cần tìm là $24 · 2 : 6 = 8$ (cm). Phương án @2 quên nhân $2$, phương án @4 chia thể tích cho $6$.
+#VD t6 MH,GQ tt
+Q Một công ty thiết kế hộp đựng $1$ lít sữa dạng hình hộp chữ nhật có đáy là hình chữ nhật với các kích thước như hình vẽ. Hộp phải có chiều cao ít nhất là bao nhiêu (bỏ qua độ dày của vỏ hộp)?
+F HOP(10,5,20,{a:'10 cm',b:'5 cm',c:'?'})
+* $20$ cm
+- $2$ cm
+- $200$ cm
+- $15$ cm
+V [20,2,200,15].map(v=>v===1000/50)
+E $1$ lít $= 1$ dm$^3$ $= 1\,000$ cm$^3$. Chiều cao ít nhất là $1\,000 : (10 · 5) = 20$ (cm). Phương án @2 và @3 đổi đơn vị sai.
+#VD t6 MH,GQ tt
+Q Thùng chứa của một máy nông nghiệp có dạng hình lăng trụ đứng, đáy là hình thang vuông với các kích thước như hình vẽ. Thể tích của thùng chứa là
+F LN([[0,0],[1.2,0],[1.8,1],[0,1]],1.5,{e:{0:'1,2 m',3:'1 m'},f:{2:'1,8 m'},h:'1,5 m',hi:1,vuong:[0,3]})
+* $2,25$ m$^3$
+- $4,5$ m$^3$
+- $1,8$ m$^3$
+- $2,7$ m$^3$
+V [2.25,4.5,1.8,2.7].map(v=>ok(v,(1.2+1.8)/2*1.5))
+E Diện tích đáy là $[1|2] · (1,2 + 1,8) · 1 = 1,5$ (m$^2$). Thể tích là $1,5 · 1,5 = 2,25$ (m$^3$). Phương án @2 quên nhân $[1|2]$, phương án @3 và @4 coi đáy là hình chữ nhật.
+#VD t4 GT,GQ
+Q Từ một tấm bìa hình vuông cạnh $24$ cm, người ta cắt bỏ ở bốn góc bốn hình vuông cạnh $4$ cm rồi gấp theo các nét đứt thành một chiếc hộp không nắp (hình vẽ). Thể tích của chiếc hộp là
+F {p:{a:[0.7,0],b:[3.5,0],c:[3.5,0.7],e:[4.2,0.7],f:[4.2,3.5],g:[3.5,3.5],h:[3.5,4.2],i:[0.7,4.2],j:[0.7,3.5],k:[0,3.5],l:[0,0.7],m:[0.7,0.7],A1:[0,0],B1:[4.2,0],C1:[4.2,4.2],E1:[0,4.2]},sg:['a b','b c','c e','e f','f g','g h','h i','i j','j k','k l','l m','m a'],ds:['m c','c g','g j','j m','a A1','A1 l','b B1','B1 e','h C1','C1 f','i E1','E1 k'],tx:[[-0.55,0.35,'4 cm'],[2.1,-0.65,'24 cm']],dm:['A1 B1 _ -0.3']}
+* $1\,024$ cm$^3$
+- $1\,600$ cm$^3$
+- $2\,304$ cm$^3$
+- $256$ cm$^3$
+V [1024,1600,2304,256].map(v=>v===16*16*4)
+E Đáy hộp là hình vuông cạnh $24 - 2 · 4 = 16$ (cm), chiều cao hộp là $4$ cm. Thể tích là $16 · 16 · 4 = 1\,024$ (cm$^3$). Phương án @2 chỉ trừ $4$ cm ở mỗi chiều, phương án @4 mới là diện tích đáy hộp.
+#VD t2 GQ
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình thang cân. Tổng diện tích tất cả các mặt của hình lăng trụ là
+F LN([[0,0],[10,0],[7,4],[3,4]],8,{e:{0:'10 cm',1:'5 cm'},f:{2:'4 cm'},h:'8 cm',hi:1,cao:[3,[3,0],'4 cm']})
+* $248$ cm$^2$
+- $192$ cm$^2$
+- $220$ cm$^2$
+- $304$ cm$^2$
+V [248,192,220,304].map(v=>v===(10+4+5+5)*8+2*(10+4)*4/2)
+E Diện tích xung quanh là $(10 + 4 + 5 + 5) · 8 = 192$ (cm$^2$). Diện tích một đáy là $[1|2] · (10 + 4) · 4 = 28$ (cm$^2$). Tổng diện tích các mặt là $192 + 2 · 28 = 248$ (cm$^2$). Phương án @3 chỉ cộng một đáy.
+#TH t2 GQ
+Q Cho hình lăng trụ đứng có đáy là tam giác vuông với các kích thước như hình vẽ.
+F LN([[0,0],[12,0],[0,5]],10,{e:{0:'12 cm',1:'13 cm',2:'5 cm'},h:'10 cm',hi:1,vuong:[0]})
++ Diện tích xung quanh của hình lăng trụ là $300$ cm$^2$. || $(5 + 12 + 13) · 10 = 300$ (cm$^2$).
++ Thể tích của hình lăng trụ là $300$ cm$^3$. || Diện tích đáy là $[1|2] · 5 · 12 = 30$ (cm$^2$), thể tích là $30 · 10 = 300$ (cm$^3$).
+- Tổng diện tích hai mặt đáy là $30$ cm$^2$. || Mỗi đáy có diện tích $30$ cm$^2$ nên tổng hai đáy là $60$ cm$^2$.
+- Mặt bên có diện tích nhỏ nhất là $120$ cm$^2$. || Mặt bên nhỏ nhất ứng với cạnh đáy $5$ cm, có diện tích $5 · 10 = 50$ (cm$^2$).
+V [(5+12+13)*10===300,30*10===300,60===30,Math.min(50,120,130)===120]
+#VD t6 MH,GQ tt
+Q Một bể cá không nắp dạng hình hộp chữ nhật có đáy $60$ cm $×$ $30$ cm, chiều cao $40$ cm, đang chứa nước với mực nước cao $25$ cm (hình vẽ, bỏ qua độ dày của kính).
+F HOP(60,30,40,{a:'60 cm',b:'30 cm',c:'40 cm',nuoc:25/40})
+- Lượng nước trong bể là $72$ lít. || $60 · 30 · 25 = 45\,000$ (cm$^3$) $= 45$ lít. Số $72$ lít là dung tích của cả bể.
++ Nếu thả vào bể một hòn đá chìm hoàn toàn và mực nước dâng thêm $2$ cm thì hòn đá có thể tích $3,6$ dm$^3$. || $60 · 30 · 2 = 3\,600$ (cm$^3$) $= 3,6$ (dm$^3$).
++ Diện tích kính dùng để làm bể là $9\,000$ cm$^2$. || $2 · (60 + 30) · 40 + 60 · 30 = 7\,200 + 1\,800 = 9\,000$ (cm$^2$).
++ Khi chưa thả hòn đá, cần đổ thêm $27$ lít nước để bể đầy. || $60 · 30 · (40 - 25) = 27\,000$ (cm$^3$) $= 27$ lít.
+V [60*30*25/1000===72,60*30*2/1000===3.6,2*90*40+1800===9000,60*30*15/1000===27]
+#TH t1 GQ,TD
+Q Hình lăng trụ đứng trong hình vẽ có đáy là hình vuông cạnh $3$ cm, chiều cao $5$ cm. Tính tổng độ dài tất cả các cạnh của hình lăng trụ (theo cm).
+F HOP(3,3,5,{a:'3 cm',b:'3 cm',c:'5 cm'})
+A 44
+V 8*3+4*5
+E Có $8$ cạnh đáy, mỗi cạnh $3$ cm và $4$ cạnh bên, mỗi cạnh $5$ cm. Tổng độ dài là $8 · 3 + 4 · 5 = 44$ (cm).
+#VD t5 GQ
+Q Một hình hộp chữ nhật có chiều cao $5$ cm, diện tích xung quanh $110$ cm$^2$, chiều dài hơn chiều rộng $3$ cm. Tính thể tích của hình hộp chữ nhật (theo cm$^3$).
+N Bài tìm kích thước theo điều kiện, số liệu đã đủ trong lời
+A 140
+V (()=>{const s=110/5/2,b=(s-3)/2;return b*(b+3)*5})()
+E Nửa chu vi đáy là $110 : 5 : 2 = 11$ (cm). Chiều rộng là $(11 - 3) : 2 = 4$ (cm), chiều dài là $7$ cm. Thể tích là $7 · 4 · 5 = 140$ (cm$^3$).
+#VD t6 MH,GQ tt
+Q Một căn phòng dạng hình hộp chữ nhật có các kích thước như hình vẽ, tổng diện tích các cửa là $6$ m$^2$. Người ta sơn mặt trong của bốn bức tường (không sơn cửa và trần), mỗi hộp sơn sơn được $12$ m$^2$. Cần mua ít nhất bao nhiêu hộp sơn?
+F HOP(5,4,3,{a:'5 m',b:'4 m',c:'3 m'})
+A 4
+V Math.ceil((2*(5+4)*3-6)/12)
+E Diện tích bốn bức tường là $2 · (5 + 4) · 3 = 54$ (m$^2$). Diện tích cần sơn là $54 - 6 = 48$ (m$^2$). Số hộp sơn cần mua là $48 : 12 = 4$.
+#VDC t4 TD,GQ
+Q Một khối gỗ hình lập phương cạnh $4$ cm được sơn cả sáu mặt rồi cưa thành các khối lập phương nhỏ cạnh $1$ cm. Có bao nhiêu khối nhỏ được sơn ít nhất một mặt?
+A 56
+V 4**3-(4-2)**3
+E Có tất cả $4^3 = 64$ khối nhỏ. Các khối không được sơn mặt nào nằm hoàn toàn bên trong, tạo thành khối lập phương cạnh $4 - 2 = 2$ (cm), gồm $2^3 = 8$ khối. Số khối được sơn ít nhất một mặt là $64 - 8 = 56$.
+
+## gioi ADCBBDCA thay đổi kích thước, cắt ghép khối, tìm kích thước theo nhiều điều kiện, bài toán thực tế nhiều bước.
+#TH t2 GQ
+Q Một hình lập phương cạnh $6$ cm và một hình lăng trụ đứng có đáy là tam giác đều cạnh $6$ cm, chiều cao $6$ cm. Tỉ số giữa diện tích xung quanh của hình lăng trụ và diện tích xung quanh của hình lập phương là
+F LN([[0,0],[6,0],[3,5.196]],6,{e:{0:'6 cm'},h:'6 cm',hi:1})
+* $[3|4]$
+- $[1|2]$
+- $[4|3]$
+- $1$
+V [3/4,1/2,4/3,1].map(v=>ok(v,3*36/(4*36)))
+E Hình lăng trụ có ba mặt bên, hình lập phương có bốn mặt xung quanh, mỗi mặt đều là hình vuông cạnh $6$ cm. Tỉ số cần tìm là $[3 · 36|4 · 36] = [3|4]$. Phương án @2 so với cả sáu mặt của hình lập phương, phương án @3 lấy tỉ số ngược.
+#TH t3 TD
+Q Một hình hộp chữ nhật có thể tích $60$ cm$^3$. Nếu tăng chiều dài gấp $2$ lần, giảm chiều rộng đi $2$ lần và tăng chiều cao gấp $3$ lần thì thể tích của hình hộp chữ nhật mới là
+N Câu so sánh thể tích khi kích thước thay đổi, không cần hình
+* $180$ cm$^3$
+- $360$ cm$^3$
+- $90$ cm$^3$
+- $720$ cm$^3$
+V [180,360,90,720].map(v=>v===60*2/2*3)
+E Thể tích mới là $2a · [b|2] · 3c = 3abc = 3 · 60 = 180$ (cm$^3$). Phương án @4 nhân với cả $2 · 2 · 3$.
+#VD t4 TD,GQ
+Q Từ một khối gỗ hình hộp chữ nhật kích thước $8$ cm, $6$ cm, $5$ cm, người ta cắt bỏ một phần dạng hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $3$ cm và $2$ cm (hình vẽ). Thể tích phần gỗ còn lại là
+F (()=>{const r=LN([[0,0],[8,0],[8,3],[5,5],[0,5]],6,{e:{0:'8 cm',4:'5 cm'},h:'6 cm',hi:1}),k=4.8/11.3;r.p.q0=[8*k,5*k];r.ds.push('v2 q0','q0 v3');return r})()
+* $222$ cm$^3$
+- $204$ cm$^3$
+- $234$ cm$^3$
+- $18$ cm$^3$
+V [222,204,234,18].map(v=>v===8*6*5-3*2/2*6)
+E Thể tích khối gỗ ban đầu là $8 · 6 · 5 = 240$ (cm$^3$). Phần bị cắt là hình lăng trụ đứng có diện tích đáy $[1|2] · 3 · 2 = 3$ (cm$^2$), chiều cao $6$ cm, thể tích $18$ cm$^3$. Phần còn lại có thể tích $240 - 18 = 222$ (cm$^3$). Phương án @2 quên nhân $[1|2]$ khi tính diện tích tam giác.
+#VD t5 GQ
+Q Một hình lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $6$ cm, $10$ cm và chiều cao $8$ cm (hình vẽ). Một hình hộp chữ nhật có cùng thể tích với hình lăng trụ và có hai kích thước đáy $5$ cm, $4$ cm. Chiều cao của hình hộp chữ nhật là
+F LN([[0,0],[10,0],[0,6]],8,{e:{0:'10 cm',2:'6 cm'},h:'8 cm',hi:1,vuong:[0]})
+* $12$ cm
+- $24$ cm
+- $6$ cm
+- $48$ cm
+V [12,24,6,48].map(v=>v===6*10/2*8/20)
+E Thể tích hình lăng trụ là $[1|2] · 6 · 10 · 8 = 240$ (cm$^3$). Chiều cao của hình hộp chữ nhật là $240 : (5 · 4) = 12$ (cm). Phương án @2 quên nhân $[1|2]$ khi tính diện tích tam giác.
+#VD t6 MH,GQ tt
+Q Một bể bơi dạng hình hộp chữ nhật có chiều dài $20$ m, chiều rộng $8$ m, chiều sâu $1,5$ m (hình vẽ). Người ta lát gạch men kín đáy bể và bốn mặt xung quanh bên trong bể. Diện tích cần lát gạch là
+F HOP(20,8,2.2,{a:'20 m',b:'8 m',c:'1,5 m'})
+* $244$ m$^2$
+- $404$ m$^2$
+- $240$ m$^2$
+- $84$ m$^2$
+V [244,404,240,84].map(v=>v===2*28*1.5+160)
+E Diện tích bốn mặt xung quanh là $2 · (20 + 8) · 1,5 = 84$ (m$^2$). Diện tích đáy bể là $20 · 8 = 160$ (m$^2$). Diện tích cần lát là $84 + 160 = 244$ (m$^2$). Phương án @2 cộng hai lần diện tích đáy, phương án @3 là số đo thể tích.
+#VD t2 GQ,TD
+Q Nếu tăng cạnh của một hình lập phương thêm $20\%$ thì tổng diện tích sáu mặt của nó tăng thêm
+* $44\%$
+- $20\%$
+- $40\%$
+- $72,8\%$
+V [44,20,40,72.8].map(v=>ok(v,(1.2**2-1)*100))
+E Cạnh mới bằng $1,2a$ nên tổng diện tích mới là $6 · (1,2a)^2 = 1,44 · 6a^2$, tăng thêm $44\%$. Phương án @4 là phần tăng thêm của thể tích.
+#VD t6 MH,GQ tt
+Q Một chiếc bánh dạng hình hộp chữ nhật có các kích thước như hình vẽ. Người ta cắt bánh thành $6$ phần bằng nhau có đáy là hình vuông cạnh $8$ cm, rồi cắt mỗi phần theo đường chéo của hình vuông thành hai miếng dạng hình lăng trụ đứng tam giác. Thể tích của mỗi miếng bánh là
+F HOP(24,16,6,{a:'24 cm',b:'16 cm',c:'6 cm'})
+* $192$ cm$^3$
+- $384$ cm$^3$
+- $96$ cm$^3$
+- $288$ cm$^3$
+V [192,384,96,288].map(v=>v===24*16*6/12)
+E Thể tích chiếc bánh là $24 · 16 · 6 = 2\,304$ (cm$^3$). Bánh được cắt thành $6 · 2 = 12$ miếng bằng nhau nên mỗi miếng có thể tích $2\,304 : 12 = 192$ (cm$^3$). Phương án @2 là thể tích của một phần đáy vuông.
+#VDC t5 TD,GQ
+Q Một hình hộp chữ nhật có ba kích thước (cm) là các số tự nhiên và có thể tích $36$ cm$^3$. Tổng diện tích sáu mặt của hình hộp chữ nhật nhỏ nhất có thể là
+N Bài xét nhiều hình hộp khác nhau, không có một hình cố định
+* $66$ cm$^2$
+- $72$ cm$^2$
+- $80$ cm$^2$
+- $146$ cm$^2$
+V (()=>{let m=1e9;for(let a=1;a<=36;a++)for(let b=a;b<=36;b++)for(let c=b;c<=36;c++)if(a*b*c===36)m=Math.min(m,2*(a*b+b*c+c*a));return [66,72,80,146].map(v=>v===m)})()
+E Các bộ ba kích thước có tích $36$ và tổng diện tích sáu mặt tương ứng: $(1; 1; 36)$: $146$; $(1; 2; 18)$: $112$; $(1; 3; 12)$: $102$; $(1; 4; 9)$: $98$; $(1; 6; 6)$: $96$; $(2; 2; 9)$: $80$; $(2; 3; 6)$: $72$; $(3; 3; 4)$: $66$. Giá trị nhỏ nhất là $66$ cm$^2$.
+#VD t5 GQ
+Q Một hình lăng trụ đứng có đáy là hình thang vuông với các kích thước như hình vẽ và có thể tích $180$ cm$^3$.
+F LN([[0,0],[6,0],[3,4],[0,4]],10,{e:{0:'6 cm',1:'5 cm',3:'4 cm'},f:{2:'3 cm'},hi:1,vuong:[0,3]})
++ Diện tích một mặt đáy là $18$ cm$^2$. || $[1|2] · (6 + 3) · 4 = 18$ (cm$^2$).
++ Chiều cao của hình lăng trụ là $10$ cm. || $180 : 18 = 10$ (cm).
+- Diện tích xung quanh của hình lăng trụ là $150$ cm$^2$. || Chu vi đáy là $6 + 5 + 3 + 4 = 18$ (cm) nên diện tích xung quanh là $18 · 10 = 180$ (cm$^2$).
++ Tổng diện tích tất cả các mặt của hình lăng trụ là $216$ cm$^2$. || $180 + 2 · 18 = 216$ (cm$^2$).
+V [(6+3)*4/2===18,180/18===10,18*10===150,180+36===216]
+#VD t6 MH,GQ tt
+Q Một bể nước ngầm dạng hình hộp chữ nhật có các kích thước bên trong như hình vẽ.
+F HOP(2,1.5,1.2,{a:'2 m',b:'1,5 m',c:'1,2 m'})
++ Khi đầy, bể chứa $3\,600$ lít nước. || $2 · 1,5 · 1,2 = 3,6$ (m$^3$) $= 3\,600$ lít.
+- Khi mực nước trong bể cao $0,5$ m thì cần bơm thêm $1\,500$ lít để bể đầy. || Phần còn trống cao $1,2 - 0,5 = 0,7$ (m), cần thêm $2 · 1,5 · 0,7 = 2,1$ (m$^3$) $= 2\,100$ lít. Số $1\,500$ lít là lượng nước đang có trong bể.
++ Nếu mỗi ngày gia đình dùng $450$ lít nước thì bể đầy đủ dùng trong $8$ ngày. || $3\,600 : 450 = 8$ (ngày).
+- Diện tích bốn mặt xung quanh bên trong bể là $4,2$ m$^2$. || $2 · (2 + 1,5) · 1,2 = 8,4$ (m$^2$).
+V [ok(2*1.5*1.2*1000,3600),ok(2*1.5*0.7*1000,1500),3600/450===8,ok(2*3.5*1.2,4.2)]
+#VD t4 TD,GQ
+Q Đặt một khối lập phương cạnh $4$ cm lên trên một khối lập phương cạnh $6$ cm và dán chặt hai khối với nhau (một mặt của khối nhỏ nằm hoàn toàn trên mặt trên của khối lớn, như hình vẽ). Tính tổng diện tích bề mặt của khối tạo thành (theo cm$^2$).
+F (()=>{const A=HOP(6,6,6,{k:0.4,a:'6 cm'}),r={p:{},sg:[],ds:[],tx:A.tx.slice()};const P=(x,y,z)=>[(x+0.42*y)*0.4,(z+0.32*y)*0.4];const B=(n,x,y,z,s)=>{const q=[[0,0,0],[s,0,0],[s,s,0],[0,s,0],[0,0,s],[s,0,s],[s,s,s],[0,s,s]];q.forEach((t,i)=>r.p[n+i]=P(x+t[0],y+t[1],z+t[2]))};B('m',0,0,0,6);B('n',1,1,6,4);const L=(n,a)=>a.map(t=>t.split('').map(i=>n+i).join(' '));r.sg.push(...L('m',['01','12','26','15','04','45','56']),...L('n',['01','12','26','15','04','45','56','67','47']));r.ds.push(...L('m',['03','32','37']),...L('n',['03','32','37']));Object.assign(r.p,{g1:P(1+0.42*0,1,6)});const y=P(0,6,6)[1],x0=P(0,6,6)[0],x1=P(6,6,6)[0],a=P(1,1,6)[0],b=P(5,5,6)[0];Object.assign(r.p,{h0:[a,y],h1:[b,y]});r.p.k0=[a,2.4+(a/(0.42*6*0.4))*(0.32*6*0.4)];r.sg.push('m4 k0');r.sg.push('h1 m6');r.tx.push([a-0.62,P(1,1,8)[1]+0.25,'4 cm']);return r})()
+A 280
+V 6*36+6*16-2*16
+E Tổng diện tích các mặt của hai khối là $6 · 6^2 + 6 · 4^2 = 216 + 96 = 312$ (cm$^2$). Khi dán, phần tiếp xúc là hình vuông cạnh $4$ cm bị che ở cả hai khối nên phải bớt $2 · 4^2 = 32$ (cm$^2$). Tổng diện tích bề mặt là $312 - 32 = 280$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Người ta đắp một bục sân khấu đặc có dạng hình lăng trụ đứng, đáy là hình thang vuông như hình vẽ: mặt bục dài $6$ m, chân bục dài $8$ m, bục cao $0,5$ m và rộng $4$ m. Tính thể tích vật liệu cần dùng (theo m$^3$).
+F LN([[0,0],[8,0],[6,0.5],[0,0.5]],4,{e:{0:'8 m',3:'0,5 m'},f:{2:'6 m'},h:'4 m',hi:1})
+A 14
+V (6+8)*0.5/2*4
+E Diện tích đáy hình thang là $[1|2] · (6 + 8) · 0,5 = 3,5$ (m$^2$). Thể tích vật liệu là $3,5 · 4 = 14$ (m$^3$).
+#VD t5 GQ,TD
+Q Một hình lập phương có số đo thể tích (theo cm$^3$) bằng số đo diện tích xung quanh (theo cm$^2$). Tính tổng diện tích sáu mặt của hình lập phương (theo cm$^2$).
+A 96
+V (()=>{for(let a=1;a<50;a++)if(a**3===4*a*a)return 6*a*a})()
+E Gọi cạnh là $a$ (cm), $a > 0$. Ta có $a^3 = 4a^2$ nên $a = 4$. Tổng diện tích sáu mặt là $6 · 4^2 = 96$ (cm$^2$).
+#VDC t3 TD,GQ
+Q Một bình dạng hình hộp chữ nhật có đáy $10$ cm $×$ $8$ cm, chiều cao $12$ cm, đang chứa nước với mực nước cao $3$ cm (hình vẽ). Người ta đặt vào bình một khối sắt đặc hình lập phương cạnh $4$ cm sao cho một mặt của khối sắt nằm sát đáy bình. Khi đó mực nước trong bình cao bao nhiêu xăng-ti-mét?
+F HOP(10,8,12,{a:'10 cm',b:'8 cm',c:'12 cm',nuoc:0.25})
+A 3,75
+V (()=>{const h=240/(80-16);return h<=4?h:(240+64)/80})()
+E Thể tích nước là $10 · 8 · 3 = 240$ (cm$^3$). Nếu nước ngập khối sắt thì mực nước cao $(240 + 64) : 80 = 3,8$ (cm) $< 4$ cm, vô lí. Vậy nước không ngập khối sắt. Khi đó nước chiếm phần đáy có diện tích $80 - 16 = 64$ (cm$^2$) nên mực nước cao $240 : 64 = 3,75$ (cm).

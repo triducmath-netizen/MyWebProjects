@@ -1,0 +1,324 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 25. Nhị thức Newton",
+  "exams": [
+    {
+      "slug": "toan10-bai25-nhi-thuc-newton-gioi-01",
+      "title": "Bài 25. Nhị thức Newton — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): hệ số trong tổng và tích các khai triển, tổng các hệ số bậc chẵn, tìm tham số, ước tính và so sánh trong bài toán lãi suất.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hệ số của $x^3$ trong khai triển của đa thức $(1 + x)^4 + (1 + x)^5$ là",
+          "options": [
+            "$40$",
+            "$10$",
+            "$14$",
+            "$15$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(1,1,4)[3]+kt(1,1,5)[3]})()",
+          "explanation": "Hệ số của $x^3$ trong $(1 + x)^4$ là $C_4^3 = 4$, trong $(1 + x)^5$ là $C_5^3 = 10$. Vậy hệ số cần tìm là $4 + 10 = 14$. Phương án A lấy tích $4 \\cdot  10$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức có số mũ 5",
+          "kien_thuc": "Khai triển $(a + b)^5$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của biểu thức $(1 + \\sqrt{2})^5 - (1 - \\sqrt{2})^5$ được viết dưới dạng $a + b\\sqrt{2}$ với $a$, $b$ là các số nguyên. Khi đó",
+          "options": [
+            "$a = 0$, $b = 29$",
+            "$a = 82$, $b = 0$",
+            "$a = 41$, $b = 29$",
+            "$a = 0$, $b = 58$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Hai khai triển chỉ khác nhau ở dấu của các số hạng chứa luỹ thừa bậc lẻ của $\\sqrt{2}$, nên hiệu bằng $2\\left[5\\sqrt{2} + 10(\\sqrt{2})^3 + (\\sqrt{2})^5\\right] = 2(5 + 20 + 4)\\sqrt{2} = 58\\sqrt{2}$. Vậy $a = 0$, $b = 58$. Phương án A quên nhân $2$; phương án B là kết quả của tổng hai luỹ thừa. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số hạng không chứa $x$ trong khai triển của $\\left(x^3 + \\dfrac{2}{x^2}\\right)^5$ ($x \\ne  0$) là",
+          "options": [
+            "$10$",
+            "$80$",
+            "$40$",
+            "$8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [0,1,2,3,4,5].filter(k=>3*(5-k)-2*k===0).map(k=>C(5,k)*2**k)[0]})()",
+          "explanation": "Các số hạng của khai triển có dạng $C_5^k (x^3)^{5 - k} \\cdot  \\left(\\dfrac{2}{x^2}\\right)^k$, số mũ của $x$ là $3(5 - k) - 2k = 15 - 5k$. Số hạng không chứa $x$ ứng với $k = 3$: $10 \\cdot  x^6 \\cdot  \\dfrac{8}{x^6} = 80$. Phương án A quên nhân với $2^3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $(2x - 3)^4 = a_4x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$. Giá trị của $a_4 + a_2 + a_0$ là",
+          "options": [
+            "$313$",
+            "$-312$",
+            "$626$",
+            "$1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>k[0]+k[2]+k[4])(kt(2,-3,4))})()",
+          "explanation": "Thay $x = 1$: $a_4 + a_3 + a_2 + a_1 + a_0 = (-1)^4 = 1$. Thay $x = -1$: $a_4 - a_3 + a_2 - a_1 + a_0 = (-5)^4 = 625$. Cộng hai đẳng thức: $2(a_4 + a_2 + a_0) = 626$, nên $a_4 + a_2 + a_0 = 313$. Phương án B là $a_3 + a_1$; phương án C quên chia cho $2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết trong khai triển của $(1 + ax)^5$ với $a \\ne  0$, hệ số của $x^3$ gấp $4$ lần hệ số của $x^2$. Giá trị của $a$ là",
+          "options": [
+            "$2$",
+            "$4$",
+            "$8$",
+            "$\\dfrac{1}{4}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return [...Array(40).keys()].find(a=>a>0&&kt(a,1,5)[3]===4*kt(a,1,5)[2])})()",
+          "explanation": "Hệ số của $x^2$ là $10a^2$, hệ số của $x^3$ là $10a^3$. Từ $10a^3 = 4 \\cdot  10a^2$ và $a \\ne  0$ suy ra $a = 4$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong các hệ số của khai triển $(3x + 1)^4$, hệ số lớn nhất là",
+          "options": [
+            "$108$",
+            "$81$",
+            "$54$",
+            "$12$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return Math.max(...kt(3,1,4))})()",
+          "explanation": "$(3x + 1)^4 = 81x^4 + 108x^3 + 54x^2 + 12x + 1$. Hệ số lớn nhất là $108$ (hệ số của $x^3$). Phương án B là hệ số của $x^4$, không phải lớn nhất. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết công thức khai triển nhị thức Newton",
+          "kien_thuc": "Công thức khai triển $(a + b)^4$, $(a + b)^5$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết số thực $a$ thoả mãn $C_5^0 + aC_5^1 + a^2C_5^2 + a^3C_5^3 + a^4C_5^4 + a^5C_5^5 = 243$. Giá trị của $a$ là",
+          "options": [
+            "$3$",
+            "$1$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [...Array(20).keys()].find(a=>[0,1,2,3,4,5].reduce((s,k)=>s+a**k*C(5,k),0)===243)})()",
+          "explanation": "Vế trái là khai triển của $(1 + a)^5$. Từ $(1 + a)^5 = 243 = 3^5$ suy ra $1 + a = 3$, tức là $a = 2$. Phương án A nhầm $1 + a$ với $a$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một vật liệu bị hao mòn, sau mỗi năm khối lượng còn lại bằng $0{,}96$ lần khối lượng năm trước. Dùng hai số hạng đầu tiên trong khai triển của $(1 - 0{,}04)^5$, ta ước tính sau $5$ năm khối lượng còn lại khoảng bao nhiêu lần khối lượng ban đầu?",
+          "options": [
+            "$0{,}96$",
+            "$0{,}2$",
+            "$0{,}84$",
+            "$0{,}8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(1-5*0.04,6)})()",
+          "explanation": "$(1 - 0{,}04)^5 ≈ 1 - 5 \\cdot  0{,}04 = 0{,}8$. Phương án B là phần hao mòn; phương án C lấy nhầm hệ số $4$ của khai triển $(a + b)^4$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $(1 - 2x)^5 = a_0 + a_1x + a_2x^2 + a_3x^3 + a_4x^4 + a_5x^5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$a_0 = 1$.",
+            "$a_1 = 10$.",
+            "$a_0 + a_1 + a_2 + a_3 + a_4 + a_5 = -1$.",
+            "$|a_0| + |a_1| + |a_2| + |a_3| + |a_4| + |a_5| = 243$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>[k[0]===1,k[1]===10,k.reduce((a,b)=>a+b,0)===-1,k.reduce((a,b)=>a+Math.abs(b),0)===243])(kt(-2,1,5))})()",
+          "explanation": "a) Đúng. Thay $x = 0$ vào hai vế được $a_0 = 1^5 = 1$.\nb) Sai. Số hạng chứa $x$ là $5 \\cdot  1^4 \\cdot  (-2x) = -10x$ nên $a_1 = -10$.\nc) Đúng. Thay $x = 1$ vào hai vế được tổng bằng $(1 - 2)^5 = -1$.\nd) Đúng. Các hệ số có dấu xen kẽ $+$, $-$ nên tổng các giá trị tuyệt đối bằng $a_0 - a_1 + a_2 - a_3 + a_4 - a_5$, tức là giá trị tại $x = -1$: $(1 + 2)^5 = 243$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Anh Tuấn có $100$ triệu đồng và xem xét hai hình thức gửi tiền trong $4$ năm. Hình thức thứ nhất: lãi suất $5\\%$/năm, tiền lãi mỗi năm được nhập vào vốn. Hình thức thứ hai: sau $4$ năm nhận về đúng $120$ triệu đồng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Theo hình thức thứ nhất, sau $4$ năm anh Tuấn nhận được $100(1 + 0{,}05)^4$ triệu đồng.",
+            "Dùng hai số hạng đầu tiên trong khai triển của $(1 + 0{,}05)^4$, ta ước tính số tiền nhận được theo hình thức thứ nhất khoảng $120$ triệu đồng.",
+            "Hai hình thức đem lại số tiền như nhau.",
+            "Dùng ba số hạng đầu tiên trong khai triển của $(1 + 0{,}05)^4$, ta ước tính số tiền nhận được theo hình thức thứ nhất khoảng $121{,}5$ triệu đồng."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [true,ok(100*(1+0.2),120),ok(100*1.05**4,120),ok(100*(1+0.2+6*0.0025),121.5)]})()",
+          "explanation": "a) Đúng. Mỗi năm số tiền được nhân với $1 + 0{,}05$ nên sau $4$ năm là $100(1 + 0{,}05)^4$ triệu đồng.\nb) Đúng. $100(1 + 4 \\cdot  0{,}05) = 120$ (triệu đồng).\nc) Sai. $120$ triệu đồng chỉ là ước tính khi đã bỏ các số hạng dương còn lại của khai triển, nên hình thức thứ nhất thực tế đem lại nhiều hơn $120$ triệu đồng.\nd) Đúng. $100(1 + 4 \\cdot  0{,}05 + 6 \\cdot  0{,}05^2) = 100(1 + 0{,}2 + 0{,}015) = 121{,}5$ (triệu đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm hệ số của $x^4$ trong khai triển của đa thức $(3x - 1)(x + 1)^5$.",
+          "answer": [
+            "25"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>3*k[3]-k[4])(kt(1,1,5))})()",
+          "explanation": "Trong khai triển $(x + 1)^5$, hệ số của $x^3$ là $10$, hệ số của $x^4$ là $5$. Khi nhân với $3x - 1$, số hạng chứa $x^4$ là $3x \\cdot  10x^3 - 1 \\cdot  5x^4 = 25x^4$. Vậy hệ số của $x^4$ là $25$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số, tính tổng các hệ số",
+          "kien_thuc": "Vận dụng khai triển nhị thức để suy luận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hệ số của $x^2$ trong khai triển của đa thức $(1 + ax)(1 + x)^4$ là $26$. Tìm số thực $a$.",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return [...Array(40).keys()].find(a=>(k=>k[2]+a*k[1])(kt(1,1,4))===26)})()",
+          "explanation": "$(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$. Khi nhân với $1 + ax$, số hạng chứa $x^2$ là $6x^2 + ax \\cdot  4x = (6 + 4a)x^2$. Từ $6 + 4a = 26$ suy ra $a = 5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm hệ số, số hạng trong khai triển",
+          "kien_thuc": "Xác định hệ số của luỹ thừa trong khai triển",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm hệ số của $x^3$ trong khai triển của $(1 + x + x^2)^4$.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[0,1,2],[0,1,2],[0,1,2],[0,1,2]],s=>s[0]+s[1]+s[2]+s[3]===3)})()",
+          "explanation": "Viết $(1 + x + x^2)^4 = \\left[1 + x(1 + x)\\right]^4 = 1 + 4x(1 + x) + 6x^2(1 + x)^2 + 4x^3(1 + x)^3 + x^4(1 + x)^4$. Số hạng chứa $x^3$ có trong $6x^2(1 + x)^2$ là $6x^2 \\cdot  2x = 12x^3$ và trong $4x^3(1 + x)^3$ là $4x^3$. Vậy hệ số của $x^3$ là $12 + 4 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính gần đúng và bài toán thực tế",
+          "kien_thuc": "Dùng một số số hạng đầu của khai triển để ước tính",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà máy năm nay sản xuất được $500$ tấn sản phẩm và đặt kế hoạch mỗi năm tăng $r\\%$ so với năm trước. Dùng hai số hạng đầu tiên trong khai triển của $\\left(1 + \\dfrac{r}{100}\\right)^5$, nhà máy ước tính sau $5$ năm sản lượng đạt khoảng $650$ tấn mỗi năm. Tìm $r$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd((650/500-1)*100/5,6)})()",
+          "explanation": "Sau $5$ năm sản lượng là $500\\left(1 + \\dfrac{r}{100}\\right)^5 ≈ 500\\left(1 + \\dfrac{5r}{100}\\right) = 500 + 25r$ (tấn). Từ $500 + 25r = 650$ suy ra $r = 6$."
+        }
+      ]
+    }
+  ]
+}

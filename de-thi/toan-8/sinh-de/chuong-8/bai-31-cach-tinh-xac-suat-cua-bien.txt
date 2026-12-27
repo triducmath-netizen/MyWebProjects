@@ -1,0 +1,317 @@
+@chapter Chương VIII. Mở đầu về tính xác suất của biến cố
+@topic Bài 31. Cách tính xác suất của biến cố bằng tỉ số
+@file bai-31-cach-tinh-xac-suat-cua-bien
+@slug bai31-cach-tinh-xac-suat-cua-bien-co-bang-ti-so
+@hinh bai-31
+@t1 Nhận biết kết quả đồng khả năng, công thức tính xác suất | Cách tính xác suất bằng tỉ số
+@t2 Gieo xúc xắc, quay đĩa tròn | Tính xác suất của biến cố
+@t3 Lấy bóng, rút thẻ | Tính xác suất của biến cố
+@t4 Chọn ngẫu nhiên người, đồ vật trong thực tế | Tính xác suất trong tình huống thực tế
+@t5 Chọn ngẫu nhiên một số tự nhiên | Tính xác suất theo điều kiện của số
+@t6 Tìm số lượng khi biết xác suất | Bài toán ngược về xác suất
+
+## tb DCBAABCD công thức tính xác suất bằng tỉ số, gieo xúc xắc, quay đĩa tròn, rút thẻ, lấy bóng và rút thăm trúng thưởng.
+#NB t1 TD
+Q Giả thiết các kết quả có thể của một hành động là đồng khả năng. Xác suất của biến cố $E$ bằng
+* tỉ số giữa số kết quả thuận lợi cho biến cố $E$ và tổng số kết quả có thể
+- tỉ số giữa tổng số kết quả có thể và số kết quả thuận lợi cho biến cố $E$
+- số kết quả thuận lợi cho biến cố $E$
+- hiệu giữa tổng số kết quả có thể và số kết quả thuận lợi cho biến cố $E$
+E Khi các kết quả có thể là đồng khả năng thì $P(E)$ bằng tỉ số giữa số kết quả thuận lợi cho biến cố $E$ và tổng số kết quả có thể.
+#NB t2 TD
+Q Gieo một con xúc xắc cân đối một lần. Xác suất của biến cố "Xuất hiện mặt $5$ chấm" là
+* $[1|6]$
+- $[5|6]$
+- $[1|5]$
+- $[1|2]$
+V [1/6,5/6,1/5,1/2].map(v=>ok(v,1/6))
+E Có $6$ kết quả có thể, đồng khả năng. Có $1$ kết quả thuận lợi là mặt $5$ chấm. Xác suất là $[1|6]$.
+#NB t3 GT
+Q Một hộp có $10$ quả bóng cùng kích thước như hình vẽ: $4$ quả màu xanh, $3$ quả màu đỏ, $3$ quả màu vàng. Lấy ngẫu nhiên một quả bóng. Xác suất lấy được quả bóng màu xanh là
+F {bong:[['xanh','1','2','3','4'],['do','5','6','7'],['vang','8','9','10']]}
+* $[2|5]$
+- $[1|3]$
+- $[2|3]$
+- $[3|10]$
+V [2/5,1/3,2/3,3/10].map(v=>ok(v,4/10))
+E Có $10$ kết quả đồng khả năng, trong đó có $4$ kết quả thuận lợi. Xác suất là $[4|10] = [2|5]$. Phương án @2 chỉ tính theo số màu; phương án @3 lấy tỉ số giữa số bóng xanh và số bóng không phải màu xanh.
+#NB t1 TD
+Q Số nào sau đây không thể là xác suất của một biến cố?
+* $[5|4]$
+- $0$
+- $1$
+- $0,3$
+V [5/4,0,1,0.3].map(v=>v<0||v>1)
+E Số kết quả thuận lợi không vượt quá tổng số kết quả có thể nên xác suất luôn từ $0$ đến $1$. Vì $[5|4] > 1$ nên $[5|4]$ không thể là xác suất.
+#TH t2 GT
+Q Đĩa tròn trong hình vẽ được chia thành $8$ hình quạt như nhau. Quay đĩa một lần. Xác suất để mũi tên chỉ vào hình quạt ghi số chia hết cho $3$ là
+F {dia:['1','2','3','4','5','6','7','8']}
+* $[1|4]$
+- $[3|8]$
+- $[1|8]$
+- $[1|3]$
+V [1/4,3/8,1/8,1/3].map(v=>ok(v,[1,2,3,4,5,6,7,8].filter(x=>x%3===0).length/8))
+E Có $8$ kết quả đồng khả năng. Các số chia hết cho $3$ là $3; 6$ nên có $2$ kết quả thuận lợi. Xác suất là $[2|8] = [1|4]$.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất của biến cố "Số được chọn lớn hơn $89$" là
+* $[1|9]$
+- $[1|10]$
+- $[11|90]$
+- $[1|90]$
+V [1/9,1/10,11/90,1/90].map(v=>ok(v,(99-89)/(99-10+1)))
+E Có $90$ số tự nhiên có hai chữ số, đồng khả năng. Các số lớn hơn $89$ là $90; 91; …; 99$: có $10$ số. Xác suất là $[10|90] = [1|9]$. Phương án @2 lấy nhầm tổng số kết quả là $100$.
+#TH t4 MH tt
+Q Lớp 8A có $40$ học sinh, trong đó có $18$ bạn nam. Thầy giáo gọi ngẫu nhiên một học sinh lên bảng. Xác suất để thầy gọi được một bạn nữ là
+* $[11|20]$
+- $[9|20]$
+- $[9|11]$
+- $[1|2]$
+V [11/20,9/20,9/11,1/2].map(v=>ok(v,(40-18)/40))
+E Số bạn nữ là $40 - 18 = 22$. Xác suất gọi được một bạn nữ là $[22|40] = [11|20]$. Phương án @2 là xác suất gọi được một bạn nam.
+#TH t3 TD
+Q Có $20$ tấm thẻ cùng loại ghi các số từ $1$ đến $20$. Rút ngẫu nhiên một tấm thẻ. Xác suất rút được thẻ ghi số nguyên tố là
+* $[2|5]$
+- $[9|20]$
+- $[7|20]$
+- $[1|2]$
+V [2/5,9/20,7/20,1/2].map(v=>ok(v,[2,3,5,7,11,13,17,19].length/20))
+E Các số nguyên tố từ $1$ đến $20$ là $2; 3; 5; 7; 11; 13; 17; 19$: có $8$ số. Xác suất là $[8|20] = [2|5]$. Phương án @2 tính cả số $1$.
+#TH t4 MH tt
+Q Một túi có $20$ chiếc kẹo cùng kích thước gồm $6$ chiếc vị dâu, $5$ chiếc vị bạc hà và $9$ chiếc vị cam. Bạn Mai lấy ngẫu nhiên một chiếc kẹo. Xét tính đúng sai của các khẳng định sau:
++ Xác suất lấy được kẹo vị dâu là $[3|10]$. || $[6|20] = [3|10]$.
+- Xác suất lấy được kẹo vị bạc hà là $[1|3]$. || $[5|20] = [1|4]$.
++ Xác suất lấy được chiếc kẹo không phải vị cam là $[11|20]$. || Có $6 + 5 = 11$ kết quả thuận lợi trong $20$ kết quả có thể.
+- Khả năng lấy được kẹo vị dâu cao hơn khả năng lấy được kẹo vị cam. || $[6|20] < [9|20]$ nên khả năng lấy được kẹo vị dâu thấp hơn.
+V [ok(6/20,3/10),ok(5/20,1/3),ok((6+5)/20,11/20),6>9]
+#TH t2 TD
+Q Gieo một con xúc xắc cân đối một lần. Xét tính đúng sai của các khẳng định sau:
+- Xác suất của biến cố "Số chấm xuất hiện là số chẵn" bằng $[1|3]$. || Các kết quả thuận lợi là $2; 4; 6$ nên xác suất là $[3|6] = [1|2]$.
++ Xác suất của biến cố "Số chấm xuất hiện nhỏ hơn $3$" bằng $[1|3]$. || Các kết quả thuận lợi là $1; 2$ nên xác suất là $[2|6] = [1|3]$.
++ Xác suất của biến cố "Số chấm xuất hiện là $7$" bằng $0$. || Không có kết quả thuận lợi nào.
++ Xác suất của biến cố "Số chấm xuất hiện là ước của $4$" bằng $[1|2]$. || Các kết quả thuận lợi là $1; 2; 4$ nên xác suất là $[3|6] = [1|2]$.
+V [ok(3/6,1/3),ok(2/6,1/3),0/6===0,ok([1,2,3,4,5,6].filter(x=>4%x===0).length/6,1/2)]
+#TH t3 TD
+Q Một hộp có $25$ tấm thẻ cùng loại ghi các số từ $1$ đến $25$. Rút ngẫu nhiên một tấm thẻ. Tính xác suất của biến cố "Rút được thẻ ghi số chia hết cho $5$" (viết kết quả dưới dạng số thập phân).
+A 0,2
+V Math.floor(25/5)/25
+E Các số chia hết cho $5$ là $5; 10; 15; 20; 25$: có $5$ kết quả thuận lợi. Xác suất là $[5|25] = 0,2$.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số tự nhiên từ $11$ đến $30$. Tính xác suất của biến cố "Số được chọn chia hết cho $4$" (viết kết quả dưới dạng số thập phân).
+A 0,25
+V [...Array(31).keys()].filter(x=>x>10&&x%4===0).length/20
+E Từ $11$ đến $30$ có $20$ số. Các số chia hết cho $4$ là $12; 16; 20; 24; 28$: có $5$ số. Xác suất là $[5|20] = 0,25$.
+#VD t6 GQ
+Q Một túi có $3$ viên bi xanh và một số viên bi đỏ, các viên bi cùng kích thước. Lấy ngẫu nhiên một viên bi, xác suất lấy được viên bi xanh là $0,25$. Hỏi trong túi có bao nhiêu viên bi đỏ?
+A 9
+V 3/0.25-3
+E Gọi $x$ là số viên bi đỏ ($x$ là số nguyên dương). Tổng số viên bi là $x + 3$. Ta có $[3|x + 3] = 0,25 = [1|4]$, suy ra $x + 3 = 12$, $x = 9$. Vậy có $9$ viên bi đỏ.
+#VD t4 MH,GQ tt
+Q Trong ngày hội đọc sách có $50$ phiếu bốc thăm cùng loại, trong đó có $1$ phiếu giải Nhất, $4$ phiếu giải Nhì, $10$ phiếu giải Ba, các phiếu còn lại không có giải. Bạn Tú là người bốc thăm đầu tiên. Tính xác suất để Tú bốc được phiếu có giải (viết kết quả dưới dạng số thập phân).
+A 0,3
+V (1+4+10)/50
+E Số phiếu có giải là $1 + 4 + 10 = 15$. Có $50$ kết quả đồng khả năng nên xác suất là $[15|50] = 0,3$.
+
+## kha CABDDBCA nhận biết kết quả đồng khả năng, tính xác suất từ bảng số liệu và đĩa quay, lập số từ các chữ số, tìm số lượng khi biết xác suất.
+#NB t3 TD
+Q Một hộp có $7$ quả bóng đỏ và $5$ quả bóng trắng cùng kích thước. Lấy ngẫu nhiên một quả bóng. Xác suất lấy được quả bóng trắng là
+* $[5|12]$
+- $[5|7]$
+- $[7|12]$
+- $[1|2]$
+V [5/12,5/7,7/12,1/2].map(v=>ok(v,5/(7+5)))
+E Có $7 + 5 = 12$ kết quả đồng khả năng, trong đó có $5$ kết quả thuận lợi. Xác suất là $[5|12]$. Phương án @2 lấy tỉ số giữa số bóng trắng và số bóng đỏ.
+#TH t1 TD
+Q Trong hành động nào sau đây, các kết quả có thể **không** đồng khả năng?
+* Quay một đĩa tròn được chia thành ba hình quạt có diện tích khác nhau, quan sát hình quạt mà mũi tên chỉ vào
+- Gieo một con xúc xắc cân đối, quan sát số chấm xuất hiện
+- Rút ngẫu nhiên một tấm thẻ từ hộp gồm các tấm thẻ cùng loại
+- Tung một đồng xu cân đối, quan sát mặt xuất hiện
+E Khi các hình quạt có diện tích khác nhau, mũi tên dễ chỉ vào hình quạt lớn hơn nên các kết quả không đồng khả năng. Ở ba hành động còn lại, các kết quả có khả năng xảy ra như nhau.
+#TH t5 TD
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $1$ đến $50$. Xác suất của biến cố "Số được chọn là số chính phương" là
+* $[7|50]$
+- $[4|25]$
+- $[3|25]$
+- $[1|7]$
+V [7/50,4/25,3/25,1/7].map(v=>ok(v,[...Array(51).keys()].filter(x=>x>0&&Number.isInteger(Math.sqrt(x))).length/50))
+E Các số chính phương từ $1$ đến $50$ là $1; 4; 9; 16; 25; 36; 49$: có $7$ số. Xác suất là $[7|50]$. Phương án @2 tính cả số $0$; phương án @3 quên số $1$.
+#TH t4 GT,MH tt
+Q Bảng trong hình vẽ cho biết số sách trên một giá sách của thư viện. Một bạn lấy ngẫu nhiên một cuốn sách. Xác suất để bạn đó lấy được sách khoa học là
+F {tab:[['Loại sách','Truyện','Khoa học'],['Tiếng Việt','24','16'],['Tiếng Anh','6','4']]}
+* $[2|5]$
+- $[8|25]$
+- $[2|3]$
+- $[4|5]$
+V [2/5,8/25,2/3,4/5].map(v=>ok(v,(16+4)/(24+16+6+4)))
+E Tổng số sách là $24 + 16 + 6 + 4 = 50$ cuốn, số sách khoa học là $16 + 4 = 20$ cuốn. Xác suất là $[20|50] = [2|5]$. Phương án @2 chỉ tính sách khoa học tiếng Việt; phương án @4 là xác suất lấy được sách tiếng Việt.
+#TH t2 GT
+Q Đĩa tròn trong hình vẽ được chia thành $12$ hình quạt như nhau. Quay đĩa một lần. Xác suất để mũi tên chỉ vào số nhỏ hơn $3$ hoặc lớn hơn $9$ là
+F {dia:['1','2','3','4','5','6','7','8','9','10','11','12']}
+* $[5|12]$
+- $[7|12]$
+- $[1|2]$
+- $[1|4]$
+V [5/12,7/12,1/2,1/4].map(v=>ok(v,[1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x<3||x>9).length/12))
+E Các số nhỏ hơn $3$ là $1; 2$; các số lớn hơn $9$ là $10; 11; 12$. Có $5$ kết quả thuận lợi trong $12$ kết quả đồng khả năng. Xác suất là $[5|12]$. Phương án @2 tính cả số $3$ và số $9$.
+#VD t6 GQ tt
+Q Một hộp có $24$ chiếc bút cùng loại gồm bút xanh và bút đỏ. Lấy ngẫu nhiên một chiếc bút, xác suất lấy được bút xanh là $[3|8]$. Cô giáo bỏ thêm $6$ chiếc bút đỏ vào hộp. Khi đó xác suất lấy được bút đỏ là
+* $[7|10]$
+- $[5|8]$
+- $[3|10]$
+- $[7|8]$
+V [7/10,5/8,3/10,7/8].map(v=>ok(v,(24*5/8+6)/30))
+E Số bút xanh là $24 · [3|8] = 9$, số bút đỏ là $24 - 9 = 15$. Sau khi thêm, có $15 + 6 = 21$ bút đỏ trong tổng số $30$ bút. Xác suất là $[21|30] = [7|10]$. Phương án @2 là xác suất lúc đầu; phương án @4 quên tăng tổng số bút.
+#VD t3 TD,GQ
+Q Một hộp có $30$ tấm thẻ ghi các số từ $1$ đến $30$. Rút ngẫu nhiên một tấm thẻ. Xác suất rút được thẻ ghi số chia hết cho $2$ hoặc chia hết cho $5$ là
+* $[3|5]$
+- $[7|10]$
+- $[1|2]$
+- $[1|10]$
+V [3/5,7/10,1/2,1/10].map(v=>ok(v,[...Array(31).keys()].filter(x=>x>0&&(x%2===0||x%5===0)).length/30))
+E Có $15$ số chia hết cho $2$, $6$ số chia hết cho $5$, trong đó $10; 20; 30$ chia hết cho cả hai. Số kết quả thuận lợi là $15 + 6 - 3 = 18$. Xác suất là $[18|30] = [3|5]$. Phương án @2 đếm hai lần các số $10; 20; 30$.
+#VD t5 TD,GQ
+Q Lập ngẫu nhiên một số tự nhiên có hai chữ số khác nhau từ các chữ số $1; 2; 3; 5$. Xác suất của biến cố "Số lập được chia hết cho $3$" là
+* $[1|3]$
+- $[1|4]$
+- $[1|6]$
+- $[1|2]$
+V (()=>{const S=[1,2,3,5].flatMap(a=>[1,2,3,5].filter(b=>b!==a).map(b=>10*a+b));const p=S.filter(n=>n%3===0).length/S.length;return [1/3,1/4,1/6,1/2].map(v=>ok(v,p))})()
+E Có $12$ số lập được: $12; 13; 15; 21; 23; 25; 31; 32; 35; 51; 52; 53$. Các số chia hết cho $3$ là $12; 15; 21; 51$: có $4$ số. Xác suất là $[4|12] = [1|3]$.
+#VD t4 GT,GQ tt
+Q Bảng trong hình vẽ cho biết số học sinh hai lớp cùng tham gia một buổi ngoại khoá. Chọn ngẫu nhiên một học sinh trong hai lớp đó làm nhóm trưởng. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Lớp','8A','8B'],['Nam','18','20'],['Nữ','22','20']]}
++ Xác suất chọn được học sinh lớp 8A là $[1|2]$. || Lớp 8A có $18 + 22 = 40$ bạn trong tổng số $80$ bạn: $[40|80] = [1|2]$.
+- Xác suất chọn được học sinh nam là $[21|40]$. || Có $18 + 20 = 38$ bạn nam: $[38|80] = [19|40]$.
++ Xác suất chọn được học sinh nữ của lớp 8A là $[11|40]$. || $[22|80] = [11|40]$.
+- Nếu chỉ chọn trong lớp 8B thì xác suất chọn được học sinh nam là $[1|4]$. || Lớp 8B có $20$ bạn nam trong $40$ bạn: $[20|40] = [1|2]$.
+V [ok(40/80,1/2),ok(38/80,21/40),ok(22/80,11/40),ok(20/40,1/4)]
+#TH t3 GT,TD
+Q Lấy ngẫu nhiên một quả bóng trong $10$ quả bóng cùng kích thước như hình vẽ (hàng trên màu xanh, hàng giữa màu đỏ, hàng dưới màu vàng). Xét tính đúng sai của các khẳng định sau:
+F {bong:[['xanh','1','2','3'],['do','4','5','6','7','8'],['vang','9','10']]}
++ Xác suất lấy được quả bóng đỏ là $[1|2]$. || Có $5$ quả bóng đỏ trong $10$ quả bóng.
++ Xác suất lấy được quả bóng ghi số chẵn là $[1|2]$. || Các số chẵn là $2; 4; 6; 8; 10$: $[5|10] = [1|2]$.
+- Xác suất lấy được quả bóng đỏ ghi số chẵn là $[1|4]$. || Các quả bóng đỏ ghi số chẵn là $4; 6; 8$ nên xác suất là $[3|10]$.
++ Xác suất lấy được quả bóng không phải màu vàng là $[4|5]$. || Có $3 + 5 = 8$ quả bóng xanh hoặc đỏ: $[8|10] = [4|5]$.
+V [ok(5/10,1/2),ok(5/10,1/2),ok([4,5,6,7,8].filter(x=>x%2===0).length/10,1/4),ok(8/10,4/5)]
+#TH t2 TD
+Q Một con xúc xắc $12$ mặt cân đối, các mặt ghi các số từ $1$ đến $12$. Gieo xúc xắc một lần. Tính xác suất của biến cố "Mặt xuất hiện ghi số lớn hơn $9$" (viết kết quả dưới dạng số thập phân).
+A 0,25
+V (12-9)/12
+E Có $12$ kết quả đồng khả năng. Các kết quả thuận lợi là $10; 11; 12$. Xác suất là $[3|12] = 0,25$.
+#VD t6 GQ
+Q Một túi có $10$ viên bi cùng kích thước gồm bi trắng và bi đen. Lấy ngẫu nhiên một viên bi, xác suất lấy được bi trắng là $0,4$. Cần thêm vào túi bao nhiêu viên bi trắng để xác suất lấy được bi trắng bằng $0,5$?
+A 2
+V 10*0.6-10*0.4
+E Số bi trắng là $10 · 0,4 = 4$, số bi đen là $6$. Gọi $x$ là số bi trắng cần thêm. Xác suất bằng $0,5$ khi số bi trắng bằng số bi đen: $4 + x = 6$, $x = 2$.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Tính xác suất của biến cố "Tích hai chữ số của số được chọn bằng $0$" (viết kết quả dưới dạng số thập phân).
+A 0,1
+V [...Array(100).keys()].filter(x=>x>=10&&x%10===0).length/90
+E Có $90$ số tự nhiên có hai chữ số. Tích hai chữ số bằng $0$ khi chữ số hàng đơn vị bằng $0$: $10; 20; …; 90$, có $9$ số. Xác suất là $[9|90] = 0,1$.
+#VD t4 MH,GQ tt
+Q Một lớp học bơi có $40$ học viên, số học viên nữ nhiều hơn số học viên nam $8$ người. Huấn luyện viên gọi ngẫu nhiên một học viên bơi mẫu. Tính xác suất để người được gọi là nữ (viết kết quả dưới dạng số thập phân).
+A 0,6
+V (40+8)/2/40
+E Gọi $x$ là số học viên nữ thì số học viên nam là $x - 8$. Ta có $x + x - 8 = 40$, $x = 24$. Xác suất là $[24|40] = 0,6$.
+
+## gioi BCDACDAB xác suất với nhiều điều kiện chia hết, tìm số lượng khi biết hai xác suất, thay đổi số bi trong hộp, vòng quay may mắn và bài toán hai môn thể thao.
+#TH t3 TD
+Q Một hộp có $40$ tấm thẻ cùng loại ghi các số từ $1$ đến $40$. Rút ngẫu nhiên một tấm thẻ. Xác suất rút được thẻ ghi số có tổng các chữ số bằng $5$ là
+* $[1|10]$
+- $[3|40]$
+- $[1|8]$
+- $[1|5]$
+V (()=>{const p=[...Array(41).keys()].filter(x=>Math.floor(x/10)+x%10===5).length/40;return [1/10,3/40,1/8,1/5].map(v=>ok(v,p))})()
+E Các số có tổng các chữ số bằng $5$ là $5; 14; 23; 32$: có $4$ số. Xác suất là $[4|40] = [1|10]$. Phương án @2 quên số $5$ có một chữ số.
+#VD t6 GQ
+Q Một hộp có các viên bi cùng kích thước gồm bi xanh, bi đỏ và $8$ viên bi vàng. Lấy ngẫu nhiên một viên bi, xác suất lấy được bi xanh là $[1|3]$, xác suất lấy được bi đỏ là $[2|5]$. Tổng số viên bi trong hộp là
+* $30$
+- $15$
+- $24$
+- $45$
+V Math.round(8/(1-1/3-2/5))
+E Gọi $n$ là tổng số viên bi. Số bi xanh là $[n|3]$, số bi đỏ là $[2n|5]$. Ta có $[n|3] + [2n|5] + 8 = n$. Nhân hai vế với $15$: $5n + 6n + 120 = 15n$, $4n = 120$, $n = 30$.
+#VD t5 TD,GQ
+Q Lập ngẫu nhiên một số tự nhiên có ba chữ số khác nhau từ các chữ số $0; 1; 2$. Xác suất của biến cố "Số lập được là số chẵn" là
+* $[3|4]$
+- $[2|3]$
+- $[1|2]$
+- $[1|4]$
+V (()=>{const S=[102,120,201,210];const p=S.filter(n=>n%2===0).length/S.length;return [3/4,2/3,1/2,1/4].map(v=>ok(v,p))})()
+E Chữ số hàng trăm khác $0$ nên lập được các số $102; 120; 201; 210$: có $4$ kết quả đồng khả năng. Các số chẵn là $102; 120; 210$. Xác suất là $[3|4]$. Phương án @2 tính cả $012$ và $021$.
+#VD t4 MH,GQ tt
+Q Trong $50$ học sinh được hỏi, có $30$ bạn biết bơi, $24$ bạn biết chơi cầu lông và $8$ bạn không biết cả hai môn. Chọn ngẫu nhiên một bạn. Xác suất để bạn đó biết đúng một trong hai môn là
+* $[3|5]$
+- $[21|25]$
+- $[6|25]$
+- $[9|25]$
+V [3/5,21/25,6/25,9/25].map(v=>ok(v,(30+24-2*(30+24-42))/50))
+E Số bạn biết ít nhất một môn là $50 - 8 = 42$. Số bạn biết cả hai môn là $30 + 24 - 42 = 12$. Số bạn biết đúng một môn là $42 - 12 = 30$. Xác suất là $[30|50] = [3|5]$. Phương án @2 là xác suất biết ít nhất một môn; phương án @3 là xác suất biết cả hai môn.
+#VD t2 GT,TD
+Q Đĩa tròn trong hình vẽ được chia thành $16$ hình quạt như nhau ghi các số từ $1$ đến $16$. Quay đĩa một lần. Xác suất để mũi tên chỉ vào số có chứa chữ số $1$ là
+F {dia:['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16']}
+* $[1|2]$
+- $[7|16]$
+- $[9|16]$
+- $[1|8]$
+V (()=>{const p=[...Array(17).keys()].filter(x=>x>0&&String(x).includes('1')).length/16;return [1/2,7/16,9/16,1/8].map(v=>ok(v,p))})()
+E Các số có chứa chữ số $1$ là $1; 10; 11; 12; 13; 14; 15; 16$: có $8$ số. Xác suất là $[8|16] = [1|2]$. Phương án @2 quên số $1$; phương án @3 đếm số $11$ hai lần.
+#VD t6 TD,GQ
+Q Một hộp có một số quả bóng cùng kích thước, trong đó có $6$ quả bóng đỏ. Lấy ngẫu nhiên một quả bóng, xác suất lấy được bóng đỏ là $[1|4]$. Nếu bỏ bớt ra khỏi hộp $4$ quả bóng không phải màu đỏ thì xác suất lấy được bóng đỏ là
+* $[3|10]$
+- $[1|10]$
+- $[1|5]$
+- $[3|14]$
+V [3/10,1/10,1/5,3/14].map(v=>ok(v,6/(6*4-4)))
+E Tổng số bóng lúc đầu là $6 : [1|4] = 24$ quả. Sau khi bỏ bớt còn $20$ quả, trong đó vẫn có $6$ quả đỏ. Xác suất là $[6|20] = [3|10]$. Phương án @2 trừ nhầm $4$ quả đỏ; phương án @4 lấy tổng số là $28$.
+#TH t1 TD
+Q Có bốn hộp bóng, các quả bóng cùng kích thước. Lấy ngẫu nhiên một quả bóng từ một hộp. Ở hộp nào thì khả năng lấy được bóng đỏ là cao nhất?
+* Hộp có $5$ quả đỏ và $3$ quả trắng
+- Hộp có $6$ quả đỏ và $4$ quả trắng
+- Hộp có $7$ quả đỏ và $5$ quả trắng
+- Hộp có $11$ quả đỏ và $9$ quả trắng
+V (()=>{const r=[5/8,6/10,7/12,11/20],m=Math.max(...r);return r.map(v=>v===m)})()
+E Xác suất lấy được bóng đỏ ở bốn hộp lần lượt là $[5|8] = 0,625$; $[6|10] = 0,6$; $[7|12] ≈ 0,583$; $[11|20] = 0,55$. Lớn nhất là $[5|8]$. Phương án @4 có nhiều bóng đỏ nhất nhưng xác suất không cao nhất.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất của biến cố "Chữ số hàng chục lớn hơn chữ số hàng đơn vị" là
+* $[1|2]$
+- $[2|5]$
+- $[9|20]$
+- $[3|5]$
+V (()=>{const p=[...Array(100).keys()].filter(x=>x>=10&&Math.floor(x/10)>x%10).length/90;return [1/2,2/5,9/20,3/5].map(v=>ok(v,p))})()
+E Với chữ số hàng chục là $1; 2; 3; …; 9$ thì lần lượt có $1; 2; 3; …; 9$ cách chọn chữ số hàng đơn vị nhỏ hơn. Số kết quả thuận lợi là $1 + 2 + … + 9 = 45$. Xác suất là $[45|90] = [1|2]$. Phương án @3 lấy nhầm tổng số kết quả là $100$.
+#VD t4 GT,GQ tt
+Q Một cửa hàng tổ chức trò chơi "Vòng quay may mắn" với đĩa tròn chia thành $10$ hình quạt như nhau, trên mỗi hình quạt ghi giá trị phiếu mua hàng (nghìn đồng) như hình vẽ. Khách hàng được quay một lần. Xét tính đúng sai của các khẳng định sau:
+F {dia:['10','20','10','50','10','20','10','100','10','20']}
++ Xác suất nhận được phiếu $10$ nghìn đồng là $[1|2]$. || Có $5$ hình quạt ghi $10$: $[5|10] = [1|2]$.
+- Xác suất nhận được phiếu có giá trị từ $50$ nghìn đồng trở lên là $[1|10]$. || Có hai hình quạt ghi $50$ và $100$: $[2|10] = [1|5]$.
++ Xác suất nhận được phiếu $20$ nghìn đồng là $[3|10]$. || Có $3$ hình quạt ghi $20$.
+- Nếu thay hai hình quạt ghi $10$ bằng hai hình quạt ghi $50$ thì xác suất nhận được phiếu $50$ nghìn đồng là $[1|5]$. || Khi đó có $1 + 2 = 3$ hình quạt ghi $50$, xác suất là $[3|10]$.
+V (()=>{const D=[10,20,10,50,10,20,10,100,10,20],p=f=>D.filter(f).length/10;return [ok(p(x=>x===10),1/2),ok(p(x=>x>=50),1/10),ok(p(x=>x===20),3/10),ok(p(x=>x===50)+2/10,1/5)]})()
+#VD t6 TD,GQ
+Q Một hộp có $12$ viên bi đỏ và $8$ viên bi xanh cùng kích thước. Lấy ngẫu nhiên một viên bi. Xét tính đúng sai của các khẳng định sau:
++ Xác suất lấy được bi đỏ là $[3|5]$. || $[12|20] = [3|5]$.
++ Nếu thêm vào hộp $4$ viên bi xanh thì xác suất lấy được bi đỏ bằng xác suất lấy được bi xanh. || Khi đó có $12$ bi đỏ và $12$ bi xanh.
++ Nếu bỏ bớt $4$ viên bi đỏ thì xác suất lấy được bi xanh là $[1|2]$. || Khi đó có $8$ bi đỏ và $8$ bi xanh.
+- Nếu thêm vào hộp $5$ viên bi đỏ và $5$ viên bi xanh thì xác suất lấy được bi đỏ không thay đổi. || Xác suất mới là $[17|30] ≠ [3|5]$.
+V [ok(12/20,3/5),12===8+4,ok(8/(8+8),1/2),ok(17/30,3/5)]
+#VD t3 TD,GQ
+Q Có $50$ tấm thẻ cùng loại ghi các số từ $1$ đến $50$. Rút ngẫu nhiên một tấm thẻ. Tính xác suất của biến cố "Rút được thẻ ghi số chia hết cho $3$ nhưng không chia hết cho $2$" (viết kết quả dưới dạng số thập phân).
+A 0,16
+V [...Array(51).keys()].filter(x=>x%3===0&&x%2===1).length/50
+E Các số lẻ chia hết cho $3$ từ $1$ đến $50$ là $3; 9; 15; 21; 27; 33; 39; 45$: có $8$ số. Xác suất là $[8|50] = 0,16$.
+#VDC t6 TD,GQ
+Q Một hộp có các quả bóng đỏ và bóng trắng cùng kích thước. Lấy ngẫu nhiên một quả bóng, xác suất lấy được bóng đỏ là $[2|5]$. Nếu lấy bớt ra khỏi hộp $4$ quả bóng đỏ thì xác suất lấy được bóng đỏ là $[1|4]$. Lúc đầu trong hộp có tất cả bao nhiêu quả bóng?
+A 20
+V Math.round((4-4/4)/(2/5-1/4))
+E Gọi $n$ là số quả bóng lúc đầu, số bóng đỏ là $[2|5]n$. Sau khi bớt $4$ quả đỏ còn $n - 4$ quả, trong đó có $[2|5]n - 4$ quả đỏ. Ta có $[2|5]n - 4 = [1|4](n - 4)$. Nhân hai vế với $20$: $8n - 80 = 5n - 20$, $3n = 60$, $n = 20$. Kiểm tra: $8$ đỏ trong $20$ quả; sau khi bớt còn $4$ đỏ trong $16$ quả.
+#VD t5 TD,GQ
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $1$ đến $60$. Tính xác suất của biến cố "Số được chọn là ước của $60$" (viết kết quả dưới dạng số thập phân).
+A 0,2
+V [...Array(61).keys()].filter(x=>x>0&&60%x===0).length/60
+E Các ước của $60$ là $1; 2; 3; 4; 5; 6; 10; 12; 15; 20; 30; 60$: có $12$ số. Xác suất là $[12|60] = 0,2$.
+#VD t4 MH,GQ tt
+Q Một hội chợ phát hành $200$ phiếu bốc thăm, trong đó có $2$ phiếu giải Nhất, số phiếu giải Nhì gấp $4$ lần số phiếu giải Nhất, số phiếu giải Ba gấp $5$ lần số phiếu giải Nhì. Bác Lan rút ngẫu nhiên một phiếu đầu tiên. Tính xác suất để phiếu của bác trúng giải (viết kết quả dưới dạng số thập phân).
+A 0,25
+V (2+2*4+2*4*5)/200
+E Số phiếu giải Nhì là $2 · 4 = 8$, số phiếu giải Ba là $8 · 5 = 40$. Tổng số phiếu trúng giải là $2 + 8 + 40 = 50$. Xác suất là $[50|200] = 0,25$.

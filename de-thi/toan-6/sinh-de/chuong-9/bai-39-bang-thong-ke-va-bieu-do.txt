@@ -1,0 +1,341 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 39. Bảng thống kê và biểu đồ tranh
+@file bai-39-bang-thong-ke-va-bieu-do
+@slug bai39-bang-thong-ke-va-bieu-do-tranh
+@hinh bai-39
+@t1 Đọc bảng thống kê | Bảng thống kê
+@t2 Lập bảng thống kê từ dãy dữ liệu | Đếm và tổng hợp dữ liệu vào bảng thống kê
+@t3 Đọc biểu đồ tranh | Biểu đồ tranh, ý nghĩa của mỗi biểu tượng
+@t4 Chọn biểu tượng, tính số biểu tượng khi vẽ biểu đồ tranh | Vẽ biểu đồ tranh
+@t5 So sánh, phân tích dữ liệu | Phân tích dữ liệu từ bảng thống kê
+@t6 Bài toán thực tế với bảng thống kê, biểu đồ tranh | Vận dụng dữ liệu vào thực tế
+
+## tb CADBACBD đọc bảng thống kê, đọc biểu đồ tranh, lập bảng thống kê và tính số biểu tượng cần vẽ.
+#NB t1 GT
+Q Bảng dưới đây ghi số áo mỗi màu mà một cửa hàng bán được trong tuần. Màu áo bán được nhiều nhất là
+F {tab:[['Màu áo','Trắng','Xanh','Đỏ','Đen'],['Số áo bán được','18','25','12','20']]}
+* Xanh
+- Trắng
+- Đỏ
+- Đen
+V [1,0,2,3].map(i=>D[1][i]===Math.max(...D[1]))
+E Trong các số $18; 25; 12; 20$, số lớn nhất là $25$, ứng với màu xanh.
+#NB t3 GT
+Q Biểu đồ tranh dưới đây cho biết số lượt ô tô vào gửi tại một bãi đỗ xe. Số lượt ô tô vào gửi trong ngày Thứ Ba là
+F {pic:{r:[['Thứ Hai',5],['Thứ Ba',7],['Thứ Tư',3],['Thứ Năm',4]],ic:'xe',note:'3 lượt ô tô'}}
+* $21$
+- $7$
+- $10$
+- $15$
+V D[1]*3
+E Ngày Thứ Ba có $7$ biểu tượng, mỗi biểu tượng ứng với $3$ lượt ô tô nên có $7 \cdot 3 = 21$ lượt. Phương án @2 quên nhân với $3$.
+#NB t3 GT
+Q Biểu đồ tranh dưới đây cho biết món ăn sáng yêu thích của các bạn trong lớp. Món được ít bạn yêu thích nhất là
+F {pic:{r:[['Phở',4],['Bánh mì',5],['Bún',1],['Xôi',3]],ic:'mat',note:'3 bạn'}}
+* bún
+- phở
+- bánh mì
+- xôi
+V [2,0,1,3].map(i=>D[i]===Math.min(...D))
+E Hàng "Bún" có ít biểu tượng nhất ($1$ biểu tượng) nên bún được ít bạn yêu thích nhất.
+#NB t1 GT
+Q Bảng dưới đây ghi cân nặng của $15$ học sinh. Có bao nhiêu học sinh nặng $40$ kg?
+F {tab:[['Cân nặng (kg)','39','40','41','42','45'],['Số học sinh','2','5','4','3','1']]}
+* $5$
+- $2$
+- $4$
+- $40$
+V D[1][D[0].indexOf(40)]
+E Ở cột ghi cân nặng $40$ kg, số học sinh tương ứng là $5$.
+#TH t2 TD
+Q Số anh chị em ruột của $10$ học sinh được ghi lại như sau: $3; \; 1; \; 2; \; 0; \; 1; \; 2; \; 1; \; 0; \; 1; \; 2$. Khi lập bảng thống kê, số học sinh có $1$ anh chị em ruột là
+* $4$
+- $3$
+- $2$
+- $1$
+V [3,1,2,0,1,2,1,0,1,2].filter(x=>x===1).length
+E Trong dãy, số $1$ xuất hiện $4$ lần nên có $4$ học sinh có $1$ anh chị em ruột. Phương án @2 là số học sinh có $2$ anh chị em ruột.
+#TH t4 TD
+Q Để vẽ biểu đồ tranh, bạn Mai dùng mỗi biểu tượng ứng với $4$ quyển sách. Lớp 6A quyên góp được $28$ quyển sách. Mai cần vẽ bao nhiêu biểu tượng cho lớp 6A?
+* $7$
+- $28$
+- $24$
+- $8$
+V 28/4
+E Số biểu tượng cần vẽ là $28 : 4 = 7$.
+#TH t3 GT
+Q Biểu đồ tranh dưới đây cho biết số bông hoa bốn bạn làm được. Số bông hoa bạn Minh làm được là
+F {pic:{r:[['Quỳnh',2],['Minh',3.5],['Giang',5],['Tiến',3]],ic:'hoa',note:'4 bông hoa'}}
+* $14$
+- $16$
+- $12$
+- $13$
+V D[1]*4
+E Hàng của Minh có $3$ biểu tượng và một nửa biểu tượng. Một nửa biểu tượng ứng với $2$ bông hoa nên Minh làm được $3 \cdot 4 + 2 = 14$ (bông). Phương án @2 coi nửa biểu tượng là cả biểu tượng.
+#TH t5 GT,GQ tt
+Q Bảng dưới đây ghi số cây bốn tổ của lớp 6B trồng được. Cả lớp trồng được
+F {tab:[['Tổ','Tổ 1','Tổ 2','Tổ 3','Tổ 4'],['Số cây','12','15','9','14']]}
+* $50$ cây
+- $41$ cây
+- $48$ cây
+- $60$ cây
+V S(D[1])
+E Cả lớp trồng được $12 + 15 + 9 + 14 = 50$ (cây).
+#TH t3 GT,GQ tt
+Q Biểu đồ tranh dưới đây cho biết số quyển sách bốn lớp quyên góp cho thư viện. Xét tính đúng sai của các khẳng định sau:
+F {pic:{r:[['6A',4],['6B',3],['6C',5],['6D',2.5]],ic:'sach',note:'10 quyển sách'}}
++ Lớp 6A quyên góp được $40$ quyển sách. || $4 \cdot 10 = 40$ (quyển).
++ Lớp 6C quyên góp được nhiều sách nhất. || Hàng của lớp 6C có nhiều biểu tượng nhất ($5$ biểu tượng).
+- Lớp 6D quyên góp được $20$ quyển sách. || Lớp 6D có $2$ biểu tượng và một nửa biểu tượng: $2 \cdot 10 + 5 = 25$ (quyển).
++ Bốn lớp quyên góp được tất cả $145$ quyển sách. || $40 + 30 + 50 + 25 = 145$ (quyển).
+V [D[0]*10===40,Math.max(...D)===D[2],D[3]*10===20,S(D)*10===145]
+#TH t2 TD,GQ tt
+Q Trong một kì thi, các học sinh của đội tuyển đạt số điểm lần lượt là $20; \; 33; \; 25; \; 29; \; 17; \; 35; \; 31; \; 24$. Từ $15$ đến dưới $24$ điểm được huy chương đồng; từ $24$ đến dưới $31$ điểm được huy chương bạc; từ $31$ điểm trở lên được huy chương vàng. Xét tính đúng sai của các khẳng định sau:
++ Đội tuyển có $3$ huy chương vàng. || Các điểm từ $31$ trở lên là $33; 35; 31$.
+- Học sinh đạt $24$ điểm được huy chương đồng. || $24$ điểm thuộc mức từ $24$ đến dưới $31$ nên được huy chương bạc.
++ Số huy chương bạc bằng số huy chương vàng. || Các điểm được huy chương bạc là $25; 29; 24$, có $3$ huy chương bạc.
+- Đội tuyển có $3$ huy chương đồng. || Chỉ có hai điểm $20$ và $17$ thuộc mức huy chương đồng, nên có $2$ huy chương đồng.
+V (()=>{const L=[20,33,25,29,17,35,31,24],v=L.filter(x=>x>=31).length,b=L.filter(x=>x>=24&&x<31).length;return [v===3,24<24,b===v,8-v-b===3]})()
+#TH t4 TD
+Q Số bàn thắng của ba đội bóng lần lượt là $12; \; 18; \; 30$. Khi vẽ biểu đồ tranh, mỗi biểu tượng ứng với cùng một số bàn thắng và chỉ dùng các biểu tượng nguyên vẹn. Mỗi biểu tượng có thể ứng với nhiều nhất bao nhiêu bàn thắng?
+A 6
+V [...Array(30).keys()].filter(k=>k>0&&12%k===0&&18%k===0&&30%k===0).pop()
+E Số bàn thắng ứng với mỗi biểu tượng phải là ước chung của $12; 18; 30$. Số lớn nhất là ước chung lớn nhất của ba số này, bằng $6$.
+#TH t5 GT
+Q Bảng dưới đây ghi phương tiện đến trường của học sinh lớp 6C. Số học sinh dùng phương tiện phổ biến nhất hơn số học sinh dùng phương tiện ít phổ biến nhất bao nhiêu bạn?
+F {tab:[['Phương tiện','Đi bộ','Xe đạp','Xe buýt','Xe máy'],['Số học sinh','8','17','5','10']]}
+A 12
+V Math.max(...D[1])-Math.min(...D[1])
+E Xe đạp có nhiều học sinh dùng nhất ($17$ bạn), xe buýt có ít nhất ($5$ bạn). Hiệu là $17 - 5 = 12$ (bạn).
+#VD t3 GT,GQ
+Q Biểu đồ tranh dưới đây cho biết số cây ba tổ trồng được, nhưng số cây ứng với mỗi biểu tượng bị mờ. Biết Tổ 1 trồng được $12$ cây. Tổ 2 trồng được bao nhiêu cây?
+F {pic:{r:[['Tổ 1',3],['Tổ 2',5],['Tổ 3',4]],ic:'cay',note:'? cây'}}
+A 20
+V 12/D[0]*D[1]
+E Tổ 1 có $3$ biểu tượng ứng với $12$ cây nên mỗi biểu tượng ứng với $12 : 3 = 4$ (cây). Tổ 2 có $5$ biểu tượng, trồng được $5 \cdot 4 = 20$ (cây).
+#VD t6 GT,GQ tt
+Q Biểu đồ tranh dưới đây cho biết số hộp sữa căng tin bán được trong ba ngày. Cả ba ngày căng tin bán được bao nhiêu hộp sữa?
+F {pic:{r:[['Thứ Hai',4],['Thứ Ba',3.5],['Thứ Tư',5]],ic:'hop',note:'6 hộp sữa'}}
+A 75
+V S(D)*6
+E Thứ Hai bán $4 \cdot 6 = 24$ hộp; Thứ Ba bán $3 \cdot 6 + 3 = 21$ hộp; Thứ Tư bán $5 \cdot 6 = 30$ hộp. Tổng cộng $24 + 21 + 30 = 75$ (hộp).
+
+## kha BDACDBAC lập bảng thống kê, tìm số liệu còn thiếu, chọn biểu tượng cho biểu đồ tranh và phân tích dữ liệu.
+#TH t2 TD
+Q Lớp 6A lấy ý kiến $15$ bạn về câu lạc bộ ngoại ngữ muốn tham gia (A: Tiếng Anh, B: Tiếng Pháp, C: Tiếng Nga) và được kết quả: A; B; B; A; C; A; B; A; C; C; A; B; A; B; A. Số bạn chọn Tiếng Anh, Tiếng Pháp, Tiếng Nga lần lượt là
+* $7; \; 5; \; 3$
+- $6; \; 6; \; 3$
+- $7; \; 4; \; 4$
+- $8; \; 4; \; 3$
+V (()=>{const s='ABBACABACCABABA',n=[...'ABC'].map(c=>[...s].filter(x=>x===c).length).join();return ['7,5,3','6,6,3','7,4,4','8,4,3'].map(x=>x===n)})()
+E Đếm trong dãy: A xuất hiện $7$ lần, B xuất hiện $5$ lần, C xuất hiện $3$ lần. Kiểm tra: $7 + 5 + 3 = 15$.
+#TH t4 TD
+Q Trong biểu đồ tranh, mỗi biểu tượng ứng với $10$ học sinh. Để biểu diễn $45$ học sinh cần vẽ
+* $4$ biểu tượng và một nửa biểu tượng
+- $5$ biểu tượng
+- $4$ biểu tượng
+- $45$ biểu tượng
+V [4.5,5,4,45].map(x=>x*10===45)
+E $45 : 10 = 4,5$ nên cần vẽ $4$ biểu tượng ($40$ học sinh) và một nửa biểu tượng ($5$ học sinh).
+#TH t3 GT
+Q Biểu đồ tranh dưới đây cho biết số điểm tốt của bốn tổ. Cả bốn tổ có tất cả bao nhiêu điểm tốt?
+F {pic:{r:[['Tổ 1',3],['Tổ 2',4],['Tổ 3',2],['Tổ 4',5]],ic:'sao',note:'5 điểm tốt'}}
+* $70$
+- $14$
+- $60$
+- $75$
+V S(D)*5
+E Có tất cả $3 + 4 + 2 + 5 = 14$ biểu tượng, mỗi biểu tượng ứng với $5$ điểm tốt nên có $14 \cdot 5 = 70$ điểm tốt. Phương án @2 là số biểu tượng.
+#VD t1 GT,GQ
+Q Bảng dưới đây ghi số vé bán được của một rạp chiếu phim trong bốn ngày, một số liệu bị mờ (ghi dấu "?"). Biết cả bốn ngày bán được $120$ vé. Số vé bán được trong ngày Thứ Sáu là
+F {tab:[['Ngày','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'],['Số vé','25','?','38','22']]}
+* $35$
+- $85$
+- $45$
+- $30$
+V 120-D[1][0]-D[1][2]-D[1][3]
+E Số vé bán được trong ngày Thứ Sáu là $120 - (25 + 38 + 22) = 120 - 85 = 35$. Phương án @2 là tổng số vé của ba ngày còn lại.
+#VD t4 TD,GQ
+Q Số cây ba lớp trồng được lần lượt là $24; \; 36; \; 60$. Bạn Nam vẽ biểu đồ tranh chỉ dùng biểu tượng nguyên vẹn và cho mỗi biểu tượng ứng với số cây nhiều nhất có thể. Tổng số biểu tượng Nam phải vẽ là
+* $10$
+- $12$
+- $20$
+- $5$
+V (24+36+60)/12
+E Ước chung lớn nhất của $24; 36; 60$ là $12$ nên mỗi biểu tượng ứng với $12$ cây. Số biểu tượng của ba lớp là $2; 3; 5$, tổng là $10$. Phương án @2 là số cây ứng với mỗi biểu tượng.
+#VD t6 GT,GQ tt
+Q Biểu đồ tranh dưới đây cho biết số áo một cửa hàng bán được trong ba ngày. Mỗi chiếc áo có giá $80$ nghìn đồng. Số tiền bán áo trong ngày Thứ Ba nhiều hơn ngày Thứ Tư là
+F {pic:{r:[['Thứ Hai',4],['Thứ Ba',6],['Thứ Tư',3.5]],ic:'ao',note:'4 chiếc áo'}}
+* $800$ nghìn đồng
+- $200$ nghìn đồng
+- $1 120$ nghìn đồng
+- $960$ nghìn đồng
+V (D[1]-D[2])*4*80
+E Thứ Ba bán $6 \cdot 4 = 24$ chiếc; Thứ Tư bán $3 \cdot 4 + 2 = 14$ chiếc. Thứ Ba bán nhiều hơn $24 - 14 = 10$ chiếc, tức là nhiều hơn $10 \cdot 80 = 800$ (nghìn đồng). Phương án @2 quên nhân với $4$; phương án @3 là số tiền bán áo của riêng ngày Thứ Tư.
+#TH t5 GT
+Q Bảng dưới đây ghi số lượt khách đến thư viện trong bốn tuần. Nhận xét nào sau đây đúng?
+F {tab:[['Tuần','1','2','3','4'],['Số lượt khách','120','150','180','210']]}
+* Mỗi tuần, số lượt khách tăng $30$ lượt so với tuần trước
+- Số lượt khách của các tuần bằng nhau
+- Số lượt khách tuần 4 gấp đôi tuần 1
+- Số lượt khách giảm dần qua các tuần
+V (()=>{const v=D[1],e=v.slice(1).map((x,i)=>x-v[i]);return [e.every(x=>x===30),e.every(x=>x===0),v[3]===2*v[0],e.every(x=>x<0)]})()
+E $150 - 120 = 180 - 150 = 210 - 180 = 30$ nên mỗi tuần số lượt khách tăng $30$ lượt. Số lượt khách tuần 4 là $210$, chưa gấp đôi $120$.
+#VD t2 TD
+Q Cân nặng (đơn vị kilôgam) của $15$ học sinh được ghi lại như sau: $41; \; 39; \; 40; \; 45; \; 41; \; 43; \; 40; \; 42; \; 40; \; 41; \; 43; \; 40; \; 42; \; 45; \; 44$. Có bao nhiêu học sinh nặng hơn $41$ kg?
+* $7$
+- $10$
+- $8$
+- $5$
+V [41,39,40,45,41,43,40,42,40,41,43,40,42,45,44].filter(x=>x>41).length
+E Lập bảng: $42$ kg có $2$ bạn; $43$ kg có $2$ bạn; $44$ kg có $1$ bạn; $45$ kg có $2$ bạn. Có $2 + 2 + 1 + 2 = 7$ bạn. Phương án @2 tính cả $3$ bạn nặng đúng $41$ kg.
+#VD t3 GT,GQ tt
+Q Một phường lấy ý kiến đánh giá của người dân về thái độ phục vụ. Biểu đồ tranh dưới đây cho biết kết quả. Xét tính đúng sai của các khẳng định sau:
+F {pic:{r:[['Hài lòng',5.5],['Bình thường',3],['Không hài lòng',1.5]],ic:'mat',note:'10 lượt đánh giá'}}
++ Có tất cả $100$ lượt đánh giá. || $55 + 30 + 15 = 100$ (lượt).
+- Có $50$ lượt đánh giá hài lòng. || $5$ biểu tượng và một nửa biểu tượng ứng với $5 \cdot 10 + 5 = 55$ (lượt).
++ Số lượt đánh giá hài lòng chiếm $55$% tổng số lượt đánh giá. || $[55|100] \cdot 100\% = 55\%$.
++ Số lượt không hài lòng bằng một nửa số lượt bình thường. || $15 = 30 : 2$.
+V [S(D)*10===100,D[0]*10===50,ok(D[0]/S(D),0.55),D[2]*2===D[1]]
+#VD t5 GT,TD tt
+Q Bảng dưới đây ghi số học sinh tham gia bốn câu lạc bộ, mỗi bạn chỉ tham gia một câu lạc bộ. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Câu lạc bộ','Cờ vua','Bơi','Vẽ','Nhảy'],['Số học sinh','18','24','15','23']]}
++ Có tất cả $80$ học sinh tham gia bốn câu lạc bộ. || $18 + 24 + 15 + 23 = 80$ (học sinh).
++ Câu lạc bộ Vẽ có ít học sinh nhất. || $15$ là số nhỏ nhất trong bốn số.
+- Nếu vẽ biểu đồ tranh với mỗi biểu tượng ứng với $6$ học sinh thì chỉ cần dùng các biểu tượng nguyên vẹn. || $15$ và $23$ không chia hết cho $6$.
++ Số học sinh tham gia câu lạc bộ Bơi chiếm $30$% số học sinh của bốn câu lạc bộ. || $[24|80] \cdot 100\% = 30\%$.
+V [S(D[1])===80,Math.min(...D[1])===D[1][2],D[1].every(x=>x%6===0),ok(D[1][1]/S(D[1]),0.3)]
+#TH t3 GT,GQ
+Q Ba lớp quyên góp được tất cả $52$ quyển truyện. Biểu đồ tranh dưới đây chưa vẽ các biểu tượng của lớp 6B. Cần vẽ bao nhiêu biểu tượng cho lớp 6B?
+F {pic:{r:[['6A',3],['6B',5],['6C',5]],ic:'sach',note:'4 quyển truyện',q:[1]}}
+A 5
+V (52-(D[0]+D[2])*4)/4
+E Lớp 6A có $3 \cdot 4 = 12$ quyển, lớp 6C có $5 \cdot 4 = 20$ quyển. Lớp 6B có $52 - 12 - 20 = 20$ quyển, ứng với $20 : 4 = 5$ biểu tượng.
+#VD t1 GT,GQ
+Q Bảng dưới đây ghi điểm kiểm tra môn Toán của một nhóm học sinh. Số học sinh đạt từ $8$ điểm trở lên chiếm bao nhiêu phần trăm số học sinh của nhóm?
+F {tab:[['Điểm','6','7','8','9','10'],['Số học sinh','5','7','9','6','3']]}
+A 60
+V (D[1][2]+D[1][3]+D[1][4])/S(D[1])*100
+E Nhóm có $5 + 7 + 9 + 6 + 3 = 30$ học sinh. Số học sinh đạt từ $8$ điểm trở lên là $9 + 6 + 3 = 18$, chiếm $[18|30] \cdot 100\% = 60\%$.
+#TH t4 TD
+Q Khi vẽ biểu đồ tranh, mỗi biểu tượng ứng với $8$ chiếc xe và nửa biểu tượng ứng với $4$ chiếc xe. Để biểu diễn $52$ chiếc xe thì số biểu tượng cần vẽ là bao nhiêu? (Nửa biểu tượng được tính là $0,5$)
+A 6,5
+V 52/8
+E $52 : 8 = 6,5$ nên cần vẽ $6$ biểu tượng ($48$ xe) và một nửa biểu tượng ($4$ xe), tức là $6,5$ biểu tượng.
+#VD t6 MH,GQ tt
+Q Bảng dưới đây ghi số vé vào cửa một bảo tàng bán được trong một ngày và giá mỗi loại vé. Tổng số tiền bán vé trong ngày đó là bao nhiêu nghìn đồng?
+F {tab:[['Loại vé','Trẻ em','Người lớn'],['Số vé','45','60'],['Giá vé (nghìn đồng)','20','30']]}
+A 2700
+V D[1][0]*D[2][0]+D[1][1]*D[2][1]
+E Tiền vé trẻ em là $45 \cdot 20 = 900$ (nghìn đồng), tiền vé người lớn là $60 \cdot 30 = 1 800$ (nghìn đồng). Tổng là $900 + 1 800 = 2 700$ (nghìn đồng).
+
+## gioi ACBDADCB tìm nhiều số liệu còn thiếu, chọn biểu tượng phù hợp, suy luận từ biểu đồ tranh và bảng thống kê.
+#TH t3 GT
+Q Biểu đồ tranh dưới đây cho biết số cây bốn tổ trồng được. Có bao nhiêu tổ trồng được ít hơn $25$ cây?
+F {pic:{r:[['Tổ 1',2.5],['Tổ 2',4],['Tổ 3',3],['Tổ 4',1.5]],ic:'cay',note:'8 cây'}}
+* $3$
+- $2$
+- $1$
+- $4$
+V C(D,x=>x*8<25)
+E Số cây của bốn tổ lần lượt là $20; 32; 24; 12$. Các tổ trồng ít hơn $25$ cây là Tổ 1, Tổ 3, Tổ 4. Có $3$ tổ.
+#VD t4 TD
+Q Số học sinh giỏi của năm lớp lần lượt là $18; \; 27; \; 30; \; 33; \; 42$. Khi vẽ biểu đồ tranh với mỗi biểu tượng ứng với $6$ học sinh, có bao nhiêu lớp phải dùng đến nửa biểu tượng?
+* $2$
+- $1$
+- $3$
+- $0$
+V [18,27,30,33,42].filter(x=>x%6===3).length
+E $18 : 6 = 3$; $27 : 6 = 4,5$; $30 : 6 = 5$; $33 : 6 = 5,5$; $42 : 6 = 7$. Có $2$ lớp phải dùng nửa biểu tượng (lớp có $27$ và lớp có $33$ học sinh giỏi).
+#VD t1 GT,GQ
+Q Bảng dưới đây ghi số máy tính bán được trong bốn quý của một cửa hàng, hai số liệu bị mờ. Biết cả năm cửa hàng bán được $100$ máy và số máy bán được ở quý 2 gấp đôi quý 4. Số máy bán được ở quý 2 là
+F {tab:[['Quý','1','2','3','4'],['Số máy','31','?','27','?']]}
+* $28$
+- $14$
+- $21$
+- $42$
+V (100-D[1][0]-D[1][2])*2/3
+E Quý 2 và quý 4 bán được $100 - 31 - 27 = 42$ (máy). Số máy quý 2 gấp đôi quý 4 nên quý 2 chiếm $[2|3]$ của $42$, tức là $28$ máy. Phương án @2 là số máy của quý 4; phương án @4 là tổng của hai quý.
+#VD t3 GT,GQ
+Q Biểu đồ tranh dưới đây cho biết số quyển vở hai lớp quyên góp, nhưng số vở ứng với mỗi biểu tượng bị mờ. Biết lớp 6B quyên góp nhiều hơn lớp 6A là $12$ quyển vở. Số quyển vở lớp 6A quyên góp là
+F {pic:{r:[['6A',3.5],['6B',5]],ic:'sach',note:'? quyển vở'}}
+* $28$
+- $40$
+- $8$
+- $24$
+V 12/(D[1]-D[0])*D[0]
+E Lớp 6B hơn lớp 6A $5 - 3,5 = 1,5$ biểu tượng, ứng với $12$ quyển. Mỗi biểu tượng ứng với $12 : 1,5 = 8$ (quyển). Lớp 6A quyên góp $3,5 \cdot 8 = 28$ (quyển). Phương án @2 là số vở của lớp 6B; phương án @3 là số vở ứng với một biểu tượng.
+#VD t5 MH,GQ tt
+Q Bảng dưới đây ghi khối lượng và giá bán ba loại quả của một cửa hàng trong một ngày. Loại quả thu được nhiều tiền nhất là
+F {tab:[['Loại quả','Cam','Táo','Lê'],['Khối lượng bán (kg)','20','15','12'],['Giá 1 kg (nghìn đồng)','30','45','50']]}
+* táo
+- cam
+- lê
+- cam và lê (bằng nhau và nhiều nhất)
+V (()=>{const m=D[1].map((x,i)=>x*D[2][i]),M=Math.max(...m);return [m[1]===M&&m[0]<M&&m[2]<M,m[0]===M,m[2]===M,m[0]===M&&m[2]===M]})()
+E Tiền cam: $20 \cdot 30 = 600$; tiền táo: $15 \cdot 45 = 675$; tiền lê: $12 \cdot 50 = 600$ (nghìn đồng). Táo thu được nhiều tiền nhất, dù khối lượng bán không nhiều nhất và giá không cao nhất.
+#VD t2 TD,GQ
+Q Số quyển truyện mà $12$ bạn đã đọc trong tháng được ghi lại như sau: $2; \; 1; \; 3; \; 0; \; 2; \; 1; \; 4; \; 2; \; 0; \; 1; \; 2; \; 3$. Cả $12$ bạn đã đọc tất cả bao nhiêu quyển truyện?
+* $21$
+- $12$
+- $19$
+- $10$
+V [2,1,3,0,2,1,4,2,0,1,2,3].reduce((a,b)=>a+b,0)
+E Lập bảng thống kê: đọc $0$ quyển có $2$ bạn; $1$ quyển có $3$ bạn; $2$ quyển có $4$ bạn; $3$ quyển có $2$ bạn; $4$ quyển có $1$ bạn. Tổng số quyển là $1 \cdot 3 + 2 \cdot 4 + 3 \cdot 2 + 4 \cdot 1 = 21$. Phương án @4 là tổng $0 + 1 + 2 + 3 + 4$.
+#VD t4 TD,GQ
+Q Số học sinh dự thi của ba trường lần lượt là $45; \; 60; \; 75$. Bạn Hoa vẽ biểu đồ tranh chỉ dùng các biểu tượng nguyên vẹn. Để số biểu tượng phải vẽ là ít nhất thì mỗi biểu tượng ứng với bao nhiêu học sinh?
+* $15$
+- $5$
+- $30$
+- $3$
+V [...Array(45).keys()].filter(k=>k>0&&45%k===0&&60%k===0&&75%k===0).pop()
+E Số học sinh ứng với mỗi biểu tượng là ước chung của $45; 60; 75$. Muốn số biểu tượng ít nhất thì chọn ước chung lớn nhất, bằng $15$ (khi đó cần $3 + 4 + 5 = 12$ biểu tượng). Phương án @3 không được vì $45$ không chia hết cho $30$.
+#VD t3 GT,GQ tt
+Q Trong bốn ngày, trung bình mỗi ngày có $65$ lượt ô tô vào một bãi đỗ xe. Biểu đồ tranh dưới đây chưa vẽ các biểu tượng của ngày Thứ Năm. Số biểu tượng cần vẽ cho ngày Thứ Năm là
+F {pic:{r:[['Thứ Hai',3],['Thứ Ba',4.5],['Thứ Tư',2.5],['Thứ Năm',3]],ic:'xe',note:'20 lượt ô tô',q:[3]}}
+* $3$
+- $60$
+- $4$
+- $2,5$
+V (65*4-(D[0]+D[1]+D[2])*20)/20
+E Tổng số lượt ô tô trong bốn ngày là $65 \cdot 4 = 260$. Ba ngày đầu có $(3 + 4,5 + 2,5) \cdot 20 = 200$ lượt. Thứ Năm có $260 - 200 = 60$ lượt, ứng với $60 : 20 = 3$ biểu tượng. Phương án @2 là số lượt ô tô.
+#VD t1 GT,GQ tt
+Q Bảng dưới đây ghi điểm kiểm tra môn Toán của lớp 6A. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Điểm','5','6','7','8','9','10'],['Số học sinh','3','6','8','10','9','4']]}
++ Lớp 6A có $40$ học sinh. || $3 + 6 + 8 + 10 + 9 + 4 = 40$ (học sinh).
++ Có $9$ học sinh đạt điểm dưới $7$. || $3 + 6 = 9$ (học sinh).
++ Số học sinh đạt từ $8$ điểm trở lên chiếm $57,5$% số học sinh cả lớp. || $[10 + 9 + 4|40] \cdot 100\% = [23|40] \cdot 100\% = 57,5\%$.
+- Điểm có nhiều học sinh đạt nhất là điểm $10$. || $10$ là số học sinh đạt điểm $8$; điểm $8$ có nhiều học sinh đạt nhất, còn điểm $10$ chỉ có $4$ học sinh.
+V [S(D[1])===40,D[1][0]+D[1][1]===9,ok((D[1][3]+D[1][4]+D[1][5])/40,0.575),D[0][D[1].indexOf(Math.max(...D[1]))]===10]
+#VDC t6 GT,GQ tt
+Q Biểu đồ tranh dưới đây cho biết môn thể thao yêu thích của học sinh lớp 6B, mỗi bạn chọn đúng một môn. Xét tính đúng sai của các khẳng định sau:
+F {pic:{r:[['Bóng đá',5],['Cầu lông',3.5],['Bơi',2.5],['Cờ vua',1]],ic:'mat',note:'4 học sinh'}}
++ Lớp 6B có $48$ học sinh. || $20 + 14 + 10 + 4 = 48$ (học sinh).
+- Số bạn chọn cầu lông nhiều hơn tổng số bạn chọn bơi và cờ vua. || Cầu lông có $14$ bạn; bơi và cờ vua có $10 + 4 = 14$ bạn, hai số bằng nhau.
++ Nếu dùng mỗi biểu tượng ứng với $2$ học sinh thì cần vẽ tất cả $24$ biểu tượng. || $48 : 2 = 24$ (biểu tượng).
++ Nếu $3$ bạn đổi từ bóng đá sang cầu lông thì hai môn này có số bạn chọn bằng nhau. || $20 - 3 = 17$ và $14 + 3 = 17$.
+V [S(D)*4===48,D[1]>D[2]+D[3],S(D)*4/2===24,D[0]*4-3===D[1]*4+3]
+#VD t1 GT,GQ
+Q Bảng dưới đây ghi số anh chị em ruột của $35$ học sinh lớp 6C, một số liệu bị mờ. Tổng số anh chị em ruột của tất cả $35$ học sinh đó là bao nhiêu?
+F {tab:[['Số anh chị em ruột','0','1','2','3'],['Số học sinh','14','13','?','2']]}
+A 31
+V D[1][1]+2*(35-14-13-2)+3*D[1][3]
+E Số học sinh có $2$ anh chị em ruột là $35 - 14 - 13 - 2 = 6$. Tổng số anh chị em ruột là $0 \cdot 14 + 1 \cdot 13 + 2 \cdot 6 + 3 \cdot 2 = 31$.
+#VD t5 GT,GQ
+Q Bảng dưới đây ghi số học sinh tham gia hội khoẻ của một trường qua ba năm. Số học sinh tham gia năm $2024$ tăng bao nhiêu phần trăm so với năm $2023$?
+F {tab:[['Năm','2023','2024','2025'],['Số học sinh','160','200','230']]}
+A 25
+V (D[1][1]-D[1][0])/D[1][0]*100
+E Số học sinh tăng thêm là $200 - 160 = 40$. Tỉ lệ tăng là $[40|160] \cdot 100\% = 25\%$.
+#VD t6 GT,GQ tt
+Q Biểu đồ tranh dưới đây cho biết số phiếu khen của ba bạn. Cứ $5$ phiếu khen thì đổi được $1$ quyển vở và các bạn không gộp phiếu với nhau. Ba bạn đổi được nhiều nhất tất cả bao nhiêu quyển vở?
+F {pic:{r:[['An',6],['Bình',8.5],['Chi',4]],ic:'sao',note:'4 phiếu khen'}}
+A 13
+V S(D.map(x=>Math.floor(x*4/5)))
+E An có $24$ phiếu, đổi được $4$ quyển (dư $4$ phiếu); Bình có $34$ phiếu, đổi được $6$ quyển (dư $4$ phiếu); Chi có $16$ phiếu, đổi được $3$ quyển (dư $1$ phiếu). Tổng cộng $4 + 6 + 3 = 13$ (quyển).
+#VDC t4 GT,GQ
+Q Biểu đồ tranh dưới đây biểu diễn số học sinh của hai câu lạc bộ, số học sinh ứng với mỗi biểu tượng bị mờ. Biết hai câu lạc bộ có tất cả $84$ học sinh. Nếu vẽ lại biểu đồ với mỗi biểu tượng ứng với $4$ học sinh thì câu lạc bộ Cờ vua cần bao nhiêu biểu tượng?
+F {pic:{r:[['Bơi',6],['Cờ vua',4.5]],ic:'mat',note:'? học sinh'}}
+A 9
+V 84/S(D)*D[1]/4
+E Có tất cả $6 + 4,5 = 10,5$ biểu tượng ứng với $84$ học sinh nên mỗi biểu tượng ứng với $84 : 10,5 = 8$ (học sinh). Câu lạc bộ Cờ vua có $4,5 \cdot 8 = 36$ học sinh. Khi mỗi biểu tượng ứng với $4$ học sinh thì cần $36 : 4 = 9$ biểu tượng.

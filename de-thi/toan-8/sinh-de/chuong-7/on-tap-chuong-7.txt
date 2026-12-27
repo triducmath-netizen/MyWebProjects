@@ -1,0 +1,332 @@
+@chapter Chương VII. Phương trình bậc nhất và hàm số bậc nhất
+@topic Ôn tập Chương VII. Phương trình bậc nhất và hàm số bậc nhất
+@file on-tap-chuong-7
+@slug on-tap-chuong-7
+@hinh on-tap-7
+@t1 Phương trình bậc nhất một ẩn | Khái niệm, nghiệm và cách giải phương trình
+@t2 Giải bài toán bằng cách lập phương trình | Các bước lập phương trình, đối chiếu điều kiện
+@t3 Giá trị của hàm số, toạ độ của điểm | Khái niệm hàm số, mặt phẳng toạ độ
+@t4 Đồ thị của hàm số bậc nhất | Cách vẽ, đọc đồ thị, giao điểm với hai trục toạ độ
+@t5 Hệ số góc, vị trí của hai đường thẳng | Hệ số góc của đường thẳng
+@t6 Bài toán thực tế tổng hợp | Vận dụng phương trình và hàm số bậc nhất vào thực tế
+
+## tb CDABDBCA phương trình bậc nhất một ẩn, hàm số bậc nhất và đồ thị, hệ số góc của đường thẳng, bài toán lập phương trình đơn giản.
+#NB t1 TD
+Q Phương trình nào sau đây không phải là phương trình bậc nhất một ẩn?
+M Câu hỏi nhận biết khái niệm, không yêu cầu giải phương trình.
+* $x^2 - 9 = 0$
+- $4 - x = 0$
+- $[1|2]x + 3 = 0$
+- $-6x = 0$
+E Phương trình bậc nhất một ẩn có dạng $ax + b = 0$ với $a ≠ 0$. Phương trình $x^2 - 9 = 0$ chứa $x^2$ nên không phải là phương trình bậc nhất. Phương trình $-6x = 0$ có $a = -6$, $b = 0$.
+#NB t3 TD bm
+Q Cho hàm số $y = f(x) = 7 - 2x$. Giá trị $f(-3)$ bằng
+* $13$
+- $1$
+- $-15$
+- $-13$
+V 7-2*(-3)
+E $f(-3) = 7 - 2 · (-3) = 7 + 6 = 13$. Phương án @2 tính nhầm $-2 · (-3) = -6$.
+#NB t5 TD
+Q Hệ số góc của đường thẳng $y = \dfrac{x}{3} - 4$ là
+* $[1|3]$
+- $3$
+- $-4$
+- $1$
+V [1/3,3,-4,1].map(a=>same(x=>a*x-4,x=>x/3-4))
+E Viết lại $y = [1|3]x - 4$. Hệ số của $x$ là $[1|3]$ nên hệ số góc bằng $[1|3]$.
+#NB t4 TD
+Q Đồ thị của hàm số $y = -3x + 6$ cắt trục tung tại điểm
+N Câu tính toạ độ giao điểm, vẽ đồ thị sẽ lộ đáp án.
+* $(0; 6)$
+- $(6; 0)$
+- $(2; 0)$
+- $(0; -3)$
+V [[0,6],[6,0],[2,0],[0,-3]].map(([x,y])=>x===0&&y===-3*x+6)
+E Điểm thuộc trục tung có $x = 0$, khi đó $y = 6$. Giao điểm là $(0; 6)$. Phương án @3 là giao điểm với trục hoành.
+#TH t1 TD
+Q Biết $x_0$ là nghiệm của phương trình $4(x - 1) = x + 11$. Giá trị của $x_0^2$ bằng
+* $25$
+- $16$
+- $5$
+- $49$
+V ((11+4)/3)**2
+E $4x - 4 = x + 11$, $3x = 15$, $x = 5$. Vậy $x_0 = 5$ và $x_0^2 = 25$. Phương án @2 bỏ ngoặc sai thành $4x - 1$ nên được $x = 4$; phương án @3 là giá trị của $x_0$.
+#TH t2 MH tt
+Q Một chai nước và một cái bánh giá tất cả $32$ nghìn đồng, cái bánh đắt hơn chai nước $12$ nghìn đồng. Gọi $x$ (nghìn đồng) là giá của chai nước. Phương trình lập được là
+* $x + (x + 12) = 32$
+- $x + 12 = 32$
+- $x + (x - 12) = 32$
+- $x + 12x = 32$
+E Giá của cái bánh là $x + 12$ (nghìn đồng). Tổng giá là $32$ nghìn đồng nên $x + (x + 12) = 32$. Phương án @3 coi cái bánh rẻ hơn chai nước.
+#TH t4 GT,TD
+Q Đường thẳng trong hình vẽ là đồ thị của hàm số nào sau đây?
+F OX(-3,3,-2,4,{fn:['1.5*x'],p:{_a:[2,3,'n']}})
+* $y = 1,5x$
+- $y = [2|3]x$
+- $y = -1,5x$
+- $y = 3x + 2$
+V [x=>1.5*x,x=>2/3*x,x=>-1.5*x,x=>3*x+2].map(f=>ok(f(0),0)&&ok(f(2),3))
+E Đường thẳng đi qua gốc toạ độ nên hàm số có dạng $y = ax$. Đường thẳng đi qua điểm $(2; 3)$ nên $2a = 3$, $a = 1,5$. Phương án @2 lấy ngược tỉ số.
+#TH t5 TD
+Q Đường thẳng $y = ax + 3$ song song với đường thẳng $y = -2x$ và đi qua điểm $M(5; n)$. Giá trị của $n$ là
+N Câu tìm hệ số rồi thay số, vẽ đồ thị sẽ lộ đáp án.
+* $-7$
+- $13$
+- $-10$
+- $7$
+V -2*5+3
+E Vì song song với $y = -2x$ nên $a = -2$. Với $x = 5$ thì $n = -2 · 5 + 3 = -7$. Phương án @2 lấy nhầm $a = 2$.
+#TH t6 MH,GQ tt
+Q Một người bán hàng nhận lương cố định $6$ triệu đồng mỗi tháng và thêm $0,2$ triệu đồng cho mỗi sản phẩm bán được. Gọi $y$ (triệu đồng) là thu nhập trong tháng khi bán được $x$ sản phẩm. Xét tính đúng sai của các khẳng định sau:
++ Công thức tính thu nhập là $y = 0,2x + 6$. || Tiền theo sản phẩm là $0,2x$, cộng lương cố định $6$ triệu đồng.
++ Nếu bán được $15$ sản phẩm thì thu nhập là $9$ triệu đồng. || $0,2 · 15 + 6 = 3 + 6 = 9$ (triệu đồng).
+- Muốn có thu nhập $12$ triệu đồng thì phải bán được $60$ sản phẩm. || $0,2x + 6 = 12$, $0,2x = 6$, $x = 30$ (sản phẩm).
+- Khi số sản phẩm bán được tăng gấp đôi thì thu nhập cũng tăng gấp đôi. || Ví dụ bán $15$ sản phẩm được $9$ triệu đồng, bán $30$ sản phẩm được $12$ triệu đồng, không gấp đôi.
+V [true,ok(0.2*15+6,9),ok((12-6)/0.2,60),ok(0.2*30+6,2*(0.2*15+6))]
+#TH t4 TD,GT
+Q Cho hàm số $y = x - 3$ có đồ thị là đường thẳng $d$ như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.5,6,-4.5,3],u:36,fn:['x-3'],p:{A:[3,0,'nw'],B:[0,-3,'e']},tx:[[5.2,2.8,'d',{it:true,size:20}]]}
++ $d$ cắt trục hoành tại $A(3; 0)$. || $x - 3 = 0$ khi $x = 3$.
+- $d$ cắt trục tung tại $B(0; 3)$. || Với $x = 0$ thì $y = -3$ nên $B(0; -3)$.
++ Tam giác $OAB$ là tam giác vuông cân. || Tam giác $OAB$ vuông tại $O$ có $OA = OB = 3$.
++ $d$ song song với đường thẳng $y = x + 1$. || Cùng hệ số góc $1$ và $-3 ≠ 1$.
+V [3-3===0,0-3===3,Math.abs(3)===Math.abs(-3),1===1&&-3!==1]
+#TH t1 TD
+Q Tìm giá trị của $m$ để phương trình $mx - 8 = 0$ (ẩn $x$) có nghiệm $x = -4$.
+M Bài toán ngược tìm tham số, không yêu cầu giải phương trình cho sẵn.
+A -2
+V 8/-4
+E Thay $x = -4$ vào phương trình: $-4m - 8 = 0$, $-4m = 8$, $m = -2$.
+#TH t3 GT,GQ
+Q Trong mặt phẳng toạ độ, cho hình vuông $ABCD$ như hình vẽ, mỗi ô vuông của lưới có cạnh $1$ cm. Tính diện tích hình vuông đó (đơn vị: cm$^2$).
+F OX(-3,4,-2,4,{p:{A:[-2,-1,'sw'],B:[2,-1,'se'],C:[2,3,'ne'],D:[-2,3,'nw']},sg:['A B','B C','C D','D A']})
+A 16
+V (2+2)**2
+E $A(-2; -1)$ và $B(2; -1)$ có cùng tung độ nên $AB = 2 - (-2) = 4$ (cm). Diện tích hình vuông là $4^2 = 16$ (cm$^2$).
+#VD t2 MH,GQ tt
+Q Một ô tô đi từ $A$ đến $B$ với vận tốc $50$ km/h rồi quay về $A$ theo đường cũ với vận tốc $60$ km/h. Tổng thời gian cả đi và về (không tính thời gian nghỉ) là $5$ giờ $30$ phút. Tính quãng đường $AB$ (đơn vị: km).
+A 150
+V Math.round(5.5/(1/50+1/60))
+E Gọi $x$ (km) là quãng đường $AB$ ($x > 0$). Đổi $5$ giờ $30$ phút $= 5,5$ giờ. Ta có $[x|50] + [x|60] = 5,5$. Nhân hai vế với $300$: $6x + 5x = 1\,650$, $11x = 1\,650$, $x = 150$ (thoả mãn). Vậy quãng đường $AB$ dài $150$ km.
+#VD t6 MH,GQ tt
+Q Áp suất nước biển tăng đều theo độ sâu: ở mặt nước là $1$ đơn vị áp suất, cứ xuống sâu thêm $10$ m thì tăng thêm $1$ đơn vị. Một thợ lặn đang ở nơi có áp suất $3,5$ đơn vị. Hỏi người đó đang ở độ sâu bao nhiêu mét?
+A 25
+V (3.5-1)*10
+E Ở độ sâu $x$ (m), áp suất là $y = 0,1x + 1$ (đơn vị). Với $y = 3,5$: $0,1x = 2,5$, $x = 25$. Vậy thợ lặn đang ở độ sâu $25$ m.
+
+## kha DABCCBAD giải phương trình có mẫu số, lập phương trình từ tình huống thực tế, tìm hàm số bậc nhất, vị trí của hai đường thẳng, diện tích tam giác và thuế thu nhập.
+#NB t5 TD
+Q Đường thẳng nào sau đây cắt đường thẳng $y = -x + 4$?
+N Câu nhận biết theo hệ số góc, vẽ đồ thị sẽ lộ đáp án.
+* $y = x + 4$
+- $y = -x$
+- $y = 1 - x$
+- $y = -x - 4$
+V [1,-1,-1,-1].map(a=>a!==-1)
+E Hai đường thẳng cắt nhau khi hệ số góc khác nhau. Đường thẳng $y = x + 4$ có hệ số góc $1 ≠ -1$. Ba đường thẳng còn lại đều có hệ số góc $-1$ nên song song với $y = -x + 4$.
+#TH t1 TD
+Q Khi giải phương trình $[x|2] - [x - 1|3] = 2$, một bạn nhân hai vế với $6$. Phương trình thu được là
+M Câu hỏi về một bước biến đổi, máy tính không cho ra phương trình trung gian.
+* $3x - 2(x - 1) = 12$
+- $3x - 2x - 2 = 12$
+- $3x - 2(x - 1) = 2$
+- $2x - 3(x - 1) = 12$
+V [x=>3*x-2*(x-1)-12,x=>3*x-2*x-2-12,x=>3*x-2*(x-1)-2,x=>2*x-3*(x-1)-12].map(f=>same(f,x=>6*(x/2-(x-1)/3-2)))
+E $6 · [x|2] = 3x$; $6 · [x - 1|3] = 2(x - 1)$; $6 · 2 = 12$. Vậy $3x - 2(x - 1) = 12$. Phương án @2 phá ngoặc sai dấu; phương án @3 quên nhân vế phải với $6$.
+#TH t4 TD
+Q Đồ thị của hàm số $y = ax + b$ cắt trục tung tại $(0; -4)$ và cắt trục hoành tại $(2; 0)$. Giá trị của $a · b$ bằng
+N Câu tìm hai hệ số, vẽ đồ thị không giúp gì thêm.
+* $-8$
+- $8$
+- $-2$
+- $2$
+V (4/2)*(-4)
+E Đồ thị cắt trục tung tại $(0; -4)$ nên $b = -4$. Đi qua $(2; 0)$ nên $2a - 4 = 0$, $a = 2$. Vậy $a · b = 2 · (-4) = -8$. Phương án @3 tính $a + b$.
+#TH t6 MH tt
+Q Theo một biểu thuế, người có thu nhập chịu thuế $x$ (triệu đồng) trong tháng, với $x$ từ $60$ đến $100$, phải nộp thuế $T(x) = 0,1x - 3$ (triệu đồng). Người có thu nhập chịu thuế $80$ triệu đồng thì còn lại bao nhiêu tiền sau khi nộp thuế?
+* $75$ triệu đồng
+- $5$ triệu đồng
+- $72$ triệu đồng
+- $77$ triệu đồng
+V 80-(0.1*80-3)
+E $T(80) = 0,1 · 80 - 3 = 5$ (triệu đồng). Số tiền còn lại là $80 - 5 = 75$ (triệu đồng). Phương án @2 là số thuế phải nộp; phương án @3 quên trừ $3$ khi tính thuế.
+#TH t3 TD
+Q Hàm số $y = f(x)$ cho bởi bảng trong hình vẽ. Khẳng định nào sau đây sai?
+F {tab:[['x','−1','0','2','3'],['y','5','2','−4','5']]}
+* $x$ là hàm số của $y$
+- $y$ là hàm số của $x$
+- $f(-1) = f(3)$
+- Điểm $(2; -4)$ thuộc đồ thị của hàm số
+E Giá trị $y = 5$ ứng với hai giá trị khác nhau của $x$ là $-1$ và $3$, nên $x$ không phải là hàm số của $y$. Ba khẳng định còn lại đều đúng.
+#VD t2 MH,GQ tt
+Q Một chiếc ba lô được giảm giá hai lần: lần đầu giảm $10\%$, sau đó giảm tiếp $20\%$ trên giá đã giảm nên còn $324$ nghìn đồng. Giá ban đầu của chiếc ba lô là
+* $450$ nghìn đồng
+- $420$ nghìn đồng
+- $400$ nghìn đồng
+- $360$ nghìn đồng
+V Math.round(324/0.72)
+E Gọi $x$ (nghìn đồng) là giá ban đầu ($x > 0$). Sau lần giảm thứ nhất, giá còn $0,9x$; sau lần thứ hai còn $0,8 · 0,9x = 0,72x$. Ta có $0,72x = 324$, $x = 450$. Phương án @4 lấy $324 : 0,9$.
+#VD t5 TD,GQ
+Q Hai đường thẳng $y = 3x - 5$ và $y = -2x + m$ cắt nhau tại điểm có tung độ bằng $4$. Giá trị của $m$ là
+N Câu tìm tham số qua toạ độ giao điểm, vẽ đồ thị sẽ lộ đáp án.
+* $10$
+- $12$
+- $-2$
+- $7$
+V 4+2*((4+5)/3)
+E Với $y = 4$: $3x - 5 = 4$, $x = 3$. Giao điểm là $(3; 4)$. Đường thẳng $y = -2x + m$ đi qua điểm này nên $-6 + m = 4$, $m = 10$. Phương án @2 lấy nhầm hoành độ bằng $4$ và tung độ bằng $4$.
+#VD t1 TD,GQ
+Q Tìm $m$ để hai phương trình $2x - 3 = 7$ và $mx + 1 = 3m - 5$ (ẩn $x$) có cùng tập nghiệm.
+M Bài toán tham số, phải tìm nghiệm chung rồi lập phương trình theo tham số.
+* $-3$
+- $3$
+- $-2$
+- $5$
+V -(5+1)/(((7+3)/2)-3)
+E $2x - 3 = 7$ có nghiệm $x = 5$. Thay $x = 5$ vào phương trình thứ hai: $5m + 1 = 3m - 5$, $2m = -6$, $m = -3$. Khi $m = -3$, phương trình thứ hai là $-3x + 1 = -14$, có nghiệm duy nhất $x = 5$ (thoả mãn).
+#VD t6 GT,GQ tt
+Q Hai ô tô cùng đi trên một tuyến đường, bắt đầu cùng lúc. Đồ thị trong hình vẽ biểu thị khoảng cách $y$ (km) từ mỗi xe đến Hà Nội sau $x$ giờ. Xét tính đúng sai của các khẳng định sau:
+F {ax:[0,5.6,0,8.6],g:[0,0,5,8],xt:[1,2,3,4,5],yt:[[1,'20'],[2,'40'],[3,'60'],[4,'80'],[5,'100'],[6,'120'],[7,'140'],[8,'160']],xn:'x (giờ)',yn:'y (km)',u:42,fn:[{f:'2*x',a:0,b:4},{f:'1+1.5*x',a:0,b:4.667,c:'#c62828'}],p:{_a:[2,4,'n'],_b:[0,1,'n']},tx:[[2.35,7.3,'xe thứ nhất',{c:'#1565c0',halo:1}],[4.75,6.1,'xe thứ hai',{c:'#c62828',halo:1}]]}
++ Lúc bắt đầu, xe thứ hai đã cách Hà Nội $20$ km. || Đồ thị của xe thứ hai đi qua điểm $(0; 20)$.
+- Vận tốc của xe thứ nhất là $20$ km/h. || Sau $2$ giờ xe thứ nhất đi được $80$ km nên vận tốc là $40$ km/h.
++ Vận tốc của xe thứ hai là $30$ km/h. || Sau $2$ giờ, khoảng cách đến Hà Nội tăng từ $20$ km lên $80$ km nên vận tốc là $60 : 2 = 30$ (km/h).
+- Hai xe gặp nhau sau $4$ giờ. || Hai đồ thị cắt nhau tại điểm $(2; 80)$ nên hai xe gặp nhau sau $2$ giờ.
+V [20*1===20,80/2===20,(80-20)/2===30,20/(40-30)===4]
+#TH t4 TD
+Q Cho hàm số bậc nhất $y = f(x) = (m - 1)x + 4$. Xét tính đúng sai của các khẳng định sau:
+N Các ý suy luận theo tham số, đồ thị thay đổi nên không vẽ.
++ Điều kiện của $m$ là $m ≠ 1$. || Hàm số bậc nhất có hệ số của $x$ khác $0$: $m - 1 ≠ 0$.
++ Đồ thị của hàm số luôn cắt trục tung tại điểm $(0; 4)$. || $f(0) = 4$ với mọi $m$.
++ Khi $m = 3$, đồ thị của hàm số đi qua điểm $(-2; 0)$. || $f(x) = 2x + 4$ và $f(-2) = -4 + 4 = 0$.
+- Khi $m = -1$, đồ thị của hàm số song song với đường thẳng $y = 2x$. || Khi $m = -1$, hệ số góc là $-2 ≠ 2$ nên hai đường thẳng cắt nhau.
+V [1-1===0,(9-1)*0+4===4,(3-1)*(-2)+4===0,-1-1===2]
+#TH t2 TD
+Q Hiệu của hai số bằng $18$. Số lớn gấp $4$ lần số bé. Tìm số lớn.
+A 24
+V 18/(4-1)*4
+E Gọi số bé là $x$ thì số lớn là $4x$. Ta có $4x - x = 18$, $3x = 18$, $x = 6$. Số lớn là $4 · 6 = 24$.
+#VD t4 GQ,GT
+Q Đồ thị của hàm số $y = -[1|2]x + 5$ cắt hai trục toạ độ tại $A$ và $B$ như hình vẽ. Tính diện tích tam giác $OAB$ (đơn vị trên hai trục là xentimét; diện tích tính bằng cm$^2$).
+F {ax:[-1.6,13.4,-1.9,6.8],u:30,fn:['-0.5*x+5'],p:{A:[10,0,'ne'],B:[0,5,'ne']}}
+A 25
+V (5/0.5)*5/2
+E Với $y = 0$: $[1|2]x = 5$, $x = 10$ nên $A(10; 0)$. Với $x = 0$: $y = 5$ nên $B(0; 5)$. Diện tích tam giác vuông $OAB$ là $[1|2] · 10 · 5 = 25$ (cm$^2$).
+#VD t2 MH,GQ tt
+Q Một tổ sản xuất dự định làm mỗi ngày $40$ sản phẩm. Thực tế mỗi ngày tổ làm được $52$ sản phẩm nên xong trước dự định $2$ ngày và còn làm thêm được $4$ sản phẩm. Hỏi theo dự định, tổ phải làm bao nhiêu ngày?
+A 9
+V (52*2+4)/(52-40)
+E Gọi $x$ (ngày) là thời gian dự định ($x$ là số nguyên, $x > 2$). Số sản phẩm dự định là $40x$, thực tế là $52(x - 2)$. Ta có $52(x - 2) = 40x + 4$, $12x = 108$, $x = 9$ (thoả mãn). Vậy theo dự định, tổ phải làm trong $9$ ngày.
+#VD t5 TD,GQ
+Q Đường thẳng $d$ song song với đường thẳng $y = -3x + 2$ và cắt trục hoành tại điểm có hoành độ bằng $4$. Đường thẳng $d$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
+N Câu lập công thức hàm số, vẽ đồ thị sẽ lộ đáp án.
+A 12
+V 3*4
+E $d$ có dạng $y = -3x + b$ với $b ≠ 2$. $d$ đi qua $(4; 0)$ nên $-12 + b = 0$, $b = 12$. Vậy $d$ cắt trục tung tại điểm có tung độ $12$.
+
+## gioi ABDCACDB phương trình có tham số, bài toán chuyển động và phần trăm nhiều bước, đường thẳng thoả mãn nhiều điều kiện, diện tích hình tạo bởi các đường thẳng và lựa chọn phương án kinh tế.
+#TH t1 TD
+Q Với giá trị nào của $m$ thì phương trình $(m - 2)x + 5 = 3x$ (ẩn $x$) không phải là phương trình bậc nhất một ẩn?
+M Bài toán tham số, máy tính không giải trực tiếp được.
+* $m = 5$
+- $m = 2$
+- $m = -5$
+- $m = 3$
+V [5,2,-5,3].map(m=>m-2-3===0)
+E Chuyển vế được $(m - 5)x + 5 = 0$. Phương trình này không phải là phương trình bậc nhất khi $m - 5 = 0$, tức là $m = 5$. Phương án @2 chưa chuyển $3x$ sang vế trái.
+#VD t2 MH,GQ tt
+Q Giá xăng tháng Hai tăng $10\%$ so với tháng Một, tháng Ba giảm $10\%$ so với tháng Hai nên còn $19,8$ nghìn đồng một lít. So với tháng Một, giá xăng tháng Ba
+* giảm $0,2$ nghìn đồng một lít
+- không thay đổi
+- tăng $0,2$ nghìn đồng một lít
+- giảm $1,98$ nghìn đồng một lít
+V [ok(19.8/(1.1*0.9)-19.8,0.2),ok(19.8/(1.1*0.9),19.8),ok(19.8-19.8/(1.1*0.9),0.2),ok(19.8/(1.1*0.9)-19.8,1.98)]
+E Gọi $x$ (nghìn đồng) là giá một lít xăng tháng Một ($x > 0$). Giá tháng Ba là $0,9 · 1,1x = 0,99x = 19,8$, suy ra $x = 20$. Giá xăng tháng Ba giảm $20 - 19,8 = 0,2$ (nghìn đồng) so với tháng Một.
+#VD t3 TD,GQ
+Q Cho hàm số bậc nhất $y = f(x)$ thoả mãn $f(2) = 3$ và $f(x + 2) - f(x) = 6$ với mọi $x$. Giá trị $f(0) + f(10)$ bằng
+* $24$
+- $27$
+- $30$
+- $21$
+V (3-6)+(3+6*4)
+E Gọi $f(x) = ax + b$. $f(x + 2) - f(x) = 2a = 6$ nên $a = 3$. $f(2) = 6 + b = 3$ nên $b = -3$. Do đó $f(x) = 3x - 3$, $f(0) = -3$, $f(10) = 27$ và $f(0) + f(10) = 24$. Phương án @2 chỉ là $f(10)$; phương án @3 quên dấu "trừ" của $f(0)$.
+#VD t5 TD,GQ
+Q Đường thẳng $d$ đi qua điểm $A(2; 1)$ và song song với đường thẳng đi qua hai điểm $B(0; -2)$, $C(3; 4)$. Đường thẳng $d$ là đồ thị của hàm số
+N Câu lập công thức hàm số, vẽ đồ thị sẽ lộ đáp án.
+* $y = 2x - 3$
+- $y = 2x - 2$
+- $y = [1|2]x$
+- $y = 2x + 1$
+V [[2,-3],[2,-2],[0.5,0],[2,1]].map(([a,b])=>a===(4+2)/3&&2*a+b===1)
+E Đường thẳng $BC$ có dạng $y = ax - 2$, đi qua $C(3; 4)$ nên $3a - 2 = 4$, $a = 2$. Do đó $d$: $y = 2x + b$, đi qua $A(2; 1)$ nên $4 + b = 1$, $b = -3$. Vậy $y = 2x - 3$. Phương án @2 là đường thẳng $BC$.
+#VD t2 MH,GQ tt
+Q Hai xe cùng đi từ Hà Nội đến Hạ Long. Xe thứ nhất đi với vận tốc $50$ km/h, xe thứ hai xuất phát sau xe thứ nhất $30$ phút với vận tốc $60$ km/h và đến Hạ Long cùng lúc với xe thứ nhất. Quãng đường hai xe đã đi dài
+* $150$ km
+- $125$ km
+- $180$ km
+- $300$ km
+V 0.5*50*60/(60-50)
+E Gọi $x$ (km) là độ dài quãng đường ($x > 0$). Thời gian đi của xe thứ nhất nhiều hơn xe thứ hai $[1|2]$ giờ nên $[x|50] - [x|60] = [1|2]$. Nhân hai vế với $300$: $6x - 5x = 150$, $x = 150$ (thoả mãn).
+#VD t4 TD,GQ
+Q Đồ thị của hàm số $y = (m + 1)x - 2m$ (với $m ≠ -1$) luôn đi qua một điểm cố định. Tổng hoành độ và tung độ của điểm đó bằng
+N Câu suy luận với tham số, vẽ đồ thị sẽ lộ đáp án.
+* $4$
+- $2$
+- $0$
+- $-4$
+V [-3,0,1,5].every(m=>(m+1)*2-2*m===2)?4:0
+E Viết lại $y = mx + x - 2m = m(x - 2) + x$. Khi $x = 2$ thì $y = 2$ với mọi $m$. Điểm cố định là $(2; 2)$, tổng hoành độ và tung độ là $2 + 2 = 4$.
+#TH t6 MH tt
+Q Một hồ nước đang cạn dần: mực nước $y$ (cm) sau $x$ ngày là hàm số bậc nhất $y = -4x + 180$. Khẳng định nào sau đây sai?
+* Sau $10$ ngày, mực nước của hồ là $176$ cm
+- Lúc đầu, mực nước của hồ là $180$ cm
+- Mỗi ngày mực nước giảm $4$ cm
+- Sau $45$ ngày thì hồ cạn
+V [-4*10+180!==176,180!==180,(-4*3+180)-(-4*4+180)!==4,-4*45+180!==0]
+E Sau $10$ ngày, mực nước là $-4 · 10 + 180 = 140$ (cm) nên phương án @1 sai. Ba khẳng định còn lại đúng: $x = 0$ thì $y = 180$; hệ số góc $-4$; $-4x + 180 = 0$ khi $x = 45$.
+#VD t5 GT,TD
+Q Cho hai đường thẳng $d$: $y = ax + b$ và $d'$: $y = a'x + b'$ như hình vẽ. Giá trị của $a · a' + b · b'$ bằng
+F OX(-3,5,-2,5,{fn:['2*x+1','-x+4'],p:{_a:[0,1,'n'],_b:[1,3,'n'],_c:[0,4,'n']},tx:[[2.35,4.9,'d',{it:true,size:20,c:'#1565c0'}],[4.3,0.45,"d'",{it:true,size:20,c:'#1565c0'}]]})
+* $2$
+- $6$
+- $-2$
+- $5$
+V 2*(-1)+1*4
+E $d$ đi qua $(0; 1)$ và $(1; 3)$ nên $b = 1$, $a + 1 = 3$, $a = 2$. $d'$ đi qua $(0; 4)$ và $(1; 3)$ nên $b' = 4$, $a' + 4 = 3$, $a' = -1$. Vậy $a · a' + b · b' = 2 · (-1) + 1 · 4 = 2$. Phương án @2 quên dấu "trừ" của $a'$.
+#VD t6 MH,GQ tt
+Q Một câu lạc bộ in áo lưu niệm. Xưởng A nhận in với giá $20$ nghìn đồng mỗi áo và thu thêm $600$ nghìn đồng tiền làm khuôn. Xưởng B nhận in với giá $35$ nghìn đồng mỗi áo, không thu tiền làm khuôn. Gọi $x$ là số áo cần in. Xét tính đúng sai của các khẳng định sau:
++ Số tiền phải trả cho xưởng A là $y = 20x + 600$ (nghìn đồng). || Tiền in $x$ áo là $20x$, cộng $600$ nghìn đồng tiền làm khuôn.
+- Nếu in $30$ áo thì xưởng A rẻ hơn xưởng B. || Xưởng A: $20 · 30 + 600 = 1\,200$; xưởng B: $35 · 30 = 1\,050$ (nghìn đồng).
++ Khi in $40$ áo thì số tiền phải trả cho hai xưởng bằng nhau. || $20x + 600 = 35x$, $15x = 600$, $x = 40$.
++ Nếu có $2$ triệu đồng thì chọn xưởng A in được nhiều áo hơn chọn xưởng B. || Xưởng A: $20x + 600 = 2\,000$, $x = 70$ áo. Xưởng B: $2\,000 : 35 ≈ 57,1$ nên in được nhiều nhất $57$ áo.
+V [20*7+600===740,20*30+600<35*30,20*40+600===35*40,Math.floor((2000-600)/20)>Math.floor(2000/35)]
+#VD t4 GQ,GT
+Q Cho hai đường thẳng $d_1$: $y = x + 3$ và $d_2$: $y = -x + 3$ như hình vẽ (đơn vị trên hai trục là xentimét). Xét tính đúng sai của các khẳng định sau:
+F {ax:[-4.8,5,-1.6,5],u:38,fn:['x+3','-x+3'],p:{A:[-3,0,'nw'],B:[3,0,'ne'],C:[0,3,'ene']},tx:[[2.1,4.7,'d_1',{it:true,size:20}],[-2.05,4.7,'d_2',{it:true,size:20}]]}
++ $d_1$ và $d_2$ cắt nhau tại điểm $C(0; 3)$. || Với $x = 0$, cả hai hàm số đều có giá trị $3$.
++ Tam giác $ABC$ vuông cân tại $C$. || $OA = OB = OC = 3$ và $OC$ vuông góc với $AB$ nên $\widehat{OCA} = \widehat{OCB} = 45°$, suy ra $\widehat{ACB} = 90°$ và $CA = CB$.
+- Diện tích tam giác $ABC$ là $18$ cm$^2$. || $AB = 6$ cm, $OC = 3$ cm nên diện tích là $[1|2] · 6 · 3 = 9$ (cm$^2$).
+- Đường thẳng $y = 2x + 3$ cắt đoạn thẳng $OB$. || Đường thẳng này cắt trục hoành tại $(-1,5; 0)$, không thuộc đoạn thẳng $OB$.
+V [0+3===-0+3,3===3&&3===3,6*3/2===18,-1.5>=0&&-1.5<=3]
+#VD t1 TD,GQ
+Q Tìm số nguyên $m$ lớn nhất để phương trình $mx - 12 = 2x$ (ẩn $x$) có nghiệm là số nguyên.
+M Bài toán tham số kết hợp ước số, máy tính không giải trực tiếp được.
+A 14
+V 12+2
+E $mx - 2x = 12$, tức là $(m - 2)x = 12$. Với $m = 2$ phương trình vô nghiệm; với $m ≠ 2$ thì $x = [12|m - 2]$. Nghiệm là số nguyên khi $m - 2$ là ước của $12$. Ước lớn nhất của $12$ là $12$ nên $m = 14$ (khi đó $x = 1$).
+#VDC t4 GQ,GT
+Q Cho hai điểm $A(4; 0)$, $B(0; 8)$ và hình chữ nhật $OMNP$ có $M$ nằm trên đoạn $OA$, $P$ nằm trên đoạn $OB$, $N$ nằm trên đoạn $AB$ như hình vẽ (đơn vị trên hai trục là xentimét). Biết chu vi hình chữ nhật $OMNP$ bằng $10$ cm, tính độ dài cạnh $OM$ (đơn vị: cm).
+F {ax:[-1.5,6,-1.4,9.4],u:32,p:{A:[4,0,'ne'],B:[0,8,'ne'],M:[3,0,'s'],N:[3,2,'ne'],P:[0,2,'w']},sg:['A B','M N','N P'],fill:[[[0,0],[3,0],[3,2],[0,2]]]}
+A 3
+V (8-5)/(2-1)
+E Đường thẳng $AB$ có dạng $y = ax + 8$, đi qua $A(4; 0)$ nên $4a + 8 = 0$, $a = -2$: $y = -2x + 8$. Đặt $OM = x$ ($0 < x < 4$) thì $MN = -2x + 8$ (tung độ của $N$). Chu vi bằng $10$ nên $x + (-2x + 8) = 5$, $x = 3$ (thoả mãn). Vậy $OM = 3$ cm.
+#VD t3 TD,GQ
+Q Cho hàm số $y = f(x) = ax^2 + bx$. Biết $f(1) = 5$ và $f(-1) = 1$. Tính $f(2)$.
+A 16
+V ((5+1)/2)*4+((5-1)/2)*2
+E $f(1) = a + b = 5$ và $f(-1) = a - b = 1$. Từ $b = 5 - a$ được $a - (5 - a) = 1$, $2a = 6$, $a = 3$, $b = 2$. Vậy $f(2) = 3 · 4 + 2 · 2 = 16$.
+#VD t6 MH,GQ tt
+Q Bác Tư có $500$ triệu đồng, một phần gửi ngân hàng với lãi suất $6\%$ một năm, phần còn lại góp vốn kinh doanh. Sau một năm, phần góp vốn lãi $10\%$ nhưng phải nộp thuế bằng $5\%$ số tiền lãi đó. Tổng số tiền bác nhận thêm (sau thuế) là $37$ triệu đồng. Hỏi bác Tư đã góp vốn kinh doanh bao nhiêu triệu đồng?
+A 200
+V Math.round((37-30)/(0.095-0.06))
+E Gọi $x$ (triệu đồng) là số tiền góp vốn ($0 ≤ x ≤ 500$). Tiền lãi ngân hàng là $0,06(500 - x)$. Tiền lãi góp vốn sau thuế là $0,95 · 0,1x = 0,095x$. Ta có $0,06(500 - x) + 0,095x = 37$, $30 + 0,035x = 37$, $0,035x = 7$, $x = 200$ (thoả mãn). Vậy bác Tư góp vốn $200$ triệu đồng.

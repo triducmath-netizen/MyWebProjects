@@ -1,0 +1,329 @@
+{
+  "grade": 9,
+  "chapter": "Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+  "topic": "Bài 26. Xác suất của biến cố liên quan tới phép thử",
+  "exams": [
+    {
+      "slug": "toan9-bai26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu-gioi-01",
+      "title": "Bài 26. Xác suất của biến cố liên quan tới phép thử — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tính xác suất trong các phép thử gồm hai hành động, lấy không trả lại, xếp chỗ, kết hợp với phương trình và bài toán suy ngược.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm hai hành động độc lập nhau",
+          "kien_thuc": "Lập bảng các kết quả đồng khả năng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc cân đối hai lần liên tiếp. Xác suất để số chấm xuất hiện ở hai lần gieo hơn kém nhau $2$ là",
+          "options": [
+            "$\\dfrac{1}{9}$",
+            "$\\dfrac{2}{9}$",
+            "$\\dfrac{5}{18}$",
+            "$\\dfrac{1}{4}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Không gian mẫu có $36$ kết quả đồng khả năng. Các kết quả thuận lợi là $(1, 3); (3, 1); (2, 4); (4, 2); (3, 5); (5, 3); (4, 6); (6, 4)$. Xác suất là $\\dfrac{8}{36} = \\dfrac{2}{9}$. Phương án A chỉ tính các trường hợp lần sau lớn hơn lần trước. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Kết quả thuận lợi cho biến cố",
+          "kien_thuc": "Mô tả và đếm các kết quả thuận lợi",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp. Số kết quả thuận lợi cho biến cố \"Tích số chấm xuất hiện ở hai lần gieo là số chính phương\" là",
+          "options": [
+            "$6$",
+            "$7$",
+            "$10$",
+            "$8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,6),day(1,6),(x,y)=>Number.isInteger(Math.sqrt(x*y)))})()",
+          "explanation": "Nếu hai số chấm bằng nhau thì tích là số chính phương: có $6$ kết quả. Nếu hai số chấm khác nhau thì chỉ có $1 \\cdot  4 = 4 = 2^2$, ứng với $(1, 4); (4, 1)$. Vậy có $8$ kết quả thuận lợi. Phương án A bỏ sót hai kết quả sau. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất khi lấy lần lượt không trả lại",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $6$ tấm thẻ cùng loại ghi các số từ $1$ đến $6$. Rút ngẫu nhiên lần lượt hai tấm thẻ, tấm thẻ rút ra lần đầu không trả lại vào hộp. Xác suất để tích hai số trên hai tấm thẻ là số chẵn bằng",
+          "options": [
+            "$\\dfrac{4}{5}$",
+            "$\\dfrac{3}{4}$",
+            "$\\dfrac{1}{5}$",
+            "$\\dfrac{3}{5}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Không gian mẫu có $36 - 6 = 30$ kết quả đồng khả năng. Tích là số lẻ khi cả hai số đều lẻ, gồm $6$ kết quả $(1, 3); (3, 1); (1, 5); (5, 1); (3, 5); (5, 3)$. Do đó có $30 - 6 = 24$ kết quả mà tích là số chẵn. Xác suất là $\\dfrac{24}{30} = \\dfrac{4}{5}$. Phương án B là kết quả khi rút có trả lại. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất trong bài toán xếp chỗ, chọn người",
+          "kien_thuc": "Liệt kê các cách xếp, cách chọn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bốn bạn An, Bình, Chi, Dũng xếp ngẫu nhiên thành một hàng dọc để vào thang máy. Xác suất để An đứng ngay trước hoặc ngay sau Bình là",
+          "options": [
+            "$\\dfrac{1}{4}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{1}{6}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Chỉ xét vị trí của An và Bình: kết quả là cặp $(a, b)$ với $a$, $b$ thuộc $\\{1; 2; 3; 4\\}$, $a \\ne b$, có $12$ kết quả đồng khả năng. Các kết quả thuận lợi là $(1, 2); (2, 1); (2, 3); (3, 2); (3, 4); (4, 3)$. Xác suất là $\\dfrac{6}{12} = \\dfrac{1}{2}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm yếu tố chưa biết khi biết xác suất",
+          "kien_thuc": "Lập phương trình từ công thức tính xác suất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng $2$ viên bi đỏ và $n$ viên bi xanh cùng khối lượng và kích thước. Lấy ngẫu nhiên lần lượt hai viên bi, viên lấy ra lần đầu không trả lại vào hộp. Biết xác suất lấy được hai viên bi đỏ là $\\dfrac{1}{15}$. Giá trị của $n$ là",
+          "options": [
+            "$4$",
+            "$5$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&ok(2/((n+2)*(n+1)),1/15),1,40)[0]})()",
+          "explanation": "Hộp có $n + 2$ viên bi nên không gian mẫu có $(n + 2)^2 - (n + 2) = (n + 2)(n + 1)$ kết quả đồng khả năng, trong đó có $2$ kết quả được hai viên bi đỏ. Ta có $\\dfrac{2}{(n + 2)(n + 1)} = \\dfrac{1}{15}$ nên $(n + 2)(n + 1) = 30$ hay $n^2 + 3n - 28 = 0$. Suy ra $n = 4$ hoặc $n = -7$ (loại). Vậy $n = 4$. Phương án C là tổng số viên bi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm hai hành động độc lập nhau",
+          "kien_thuc": "Lập bảng các kết quả đồng khả năng",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc cân đối hai lần liên tiếp, gọi $a$, $b$ là số chấm xuất hiện ở lần thứ nhất và lần thứ hai. Xác suất để phương trình $x^2 + ax + b = 0$ có nghiệm kép là",
+          "options": [
+            "$\\dfrac{1}{36}$",
+            "$\\dfrac{1}{18}$",
+            "$\\dfrac{1}{12}$",
+            "$\\dfrac{1}{9}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Phương trình có nghiệm kép khi $\\Delta = a^2 - 4b = 0$ hay $a^2 = 4b$. Do đó $a$ chẵn: $a = 2$ thì $b = 1$; $a = 4$ thì $b = 4$; $a = 6$ thì $b = 9$ (loại). Có $2$ kết quả thuận lợi là $(2, 1); (4, 4)$ trong $36$ kết quả đồng khả năng. Xác suất là $\\dfrac{2}{36} = \\dfrac{1}{18}$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm hai hành động độc lập nhau",
+          "kien_thuc": "Lập bảng các kết quả đồng khả năng",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "An và Bình chơi \"oẳn tù tì\": mỗi bạn ra ngẫu nhiên một trong ba hình kéo, búa, bao; kéo thắng bao, bao thắng búa, búa thắng kéo; hai hình giống nhau thì hoà. Xác suất để An thắng trong một lượt chơi là",
+          "options": [
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{1}{9}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{2}{9}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Viết kết quả dạng (hình của An, hình của Bình), có $9$ kết quả đồng khả năng. Các kết quả An thắng là (kéo, bao); (bao, búa); (búa, kéo). Xác suất là $\\dfrac{3}{9} = \\dfrac{1}{3}$. Phương án A quên trường hợp hoà. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm một hành động",
+          "kien_thuc": "Tỉ số giữa số kết quả thuận lợi và số phần tử của không gian mẫu",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên một số nguyên dương không vượt quá $100$. Xác suất để số được chọn chia hết cho $4$ hoặc chia hết cho $6$ là",
+          "options": [
+            "$0{,}41$",
+            "$0{,}25$",
+            "$0{,}08$",
+            "$0{,}33$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);return day(1,100).filter(x=>x%4===0||x%6===0).length/100})()",
+          "explanation": "Từ $1$ đến $100$ có $25$ số chia hết cho $4$ và $16$ số chia hết cho $6$. Trong đó có $8$ số chia hết cho cả $4$ và $6$ (tức là chia hết cho $12$) được đếm hai lần. Số kết quả thuận lợi là $25 + 16 - 8 = 33$. Xác suất là $\\dfrac{33}{100} = 0{,}33$. Phương án A quên trừ các số đếm hai lần. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm hai hành động độc lập nhau",
+          "kien_thuc": "Lập bảng các kết quả đồng khả năng",
+          "nang_luc": [
+            "GQ",
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một trò chơi ở hội xuân, người chơi quay mỗi tấm bìa ở hình bên một lần và thắng cuộc nếu tổng hai số mà mũi tên chỉ vào không nhỏ hơn $6$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-26/gioi-cau-09.svg",
+          "options": [
+            "Không gian mẫu của phép thử có $16$ phần tử.",
+            "Xác suất để người chơi thắng cuộc là $\\dfrac{5}{16}$.",
+            "Xác suất để tổng hai số là số chẵn bằng $\\dfrac{1}{2}$.",
+            "Trong các tổng có thể nhận được, tổng bằng $5$ có xác suất xảy ra lớn nhất."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return (()=>{const d=day(1,4),c=f=>dem(d,d,f);return [c(()=>true)===16,c((x,y)=>x+y>=6)===5,c((x,y)=>(x+y)%2===0)===8,[2,3,4,6,7,8].every(s=>c((x,y)=>x+y===s)<c((x,y)=>x+y===5))]})()})()",
+          "explanation": "a) Đúng. Bảng các kết quả có $4$ hàng, $4$ cột nên có $16$ phần tử.\nb) Sai. Các kết quả thuận lợi là $(2, 4); (3, 3); (4, 2); (3, 4); (4, 3); (4, 4)$ nên xác suất là $\\dfrac{6}{16} = \\dfrac{3}{8}$.\nc) Đúng. Có $4$ kết quả hai số cùng lẻ và $4$ kết quả hai số cùng chẵn, xác suất là $\\dfrac{8}{16} = \\dfrac{1}{2}$.\nd) Đúng. Các tổng $2; 3; 4; 5; 6; 7; 8$ lần lượt có $1; 2; 3; 4; 3; 2; 1$ kết quả thuận lợi nên tổng bằng $5$ có xác suất lớn nhất."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Xác suất khi lấy lần lượt không trả lại",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp đựng sáu quả bóng cùng khối lượng và kích thước như hình bên: các quả 1; 2; 3 màu đỏ, các quả 4; 5 màu xanh, quả 6 màu vàng. Lấy ngẫu nhiên lần lượt hai quả bóng, quả lấy ra lần đầu không trả lại vào hộp. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-26/gioi-cau-10.svg",
+          "options": [
+            "Xác suất để hai quả bóng lấy ra cùng màu là $\\dfrac{4}{15}$.",
+            "Xác suất để lấy được quả bóng vàng là $\\dfrac{1}{6}$.",
+            "Xác suất để cả hai quả bóng lấy ra đều màu đỏ là $\\dfrac{1}{4}$.",
+            "Xác suất để quả bóng lấy ra lần thứ hai màu đỏ là $\\dfrac{1}{2}$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return (()=>{const d=day(1,6),m=x=>x<4?1:x<6?2:3,c=f=>dem(d,d,(x,y)=>x!==y&&f(x,y))/30;return [ok(c((x,y)=>m(x)===m(y)),4/15),ok(c((x,y)=>x===6||y===6),1/6),ok(c((x,y)=>x<4&&y<4),1/4),ok(c((x,y)=>y<4),1/2)]})()})()",
+          "explanation": "a) Đúng. Không gian mẫu có $30$ kết quả đồng khả năng. Có $6$ kết quả hai quả cùng đỏ và $2$ kết quả hai quả cùng xanh; xác suất là $\\dfrac{8}{30} = \\dfrac{4}{15}$.\nb) Sai. Quả vàng có thể ở lần đầu ($5$ kết quả) hoặc lần sau ($5$ kết quả) nên xác suất là $\\dfrac{10}{30} = \\dfrac{1}{3}$.\nc) Sai. Có $6$ kết quả thuận lợi là $(1, 2); (2, 1); (1, 3); (3, 1); (2, 3); (3, 2)$ nên xác suất là $\\dfrac{6}{30} = \\dfrac{1}{5}$.\nd) Đúng. Với mỗi quả đỏ ở lần thứ hai có $5$ khả năng cho quả ở lần thứ nhất nên có $3 \\cdot  5 = 15$ kết quả thuận lợi, xác suất là $\\dfrac{15}{30} = \\dfrac{1}{2}$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác suất trong phép thử gồm hai hành động độc lập nhau",
+          "kien_thuc": "Lập bảng các kết quả đồng khả năng",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc cân đối hai lần liên tiếp. Tính xác suất để số chấm lớn nhất trong hai lần gieo bằng $5$ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,6),day(1,6),(x,y)=>Math.max(x,y)===5)/36})()",
+          "explanation": "Số chấm lớn nhất bằng $5$ khi có ít nhất một lần ra $5$ chấm và không có lần nào ra $6$ chấm. Các kết quả thuận lợi là $(5, 1); (5, 2); (5, 3); (5, 4); (5, 5); (1, 5); (2, 5); (3, 5); (4, 5)$, có $9$ kết quả. Xác suất là $\\dfrac{9}{36} = 0{,}25$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác suất trong bài toán xếp chỗ, chọn người",
+          "kien_thuc": "Liệt kê các cách xếp, cách chọn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đoàn tàu có $5$ toa. Hai bạn An và Bình không hẹn trước, mỗi bạn chọn ngẫu nhiên một toa để lên. Tính xác suất để hai bạn lên hai toa khác nhau (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,8",
+            "0.8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,5),day(1,5),(x,y)=>x!==y)/25})()",
+          "explanation": "Đánh số các toa từ $1$ đến $5$. Kết quả là cặp $(a, b)$ với $a$, $b$ là toa của An và Bình, có $25$ kết quả đồng khả năng. Có $5$ kết quả hai bạn lên cùng toa nên có $20$ kết quả hai bạn lên hai toa khác nhau. Xác suất là $\\dfrac{20}{25} = 0{,}8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm yếu tố chưa biết khi biết xác suất",
+          "kien_thuc": "Lập phương trình từ công thức tính xác suất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp $I$ đựng $4$ viên bi đỏ và $6$ viên bi xanh, hộp $II$ đựng $5$ viên bi đỏ và $n$ viên bi xanh; các viên bi có cùng khối lượng và kích thước. Lấy ngẫu nhiên từ mỗi hộp một viên bi. Biết xác suất để lấy được hai viên bi đỏ là $0{,}1$. Tìm $n$.",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&ok(4*5/(10*(5+n)),0.1),1,60)[0]})()",
+          "explanation": "Không gian mẫu có $10(5 + n)$ kết quả đồng khả năng, trong đó có $4 \\cdot  5 = 20$ kết quả lấy được hai viên bi đỏ. Ta có $\\dfrac{20}{10(5 + n)} = 0{,}1$ nên $5 + n = 20$, suy ra $n = 15$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác suất khi lấy lần lượt không trả lại",
+          "kien_thuc": "Loại các kết quả không thể xảy ra",
+          "nang_luc": [
+            "GQ",
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tổ có $2$ bạn nam và $3$ bạn nữ. Cô giáo chọn ngẫu nhiên lần lượt một bạn làm tổ trưởng và một bạn khác làm tổ phó. Tính xác suất để tổ trưởng và tổ phó cùng là nam hoặc cùng là nữ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,4",
+            "0.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const day=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),dem=(A,B,f)=>{let n=0;for(const x of A)for(const y of B)if(f(x,y))n++;return n};return dem(day(1,5),day(1,5),(x,y)=>x!==y&&(x<3)===(y<3))/20})()",
+          "explanation": "Kết quả là cặp (tổ trưởng, tổ phó) gồm hai bạn khác nhau, có $25 - 5 = 20$ kết quả đồng khả năng. Có $2$ kết quả cùng là nam và $3 \\cdot  2 = 6$ kết quả cùng là nữ. Xác suất là $\\dfrac{2 + 6}{20} = 0{,}4$."
+        }
+      ]
+    }
+  ]
+}

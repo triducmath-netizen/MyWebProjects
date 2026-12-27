@@ -1,0 +1,321 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-bai24-hoan-vi-chinh-hop-va-to-hop-tb-01",
+      "title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): công thức tính số hoán vị, chỉnh hợp, tổ hợp; phân biệt chỉnh hợp với tổ hợp; bài toán đếm đơn giản.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số các hoán vị của một tập hợp có $n$ phần tử ($n \\ge  1$) là",
+          "options": [
+            "$n^n$",
+            "$2n$",
+            "$n!$",
+            "$n(n - 1)$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số các hoán vị của tập hợp có $n$ phần tử là $P_n = n! = n \\cdot  (n - 1) \\cdots 2 \\cdot  1$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp, công thức tính $A_n^k$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với $k$, $n$ là các số tự nhiên và $1 \\le  k \\le  n$, số các chỉnh hợp chập $k$ của $n$ phần tử được tính bằng công thức",
+          "options": [
+            "$A_n^k = \\dfrac{n!}{(n - k)! \\, k!}$",
+            "$A_n^k = \\dfrac{n!}{(n - k)!}$",
+            "$A_n^k = \\dfrac{n!}{k!}$",
+            "$A_n^k = \\dfrac{(n - k)!}{n!}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Theo định nghĩa, $A_n^k = n(n - 1) \\cdots (n - k + 1) = \\dfrac{n!}{(n - k)!}$. Phương án A là công thức tính số tổ hợp $C_n^k$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Có $5$ bạn học sinh xếp thành một hàng dọc để vào lớp. Số cách xếp hàng là",
+          "options": [
+            "$25$",
+            "$5$",
+            "$60$",
+            "$120$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(5,5,()=>true)})()",
+          "explanation": "Mỗi cách xếp $5$ bạn thành một hàng dọc là một hoán vị của $5$ bạn. Vậy có $5! = 5 \\cdot  4 \\cdot  3 \\cdot  2 \\cdot  1 = 120$ cách. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tổ có $8$ học sinh. Cô giáo cần chọn $3$ bạn trong tổ để cùng trực nhật. Số cách chọn là",
+          "options": [
+            "$56$",
+            "$336$",
+            "$24$",
+            "$512$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(8,3,()=>true)})()",
+          "explanation": "Ba bạn được chọn có vai trò như nhau nên mỗi cách chọn là một tổ hợp chập $3$ của $8$. Số cách chọn là $C_8^3 = \\dfrac{8 \\cdot  7 \\cdot  6}{3 \\cdot  2 \\cdot  1} = 56$. Phương án B là $A_8^3$, đã kể cả thứ tự chọn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "TD",
+            "MH"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Câu yêu cầu nhận dạng mô hình đếm, không tính giá trị.",
+          "prompt": "Số cách thực hiện công việc nào sau đây bằng $C_{10}^3$?",
+          "options": [
+            "Chọn $3$ bạn từ $10$ bạn để cùng tham gia đội văn nghệ",
+            "Trao ba giải nhất, nhì, ba cho $3$ bạn trong $10$ bạn dự thi",
+            "Chọn một lớp trưởng, một lớp phó, một thủ quỹ từ $10$ bạn",
+            "Xếp $3$ bạn trong $10$ bạn vào ba chiếc ghế được đánh số"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Chọn $3$ bạn cùng vào đội văn nghệ thì không cần xếp thứ tự nên số cách chọn là $C_{10}^3$. Ba công việc còn lại đều phân biệt nhiệm vụ hoặc vị trí của từng bạn được chọn nên số cách thực hiện là $A_{10}^3$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $7$ điểm phân biệt như hình bên, trong đó không có ba điểm nào thẳng hàng. Số đoạn thẳng có hai đầu mút là hai trong $7$ điểm đó là",
+          "image": "hinh/bai-24/tb-cau-06.svg",
+          "options": [
+            "$42$",
+            "$14$",
+            "$49$",
+            "$21$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(7,2,()=>true)})()",
+          "explanation": "Mỗi đoạn thẳng ứng với một cách chọn $2$ điểm không kể thứ tự từ $7$ điểm. Vậy có $C_7^2 = \\dfrac{7 \\cdot  6}{2} = 21$ đoạn thẳng. Phương án A là $A_7^2$, đếm mỗi đoạn thẳng hai lần. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp, công thức tính $A_n^k$",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Có $10$ thí sinh dự thi hùng biện. Ban giám khảo trao một giải nhất, một giải nhì và một giải ba cho ba thí sinh khác nhau. Số kết quả trao giải có thể xảy ra là",
+          "options": [
+            "$120$",
+            "$720$",
+            "$30$",
+            "$1000$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(10,3,()=>true)})()",
+          "explanation": "Ba giải khác nhau nên mỗi kết quả là một chỉnh hợp chập $3$ của $10$. Số kết quả là $A_{10}^3 = 10 \\cdot  9 \\cdot  8 = 720$. Phương án A là $C_{10}^3$, chưa phân biệt các giải. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với $k$, $n$ là các số tự nhiên và $1 \\le  k \\le  n$, hệ thức nào sau đây đúng?",
+          "options": [
+            "$C_n^k = k! \\cdot  A_n^k$",
+            "$A_n^k = (n - k)! \\cdot  C_n^k$",
+            "$A_n^k = k! \\cdot  C_n^k$",
+            "$A_n^k = k \\cdot  C_n^k$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Chọn ra $k$ phần tử ($C_n^k$ cách) rồi xếp thứ tự chúng ($k!$ cách) thì được một chỉnh hợp chập $k$ của $n$. Do đó $A_n^k = k! \\cdot  C_n^k$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Lập số tự nhiên thoả mãn điều kiện",
+          "kien_thuc": "Vận dụng hoán vị, chỉnh hợp, tổ hợp để đếm số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải nhận dạng mô hình đếm và lập phép tính; kí hiệu trong ý chỉ để so sánh mô hình.",
+          "prompt": "Cho tập hợp $X = \\{1; 2; 3; 4; 5; 6; 7\\}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Mỗi số có $7$ chữ số khác nhau lập từ các phần tử của $X$ ứng với một hoán vị của $X$.",
+            "Số các số có ba chữ số khác nhau lập từ các phần tử của $X$ là $C_7^3$.",
+            "Tập hợp $X$ có $35$ tập con gồm ba phần tử.",
+            "Có $90$ số lẻ có ba chữ số khác nhau lập từ các phần tử của $X$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r},ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return [true,ch(7,3,()=>true)===C(7,3),tc(7,3,()=>true)===35,ch(7,3,s=>s[2]%2===1)===90]})()",
+          "explanation": "a) Đúng. Mỗi số như vậy là một cách sắp xếp thứ tự cả $7$ phần tử của $X$, tức là một hoán vị.\nb) Sai. Các chữ số có thứ tự nên số các số là $A_7^3 = 210$, không phải $C_7^3 = 35$.\nc) Đúng. Số tập con gồm ba phần tử là $C_7^3 = \\dfrac{7 \\cdot  6 \\cdot  5}{3 \\cdot  2 \\cdot  1} = 35$.\nd) Sai. Hàng đơn vị có $4$ cách ($1; 3; 5; 7$), hai chữ số còn lại có $A_6^2 = 30$ cách. Vậy có $4 \\cdot  30 = 120$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán đếm trong thực tế",
+          "kien_thuc": "Phối hợp hoán vị, chỉnh hợp, tổ hợp với quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một câu lạc bộ cờ vua có $6$ bạn nam và $4$ bạn nữ. Huấn luyện viên chọn $4$ bạn đi thi đấu. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $210$ cách chọn $4$ bạn bất kì.",
+            "Có $15$ cách chọn $4$ bạn đều là nam.",
+            "Có $21$ cách chọn $2$ bạn nam và $2$ bạn nữ.",
+            "Có $195$ cách chọn $4$ bạn trong đó có ít nhất một bạn nữ."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return (g=>[g(()=>true)===210,g(k=>k===0)===15,g(k=>k===2)===21,g(k=>k>0)===195])(f=>tc(10,4,s=>f(s.filter(x=>x>6).length)))})()",
+          "explanation": "a) Đúng. Có $C_{10}^4 = 210$ cách.\nb) Đúng. Có $C_6^4 = 15$ cách.\nc) Sai. Chọn $2$ nam có $C_6^2 = 15$ cách, chọn $2$ nữ có $C_4^2 = 6$ cách. Theo quy tắc nhân có $15 \\cdot  6 = 90$ cách; $21 = 15 + 6$ là dùng nhầm quy tắc cộng.\nd) Đúng. Lấy tất cả các cách chọn trừ đi các cách chọn toàn nam: $210 - 15 = 195$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đếm số cách sắp xếp bằng hoán vị",
+          "kien_thuc": "Hoán vị, công thức $P_n = n!$",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một cuộc thi điền kinh có $6$ vận động viên chạy trên $6$ đường chạy, mỗi người một đường. Hỏi có bao nhiêu cách xếp các vận động viên vào các đường chạy?",
+          "answer": [
+            "720"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(6,6,()=>true)})()",
+          "explanation": "Mỗi cách xếp $6$ vận động viên vào $6$ đường chạy là một hoán vị của $6$ phần tử. Vậy có $6! = 720$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Phân biệt và liên hệ giữa chỉnh hợp, tổ hợp",
+          "kien_thuc": "Mối liên hệ $A_n^k = k! \\cdot C_n^k$, tìm $n$ từ hệ thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ ($n \\ge  2$), biết $A_n^2 = 56$.",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return [...Array(50).keys()].find(n=>n>=2&&A(n,2)===56)})()",
+          "explanation": "$A_n^2 = n(n - 1) = 56 = 8 \\cdot  7$. Suy ra $n^2 - n - 56 = 0$, nên $n = 8$ (nhận) hoặc $n = -7$ (loại). Vậy $n = 8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Lục giác lồi trong hình bên có bao nhiêu đường chéo?",
+          "image": "hinh/bai-24/tb-cau-13.svg",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(6,2,()=>true)-6})()",
+          "explanation": "Nối hai đỉnh bất kì của lục giác được $C_6^2 = 15$ đoạn thẳng, trong đó có $6$ đoạn là cạnh. Vậy số đường chéo là $15 - 6 = 9$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp, công thức tính $C_n^k$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp có $5$ viên bi xanh và $4$ viên bi đỏ, các viên bi đôi một khác nhau. Hỏi có bao nhiêu cách chọn ra $3$ viên bi gồm $2$ viên bi xanh và $1$ viên bi đỏ?",
+          "answer": [
+            "40"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,3,s=>s.filter(x=>x<=5).length===2)})()",
+          "explanation": "Chọn $2$ viên bi xanh có $C_5^2 = 10$ cách, chọn $1$ viên bi đỏ có $4$ cách. Theo quy tắc nhân có $10 \\cdot  4 = 40$ cách."
+        }
+      ]
+    }
+  ]
+}

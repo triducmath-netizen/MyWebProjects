@@ -1,0 +1,308 @@
+@chapter Chương VII. Biểu thức đại số và đa thức một biến
+@topic Bài 26. Phép cộng và phép trừ đa thức một biến
+@file bai-26-phep-cong-va-phep-tru-da
+@slug bai26-phep-cong-va-phep-tru-da
+@hinh bai-26
+@t1 Cộng các đa thức một biến | Phép cộng đa thức một biến
+@t2 Trừ hai đa thức một biến | Phép trừ đa thức một biến, quy tắc dấu ngoặc
+@t3 Tìm đa thức chưa biết | Quan hệ giữa phép cộng và phép trừ đa thức
+@t4 Bậc và hệ số của tổng, hiệu | Bậc, hệ số của đa thức tổng và hiệu
+@t5 Giá trị và nghiệm của tổng, hiệu | Giá trị và nghiệm của đa thức
+@t6 Bài toán thực tế | Vận dụng cộng, trừ đa thức vào thực tế
+
+## tb CDABBACD cộng, trừ hai đa thức một biến, quy tắc dấu ngoặc, bậc và hệ số của tổng, hiệu.
+#NB t1 TD
+Q Tổng của hai đa thức $2x + 3$ và $x - 5$ là
+* $3x - 2$
+- $3x + 8$
+- $x + 8$
+- $2x - 2$
+V (()=>{const g=x=>2*x+3+x-5;return [same(x=>3*x-2,g),same(x=>3*x+8,g),same(x=>x+8,g),same(x=>2*x-2,g)]})()
+E $(2x + 3) + (x - 5) = (2x + x) + (3 - 5) = 3x - 2$. Phương án @3 là hiệu của hai đa thức.
+#NB t2 TD
+Q Bỏ dấu ngoặc trong biểu thức $5x^3 - (x^2 - 3x + 1)$ ta được
+* $5x^3 - x^2 + 3x - 1$
+- $5x^3 - x^2 - 3x + 1$
+- $5x^3 + x^2 - 3x + 1$
+- $5x^3 - x^2 + 3x + 1$
+V (()=>{const g=x=>5*x**3-(x*x-3*x+1);return [same(x=>5*x**3-x*x+3*x-1,g),same(x=>5*x**3-x*x-3*x+1,g),same(x=>5*x**3+x*x-3*x+1,g),same(x=>5*x**3-x*x+3*x+1,g)]})()
+E Trước ngoặc có dấu "$-$" nên phải đổi dấu tất cả các hạng tử trong ngoặc: $5x^3 - x^2 + 3x - 1$. Phương án @2 chỉ đổi dấu hạng tử đầu tiên.
+#NB t3 TD
+Q Cho ba đa thức $P$, $Q$, $R$ thoả mãn $P + Q = R$. Khẳng định nào sau đây đúng?
+* $P = R - Q$
+- $P = Q - R$
+- $P = R + Q$
+- $Q = P - R$
+E Từ $P + Q = R$ suy ra $P = R - Q$ và $Q = R - P$ (tương tự như với các số).
+#NB t4 TD
+Q Hệ số tự do của tổng hai đa thức $x^2 + 4$ và $3x - 7$ là
+* $-3$
+- $11$
+- $3$
+- $4$
+V 4-7
+E Hệ số tự do của tổng bằng tổng hai hệ số tự do: $4 + (-7) = -3$. Phương án @3 là hệ số của $x$.
+#TH t1 TD
+Q Kết quả của phép tính $(x^3 - 2x^2 + 5) + (3x^2 - x - 1)$ là
+* $x^3 + x^2 - x + 4$
+- $x^3 - 5x^2 - x + 4$
+- $4x^3 - 3x^2 + 4$
+- $x^3 + x^2 - x + 6$
+V (()=>{const g=x=>x**3-2*x*x+5+3*x*x-x-1;return [same(x=>x**3+x*x-x+4,g),same(x=>x**3-5*x*x-x+4,g),same(x=>4*x**3-3*x*x+4,g),same(x=>x**3+x*x-x+6,g)]})()
+E Nhóm các hạng tử cùng bậc: $x^3 + (-2x^2 + 3x^2) - x + (5 - 1) = x^3 + x^2 - x + 4$. Phương án @3 cộng nhầm các hạng tử không cùng bậc.
+#TH t2 TD
+Q Kết quả của phép tính $(4x^2 - 3x + 2) - (x^2 - 5x + 6)$ là
+* $3x^2 + 2x - 4$
+- $3x^2 - 8x + 8$
+- $3x^2 - 8x - 4$
+- $5x^2 - 8x + 8$
+V (()=>{const g=x=>4*x*x-3*x+2-(x*x-5*x+6);return [same(x=>3*x*x+2*x-4,g),same(x=>3*x*x-8*x+8,g),same(x=>3*x*x-8*x-4,g),same(x=>5*x*x-8*x+8,g)]})()
+E $4x^2 - 3x + 2 - x^2 + 5x - 6 = 3x^2 + 2x - 4$. Phương án @2 chỉ đổi dấu hạng tử $x^2$; phương án @4 là tổng của hai đa thức.
+#TH t5 TD
+Q Cho hai đa thức $P(x)$ và $Q(x)$ có $P(2) = 5$ và $Q(2) = -3$. Giá trị của đa thức $H(x) = P(x) - Q(x)$ tại $x = 2$ là
+* $8$
+- $2$
+- $-8$
+- $-15$
+V 5-(-3)
+E $H(2) = P(2) - Q(2) = 5 - (-3) = 8$. Phương án @2 là giá trị của tổng $P(x) + Q(x)$ tại $x = 2$.
+#TH t6 MH tt
+Q Mỗi quyển vở giá $8$ nghìn đồng, mỗi chiếc bút giá $5$ nghìn đồng. Lan mua $x$ quyển vở và $1$ chiếc bút; Minh cũng mua $x$ quyển vở và mua $3$ chiếc bút. Tổng số tiền (nghìn đồng) hai bạn phải trả là
+* $16x + 20$
+- $8x + 20$
+- $16x + 15$
+- $36x$
+V (()=>{const g=x=>8*x+5+8*x+15;return [same(x=>16*x+20,g),same(x=>8*x+20,g),same(x=>16*x+15,g),same(x=>36*x,g)]})()
+E Lan trả $8x + 5$ (nghìn đồng), Minh trả $8x + 15$ (nghìn đồng). Tổng là $(8x + 5) + (8x + 15) = 16x + 20$ (nghìn đồng). Phương án @3 quên chiếc bút của Lan.
+#TH t4 TD
+Q Cho hai đa thức $A = 3x^2 - x + 4$ và $B = -3x^2 + 5x - 1$.
++ $A + B = 4x + 3$. || $A + B = (3x^2 - 3x^2) + (-x + 5x) + (4 - 1) = 4x + 3$.
+- Đa thức $A + B$ có bậc $2$. || $A + B = 4x + 3$ có bậc $1$ vì hai hạng tử bậc $2$ triệt tiêu nhau.
++ Đa thức $A - B$ có bậc $2$. || $A - B = 3x^2 - x + 4 + 3x^2 - 5x + 1 = 6x^2 - 6x + 5$ có bậc $2$.
++ Hệ số cao nhất của đa thức $A - B$ là $6$. || Hạng tử bậc cao nhất của $A - B$ là $6x^2$, hệ số là $6$.
+V (()=>{const A=x=>3*x*x-x+4,B=x=>-3*x*x+5*x-1;return [same(x=>A(x)+B(x),x=>4*x+3),3-3!==0,3+3!==0,same(x=>A(x)-B(x),x=>6*x*x-6*x+5)]})()
+#TH t6 MH,GT tt
+Q Một mảnh vườn hình tam giác $ABC$ có độ dài các cạnh (tính bằng mét) như hình vẽ. Người ta làm hàng rào kín quanh vườn.
+F {p:{B:[0,0,'sw!'],C:[5,0,'se!'],A:[3.93,3.85,'n!']},sg:['A B','B C','C A'],tx:[[1.3,2.2,'2x + 1'],[2.5,-0.35,'2x'],[5.15,2,'x + 3']]}
++ Tổng độ dài hàng rào là $5x + 4$ (m). || Chu vi: $(2x + 1) + 2x + (x + 3) = 5x + 4$ (m).
++ Cạnh $AB$ dài hơn cạnh $AC$ là $x - 2$ (m). || $(2x + 1) - (x + 3) = 2x + 1 - x - 3 = x - 2$ (m).
+- Khi $x = 5$, tổng độ dài hàng rào là $25$ m. || $5 · 5 + 4 = 29$ (m).
++ Nếu hàng rào dài $44$ m thì $x = 8$. || $5x + 4 = 44$ nên $5x = 40$, suy ra $x = 8$.
+V (()=>{const P=x=>2*x+1+2*x+x+3;return [same(P,x=>5*x+4),same(x=>2*x+1-(x+3),x=>x-2),P(5)===25,P(8)===44]})()
+#TH t4 TD
+Q Tìm bậc của đa thức $(x^4 + 2x^3) - (x^4 - x + 1)$.
+A 3
+V (()=>{const c={4:1-1,3:2,1:1,0:-1};return Math.max(...Object.keys(c).filter(k=>c[k]!==0).map(Number))})()
+E $(x^4 + 2x^3) - (x^4 - x + 1) = x^4 + 2x^3 - x^4 + x - 1 = 2x^3 + x - 1$. Đa thức này có bậc $3$.
+#TH t3 GQ
+Q Đa thức $A$ thoả mãn $A + (x^2 - 3x) = 4x^2 + 2x - 7$. Tìm hệ số của $x$ trong đa thức $A$.
+A 5
+V 2+3
+E $A = (4x^2 + 2x - 7) - (x^2 - 3x) = 4x^2 + 2x - 7 - x^2 + 3x = 3x^2 + 5x - 7$. Hệ số của $x$ là $5$.
+#VD t6 MH,GQ tt
+Q Kho thứ nhất có $50$ tấn gạo và mỗi ngày nhập thêm $3$ tấn. Kho thứ hai có $80$ tấn gạo và mỗi ngày xuất đi $2$ tấn. Sau bao nhiêu ngày thì tổng số gạo trong hai kho là $142$ tấn?
+A 12
+V (142-130)/(3-2)
+E Sau $x$ ngày, kho thứ nhất có $50 + 3x$ (tấn), kho thứ hai có $80 - 2x$ (tấn). Tổng là $(50 + 3x) + (80 - 2x) = x + 130$ (tấn). Ta có $x + 130 = 142$ nên $x = 12$ (ngày).
+#VD t5 GQ,TD
+Q Cho hai đa thức $A(x) = x^2 + ax + 1$ và $B(x) = 2x^2 - 5x + 3$. Tìm số $a$ để $x = 1$ là nghiệm của đa thức $A(x) + B(x)$.
+A -2
+V -(1+1+2-5+3)
+E $A(x) + B(x) = 3x^2 + (a - 5)x + 4$. $x = 1$ là nghiệm khi $3 + a - 5 + 4 = 0$, tức là $a + 2 = 0$. Vậy $a = -2$.
+
+## kha BADCCBDA cộng, trừ nhiều đa thức, tìm đa thức chưa biết, bậc và nghiệm của tổng, hiệu, bài toán lợi nhuận và chuyển động.
+#NB t1 TD
+Q Tổng của hai đa thức $x^2 - 1$ và $1 - x^2$ bằng
+* $0$
+- $2x^2$
+- $-2$
+- $2x^2 - 2$
+V (()=>{const g=x=>x*x-1+1-x*x;return [same(()=>0,g),same(x=>2*x*x,g),same(()=>-2,g),same(x=>2*x*x-2,g)]})()
+E $(x^2 - 1) + (1 - x^2) = (x^2 - x^2) + (-1 + 1) = 0$. Phương án @4 là hiệu $(x^2 - 1) - (1 - x^2)$.
+#TH t2 TD
+Q Kết quả của phép tính $(5x^3 - 2x + 1) - (5x^3 + x^2 - 4x)$ là
+* $-x^2 + 2x + 1$
+- $x^2 - 6x + 1$
+- $-x^2 - 6x + 1$
+- $10x^3 - x^2 + 2x + 1$
+V (()=>{const g=x=>5*x**3-2*x+1-(5*x**3+x*x-4*x);return [same(x=>-x*x+2*x+1,g),same(x=>x*x-6*x+1,g),same(x=>-x*x-6*x+1,g),same(x=>10*x**3-x*x+2*x+1,g)]})()
+E $5x^3 - 2x + 1 - 5x^3 - x^2 + 4x = -x^2 + 2x + 1$. Phương án @3 quên đổi dấu của $-4x$.
+#TH t3 GQ
+Q Đa thức $M$ thoả mãn $M - (2x^2 - x + 3) = x^2 + 4x - 5$ là
+* $3x^2 + 3x - 2$
+- $-x^2 + 5x - 8$
+- $x^2 - 5x + 8$
+- $3x^2 + 5x - 2$
+V (()=>{const g=x=>x*x+4*x-5+2*x*x-x+3;return [same(x=>3*x*x+3*x-2,g),same(x=>-x*x+5*x-8,g),same(x=>x*x-5*x+8,g),same(x=>3*x*x+5*x-2,g)]})()
+E $M = (x^2 + 4x - 5) + (2x^2 - x + 3) = 3x^2 + 3x - 2$. Phương án @2 lấy hiệu thay vì tổng.
+#TH t1 TD
+Q Thu gọn biểu thức $(x^2 + 2x) + (3 - 5x) + (2x^2 - 1)$ ta được
+* $3x^2 - 3x + 2$
+- $3x^2 + 7x + 2$
+- $3x^2 - 3x + 4$
+- $x^2 - 3x + 2$
+V (()=>{const g=x=>x*x+2*x+3-5*x+2*x*x-1;return [same(x=>3*x*x-3*x+2,g),same(x=>3*x*x+7*x+2,g),same(x=>3*x*x-3*x+4,g),same(x=>x*x-3*x+2,g)]})()
+E $(x^2 + 2x^2) + (2x - 5x) + (3 - 1) = 3x^2 - 3x + 2$. Phương án @2 cộng nhầm $2x + 5x$.
+#TH t4 TD
+Q Cho hai đa thức $A$ và $B$ cùng có bậc $3$, biết $A + B$ khác đa thức không. Khẳng định nào sau đây đúng?
+* Bậc của $A + B$ không vượt quá $3$
+- Bậc của $A + B$ luôn bằng $3$
+- Bậc của $A + B$ luôn bằng $6$
+- Bậc của $A + B$ luôn nhỏ hơn $3$
+E Khi cộng, các hạng tử bậc $3$ cộng với nhau, có thể còn hạng tử bậc $3$ hoặc triệt tiêu; không xuất hiện hạng tử bậc cao hơn $3$. Ví dụ $(x^3 + x) + (-x^3 + 1) = x + 1$ có bậc $1$; $x^3 + x^3 = 2x^3$ có bậc $3$.
+#VD t4 GQ
+Q Cho hai đa thức $A = ax^3 + 2x^2 - 1$ và $B = -4x^3 + x + 5$ ($a$ là số cho trước). Đa thức $A + B$ có bậc $2$ khi $a$ bằng
+* $4$
+- $-4$
+- $0$
+- $2$
+V 0-(-4)
+E $A + B = (a - 4)x^3 + 2x^2 + x + 4$. Đa thức này có bậc $2$ khi $a - 4 = 0$, tức là $a = 4$. Phương án @3 cho $A$ có bậc $2$ nhưng khi đó $A + B$ có bậc $3$.
+#VD t6 MH,GQ tt
+Q Một xưởng bán mỗi chiếc móc khoá với giá $25$ nghìn đồng. Chi phí để làm $x$ chiếc móc khoá gồm $10$ nghìn đồng tiền vật liệu cho mỗi chiếc và $300$ nghìn đồng tiền thuê máy. Nếu bán hết $x$ chiếc thì số tiền lãi (nghìn đồng) là
+* $15x - 300$
+- $15x + 300$
+- $35x + 300$
+- $35x - 300$
+V (()=>{const g=x=>25*x-(10*x+300);return [same(x=>15*x-300,g),same(x=>15*x+300,g),same(x=>35*x+300,g),same(x=>35*x-300,g)]})()
+E Tiền bán hàng là $25x$, chi phí là $10x + 300$ (nghìn đồng). Tiền lãi: $25x - (10x + 300) = 25x - 10x - 300 = 15x - 300$ (nghìn đồng). Phương án @2 quên đổi dấu số $300$ khi bỏ ngoặc.
+#VD t5 GQ
+Q Cho $A(x) = x^2 + 5x - 3$ và $B(x) = x^2 + 2x + 6$. Nghiệm của đa thức $H(x) = A(x) - B(x)$ là
+* $3$
+- $-3$
+- $1$
+- $-1$
+V 9/3
+E $H(x) = x^2 + 5x - 3 - x^2 - 2x - 6 = 3x - 9$. $H(x) = 0$ khi $3x = 9$, tức là $x = 3$. Phương án @4 do quên đổi dấu số $6$: $3x + 3$.
+#TH t2 TD
+Q Cho hai đa thức $P(x) = x^3 - 3x^2 + 2$ và $Q(x) = -x^3 + 4x^2 - x + 1$.
++ $P(x) + Q(x) = x^2 - x + 3$. || Cộng các hạng tử cùng bậc: $(x^3 - x^3) + (-3x^2 + 4x^2) - x + (2 + 1) = x^2 - x + 3$.
++ $P(x) - Q(x) = 2x^3 - 7x^2 + x + 1$. || $x^3 - 3x^2 + 2 + x^3 - 4x^2 + x - 1 = 2x^3 - 7x^2 + x + 1$.
+- $Q(x) - P(x) = 2x^3 - 7x^2 + x + 1$. || $Q(x) - P(x)$ là đa thức đối của $P(x) - Q(x)$, bằng $-2x^3 + 7x^2 - x - 1$.
++ $P(1) + Q(1) = 3$. || $P(1) = 1 - 3 + 2 = 0$ và $Q(1) = -1 + 4 - 1 + 1 = 3$ nên tổng bằng $3$.
+V (()=>{const P=x=>x**3-3*x*x+2,Q=x=>-(x**3)+4*x*x-x+1;return [same(x=>P(x)+Q(x),x=>x*x-x+3),same(x=>P(x)-Q(x),x=>2*x**3-7*x*x+x+1),same(x=>Q(x)-P(x),x=>2*x**3-7*x*x+x+1),P(1)+Q(1)===3]})()
+#VD t6 MH,GQ tt
+Q Hai hãng taxi tính tiền cho quãng đường $x$ (km), $x > 1$, như sau: hãng thứ nhất $A(x) = 12x + 10$ (nghìn đồng), hãng thứ hai $B(x) = 10x + 22$ (nghìn đồng).
++ Chênh lệch $A(x) - B(x)$ bằng $2x - 12$ (nghìn đồng). || $A(x) - B(x) = 12x + 10 - 10x - 22 = 2x - 12$.
+- Với quãng đường $4$ km, đi hãng thứ nhất hết nhiều tiền hơn. || $A(4) - B(4) = 2 · 4 - 12 = -4 < 0$ nên hãng thứ nhất rẻ hơn $4$ nghìn đồng.
++ Với quãng đường $6$ km, hai hãng tính tiền bằng nhau. || $A(6) - B(6) = 2 · 6 - 12 = 0$.
+- Nếu lượt đi dùng hãng thứ nhất, lượt về dùng hãng thứ hai, mỗi lượt $10$ km, thì tổng số tiền là $232$ nghìn đồng. || $A(x) + B(x) = 22x + 32$. Với $x = 10$, tổng là $220 + 32 = 252$ (nghìn đồng).
+V (()=>{const A=x=>12*x+10,B=x=>10*x+22;return [same(x=>A(x)-B(x),x=>2*x-12),A(4)>B(4),A(6)===B(6),A(10)+B(10)===232]})()
+#TH t3 TD
+Q Cho $A = 2x^2 - 3x + 6$ và đa thức $B$ thoả mãn $A + B = 0$. Tính tổng tất cả các hệ số của $B$ (kể cả hệ số tự do).
+A -5
+V -2+3-6
+E $B = 0 - A = -2x^2 + 3x - 6$. Tổng các hệ số là $-2 + 3 - 6 = -5$.
+#VD t3 GQ
+Q Cho hai đa thức $P(x)$ và $Q(x)$ có $P(x) + Q(x) = 3x^2 + 1$ và $P(x) - Q(x) = x^2 - 4x + 5$. Tính $P(2)$.
+A 7
+V (3*4+1+4-8+5)/2
+E Cộng theo vế: $P(x) + P(x) = 4x^2 - 4x + 6$, suy ra $P(x) = 2x^2 - 2x + 3$. Vậy $P(2) = 8 - 4 + 3 = 7$.
+#VD t6 MH,GQ tt
+Q Một xe máy đi từ Hà Nội với vận tốc $40$ km/h. Sau đó $1,5$ giờ, một ô tô cũng xuất phát từ Hà Nội, đi cùng đường và cùng chiều với xe máy, với vận tốc $60$ km/h. Sau khi ô tô đi được bao nhiêu giờ thì đuổi kịp xe máy?
+A 3
+V 40*1.5/(60-40)
+E Khi ô tô đi được $x$ giờ thì ô tô đi được $60x$ (km), xe máy đi được $40(x + 1,5) = 40x + 60$ (km). Khoảng cách giữa hai xe là $(40x + 60) - 60x = 60 - 20x$ (km). Hai xe gặp nhau khi $60 - 20x = 0$, tức là $x = 3$ (giờ).
+#VDC t5 TD,GQ
+Q Cho hai đa thức $P(x) = x^2 + ax + b$ và $Q(x) = x^2 + bx + a$, trong đó $a$, $b$ là hai số khác nhau. Tìm nghiệm của đa thức $P(x) - Q(x)$.
+A 1
+V (()=>{const a=7,b=3;return (a-b)/(a-b)})()
+E $P(x) - Q(x) = ax + b - bx - a = (a - b)x - (a - b)$. Giá trị này bằng $0$ khi $(a - b)x = a - b$. Vì $a \ne b$ nên $x = 1$.
+
+## gioi DCABDBAC suy luận về bậc của tổng, hiệu, tìm hệ số chưa biết, tìm đa thức từ tổng và hiệu, bài toán lãi và chuyển động.
+#TH t3 TD
+Q Cho $A = x^2 - 2x$ và $B = 3x - 1$. Đa thức $C$ thoả mãn $A + B + C = 0$ là
+* $-x^2 - x + 1$
+- $x^2 + x - 1$
+- $-x^2 + 5x - 1$
+- $-x^2 - x - 1$
+V (()=>{const g=x=>-(x*x-2*x+3*x-1);return [same(x=>-x*x-x+1,g),same(x=>x*x+x-1,g),same(x=>-x*x+5*x-1,g),same(x=>-x*x-x-1,g)]})()
+E $A + B = x^2 + x - 1$ nên $C = -(x^2 + x - 1) = -x^2 - x + 1$. Phương án @2 là $A + B$, quên đổi dấu.
+#TH t2 TD
+Q Cho $P = 2x^2 + 1$, $Q = x^2 - 3x$ và $R = x^2 + 3x - 4$. Kết quả của $P - Q - R$ là
+* $5$
+- $-3$
+- $6x + 5$
+- $6x - 3$
+V (()=>{const g=x=>2*x*x+1-(x*x-3*x)-(x*x+3*x-4);return [same(()=>5,g),same(()=>-3,g),same(x=>6*x+5,g),same(x=>6*x-3,g)]})()
+E $Q + R = 2x^2 - 4$ nên $P - Q - R = P - (Q + R) = 2x^2 + 1 - 2x^2 + 4 = 5$. Phương án @2 quên đổi dấu số $-4$.
+#TH t5 TD
+Q Biết $x = 3$ là nghiệm của đa thức $P(x) + Q(x)$ và $P(3) = -8$. Giá trị của đa thức $P(x) - Q(x)$ tại $x = 3$ là
+* $-16$
+- $0$
+- $16$
+- $8$
+V -8-8
+E $P(3) + Q(3) = 0$ nên $Q(3) = 8$. Vậy $P(3) - Q(3) = -8 - 8 = -16$. Phương án @2 là giá trị của tổng, phương án @4 là $Q(3)$.
+#VD t4 TD
+Q Đa thức $x^3 + 1$ có thể viết thành tổng của
+* hai đa thức bậc bốn
+- hai đa thức bậc hai
+- một đa thức bậc hai và một đa thức bậc một
+- hai đa thức bậc nhất
+E Tổng của các đa thức có bậc không quá $2$ thì có bậc không quá $2$, không thể bằng $x^3 + 1$. Còn hai đa thức bậc bốn thì được, chẳng hạn $x^3 + 1 = (x^4 + x^3) + (-x^4 + 1)$.
+#VD t6 MH,GQ tt
+Q Một cửa hàng nhập $x$ chiếc áo ($x > 5$) với giá $80$ nghìn đồng một chiếc. Cửa hàng bán $x - 5$ chiếc với giá $120$ nghìn đồng một chiếc, $5$ chiếc cuối bán giảm giá còn $60$ nghìn đồng một chiếc. Số tiền lãi (nghìn đồng) là
+* $40x - 300$
+- $40x + 300$
+- $40x - 600$
+- $40x + 900$
+V (()=>{const g=x=>120*(x-5)+5*60-80*x;return [same(x=>40*x-300,g),same(x=>40*x+300,g),same(x=>40*x-600,g),same(x=>40*x+900,g)]})()
+E Tiền bán: $120(x - 5) + 5 · 60 = 120x - 600 + 300 = 120x - 300$ (nghìn đồng). Tiền nhập: $80x$ (nghìn đồng). Tiền lãi: $(120x - 300) - 80x = 40x - 300$ (nghìn đồng). Phương án @3 quên tiền bán $5$ chiếc cuối.
+#VD t3 GQ
+Q Cho hai đa thức $A$ và $B$ có $A + B = 4x^2 - 2x + 6$ và $A - B = 2x^2 + 4x - 2$. Đa thức $B$ là
+* $x^2 - 3x + 4$
+- $3x^2 + x + 2$
+- $2x^2 - 6x + 8$
+- $x^2 + 3x + 4$
+V (()=>{const g=x=>((4*x*x-2*x+6)-(2*x*x+4*x-2))/2;return [same(x=>x*x-3*x+4,g),same(x=>3*x*x+x+2,g),same(x=>2*x*x-6*x+8,g),same(x=>x*x+3*x+4,g)]})()
+E Trừ theo vế: $B + B = (4x^2 - 2x + 6) - (2x^2 + 4x - 2) = 2x^2 - 6x + 8$, suy ra $B = x^2 - 3x + 4$. Phương án @3 là $B + B$, phương án @2 là đa thức $A$.
+#VD t5 TD,GQ
+Q Cho $A(x) = x^{10} + x^9 + x^8 + \ldots + x + 1$ và $B(x) = x^{10} - x^9 + x^8 - x^7 + \ldots - x + 1$. Giá trị của $A(x) + B(x)$ tại $x = 1$ là
+* $12$
+- $11$
+- $22$
+- $10$
+V (()=>{let a=0,b=0;for(let k=0;k<=10;k++){a++;b+=k%2?-1:1}return a+b})()
+E $A(x)$ có $11$ hạng tử nên $A(1) = 11$. $B(x)$ có $6$ hạng tử mang dấu "+" (bậc chẵn) và $5$ hạng tử mang dấu "$-$" nên $B(1) = 6 - 5 = 1$. Tổng là $11 + 1 = 12$.
+#VDC t5 TD,GQ
+Q Cho $P(x) = x^2 + ax + b$ và $Q(x) = x^2 + 3x - 1$. Đa thức $P(x) - Q(x)$ không có nghiệm khi
+* $a = 3$ và $b \ne -1$
+- $a = 3$ và $b = -1$
+- $a \ne 3$ và $b$ bất kì
+- $a = 3$ và $b$ bất kì
+E $P(x) - Q(x) = (a - 3)x + (b + 1)$. Nếu $a \ne 3$ thì đây là đa thức bậc nhất, có đúng một nghiệm. Nếu $a = 3$ thì $P(x) - Q(x) = b + 1$ không phụ thuộc $x$; nó khác $0$ với mọi $x$ khi $b \ne -1$. Ở phương án @2, hiệu là đa thức không nên mọi $x$ đều là nghiệm.
+#VD t4 TD,GQ
+Q Cho hai đa thức $P(x) = 2x^2 + mx - 1$ và $Q(x) = -2x^2 + 3x + n$ ($m$, $n$ là các số cho trước).
++ $P(x) + Q(x) = (m + 3)x + n - 1$. || $(2x^2 - 2x^2) + (mx + 3x) + (n - 1) = (m + 3)x + n - 1$.
+- Đa thức $P(x) + Q(x)$ có bậc $2$ khi $m \ne -3$. || Hạng tử bậc $2$ triệt tiêu nên khi $m \ne -3$ đa thức $P(x) + Q(x)$ có bậc $1$.
++ Đa thức $P(x) - Q(x)$ có bậc $2$ với mọi $m$, $n$. || $P(x) - Q(x) = 4x^2 + (m - 3)x - 1 - n$ luôn có hạng tử $4x^2$ nên có bậc $2$.
++ Khi $m = -3$ và $n = 1$ thì $P(x) + Q(x)$ là đa thức không. || Khi đó $(m + 3)x + n - 1 = 0 · x + 0 = 0$.
+V (()=>{const P=(x,m)=>2*x*x+m*x-1,Q=(x,n)=>-2*x*x+3*x+n;return [same2((x,m)=>P(x,m)+Q(x,m+1),(x,m)=>(m+3)*x+m+1-1),2-2!==0,2+2!==0,same(x=>P(x,-3)+Q(x,1),()=>0)]})()
+#VD t6 MH,GQ tt
+Q Hai địa điểm $A$ và $B$ cách nhau $180$ km. Cùng một lúc, xe thứ nhất đi từ $A$ về phía $B$ với vận tốc $50$ km/h, xe thứ hai đi từ $B$ về phía $A$ với vận tốc $40$ km/h.
++ Sau $x$ giờ, tổng quãng đường hai xe đã đi là $90x$ (km). || $50x + 40x = 90x$ (km).
+- Khi hai xe chưa gặp nhau, khoảng cách giữa chúng sau $x$ giờ là $180 - 10x$ (km). || Hai xe đi ngược chiều nên khoảng cách là $180 - (50x + 40x) = 180 - 90x$ (km).
++ Hai xe gặp nhau sau $2$ giờ. || $180 - 90x = 0$ khi $x = 2$ (giờ).
+- Chỗ gặp nhau cách $A$ là $80$ km. || Khi gặp nhau, xe thứ nhất đã đi $50 · 2 = 100$ (km), nên chỗ gặp nhau cách $A$ là $100$ km và cách $B$ là $80$ km.
+V (()=>{const s=x=>180-50*x-40*x;return [same(x=>50*x+40*x,x=>90*x),same(s,x=>180-10*x),s(2)===0,50*2===80]})()
+#VD t3 GQ
+Q Cho $P(x) = ax^2 + bx + 1$ và $Q(x) = x^2 - 3x + b$. Biết $P(x) + Q(x) = 5x^2 + 2x + 6$ với mọi $x$. Tính tích $a · b$.
+A 20
+V (5-1)*(2+3)
+E $P(x) + Q(x) = (a + 1)x^2 + (b - 3)x + (1 + b)$. So sánh các hệ số: $a + 1 = 5$; $b - 3 = 2$; $1 + b = 6$. Suy ra $a = 4$, $b = 5$ và $a · b = 20$.
+#VD t5 TD,GQ
+Q Cho đa thức $P(x) = 2x^4 - 3x^3 + x^2 + 7x - 5$. Tính $P(1) + P(-1)$.
+A -4
+V (()=>{const P=x=>2*x**4-3*x**3+x*x+7*x-5;return P(1)+P(-1)})()
+E Khi cộng $P(1)$ và $P(-1)$, các hạng tử bậc lẻ triệt tiêu, các hạng tử bậc chẵn được tính hai lần: $2 · (2 + 1 - 5) = 2 · (-2) = -4$.
+#VD t6 MH,GQ tt
+Q Để ủng hộ đồng bào vùng lũ, mỗi bạn lớp 7A góp $20$ nghìn đồng, mỗi bạn lớp 7B góp $30$ nghìn đồng. Lớp 7B ít hơn lớp 7A $5$ bạn. Cả hai lớp góp được $1600$ nghìn đồng. Lớp 7A có bao nhiêu bạn?
+A 35
+V (1600+150)/50
+E Gọi $x$ là số bạn lớp 7A, lớp 7B có $x - 5$ bạn. Tổng số tiền: $20x + 30(x - 5) = 20x + 30x - 150 = 50x - 150$ (nghìn đồng). Ta có $50x - 150 = 1600$, suy ra $50x = 1750$ và $x = 35$.
+#VDC t5 TD,GQ
+Q Đa thức $P(x)$ thoả mãn $P(x) - P(x - 1) = x$ với mọi $x$. Tính $P(10) - P(4)$.
+A 45
+V [5,6,7,8,9,10].reduce((a,b)=>a+b)
+E Thay lần lượt $x = 5; 6; \ldots; 10$: $P(5) - P(4) = 5$; $P(6) - P(5) = 6$; …; $P(10) - P(9) = 10$. Cộng theo vế, các số hạng ở giữa triệt tiêu: $P(10) - P(4) = 5 + 6 + 7 + 8 + 9 + 10 = 45$.

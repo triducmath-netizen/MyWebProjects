@@ -1,0 +1,316 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Bài 38. Dữ liệu và thu thập dữ liệu
+@file bai-38-du-lieu-va-thu-thap-du
+@slug bai38-du-lieu-va-thu-thap-du-lieu
+@hinh bai-38
+@t1 Nhận biết số liệu và dữ liệu không phải là số | Dữ liệu, số liệu
+@t2 Tìm dữ liệu không hợp lí | Tính hợp lí của dữ liệu
+@t3 Chọn cách thu thập dữ liệu | Quan sát, làm thí nghiệm, lập phiếu hỏi, thu thập từ nguồn có sẵn
+@t4 Rút thông tin từ bảng, đoạn tin | Thu thập dữ liệu từ nguồn có sẵn
+@t5 Đọc bảng kiểm đếm | Ghi dữ liệu bằng gạch đếm
+@t6 Lập và xử lí phiếu hỏi | Thu thập dữ liệu bằng phiếu hỏi
+
+## tb BADCDBCA nhận biết số liệu, phát hiện dữ liệu không hợp lí, chọn cách thu thập dữ liệu và đọc bảng kiểm đếm.
+#NB t1 TD
+Q Dữ liệu nào sau đây là số liệu?
+* Cân nặng của các trẻ sơ sinh (đơn vị gam)
+- Quốc tịch của các học sinh trong một trường quốc tế
+- Tên món ăn yêu thích của các bạn trong tổ
+- Màu tóc của các diễn viên trong một vở kịch
+E Số liệu là dữ liệu dưới dạng số. Cân nặng được ghi bằng số; quốc tịch, tên món ăn, màu tóc không phải là số.
+#NB t1 TD
+Q Dữ liệu nào sau đây không phải là số liệu?
+* Tên các loài hoa trong vườn trường
+- Chiều cao của các cây trong vườn trường (đơn vị mét)
+- Số học sinh của mỗi lớp trong khối 6
+- Nhiệt độ lúc $7$ giờ sáng của các ngày trong tuần (đơn vị độ C)
+E Tên các loài hoa không phải là số nên không phải là số liệu. Ba dữ liệu còn lại đều được ghi bằng số.
+#NB t3 TD
+Q Để biết trong lớp có bao nhiêu bạn đeo kính, cách thu thập dữ liệu nào sau đây phù hợp nhất?
+* Quan sát và đếm trực tiếp trong lớp
+- Làm thí nghiệm
+- Tìm trong sách giáo khoa
+- Tra cứu trên một trang web về thời tiết
+E Có thể nhìn thấy ngay bạn nào đeo kính nên chỉ cần quan sát và đếm.
+#NB t3 TD
+Q Bạn Lan gieo một đồng xu $20$ lần và ghi lại mặt xuất hiện ở mỗi lần gieo. Lan đã thu thập dữ liệu bằng cách
+* làm thí nghiệm
+- lập phiếu hỏi
+- thu thập từ sách báo
+- thu thập từ trang web
+E Lan tự thực hiện việc gieo đồng xu nhiều lần và ghi lại kết quả, đó là làm thí nghiệm.
+#TH t2 TD
+Q Bạn An liệt kê tên một số loài thực vật như sau: dương xỉ, thông, rêu, đậu, cá chép, bưởi. Dữ liệu không hợp lí trong dãy trên là
+* cá chép
+- rêu
+- dương xỉ
+- thông
+E Cá chép là động vật, không phải là thực vật. Rêu, dương xỉ và thông đều là thực vật.
+#TH t2 TD
+Q Số học sinh của các lớp 6 trong một trường được ghi lại như sau: $35; \; 42; \; 38; \; -40; \; 41$. Dữ liệu không hợp lí là
+* $-40$
+- $35$
+- $42$
+- $38$
+V [35,42,38,-40,41].filter(x=>x<0||x%1)[0]
+E Số học sinh phải là số tự nhiên, không thể là số âm nên $-40$ là dữ liệu không hợp lí.
+#TH t5 GT
+Q Bảng dưới đây ghi kết quả gieo một đồng xu của bạn Mai (mỗi gạch ứng với một lần). Mai đã gieo đồng xu bao nhiêu lần?
+F {tly:{h:['Mặt','Số lần'],r:[['Sấp',13],['Ngửa',7]]}}
+* $20$
+- $13$
+- $7$
+- $18$
+V S(D)
+E Mỗi nhóm có gạch chéo gồm $5$ gạch. Mặt sấp xuất hiện $5 + 5 + 3 = 13$ lần, mặt ngửa xuất hiện $5 + 2 = 7$ lần. Mai đã gieo $13 + 7 = 20$ lần.
+#TH t6 MH tt
+Q Bạn Hoa muốn thu thập dữ liệu về phương tiện đến trường của các thầy, cô giáo. Câu hỏi nào sau đây nên có trong phiếu hỏi?
+* Thầy (cô) thường đến trường bằng phương tiện nào?
+- Nhà thầy (cô) ở đâu?
+- Thầy (cô) có thích đi xe buýt không?
+- Thầy (cô) đến trường lúc mấy giờ?
+E Câu hỏi phải cho đúng thông tin cần tìm là phương tiện đến trường. Ba câu hỏi còn lại cho biết nơi ở, sở thích, thời gian đến trường.
+#TH t4 GT tt
+Q Bảng dưới đây ghi dự báo thời tiết trong năm ngày. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Ngày','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],['Thời tiết','Mưa','Mưa','Không mưa','Mưa','Không mưa'],['Nhiệt độ cao nhất (°C)','34','29','28','31','26']]}
++ Dữ liệu về nhiệt độ cao nhất là số liệu. || Các nhiệt độ $34; 29; 28; 31; 26$ đều là số.
+- Dữ liệu về thời tiết (mưa, không mưa) là số liệu. || "Mưa", "Không mưa" không phải là số.
++ Có hai ngày được dự báo không mưa. || Đó là Thứ Tư và Thứ Sáu.
+- Ngày có nhiệt độ cao nhất là một ngày không mưa. || Nhiệt độ $34°\text{C}$ là của Thứ Hai, ngày được dự báo có mưa.
+V [D[2].every(x=>typeof x==='number'),D[1].every(x=>typeof x==='number'),C(D[1],x=>x==='Không mưa')===2,D[1][D[2].indexOf(Math.max(...D[2]))]==='Không mưa']
+#TH t5 GT,GQ tt
+Q Bạn Bình hỏi các bạn trong lớp về món ăn sáng yêu thích, mỗi bạn chọn đúng một món, rồi ghi kết quả vào bảng (mỗi gạch ứng với một bạn). Xét tính đúng sai của các khẳng định sau:
+F {tly:{h:['Món ăn','Số bạn chọn'],r:[['Phở',8],['Bánh mì',12],['Xôi',5],['Bún',7]]}}
++ Có $32$ bạn đã trả lời. || $8 + 12 + 5 + 7 = 32$ (bạn).
++ Bánh mì được nhiều bạn chọn nhất. || Bánh mì có $12$ bạn chọn, nhiều hơn các món khác.
+- Số bạn chọn phở nhiều hơn số bạn chọn xôi là $4$ bạn. || $8 - 5 = 3$ (bạn).
++ Số bạn chọn bún nhiều hơn số bạn chọn xôi là $2$ bạn. || $7 - 5 = 2$ (bạn).
+V [S(D)===32,Math.max(...D)===D[1],D[0]-D[2]===4,D[3]-D[2]===2]
+#TH t1 TD
+Q Trong các dữ liệu sau, có bao nhiêu dữ liệu là số liệu?
+Q (1) Thời gian sử dụng của các bóng đèn (đơn vị giờ); (2) Tên các đường phố trong một quận; (3) Số trang của các quyển sách; (4) Nghề nghiệp của bố mẹ các bạn trong lớp; (5) Điểm kiểm tra môn Toán của các bạn trong tổ.
+A 3
+V [1,0,1,0,1].reduce((a,b)=>a+b,0)
+E Các dữ liệu (1), (3), (5) được ghi bằng số nên là số liệu. Tên đường phố và nghề nghiệp không phải là số. Vậy có $3$ dữ liệu là số liệu.
+#TH t2 TD
+Q Tuổi của một số bạn học sinh lớp 6 được ghi lại như sau: $11; \; 12; \; 11; \; 110; \; 12; \; 11; \; -12$. Có bao nhiêu dữ liệu không hợp lí trong dãy trên?
+A 2
+V [11,12,11,110,12,11,-12].filter(x=>x<=0||x>20).length
+E Tuổi không thể là số âm nên $-12$ không hợp lí; học sinh lớp 6 không thể $110$ tuổi. Vậy có $2$ dữ liệu không hợp lí.
+#VD t4 GT,GQ tt
+Q Một bản tin của trường viết: "Trong đợt thu gom giấy vụn vừa qua, bốn khối lớp đã thu được tất cả $360$ kg giấy. Khối 6 thu được $95$ kg, khối 7 thu được $88$ kg, khối 8 thu được $102$ kg, còn lại là của khối 9." Khối 9 đã thu được bao nhiêu kilôgam giấy vụn?
+A 75
+V 360-95-88-102
+E Khối lượng giấy của khối 9 là $360 - 95 - 88 - 102 = 75$ (kg).
+#VD t5 GT
+Q Bạn Khoa gieo một con xúc xắc nhiều lần và ghi kết quả vào bảng (mỗi gạch ứng với một lần). Có bao nhiêu lần số chấm xuất hiện là số chẵn?
+F {tly:{h:['Số chấm','Số lần'],r:[['1',4],['2',6],['3',5],['4',7],['5',3],['6',5]]}}
+A 18
+V D[1]+D[3]+D[5]
+E Số chấm chẵn là $2; 4; 6$. Số lần xuất hiện tương ứng là $6; 7; 5$. Tổng là $6 + 7 + 5 = 18$ (lần).
+
+## kha ACDBBDCA phân biệt số liệu, đánh giá tính hợp lí của dữ liệu, chọn cách thu thập phù hợp và xử lí dữ liệu thu được.
+#TH t1 TD
+Q Dãy dữ liệu nào sau đây là dãy số liệu?
+* Số anh chị em ruột của các bạn trong tổ: $0; \; 1; \; 2; \; 1; \; 0$
+- Môn học yêu thích của các bạn trong tổ: Toán, Ngữ văn, Tin học
+- Màu mắt của các bạn trong tổ: đen, nâu, đen, nâu
+- Nơi sinh của các bạn trong tổ: Hà Nội, Huế, Cần Thơ
+E Chỉ có dãy số anh chị em ruột gồm các số. Ba dãy còn lại không gồm các số nên không phải là dãy số liệu.
+#TH t2 TD
+Q Bạn Nam liệt kê thủ đô của một số quốc gia châu Á như sau: Hà Nội, Bắc Kinh, Paris, Tokyo, Đà Nẵng, Viêng Chăn. Có bao nhiêu dữ liệu không hợp lí trong dãy trên?
+* $2$
+- $1$
+- $3$
+- $4$
+V [1,1,0,1,0,1].filter(x=>!x).length
+E Paris là thủ đô của nước Pháp (ở châu Âu); Đà Nẵng ở Việt Nam nhưng không phải là thủ đô. Vậy có $2$ dữ liệu không hợp lí. Phương án @2 bỏ sót một trong hai dữ liệu này.
+#TH t3 TD
+Q Muốn biết năm quốc gia có diện tích lớn nhất thế giới, cách thu thập dữ liệu phù hợp nhất là
+* tìm trong sách báo hoặc trên trang web đáng tin cậy
+- lập phiếu hỏi các bạn trong lớp
+- làm thí nghiệm
+- quan sát trực tiếp
+E Diện tích các quốc gia đã được công bố nên thu thập từ nguồn có sẵn là phù hợp nhất. Hỏi các bạn trong lớp thì thông tin có thể không chính xác.
+#VD t3 MH,TD tt
+Q Người ta muốn thống kê số người vượt đèn đỏ trong một ngày tại một ngã tư. Cách thu thập dữ liệu nào sau đây tốt nhất?
+* Đặt máy quay ở ngã tư rồi xem lại và đếm số người vượt đèn đỏ
+- Hỏi từng người đi qua ngã tư xem họ có vượt đèn đỏ không
+- Gieo xúc xắc rồi ghi lại kết quả
+- Quan sát ngã tư đó trong $1$ phút rồi ghi lại
+E Máy quay ghi được mọi trường hợp trong cả ngày. Người vi phạm có thể không trả lời đúng sự thật; quan sát trong $1$ phút không đủ cho cả ngày.
+#VD t5 GT
+Q Bảng dưới đây ghi số lượt đi học muộn trong một tháng của bốn tổ (mỗi gạch ứng với một lượt). Tổ có nhiều lượt đi muộn nhất hơn tổ có ít lượt đi muộn nhất bao nhiêu lượt?
+F {tly:{h:['Tổ','Số lượt đi muộn'],r:[['Tổ 1',5],['Tổ 2',9],['Tổ 3',3],['Tổ 4',6]]}}
+* $6$
+- $4$
+- $9$
+- $3$
+V Math.max(...D)-Math.min(...D)
+E Tổ 2 có nhiều lượt nhất là $9$ lượt, Tổ 3 có ít lượt nhất là $3$ lượt. Hiệu là $9 - 3 = 6$ (lượt). Phương án @2 so sánh Tổ 2 với Tổ 1.
+#VD t2 TD,GT tt
+Q Lớp 6A có $40$ học sinh. Bảng dưới đây ghi số anh chị em ruột của mỗi học sinh trong lớp. Bảng này có điểm không hợp lí vì
+F {tab:[['Số anh chị em ruột','0','1','2','3'],['Số học sinh','9','21','8','4']]}
+* tổng số học sinh trong bảng khác $40$
+- không có học sinh nào có $4$ anh chị em ruột
+- số anh chị em ruột không thể bằng $0$
+- số học sinh có $1$ anh chị em ruột quá nhiều
+V [S(D[1])!==40,false,false,false]
+E Tổng số học sinh trong bảng là $9 + 21 + 8 + 4 = 42$, khác số học sinh của lớp là $40$. Các lí do còn lại đều có thể xảy ra trong thực tế nên không phải là điều vô lí.
+#TH t6 MH tt
+Q Phiếu hỏi về phương tiện đến trường của học sinh có ba lựa chọn: đi bộ, xe đạp, xe buýt. Bạn An được bố chở đến trường bằng xe máy nên không biết chọn mục nào. Nên sửa phiếu hỏi như thế nào cho hợp lí nhất?
+* Thêm lựa chọn "Phương tiện khác"
+- Bỏ lựa chọn "Đi bộ"
+- Yêu cầu An chọn "Xe đạp"
+- Không phát phiếu cho An
+E Thêm lựa chọn "Phương tiện khác" thì mọi học sinh đều trả lời được đúng với thực tế của mình. Hai cách ở phương án @3 và phương án @4 làm dữ liệu thu được bị sai hoặc bị thiếu.
+#TH t4 GT
+Q Đọc đoạn văn: "Hè vừa rồi, gia đình Lan đi từ Hà Nội vào Huế, ghé Đà Nẵng tắm biển rồi đến Cần Thơ thăm bác Nam." Có bao nhiêu địa danh xuất hiện trong đoạn văn trên?
+* $4$
+- $5$
+- $3$
+- $6$
+V ['Hà Nội','Huế','Đà Nẵng','Cần Thơ'].length
+E Các địa danh là Hà Nội, Huế, Đà Nẵng, Cần Thơ. Lan và Nam là tên người. Phương án @2 tính cả tên một người.
+#VD t5 GT,GQ tt
+Q Bảng dưới đây ghi số điểm tốt trong tháng của ba bạn. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tên','Điểm 8','Điểm 9','Điểm 10'],['An','3','1','1'],['Bình','2','2','1'],['Chi','1','4','0']]}
+- Tên của ba bạn trong bảng là số liệu. || Tên người không phải là số nên không phải là số liệu.
+- Ba bạn có tất cả $5$ điểm 8. || $3 + 2 + 1 = 6$ (điểm 8).
++ Số điểm tốt của ba bạn bằng nhau. || An: $3 + 1 + 1 = 5$; Bình: $2 + 2 + 1 = 5$; Chi: $1 + 4 + 0 = 5$.
++ Số điểm 9 của cả ba bạn nhiều hơn số điểm 8 của cả ba bạn. || Có $1 + 2 + 4 = 7$ điểm 9 và $6$ điểm 8.
+V [false,D[1][0]+D[2][0]+D[3][0]===5,S(D[1])===S(D[2])&&S(D[2])===S(D[3]),D[1][1]+D[2][1]+D[3][1]>D[1][0]+D[2][0]+D[3][0]]
+#TH t3 TD
+Q Xét tính đúng sai của các khẳng định sau về cách thu thập dữ liệu:
++ Để biết mặt $6$ chấm xuất hiện bao nhiêu lần khi gieo một con xúc xắc $30$ lần, có thể làm thí nghiệm. || Thực hiện gieo $30$ lần và ghi lại kết quả.
++ Để biết môn thể thao yêu thích của các bạn trong lớp, có thể lập phiếu hỏi. || Sở thích của mỗi người chỉ biết được khi hỏi người đó, phiếu hỏi là cách phù hợp.
+- Để biết dân số của các nước Đông Nam Á, học sinh nên tự đi đếm. || Học sinh không thể tự đếm; nên thu thập từ nguồn có sẵn như sách báo, trang web.
++ Để biết số xe máy đi qua cổng trường từ $7$ giờ đến $7$ giờ $15$ phút, có thể quan sát và đếm. || Có thể đứng ở cổng trường quan sát và ghi lại số xe.
+V [true,true,false,true]
+#TH t1 TD
+Q Trong các dữ liệu sau về một số con sông, có bao nhiêu dữ liệu là số liệu?
+Q (1) Tên sông; (2) Chiều dài (đơn vị kilômét); (3) Số tỉnh, thành phố mà sông chảy qua; (4) Màu nước sông vào mùa lũ; (5) Độ sâu lớn nhất (đơn vị mét); (6) Số cây cầu bắc qua sông.
+A 4
+V [0,1,1,0,1,1].reduce((a,b)=>a+b,0)
+E Các dữ liệu (2), (3), (5), (6) được ghi bằng số. Tên sông và màu nước không phải là số. Vậy có $4$ dữ liệu là số liệu.
+#TH t2 TD
+Q Cân nặng (đơn vị kilôgam) của một số học sinh lớp 6 được ghi lại như sau: $38; \; 41; \; 4; \; 39; \; 405; \; 40; \; -42; \; 37$. Có bao nhiêu dữ liệu không hợp lí?
+A 3
+V [38,41,4,39,405,40,-42,37].filter(x=>x<15||x>120).length
+E Học sinh lớp 6 không thể nặng $4$ kg hay $405$ kg, cân nặng cũng không thể là số âm $-42$. Vậy có $3$ dữ liệu không hợp lí.
+#VD t5 GT,GQ tt
+Q Lớp 6B có $36$ học sinh bầu lớp trưởng, mỗi bạn chọn đúng một trong ba ứng cử viên là Hùng, Mai và Quân. Bảng dưới đây ghi số phiếu của Hùng và Mai (mỗi gạch ứng với một phiếu). Quân được bao nhiêu phiếu?
+F {tly:{h:['Ứng cử viên','Số phiếu'],r:[['Hùng',14],['Mai',9]]}}
+A 13
+V 36-S(D)
+E Hùng được $14$ phiếu, Mai được $9$ phiếu. Số phiếu của Quân là $36 - 14 - 9 = 13$.
+#VD t4 GT tt
+Q Bảng dưới đây ghi dự báo nhiệt độ (đơn vị độ C) trong sáu ngày. Có bao nhiêu ngày mà nhiệt độ cao nhất hơn nhiệt độ thấp nhất trên $5°\text{C}$?
+F {tab:[['Ngày','11','12','13','14','15','16'],['Thấp nhất','26','24','23','24','23','22'],['Cao nhất','34','29','28','31','26','28']]}
+A 3
+V C(D[2],(x,i)=>x-D[1][i]>5)
+E Chênh lệch nhiệt độ của sáu ngày lần lượt là $8; 5; 5; 7; 3; 6$. Các ngày có chênh lệch lớn hơn $5°\text{C}$ là ngày $11; 14; 16$. Có $3$ ngày.
+
+## gioi DBCACADB phát hiện sai sót trong dữ liệu, thiết kế cách thu thập dữ liệu và suy luận từ bảng kiểm đếm.
+#TH t1 TD
+Q Khi tìm hiểu về các cầu thủ của một đội bóng, cặp dữ liệu nào sau đây đều là số liệu?
+* Tuổi (năm) và chiều cao (xentimét)
+- Tên và tuổi (năm)
+- Quê quán và cân nặng (kilôgam)
+- Màu áo thi đấu và vị trí thi đấu
+E Tuổi và chiều cao đều được ghi bằng số. Tên, quê quán, màu áo và vị trí thi đấu không phải là số.
+#VD t2 TD
+Q Bạn Tú gieo một con xúc xắc nhiều lần và ghi lại số chấm xuất hiện như sau: $3; \; 5; \; 0; \; 6; \; 7; \; 2; \; 1; \; 4,5; \; 6$. Có bao nhiêu dữ liệu không hợp lí?
+* $3$
+- $2$
+- $1$
+- $4$
+V [3,5,0,6,7,2,1,4.5,6].filter(x=>![1,2,3,4,5,6].includes(x)).length
+E Số chấm xuất hiện chỉ có thể là $1; 2; 3; 4; 5; 6$. Các dữ liệu $0; 7; 4,5$ không hợp lí. Phương án @2 bỏ sót một trong ba dữ liệu này.
+#VD t4 GT,TD tt
+Q Bảng dưới đây ghi số học sinh của bốn lớp 6. Lớp nào bị ghi sai số liệu?
+F {tab:[['Lớp','6A','6B','6C','6D'],['Nam','20','19','22','18'],['Nữ','18','21','17','20'],['Tổng số','38','40','38','38']]}
+* Lớp 6C
+- Lớp 6A
+- Lớp 6B
+- Lớp 6D
+V [2,0,1,3].map(i=>D[1][i]+D[2][i]!==D[3][i])
+E Kiểm tra từng lớp: 6A có $20 + 18 = 38$; 6B có $19 + 21 = 40$; 6D có $18 + 20 = 38$ đều đúng. Lớp 6C có $22 + 17 = 39$ nhưng bảng ghi $38$.
+#VD t3 MH,TD tt
+Q Bạn Vân muốn biết hạt đậu nảy mầm nhanh hơn trong đất ẩm hay trong đất khô. Cách thu thập dữ liệu phù hợp nhất là
+* gieo các hạt đậu cùng loại vào một chậu đất ẩm và một chậu đất khô, hằng ngày ghi lại số hạt nảy mầm
+- hỏi các bạn trong lớp xem ai thích trồng đậu
+- đếm số hạt đậu có trong một gói hạt giống
+- gieo tất cả hạt đậu vào chậu đất ẩm rồi ghi lại số hạt nảy mầm
+E Cần làm thí nghiệm có cả hai điều kiện để so sánh. Cách cuối chỉ có dữ liệu về đất ẩm nên không so sánh được với đất khô.
+#VD t5 GT,TD
+Q Bốn bạn tập ném bóng vào rổ, mỗi bạn ném đúng $10$ lần. Bảng dưới đây ghi số lần ném trúng (mỗi gạch ứng với một lần). Dữ liệu của bạn nào không hợp lí?
+F {tly:{h:['Tên','Số lần trúng'],r:[['An',7],['Bình',9],['Chi',11],['Dũng',4]]}}
+* Chi
+- An
+- Bình
+- Dũng
+V [2,0,1,3].map(i=>D[i]>10)
+E Mỗi bạn chỉ ném $10$ lần nên số lần trúng không thể lớn hơn $10$. Bảng ghi Chi ném trúng $5 + 5 + 1 = 11$ lần, không hợp lí.
+#TH t4 GT tt
+Q Nhiệt độ thấp nhất (đơn vị độ C) trong mười ngày được ghi lại như sau: $27; \; 25; \; 26; \; 25; \; 28; \; 25; \; 26; \; 27; \; 25; \; 26$. Có bao nhiêu ngày nhiệt độ thấp nhất dưới $27°\text{C}$?
+* $7$
+- $9$
+- $4$
+- $3$
+V [27,25,26,25,28,25,26,27,25,26].filter(x=>x<27).length
+E Nhiệt độ $25°\text{C}$ xuất hiện $4$ ngày, $26°\text{C}$ xuất hiện $3$ ngày. Có $4 + 3 = 7$ ngày. Phương án @2 tính cả hai ngày có nhiệt độ đúng bằng $27°\text{C}$.
+#VD t6 MH,GQ tt
+Q Nhà trường phát $400$ phiếu hỏi ý kiến phụ huynh về giờ vào học. Trong các phiếu thu về có $215$ phiếu đồng ý, $122$ phiếu không đồng ý và $37$ phiếu không có ý kiến. Số phiếu chưa thu về là
+* $26$
+- $63$
+- $374$
+- $37$
+V 400-215-122-37
+E Số phiếu đã thu về là $215 + 122 + 37 = 374$. Số phiếu chưa thu về là $400 - 374 = 26$. Phương án @2 quên tính các phiếu không có ý kiến; phương án @3 là số phiếu đã thu về.
+#VD t2 TD,GQ
+Q Chiều cao (đơn vị xentimét) của một số học sinh lớp 6 được ghi lại như sau: $142; \; 150; \; 1,48; \; 139; \; 152$. Một dữ liệu không hợp lí do người ghi dùng nhầm đơn vị mét. Dữ liệu đó cần được sửa thành
+* $148$
+- $14,8$
+- $1 480$
+- $139$
+V 1.48*100
+E Dữ liệu $1,48$ không hợp lí vì học sinh không thể cao $1,48$ cm. Đổi $1,48$ m $= 148$ cm nên cần sửa thành $148$.
+#VD t5 GT,GQ tt
+Q Mỗi bạn trong lớp 6C chọn đúng một thể loại sách yêu thích. Kết quả được ghi trong bảng (mỗi gạch ứng với một bạn). Xét tính đúng sai của các khẳng định sau:
+F {tly:{h:['Thể loại','Số bạn chọn'],r:[['Truyện tranh',14],['Khoa học',9],['Lịch sử',6],['Văn học',11]]}}
++ Lớp 6C có $40$ học sinh. || $14 + 9 + 6 + 11 = 40$ (học sinh).
+- Số bạn chọn truyện tranh nhiều hơn tổng số bạn chọn sách khoa học và sách lịch sử. || $9 + 6 = 15 > 14$.
++ Dữ liệu về thể loại sách không phải là số liệu. || Tên thể loại sách không phải là số.
++ Nếu $3$ bạn đổi từ truyện tranh sang sách khoa học thì sách khoa học được nhiều bạn chọn nhất. || Khi đó khoa học có $12$ bạn, truyện tranh có $11$ bạn, văn học có $11$ bạn, lịch sử có $6$ bạn.
+V [S(D)===40,D[0]>D[1]+D[2],true,D[1]+3>Math.max(D[0]-3,D[2],D[3])]
+#VDC t4 GT,GQ tt
+Q Bảng dưới đây ghi số cây dự định trồng và số cây đã trồng của bốn lớp. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Lớp','6A','6B','6C','6D'],['Số cây dự định','40','35','45','50'],['Số cây đã trồng','42','35','39','54']]}
++ Lớp 6C trồng được ít cây hơn dự định. || $39 < 45$.
+- Chỉ có một lớp trồng được nhiều cây hơn dự định. || Có hai lớp là 6A ($42 > 40$) và 6D ($54 > 50$).
++ Tổng số cây bốn lớp đã trồng đúng bằng tổng số cây dự định. || Dự định: $40 + 35 + 45 + 50 = 170$; đã trồng: $42 + 35 + 39 + 54 = 170$.
+- Lớp có số cây đã trồng chênh lệch nhiều nhất so với dự định là lớp 6D. || Lớp 6D chênh lệch $4$ cây, lớp 6C chênh lệch $6$ cây.
+V (()=>{const a=D[1],b=D[2],c=a.map((x,i)=>Math.abs(b[i]-x));return [b[2]<a[2],b.filter((x,i)=>x>a[i]).length===1,S(a)===S(b),Math.max(...c)===c[3]]})()
+#VD t5 GT,TD
+Q Bạn Hà gieo một con xúc xắc nhiều lần và ghi kết quả vào bảng (mỗi gạch ứng với một lần). Có bao nhiêu lần số chấm xuất hiện là số nguyên tố?
+F {tly:{h:['Số chấm','Số lần'],r:[['1',7],['2',5],['3',8],['4',6],['5',9],['6',5]]}}
+A 22
+V D[1]+D[2]+D[4]
+E Các số nguyên tố từ $1$ đến $6$ là $2; 3; 5$. Số lần xuất hiện tương ứng là $5; 8; 9$. Tổng là $5 + 8 + 9 = 22$ (lần).
+#VD t2 TD
+Q Thân nhiệt (đơn vị độ C) của một số học sinh được ghi lại như sau: $36,5; \; 37; \; 365; \; 38,2; \; -36; \; 36,8; \; 3,7; \; 39$. Có bao nhiêu dữ liệu không hợp lí?
+A 3
+V [36.5,37,365,38.2,-36,36.8,3.7,39].filter(x=>x<34||x>43).length
+E Thân nhiệt của người vào khoảng $37°\text{C}$ (khi sốt có thể tới khoảng $40°\text{C}$). Các dữ liệu $365; -36; 3,7$ không hợp lí. Có $3$ dữ liệu.
+#VD t4 GT,GQ tt
+Q Một báo cáo viết: "Trường có $620$ học sinh, trong đó có $315$ học sinh nữ. Riêng khối 6 có $170$ học sinh, trong đó có $84$ học sinh nam." Ba khối còn lại (7, 8, 9) có tất cả bao nhiêu học sinh nữ?
+A 229
+V 315-(170-84)
+E Số học sinh nữ của khối 6 là $170 - 84 = 86$. Số học sinh nữ của ba khối còn lại là $315 - 86 = 229$.
+#VDC t6 GQ,TD
+Q Lớp 6D có $35$ học sinh. Trong một cuộc bình chọn, mỗi bạn phải chọn đúng hai trong ba địa điểm tham quan: bảo tàng, công viên, làng nghề. Bảng dưới đây ghi số lượt chọn của hai địa điểm (mỗi gạch ứng với một lượt). Có bao nhiêu bạn chọn làng nghề?
+F {tly:{h:['Địa điểm','Số lượt chọn'],r:[['Bảo tàng',27],['Công viên',22]]}}
+A 21
+V 35*2-S(D)
+E Mỗi bạn chọn hai địa điểm nên có tất cả $35 \cdot 2 = 70$ lượt chọn. Số lượt chọn làng nghề là $70 - 27 - 22 = 21$, tức là có $21$ bạn chọn làng nghề.

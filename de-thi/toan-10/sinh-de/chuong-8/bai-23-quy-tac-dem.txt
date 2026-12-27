@@ -1,0 +1,319 @@
+@chapter Chương VIII. Đại số tổ hợp
+@topic Bài 23. Quy tắc đếm
+@file bai-23-quy-tac-dem
+@slug bai23-quy-tac-dem
+@hinh bai-23
+@t1 Áp dụng quy tắc cộng | Quy tắc cộng
+@t2 Đếm bằng sơ đồ hình cây | Sơ đồ hình cây
+@t3 Áp dụng quy tắc nhân | Quy tắc nhân
+@t4 Kết hợp quy tắc cộng và quy tắc nhân | Phối hợp hai quy tắc đếm
+@t5 Đếm số tự nhiên thoả mãn điều kiện | Vận dụng quy tắc đếm để lập số
+@t6 Đếm khi các trường hợp có phần chung | Đếm số phần tử của hợp hai tập hợp
+
+## tb BDACCADB quy tắc cộng, quy tắc nhân, sơ đồ hình cây, lập số tự nhiên, bài toán thực tế.
+#NB t1 TD
+Q Một công việc có thể thực hiện theo một trong hai phương án. Phương án một có $m$ cách thực hiện, phương án hai có $n$ cách thực hiện (không trùng với cách nào của phương án một). Số cách thực hiện công việc là
+* $m + n$
+- $m \cdot n$
+- $m^n$
+- $m \cdot n - 1$
+E Công việc được hoàn thành theo một trong hai phương án rời nhau nên áp dụng quy tắc cộng: có $m + n$ cách. Phương án @2 là quy tắc nhân, chỉ dùng khi công việc gồm hai công đoạn liên tiếp.
+#NB t3 TD
+Q Một công việc phải hoàn thành qua hai công đoạn liên tiếp. Công đoạn một có $4$ cách thực hiện, với mỗi cách đó có $5$ cách thực hiện công đoạn hai. Số cách thực hiện công việc là
+* $20$
+- $9$
+- $25$
+- $16$
+V bo([[1,2,3,4],[1,2,3,4,5]])
+E Theo quy tắc nhân, số cách thực hiện công việc là $4 · 5 = 20$. Phương án @2 lấy $4 + 5 = 9$ là nhầm sang quy tắc cộng.
+#NB t1 MH tt
+Q Một quán ăn sáng có $4$ loại bánh mì và $3$ loại xôi. Bạn Lan muốn chọn đúng một món để ăn sáng. Số cách chọn của Lan là
+* $7$
+- $12$
+- $4$
+- $3$
+V 4+3
+E Lan chọn bánh mì ($4$ cách) hoặc chọn xôi ($3$ cách). Theo quy tắc cộng có $4 + 3 = 7$ cách. Phương án @2 lấy $4 · 3 = 12$ là số cách chọn khi ăn cả một bánh mì và một xôi.
+#TH t2 GT
+Q Sơ đồ hình cây trong hình bên mô tả các loại vé tàu mà một ga bán ra. Số loại vé khác nhau của ga đó là
+F cay(['vé tàu',['ngồi','cứng','mềm'],['nằm',['khoang 4','tầng 1','tầng 2'],['khoang 6','tầng 1','tầng 2','tầng 3']]],{dx:2.7})
+* $7$
+- $5$
+- $4$
+- $12$
+V 2+(2+3)
+E Mỗi loại vé ứng với một đường đi từ gốc đến ngọn của sơ đồ. Vé ngồi có $2$ loại; vé nằm có $2 + 3 = 5$ loại. Vậy có tất cả $2 + 5 = 7$ loại vé. Phương án @2 chỉ đếm vé nằm.
+#TH t3 MH tt
+Q Từ địa điểm A đến địa điểm B có $4$ con đường, từ địa điểm B đến địa điểm C có $2$ con đường (hình bên). Bạn Minh đi từ A đến C và phải đi qua B. Số cách chọn đường đi là
+F duong({A:[0,0,'w'],B:[4,0,'n'],C:[8,0,'e']},[['A','B',4],['B','C',2]])
+* $8$
+- $6$
+- $16$
+- $4$
+V bo([[1,2,3,4],[1,2]])
+E Minh thực hiện hai công đoạn: đi từ A đến B ($4$ cách), rồi đi từ B đến C ($2$ cách). Theo quy tắc nhân có $4 · 2 = 8$ cách. Phương án @2 lấy $4 + 2$ là dùng nhầm quy tắc cộng.
+#TH t5 TD
+Q Từ các chữ số $1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên có hai chữ số khác nhau?
+* $20$
+- $25$
+- $10$
+- $9$
+V so(10,99,d=>kd(d)&&d.every(x=>x>=1&&x<=5))
+E Chữ số hàng chục có $5$ cách chọn; chữ số hàng đơn vị khác chữ số hàng chục nên có $4$ cách chọn. Vậy có $5 · 4 = 20$ số. Phương án @2 không loại các số có hai chữ số giống nhau như $11$, $22$.
+#TH t5 TD
+Q Có bao nhiêu số tự nhiên có hai chữ số mà chữ số hàng chục là số lẻ, chữ số hàng đơn vị là số chẵn?
+* $25$
+- $20$
+- $10$
+- $45$
+V so(10,99,d=>d[0]%2===1&&d[1]%2===0)
+E Chữ số hàng chục thuộc $\{1; 3; 5; 7; 9\}$: $5$ cách. Chữ số hàng đơn vị thuộc $\{0; 2; 4; 6; 8\}$: $5$ cách. Vậy có $5 · 5 = 25$ số. Phương án @2 quên chữ số $0$ là số chẵn.
+#TH t6 MH,GT tt
+Q Trong lớp 10A có $18$ bạn thích bóng đá, $15$ bạn thích cầu lông, trong đó có $7$ bạn thích cả hai môn. Số bạn thích ít nhất một trong hai môn đó là
+F ven('Bóng đá','Cầu lông',['','7',''])
+* $26$
+- $33$
+- $40$
+- $19$
+V 18+15-7
+E Nếu lấy $18 + 15 = 33$ thì $7$ bạn thích cả hai môn bị đếm hai lần. Vậy số bạn thích ít nhất một môn là $18 + 15 - 7 = 26$. Phương án @2 chưa trừ phần đếm trùng.
+#TH t5 TD
+Q Xét các số tự nhiên có ba chữ số được lập từ các chữ số $0; 1; 2; 3; 4$. Xét tính đúng sai của các khẳng định sau:
++ Có $4$ cách chọn chữ số hàng trăm. || Chữ số hàng trăm khác $0$ nên thuộc $\{1; 2; 3; 4\}$, có $4$ cách.
+- Có tất cả $125$ số có ba chữ số. || Có $4 · 5 · 5 = 100$ số; $125 = 5 · 5 · 5$ là tính cả trường hợp chữ số hàng trăm bằng $0$.
++ Có $48$ số có ba chữ số khác nhau. || Hàng trăm có $4$ cách, hàng chục có $4$ cách, hàng đơn vị có $3$ cách: $4 · 4 · 3 = 48$ số.
+- Có $36$ số chẵn có ba chữ số khác nhau. || Nếu hàng đơn vị là $0$: có $4 · 3 = 12$ số. Nếu hàng đơn vị là $2$ hoặc $4$: có $2 · 3 · 3 = 18$ số. Tổng cộng $12 + 18 = 30$ số.
+V (g=>[bo([[1,2,3,4]])===4,g(d=>true)===125,g(d=>kd(d))===48,g(d=>kd(d)&&d[2]%2===0)===36])(f=>so(100,999,d=>d.every(x=>x<=4)&&f(d)))
+#TH t4 MH,GQ tt
+Q Một nhà hàng có $3$ món khai vị, $5$ món chính, $2$ loại kem và $4$ loại bánh ngọt. Món tráng miệng là một loại kem hoặc một loại bánh ngọt. Một thực đơn gồm một món khai vị, một món chính và một món tráng miệng. Xét tính đúng sai của các khẳng định sau:
++ Có $6$ cách chọn một món tráng miệng. || Chọn kem ($2$ cách) hoặc bánh ngọt ($4$ cách): $2 + 4 = 6$ cách.
++ Có $15$ cách chọn một món khai vị và một món chính. || Theo quy tắc nhân có $3 · 5 = 15$ cách.
+- Có $14$ thực đơn khác nhau. || Thực đơn gồm ba công đoạn chọn món nên có $3 · 5 · 6 = 90$ thực đơn; $14 = 3 + 5 + 6$ là dùng nhầm quy tắc cộng.
++ Nếu món tráng miệng phải là kem thì có $30$ thực đơn khác nhau. || Khi đó có $3 · 5 · 2 = 30$ thực đơn.
+V [2+4===6,3*5===15,3*5*(2+4)===14,3*5*2===30]
+#TH t3 TD
+Q Một người gieo một đồng xu $4$ lần liên tiếp, sau mỗi lần gieo ghi lại kết quả là sấp hay ngửa. Hỏi có bao nhiêu dãy kết quả có thể xảy ra?
+A 16
+V bo([[0,1],[0,1],[0,1],[0,1]])
+E Mỗi lần gieo có $2$ khả năng: sấp hoặc ngửa. Theo quy tắc nhân, số dãy kết quả là $2 · 2 · 2 · 2 = 16$.
+#TH t1 TD
+Q Có bao nhiêu số nguyên dương không vượt quá $40$ chia hết cho $7$ hoặc chia hết cho $11$?
+A 8
+V so(1,40,(d,n)=>n%7===0||n%11===0)
+E Các số chia hết cho $7$: $7; 14; 21; 28; 35$, có $5$ số. Các số chia hết cho $11$: $11; 22; 33$, có $3$ số. Không có số nào thuộc cả hai nhóm nên theo quy tắc cộng có $5 + 3 = 8$ số.
+#TH t3 MH tt
+Q Các ghế trong một phòng chiếu phim được gắn nhãn gồm một chữ cái in hoa trong $8$ chữ cái đầu của bảng chữ cái tiếng Anh, tiếp theo là một số nguyên từ $1$ đến $15$. Hỏi có thể gắn nhãn khác nhau cho nhiều nhất bao nhiêu ghế?
+A 120
+V 8*15
+E Chọn chữ cái có $8$ cách, chọn số có $15$ cách. Theo quy tắc nhân có $8 · 15 = 120$ nhãn, tức là gắn được cho nhiều nhất $120$ ghế.
+#VD t4 GQ
+Q Các con đường nối ba địa điểm A, B, C được mô tả trong hình bên: từ A đến B có $3$ đường, từ B đến C có $3$ đường và có $2$ đường đi thẳng từ A đến C không qua B. Hỏi có bao nhiêu cách đi từ A đến C, biết không đi qua địa điểm nào quá một lần?
+F duong({A:[0,0,'w'],B:[4,0,'s'],C:[8,0,'e']},[['A','B',3],['B','C',3],['A','C',2,2.1]])
+A 11
+V 3*3+2
+E Trường hợp đi qua B: có $3 · 3 = 9$ cách. Trường hợp đi thẳng: có $2$ cách. Hai trường hợp rời nhau nên theo quy tắc cộng có $9 + 2 = 11$ cách.
+
+## kha CADBBDAC sơ đồ hình cây, quy tắc nhân, đếm số thoả mãn điều kiện, các trường hợp có phần chung, phối hợp hai quy tắc đếm.
+#TH t2 TD,GT
+Q An và Bình chơi cờ, mỗi ván luôn có người thắng. Ai thắng $2$ ván trước thì thắng chung cuộc và trận đấu dừng lại. Dùng sơ đồ hình cây, hãy cho biết có bao nhiêu diễn biến khác nhau của trận đấu (tính theo người thắng từng ván).
+* $6$
+- $8$
+- $4$
+- $5$
+V bo([[0,1],[0,1]],s=>s[0]===s[1])+bo([[0,1],[0,1],[0,1]],s=>s[0]!==s[1])
+E Kí hiệu A, B là người thắng ván (An, Bình). Trận đấu dừng sau $2$ ván: AA, BB. Trận đấu dừng sau $3$ ván: ABA, ABB, BAA, BAB. Vậy có $2 + 4 = 6$ diễn biến. Phương án @2 lấy $2^3 = 8$ vì cho rằng luôn đấu đủ $3$ ván.
+#TH t3 MH tt
+Q Một giải bóng đá có $8$ đội thi đấu vòng tròn một lượt (hai đội bất kì gặp nhau đúng một trận). Số trận đấu của giải là
+* $28$
+- $56$
+- $64$
+- $36$
+V bo([[1,2,3,4,5,6,7,8],[1,2,3,4,5,6,7,8]],s=>s[0]<s[1])
+E Mỗi đội đá với $7$ đội còn lại, nên nếu tính theo từng đội thì có $8 · 7 = 56$ lượt. Mỗi trận được tính hai lần (cho hai đội) nên số trận là $56 : 2 = 28$. Phương án @2 quên chia cho $2$.
+#TH t5 TD
+Q Có bao nhiêu số tự nhiên có ba chữ số và chia hết cho $5$?
+* $180$
+- $200$
+- $90$
+- $162$
+V so(100,999,(d,n)=>n%5===0)
+E Chữ số hàng trăm có $9$ cách, hàng chục có $10$ cách, hàng đơn vị là $0$ hoặc $5$ nên có $2$ cách. Vậy có $9 · 10 · 2 = 180$ số. Phương án @2 quên điều kiện chữ số hàng trăm khác $0$.
+#TH t3 TD
+Q Số $n = 2^3 · 3^2 · 5$ có bao nhiêu ước nguyên dương?
+* $24$
+- $6$
+- $18$
+- $12$
+V so(1,360,(d,n)=>360%n===0)
+E Mỗi ước nguyên dương của $n$ có dạng $2^a · 3^b · 5^c$ với $a ∈ \{0; 1; 2; 3\}$, $b ∈ \{0; 1; 2\}$, $c ∈ \{0; 1\}$. Theo quy tắc nhân có $4 · 3 · 2 = 24$ ước. Phương án @2 nhân các số mũ $3 · 2 · 1$ mà quên trường hợp số mũ bằng $0$.
+#VD t4 MH,GQ tt
+Q Mã kho của một cửa hàng gồm $2$ hoặc $3$ kí tự: kí tự đầu tiên là một trong $5$ chữ cái $a, b, c, d, e$; mỗi kí tự còn lại là một chữ số từ $0$ đến $9$. Cửa hàng có thể tạo được bao nhiêu mã khác nhau?
+* $550$
+- $500$
+- $150$
+- $1000$
+V 5*10+5*10*10
+E Mã có $2$ kí tự: $5 · 10 = 50$ mã. Mã có $3$ kí tự: $5 · 10 · 10 = 500$ mã. Hai trường hợp rời nhau nên có $50 + 500 = 550$ mã. Phương án @2 bỏ sót trường hợp mã có $2$ kí tự.
+#VD t6 TD,GQ
+Q Có bao nhiêu số nguyên dương không vượt quá $100$ chia hết cho $4$ hoặc chia hết cho $6$?
+* $33$
+- $41$
+- $49$
+- $25$
+V so(1,100,(d,n)=>n%4===0||n%6===0)
+E Có $25$ số chia hết cho $4$, $16$ số chia hết cho $6$. Số chia hết cho cả $4$ và $6$ là số chia hết cho $12$, có $8$ số. Vậy có $25 + 16 - 8 = 33$ số. Phương án @2 lấy $25 + 16$ mà chưa trừ phần đếm trùng.
+#VD t5 GQ
+Q Có bao nhiêu số tự nhiên lẻ có ba chữ số khác nhau?
+* $320$
+- $360$
+- $405$
+- $450$
+V so(100,999,(d,n)=>kd(d)&&n%2===1)
+E Chọn chữ số hàng đơn vị trước: thuộc $\{1; 3; 5; 7; 9\}$, có $5$ cách. Chữ số hàng trăm khác $0$ và khác chữ số hàng đơn vị: $8$ cách. Chữ số hàng chục khác hai chữ số đã chọn: $8$ cách. Vậy có $5 · 8 · 8 = 320$ số. Phương án @2 lấy $9 · 8 · 5$, sai vì sau khi chọn hàng trăm và hàng chục thì số cách chọn chữ số lẻ ở hàng đơn vị không phải lúc nào cũng là $5$.
+#VD t4 GQ
+Q Trong hộp có $5$ chiếc bút xanh, $4$ chiếc bút đỏ và $3$ chiếc bút đen, các bút đôi một khác nhau. Số cách chọn hai chiếc bút khác màu là
+* $47$
+- $60$
+- $12$
+- $66$
+V 5*4+5*3+4*3
+E Có ba trường hợp rời nhau: xanh và đỏ có $5 · 4 = 20$ cách; xanh và đen có $5 · 3 = 15$ cách; đỏ và đen có $4 · 3 = 12$ cách. Tổng cộng $20 + 15 + 12 = 47$ cách. Phương án @2 lấy $5 · 4 · 3 = 60$ là số cách chọn ba bút đủ ba màu.
+#TH t6 MH,GT tt
+Q Khảo sát $40$ học sinh về sở thích: có $24$ bạn thích đọc sách, $19$ bạn thích xem phim, trong đó $8$ bạn thích cả hai (hình bên). Xét tính đúng sai của các khẳng định sau:
+F ven('Đọc sách','Xem phim',['','8',''],'40 bạn')
++ Có $16$ bạn chỉ thích đọc sách. || Số bạn chỉ thích đọc sách là $24 - 8 = 16$.
+- Có $43$ bạn thích ít nhất một trong hai hoạt động. || Phải trừ phần đếm trùng: $24 + 19 - 8 = 35$ bạn. Số $43$ còn vượt quá số học sinh được khảo sát.
++ Có $5$ bạn không thích cả đọc sách lẫn xem phim. || $40 - 35 = 5$ bạn.
++ Có $176$ cách chọn ra hai bạn, trong đó một bạn chỉ thích đọc sách và một bạn chỉ thích xem phim. || Có $16$ bạn chỉ thích đọc sách, $19 - 8 = 11$ bạn chỉ thích xem phim. Theo quy tắc nhân có $16 · 11 = 176$ cách.
+V [24-8===16,24+19-8===43,40-(24+19-8)===5,(24-8)*(19-8)===176]
+#VD t5 GQ
+Q Từ các chữ số $1; 2; 3; 4; 5; 6$ lập các số tự nhiên có ba chữ số. Xét tính đúng sai của các khẳng định sau:
+- Có tất cả $120$ số có ba chữ số. || Các chữ số được phép lặp lại nên có $6 · 6 · 6 = 216$ số.
++ Có $120$ số có ba chữ số khác nhau. || Có $6 · 5 · 4 = 120$ số.
++ Có $60$ số chẵn có ba chữ số khác nhau. || Hàng đơn vị có $3$ cách ($2; 4; 6$), hai chữ số còn lại có $5 · 4$ cách: $3 · 5 · 4 = 60$ số.
+- Có $80$ số lớn hơn $400$ có ba chữ số khác nhau. || Hàng trăm thuộc $\{4; 5; 6\}$: $3 · 5 · 4 = 60$ số.
+V (g=>[g(d=>true)===120,g(d=>kd(d))===120,g(d=>kd(d)&&d[2]%2===0)===60,g((d,n)=>kd(d)&&n>400)===80])(f=>so(100,999,(d,n)=>d.every(x=>x>=1&&x<=6)&&f(d,n)))
+#TH t3 MH tt
+Q Một nhóm học tập có $6$ bạn. Nhóm cần cử một bạn làm nhóm trưởng, một bạn làm nhóm phó và một bạn làm thư kí, mỗi bạn giữ không quá một nhiệm vụ. Hỏi có bao nhiêu cách cử?
+A 120
+V bo([[1,2,3,4,5,6],[1,2,3,4,5,6],[1,2,3,4,5,6]],kd)
+E Chọn nhóm trưởng có $6$ cách, chọn nhóm phó trong $5$ bạn còn lại có $5$ cách, chọn thư kí có $4$ cách. Theo quy tắc nhân có $6 · 5 · 4 = 120$ cách.
+#VD t3 GQ
+Q Người ta tô màu $4$ ô vuông xếp thành một hàng như hình bên, mỗi ô một màu chọn trong ba màu xanh, đỏ, vàng, sao cho hai ô cạnh nhau có màu khác nhau. Hỏi có bao nhiêu cách tô màu?
+F bang([['1','2','3','4']])
+A 24
+V bo([[1,2,3],[1,2,3],[1,2,3],[1,2,3]],s=>s[0]!==s[1]&&s[1]!==s[2]&&s[2]!==s[3])
+E Ô thứ nhất có $3$ cách tô. Mỗi ô tiếp theo phải khác màu với ô liền trước nên có $2$ cách tô. Vậy có $3 · 2 · 2 · 2 = 24$ cách.
+#VD t4 MH,GQ tt
+Q Mạng lưới đường giữa bốn khu du lịch A, B, C, D được mô tả trong hình bên. Đoàn khách đi từ A đến D, chỉ đi qua đúng một trong hai khu B hoặc C. Hỏi đoàn khách có bao nhiêu cách chọn đường đi?
+F duong({A:[0,0,'w'],B:[3.5,1.8,'n'],C:[3.5,-1.8,'s'],D:[7,0,'e']},[['A','B',3],['B','D',2],['A','C',2],['C','D',4]])
+A 14
+V 3*2+2*4
+E Theo hình, từ A đến B có $3$ đường, từ B đến D có $2$ đường, từ A đến C có $2$ đường, từ C đến D có $4$ đường. Đi qua B: $3 · 2 = 6$ cách. Đi qua C: $2 · 4 = 8$ cách. Theo quy tắc cộng có $6 + 8 = 14$ cách.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số mà tổng ba chữ số của nó là một số chẵn?
+A 450
+V so(100,999,d=>(d[0]+d[1]+d[2])%2===0)
+E Chữ số hàng trăm có $9$ cách, chữ số hàng chục có $10$ cách. Khi đã chọn hai chữ số này, chữ số hàng đơn vị phải cùng tính chẵn lẻ với tổng của chúng nên luôn có đúng $5$ cách. Vậy có $9 · 10 · 5 = 450$ số.
+
+## gioi DBCABDCA lập số có điều kiện, đếm gián tiếp, tô màu, đếm đường đi, phối hợp quy tắc cộng và quy tắc nhân.
+#VD t5 GQ
+Q Từ các chữ số $0; 1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên chẵn có bốn chữ số khác nhau?
+* $420$
+- $480$
+- $300$
+- $360$
+V so(1000,9999,(d,n)=>n%2===0&&kd(d)&&d.every(x=>x<=6))
+E Hàng đơn vị là $0$: ba chữ số còn lại có $6 · 5 · 4 = 120$ cách. Hàng đơn vị là $2$, $4$ hoặc $6$: hàng nghìn khác $0$ nên có $5$ cách, hai hàng còn lại có $5 · 4$ cách, được $3 · 5 · 5 · 4 = 300$ số. Tổng cộng $120 + 300 = 420$ số. Phương án @2 lấy $4 · 6 · 5 · 4$ vì quên loại các số có chữ số hàng nghìn bằng $0$.
+#VD t6 TD,GQ
+Q Có bao nhiêu số nguyên dương không vượt quá $300$ và nguyên tố cùng nhau với $35$?
+* $206$
+- $198$
+- $94$
+- $248$
+V so(1,300,(d,n)=>n%5!==0&&n%7!==0)
+E Vì $35 = 5 · 7$ nên số nguyên tố cùng nhau với $35$ là số không chia hết cho $5$ và không chia hết cho $7$. Có $60$ số chia hết cho $5$, $42$ số chia hết cho $7$, $8$ số chia hết cho $35$. Số các số chia hết cho $5$ hoặc $7$ là $60 + 42 - 8 = 94$. Vậy có $300 - 94 = 206$ số. Phương án @2 lấy $300 - 60 - 42$ vì trừ hai lần các số chia hết cho $35$.
+#VD t4 GQ
+Q Một bài kiểm tra có $5$ câu trắc nghiệm, mỗi câu có $4$ phương án, trong đó chỉ có một phương án đúng. Một học sinh trả lời tất cả các câu, mỗi câu chọn đúng một phương án. Có bao nhiêu cách trả lời để có đúng một câu trả lời đúng?
+* $405$
+- $15$
+- $81$
+- $1024$
+V bo([[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]],s=>s.filter(x=>x===0).length===1)
+E Chọn câu trả lời đúng có $5$ cách và câu đó có $1$ cách trả lời. Mỗi câu trong $4$ câu còn lại trả lời sai, có $3$ cách. Vậy có $5 · 3 · 3 · 3 · 3 = 405$ cách. Phương án @3 quên chọn xem câu nào đúng.
+#VD t4 MH,GQ tt
+Q Mã khoá của một két sắt gồm hai chữ cái khác nhau chọn từ $5$ chữ cái $a, b, c, d, e$ (có kể thứ tự), tiếp theo là hai chữ số từ $0$ đến $9$, trong đó có ít nhất một chữ số chẵn. Có bao nhiêu mã khoá như vậy?
+* $1500$
+- $2000$
+- $500$
+- $1875$
+V bo([[1,2,3,4,5],[1,2,3,4,5]],kd)*bo([[0,1,2,3,4,5,6,7,8,9],[0,1,2,3,4,5,6,7,8,9]],s=>s[0]%2===0||s[1]%2===0)
+E Hai chữ cái: $5 · 4 = 20$ cách. Hai chữ số tuỳ ý: $10 · 10 = 100$ cách, trong đó có $5 · 5 = 25$ cách chọn cả hai chữ số lẻ, nên có $100 - 25 = 75$ cách có ít nhất một chữ số chẵn. Vậy có $20 · 75 = 1500$ mã. Phương án @2 không loại trường hợp cả hai chữ số lẻ; phương án @4 cho phép hai chữ cái giống nhau.
+#VD t5 TD,GQ
+Q Từ các chữ số $1; 2; 3; 4; 5; 6$ có thể lập được bao nhiêu số tự nhiên có ba chữ số khác nhau và chia hết cho $3$?
+* $48$
+- $40$
+- $60$
+- $24$
+V so(100,999,(d,n)=>n%3===0&&kd(d)&&d.every(x=>x>=1&&x<=6))
+E Chia các chữ số thành ba nhóm theo số dư khi chia cho $3$: $\{3; 6\}$, $\{1; 4\}$, $\{2; 5\}$. Tổng ba chữ số khác nhau chia hết cho $3$ khi mỗi nhóm góp đúng một chữ số (không thể lấy ba chữ số cùng nhóm). Có $2 · 2 · 2 = 8$ bộ ba chữ số; mỗi bộ xếp được $3 · 2 · 1 = 6$ số. Vậy có $8 · 6 = 48$ số. Phương án @2 lấy $120 : 3 = 40$ là suy đoán không có căn cứ.
+#VDC t4 TD,GQ
+Q Tô màu bốn ô vuông $1$, $2$, $3$, $4$ như hình bên bằng $4$ màu cho trước, mỗi ô một màu, sao cho hai ô có chung cạnh thì khác màu (không bắt buộc dùng hết các màu). Số cách tô màu là
+F bang([['1','2'],['3','4']],{cw:[0.8,0.8]})
+* $84$
+- $108$
+- $48$
+- $24$
+V bo([[1,2,3,4],[1,2,3,4],[1,2,3,4],[1,2,3,4]],s=>s[0]!==s[1]&&s[0]!==s[2]&&s[3]!==s[1]&&s[3]!==s[2])
+E Ô $1$ có $4$ cách tô. Trường hợp ô $2$ và ô $3$ cùng màu: có $3$ cách chọn màu đó, ô $4$ có $3$ cách, được $4 · 3 · 3 = 36$ cách. Trường hợp ô $2$ và ô $3$ khác màu: có $3 · 2$ cách, ô $4$ có $2$ cách, được $4 · 3 · 2 · 2 = 48$ cách. Tổng cộng $36 + 48 = 84$ cách. Phương án @2 lấy $4 · 3 · 3 · 3$ vì quên ô $4$ có chung cạnh với cả ô $2$ và ô $3$.
+#VD t2 MH,GQ tt
+Q Bạn Nam bước lên một cầu thang có $6$ bậc, mỗi bước đi lên $1$ bậc hoặc $2$ bậc. Có bao nhiêu cách để Nam bước lên hết cầu thang?
+* $13$
+- $8$
+- $12$
+- $21$
+V [1,2,3,4,5,6].reduce((s,k)=>s+bo(Array(k).fill([1,2]),x=>x.reduce((a,b)=>a+b,0)===6),0)
+E Gọi $S_n$ là số cách bước lên $n$ bậc. Có $S_1 = 1$, $S_2 = 2$. Bước cuối cùng đi $1$ bậc hoặc $2$ bậc nên theo quy tắc cộng $S_n = S_{n-1} + S_{n-2}$. Suy ra $S_3 = 3$, $S_4 = 5$, $S_5 = 8$, $S_6 = 13$. Phương án @2 là số cách bước lên $5$ bậc.
+#TH t3 TD
+Q Số $n = 2^4 · 3^3 · 5$ có bao nhiêu ước nguyên dương là số chẵn?
+* $32$
+- $40$
+- $8$
+- $24$
+V so(1,2160,(d,n)=>2160%n===0&&n%2===0)
+E Ước nguyên dương của $n$ có dạng $2^a · 3^b · 5^c$. Ước là số chẵn khi $a ∈ \{1; 2; 3; 4\}$, còn $b ∈ \{0; 1; 2; 3\}$, $c ∈ \{0; 1\}$. Vậy có $4 · 4 · 2 = 32$ ước chẵn. Phương án @2 là số tất cả các ước; phương án @3 là số ước lẻ.
+#VD t5 GQ
+Q Xét các số tự nhiên có ba chữ số khác nhau lập từ các chữ số $0; 1; 2; 3; 4; 5$. Xét tính đúng sai của các khẳng định sau:
++ Có $100$ số như vậy. || Hàng trăm có $5$ cách, hàng chục có $5$ cách, hàng đơn vị có $4$ cách: $5 · 5 · 4 = 100$ số.
+- Có $60$ số chẵn. || Hàng đơn vị là $0$: $5 · 4 = 20$ số. Hàng đơn vị là $2$ hoặc $4$: $2 · 4 · 4 = 32$ số. Tổng cộng $52$ số.
++ Có $36$ số chia hết cho $5$. || Hàng đơn vị là $0$: $20$ số. Hàng đơn vị là $5$: hàng trăm có $4$ cách, hàng chục có $4$ cách, được $16$ số. Tổng cộng $36$ số.
++ Có $51$ số lớn hơn $320$. || Hàng trăm là $4$ hoặc $5$: $2 · 5 · 4 = 40$ số. Hàng trăm là $3$: nếu hàng chục là $4$ hoặc $5$ thì có $2 · 4 = 8$ số; nếu hàng chục là $2$ thì có $3$ số là $321$, $324$, $325$. Tổng cộng $40 + 8 + 3 = 51$ số.
+V (g=>[g(()=>true)===100,g((d,n)=>n%2===0)===60,g((d,n)=>n%5===0)===36,g((d,n)=>n>320)===51])(f=>so(100,999,(d,n)=>kd(d)&&d.every(x=>x<=5)&&f(d,n)))
+#VD t3 MH,GQ tt
+Q Một trường tổ chức giải bóng đá có $6$ đội. Ban tổ chức xét các thể thức thi đấu khác nhau. Xét tính đúng sai của các khẳng định sau:
+- Nếu đá vòng tròn hai lượt (hai đội bất kì gặp nhau hai trận) thì mỗi đội đá $5$ trận. || Mỗi đội gặp $5$ đội còn lại, mỗi đội hai trận nên đá $5 · 2 = 10$ trận.
++ Nếu đá vòng tròn hai lượt thì giải có $30$ trận. || Tính theo từng đội có $6 · 10 = 60$ lượt đá, mỗi trận được tính hai lần nên có $30$ trận.
+- Nếu chia thành hai bảng, mỗi bảng $3$ đội đá vòng tròn một lượt thì vòng bảng có $9$ trận. || Mỗi bảng có $3 · 2 : 2 = 3$ trận nên vòng bảng có $3 + 3 = 6$ trận.
++ Nếu có thêm $4$ đội tham gia và tất cả đá vòng tròn một lượt thì giải có $45$ trận. || Khi đó có $10$ đội, số trận là $10 · 9 : 2 = 45$.
+V [5*2===5,6*5*2/2===30,2*(3*2/2)===9,10*9/2===45]
+#VD t5 GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số mà trong đó có ít nhất một chữ số $7$?
+A 252
+V so(100,999,d=>d.includes(7))
+E Có $9 · 10 · 10 = 900$ số có ba chữ số. Số các số không có chữ số $7$: hàng trăm có $8$ cách, hàng chục và hàng đơn vị mỗi hàng có $9$ cách, được $8 · 9 · 9 = 648$ số. Vậy có $900 - 648 = 252$ số có ít nhất một chữ số $7$.
+#VD t3 MH,GQ tt
+Q Từ thị trấn A đến thị trấn B có $4$ con đường, từ thị trấn B đến thị trấn C có $3$ con đường (hình bên). Bác Hoà đi từ A qua B đến C rồi trở về A cũng qua B, trong cả chuyến đi không có con đường nào được đi quá một lần. Hỏi bác Hoà có bao nhiêu cách chọn đường đi?
+F duong({A:[0,0,'w'],B:[4,0,'n'],C:[8,0,'e']},[['A','B',4],['B','C',3]])
+A 72
+V bo([[1,2,3,4],[1,2,3],[1,2,3],[1,2,3,4]],s=>s[0]!==s[3]&&s[1]!==s[2])
+E Lượt đi: từ A đến B có $4$ cách, từ B đến C có $3$ cách. Lượt về: từ C về B phải chọn đường khác nên có $2$ cách, từ B về A có $3$ cách. Vậy có $4 · 3 · 2 · 3 = 72$ cách.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số mà chữ số hàng trăm lớn hơn cả hai chữ số còn lại?
+A 285
+V so(100,999,d=>d[0]>d[1]&&d[0]>d[2])
+E Nếu chữ số hàng trăm là $a$ ($1 ≤ a ≤ 9$) thì mỗi chữ số còn lại thuộc $\{0; 1; \ldots; a - 1\}$, có $a$ cách chọn; được $a · a = a^2$ số. Theo quy tắc cộng, số các số cần tìm là $1^2 + 2^2 + \ldots + 9^2 = 1 + 4 + 9 + 16 + 25 + 36 + 49 + 64 + 81 = 285$.
+#VD t6 MH,GQ tt
+Q Lớp 10B có $45$ học sinh, trong đó có $25$ bạn đăng kí học bơi, $20$ bạn đăng kí học cầu lông và $8$ bạn không đăng kí môn nào trong hai môn này. Hỏi có bao nhiêu bạn đăng kí đúng một trong hai môn?
+A 29
+V (b=>25+20-2*b)(25+20-(45-8))
+E Số bạn đăng kí ít nhất một môn là $45 - 8 = 37$. Số bạn đăng kí cả hai môn là $25 + 20 - 37 = 8$. Vậy số bạn đăng kí đúng một môn là $37 - 8 = 29$.

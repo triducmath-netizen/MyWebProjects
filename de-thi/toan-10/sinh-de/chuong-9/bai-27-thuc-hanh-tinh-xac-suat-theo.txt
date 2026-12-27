@@ -1,0 +1,315 @@
+@chapter Chương IX. Tính xác suất theo định nghĩa cổ điển
+@topic Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển
+@file bai-27-thuc-hanh-tinh-xac-suat-theo
+@slug bai27-thuc-hanh-tinh-xac-suat
+@hinh bai-27
+@t1 Tính xác suất bằng tổ hợp | Sử dụng phương pháp tổ hợp để đếm kết quả
+@t2 Tính xác suất bằng quy tắc nhân, hoán vị, chỉnh hợp | Đếm kết quả có thứ tự
+@t3 Tính xác suất bằng sơ đồ hình cây | Sử dụng sơ đồ hình cây mô tả không gian mẫu
+@t4 Tính xác suất qua biến cố đối | Công thức $P(\overline{E}) = 1 - P(E)$
+@t5 Tìm yếu tố chưa biết khi cho xác suất, bài toán về số | Vận dụng định nghĩa cổ điển của xác suất
+@t6 Bài toán xác suất trong thực tế | Mô hình hoá tình huống thực tế bằng phép thử ngẫu nhiên
+
+## tb DCABBADC phương pháp tổ hợp, sơ đồ hình cây, xác suất của biến cố đối và các bài toán thực tế đơn giản.
+#NB t4 TD bm
+Q Cho biến cố $E$ có $P(E) = 0,35$. Xác suất của biến cố đối $\overline{E}$ là
+* $0,65$
+- $0,35$
+- $0,75$
+- $-0,35$
+V rd(1-0.35,4)
+E $P(\overline{E}) = 1 - P(E) = 1 - 0,35 = 0,65$. Phương án @4 sai vì xác suất không thể là số âm.
+#NB t4 TD
+Q Cho $E$ là một biến cố liên quan đến phép thử có không gian mẫu $\Omega$. Khẳng định nào sau đây đúng?
+* $P(\overline{E}) = 1 - P(E)$
+- $P(\overline{E}) = P(E) - 1$
+- $P(\overline{E}) = \dfrac{1}{P(E)}$
+- $P(\overline{E}) = -P(E)$
+E Vì $n(\overline{E}) = n(\Omega) - n(E)$ nên $P(\overline{E}) = \dfrac{n(\Omega) - n(E)}{n(\Omega)} = 1 - P(E)$.
+#NB t1 TD
+Q Chọn ngẫu nhiên $3$ học sinh từ một nhóm có $10$ học sinh. Số phần tử của không gian mẫu là
+* $120$
+- $720$
+- $30$
+- $1000$
+V tc(10,3,()=>true)
+E Mỗi kết quả là một tập con gồm $3$ học sinh trong $10$ học sinh nên $n(\Omega) = C_{10}^3 = 120$. Phương án @2 là $A_{10}^3$, đã kể thứ tự chọn.
+#TH t1 MH tt
+Q Một tổ có $5$ bạn nam và $4$ bạn nữ. Cô giáo chọn ngẫu nhiên $2$ bạn trong tổ để kiểm tra bài cũ. Xác suất để cả hai bạn được chọn đều là nữ là
+* $\dfrac{1}{6}$
+- $\dfrac{4}{9}$
+- $\dfrac{5}{18}$
+- $\dfrac{1}{3}$
+V tc(9,2,s=>s.every(x=>x>5))/tc(9,2,()=>true)
+E $n(\Omega) = C_9^2 = 36$. Số cách chọn hai bạn nữ là $C_4^2 = 6$. Xác suất là $\dfrac{6}{36} = \dfrac{1}{6}$. Phương án @2 là xác suất chọn được bạn nữ khi chỉ chọn một bạn; phương án @3 là xác suất để cả hai bạn đều là nam.
+#TH t3 GT,TD
+Q Sơ đồ hình cây trong hình bên mô tả giới tính ba người con của một gia đình theo thứ tự sinh (T: con trai, G: con gái). Giả thiết khả năng sinh con trai và con gái là như nhau. Xác suất để gia đình đó có đúng một con trai là
+F cay(['',['T',['T','T','G'],['G','T','G']],['G',['T','T','G'],['G','T','G']]],{dx:2.8,dy:0.6,cot:['con thứ nhất','con thứ hai','con thứ ba']})
+* $\dfrac{3}{8}$
+- $\dfrac{1}{8}$
+- $\dfrac{1}{3}$
+- $\dfrac{1}{2}$
+V bo([[0,1],[0,1],[0,1]],s=>s[0]+s[1]+s[2]===1)/8
+E Sơ đồ có $8$ đường đi nên $n(\Omega) = 8$. Các kết quả có đúng một con trai là $TGG$, $GTG$, $GGT$. Xác suất là $\dfrac{3}{8}$. Phương án @3 chỉ nhìn vào số con mà không đếm trên không gian mẫu.
+#TH t2 TD
+Q Xếp ngẫu nhiên ba bạn An, Bình, Chi thành một hàng ngang. Xác suất để An đứng giữa Bình và Chi là
+* $\dfrac{1}{3}$
+- $\dfrac{1}{6}$
+- $\dfrac{1}{2}$
+- $\dfrac{2}{3}$
+V ch(3,3,s=>s[1]===1)/ch(3,3,()=>true)
+E $n(\Omega) = 3! = 6$. An đứng giữa thì hai bạn còn lại có $2! = 2$ cách xếp. Xác suất là $\dfrac{2}{6} = \dfrac{1}{3}$. Phương án @2 quên đổi chỗ Bình và Chi.
+#TH t4 TD
+Q Gieo ba lần liên tiếp một đồng xu cân đối. Xác suất để có ít nhất một lần xuất hiện mặt sấp là
+* $\dfrac{7}{8}$
+- $\dfrac{1}{8}$
+- $\dfrac{3}{8}$
+- $\dfrac{1}{2}$
+V bo([[0,1],[0,1],[0,1]],s=>s.includes(1))/8
+E Biến cố đối là “Cả ba lần đều xuất hiện mặt ngửa”, có $1$ kết quả trong $8$ kết quả nên có xác suất $\dfrac{1}{8}$. Vậy xác suất cần tìm là $1 - \dfrac{1}{8} = \dfrac{7}{8}$. Phương án @3 là xác suất để có đúng một lần sấp.
+#TH t1 TD
+Q Một hộp có $4$ viên bi đỏ và $6$ viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $2$ viên bi. Xác suất để hai viên bi lấy ra khác màu là
+* $\dfrac{8}{15}$
+- $\dfrac{4}{15}$
+- $\dfrac{2}{15}$
+- $\dfrac{7}{15}$
+V tc(10,2,s=>(s[0]<=4)!==(s[1]<=4))/tc(10,2,()=>true)
+E $n(\Omega) = C_{10}^2 = 45$. Số cách lấy một viên đỏ và một viên xanh là $4 · 6 = 24$. Xác suất là $\dfrac{24}{45} = \dfrac{8}{15}$. Phương án @4 là xác suất để hai viên bi cùng màu.
+#TH t3 TD,GT
+Q Có ba chiếc hộp đựng thẻ: hộp thứ nhất có ba thẻ mang số $1; 2; 3$, hộp thứ hai có hai thẻ mang số $2; 3$, hộp thứ ba có hai thẻ mang số $1; 2$. Từ mỗi hộp rút ngẫu nhiên một thẻ. Sơ đồ hình cây trong hình bên mô tả không gian mẫu. Xét tính đúng sai của các khẳng định sau:
+F cay(['',['1',['2','1','2'],['3','1','2']],['2',['2','1','2'],['3','1','2']],['3',['2','1','2'],['3','1','2']]],{dx:2.8,dy:0.5,cot:['hộp thứ nhất','hộp thứ hai','hộp thứ ba']})
++ Không gian mẫu có $12$ phần tử. || Sơ đồ có $3 · 2 · 2 = 12$ đường đi nên $n(\Omega) = 12$.
+- Xác suất để ba thẻ rút ra mang cùng một số là $\dfrac{1}{6}$. || Chỉ có một kết quả thuận lợi là cả ba thẻ mang số $2$ nên xác suất là $\dfrac{1}{12}$.
++ Xác suất để trong ba thẻ rút ra không có thẻ mang số $1$ là $\dfrac{1}{3}$. || Hộp thứ nhất có $2$ cách ($2; 3$), hộp thứ hai có $2$ cách, hộp thứ ba có $1$ cách ($2$): $4$ kết quả. Xác suất là $\dfrac{4}{12} = \dfrac{1}{3}$.
++ Xác suất để trong ba thẻ rút ra có ít nhất một thẻ mang số $1$ là $\dfrac{2}{3}$. || Đây là biến cố đối của biến cố “không có thẻ mang số $1$” nên xác suất là $1 - \dfrac{1}{3} = \dfrac{2}{3}$.
+V (g=>[g(()=>true)===12,ok(g(s=>s[0]===s[1]&&s[1]===s[2])/12,1/6),ok(g(s=>!s.includes(1))/12,1/3),ok(g(s=>s.includes(1))/12,2/3)])(f=>bo([[1,2,3],[2,3],[1,2]],f))
+#TH t6 MH,GQ tt
+Q Một lô hàng có $10$ sản phẩm, trong đó có $8$ sản phẩm đạt chuẩn và $2$ sản phẩm bị lỗi. Nhân viên kiểm tra lấy ngẫu nhiên đồng thời $2$ sản phẩm. Xét tính đúng sai của các khẳng định sau:
++ Số phần tử của không gian mẫu là $45$. || $n(\Omega) = C_{10}^2 = 45$.
++ Xác suất để cả hai sản phẩm đều đạt chuẩn là $\dfrac{28}{45}$. || Có $C_8^2 = 28$ kết quả thuận lợi nên xác suất là $\dfrac{28}{45}$.
+- Xác suất để có ít nhất một sản phẩm bị lỗi là $\dfrac{28}{45}$. || Đây là biến cố đối của biến cố “cả hai sản phẩm đều đạt chuẩn” nên xác suất là $1 - \dfrac{28}{45} = \dfrac{17}{45}$.
++ Xác suất để cả hai sản phẩm đều bị lỗi là $\dfrac{1}{45}$. || Có $C_2^2 = 1$ kết quả thuận lợi nên xác suất là $\dfrac{1}{45}$.
+V (g=>[g(()=>true)===45,ok(g(k=>k===0)/45,28/45),ok(g(k=>k>0)/45,28/45),ok(g(k=>k===2)/45,1/45)])(f=>tc(10,2,s=>f(s.filter(x=>x>8).length)))
+#TH t4 TD
+Q Cho biến cố $E$ thoả mãn $P(\overline{E}) = 4P(E)$. Tính $P(E)$ (viết kết quả dưới dạng số thập phân).
+A 0,2
+V 1/(1+4)
+E Vì $P(\overline{E}) = 1 - P(E)$ nên $1 - P(E) = 4P(E)$, suy ra $5P(E) = 1$ và $P(E) = 0,2$.
+#TH t1 TD
+Q Chọn ngẫu nhiên hai số khác nhau từ tập hợp $\{1; 2; 3; 4; 5\}$. Tính xác suất để cả hai số được chọn đều là số lẻ (viết kết quả dưới dạng số thập phân).
+A 0,3
+V tc(5,2,s=>s.every(x=>x%2))/tc(5,2,()=>true)
+E $n(\Omega) = C_5^2 = 10$. Có $3$ số lẻ là $1; 3; 5$ nên số cách chọn hai số lẻ là $C_3^2 = 3$. Xác suất là $\dfrac{3}{10} = 0,3$.
+#TH t6 MH tt
+Q Trong một trò chơi trúng thưởng, người chơi quay hai bánh xe. Bánh xe thứ nhất chia đều thành $2$ phần ghi hai loại xe đạp: xe thường và xe thể thao. Bánh xe thứ hai chia đều thành $5$ phần ghi năm màu: đen, trắng, đỏ, xanh, bạc. Kết quả của hai bánh xe cho biết loại xe và màu xe nhận được. Tính xác suất để người chơi nhận được xe thể thao màu trắng hoặc màu xanh (viết kết quả dưới dạng số thập phân).
+A 0,2
+V bo([[0,1],[0,1,2,3,4]],s=>s[0]===1&&(s[1]===1||s[1]===3))/10
+E Không gian mẫu có $2 · 5 = 10$ kết quả đồng khả năng. Có $2$ kết quả thuận lợi: (xe thể thao, trắng) và (xe thể thao, xanh). Xác suất là $\dfrac{2}{10} = 0,2$.
+#VD t2 MH,GQ tt
+Q Bạn Lan và bạn Mai mỗi người chọn ngẫu nhiên một ngày trong bốn ngày từ thứ Hai đến thứ Năm để trực thư viện. Tính xác suất để hai bạn trực vào hai ngày khác nhau (viết kết quả dưới dạng số thập phân).
+A 0,75
+V bo([[1,2,3,4],[1,2,3,4]],s=>s[0]!==s[1])/16
+E $n(\Omega) = 4 · 4 = 16$. Số kết quả hai bạn trực khác ngày là $A_4^2 = 4 · 3 = 12$. Xác suất là $\dfrac{12}{16} = 0,75$.
+
+## kha CBDAACBD chọn nhóm, sắp xếp ngẫu nhiên, lấy bi nhiều màu, lập số, biến cố đối và tìm yếu tố chưa biết khi cho xác suất.
+#TH t1 MH tt
+Q Câu lạc bộ sách có $6$ bạn nam và $4$ bạn nữ. Chọn ngẫu nhiên $3$ bạn đi giao lưu. Xác suất để chọn được $2$ bạn nam và $1$ bạn nữ là
+* $\dfrac{1}{2}$
+- $\dfrac{1}{3}$
+- $\dfrac{3}{10}$
+- $\dfrac{1}{6}$
+V tc(10,3,s=>s.filter(x=>x<=6).length===2)/tc(10,3,()=>true)
+E $n(\Omega) = C_{10}^3 = 120$. Số cách chọn $2$ nam và $1$ nữ là $C_6^2 · 4 = 15 · 4 = 60$. Xác suất là $\dfrac{60}{120} = \dfrac{1}{2}$. Phương án @3 là xác suất chọn được $1$ nam và $2$ nữ; phương án @4 là xác suất chọn được cả ba bạn nam.
+#TH t2 TD
+Q Xếp ngẫu nhiên $5$ bạn, trong đó có An và Bình, thành một hàng dọc. Xác suất để An và Bình đứng cạnh nhau là
+* $\dfrac{2}{5}$
+- $\dfrac{1}{5}$
+- $\dfrac{1}{10}$
+- $\dfrac{3}{5}$
+V ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))===1)/120
+E $n(\Omega) = 5! = 120$. Số cách xếp An và Bình cạnh nhau là $2 · 4! = 48$. Xác suất là $\dfrac{48}{120} = \dfrac{2}{5}$. Phương án @2 quên đổi chỗ An và Bình; phương án @4 là xác suất để hai bạn không đứng cạnh nhau.
+#TH t4 TD
+Q Gieo lần lượt hai con xúc xắc cân đối. Xác suất để có ít nhất một con xúc xắc xuất hiện mặt $5$ chấm là
+* $\dfrac{11}{36}$
+- $\dfrac{1}{3}$
+- $\dfrac{1}{36}$
+- $\dfrac{25}{36}$
+V xx(2,s=>s.includes(5))/36
+E Biến cố đối là “Không con xúc xắc nào xuất hiện mặt $5$ chấm”, có $5 · 5 = 25$ kết quả nên có xác suất $\dfrac{25}{36}$. Vậy xác suất cần tìm là $1 - \dfrac{25}{36} = \dfrac{11}{36}$. Phương án @2 lấy $\dfrac{12}{36}$ vì đếm hai lần kết quả cả hai con đều xuất hiện mặt $5$ chấm.
+#TH t4 TD
+Q Biết $E$ là biến cố thoả mãn $P(E) - P(\overline{E}) = 0,3$. Giá trị của $P(E)$ là
+* $0,65$
+- $0,35$
+- $0,3$
+- $0,7$
+V rd((1+0.3)/2,6)
+E Thay $P(\overline{E}) = 1 - P(E)$: $P(E) - \left(1 - P(E)\right) = 0,3$, tức là $2P(E) = 1,3$, suy ra $P(E) = 0,65$. Phương án @2 là $P(\overline{E})$.
+#VD t1 GQ
+Q Một hộp có $5$ viên bi đỏ, $4$ viên bi xanh và $3$ viên bi vàng có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $3$ viên bi. Xác suất để ba viên bi lấy ra có đủ ba màu là
+* $\dfrac{3}{11}$
+- $\dfrac{8}{11}$
+- $\dfrac{3}{55}$
+- $\dfrac{1}{11}$
+V tc(12,3,s=>s[0]<=5&&s[1]>5&&s[1]<=9&&s[2]>9)/tc(12,3,()=>true)
+E $n(\Omega) = C_{12}^3 = 220$. Lấy mỗi màu một viên có $5 · 4 · 3 = 60$ cách. Xác suất là $\dfrac{60}{220} = \dfrac{3}{11}$. Phương án @2 là xác suất của biến cố đối; phương án @3 lấy tổng $5 + 4 + 3 = 12$ thay cho tích.
+#VD t5 GQ
+Q Từ các chữ số $1; 2; 3; 4; 5$ lập ngẫu nhiên một số tự nhiên có ba chữ số khác nhau. Xác suất để số lập được là số chẵn là
+* $\dfrac{2}{5}$
+- $\dfrac{1}{2}$
+- $\dfrac{3}{5}$
+- $\dfrac{1}{5}$
+V ch(5,3,s=>s[2]%2===0)/ch(5,3,()=>true)
+E $n(\Omega) = A_5^3 = 60$. Số chẵn có chữ số hàng đơn vị là $2$ hoặc $4$ ($2$ cách), hai chữ số còn lại có $A_4^2 = 12$ cách: $2 · 12 = 24$ số. Xác suất là $\dfrac{24}{60} = \dfrac{2}{5}$. Phương án @2 cho rằng số chẵn và số lẻ nhiều như nhau, nhưng ở đây có ba chữ số lẻ và chỉ hai chữ số chẵn.
+#TH t3 MH tt
+Q Trên một phố có hai quán ăn. Ba bạn Sơn, Hải, Văn không hẹn trước, mỗi người chọn ngẫu nhiên một quán. Xác suất để cả ba bạn vào cùng một quán là
+* $\dfrac{1}{4}$
+- $\dfrac{1}{8}$
+- $\dfrac{1}{2}$
+- $\dfrac{3}{4}$
+V bo([[0,1],[0,1],[0,1]],s=>s[0]===s[1]&&s[1]===s[2])/8
+E Vẽ sơ đồ hình cây với ba lần chọn, mỗi lần $2$ nhánh, ta có $n(\Omega) = 2 · 2 · 2 = 8$. Có $2$ kết quả thuận lợi: cả ba cùng vào quán thứ nhất hoặc cùng vào quán thứ hai. Xác suất là $\dfrac{2}{8} = \dfrac{1}{4}$. Phương án @2 chỉ tính một trong hai quán.
+#VD t4 GQ
+Q Một hộp có $5$ viên bi đỏ và $5$ viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $3$ viên bi. Xác suất để có ít nhất một viên bi đỏ là
+* $\dfrac{11}{12}$
+- $\dfrac{1}{12}$
+- $\dfrac{5}{12}$
+- $\dfrac{5}{6}$
+V tc(10,3,s=>s.some(x=>x<=5))/tc(10,3,()=>true)
+E $n(\Omega) = C_{10}^3 = 120$. Biến cố đối “Cả ba viên bi đều màu xanh” có $C_5^3 = 10$ kết quả nên có xác suất $\dfrac{10}{120} = \dfrac{1}{12}$. Vậy xác suất cần tìm là $1 - \dfrac{1}{12} = \dfrac{11}{12}$. Phương án @3 là xác suất để có đúng một viên bi đỏ; phương án @4 là xác suất để có đủ cả hai màu.
+#VD t1 GQ
+Q Một hộp có $9$ tấm thẻ đánh số từ $1$ đến $9$. Rút ngẫu nhiên đồng thời hai tấm thẻ. Xét tính đúng sai của các khẳng định sau:
++ Số phần tử của không gian mẫu là $36$. || $n(\Omega) = C_9^2 = 36$.
++ Xác suất để tổng hai số trên hai thẻ là số chẵn là $\dfrac{4}{9}$. || Hai số cùng chẵn: $C_4^2 = 6$ cách; cùng lẻ: $C_5^2 = 10$ cách. Xác suất là $\dfrac{16}{36} = \dfrac{4}{9}$.
+- Xác suất để tích hai số trên hai thẻ là số lẻ là $\dfrac{1}{4}$. || Cả hai số đều lẻ: $C_5^2 = 10$ cách. Xác suất là $\dfrac{10}{36} = \dfrac{5}{18}$.
++ Xác suất để tích hai số trên hai thẻ là số chẵn là $\dfrac{13}{18}$. || Đây là biến cố đối của biến cố “tích là số lẻ” nên xác suất là $1 - \dfrac{5}{18} = \dfrac{13}{18}$.
+V (g=>[g(()=>true)===36,ok(g((a,b)=>(a+b)%2===0)/36,4/9),ok(g((a,b)=>a*b%2===1)/36,1/4),ok(g((a,b)=>a*b%2===0)/36,13/18)])(f=>tc(9,2,s=>f(s[0],s[1])))
+#TH t6 MH,GQ tt
+Q Thầy giáo cho $10$ câu hỏi ôn tập, bạn Hoàng học thuộc $7$ câu. Khi kiểm tra, Hoàng bốc ngẫu nhiên đồng thời $3$ câu trong $10$ câu đó. Xét tính đúng sai của các khẳng định sau:
++ Số phần tử của không gian mẫu là $120$. || $n(\Omega) = C_{10}^3 = 120$.
++ Xác suất để Hoàng thuộc cả ba câu là $\dfrac{7}{24}$. || Có $C_7^3 = 35$ kết quả thuận lợi nên xác suất là $\dfrac{35}{120} = \dfrac{7}{24}$.
+- Xác suất để Hoàng không thuộc câu nào là $\dfrac{1}{40}$. || Có $3$ câu Hoàng không thuộc nên chỉ có $C_3^3 = 1$ kết quả thuận lợi, xác suất là $\dfrac{1}{120}$.
+- Xác suất để Hoàng thuộc ít nhất một câu là $\dfrac{23}{24}$. || Đây là biến cố đối của biến cố “không thuộc câu nào” nên xác suất là $1 - \dfrac{1}{120} = \dfrac{119}{120}$.
+V (g=>[g(()=>true)===120,ok(g(k=>k===3)/120,7/24),ok(g(k=>k===0)/120,1/40),ok(g(k=>k>0)/120,23/24)])(f=>tc(10,3,s=>f(s.filter(x=>x<=7).length)))
+#VD t1 GQ
+Q Chọn ngẫu nhiên $3$ đỉnh của hình lục giác đều $ABCDEG$ (hình bên). Tính xác suất để ba đỉnh được chọn là ba đỉnh của một tam giác đều (viết kết quả dưới dạng số thập phân).
+F dagiac(6,'ABCDEG',{xoay:Math.PI/6})
+A 0,1
+V tc(6,3,s=>s[1]-s[0]===2&&s[2]-s[1]===2)/tc(6,3,()=>true)
+E $n(\Omega) = C_6^3 = 20$. Chỉ có hai tam giác đều có đỉnh là đỉnh của lục giác đều là tam giác $ACE$ và tam giác $BDG$. Xác suất là $\dfrac{2}{20} = 0,1$.
+#TH t4 TD
+Q Gieo đồng thời ba đồng xu cân đối. Tính xác suất để có cả mặt sấp và mặt ngửa xuất hiện (viết kết quả dưới dạng số thập phân).
+A 0,75
+V bo([[0,1],[0,1],[0,1]],s=>s.includes(0)&&s.includes(1))/8
+E $n(\Omega) = 8$. Biến cố đối là “Cả ba đồng xu xuất hiện cùng một mặt”, có $2$ kết quả $SSS$, $NNN$ nên có xác suất $\dfrac{2}{8} = 0,25$. Vậy xác suất cần tìm là $1 - 0,25 = 0,75$.
+#VD t5 GQ
+Q Một hộp có $10$ viên bi cùng kích thước và khối lượng, trong đó có $n$ viên bi đỏ, còn lại là bi xanh. Lấy ngẫu nhiên đồng thời hai viên bi thì xác suất để cả hai viên bi đều màu đỏ là $\dfrac{1}{3}$. Tìm $n$.
+A 6
+V [...Array(11).keys()].find(n=>n>=2&&C(n,2)*3===C(10,2))
+E $n(\Omega) = C_{10}^2 = 45$. Số kết quả thuận lợi là $C_n^2 = \dfrac{n(n - 1)}{2}$. Từ $\dfrac{n(n - 1)}{2} = \dfrac{45}{3} = 15$ suy ra $n(n - 1) = 30 = 6 · 5$ nên $n = 6$.
+#VD t6 MH,GQ tt
+Q Trong một giải bóng đá có $6$ đội, trong đó có đội Sao Mai và đội Sông Hồng. Ban tổ chức bốc thăm ngẫu nhiên chia $6$ đội thành hai bảng (bảng thứ nhất và bảng thứ hai), mỗi bảng $3$ đội. Tính xác suất để đội Sao Mai và đội Sông Hồng ở cùng một bảng (viết kết quả dưới dạng số thập phân).
+A 0,4
+V tc(6,3,s=>s.includes(1)===s.includes(2))/tc(6,3,()=>true)
+E Chọn $3$ đội vào bảng thứ nhất thì $3$ đội còn lại vào bảng thứ hai nên $n(\Omega) = C_6^3 = 20$. Nếu hai đội cùng ở bảng thứ nhất thì chọn thêm $1$ đội trong $4$ đội còn lại: $4$ cách; tương tự nếu cùng ở bảng thứ hai cũng có $4$ cách. Xác suất là $\dfrac{4 + 4}{20} = 0,4$.
+
+## gioi ADBCCDAB chọn và sắp xếp có điều kiện, đa giác đều, lập số, phân bố khách vào toa tàu, di truyền và tìm yếu tố chưa biết.
+#VD t4 GQ
+Q Chọn ngẫu nhiên $4$ bạn từ một nhóm có $6$ bạn nam và $5$ bạn nữ. Xác suất để trong $4$ bạn được chọn có cả nam và nữ là
+* $\dfrac{31}{33}$
+- $\dfrac{2}{33}$
+- $\dfrac{21}{22}$
+- $\dfrac{5}{11}$
+V tc(11,4,s=>{const k=s.filter(x=>x<=6).length;return k>0&&k<4})/tc(11,4,()=>true)
+E $n(\Omega) = C_{11}^4 = 330$. Biến cố đối “Bốn bạn cùng giới” có $C_6^4 + C_5^4 = 15 + 5 = 20$ kết quả nên có xác suất $\dfrac{20}{330} = \dfrac{2}{33}$. Vậy xác suất cần tìm là $1 - \dfrac{2}{33} = \dfrac{31}{33}$. Phương án @3 chỉ loại trường hợp cả bốn bạn là nam; phương án @4 chỉ tính trường hợp $2$ nam, $2$ nữ.
+#VD t2 GQ
+Q Xếp ngẫu nhiên $3$ bạn nam và $3$ bạn nữ thành một hàng ngang. Xác suất để nam và nữ đứng xen kẽ nhau là
+* $\dfrac{1}{10}$
+- $\dfrac{1}{20}$
+- $\dfrac{1}{5}$
+- $\dfrac{1}{2}$
+V ch(6,6,s=>s.every((x,i)=>!i||(x<=3)!==(s[i-1]<=3)))/720
+E $n(\Omega) = 6! = 720$. Hàng bắt đầu bằng nam hoặc bằng nữ ($2$ trường hợp), mỗi trường hợp có $3! · 3! = 36$ cách, được $72$ cách. Xác suất là $\dfrac{72}{720} = \dfrac{1}{10}$. Phương án @2 bỏ sót một trong hai trường hợp.
+#VD t1 TD,GQ
+Q Chọn ngẫu nhiên $3$ đỉnh của một đa giác đều có $8$ đỉnh (hình bên). Xác suất để ba đỉnh được chọn là ba đỉnh của một tam giác vuông là
+F dagiac(8,'ABCDEGHK',{tron:true,xoay:Math.PI/8})
+* $\dfrac{3}{7}$
+- $\dfrac{1}{7}$
+- $\dfrac{4}{7}$
+- $\dfrac{3}{14}$
+V tc(8,3,s=>s[1]-s[0]===4||s[2]-s[1]===4||s[2]-s[0]===4)/tc(8,3,()=>true)
+E $n(\Omega) = C_8^3 = 56$. Các đỉnh nằm trên một đường tròn nên tam giác là tam giác vuông khi có một cạnh là đường kính. Có $4$ đường kính nối hai đỉnh, với mỗi đường kính có $6$ cách chọn đỉnh còn lại: $4 · 6 = 24$ tam giác vuông. Xác suất là $\dfrac{24}{56} = \dfrac{3}{7}$. Phương án @3 là xác suất của biến cố đối.
+#VD t5 GQ
+Q Chọn ngẫu nhiên một số từ tập hợp các số tự nhiên có ba chữ số khác nhau lập từ các chữ số $0; 1; 2; 3; 4; 5$. Xác suất để số được chọn chia hết cho $5$ là
+* $\dfrac{9}{25}$
+- $\dfrac{1}{3}$
+- $\dfrac{1}{5}$
+- $\dfrac{2}{5}$
+V so(100,999,(d,n)=>kd(d)&&d.every(x=>x<=5)&&n%5===0)/so(100,999,d=>kd(d)&&d.every(x=>x<=5))
+E Số các số có ba chữ số khác nhau là $5 · 5 · 4 = 100$. Số có chữ số hàng đơn vị là $0$: $5 · 4 = 20$ số; có chữ số hàng đơn vị là $5$: $4 · 4 = 16$ số. Xác suất là $\dfrac{36}{100} = \dfrac{9}{25}$. Phương án @4 lấy $20 + 20$ vì quên chữ số hàng trăm phải khác $0$ khi hàng đơn vị là $5$.
+#VD t1 GQ
+Q Một hộp có $9$ tấm thẻ đánh số từ $1$ đến $9$. Rút ngẫu nhiên đồng thời $3$ tấm thẻ. Xác suất để tổng ba số trên ba thẻ là số lẻ là
+* $\dfrac{10}{21}$
+- $\dfrac{11}{21}$
+- $\dfrac{5}{14}$
+- $\dfrac{5}{42}$
+V tc(9,3,s=>(s[0]+s[1]+s[2])%2===1)/tc(9,3,()=>true)
+E $n(\Omega) = C_9^3 = 84$. Tổng là số lẻ khi cả ba số đều lẻ: $C_5^3 = 10$ cách, hoặc có một số lẻ và hai số chẵn: $5 · C_4^2 = 30$ cách. Xác suất là $\dfrac{40}{84} = \dfrac{10}{21}$. Phương án @3 và @4 mỗi phương án chỉ tính một trường hợp; phương án @2 là xác suất để tổng là số chẵn.
+#VD t4 GQ
+Q Gieo đồng thời ba con xúc xắc cân đối. Xác suất để tích số chấm xuất hiện trên ba con xúc xắc là số chẵn là
+* $\dfrac{7}{8}$
+- $\dfrac{1}{8}$
+- $\dfrac{1}{2}$
+- $\dfrac{3}{8}$
+V xx(3,s=>s[0]*s[1]*s[2]%2===0)/216
+E $n(\Omega) = 6^3 = 216$. Biến cố đối “Tích là số lẻ” xảy ra khi cả ba số chấm đều lẻ: $3^3 = 27$ kết quả, xác suất $\dfrac{27}{216} = \dfrac{1}{8}$. Vậy xác suất cần tìm là $1 - \dfrac{1}{8} = \dfrac{7}{8}$.
+#VD t6 MH,GQ tt
+Q Một khu chợ có $10$ quầy thực phẩm, trong đó có $3$ quầy không đạt yêu cầu vệ sinh. Đoàn kiểm tra chọn ngẫu nhiên $4$ quầy để lấy mẫu. Xác suất để trong $4$ quầy được chọn có ít nhất $2$ quầy không đạt yêu cầu là
+* $\dfrac{1}{3}$
+- $\dfrac{3}{10}$
+- $\dfrac{1}{30}$
+- $\dfrac{2}{3}$
+V tc(10,4,s=>s.filter(x=>x<=3).length>=2)/tc(10,4,()=>true)
+E $n(\Omega) = C_{10}^4 = 210$. Có đúng $2$ quầy không đạt: $C_3^2 · C_7^2 = 3 · 21 = 63$ cách. Có cả $3$ quầy không đạt: $C_3^3 · C_7^1 = 7$ cách. Xác suất là $\dfrac{63 + 7}{210} = \dfrac{1}{3}$. Phương án @2 bỏ sót trường hợp có cả $3$ quầy không đạt; phương án @3 chỉ tính trường hợp đó; phương án @4 là xác suất của biến cố đối.
+#TH t4 TD
+Q Biết $E$ là biến cố thoả mãn $P(E) = 3P(\overline{E})$. Giá trị của $P(E)$ là
+* $\dfrac{3}{4}$
+- $\dfrac{1}{4}$
+- $\dfrac{1}{3}$
+- $\dfrac{2}{3}$
+V 3/(1+3)
+E Thay $P(\overline{E}) = 1 - P(E)$: $P(E) = 3 - 3P(E)$, suy ra $4P(E) = 3$ và $P(E) = \dfrac{3}{4}$. Phương án @2 là $P(\overline{E})$.
+#VD t2 MH,GQ tt
+Q Có $4$ hành khách lên một đoàn tàu gồm $3$ toa, mỗi hành khách chọn ngẫu nhiên một toa, không phụ thuộc vào người khác. Xét tính đúng sai của các khẳng định sau:
+- Số phần tử của không gian mẫu là $64$. || Mỗi hành khách có $3$ cách chọn toa nên $n(\Omega) = 3^4 = 81$; $64 = 4^3$ là nhầm vai trò của hành khách và toa.
++ Xác suất để cả bốn hành khách lên cùng một toa là $\dfrac{1}{27}$. || Có $3$ kết quả thuận lợi nên xác suất là $\dfrac{3}{81} = \dfrac{1}{27}$.
++ Xác suất để toa thứ nhất không có hành khách nào trong bốn người đó là $\dfrac{16}{81}$. || Mỗi người chọn một trong hai toa còn lại: $2^4 = 16$ kết quả. Xác suất là $\dfrac{16}{81}$.
++ Xác suất để mỗi toa có ít nhất một hành khách trong bốn người đó là $\dfrac{4}{9}$. || Phải có một toa có $2$ người, hai toa còn lại mỗi toa $1$ người. Chọn toa có $2$ người: $3$ cách; chọn $2$ người vào toa đó: $C_4^2 = 6$ cách; xếp $2$ người còn lại vào hai toa: $2$ cách. Có $36$ kết quả, xác suất là $\dfrac{36}{81} = \dfrac{4}{9}$.
+V (T=>(g=>[g(()=>true)===64,ok(g(s=>s.every(x=>x===s[0]))/81,1/27),ok(g(s=>!s.includes(1))/81,16/81),ok(g(s=>s.includes(1)&&s.includes(2)&&s.includes(3))/81,4/9)])(f=>bo([T,T,T,T],f)))([1,2,3])
+#VD t1 GQ
+Q Một hộp có $5$ viên bi đỏ, $4$ viên bi xanh và $3$ viên bi vàng có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $4$ viên bi. Xét tính đúng sai của các khẳng định sau:
++ Xác suất để bốn viên bi lấy ra cùng màu là $\dfrac{2}{165}$. || $n(\Omega) = C_{12}^4 = 495$. Cùng màu đỏ: $C_5^4 = 5$ cách; cùng màu xanh: $C_4^4 = 1$ cách; không thể cùng màu vàng. Xác suất là $\dfrac{6}{495} = \dfrac{2}{165}$.
++ Xác suất để lấy được $2$ viên bi đỏ, $1$ viên bi xanh và $1$ viên bi vàng là $\dfrac{8}{33}$. || Có $C_5^2 · 4 · 3 = 120$ cách. Xác suất là $\dfrac{120}{495} = \dfrac{8}{33}$.
+- Xác suất để không có viên bi vàng nào là $\dfrac{1}{4}$. || Lấy $4$ viên từ $9$ viên đỏ và xanh: $C_9^4 = 126$ cách. Xác suất là $\dfrac{126}{495} = \dfrac{14}{55}$.
++ Xác suất để bốn viên bi lấy ra có đủ ba màu là $\dfrac{6}{11}$. || Có $2$ đỏ, $1$ xanh, $1$ vàng: $120$ cách; $1$ đỏ, $2$ xanh, $1$ vàng: $5 · C_4^2 · 3 = 90$ cách; $1$ đỏ, $1$ xanh, $2$ vàng: $5 · 4 · C_3^2 = 60$ cách. Xác suất là $\dfrac{270}{495} = \dfrac{6}{11}$.
+V (g=>[ok(g((d,x,v)=>d===4||x===4)/495,2/165),ok(g((d,x,v)=>d===2&&x===1&&v===1)/495,8/33),ok(g((d,x,v)=>v===0)/495,1/4),ok(g((d,x,v)=>d*x*v>0)/495,6/11)])(f=>tc(12,4,s=>f(s.filter(i=>i<=5).length,s.filter(i=>i>5&&i<=9).length,s.filter(i=>i>9).length)))
+#VD t5 GQ
+Q Một hộp có $4$ viên bi đỏ và $n$ viên bi xanh ($n > 4$), các viên bi có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời hai viên bi thì xác suất để hai viên bi khác màu là $\dfrac{8}{15}$. Tìm $n$.
+A 6
+V [...Array(60).keys()].find(n=>n>4&&15*4*n===8*C(n+4,2))
+E Số kết quả thuận lợi là $4n$, $n(\Omega) = C_{n+4}^2 = \dfrac{(n + 4)(n + 3)}{2}$. Từ $\dfrac{8n}{(n + 4)(n + 3)} = \dfrac{8}{15}$ suy ra $(n + 4)(n + 3) = 15n$, tức là $n^2 - 8n + 12 = 0$, nên $n = 2$ hoặc $n = 6$. Vì $n > 4$ nên $n = 6$.
+#TH t6 MH tt
+Q Trong hộp thăm còn lại $6$ phiếu, trong đó có $3$ phiếu trúng thưởng. Bạn Nga rút ngẫu nhiên đồng thời hai phiếu. Tính xác suất để Nga có ít nhất một phiếu trúng thưởng (viết kết quả dưới dạng số thập phân).
+A 0,8
+V tc(6,2,s=>s.some(x=>x<=3))/tc(6,2,()=>true)
+E $n(\Omega) = C_6^2 = 15$. Biến cố đối “Cả hai phiếu đều không trúng thưởng” có $C_3^2 = 3$ kết quả nên có xác suất $\dfrac{3}{15} = 0,2$. Vậy xác suất cần tìm là $1 - 0,2 = 0,8$.
+#VDC t5 TD,GQ
+Q Chọn ngẫu nhiên $3$ số khác nhau từ tập hợp $\{1; 2; 3; 4; 5; 6\}$. Tính xác suất để trong $3$ số được chọn không có hai số nào là hai số tự nhiên liên tiếp (viết kết quả dưới dạng số thập phân).
+A 0,2
+V tc(6,3,s=>s[1]-s[0]>1&&s[2]-s[1]>1)/tc(6,3,()=>true)
+E $n(\Omega) = C_6^3 = 20$. Gọi ba số được chọn là $a < b < c$ với $b - a ≥ 2$, $c - b ≥ 2$. Khi đó $a$, $b - 1$, $c - 2$ là ba số khác nhau thuộc $\{1; 2; 3; 4\}$ và mỗi bộ ba số như thế cho đúng một cách chọn $a$, $b$, $c$. Vậy có $C_4^3 = 4$ kết quả thuận lợi: $\{1; 3; 5\}$, $\{1; 3; 6\}$, $\{1; 4; 6\}$, $\{2; 4; 6\}$. Xác suất là $\dfrac{4}{20} = 0,2$.
+#VD t2 MH,GQ tt
+Q Trên một hàng ghế chờ có $5$ ghế trống như hình bên. Hai người vào ngồi, mỗi người chọn ngẫu nhiên một ghế trống khác nhau. Tính xác suất để hai người không ngồi cạnh nhau (viết kết quả dưới dạng số thập phân).
+F bang([['1','2','3','4','5']],{cw:[0.8,0.8,0.8,0.8,0.8]})
+A 0,6
+V ch(5,2,s=>Math.abs(s[0]-s[1])>1)/ch(5,2,()=>true)
+E $n(\Omega) = A_5^2 = 20$. Có $4$ cặp ghế cạnh nhau, mỗi cặp có $2$ cách xếp hai người nên có $8$ kết quả hai người ngồi cạnh nhau, xác suất là $\dfrac{8}{20} = 0,4$. Vậy xác suất để hai người không ngồi cạnh nhau là $1 - 0,4 = 0,6$.

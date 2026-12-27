@@ -1,0 +1,319 @@
+{
+  "grade": 10,
+  "chapter": "Chương IX. Tính xác suất theo định nghĩa cổ điển",
+  "topic": "Ôn tập Chương IX. Tính xác suất theo định nghĩa cổ điển",
+  "exams": [
+    {
+      "slug": "toan10-on-tap-chuong-9-kha-01",
+      "title": "Ôn tập Chương IX. Tính xác suất theo định nghĩa cổ điển — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): đếm không gian mẫu, biến cố đối, chọn nhóm, sắp xếp ngẫu nhiên, bảng số liệu và ước tính số lần xảy ra.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Mô tả không gian mẫu, biến cố; tính chất của xác suất",
+          "kien_thuc": "Không gian mẫu, biến cố, định nghĩa cổ điển của xác suất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp có $8$ tấm thẻ đánh số từ $1$ đến $8$. Rút lần lượt hai tấm thẻ, thẻ rút ra lần đầu không trả lại hộp, ghi lại hai số theo thứ tự rút. Số phần tử của không gian mẫu là",
+          "options": [
+            "$28$",
+            "$64$",
+            "$16$",
+            "$56$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(8,2,()=>true)})()",
+          "explanation": "Kết quả có kể thứ tự và hai thẻ khác nhau nên $n(\\Omega) = A_8^2 = 8 \\cdot  7 = 56$. Phương án A là $C_8^2$, không kể thứ tự; phương án B là trường hợp có trả lại thẻ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng cách liệt kê, lập bảng",
+          "kien_thuc": "Đếm kết quả thuận lợi bằng liệt kê",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm xuất hiện nhỏ hơn $8$ là",
+          "options": [
+            "$\\dfrac{5}{12}$",
+            "$\\dfrac{7}{12}$",
+            "$\\dfrac{13}{18}$",
+            "$\\dfrac{2}{3}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Số kết quả có tổng bằng $2$, $3$, $4$, $5$, $6$, $7$ lần lượt là $1$, $2$, $3$, $4$, $5$, $6$; tổng cộng $21$ kết quả. Xác suất là $\\dfrac{21}{36} = \\dfrac{7}{12}$. Phương án C tính cả các kết quả có tổng bằng $8$; phương án A là xác suất của biến cố đối. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Biến cố đối và xác suất của biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên $3$ học sinh từ một lớp có cả nam và nữ. Gọi $E$ là biến cố: “Trong $3$ học sinh được chọn có ít nhất một bạn nam”. Biến cố đối của $E$ là biến cố",
+          "options": [
+            "“Cả $3$ học sinh được chọn đều là nữ”",
+            "“Cả $3$ học sinh được chọn đều là nam”",
+            "“Có ít nhất một bạn nữ được chọn”",
+            "“Có nhiều nhất một bạn nam được chọn”"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "“$E$ không xảy ra” nghĩa là không có bạn nam nào được chọn, tức là cả $3$ học sinh đều là nữ. Phương án D sai vì khi có đúng một bạn nam thì $E$ vẫn xảy ra. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính xác suất bằng phương pháp tổ hợp",
+          "kien_thuc": "Hoán vị, chỉnh hợp, tổ hợp trong tính xác suất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên $4$ học sinh từ một nhóm có $6$ bạn nam và $4$ bạn nữ. Xác suất để chọn được $2$ bạn nam và $2$ bạn nữ là",
+          "options": [
+            "$\\dfrac{1}{10}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{3}{7}$",
+            "$\\dfrac{4}{7}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = C_{10}^4 = 210$. Số cách chọn $2$ nam và $2$ nữ là $C_6^2 \\cdot  C_4^2 = 15 \\cdot  6 = 90$. Xác suất là $\\dfrac{90}{210} = \\dfrac{3}{7}$. Phương án A lấy $15 + 6 = 21$ thay cho tích; phương án D là xác suất của biến cố đối. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biến cố đối và xác suất của biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chọn ngẫu nhiên hai số khác nhau từ tập hợp $\\{1; 2; 3; \\ldots; 10\\}$. Xác suất để tích hai số được chọn là số chẵn là",
+          "options": [
+            "$\\dfrac{2}{9}$",
+            "$\\dfrac{7}{9}$",
+            "$\\dfrac{5}{9}$",
+            "$\\dfrac{3}{4}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = C_{10}^2 = 45$. Biến cố đối “Tích là số lẻ” xảy ra khi cả hai số đều lẻ: $C_5^2 = 10$ cách, xác suất $\\dfrac{10}{45} = \\dfrac{2}{9}$. Vậy xác suất cần tìm là $1 - \\dfrac{2}{9} = \\dfrac{7}{9}$. Phương án C chỉ tính trường hợp một số chẵn, một số lẻ. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng sơ đồ hình cây",
+          "kien_thuc": "Phép thử gồm nhiều hành động liên tiếp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khu du lịch có $3$ cổng vào. Ba bạn Hà, Linh, Nga đến vào các thời điểm khác nhau, mỗi bạn chọn ngẫu nhiên một cổng. Xác suất để ba bạn vào ba cổng khác nhau là",
+          "options": [
+            "$\\dfrac{1}{9}$",
+            "$\\dfrac{1}{27}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{2}{9}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Sơ đồ hình cây có ba tầng, mỗi tầng $3$ nhánh nên $n(\\Omega) = 3^3 = 27$. Ba bạn vào ba cổng khác nhau có $3! = 6$ cách. Xác suất là $\\dfrac{6}{27} = \\dfrac{2}{9}$. Phương án A là xác suất để ba bạn vào cùng một cổng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng phương pháp tổ hợp",
+          "kien_thuc": "Hoán vị, chỉnh hợp, tổ hợp trong tính xác suất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hộp có $4$ viên bi trắng, $3$ viên bi đỏ và $2$ viên bi đen có cùng kích thước và khối lượng. Lấy ngẫu nhiên đồng thời $3$ viên bi. Xác suất để ba viên bi lấy ra có đủ ba màu là",
+          "options": [
+            "$\\dfrac{1}{7}$",
+            "$\\dfrac{5}{7}$",
+            "$\\dfrac{2}{7}$",
+            "$\\dfrac{3}{28}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = C_9^3 = 84$. Lấy mỗi màu một viên có $4 \\cdot  3 \\cdot  2 = 24$ cách. Xác suất là $\\dfrac{24}{84} = \\dfrac{2}{7}$. Phương án D lấy tổng $4 + 3 + 2 = 9$ thay cho tích; phương án B là xác suất của biến cố đối. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng phương pháp tổ hợp",
+          "kien_thuc": "Hoán vị, chỉnh hợp, tổ hợp trong tính xác suất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xếp ngẫu nhiên $3$ cuốn sách Toán khác nhau và $2$ cuốn sách Ngữ văn khác nhau thành một hàng trên giá sách. Xác suất để hai cuốn sách Ngữ văn đứng cạnh nhau là",
+          "options": [
+            "$\\dfrac{2}{5}$",
+            "$\\dfrac{1}{5}$",
+            "$\\dfrac{3}{5}$",
+            "$\\dfrac{1}{10}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$n(\\Omega) = 5! = 120$. Coi hai cuốn Ngữ văn là một nhóm: có $4!$ cách xếp nhóm cùng ba cuốn Toán và $2!$ cách đổi chỗ trong nhóm, được $24 \\cdot  2 = 48$ cách. Xác suất là $\\dfrac{48}{120} = \\dfrac{2}{5}$. Phương án B quên đổi chỗ hai cuốn Ngữ văn. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng cách liệt kê, lập bảng",
+          "kien_thuc": "Đếm kết quả thuận lợi bằng liệt kê",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo đồng thời hai con xúc xắc cân đối. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Xác suất để hai con xúc xắc có số chấm bằng nhau là $\\dfrac{1}{6}$.",
+            "Xác suất để tổng số chấm bằng $8$ là $\\dfrac{5}{36}$.",
+            "Xác suất để tích số chấm chia hết cho $5$ là $\\dfrac{1}{3}$.",
+            "Xác suất để tổng số chấm không nhỏ hơn $10$ là $\\dfrac{1}{6}$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,xx=(k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let x=1;x<=6;x++)g([...s,x])};g([]);return r};return [ok(xx(2,s=>s[0]===s[1])/36,1/6),ok(xx(2,s=>s[0]+s[1]===8)/36,5/36),ok(xx(2,s=>s[0]*s[1]%5===0)/36,1/3),ok(xx(2,s=>s[0]+s[1]>=10)/36,1/6)]})()",
+          "explanation": "a) Đúng. Có $6$ kết quả thuận lợi từ $(1; 1)$ đến $(6; 6)$ nên xác suất là $\\dfrac{6}{36} = \\dfrac{1}{6}$.\nb) Đúng. Các kết quả thuận lợi: $(2; 6)$, $(3; 5)$, $(4; 4)$, $(5; 3)$, $(6; 2)$. Xác suất là $\\dfrac{5}{36}$.\nc) Sai. Tích chia hết cho $5$ khi có ít nhất một mặt $5$ chấm. Biến cố đối có $5 \\cdot  5 = 25$ kết quả nên xác suất là $1 - \\dfrac{25}{36} = \\dfrac{11}{36}$.\nd) Đúng. Tổng bằng $10$, $11$, $12$ có lần lượt $3$, $2$, $1$ kết quả. Xác suất là $\\dfrac{6}{36} = \\dfrac{1}{6}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán xác suất trong thực tế",
+          "kien_thuc": "Mô hình hoá và ý nghĩa thực tế của xác suất",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một quán nước ghi lại đồ uống mà $50$ khách hàng đã chọn (mỗi khách chọn một loại), kết quả được cho trong bảng bên. Chọn ngẫu nhiên khách hàng trong số $50$ người đó. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-9/kha-cau-10.svg",
+          "options": [
+            "Nếu chọn một khách hàng thì xác suất để người đó là nữ là $0{,}5$.",
+            "Nếu chọn một khách hàng thì xác suất để người đó chọn trà là $0{,}4$.",
+            "Nếu chọn một khách hàng thì xác suất để người đó là nam và chọn cà phê là $0{,}34$.",
+            "Nếu chọn đồng thời hai khách hàng thì xác suất để cả hai người đều là nữ là $\\dfrac{1}{4}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};return [ok((15+10)/50,0.5),ok((8+15)/50,0.4),ok(17/50,0.34),ok(C(25,2)/C(50,2),1/4)]})()",
+          "explanation": "a) Đúng. Có $15 + 10 = 25$ khách nữ nên xác suất là $\\dfrac{25}{50} = 0{,}5$.\nb) Sai. Có $8 + 15 = 23$ khách chọn trà nên xác suất là $\\dfrac{23}{50} = 0{,}46$.\nc) Đúng. Có $17$ khách nam chọn cà phê nên xác suất là $\\dfrac{17}{50} = 0{,}34$.\nd) Sai. $n(\\Omega) = C_{50}^2 = 1225$, số kết quả thuận lợi là $C_{25}^2 = 300$. Xác suất là $\\dfrac{300}{1225} = \\dfrac{12}{49}$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Biến cố đối và xác suất của biến cố đối",
+          "kien_thuc": "Công thức $P(\\overline{E}) = 1 - P(E)$",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết biến cố $E$ thoả mãn $P(E) = P(\\overline{E}) + 0{,}6$. Tính $P(E)$ (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,8",
+            "0.8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd((1+0.6)/2,6)})()",
+          "explanation": "Thay $P(\\overline{E}) = 1 - P(E)$: $P(E) = 1 - P(E) + 0{,}6$, suy ra $2P(E) = 1{,}6$ và $P(E) = 0{,}8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng phương pháp tổ hợp",
+          "kien_thuc": "Hoán vị, chỉnh hợp, tổ hợp trong tính xác suất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xếp ngẫu nhiên $5$ bạn, trong đó có An và Bình, thành một hàng dọc. Tính xác suất để An đứng đầu hàng và Bình đứng cuối hàng (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,05",
+            "0.05"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(5,5,s=>s[0]===1&&s[4]===2)/120})()",
+          "explanation": "$n(\\Omega) = 5! = 120$. Khi An đứng đầu và Bình đứng cuối, ba bạn còn lại có $3! = 6$ cách xếp. Xác suất là $\\dfrac{6}{120} = 0{,}05$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính xác suất bằng sơ đồ hình cây",
+          "kien_thuc": "Phép thử gồm nhiều hành động liên tiếp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo đồng thời một con xúc xắc cân đối và hai đồng xu cân đối. Tính xác suất để số chấm trên con xúc xắc là số chẵn và hai đồng xu xuất hiện cùng một mặt (viết kết quả dưới dạng số thập phân).",
+          "answer": [
+            "0,25",
+            "0.25"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return bo([[1,2,3,4,5,6],[0,1],[0,1]],s=>s[0]%2===0&&s[1]===s[2])/24})()",
+          "explanation": "$n(\\Omega) = 6 \\cdot  2 \\cdot  2 = 24$. Số chấm chẵn có $3$ cách, hai đồng xu cùng mặt có $2$ cách ($SS$ hoặc $NN$) nên có $3 \\cdot  2 = 6$ kết quả thuận lợi. Xác suất là $\\dfrac{6}{24} = 0{,}25$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán xác suất trong thực tế",
+          "kien_thuc": "Mô hình hoá và ý nghĩa thực tế của xác suất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một trò chơi ở hội chợ, người chơi rút ngẫu nhiên đồng thời hai thẻ từ hộp có $5$ thẻ, trong đó có $2$ thẻ in hình ngôi sao. Người chơi thắng nếu cả hai thẻ rút ra đều in hình ngôi sao. Sau mỗi lượt, thẻ được trả lại hộp. Dựa vào ý nghĩa thực tế của xác suất, hãy ước tính số lượt thắng trong $300$ lượt chơi.",
+          "answer": [
+            "30"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return rd(300*tc(5,2,s=>s.every(x=>x<=2))/tc(5,2,()=>true),6)})()",
+          "explanation": "Trong mỗi lượt, $n(\\Omega) = C_5^2 = 10$ và chỉ có $1$ kết quả thắng nên xác suất thắng là $\\dfrac{1}{10} = 0{,}1$. Số lượt thắng trong $300$ lượt xấp xỉ $300 \\cdot  0{,}1 = 30$."
+        }
+      ]
+    }
+  ]
+}

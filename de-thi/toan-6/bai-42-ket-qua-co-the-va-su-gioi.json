@@ -1,0 +1,334 @@
+{
+  "grade": 6,
+  "chapter": "Chương IX. Dữ liệu và xác suất thực nghiệm",
+  "topic": "Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+  "exams": [
+    {
+      "slug": "toan6-bai42-ket-qua-co-the-va-su-kien-gioi-01",
+      "title": "Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): đếm kết quả có thể của trò chơi nhiều bước, tìm kết quả làm cho sự kiện xảy ra và suy luận để sự kiện luôn xảy ra.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét một sự kiện có xảy ra hay không",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp dưới đây có năm quả bóng. Lấy ra cùng lúc bốn quả bóng. Sự kiện nào sau đây luôn xảy ra?",
+          "image": "hinh/bai-42/gioi-cau-01.svg",
+          "options": [
+            "Có đúng ba quả bóng đỏ",
+            "Có đúng hai quả bóng xanh",
+            "Bốn quả bóng cùng màu",
+            "Có ít nhất hai quả bóng đỏ"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Lấy bốn quả tức là để lại một quả. Nếu để lại quả đỏ thì lấy được $2$ đỏ, $2$ xanh; nếu để lại quả xanh thì lấy được $3$ đỏ, $1$ xanh. Trong cả hai trường hợp đều có ít nhất hai quả đỏ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm các kết quả làm cho sự kiện xảy ra",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện \"Tổng số chấm của hai lần gieo bằng $9$\" xảy ra?",
+          "options": [
+            "$4$",
+            "$2$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if(i+j===9)n++;return n})()",
+          "explanation": "Các kết quả (lần một, lần hai) là $(3; 6)$, $(4; 5)$, $(5; 4)$, $(6; 3)$. Có $4$ kết quả. Phương án B không phân biệt thứ tự hai lần gieo. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số kết quả có thể",
+          "kien_thuc": "Kết quả có thể của trò chơi, thí nghiệm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện \"Tích số chấm của hai lần gieo là số lẻ\" xảy ra?",
+          "options": [
+            "$6$",
+            "$9$",
+            "$18$",
+            "$3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if(i*j%2)n++;return n})()",
+          "explanation": "Tích là số lẻ khi cả hai lần đều xuất hiện số chấm lẻ. Mỗi lần có $3$ kết quả lẻ là $1; 3; 5$ nên có $3 \\cdot 3 = 9$ kết quả. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm các kết quả làm cho sự kiện xảy ra",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ ba tấm thẻ dưới đây, rút hai tấm rồi xếp cạnh nhau để được một số có hai chữ số (chữ số hàng chục khác $0$). Có bao nhiêu kết quả có thể làm cho sự kiện \"Số nhận được chia hết cho $5$\" xảy ra?",
+          "image": "hinh/bai-42/gioi-cau-04.svg",
+          "options": [
+            "$4$",
+            "$2$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(const a of [0,2,5])for(const b of [0,2,5])if(a!==b&&a&&(10*a+b)%5===0)n++;return n})()",
+          "explanation": "Các số có thể nhận được là $20; 25; 50; 52$. Trong đó $20; 25; 50$ chia hết cho $5$. Có $3$ kết quả. Phương án A là số kết quả có thể của cách xếp. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về kết quả có thể và sự kiện",
+          "kien_thuc": "Vận dụng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Năm lớp 6A, 6B, 6C, 6D, 6E thi đấu bóng đá, mỗi trận có hai lớp gặp nhau. Ban tổ chức bốc thăm hai lớp đá trận mở màn. Có bao nhiêu kết quả có thể?",
+          "options": [
+            "$10$",
+            "$20$",
+            "$5$",
+            "$25$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "5*4/2",
+          "explanation": "Các cặp có thể là: 6A gặp một trong $4$ lớp còn lại; 6B gặp 6C, 6D, 6E; 6C gặp 6D, 6E; 6D gặp 6E. Có $4 + 3 + 2 + 1 = 10$ kết quả. Phương án B tính mỗi cặp hai lần. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét một sự kiện có xảy ra hay không",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp dưới đây có các quả bóng cùng kích thước. Không nhìn vào hộp, phải lấy ra cùng lúc ít nhất bao nhiêu quả bóng để sự kiện \"Có hai quả bóng cùng màu\" luôn xảy ra?",
+          "image": "hinh/bai-42/gioi-cau-06.svg",
+          "options": [
+            "$2$",
+            "$3$",
+            "$5$",
+            "$4$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "3+1",
+          "explanation": "Nếu chỉ lấy $3$ quả thì có thể được ba màu khác nhau. Nếu lấy $4$ quả thì vì chỉ có ba màu nên luôn có hai quả cùng màu. Vậy phải lấy ít nhất $4$ quả. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Trò chơi với xúc xắc, vòng quay, tính điểm",
+          "kien_thuc": "Kết quả có thể và sự kiện",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Quay mũi tên của tấm bìa dưới đây hai lần và ghi lại số ở ô mà mũi tên chỉ vào trong lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện \"Tổng hai số nhận được lớn hơn $6$\" xảy ra?",
+          "image": "hinh/bai-42/gioi-cau-07.svg",
+          "options": [
+            "$2$",
+            "$3$",
+            "$6$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(let i=1;i<5;i++)for(let j=1;j<5;j++)if(i+j>6)n++;return n})()",
+          "explanation": "Các kết quả (lần một, lần hai) có tổng lớn hơn $6$ là $(3; 4)$, $(4; 3)$, $(4; 4)$. Có $3$ kết quả. Phương án C tính cả các kết quả có tổng bằng $6$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về kết quả có thể và sự kiện",
+          "kien_thuc": "Vận dụng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "An và Bình chơi oẳn tù tì, mỗi bạn ra một trong ba kiểu: búa, kéo, giấy. Búa thắng kéo, kéo thắng giấy, giấy thắng búa; hai bạn ra giống nhau thì hoà. Trong một lượt chơi, có bao nhiêu kết quả có thể làm cho sự kiện \"Hai bạn không hoà\" xảy ra?",
+          "options": [
+            "$9$",
+            "$3$",
+            "$6$",
+            "$2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "3*3-3",
+          "explanation": "Mỗi bạn có $3$ cách ra nên có $3 \\cdot 3 = 9$ kết quả có thể. Có $3$ kết quả hoà (búa – búa, kéo – kéo, giấy – giấy). Vậy có $9 - 3 = 6$ kết quả không hoà. Phương án B là số kết quả hoà. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về kết quả có thể và sự kiện",
+          "kien_thuc": "Vận dụng vào thực tế",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một trò chơi cờ có các ô đánh số từ $1$ đến $20$, mỗi lượt người chơi gieo một con xúc xắc và đi số bước bằng số chấm xuất hiện. Ai đến đúng ô $20$ thì thắng; nếu số chấm lớn hơn số bước còn lại thì đứng yên. Bạn Hà đang ở ô $16$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Để thắng ngay ở lượt tiếp theo, Hà phải gieo được mặt $4$ chấm.",
+            "Có $2$ kết quả gieo làm cho sự kiện \"Hà đứng yên trong lượt tiếp theo\" xảy ra.",
+            "Sau lượt tiếp theo, Hà có thể ở ô $15$.",
+            "Sau lượt tiếp theo, Hà có thể ở một trong $5$ ô khác nhau."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const p=[1,2,3,4,5,6].map(k=>16+k>20?16:16+k);return [20-16===4,p.filter(x=>x===16).length===2,p.includes(15),new Set(p).size===5]})()",
+          "explanation": "a) Đúng. Từ ô $16$ đến ô $20$ còn $20 - 16 = 4$ bước.\nb) Đúng. Đó là $5$ chấm và $6$ chấm.\nc) Sai. Hà chỉ có thể tiến hoặc đứng yên nên không thể lùi về ô $15$.\nd) Đúng. Gieo được $1; 2; 3; 4$ chấm thì Hà đến ô $17; 18; 19; 20$; gieo được $5$ hoặc $6$ chấm thì Hà vẫn ở ô $16$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VDC",
+          "dang": "Tìm các kết quả làm cho sự kiện xảy ra",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hộp dưới đây có năm tấm thẻ. Rút cùng lúc hai tấm thẻ. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-42/gioi-cau-10.svg",
+          "options": [
+            "Có $20$ kết quả có thể.",
+            "Có $4$ kết quả làm cho sự kiện \"Tổng hai số trên thẻ là số chẵn\" xảy ra.",
+            "Có $3$ kết quả làm cho sự kiện \"Tổng hai số trên thẻ bằng $6$\" xảy ra.",
+            "Có $7$ kết quả làm cho sự kiện \"Tích hai số trên thẻ là số chẵn\" xảy ra."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const p=[];for(let i=1;i<6;i++)for(let j=i+1;j<6;j++)p.push([i,j]);const n=f=>p.filter(f).length;return [p.length===20,n(([a,b])=>(a+b)%2===0)===4,n(([a,b])=>a+b===6)===3,n(([a,b])=>a*b%2===0)===7]})()",
+          "explanation": "a) Sai. Rút cùng lúc nên không kể thứ tự. Các cặp là $1$ với $2; 3; 4; 5$; $2$ với $3; 4; 5$; $3$ với $4; 5$; $4$ với $5$. Có $4 + 3 + 2 + 1 = 10$ kết quả.\nb) Đúng. Đó là các cặp $1$ và $3$; $1$ và $5$; $3$ và $5$; $2$ và $4$.\nc) Sai. Chỉ có các cặp $1$ và $5$; $2$ và $4$ (chỉ có một thẻ ghi số $3$).\nd) Đúng. Tích lẻ khi cả hai số đều lẻ, có $3$ cặp. Vậy có $10 - 3 = 7$ cặp có tích chẵn."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số kết quả có thể",
+          "kien_thuc": "Kết quả có thể của trò chơi, thí nghiệm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tung một đồng xu ba lần liên tiếp và ghi lại mặt xuất hiện ở từng lần theo thứ tự. Có bao nhiêu kết quả có thể?",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "2*2*2",
+          "explanation": "Viết $S$ là mặt sấp, $N$ là mặt ngửa. Các kết quả có thể là $SSS$, $SSN$, $SNS$, $SNN$, $NSS$, $NSN$, $NNS$, $NNN$. Có $8$ kết quả."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về kết quả có thể và sự kiện",
+          "kien_thuc": "Vận dụng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn Nga quên chữ số cuối của mã khoá gồm ba chữ số, chỉ nhớ hai chữ số đầu là $4$ và $7$, và cả mã là một số có ba chữ số chia hết cho $3$. Có bao nhiêu kết quả có thể cho chữ số cuối?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "[0,1,2,3,4,5,6,7,8,9].filter(x=>(470+x)%3===0).length",
+          "explanation": "Tổng các chữ số phải chia hết cho $3$. Vì $4 + 7 = 11$ nên chữ số cuối có thể là $1; 4; 7$ (tổng lần lượt bằng $12; 15; 18$). Có $3$ kết quả có thể."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm các kết quả làm cho sự kiện xảy ra",
+          "kien_thuc": "Sự kiện trong trò chơi, thí nghiệm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gieo một con xúc xắc hai lần liên tiếp và ghi lại số chấm ở lần thứ nhất, lần thứ hai. Có bao nhiêu kết quả có thể làm cho sự kiện \"Tổng số chấm của hai lần gieo chia hết cho $4$\" xảy ra?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if((i+j)%4===0)n++;return n})()",
+          "explanation": "Tổng chia hết cho $4$ khi tổng bằng $4; 8; 12$. Tổng bằng $4$: $(1; 3), (2; 2), (3; 1)$; tổng bằng $8$: $(2; 6), (3; 5), (4; 4), (5; 3), (6; 2)$; tổng bằng $12$: $(6; 6)$. Có $3 + 5 + 1 = 9$ kết quả."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Trò chơi với xúc xắc, vòng quay, tính điểm",
+          "kien_thuc": "Kết quả có thể và sự kiện",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong một trò chơi, bạn Khôi quay mũi tên của tấm bìa dưới đây ba lần. Mỗi lần Khôi được số điểm bằng số ở ô mà mũi tên chỉ vào. Tổng số điểm của Khôi sau ba lần quay có thể nhận bao nhiêu giá trị khác nhau?",
+          "image": "hinh/bai-42/gioi-cau-14.svg",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const s=new Set(),v=[1,2,4];for(const a of v)for(const b of v)for(const c of v)s.add(a+b+c);return s.size})()",
+          "explanation": "Các tổng có thể là: $1 + 1 + 1 = 3$; $1 + 1 + 2 = 4$; $1 + 2 + 2 = 5$; $2 + 2 + 2 = 6$; $1 + 1 + 4 = 6$; $1 + 2 + 4 = 7$; $2 + 2 + 4 = 8$; $1 + 4 + 4 = 9$; $2 + 4 + 4 = 10$; $4 + 4 + 4 = 12$. Giá trị $6$ xuất hiện hai lần nên có $9$ giá trị khác nhau."
+        }
+      ]
+    }
+  ]
+}

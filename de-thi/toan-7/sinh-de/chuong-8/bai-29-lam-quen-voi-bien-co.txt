@@ -1,0 +1,311 @@
+@chapter Chương VIII. Làm quen với biến cố và xác suất của biến cố
+@topic Bài 29. Làm quen với biến cố
+@file bai-29-lam-quen-voi-bien-co
+@slug bai29-lam-quen-voi-bien-co
+@hinh bai-29
+@t1 Phân loại biến cố khi gieo xúc xắc, tung đồng xu | Biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên
+@t2 Phân loại biến cố khi rút thẻ, chọn số | Biến cố gắn với tính chất của các số
+@t3 Phân loại biến cố khi lấy vật có màu | Biến cố trong thí nghiệm lấy ngẫu nhiên
+@t4 Biến cố trong trò chơi vòng quay | Đọc hình và phân loại biến cố
+@t5 Tìm điều kiện để biến cố là chắc chắn, không thể | Suy luận về các khả năng có thể xảy ra
+@t6 Biến cố trong đời sống | Vận dụng khái niệm biến cố vào thực tế
+
+## tb DBACABDC nhận biết biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên trong các trò chơi và trong đời sống.
+#NB t1 TD
+Q Gieo một con xúc xắc. Biến cố nào sau đây là biến cố chắc chắn?
+* "Số chấm xuất hiện nhỏ hơn $7$"
+- "Số chấm xuất hiện là $6$"
+- "Số chấm xuất hiện lớn hơn $6$"
+- "Số chấm xuất hiện là số chẵn"
+V [x=>x<7,x=>x===6,x=>x>6,x=>x%2===0].map(f=>[1,2,3,4,5,6].every(f))
+E Số chấm luôn là một trong các số từ $1$ đến $6$ nên luôn nhỏ hơn $7$. Phương án @3 là biến cố không thể; hai phương án @2 và @4 là biến cố ngẫu nhiên.
+#NB t1 TD
+Q Biến cố không thể biết trước có xảy ra hay không được gọi là
+* biến cố ngẫu nhiên
+- biến cố chắc chắn
+- biến cố không thể
+- biến cố luôn xảy ra
+E Biến cố chắc chắn luôn xảy ra, biến cố không thể không bao giờ xảy ra; biến cố không thể biết trước có xảy ra hay không là biến cố ngẫu nhiên.
+#NB t6 TD tt
+Q Biến cố nào sau đây là biến cố không thể?
+* "Tháng Hai năm sau có $31$ ngày"
+- "Ngày mai ở Hà Nội có mưa"
+- "Ngày mai Mặt Trời mọc ở phía đông"
+- "Đội bóng lớp em thắng trận đấu tới"
+E Tháng Hai chỉ có $28$ hoặc $29$ ngày nên không thể có $31$ ngày. Phương án @3 là biến cố chắc chắn; hai phương án @2 và @4 là biến cố ngẫu nhiên.
+#NB t3 TD
+Q Một túi chỉ đựng $5$ viên bi màu đỏ. Lấy ngẫu nhiên một viên bi trong túi. Biến cố "Lấy được viên bi màu đỏ" là
+* biến cố chắc chắn
+- biến cố không thể
+- biến cố ngẫu nhiên
+- biến cố không biết trước có xảy ra hay không
+E Trong túi chỉ có bi đỏ nên lấy viên nào cũng được bi đỏ, biến cố luôn xảy ra.
+#TH t2 TD
+Q Một hộp đựng $5$ tấm thẻ ghi các số $3$; $6$; $9$; $12$; $15$. Rút ngẫu nhiên một tấm thẻ. Biến cố nào sau đây là biến cố ngẫu nhiên?
+* "Rút được thẻ ghi số chẵn"
+- "Rút được thẻ ghi số chia hết cho $3$"
+- "Rút được thẻ ghi số lớn hơn $15$"
+- "Rút được thẻ ghi số nhỏ hơn $16$"
+V [x=>x%2===0,x=>x%3===0,x=>x>15,x=>x<16].map(f=>{const n=[3,6,9,12,15].filter(f).length;return n>0&&n<5})
+E Biến cố "Rút được thẻ ghi số chẵn" xảy ra khi rút thẻ $6$ hoặc $12$, không xảy ra khi rút thẻ $3$; $9$; $15$. Phương án @2 và @4 là biến cố chắc chắn, phương án @3 là biến cố không thể.
+#TH t1 TD
+Q Gieo đồng thời hai con xúc xắc. Biến cố nào sau đây là biến cố không thể?
+* "Tổng số chấm xuất hiện bằng $1$"
+- "Tổng số chấm xuất hiện bằng $2$"
+- "Tổng số chấm xuất hiện bằng $12$"
+- "Tổng số chấm xuất hiện không nhỏ hơn $2$"
+V (()=>{const s=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.push(a+b);return [x=>x===1,x=>x===2,x=>x===12,x=>x>=2].map(f=>!s.some(f))})()
+E Mỗi con xúc xắc có ít nhất $1$ chấm nên tổng ít nhất là $2$, không thể bằng $1$. Tổng bằng $2$ khi cả hai con ra $1$ chấm, tổng bằng $12$ khi cả hai con ra $6$ chấm.
+#TH t4 GT,TD
+Q Một tấm bìa hình tròn được chia thành $6$ phần bằng nhau ghi các số như hình vẽ, có gắn mũi tên ở tâm. Quay mũi tên. Biến cố nào sau đây là biến cố chắc chắn?
+F {quay:['2','4','6','8','10','12'],kim:1}
+* "Mũi tên chỉ vào phần ghi số chẵn"
+- "Mũi tên chỉ vào phần ghi số lớn hơn $2$"
+- "Mũi tên chỉ vào phần ghi số chia hết cho $4$"
+- "Mũi tên chỉ vào phần ghi số lẻ"
+V [x=>x%2===0,x=>x>2,x=>x%4===0,x=>x%2===1].map(f=>[2,4,6,8,10,12].every(f))
+E Cả sáu số $2$; $4$; $6$; $8$; $10$; $12$ đều là số chẵn nên biến cố ở phương án @1 luôn xảy ra. Phương án @2 không xảy ra khi mũi tên chỉ số $2$.
+#TH t3 TD
+Q Một hộp đựng $3$ quả cầu xanh và $2$ quả cầu đỏ. Lấy ngẫu nhiên cùng lúc $3$ quả cầu. Biến cố nào sau đây là biến cố chắc chắn?
+* "Lấy được ít nhất một quả cầu xanh"
+- "Lấy được ít nhất một quả cầu đỏ"
+- "Lấy được cả ba quả cầu xanh"
+- "Lấy được đúng hai quả cầu đỏ"
+V (()=>{const s=[0,1,2];return [r=>3-r>=1,r=>r>=1,r=>r===0,r=>r===2].map(f=>s.every(f))})()
+E Chỉ có $2$ quả cầu đỏ nên trong $3$ quả lấy ra phải có ít nhất $1$ quả xanh. Phương án @2 không xảy ra khi lấy cả ba quả xanh.
+#TH t2 TD
+Q Chọn ngẫu nhiên một số trong các số tự nhiên từ $10$ đến $19$.
++ Biến cố "Số được chọn có hai chữ số" là biến cố chắc chắn. || Mọi số từ $10$ đến $19$ đều có hai chữ số.
++ Biến cố "Số được chọn chia hết cho $20$" là biến cố không thể. || Không có số nào từ $10$ đến $19$ chia hết cho $20$.
+- Biến cố "Số được chọn là số nguyên tố" là biến cố không thể. || Có các số nguyên tố $11$; $13$; $17$; $19$, các số còn lại không là số nguyên tố. Đây là biến cố ngẫu nhiên.
++ Biến cố "Số được chọn có chữ số hàng chục là $1$" là biến cố chắc chắn. || Các số $10$; $11$; …; $19$ đều có chữ số hàng chục là $1$.
+V (()=>{const s=[10,11,12,13,14,15,16,17,18,19],p=n=>[2,3,4].every(k=>n%k);return [s.every(n=>n>9&&n<100),!s.some(n=>n%20===0),!s.some(p),s.every(n=>Math.floor(n/10)===1)]})()
+#TH t6 MH,TD tt
+Q Lớp 7A có $40$ học sinh từ $12$ đến $13$ tuổi, gồm $22$ bạn nam và $18$ bạn nữ. Cô giáo gọi ngẫu nhiên học sinh của lớp 7A lên bảng.
+- Khi gọi một bạn, biến cố "Bạn được gọi là nam" là biến cố chắc chắn. || Lớp có cả nam và nữ nên đây là biến cố ngẫu nhiên.
++ Khi gọi một bạn, biến cố "Bạn được gọi học lớp 7A" là biến cố chắc chắn. || Cô chỉ gọi học sinh lớp 7A nên biến cố luôn xảy ra.
++ Khi gọi một bạn, biến cố "Bạn được gọi $20$ tuổi" là biến cố không thể. || Học sinh trong lớp chỉ từ $12$ đến $13$ tuổi.
+- Khi gọi $23$ bạn khác nhau, biến cố "Có ít nhất một bạn nữ được gọi" là biến cố ngẫu nhiên. || Lớp chỉ có $22$ bạn nam nên trong $23$ bạn phải có ít nhất $1$ bạn nữ. Đây là biến cố chắc chắn.
+V [18===0,40===22+18,20>13,23<=22]
+#TH t1 TD
+Q Gieo một con xúc xắc và xét các biến cố: A: "Số chấm là số nguyên tố"; B: "Số chấm nhỏ hơn $1$"; C: "Số chấm chia hết cho $3$"; D: "Số chấm là ước của $60$"; E: "Số chấm bằng $5$". Trong năm biến cố trên có bao nhiêu biến cố ngẫu nhiên?
+A 3
+V [x=>[2,3,5].includes(x),x=>x<1,x=>x%3===0,x=>60%x===0,x=>x===5].filter(f=>{const n=[1,2,3,4,5,6].filter(f).length;return n>0&&n<6}).length
+E B là biến cố không thể. Các số $1$; $2$; $3$; $4$; $5$; $6$ đều là ước của $60$ nên D là biến cố chắc chắn. Ba biến cố A, C, E là biến cố ngẫu nhiên.
+#TH t5 TD
+Q Một hộp đựng $4$ viên bi xanh và $6$ viên bi vàng. Phải lấy ra cùng lúc ít nhất bao nhiêu viên bi để biến cố "Lấy được viên bi vàng" là biến cố chắc chắn?
+A 5
+V 4+1
+E Nếu lấy $4$ viên thì có thể cả $4$ viên đều màu xanh. Nếu lấy $5$ viên thì phải có ít nhất $1$ viên vàng vì chỉ có $4$ viên xanh. Vậy cần lấy ít nhất $5$ viên.
+#VD t6 MH,TD tt
+Q Trong ngăn kéo tối có nhiều chiếc tất thuộc ba màu: đen, trắng, xám (tất chân trái và chân phải như nhau). Không nhìn vào ngăn kéo, bạn Minh cần lấy ra ít nhất bao nhiêu chiếc tất để chắc chắn có hai chiếc cùng màu?
+A 4
+V 3+1
+E Lấy $3$ chiếc thì có thể mỗi chiếc một màu. Lấy $4$ chiếc mà chỉ có $3$ màu thì phải có hai chiếc cùng màu. Vậy cần lấy ít nhất $4$ chiếc.
+#VD t5 TD
+Q Một hộp đựng các tấm thẻ ghi số $1$; $2$; $3$; …; $n$, mỗi thẻ ghi một số. Rút ngẫu nhiên một thẻ. Tìm số tự nhiên $n$ lớn nhất để biến cố "Rút được thẻ ghi số nhỏ hơn $15$" là biến cố chắc chắn.
+A 14
+V [...Array(60).keys()].filter(n=>n>0&&Array.from({length:n},(_,i)=>i+1).every(k=>k<15)).pop()
+E Biến cố chắc chắn khi mọi thẻ đều ghi số nhỏ hơn $15$, tức là số lớn nhất $n < 15$. Số $n$ lớn nhất là $14$.
+
+## kha CADBBDCA phân loại biến cố khi gieo hai con xúc xắc, rút thẻ, vòng quay; tìm điều kiện để biến cố là chắc chắn hoặc không thể.
+#NB t1 TD
+Q Tung hai đồng xu. Biến cố nào sau đây là biến cố không thể?
+* "Có $3$ đồng xu xuất hiện mặt ngửa"
+- "Có $1$ đồng xu xuất hiện mặt ngửa"
+- "Cả hai đồng xu xuất hiện mặt sấp"
+- "Có không quá $2$ đồng xu xuất hiện mặt ngửa"
+V [k=>k===3,k=>k===1,k=>k===0,k=>k<=2].map(f=>![0,1,2].some(f))
+E Chỉ có hai đồng xu nên không thể có $3$ đồng xu xuất hiện mặt ngửa. Phương án @4 là biến cố chắc chắn.
+#TH t1 TD
+Q Gieo đồng thời hai con xúc xắc. Biến cố nào sau đây là biến cố ngẫu nhiên?
+* "Tích số chấm xuất hiện bằng $36$"
+- "Tích số chấm xuất hiện lớn hơn $36$"
+- "Tổng số chấm xuất hiện nhỏ hơn $13$"
+- "Tích số chấm xuất hiện bằng $7$"
+V (()=>{const s=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.push([a,b]);return [([a,b])=>a*b===36,([a,b])=>a*b>36,([a,b])=>a+b<13,([a,b])=>a*b===7].map(f=>{const n=s.filter(f).length;return n>0&&n<36})})()
+E Tích bằng $36$ chỉ khi cả hai con ra $6$ chấm, nên có thể xảy ra hoặc không. Tích lớn nhất là $36$ nên phương án @2 không thể xảy ra; tổng lớn nhất là $12$ nên phương án @3 chắc chắn; tích bằng $7$ cần một con ra $7$ chấm nên không thể.
+#TH t2 TD
+Q Một hộp đựng các thẻ ghi số $5$; $10$; $15$; $20$; $25$; $30$. Rút ngẫu nhiên một thẻ. Biến cố "Rút được thẻ ghi số chia hết cho $k$" là biến cố chắc chắn khi $k$ bằng
+* $5$
+- $10$
+- $15$
+- $3$
+V [5,10,15,3].find(k=>[5,10,15,20,25,30].every(n=>n%k===0))
+E Tất cả các số trên thẻ đều chia hết cho $5$. Số $5$ không chia hết cho $10$; $15$; $3$ nên với các giá trị đó biến cố chỉ là ngẫu nhiên.
+#TH t3 TD
+Q Hộp I đựng $3$ quả cầu đỏ. Hộp II đựng $2$ quả cầu đỏ và $1$ quả cầu xanh. Lấy ngẫu nhiên từ mỗi hộp một quả cầu. Biến cố nào sau đây là biến cố chắc chắn?
+* "Lấy được ít nhất một quả cầu đỏ"
+- "Lấy được hai quả cầu đỏ"
+- "Lấy được ít nhất một quả cầu xanh"
+- "Lấy được hai quả cầu khác màu"
+V (()=>{const s=['dd','dx'];return [x=>x.includes('d'),x=>x==='dd',x=>x.includes('x'),x=>x==='dx'].map(f=>s.every(f))})()
+E Quả lấy từ hộp I luôn màu đỏ nên luôn có ít nhất một quả đỏ. Các biến cố còn lại phụ thuộc vào màu của quả lấy từ hộp II nên là biến cố ngẫu nhiên.
+#TH t6 GT,TD tt
+Q Bảng sau cho biết số tiết Toán mỗi ngày của lớp 7B. Bạn An chọn ngẫu nhiên một ngày trong bảng. Biến cố nào sau đây là biến cố ngẫu nhiên?
+F {tab:[['Ngày','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],['Số tiết Toán','1','1','0','2','1']]}
+* "Ngày được chọn có tiết Toán"
+- "Ngày được chọn có không quá $2$ tiết Toán"
+- "Ngày được chọn có $3$ tiết Toán"
+- "Ngày được chọn là Chủ nhật"
+V [k=>k>0,k=>k<=2,k=>k===3,()=>false].map(f=>{const n=[1,1,0,2,1].filter(f).length;return n>0&&n<5})
+E Thứ Tư không có tiết Toán, các ngày khác có tiết Toán nên biến cố ở phương án @1 có thể xảy ra hoặc không. Phương án @2 là biến cố chắc chắn; phương án @3 và @4 là biến cố không thể.
+#VD t5 TD,GQ
+Q Một túi đựng $6$ viên bi đỏ, $4$ viên bi xanh và $5$ viên bi vàng. Phải lấy ra cùng lúc ít nhất bao nhiêu viên bi để biến cố "Lấy được đủ cả ba màu" là biến cố chắc chắn?
+* $12$
+- $11$
+- $10$
+- $3$
+V (()=>{for(let n=1;n<=15;n++){let all=true;for(let r=0;r<=6;r++)for(let x=0;x<=4;x++){const v=n-r-x;if(v<0||v>5)continue;if(!(r&&x&&v))all=false}if(all)return n}})()
+E Trường hợp xấu nhất là lấy hết hai màu có nhiều bi nhất mà chưa có màu thứ ba: $6 + 5 = 11$ viên (chưa có viên xanh). Lấy thêm $1$ viên nữa thì chắc chắn đủ ba màu. Vậy cần ít nhất $12$ viên. Phương án @2 chưa chắc chắn.
+#VD t5 TD
+Q Chọn ngẫu nhiên một số trong bốn số khác nhau $2$; $4$; $6$; $x$ ($x$ là số tự nhiên). Biết biến cố "Số được chọn chia hết cho $2$" là biến cố chắc chắn, biến cố "Số được chọn lớn hơn $8$" là biến cố không thể. Giá trị nào sau đây của $x$ thoả mãn?
+* $8$
+- $9$
+- $10$
+- $7$
+V [8,9,10,7].find(x=>x%2===0&&x<=8)
+E Biến cố thứ nhất chắc chắn nên $x$ là số chẵn. Biến cố thứ hai không thể nên $x \le 8$. Trong các phương án chỉ có $x = 8$ thoả mãn cả hai điều kiện.
+#VD t4 GT,TD
+Q Một vòng quay gồm $6$ phần bằng nhau ghi số điểm như hình vẽ. Bạn Lan quay hai lần và cộng số điểm của hai lần quay. Biến cố nào sau đây là biến cố không thể?
+F {quay:['10','20','30','40','50','60'],kim:3}
+* "Tổng số điểm bằng $130$"
+- "Tổng số điểm bằng $120$"
+- "Tổng số điểm bằng $20$"
+- "Tổng số điểm bằng $70$"
+V (()=>{const q=[10,20,30,40,50,60],s=[];for(const a of q)for(const b of q)s.push(a+b);return [130,120,20,70].map(k=>!s.includes(k))})()
+E Số điểm lớn nhất mỗi lần là $60$ nên tổng lớn nhất là $120$, không thể bằng $130$. Tổng bằng $20$ khi cả hai lần được $10$ điểm; tổng bằng $70$ chẳng hạn khi được $10$ và $60$ điểm.
+#TH t2 TD
+Q Một hộp đựng $9$ tấm thẻ ghi các số từ $1$ đến $9$, mỗi thẻ ghi một số. Rút ngẫu nhiên cùng lúc hai tấm thẻ.
++ Biến cố "Tổng hai số trên hai thẻ không nhỏ hơn $3$" là biến cố chắc chắn. || Hai số khác nhau nên tổng nhỏ nhất là $1 + 2 = 3$.
++ Biến cố "Tổng hai số trên hai thẻ bằng $18$" là biến cố không thể. || Tổng lớn nhất là $9 + 8 = 17$ vì hai thẻ khác nhau.
+- Biến cố "Tích hai số trên hai thẻ là số lẻ" là biến cố không thể. || Có thể xảy ra, chẳng hạn rút hai thẻ $3$ và $5$ thì tích là $15$. Đây là biến cố ngẫu nhiên.
++ Biến cố "Lấy số lớn trừ số bé được kết quả nhỏ hơn $9$" là biến cố chắc chắn. || Hiệu lớn nhất là $9 - 1 = 8 < 9$.
+V (()=>{const s=[];for(let a=1;a<10;a++)for(let b=a+1;b<10;b++)s.push([a,b]);return [s.every(([a,b])=>a+b>=3),!s.some(([a,b])=>a+b===18),!s.some(([a,b])=>a*b%2===1),s.every(([a,b])=>b-a<9)]})()
+#VD t6 MH,TD tt
+Q Tổ 1 có $5$ bạn nam và $3$ bạn nữ. Giáo viên chọn ngẫu nhiên một số bạn trong tổ để trực nhật.
++ Nếu chọn $1$ bạn thì biến cố "Bạn được chọn là nữ" là biến cố ngẫu nhiên. || Tổ có cả nam và nữ nên không biết trước biến cố có xảy ra hay không.
++ Nếu chọn $4$ bạn thì biến cố "Có ít nhất một bạn nam" là biến cố chắc chắn. || Tổ chỉ có $3$ bạn nữ nên trong $4$ bạn phải có ít nhất $1$ bạn nam.
+- Nếu chọn $4$ bạn thì biến cố "Cả bốn bạn đều là nữ" là biến cố ngẫu nhiên. || Tổ chỉ có $3$ bạn nữ nên đây là biến cố không thể.
+- Nếu chọn $5$ bạn thì biến cố "Có ít nhất một bạn nữ" là biến cố chắc chắn. || Có thể chọn đúng $5$ bạn nam. Đây là biến cố ngẫu nhiên.
+V [5>0&&3>0,4>3,4<=3,5>5]
+#TH t1 TD
+Q Gieo đồng thời hai con xúc xắc và xét các biến cố: A: "Tổng số chấm bằng $13$"; B: "Tích số chấm bằng $11$"; C: "Hiệu số chấm bằng $5$"; D: "Hiệu số chấm bằng $6$"; E: "Tổng số chấm bằng $7$" (hiệu là số lớn trừ số bé). Có bao nhiêu biến cố không thể?
+A 3
+V (()=>{const s=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.push([a,b]);return [([a,b])=>a+b===13,([a,b])=>a*b===11,([a,b])=>Math.abs(a-b)===5,([a,b])=>Math.abs(a-b)===6,([a,b])=>a+b===7].filter(f=>!s.some(f)).length})()
+E Tổng lớn nhất là $12$ nên A không thể xảy ra. $11 = 1 · 11$ mà không có mặt $11$ chấm nên B không thể xảy ra. Hiệu lớn nhất là $6 - 1 = 5$ nên C có thể xảy ra, D không thể xảy ra. E xảy ra chẳng hạn khi ra $3$ và $4$ chấm. Vậy có $3$ biến cố không thể.
+#VD t5 TD
+Q Một hộp đựng $20$ tấm thẻ ghi các số từ $1$ đến $20$, mỗi thẻ ghi một số. Phải rút ra cùng lúc ít nhất bao nhiêu thẻ để chắc chắn có thẻ ghi số chẵn?
+A 11
+V Array.from({length:20},(_,i)=>i+1).filter(n=>n%2===1).length+1
+E Có $10$ thẻ ghi số lẻ. Nếu rút $10$ thẻ thì có thể cả $10$ thẻ đều ghi số lẻ. Rút $11$ thẻ thì phải có thẻ ghi số chẵn. Vậy cần rút ít nhất $11$ thẻ.
+#VD t6 MH,TD tt
+Q Trong một câu lạc bộ, cần có ít nhất bao nhiêu bạn để biến cố "Có hai bạn sinh cùng một tháng trong năm" là biến cố chắc chắn?
+A 13
+V 12+1
+E Một năm có $12$ tháng. Với $12$ bạn, có thể mỗi bạn sinh vào một tháng khác nhau. Với $13$ bạn thì phải có hai bạn sinh cùng một tháng. Vậy cần ít nhất $13$ bạn.
+#VDC t5 TD,GQ
+Q Một hộp đựng $10$ tấm thẻ ghi các số từ $1$ đến $10$, mỗi thẻ ghi một số. Phải rút ra cùng lúc ít nhất bao nhiêu thẻ để chắc chắn có hai thẻ mà tổng hai số ghi trên đó bằng $11$?
+A 6
+V (()=>{let m=0;for(let k=0;k<1024;k++){const s=[];for(let i=0;i<10;i++)if(k>>i&1)s.push(i+1);if(!s.some(a=>s.includes(11-a)))m=Math.max(m,s.length)}return m+1})()
+E Chia các số thành $5$ cặp có tổng $11$: $(1; 10)$, $(2; 9)$, $(3; 8)$, $(4; 7)$, $(5; 6)$. Rút $5$ thẻ thì có thể mỗi cặp một thẻ, chẳng hạn $1$; $2$; $3$; $4$; $5$. Rút $6$ thẻ thì phải có hai thẻ thuộc cùng một cặp. Vậy cần ít nhất $6$ thẻ.
+
+## gioi BDACCABD suy luận về biến cố trong các bài toán về số, tìm điều kiện để biến cố là chắc chắn, không thể, ngẫu nhiên.
+#TH t2 TD
+Q Chọn hai số tự nhiên liên tiếp bất kì. Biến cố nào sau đây là biến cố chắc chắn?
+* "Tích của hai số là số chẵn"
+- "Tổng của hai số là số chẵn"
+- "Cả hai số đều là số nguyên tố"
+- "Tích của hai số chia hết cho $3$"
+V (()=>{const s=[...Array(50).keys()],p=n=>n>1&&s.every(k=>k<2||k>=n||n%k);return [n=>n*(n+1)%2===0,n=>(2*n+1)%2===0,n=>p(n)&&p(n+1),n=>n*(n+1)%3===0].map(f=>s.every(f))})()
+E Trong hai số tự nhiên liên tiếp luôn có một số chẵn nên tích luôn là số chẵn. Tổng của chúng luôn là số lẻ nên phương án @2 không thể xảy ra. Phương án @4 không xảy ra chẳng hạn với $4$ và $5$.
+#TH t2 TD
+Q Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Biến cố nào sau đây là biến cố không thể?
+* "Tổng hai chữ số của số đó bằng $19$"
+- "Tổng hai chữ số của số đó bằng $18$"
+- "Tích hai chữ số của số đó bằng $0$"
+- "Chữ số hàng chục hơn chữ số hàng đơn vị $9$ đơn vị"
+V (()=>{const s=[];for(let a=1;a<10;a++)for(let b=0;b<10;b++)s.push([a,b]);return [([a,b])=>a+b===19,([a,b])=>a+b===18,([a,b])=>a*b===0,([a,b])=>a-b===9].map(f=>!s.some(f))})()
+E Tổng hai chữ số lớn nhất là $9 + 9 = 18$ nên không thể bằng $19$. Số $99$ có tổng chữ số bằng $18$; số $90$ có tích chữ số bằng $0$ và có hiệu hai chữ số bằng $9$.
+#TH t3 TD
+Q Một hộp đựng $2$ quả cầu đỏ và $3$ quả cầu xanh. Lấy ngẫu nhiên cùng lúc $3$ quả cầu. Biến cố nào sau đây là biến cố ngẫu nhiên?
+* "Lấy được quả cầu đỏ"
+- "Lấy được quả cầu xanh"
+- "Lấy được ba quả cầu đỏ"
+- "Số quả cầu đỏ lấy được nhỏ hơn $3$"
+V [r=>r>0,r=>3-r>0,r=>r===3,r=>r<3].map(f=>{const n=[0,1,2].filter(f).length;return n>0&&n<3})
+E Có thể lấy cả ba quả xanh (không có quả đỏ) hoặc lấy được quả đỏ, nên phương án @1 là biến cố ngẫu nhiên. Vì chỉ có $2$ quả đỏ nên phương án @2 và @4 là biến cố chắc chắn, phương án @3 là biến cố không thể.
+#VD t5 TD
+Q Một hộp đựng các thẻ ghi số $1$; $2$; $3$; …; $n$, mỗi thẻ ghi một số. Rút ngẫu nhiên một thẻ. Tất cả các giá trị của $n$ để biến cố "Rút được thẻ ghi số chia hết cho $7$" là biến cố không thể thoả mãn điều kiện
+* $n \le 6$
+- $n \le 7$
+- $n \ge 7$
+- $n = 6$
+E Biến cố không thể xảy ra khi trong các số từ $1$ đến $n$ không có số nào chia hết cho $7$. Số nhỏ nhất như vậy là $7$ nên phải có $n < 7$, tức là $n \le 6$. Phương án @4 chỉ là một trường hợp.
+#VD t4 GT,TD
+Q Một vòng quay gồm $6$ phần bằng nhau ghi các số như hình vẽ. Quay hai lần và cộng hai số nhận được. Biến cố nào sau đây là biến cố không thể?
+F {quay:['3','5','7','9','11','13'],kim:4}
+* "Tổng hai số là số lẻ"
+- "Tổng hai số bằng $26$"
+- "Tổng hai số chia hết cho $3$"
+- "Tổng hai số bằng $14$"
+V (()=>{const q=[3,5,7,9,11,13],s=[];for(const a of q)for(const b of q)s.push(a+b);return [x=>x%2===1,x=>x===26,x=>x%3===0,x=>x===14].map(f=>!s.some(f))})()
+E Các số trên vòng quay đều là số lẻ, tổng hai số lẻ luôn là số chẵn nên không thể là số lẻ. Các biến cố khác đều có thể xảy ra: $13 + 13 = 26$; $3 + 9 = 12$ chia hết cho $3$; $5 + 9 = 14$.
+#VD t1 TD
+Q Gieo đồng thời ba con xúc xắc, gọi $S$ là tổng số chấm xuất hiện. Biến cố nào sau đây là biến cố chắc chắn?
+* "$3 \le S \le 18$"
+- "$S > 3$"
+- "$S < 18$"
+- "$S$ là số chẵn"
+V (()=>{const s=[];for(let a=1;a<7;a++)for(let b=1;b<7;b++)for(let c=1;c<7;c++)s.push(a+b+c);return [x=>x>=3&&x<=18,x=>x>3,x=>x<18,x=>x%2===0].map(f=>s.every(f))})()
+E Mỗi con xúc xắc có từ $1$ đến $6$ chấm nên $3 · 1 \le S \le 3 · 6$, tức là $3 \le S \le 18$. Phương án @2 không xảy ra khi cả ba con ra $1$ chấm; phương án @3 không xảy ra khi cả ba con ra $6$ chấm.
+#VD t6 MH,TD tt
+Q Một nhóm học sinh cần có ít nhất bao nhiêu bạn để chắc chắn có $3$ bạn sinh vào cùng một thứ trong tuần (từ thứ Hai đến Chủ nhật)?
+* $15$
+- $14$
+- $21$
+- $8$
+V 7*2+1
+E Một tuần có $7$ ngày. Với $14$ bạn, có thể mỗi thứ đúng $2$ bạn. Với $15$ bạn, nếu mỗi thứ có không quá $2$ bạn thì chỉ có nhiều nhất $14$ bạn, vô lí. Vậy cần ít nhất $15$ bạn. Phương án @4 là số bạn để chắc chắn có $2$ bạn cùng thứ.
+#VDC t5 TD,GQ
+Q Một hộp đựng $12$ thẻ ghi các số từ $1$ đến $12$, mỗi thẻ ghi một số. Phải rút ra cùng lúc ít nhất bao nhiêu thẻ để chắc chắn có hai thẻ mà số trên thẻ này gấp đôi số trên thẻ kia?
+* $9$
+- $8$
+- $7$
+- $10$
+V (()=>{let m=0;for(let k=0;k<4096;k++){let n=0,bad=false;for(let i=1;i<=12;i++)if(k>>(i-1)&1){n++;if(2*i<=12&&(k>>(2*i-1)&1))bad=true}if(!bad)m=Math.max(m,n)}return m+1})()
+E Xếp các số thành dãy, số sau gấp đôi số trước: $1; 2; 4; 8$ — $3; 6; 12$ — $5; 10$ — $7$ — $9$ — $11$. Để không có hai số gấp đôi nhau, từ các dãy này lấy được nhiều nhất lần lượt $2$; $2$; $1$; $1$; $1$; $1$ số, tổng là $8$ (ví dụ $1; 4; 3; 12; 5; 7; 9; 11$). Rút $9$ thẻ thì chắc chắn có hai số gấp đôi nhau.
+#VD t5 TD,GQ
+Q Một hộp đựng các thẻ ghi số $1$; $2$; $3$; …; $n$ ($n \ge 2$), mỗi thẻ ghi một số. Rút ngẫu nhiên một thẻ.
++ Khi $n = 10$, biến cố "Rút được thẻ ghi số nhỏ hơn $11$" là biến cố chắc chắn. || Các số từ $1$ đến $10$ đều nhỏ hơn $11$.
++ Biến cố "Rút được thẻ ghi số lớn hơn $12$" là biến cố không thể khi $n \le 12$. || Khi $n \le 12$, mọi thẻ đều ghi số không vượt quá $12$.
++ Với mọi $n \ge 5$, biến cố "Rút được thẻ ghi số chia hết cho $5$" là biến cố ngẫu nhiên. || Khi $n \ge 5$, trong hộp có thẻ $5$ (chia hết cho $5$) và thẻ $1$ (không chia hết cho $5$).
+- Khi $n = 6$, biến cố "Rút được thẻ ghi số là ước của $12$" là biến cố chắc chắn. || Thẻ ghi số $5$ không là ước của $12$. Đây là biến cố ngẫu nhiên.
+V (()=>{const s=n=>Array.from({length:n},(_,i)=>i+1);return [s(10).every(k=>k<11),[2,7,12].every(n=>!s(n).some(k=>k>12)),[5,6,11,30].every(n=>s(n).some(k=>k%5===0)&&s(n).some(k=>k%5)),s(6).every(k=>12%k===0)]})()
+#VD t6 MH,TD tt
+Q Trong hội chợ xuân, một hộp kín đựng $8$ phiếu quà: $4$ phiếu tặng bút, $3$ phiếu tặng vở và $1$ phiếu tặng gấu bông. Người chơi rút ngẫu nhiên các phiếu trong hộp.
++ Nếu rút $1$ phiếu thì biến cố "Trúng gấu bông" là biến cố ngẫu nhiên. || Có $1$ phiếu gấu bông và $7$ phiếu khác nên không biết trước có trúng hay không.
+- Nếu rút $5$ phiếu thì biến cố "Có phiếu tặng vở" là biến cố chắc chắn. || Có $4 + 1 = 5$ phiếu không phải phiếu vở, nên có thể rút đúng $5$ phiếu này.
++ Nếu rút $5$ phiếu thì biến cố "Có phiếu tặng bút" là biến cố chắc chắn. || Chỉ có $3 + 1 = 4$ phiếu không phải phiếu bút nên trong $5$ phiếu phải có phiếu bút.
++ Nếu rút $2$ phiếu thì biến cố "Cả hai phiếu đều tặng gấu bông" là biến cố không thể. || Trong hộp chỉ có $1$ phiếu tặng gấu bông.
+V [1>0&&7>0,5>4+1,5>3+1,2>1]
+#VD t2 TD
+Q Một hộp đựng $20$ thẻ ghi các số từ $1$ đến $20$, mỗi thẻ ghi một số. Phải rút ra cùng lúc ít nhất bao nhiêu thẻ để chắc chắn có thẻ ghi số nguyên tố?
+A 13
+V Array.from({length:20},(_,i)=>i+1).filter(n=>![2,3,5,7,11,13,17,19].includes(n)).length+1
+E Từ $1$ đến $20$ có $8$ số nguyên tố: $2$; $3$; $5$; $7$; $11$; $13$; $17$; $19$. Có $20 - 8 = 12$ thẻ không ghi số nguyên tố. Rút $12$ thẻ thì có thể không có số nguyên tố, rút $13$ thẻ thì chắc chắn có.
+#VD t1 TD
+Q Gieo đồng thời hai con xúc xắc. Có bao nhiêu số tự nhiên $k$ từ $1$ đến $15$ để biến cố "Tổng số chấm xuất hiện bằng $k$" là biến cố ngẫu nhiên?
+A 11
+V (()=>{const s=new Set();for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.add(a+b);return s.size})()
+E Tổng số chấm có thể là $2$; $3$; …; $12$. Với mỗi giá trị $k$ này, biến cố có thể xảy ra hoặc không nên là biến cố ngẫu nhiên. Với $k = 1; 13; 14; 15$ thì biến cố là không thể. Vậy có $12 - 2 + 1 = 11$ số.
+#VD t6 MH,TD tt
+Q Trong tủ có $5$ đôi giày khác nhau để lẫn lộn. Trong bóng tối, bác Hùng phải lấy ra ít nhất bao nhiêu chiếc giày để chắc chắn có được một đôi (hai chiếc của cùng một đôi)?
+A 6
+V 5+1
+E Lấy $5$ chiếc thì có thể mỗi chiếc thuộc một đôi khác nhau. Lấy $6$ chiếc mà chỉ có $5$ đôi thì phải có hai chiếc thuộc cùng một đôi. Vậy cần lấy ít nhất $6$ chiếc.
+#VDC t1 TD,GQ
+Q Gieo đồng thời hai con xúc xắc. Có bao nhiêu số tự nhiên $k$ để biến cố "Tích số chấm xuất hiện bằng $k$" là biến cố ngẫu nhiên?
+A 18
+V (()=>{const s=new Set();for(let a=1;a<7;a++)for(let b=1;b<7;b++)s.add(a*b);return s.size})()
+E Biến cố là ngẫu nhiên khi $k$ là một giá trị có thể có của tích. Các tích khác nhau là: $1$; $2$; $3$; $4$; $5$; $6$; $8$; $9$; $10$; $12$; $15$; $16$; $18$; $20$; $24$; $25$; $30$; $36$. Vậy có $18$ số.

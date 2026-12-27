@@ -1,0 +1,324 @@
+{
+  "grade": 10,
+  "chapter": "Chương VIII. Đại số tổ hợp",
+  "topic": "Ôn tập Chương VIII. Đại số tổ hợp",
+  "exams": [
+    {
+      "slug": "toan10-on-tap-chuong-8-kha-01",
+      "title": "Ôn tập Chương VIII. Đại số tổ hợp — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): lập số, sắp xếp có điều kiện, chọn nhóm, đếm hình, hệ số trong khai triển nhị thức và bài toán thực tế nhiều bước.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên chẵn có ba chữ số?",
+          "options": [
+            "$450$",
+            "$405$",
+            "$500$",
+            "$360$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(100,999,(d,n)=>n%2===0)})()",
+          "explanation": "Hàng trăm có $9$ cách, hàng chục có $10$ cách, hàng đơn vị có $5$ cách ($0; 2; 4; 6; 8$). Vậy có $9 \\cdot  10 \\cdot  5 = 450$ số. Phương án C quên điều kiện chữ số hàng trăm khác $0$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tập hợp $X$ có $10$ phần tử. Số tập con của $X$ có không quá $2$ phần tử là",
+          "options": [
+            "$45$",
+            "$56$",
+            "$55$",
+            "$46$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return 1+10+tc(10,2,()=>true)})()",
+          "explanation": "Số tập con có $0$, $1$, $2$ phần tử lần lượt là $C_{10}^0 = 1$, $C_{10}^1 = 10$, $C_{10}^2 = 45$. Vậy có $1 + 10 + 45 = 56$ tập con. Phương án C quên tập rỗng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp",
+          "kien_thuc": "Hoán vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xếp $4$ bạn nam và $3$ bạn nữ thành một hàng ngang sao cho $3$ bạn nữ đứng cạnh nhau. Số cách xếp là",
+          "options": [
+            "$144$",
+            "$5040$",
+            "$120$",
+            "$720$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(7,7,s=>{const i=[5,6,7].map(x=>s.indexOf(x));return Math.max(...i)-Math.min(...i)===2})})()",
+          "explanation": "Coi $3$ bạn nữ là một nhóm, xếp nhóm này cùng $4$ bạn nam có $5! = 120$ cách. Xếp $3$ bạn nữ trong nhóm có $3! = 6$ cách. Vậy có $120 \\cdot  6 = 720$ cách. Phương án A lấy $4! \\cdot  3!$ vì quên chọn vị trí cho nhóm nữ; phương án C quên đổi chỗ các bạn nữ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hệ số của $x^2$ trong khai triển của $(2x - 3)^4$ là",
+          "options": [
+            "$-216$",
+            "$36$",
+            "$216$",
+            "$54$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(2,-3,4)[2]})()",
+          "explanation": "Số hạng chứa $x^2$ là $6 \\cdot  (2x)^2 \\cdot  (-3)^2 = 6 \\cdot  4 \\cdot  9x^2 = 216x^2$. Phương án A sai dấu vì $(-3)^2 = 9 > 0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số cách chọn có thứ tự",
+          "kien_thuc": "Chỉnh hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đội văn nghệ chuẩn bị $7$ tiết mục, trong đó có tiết mục đồng ca. Ban tổ chức chọn $3$ tiết mục và sắp xếp thứ tự biểu diễn sao cho tiết mục đồng ca mở màn. Số cách chọn và sắp xếp là",
+          "options": [
+            "$30$",
+            "$210$",
+            "$35$",
+            "$15$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(7,3,s=>s[0]===1)})()",
+          "explanation": "Tiết mục đầu tiên là đồng ca. Hai tiết mục tiếp theo được chọn có thứ tự từ $6$ tiết mục còn lại: $A_6^2 = 30$ cách. Phương án B là $A_7^3$, chưa xét điều kiện mở màn; phương án D là $C_6^2$, chưa kể thứ tự biểu diễn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên dương không vượt quá $150$ chia hết cho $3$ hoặc chia hết cho $5$?",
+          "options": [
+            "$80$",
+            "$60$",
+            "$90$",
+            "$70$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const so=(a,b,f)=>{let r=0;for(let n=a;n<=b;n++)if(f([...String(n)].map(Number),n))r++;return r};return so(1,150,(d,n)=>n%3===0||n%5===0)})()",
+          "explanation": "Có $50$ số chia hết cho $3$, $30$ số chia hết cho $5$ và $10$ số chia hết cho cả $3$ và $5$ (chia hết cho $15$). Vậy có $50 + 30 - 10 = 70$ số. Phương án A chưa trừ phần đếm trùng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên đường tròn lấy $8$ điểm phân biệt như hình bên. Số tứ giác lồi có bốn đỉnh là bốn trong $8$ điểm đó là",
+          "image": "hinh/on-tap-chuong-8/kha-cau-07.svg",
+          "options": [
+            "$56$",
+            "$1680$",
+            "$70$",
+            "$32$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(8,4,()=>true)})()",
+          "explanation": "Cứ $4$ điểm phân biệt trên đường tròn xác định đúng một tứ giác lồi nhận chúng làm đỉnh. Vậy có $C_8^4 = 70$ tứ giác. Phương án A là số tam giác $C_8^3$; phương án B là $A_8^4$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết tổng tất cả các hệ số trong khai triển của $(x + a)^5$ bằng $243$. Giá trị của số thực $a$ là",
+          "options": [
+            "$3$",
+            "$2$",
+            "$1$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return [...Array(20).keys()].find(a=>kt(1,a,5).reduce((x,y)=>x+y,0)===243)})()",
+          "explanation": "Thay $x = 1$ thì được tổng các hệ số: $(1 + a)^5 = 243 = 3^5$. Suy ra $1 + a = 3$, tức là $a = 2$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa thức $P(x) = (x - 3)^5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Khai triển của $P(x)$ có $6$ số hạng.",
+            "Số hạng không chứa $x$ là $243$.",
+            "Hệ số của $x^3$ là $90$.",
+            "Tổng tất cả các hệ số của khai triển là $-32$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return (k=>[k.filter(c=>c!==0).length===6,k[0]===243,k[3]===90,k.reduce((a,b)=>a+b,0)===-32])(kt(1,-3,5))})()",
+          "explanation": "a) Đúng. Khai triển nhị thức có số mũ $5$ gồm $6$ số hạng, từ bậc $5$ đến bậc $0$ của $x$, các hệ số đều khác $0$.\nb) Sai. Số hạng không chứa $x$ là $(-3)^5 = -243$.\nc) Đúng. Số hạng chứa $x^3$ là $10 \\cdot  x^3 \\cdot  (-3)^2 = 90x^3$.\nd) Đúng. Thay $x = 1$: $(1 - 3)^5 = (-2)^5 = -32$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đại số tổ hợp",
+          "kien_thuc": "Phối hợp quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mật khẩu của một ổ khoá là một dãy gồm $3$ chữ số, mỗi chữ số từ $0$ đến $9$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $1000$ mật khẩu khác nhau.",
+            "Có $120$ mật khẩu có ba chữ số đôi một khác nhau.",
+            "Có $280$ mật khẩu có ít nhất hai chữ số giống nhau.",
+            "Có $300$ mật khẩu có đúng hai chữ số giống nhau."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const bo=(m,f=()=>true)=>{let r=0;const g=s=>{if(s.length===m.length){if(f(s))r++;return}for(const x of m[s.length])g([...s,x])};g([]);return r};return (D=>(g=>[g(1)+g(2)+g(3)===1000,g(3)===120,g(1)+g(2)===280,g(2)===300])(m=>bo([D,D,D],s=>s.filter((x,i)=>s.indexOf(x)===i).length===m)))([0,1,2,3,4,5,6,7,8,9])})()",
+          "explanation": "a) Đúng. Mỗi vị trí có $10$ cách chọn nên có $10^3 = 1000$ mật khẩu.\nb) Sai. Có $A_{10}^3 = 10 \\cdot  9 \\cdot  8 = 720$ mật khẩu; $120 = C_{10}^3$ là chưa kể thứ tự.\nc) Đúng. $1000 - 720 = 280$ mật khẩu.\nd) Sai. Trong $280$ mật khẩu có ít nhất hai chữ số giống nhau, có $10$ mật khẩu có cả ba chữ số giống nhau. Vậy có $280 - 10 = 270$ mật khẩu."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đếm số cách chọn không kể thứ tự",
+          "kien_thuc": "Tổ hợp",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tổ có $5$ bạn nam và $4$ bạn nữ. Cần chọn $2$ bạn nam và $2$ bạn nữ tham gia đội cờ đỏ. Hỏi có bao nhiêu cách chọn?",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tc=(n,k,f)=>{let r=0;const g=(s,i)=>{if(s.length===k){if(f(s))r++;return}for(let j=i;j<=n;j++)g([...s,j],j+1)};g([],1);return r};return tc(9,4,s=>s.filter(x=>x<=5).length===2)})()",
+          "explanation": "Chọn $2$ bạn nam có $C_5^2 = 10$ cách, chọn $2$ bạn nữ có $C_4^2 = 6$ cách. Theo quy tắc nhân có $10 \\cdot  6 = 60$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm bằng quy tắc cộng, quy tắc nhân, sơ đồ hình cây",
+          "kien_thuc": "Quy tắc đếm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hình bên mô tả các tuyến đường nối bốn địa điểm $A$, $B$, $C$, $D$. Một người đi từ $A$ đến $C$ (đi qua $B$ hoặc đi thẳng), sau đó đi từ $C$ đến $D$, không đi qua địa điểm nào quá một lần. Hỏi có bao nhiêu cách đi từ $A$ đến $D$?",
+          "image": "hinh/on-tap-chuong-8/kha-cau-12.svg",
+          "answer": [
+            "24"
+          ],
+          "points": 0.5,
+          "verify": "(3*2+2)*3",
+          "explanation": "Theo hình, từ $A$ đến $B$ có $3$ đường, từ $B$ đến $C$ có $2$ đường, đi thẳng từ $A$ đến $C$ có $2$ đường, từ $C$ đến $D$ có $3$ đường. Từ $A$ đến $C$ có $3 \\cdot  2 + 2 = 8$ cách. Vậy từ $A$ đến $D$ có $8 \\cdot  3 = 24$ cách."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số cách sắp xếp",
+          "kien_thuc": "Hoán vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $1; 2; 3; 4; 5$ có thể lập được bao nhiêu số tự nhiên có năm chữ số khác nhau, trong đó chữ số $1$ và chữ số $2$ đứng cạnh nhau?",
+          "answer": [
+            "48"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ch=(n,k,f)=>{let r=0;const g=s=>{if(s.length===k){if(f(s))r++;return}for(let j=1;j<=n;j++)if(!s.includes(j))g([...s,j])};g([]);return r};return ch(5,5,s=>Math.abs(s.indexOf(1)-s.indexOf(2))===1)})()",
+          "explanation": "Coi hai chữ số $1$, $2$ là một nhóm, xếp nhóm này với ba chữ số còn lại có $4! = 24$ cách. Đổi chỗ hai chữ số trong nhóm có $2$ cách. Vậy có $24 \\cdot  2 = 48$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Khai triển nhị thức, tìm hệ số",
+          "kien_thuc": "Nhị thức Newton với số mũ 4 và 5",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm hệ số của $x^2$ trong khai triển và rút gọn của đa thức $(1 + 2x)^5 - (1 + x)^4$.",
+          "answer": [
+            "34"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const kt=(a,b,n)=>{let p=[1];for(let i=0;i<n;i++){const q=Array(p.length+1).fill(0);p.forEach((c,j)=>{q[j]+=c*b;q[j+1]+=c*a});p=q}return p};return kt(2,1,5)[2]-kt(1,1,4)[2]})()",
+          "explanation": "Hệ số của $x^2$ trong $(1 + 2x)^5$ là $10 \\cdot  2^2 = 40$. Hệ số của $x^2$ trong $(1 + x)^4$ là $6$. Vậy hệ số cần tìm là $40 - 6 = 34$."
+        }
+      ]
+    }
+  ]
+}

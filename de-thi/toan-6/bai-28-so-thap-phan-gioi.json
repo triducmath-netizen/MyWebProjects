@@ -1,0 +1,331 @@
+{
+  "grade": 6,
+  "chapter": "Chương VII. Số thập phân",
+  "topic": "Bài 28. Số thập phân",
+  "exams": [
+    {
+      "slug": "toan6-bai28-so-thap-phan-gioi-01",
+      "title": "Bài 28. Số thập phân — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận về so sánh số thập phân âm, đếm số thập phân và chữ số theo điều kiện, đọc bảng số liệu thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc số thập phân trên trục số",
+          "kien_thuc": "Biểu diễn số thập phân",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên trục số ở hình vẽ, đoạn từ $-0{,}5$ đến $-0{,}4$ được chia thành $10$ phần bằng nhau. Điểm $M$ biểu diễn số nào?",
+          "image": "hinh/bai-28/gioi-cau-01.svg",
+          "options": [
+            "$-0{,}43$",
+            "$-0{,}47$",
+            "$-0{,}57$",
+            "$-0{,}7$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const D={\"M\":-0.43},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D.M})()",
+          "explanation": "Mỗi phần ứng với $0{,}01$. Điểm $M$ ở bên trái số $-0{,}4$ ba phần nên biểu diễn số $-0{,}43$. Phương án B đếm số phần từ $-0{,}5$; phương án D coi mỗi phần là $0{,}1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp số thập phân",
+          "kien_thuc": "Quy tắc so sánh hai số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số lớn hơn $-1{,}3$, nhỏ hơn $-1{,}1$ và viết được dưới dạng số thập phân có hai chữ số ở phần thập phân?",
+          "options": [
+            "$18$",
+            "$20$",
+            "$21$",
+            "$19$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "[...Array(200).keys()].filter(i=>i>110&&i<130).length",
+          "explanation": "Viết $-1{,}3 = -1{,}30$ và $-1{,}1 = -1{,}10$. Các số cần tìm là $-1{,}29; -1{,}28; \\ldots; -1{,}11$, có $129 - 111 + 1 = 19$ số. Phương án A bỏ sót số $-1{,}20$; phương án C tính cả hai số $-1{,}30$ và $-1{,}10$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp số thập phân",
+          "kien_thuc": "Quy tắc so sánh hai số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai số thập phân $a$ và $b$ thoả mãn $a < b < 0$. Khẳng định nào sau đây luôn đúng?",
+          "options": [
+            "$-a < -b$",
+            "$-a > -b$",
+            "$-a < 0$",
+            "$-b < a$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Lấy ví dụ $a = -2{,}5$ và $b = -1{,}2$ thì $-a = 2{,}5$ và $-b = 1{,}2$. Khi so sánh hai số âm, số nào nhỏ hơn thì có số đối lớn hơn, nên $a < b < 0$ cho $-a > -b > 0$. Phương án C và phương án D sai vì số đối của một số âm là số dương. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết cấu tạo của số thập phân",
+          "kien_thuc": "Phần số nguyên, phần thập phân, các hàng của số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng cả bốn chữ số $1; 3; 4; 7$, mỗi chữ số một lần, để viết số thập phân âm có đúng ba chữ số ở phần thập phân. Số nhỏ nhất viết được là",
+          "options": [
+            "$-1{,}347$",
+            "$-7{,}134$",
+            "$-7{,}431$",
+            "$-7{,}413$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const r=[];const p=(a,l)=>l.length?l.forEach((x,i)=>p(a+x,l.filter((_,j)=>j!=i))):r.push(-Number(a[0]+'.'+a.slice(1)));p('',['1','3','4','7']);return Math.min(...r)})()",
+          "explanation": "Số âm nhỏ nhất khi số đối của nó lớn nhất. Các chữ số xếp giảm dần từ hàng đơn vị: $7; 4; 3; 1$, ta được $-7{,}431$. Phương án A là số lớn nhất viết được. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp số thập phân",
+          "kien_thuc": "Quy tắc so sánh hai số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu chữ số $a$ thoả mãn $\\dfrac{-27}{10} < -\\overline{2{,}a5} < \\dfrac{-23}{10}$?",
+          "options": [
+            "$4$",
+            "$3$",
+            "$5$",
+            "$2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "[...Array(10).keys()].filter(a=>{const s=2+a/10+0.05;return s>2.3&&s<2.7}).length",
+          "explanation": "Viết lại điều kiện: $-2{,}7 < -\\overline{2{,}a5} < -2{,}3$, tức là $2{,}3 < \\overline{2{,}a5} < 2{,}7$. Các số thoả mãn là $2{,}35; 2{,}45; 2{,}55; 2{,}65$ nên $a \\in \\{3; 4; 5; 6\\}$, có $4$ chữ số. Phương án B bỏ sót $a = 3$ do cho rằng $2{,}35 < 2{,}3$ hoặc chỉ xét chữ số nằm giữa $3$ và $7$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số thập phân",
+          "kien_thuc": "Ý nghĩa của số thập phân âm, so sánh số thập phân trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Nước đóng băng ở $0^\\circ\\text{C}$. Bảng dưới đây ghi nhiệt độ lúc $6$ giờ sáng trong bốn ngày ở một vùng núi. Ngày nào có nhiệt độ gần nhiệt độ đóng băng của nước nhất?",
+          "image": "hinh/bai-28/gioi-cau-06.svg",
+          "options": [
+            "Thứ Hai",
+            "Thứ Ba",
+            "Thứ Năm",
+            "Thứ Tư"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Khoảng cách từ mỗi nhiệt độ đến $0$ lần lượt là $0{,}8; 1{,}1; 0{,}75; 0{,}9$. Số nhỏ nhất là $0{,}75$ nên ngày cần tìm là Thứ Tư. Phương án A chọn số âm nhỏ nhất, là ngày lạnh nhất chứ không phải ngày có nhiệt độ gần $0^\\circ\\text{C}$ nhất. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Viết phân số thập phân dưới dạng số thập phân và ngược lại",
+          "kien_thuc": "Phân số thập phân, số thập phân âm, số thập phân dương",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phân số nào sau đây không bằng $-3{,}06$?",
+          "options": [
+            "$\\dfrac{-306}{100}$",
+            "$\\dfrac{-3060}{1000}$",
+            "$\\dfrac{-36}{10}$",
+            "$\\dfrac{306}{-100}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$\\dfrac{-306}{100} = \\dfrac{-3060}{1000} = \\dfrac{306}{-100} = -3{,}06$; còn $\\dfrac{-36}{10} = -3{,}6$ nên không bằng $-3{,}06$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số đối của số thập phân",
+          "kien_thuc": "Số đối của một số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết số đối của số nguyên $x$ lớn hơn $-2{,}6$ và nhỏ hơn $3{,}4$. Tổng của tất cả các số nguyên $x$ như vậy bằng",
+          "options": [
+            "$3$",
+            "$-3$",
+            "$0$",
+            "$6$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[...Array(41).keys()].map(i=>i-20).filter(x=>-x>-2.6&&-x<3.4).reduce((a,b)=>a+b,0)",
+          "explanation": "$-x$ là số nguyên nằm giữa $-2{,}6$ và $3{,}4$ nên $-x \\in \\{-2; -1; 0; 1; 2; 3\\}$, suy ra $x \\in \\{2; 1; 0; -1; -2; -3\\}$. Tổng các số $x$ bằng $-3$. Phương án A là tổng các số $-x$; phương án D là số các giá trị của $x$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp số thập phân",
+          "kien_thuc": "Quy tắc so sánh hai số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xét các số thập phân $x$ có đúng một chữ số ở phần thập phân và thoả mãn $-1{,}9 < x < -1{,}3$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số $x$ nhỏ nhất là $-1{,}4$.",
+            "$-1{,}6$ là một trong các số $x$.",
+            "Có $5$ số $x$ như vậy.",
+            "Số đối của mỗi số $x$ đều lớn hơn $1{,}3$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const L=[...Array(40).keys()].map(i=>-i/10).filter(x=>x>-1.9&&x<-1.3);return [Math.min(...L)===-1.4,L.includes(-1.6),L.length===5,L.every(x=>-x>1.3)]})()",
+          "explanation": "a) Sai. Các số thoả mãn là $-1{,}8; -1{,}7; -1{,}6; -1{,}5; -1{,}4$; số nhỏ nhất là $-1{,}8$, còn $-1{,}4$ là số lớn nhất.\nb) Đúng. $1{,}3 < 1{,}6 < 1{,}9$ nên $-1{,}9 < -1{,}6 < -1{,}3$.\nc) Đúng. Đó là $-1{,}8; -1{,}7; -1{,}6; -1{,}5; -1{,}4$.\nd) Đúng. $x < -1{,}3$ nên số đối của $x$ lớn hơn $1{,}3$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số thập phân",
+          "kien_thuc": "Ý nghĩa của số thập phân âm, so sánh số thập phân trong thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một chất chuyển từ thể lỏng sang thể rắn khi nhiệt độ hạ xuống tới nhiệt độ đông đặc của nó. Bảng dưới đây ghi nhiệt độ đông đặc của bốn chất. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-28/gioi-cau-10.svg",
+          "options": [
+            "Ở $-38{,}9^\\circ\\text{C}$, thuỷ ngân ở thể rắn.",
+            "Ở $-100^\\circ\\text{C}$, rượu ở thể rắn.",
+            "Ở $-2^\\circ\\text{C}$, nước biển chưa đông đặc.",
+            "Ở $-20^\\circ\\text{C}$, có đúng hai chất trong bảng ở thể rắn."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const D=[[\"Rượu\",\"Thuỷ ngân\",\"Nước biển\",\"Nước\"],[-117,-38.83,-1.9,0]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (()=>{const [r,h,b,n]=D[1];return [-38.9<h,-100<r,-2>b,D[1].filter(x=>-20<x).length===2]})()})()",
+          "explanation": "a) Đúng. Vì $38{,}9 > 38{,}83$ nên $-38{,}9 < -38{,}83$: nhiệt độ đã thấp hơn nhiệt độ đông đặc của thuỷ ngân.\nb) Sai. $-100 > -117$ nên rượu chưa đông đặc.\nc) Sai. $-2 < -1{,}9$ nên nước biển đã đông đặc.\nd) Đúng. $-20 < -1{,}9 < 0$ nên nước biển và nước ở thể rắn; $-20 > -38{,}83 > -117$ nên thuỷ ngân và rượu chưa đông đặc."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp số thập phân",
+          "kien_thuc": "Quy tắc so sánh hai số thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số nguyên $x$ lớn nhất thoả mãn $x < -7{,}04$.",
+          "answer": [
+            "-8"
+          ],
+          "points": 0.5,
+          "verify": "Math.max(...[...Array(41).keys()].map(i=>i-20).filter(x=>x<-7.04))",
+          "explanation": "Vì $7 < 7{,}04 < 8$ nên $-8 < -7{,}04 < -7$. Số nguyên lớn nhất nhỏ hơn $-7{,}04$ là $-8$. Số $-7$ không thoả mãn vì $-7 > -7{,}04$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Viết phân số thập phân dưới dạng số thập phân và ngược lại",
+          "kien_thuc": "Phân số thập phân, số thập phân âm, số thập phân dương",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu phân số có mẫu số bằng $100$, tử số là số nguyên, lớn hơn $-0{,}1$ và nhỏ hơn $0{,}05$?",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(61).keys()].map(i=>i-30).filter(k=>k>-10&&k<5).length",
+          "explanation": "$-0{,}1 = \\dfrac{-10}{100}$ và $0{,}05 = \\dfrac{5}{100}$. Tử số $k$ thoả mãn $-10 < k < 5$ nên $k \\in \\{-9; -8; \\ldots; 4\\}$. Có $9$ số âm, số $0$ và $4$ số dương, tất cả là $14$ phân số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Nhận biết cấu tạo của số thập phân",
+          "kien_thuc": "Phần số nguyên, phần thập phân, các hàng của số thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng cả bốn chữ số $0; 1; 2; 3$, mỗi chữ số một lần, để viết các số thập phân âm có phần số nguyên gồm hai chữ số và phần thập phân gồm hai chữ số. Trong các số viết được, có bao nhiêu số lớn hơn $-13$?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const r=[];const p=(a,l)=>l.length?l.forEach((x,i)=>p(a+x,l.filter((_,j)=>j!=i))):a[0]!='0'&&r.push(-Number(a.slice(0,2)+'.'+a.slice(2)));p('',['0','1','2','3']);return r.filter(x=>x>-13).length})()",
+          "explanation": "Số viết được lớn hơn $-13$ khi số đối của nó nhỏ hơn $13$. Chữ số hàng chục khác $0$ nên phải là $1$, phần số nguyên là $10$ hoặc $12$ (nếu là $13$ thì số đối lớn hơn $13$). Các số cần tìm là $-10{,}23; -10{,}32; -12{,}03; -12{,}30$. Có $4$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số thập phân",
+          "kien_thuc": "Ý nghĩa của số thập phân âm, so sánh số thập phân trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng dưới đây ghi nhiệt độ thấp nhất của tám ngày mùa đông ở một trạm khí tượng. Có bao nhiêu ngày nhiệt độ thấp nhất nhỏ hơn $-1{,}5^\\circ\\text{C}$ nhưng không nhỏ hơn $-3^\\circ\\text{C}$?",
+          "image": "hinh/bai-28/gioi-cau-14.svg",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const D=[[1,2,3,4,5,6,7,8],[-1.4,-2.05,-3,-3.2,-1.52,-2.5,-2.9,-1.5]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return C(D[1],x=>x<-1.5&&x>=-3)})()",
+          "explanation": "Cần đếm các số nhỏ hơn $-1{,}5$ và lớn hơn hoặc bằng $-3$: $-2{,}05; -3; -1{,}52; -2{,}5; -2{,}9$. Các số $-1{,}4$ và $-1{,}5$ không nhỏ hơn $-1{,}5$; số $-3{,}2$ nhỏ hơn $-3$. Vậy có $5$ ngày."
+        }
+      ]
+    }
+  ]
+}

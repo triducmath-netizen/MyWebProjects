@@ -1,0 +1,335 @@
+@chapter Chương IX. Dữ liệu và xác suất thực nghiệm
+@topic Ôn tập Chương IX. Dữ liệu và xác suất thực nghiệm
+@file on-tap-chuong-9
+@slug on-tap-chuong-9
+@hinh on-tap-chuong-9
+@t1 Nhận biết, đánh giá, thu thập dữ liệu | Dữ liệu và thu thập dữ liệu
+@t2 Đọc và phân tích bảng thống kê, biểu đồ tranh | Bảng thống kê và biểu đồ tranh
+@t3 Đọc và phân tích biểu đồ cột | Biểu đồ cột
+@t4 Đọc và phân tích biểu đồ cột kép | Biểu đồ cột kép
+@t5 Kết quả có thể và sự kiện | Kết quả có thể và sự kiện trong trò chơi, thí nghiệm
+@t6 Xác suất thực nghiệm | Xác suất thực nghiệm
+
+## tb BDACABCD ôn tập cả chương: dữ liệu, bảng thống kê, biểu đồ tranh, biểu đồ cột, biểu đồ cột kép, kết quả có thể, sự kiện và xác suất thực nghiệm.
+#NB t1 TD
+Q Dữ liệu nào sau đây là số liệu?
+* Số trang của mỗi quyển truyện trên giá sách
+- Tên tác giả của mỗi quyển truyện
+- Màu bìa của mỗi quyển truyện
+- Tên nhà xuất bản của mỗi quyển truyện
+E Số trang được ghi bằng số nên là số liệu. Tên tác giả, màu bìa, tên nhà xuất bản không phải là số.
+#NB t2 GT
+Q Biểu đồ tranh dưới đây cho biết số cây xanh ba khối lớp trồng được. Khối 7 trồng được bao nhiêu cây?
+F {pic:{r:[['Khối 6',4],['Khối 7',6],['Khối 8',5]],ic:'cay',note:'5 cây'}}
+* $30$
+- $6$
+- $20$
+- $25$
+V D[1]*5
+E Khối 7 có $6$ biểu tượng, mỗi biểu tượng ứng với $5$ cây nên trồng được $6 \cdot 5 = 30$ (cây).
+#NB t5 TD
+Q Một hộp có các quả bóng màu đỏ, màu xanh và màu tím. Lấy ngẫu nhiên một quả bóng và quan sát màu của nó. Có bao nhiêu kết quả có thể?
+* $3$
+- $1$
+- $2$
+- $6$
+V ['đỏ','xanh','tím'].length
+E Quả bóng lấy ra có thể có màu đỏ, màu xanh hoặc màu tím nên có $3$ kết quả có thể.
+#NB t6 TD
+Q Gieo một con xúc xắc $30$ lần, có $7$ lần xuất hiện mặt $4$ chấm. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt $4$ chấm" là
+* $[7|30]$
+- $[4|30]$
+- $[23|30]$
+- $[7|23]$
+V 7/30
+E Sự kiện xảy ra $7$ lần trong $30$ lần gieo nên xác suất thực nghiệm là $[7|30]$.
+#TH t3 GT
+Q Biểu đồ cột dưới đây cho biết số vé xem phim bán được trong bốn ngày. Ngày Thứ Bảy bán được nhiều hơn ngày Thứ Năm bao nhiêu vé?
+F {bar:{t:'Số vé xem phim bán được',y:'Số vé',x:'Ngày',c:['Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],v:[45,38,62,85],step:20}}
+* $47$
+- $40$
+- $23$
+- $85$
+V D[3]-D[1]
+E Thứ Bảy bán được $85$ vé, Thứ Năm bán được $38$ vé. Hiệu là $85 - 38 = 47$ (vé). Phương án @3 so sánh Thứ Bảy với Thứ Sáu.
+#TH t4 GT
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của ba lớp tham gia đội văn nghệ. Lớp nào có số học sinh nam nhiều hơn số học sinh nữ?
+F {bar:{t:'Số học sinh trong đội văn nghệ',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C'],v:[[4,7,5],[9,6,8]],leg:['Nam','Nữ'],step:2}}
+* 6B
+- 6A
+- 6C
+- 6A và 6C
+V [D[0][1]>D[1][1],D[0][0]>D[1][0],D[0][2]>D[1][2],D[0][0]>D[1][0]&&D[0][2]>D[1][2]]
+E So sánh từng cặp cột: 6A có $4 < 9$; 6B có $7 > 6$; 6C có $5 < 8$. Chỉ lớp 6B có số học sinh nam nhiều hơn.
+#TH t1 TD
+Q Muốn biết bộ phim yêu thích nhất của các bạn trong lớp, cách thu thập dữ liệu phù hợp nhất là
+* lập phiếu hỏi rồi phát cho các bạn trong lớp
+- gieo xúc xắc nhiều lần
+- quan sát các bạn trong giờ học
+- tra cứu nhiệt độ trên trang web
+E Sở thích của mỗi bạn chỉ biết được khi hỏi trực tiếp bạn đó nên lập phiếu hỏi là phù hợp nhất.
+#TH t5 GT
+Q Bạn Hà gieo một con xúc xắc và mặt xuất hiện như hình dưới đây. Sự kiện nào sau đây xảy ra?
+F {dice:[6]}
+* Số chấm xuất hiện là bội của $3$
+- Số chấm xuất hiện là số lẻ
+- Số chấm xuất hiện nhỏ hơn $6$
+- Số chấm xuất hiện là số nguyên tố
+V [D[0]%3===0,D[0]%2===1,D[0]<6,[2,3,5].includes(D[0])]
+E Số chấm xuất hiện là $6$. Số $6$ là bội của $3$, là số chẵn, không nhỏ hơn $6$ và không phải là số nguyên tố.
+#TH t2 GT,GQ tt
+Q Bác bảo vệ ghi lại số xe gửi ở nhà xe của trường trong một buổi sáng vào bảng dưới đây. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Loại xe','Xe đạp','Xe đạp điện','Xe máy'],['Số xe','55','30','15']]}
+- Có tất cả $90$ xe gửi trong buổi sáng đó. || $55 + 30 + 15 = 100$ (xe).
++ Số xe đạp nhiều hơn tổng số xe đạp điện và xe máy. || $30 + 15 = 45 < 55$.
++ Số xe đạp điện gấp đôi số xe máy. || $30 = 15 \cdot 2$.
+- Xe máy chiếm $30$% số xe gửi trong buổi sáng đó. || $[15|100] = 15\%$; xe đạp điện mới chiếm $30\%$.
+V [S(D[1])===90,D[1][0]>D[1][1]+D[1][2],D[1][1]===2*D[1][2],ok(D[1][2]/100,0.3)]
+#TH t6 GT
+Q Bạn Linh quay mũi tên của một tấm bìa có ba màu và ghi kết quả vào bảng dưới đây (mỗi gạch ứng với một lần). Xét tính đúng sai của các khẳng định sau:
+F {tly:{h:['Màu','Số lần'],r:[['Đỏ',14],['Xanh',10],['Vàng',16]]}}
++ Linh đã quay mũi tên $40$ lần. || $14 + 10 + 16 = 40$ (lần).
++ Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu xanh" là $[1|4]$. || $[10|40] = [1|4]$.
+- Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu vàng" là $16$%. || $[16|40] = 40\%$.
++ Xác suất thực nghiệm của sự kiện "Mũi tên chỉ vào ô màu đỏ" là $0,35$. || $[14|40] = 0,35$.
+V [S(D)===40,ok(D[1]/40,0.25),ok(D[2]/40,0.16),ok(D[0]/40,0.35)]
+#TH t1 TD
+Q Số học sinh vắng mặt của một lớp trong các ngày được ghi lại như sau: $2; \; 0; \; 1; \; -3; \; 1,5; \; 4; \; 0$. Có bao nhiêu dữ liệu không hợp lí?
+A 2
+V [2,0,1,-3,1.5,4,0].filter(x=>x<0||x%1).length
+E Số học sinh vắng mặt phải là số tự nhiên nên $-3$ và $1,5$ là các dữ liệu không hợp lí. Có $2$ dữ liệu.
+#TH t3 GT
+Q Biểu đồ cột dưới đây cho biết số giờ nắng trong năm ngày. Có bao nhiêu ngày có từ $6$ giờ nắng trở lên?
+F {bar:{t:'Số giờ nắng trong ngày',y:'Giờ',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],v:[5,6,8,3,7],step:1,lb:0}}
+A 3
+V C(D,x=>x>=6)
+E Số giờ nắng của năm ngày lần lượt là $5; 6; 8; 3; 7$. Các ngày có từ $6$ giờ nắng trở lên là Thứ Ba, Thứ Tư, Thứ Sáu. Có $3$ ngày.
+#VD t4 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số chai nhựa và số lon hai lớp thu gom để tái chế. Lớp 6A thu gom được nhiều hơn lớp 6B tất cả bao nhiêu chai và lon?
+F {bar:{t:'Số chai nhựa và lon thu gom được',y:'Số lượng',x:'Lớp',c:['6A','6B'],v:[[65,48],[42,50]],leg:['Chai nhựa','Lon'],step:10}}
+A 9
+V D[0][0]+D[1][0]-D[0][1]-D[1][1]
+E Lớp 6A thu gom được $65 + 42 = 107$, lớp 6B thu gom được $48 + 50 = 98$. Lớp 6A nhiều hơn $107 - 98 = 9$ (chai và lon).
+#VD t6 MH,GQ tt
+Q Một tổng đài nhận $80$ cuộc gọi trong buổi sáng, trong đó có $12$ cuộc gọi bị nhỡ. Xác suất thực nghiệm của sự kiện "Cuộc gọi bị nhỡ" là bao nhiêu phần trăm?
+A 15
+V R(12/80*100,4)
+E Xác suất thực nghiệm là $[12|80] = [3|20] = 15\%$.
+
+## kha ACDBBDAC ôn tập cả chương: đánh giá dữ liệu, tìm số liệu còn thiếu, phân tích biểu đồ, đếm kết quả làm cho sự kiện xảy ra và tính xác suất thực nghiệm.
+#TH t1 TD
+Q Bạn Phong ghi lại tên một số con vật sống dưới nước: cá voi, tôm, cua, hổ, mực, đại bàng, cá heo. Có bao nhiêu dữ liệu không hợp lí?
+* $2$
+- $1$
+- $3$
+- $4$
+V [1,1,1,0,1,0,1].filter(x=>!x).length
+E Hổ sống trên cạn, đại bàng là loài chim, đều không sống dưới nước. Cá voi, cá heo tuy là thú nhưng sống dưới nước. Vậy có $2$ dữ liệu không hợp lí.
+#TH t2 GT
+Q Biểu đồ tranh dưới đây cho biết số bông hoa giấy ba lớp làm được. Ba lớp làm được tất cả bao nhiêu bông hoa?
+F {pic:{r:[['6A',2.5],['6B',4],['6C',3]],ic:'hoa',note:'6 bông hoa'}}
+* $57$
+- $54$
+- $60$
+- $9,5$
+V S(D)*6
+E Số bông hoa: 6A có $2 \cdot 6 + 3 = 15$ bông, 6B có $4 \cdot 6 = 24$ bông, 6C có $3 \cdot 6 = 18$ bông. Tổng là $15 + 24 + 18 = 57$ (bông). Phương án @2 bỏ qua nửa biểu tượng; phương án @3 coi nửa biểu tượng là cả biểu tượng.
+#TH t5 GT
+Q Quay mũi tên của tấm bìa dưới đây và quan sát số ở ô mà mũi tên chỉ vào. Có bao nhiêu kết quả có thể làm cho sự kiện "Mũi tên chỉ vào ô ghi số nguyên tố" xảy ra?
+F {spin:{s:['2','4','7','9','11','15','17','20'],a:3}}
+* $4$
+- $5$
+- $6$
+- $3$
+V C(D,x=>[2,3,5,7,11,13,17,19].includes(+x))
+E Các số nguyên tố trên tấm bìa là $2; 7; 11; 17$. Có $4$ kết quả. Các số $9$ và $15$ là số lẻ nhưng là hợp số.
+#VD t3 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số học sinh mỗi mức điểm của một lớp có $40$ học sinh; cột của mức "Khá" chưa được vẽ. Số học sinh mức "Khá" chiếm bao nhiêu phần trăm số học sinh của lớp?
+F {bar:{t:'Kết quả kiểm tra cuối chương',y:'Số học sinh',x:'Mức',c:['Tốt','Khá','Đạt','Chưa đạt'],v:[11,0,10,3],step:4,max:20,q:[1]}}
+* $40$%
+- $16$%
+- $60$%
+- $24$%
+V R((40-S(D))/40*100,4)
+E Số học sinh mức "Khá" là $40 - 11 - 10 - 3 = 16$. Tỉ số phần trăm là $[16|40] = 40\%$. Phương án @2 lấy nhầm số học sinh làm số phần trăm; phương án @3 là tỉ số phần trăm của ba mức còn lại.
+#VD t4 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số sản phẩm loại I và loại II của ba tổ. Tổ nào có tỉ lệ sản phẩm loại I (so với tổng số sản phẩm của tổ) cao nhất?
+F {bar:{t:'Số sản phẩm của ba tổ',y:'Số sản phẩm',x:'Tổ',c:['Tổ 1','Tổ 2','Tổ 3'],v:[[30,24,35],[10,6,15]],leg:['Loại I','Loại II'],step:5}}
+* Tổ 2
+- Tổ 1
+- Tổ 3
+- Ba tổ có tỉ lệ bằng nhau
+V (()=>{const e=D[0].map((x,i)=>x/(x+D[1][i])),M=Math.max(...e);return [e[1]===M,e[0]===M,e[2]===M,e[0]===e[1]&&e[1]===e[2]]})()
+E Tỉ lệ sản phẩm loại I: Tổ 1 là $[30|40] = 75\%$; Tổ 2 là $[24|30] = 80\%$; Tổ 3 là $[35|50] = 70\%$. Tổ 2 có tỉ lệ cao nhất. Phương án @3 chọn theo số sản phẩm loại I nhiều nhất.
+#VD t6 TD,GQ
+Q Gieo một con xúc xắc $90$ lần. Xác suất thực nghiệm của sự kiện "Số chấm xuất hiện là số chẵn" là $[8|15]$. Số lần xuất hiện số chấm lẻ là
+* $42$
+- $48$
+- $45$
+- $6$
+V R(90-90*8/15,4)
+E Số lần xuất hiện số chấm chẵn là $90 \cdot [8|15] = 48$. Số lần xuất hiện số chấm lẻ là $90 - 48 = 42$. Phương án @2 là số lần xuất hiện số chấm chẵn.
+#VD t5 GT,TD
+Q Hộp dưới đây có các quả bóng cùng kích thước. Lấy ra cùng lúc hai quả bóng. Sự kiện nào sau đây không thể xảy ra?
+F {box:[['xanh',2],['vàng',4],['đỏ',1]]}
+* Lấy được hai quả bóng đỏ
+- Lấy được hai quả bóng xanh
+- Lấy được hai quả bóng khác màu
+- Lấy được hai quả bóng vàng
+E Trong hộp chỉ có một quả bóng đỏ nên không thể lấy được cùng lúc hai quả bóng đỏ. Các sự kiện còn lại đều có thể xảy ra.
+#TH t6 GT,TD tt
+Q Hai thùng quả của một cửa hàng được kiểm tra: thùng thứ nhất có $50$ quả thì $4$ quả hỏng, thùng thứ hai có $80$ quả thì $6$ quả hỏng. So sánh xác suất thực nghiệm của sự kiện "Quả bị hỏng" ở hai thùng, khẳng định nào sau đây đúng?
+* Thùng thứ nhất cao hơn
+- Thùng thứ hai cao hơn
+- Hai thùng bằng nhau
+- Thùng thứ hai cao hơn vì có nhiều quả hỏng hơn
+V [4/50>6/80,6/80>4/50,4/50===6/80,6/80>4/50]
+E Thùng thứ nhất: $[4|50] = 8\%$; thùng thứ hai: $[6|80] = 7,5\%$. Vì $8\% > 7,5\%$ nên thùng thứ nhất cao hơn, dù thùng thứ hai có nhiều quả hỏng hơn.
+#VD t3 GT,GQ tt
+Q Biểu đồ cột dưới đây cho biết số khách của một nhà hàng trong bốn ngày. Trung bình mỗi khách trả $120$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Số khách của nhà hàng',y:'Số khách',x:'Ngày',c:['Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'],v:[50,65,95,90],step:20}}
++ Cả bốn ngày nhà hàng có $300$ khách. || $50 + 65 + 95 + 90 = 300$ (khách).
+- Số khách tăng liên tục trong bốn ngày. || Từ Thứ Bảy sang Chủ nhật, số khách giảm từ $95$ xuống $90$.
++ Ngày Thứ Sáu số khách tăng $30$% so với ngày Thứ Năm. || $[65 - 50|50] = [15|50] = 30\%$.
++ Ngày Thứ Năm nhà hàng thu được khoảng $6$ triệu đồng. || $50 \cdot 120 = 6 000$ (nghìn đồng), tức là $6$ triệu đồng.
+V [S(D)===300,D[3]>D[2]&&D[2]>D[1]&&D[1]>D[0],ok(D[1]/D[0],1.3),D[0]*120===6000]
+#TH t5 GT,TD
+Q Hộp dưới đây có các tấm thẻ ghi số. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Xét tính đúng sai của các khẳng định sau:
+F {box:[['11','the'],['12','the'],['13','the'],['14','the'],['15','the'],['16','the'],['17','the'],['18','the']]}
++ Có $8$ kết quả có thể. || Trong hộp có $8$ thẻ ghi các số khác nhau từ $11$ đến $18$.
+- Có $4$ kết quả làm cho sự kiện "Số ghi trên thẻ chia hết cho $3$" xảy ra. || Chỉ có $12; 15; 18$, tức là $3$ kết quả.
+- Nếu rút được thẻ ghi số $15$ thì sự kiện "Số ghi trên thẻ là số nguyên tố" xảy ra. || $15 = 3 \cdot 5$ là hợp số nên sự kiện không xảy ra.
++ Sự kiện "Số ghi trên thẻ lớn hơn $10$" chắc chắn xảy ra. || Mọi thẻ đều ghi số lớn hơn $10$.
+V (()=>{const v=[11,12,13,14,15,16,17,18];return [v.length===8,v.filter(x=>x%3===0).length===4,false,v.every(x=>x>10)]})()
+#TH t2 GT
+Q Bảng dưới đây ghi số quyển sách mỗi bạn trong một nhóm đã đọc trong tháng. Có bao nhiêu bạn đã đọc ít nhất $3$ quyển sách?
+F {tab:[['Số quyển sách','1','2','3','4','5'],['Số bạn','6','9','7','5','2']]}
+A 14
+V D[1][2]+D[1][3]+D[1][4]
+E Số bạn đọc ít nhất $3$ quyển là số bạn đọc $3; 4$ hoặc $5$ quyển: $7 + 5 + 2 = 14$ (bạn).
+#VD t4 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số tiền tiết kiệm của Mai và Nam trong ba tháng. Sau ba tháng, hai bạn góp chung tiền để mua một bộ sách giá $400$ nghìn đồng. Hai bạn còn thiếu bao nhiêu nghìn đồng?
+F {bar:{t:'Tiền tiết kiệm của hai bạn',y:'Nghìn đồng',x:'Tháng',c:['Tháng 1','Tháng 2','Tháng 3'],v:[[50,70,60],[40,55,75]],leg:['Mai','Nam'],step:20}}
+A 50
+V 400-S(D[0])-S(D[1])
+E Mai tiết kiệm được $50 + 70 + 60 = 180$, Nam tiết kiệm được $40 + 55 + 75 = 170$ (nghìn đồng). Hai bạn có $180 + 170 = 350$, còn thiếu $400 - 350 = 50$ (nghìn đồng).
+#VD t6 GT,GQ
+Q Bảng dưới đây ghi kết quả gieo một con xúc xắc. Xác suất thực nghiệm của sự kiện "Số chấm xuất hiện là ước của $6$" là bao nhiêu phần trăm?
+F {tab:[['Số chấm','1','2','3','4','5','6'],['Số lần','9','6','8','10','6','11']]}
+A 68
+V R((D[1][0]+D[1][1]+D[1][2]+D[1][5])/S(D[1])*100,4)
+E Tổng số lần gieo là $9 + 6 + 8 + 10 + 6 + 11 = 50$. Các ước của $6$ là $1; 2; 3; 6$, xuất hiện $9 + 6 + 8 + 11 = 34$ lần. Xác suất thực nghiệm là $[34|50] = 68\%$.
+#VD t5 MH,TD
+Q Bốn bạn An, Bình, Chi, Dũng cùng một nhóm. Cô giáo chọn hai bạn: một bạn làm nhóm trưởng và một bạn làm thư kí. Có bao nhiêu kết quả có thể?
+A 12
+V 4*3
+E Có $4$ cách chọn nhóm trưởng. Với mỗi cách chọn đó, có $3$ cách chọn thư kí trong ba bạn còn lại. Có $4 \cdot 3 = 12$ kết quả có thể.
+
+## gioi CBADDACB ôn tập cả chương ở mức vận dụng: tìm nhiều số liệu chưa biết, phân tích biểu đồ cột kép, đếm kết quả của trò chơi và vận dụng xác suất thực nghiệm.
+#TH t1 TD
+Q Bốn nhóm học sinh muốn biết thời gian tự học ở nhà mỗi ngày của học sinh trong trường có $1 200$ em. Cách thu thập dữ liệu nào sau đây cho dữ liệu đáng tin cậy nhất?
+* Lập phiếu hỏi, phát cho một số học sinh ở tất cả các lớp của cả bốn khối
+- Chỉ hỏi năm bạn thân trong lớp mình
+- Đến trường quan sát các bạn trong giờ ra chơi
+- Tự đoán rồi ghi lại số liệu
+E Thời gian tự học ở nhà chỉ biết được khi hỏi từng bạn và cần hỏi học sinh ở mọi khối lớp thì dữ liệu mới phản ánh được cả trường. Hỏi năm bạn thân là quá ít; quan sát ở trường không biết được việc tự học ở nhà.
+#VD t2 GT,GQ
+Q Biểu đồ tranh dưới đây cho biết số xe ba cửa hàng bán được, số xe ứng với mỗi biểu tượng bị mờ. Biết cửa hàng 1 bán được ít hơn cửa hàng 3 là $15$ xe. Cả ba cửa hàng bán được bao nhiêu xe?
+F {pic:{r:[['Cửa hàng 1',3.5],['Cửa hàng 2',4.5],['Cửa hàng 3',5]],ic:'xe',note:'? xe'}}
+* $130$
+- $13$
+- $65$
+- $195$
+V 15/(D[2]-D[0])*S(D)
+E Cửa hàng 3 hơn cửa hàng 1 là $5 - 3,5 = 1,5$ biểu tượng, ứng với $15$ xe. Mỗi biểu tượng ứng với $15 : 1,5 = 10$ (xe). Có tất cả $3,5 + 4,5 + 5 = 13$ biểu tượng nên cả ba cửa hàng bán được $13 \cdot 10 = 130$ (xe).
+#VD t3 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số học sinh đăng kí bốn môn học tự chọn; cột môn Vẽ và môn Đàn chưa được vẽ. Biết có tất cả $150$ học sinh đăng kí, mỗi bạn đăng kí một môn, và số học sinh môn Vẽ nhiều hơn môn Đàn $14$ bạn. Số học sinh đăng kí môn Vẽ là
+F {bar:{t:'Số học sinh đăng kí môn tự chọn',y:'Số học sinh',x:'Môn',c:['Bơi','Cờ vua','Vẽ','Đàn'],v:[48,32,0,0],step:10,q:[2,3]}}
+* $42$
+- $28$
+- $35$
+- $70$
+V (150-S(D)+14)/2
+E Số học sinh đăng kí hai môn Vẽ và Đàn là $150 - 48 - 32 = 70$. Số học sinh môn Vẽ là $(70 + 14) : 2 = 42$. Phương án @2 là số học sinh môn Đàn; phương án @4 là tổng của hai môn.
+#VD t4 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số lượt khách của hai tuyến xe buýt trong bốn ngày. Ngày nào số lượt khách của tuyến 2 chiếm tỉ lệ cao nhất trong tổng số lượt khách của ngày đó?
+F {bar:{t:'Số lượt khách của hai tuyến xe buýt',y:'Số lượt',x:'Ngày',c:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],v:[[120,90,130,105],[80,90,70,95]],leg:['Tuyến 1','Tuyến 2'],step:20}}
+* Thứ Ba
+- Thứ Hai
+- Thứ Tư
+- Thứ Năm
+V (()=>{const e=D[1].map((x,i)=>x/(x+D[0][i])),M=Math.max(...e);return [1,0,2,3].map(i=>e[i]===M)})()
+E Tỉ lệ của tuyến 2: Thứ Hai $[80|200] = 40\%$; Thứ Ba $[90|180] = 50\%$; Thứ Tư $[70|200] = 35\%$; Thứ Năm $[95|200] = 47,5\%$. Cao nhất là Thứ Ba. Phương án @4 chọn theo số lượt khách của tuyến 2 nhiều nhất.
+#VD t5 GT,TD
+Q Hộp dưới đây có năm tấm thẻ. Rút cùng lúc hai tấm thẻ rồi tính tích hai số ghi trên thẻ. Có bao nhiêu kết quả có thể làm cho sự kiện "Tích hai số chia hết cho $6$" xảy ra?
+F {box:[['2','the'],['3','the'],['4','the'],['5','the'],['6','the']]}
+* $6$
+- $4$
+- $10$
+- $5$
+V (()=>{const v=[2,3,4,5,6];let n=0;v.forEach((a,i)=>v.forEach((b,j)=>{if(j>i&&a*b%6===0)n++;}));return n})()
+E Các cặp có tích chia hết cho $6$ là: $2$ và $3$; $3$ và $4$; $2$ và $6$; $3$ và $6$; $4$ và $6$; $5$ và $6$. Có $6$ kết quả. Phương án @2 chỉ tính các cặp có thẻ ghi số $6$; phương án @3 là số kết quả có thể khi rút hai thẻ.
+#VD t6 TD,GQ
+Q Trong hộp có $40$ viên bi đen và trắng cùng kích thước. Bạn Khoa lấy ngẫu nhiên một viên, ghi lại màu rồi trả lại hộp, lặp lại $100$ lần thì có $65$ lần được bi đen. Coi tỉ lệ bi đen trong hộp bằng xác suất thực nghiệm của sự kiện "Lấy được bi đen". Số bi trắng trong hộp khoảng
+* $14$ viên
+- $26$ viên
+- $35$ viên
+- $25$ viên
+V R(40-40*0.65,4)
+E Xác suất thực nghiệm của sự kiện "Lấy được bi đen" là $[65|100] = 65\%$. Số bi đen khoảng $40 \cdot 65\% = 26$ (viên), số bi trắng khoảng $40 - 26 = 14$ (viên). Phương án @3 là số lần lấy được bi trắng.
+#VD t5 MH,TD tt
+Q Cửa hàng có năm loại phần thưởng: bút, vở, thước, tẩy, cặp. Khách hàng may mắn được chọn hai loại phần thưởng khác nhau. Có bao nhiêu kết quả có thể làm cho sự kiện "Khách hàng chọn được cặp" xảy ra?
+* $4$
+- $10$
+- $5$
+- $8$
+V 5-1
+E Khách hàng chọn cặp cùng với một trong bốn loại còn lại: cặp và bút; cặp và vở; cặp và thước; cặp và tẩy. Có $4$ kết quả. Phương án @2 là số kết quả có thể khi chọn hai loại phần thưởng.
+#VD t3 GT,GQ
+Q Biểu đồ cột dưới đây cho biết số sản phẩm một xưởng làm được trong bốn tuần. Nếu tuần thứ năm số sản phẩm tăng $20$% so với tuần thứ tư thì trung bình mỗi tuần trong năm tuần xưởng làm được bao nhiêu sản phẩm?
+F {bar:{t:'Số sản phẩm của xưởng',y:'Số sản phẩm',x:'Tuần',c:['Tuần 1','Tuần 2','Tuần 3','Tuần 4'],v:[72,85,83,100],step:20}}
+* $92$
+- $120$
+- $115$
+- $85$
+V R((S(D)+D[3]*1.2)/5,4)
+E Tuần thứ năm làm được $100 + 100 \cdot 20\% = 120$ (sản phẩm). Trung bình mỗi tuần làm được $(72 + 85 + 83 + 100 + 120) : 5 = 460 : 5 = 92$ (sản phẩm). Phương án @3 chia nhầm cho $4$; phương án @4 là trung bình của bốn tuần đầu.
+#VD t4 GT,GQ tt
+Q Biểu đồ cột kép dưới đây cho biết số tiền thu và chi của một gian hàng trong hội chợ bốn ngày. Xét tính đúng sai của các khẳng định sau:
+F {bar:{t:'Tiền thu và chi của gian hàng',y:'Triệu đồng',x:'Ngày',c:['Ngày 1','Ngày 2','Ngày 3','Ngày 4'],v:[[8,12,15,20],[10,9,11,15]],leg:['Thu','Chi'],step:5}}
++ Ngày 1 gian hàng bị lỗ $2$ triệu đồng. || $8 - 10 = -2$ (triệu đồng).
++ Cả bốn ngày gian hàng lãi $10$ triệu đồng. || Tổng thu: $8 + 12 + 15 + 20 = 55$; tổng chi: $10 + 9 + 11 + 15 = 45$; lãi $55 - 45 = 10$ (triệu đồng).
+- Ngày 3 gian hàng lãi nhiều nhất. || Ngày 3 lãi $15 - 11 = 4$, ngày 4 lãi $20 - 15 = 5$ (triệu đồng).
+- Tiền thu ngày 4 tăng $50$% so với ngày 3. || $[20 - 15|15] = [1|3]$, nhỏ hơn $50\%$.
+V (()=>{const e=D[0].map((x,i)=>x-D[1][i]);return [e[0]===-2,S(e)===10,Math.max(...e)===e[2],ok(D[0][3]/D[0][2],1.5)]})()
+#VDC t5 TD,GQ
+Q Hai bạn Mai và Nam cùng chơi: mỗi lượt gieo một con xúc xắc hai lần liên tiếp rồi tính tổng số chấm. Nếu tổng là số chẵn thì Mai được $1$ điểm, nếu tổng là số lẻ thì Nam được $1$ điểm. Xét tính đúng sai của các khẳng định sau (kết quả của một lượt gồm số chấm ở lần thứ nhất và lần thứ hai):
+F {dice:[2,5]}
++ Với lượt gieo có hai mặt xuất hiện như hình trên, Nam được $1$ điểm. || Tổng số chấm là $2 + 5 = 7$, là số lẻ.
+- Mỗi lượt có $12$ kết quả có thể. || Lần thứ nhất có $6$ kết quả, lần thứ hai có $6$ kết quả nên có $6 \cdot 6 = 36$ kết quả có thể.
++ Có $18$ kết quả làm cho Mai được điểm. || Tổng chẵn khi hai số chấm cùng chẵn ($3 \cdot 3 = 9$ kết quả) hoặc cùng lẻ ($3 \cdot 3 = 9$ kết quả), tất cả là $18$ kết quả.
++ Nếu sau $40$ lượt Mai được $22$ điểm thì xác suất thực nghiệm của sự kiện "Nam được điểm trong một lượt" là $45$%. || Nam được $40 - 22 = 18$ điểm; $[18|40] = 45\%$.
+V (()=>{let n=0;for(let i=1;i<7;i++)for(let j=1;j<7;j++)if((i+j)%2===0)n++;return [(D[0]+D[1])%2===1,6*6===12,n===18,ok(18/40,0.45)]})()
+#VD t2 GT,GQ
+Q Bảng dưới đây ghi điểm kiểm tra của một nhóm học sinh, một số liệu bị mờ. Biết điểm trung bình của cả nhóm là $7,5$. Có bao nhiêu học sinh đạt điểm $9$?
+F {tab:[['Điểm','6','7','8','9'],['Số học sinh','4','7','4','?']]}
+A 5
+V [...Array(50).keys()].find(k=>Math.abs((6*4+7*7+8*4+9*k)/(15+k)-7.5)<1e-9)
+E So với điểm trung bình $7,5$: các bạn điểm $6$ thiếu $4 \cdot 1,5 = 6$ điểm, các bạn điểm $7$ thiếu $7 \cdot 0,5 = 3,5$ điểm, các bạn điểm $8$ thừa $4 \cdot 0,5 = 2$ điểm. Còn thiếu $6 + 3,5 - 2 = 7,5$ điểm. Mỗi bạn điểm $9$ thừa $1,5$ điểm nên có $7,5 : 1,5 = 5$ bạn điểm $9$. Kiểm tra: $(6 \cdot 4 + 7 \cdot 7 + 8 \cdot 4 + 9 \cdot 5) : 20 = 150 : 20 = 7,5$.
+#VD t6 MH,GQ tt
+Q Khảo sát $250$ học sinh thì có $90$ em biết bơi. Trường có $1 500$ học sinh và mở các lớp học bơi, mỗi lớp $30$ em, cho tất cả những em chưa biết bơi. Dựa vào xác suất thực nghiệm, trường cần mở khoảng bao nhiêu lớp?
+A 32
+V R(1500*(160/250)/30,4)
+E Số em chưa biết bơi trong khảo sát là $250 - 90 = 160$, xác suất thực nghiệm của sự kiện "Học sinh chưa biết bơi" là $[160|250] = 64\%$. Trường có khoảng $1 500 \cdot 64\% = 960$ em chưa biết bơi, cần khoảng $960 : 30 = 32$ lớp.
+#VD t6 GT,GQ
+Q Bảng dưới đây ghi kết quả ném bóng vào rổ của hai bạn. Bạn Hưng phải ném tiếp $10$ lần nữa. Trong $10$ lần đó, Hưng cần ném trúng ít nhất bao nhiêu lần để xác suất thực nghiệm ném trúng của Hưng (tính cả $50$ lần) cao hơn của Việt?
+F {tab:[['Tên','Hưng','Việt'],['Số lần ném','40','50'],['Số lần trúng','25','32']]}
+A 8
+V [...Array(11).keys()].find(k=>(D[2][0]+k)/50>D[2][1]/50)
+E Khi Hưng ném đủ $50$ lần thì hai bạn có cùng số lần ném. Để xác suất thực nghiệm cao hơn thì Hưng phải trúng nhiều hơn $32$ lần, tức là ít nhất $33$ lần. Hưng cần ném trúng thêm ít nhất $33 - 25 = 8$ lần.
+#VDC t4 GT,GQ
+Q Biểu đồ cột kép dưới đây cho biết số học sinh nam và nữ của ba lớp; hai cột của lớp 6C chưa được vẽ. Biết cả ba lớp có $120$ học sinh và số học sinh nam của cả ba lớp bằng số học sinh nữ của cả ba lớp. Lớp 6C có bao nhiêu học sinh nam?
+F {bar:{t:'Số học sinh nam và nữ của ba lớp',y:'Số học sinh',x:'Lớp',c:['6A','6B','6C'],v:[[22,17,0],[16,24,0]],leg:['Nam','Nữ'],step:5,q:[2,5]}}
+A 21
+V 120/2-S(D[0])
+E Số học sinh nam của cả ba lớp là $120 : 2 = 60$. Số học sinh nam của lớp 6C là $60 - 22 - 17 = 21$. Kiểm tra: lớp 6C có $60 - 16 - 24 = 20$ học sinh nữ.

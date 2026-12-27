@@ -1,0 +1,313 @@
+@chapter Chương VII. Biểu thức đại số và đa thức một biến
+@topic Ôn tập Chương VII. Biểu thức đại số và đa thức một biến
+@file on-tap-chuong-7
+@slug on-tap-chuong-7
+@hinh on-tap-chuong-7
+@t1 Viết biểu thức và tính giá trị của biểu thức đại số | Biểu thức đại số
+@t2 Xác định bậc, các hệ số của đa thức | Đa thức một biến
+@t3 Kiểm tra và tìm nghiệm của đa thức | Nghiệm của đa thức một biến
+@t4 Cộng, trừ đa thức | Phép cộng và phép trừ đa thức một biến
+@t5 Nhân, chia đa thức | Phép nhân và phép chia đa thức một biến
+@t6 Bài toán thực tế | Vận dụng biểu thức đại số và đa thức vào thực tế
+
+## tb CADBDBAC biểu thức đại số, bậc, hệ số và nghiệm của đa thức, cộng, trừ, nhân, chia đa thức một biến.
+#NB t1 GT
+Q Biểu thức biểu thị nửa hiệu của $a$ và $b$ là
+* $[1|2](a - b)$
+- $[1|2]a - b$
+- $a - [1|2]b$
+- $2(a - b)$
+V (()=>{const g=(a,b)=>(a-b)/2;return [same2(g,g),same2((a,b)=>a/2-b,g),same2((a,b)=>a-b/2,g),same2((a,b)=>2*(a-b),g)]})()
+E Hiệu của $a$ và $b$ là $a - b$, một nửa của hiệu đó là $[1|2](a - b)$. Phương án @2 chỉ lấy một nửa số $a$.
+#NB t2 TD
+Q Bậc và hệ số cao nhất của đa thức $7 - 2x^4 + x$ lần lượt là
+* $4$ và $-2$
+- $4$ và $7$
+- $-2$ và $4$
+- $1$ và $1$
+E Hạng tử có bậc cao nhất là $-2x^4$ nên đa thức có bậc $4$, hệ số cao nhất là $-2$. Phương án @2 lấy nhầm hạng tử viết đầu tiên.
+#NB t3 TD
+Q $x = -1$ là nghiệm của đa thức nào sau đây?
+* $x^3 + 1$
+- $x - 1$
+- $x^2 + 1$
+- $2x - 2$
+V [(-1)**3+1===0,-1-1===0,1+1===0,-2-2===0]
+E Tại $x = -1$: $(-1)^3 + 1 = 0$ nên $x = -1$ là nghiệm của $x^3 + 1$. Các đa thức còn lại có giá trị lần lượt là $-2$; $2$; $-4$.
+#NB t5 TD
+Q Kết quả của phép chia $10x^6 : (-5x^2)$ là
+* $-2x^4$
+- $-2x^3$
+- $2x^4$
+- $-50x^8$
+V (()=>{const g=x=>10*x**6/(-5*x*x);return [same(x=>-2*x**4,g),same(x=>-2*x**3,g),same(x=>2*x**4,g),same(x=>-50*x**8,g)]})()
+E $10 : (-5) = -2$ và $x^6 : x^2 = x^4$ nên kết quả là $-2x^4$. Phương án @4 là kết quả phép nhân.
+#TH t4 TD
+Q Cho $A = 2x^2 - x + 3$ và $B = x^2 + 4x - 5$. Đa thức $A - B$ là
+* $x^2 - 5x + 8$
+- $x^2 + 3x - 2$
+- $x^2 - 5x - 2$
+- $3x^2 + 3x - 2$
+V (()=>{const g=x=>2*x*x-x+3-(x*x+4*x-5);return [same(x=>x*x-5*x+8,g),same(x=>x*x+3*x-2,g),same(x=>x*x-5*x-2,g),same(x=>3*x*x+3*x-2,g)]})()
+E $A - B = 2x^2 - x + 3 - x^2 - 4x + 5 = x^2 - 5x + 8$. Phương án @3 quên đổi dấu của $-5$, phương án @4 là $A + B$.
+#TH t5 TD
+Q Kết quả của phép nhân $(x - 4)(2x + 1)$ là
+* $2x^2 - 7x - 4$
+- $2x^2 + 9x - 4$
+- $2x^2 - 8x - 4$
+- $2x^2 - 4$
+V (()=>{const g=x=>(x-4)*(2*x+1);return [same(x=>2*x*x-7*x-4,g),same(x=>2*x*x+9*x-4,g),same(x=>2*x*x-8*x-4,g),same(x=>2*x*x-4,g)]})()
+E $(x - 4)(2x + 1) = 2x^2 + x - 8x - 4 = 2x^2 - 7x - 4$. Phương án @3 bỏ sót tích $x · 1$.
+#TH t5 TD
+Q Kết quả của phép chia $(9x^3 - 6x^2 + 3x) : 3x$ là
+* $3x^2 - 2x + 1$
+- $3x^2 - 2x$
+- $3x^2 - 6x^2 + 3x$
+- $3x^2 + 2x + 1$
+V (()=>{const g=x=>(9*x**3-6*x*x+3*x)/(3*x);return [same(x=>3*x*x-2*x+1,g),same(x=>3*x*x-2*x,g),same(x=>3*x*x-6*x*x+3*x,g),same(x=>3*x*x+2*x+1,g)]})()
+E Chia từng hạng tử cho $3x$: $3x^2$; $-2x$; $1$. Kết quả là $3x^2 - 2x + 1$. Phương án @2 bỏ sót $3x : 3x = 1$.
+#TH t6 MH tt
+Q Quỹ lớp có $2000$ nghìn đồng. Lớp tổ chức tham quan cho $x$ học sinh, vé mỗi em $20$ nghìn đồng, tiền thuê xe là $900$ nghìn đồng. Số tiền quỹ còn lại (nghìn đồng) là
+* $1100 - 20x$
+- $1100 + 20x$
+- $2900 - 20x$
+- $20x + 900$
+V (()=>{const g=x=>2000-(20*x+900);return [same(x=>1100-20*x,g),same(x=>1100+20*x,g),same(x=>2900-20*x,g),same(x=>20*x+900,g)]})()
+E Chi phí là $20x + 900$ (nghìn đồng). Số tiền còn lại: $2000 - (20x + 900) = 1100 - 20x$ (nghìn đồng). Phương án @3 quên đổi dấu số $900$; phương án @4 là số tiền đã chi.
+#TH t5 TD
+Q Cho hai đa thức $P(x) = x^2 - 4x + 3$ và $Q(x) = x - 1$.
++ $P(x) + Q(x) = x^2 - 3x + 2$. || $x^2 - 4x + 3 + x - 1 = x^2 - 3x + 2$.
++ $x = 1$ là nghiệm của cả hai đa thức. || $P(1) = 1 - 4 + 3 = 0$ và $Q(1) = 1 - 1 = 0$.
+- Thương của phép chia $P(x)$ cho $Q(x)$ là $x + 3$. || $(x - 1)(x - 3) = x^2 - 4x + 3$ nên thương là $x - 3$.
++ Tích $P(x) · Q(x)$ là đa thức bậc $3$. || Bậc của tích bằng tổng các bậc: $2 + 1 = 3$.
+V (()=>{const P=x=>x*x-4*x+3,Q=x=>x-1;return [same(x=>P(x)+Q(x),x=>x*x-3*x+2),P(1)===0&&Q(1)===0,same(P,x=>Q(x)*(x+3)),2+1===3]})()
+#TH t6 MH,GQ tt
+Q Một hãng taxi tính cước: $0,5$ km đầu tiên giá $8$ nghìn đồng, tiếp theo mỗi kilômét giá $11$ nghìn đồng. Một người đi $x$ (km), $x > 0,5$, phải trả $T(x)$ nghìn đồng.
+- $T(x) = 11x + 8$. || $T(x) = 8 + 11(x - 0,5) = 11x + 2,5$ vì $0,5$ km đầu đã tính riêng.
++ $T(x)$ là đa thức có hệ số cao nhất là $11$. || $T(x) = 11x + 2,5$ có bậc $1$, hệ số cao nhất $11$.
++ Đi $9$ km phải trả $101,5$ nghìn đồng. || $T(9) = 11 · 9 + 2,5 = 101,5$ (nghìn đồng).
+- Nếu phải trả $57,5$ nghìn đồng thì người đó đã đi $6$ km. || $11x + 2,5 = 57,5$ nên $11x = 55$ và $x = 5$ (km).
+V (()=>{const T=x=>8+11*(x-0.5);return [same(T,x=>11*x+8),ok(T(2)-T(1),11),ok(T(9),101.5),ok(T(6),57.5)]})()
+#TH t1 TD
+Q Biết $a - 3b = 4$. Tính giá trị của biểu thức $5 - 2a + 6b$.
+A -3
+V 5-2*4
+E $5 - 2a + 6b = 5 - 2(a - 3b) = 5 - 2 · 4 = -3$.
+#TH t3 GQ
+Q Tìm số $a$ để $x = 2$ là nghiệm của đa thức $2x^2 + ax - 6$.
+A -1
+V (6-8)/2
+E $2 · 4 + 2a - 6 = 0$ nên $2a = -2$. Vậy $a = -1$.
+#VD t6 MH,GQ tt
+Q Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng $6$ m và chu vi bằng $44$ m. Tính diện tích của mảnh vườn (đơn vị: m$^2$).
+N Hình chữ nhật cơ bản, học sinh tự đặt kích thước theo ẩn
+A 112
+V (()=>{const x=(44-12)/4;return x*(x+6)})()
+E Gọi chiều rộng là $x$ (m), chiều dài là $x + 6$ (m). Chu vi: $2(x + x + 6) = 4x + 12 = 44$ nên $x = 8$. Diện tích là $8 · 14 = 112$ (m$^2$).
+#VD t5 GQ
+Q Tìm dư của phép chia đa thức $x^3 + 2x^2 - x + 4$ cho đa thức $x + 1$.
+A 6
+V -1+2+1+4
+E Đặt tính chia, ta được thương $x^2 + x - 2$ và dư $6$. Thử lại: $(x + 1)(x^2 + x - 2) + 6 = x^3 + 2x^2 - x - 2 + 6 = x^3 + 2x^2 - x + 4$.
+
+## kha BCABDDCA giá trị của biểu thức, nghiệm và hệ số của đa thức, thực hiện các phép tính với đa thức, bài toán diện tích và tiền lãi.
+#NB t2 TD
+Q Hệ số tự do của đa thức $(x^3 - 2x) + (5 - x)$ là
+* $5$
+- $-3$
+- $1$
+- $0$
+V 0+5
+E $(x^3 - 2x) + (5 - x) = x^3 - 3x + 5$, hệ số tự do là $5$. Phương án @2 là hệ số của $x$.
+#TH t1 GT
+Q Biểu thức biểu thị tích của tổng $x$ và $y$ với hiệu của $x$ và $y$ là
+* $(x + y)(x - y)$
+- $x + y · x - y$
+- $(x + y) + (x - y)$
+- $xy(x - y)$
+V (()=>{const g=(x,y)=>(x+y)*(x-y);return [same2(g,g),same2((x,y)=>x+y*x-y,g),same2((x,y)=>x+y+x-y,g),same2((x,y)=>x*y*(x-y),g)]})()
+E Tổng là $x + y$, hiệu là $x - y$, tích của chúng là $(x + y)(x - y)$. Phương án @2 thiếu dấu ngoặc nên thứ tự thực hiện phép tính bị sai.
+#TH t3 GQ
+Q Cho đa thức $P(x) = ax + 5$ có $P(1) = 3$. Nghiệm của $P(x)$ là
+* $2,5$
+- $-2,5$
+- $-2$
+- $0,4$
+V 5/2
+E $P(1) = a + 5 = 3$ nên $a = -2$. $P(x) = -2x + 5 = 0$ khi $x = 5 : 2 = 2,5$. Phương án @3 là giá trị của $a$.
+#TH t4 GQ
+Q Đa thức $M$ thoả mãn $M + (x^3 - 2x) = 3x^3 + x^2 - 2x$ là
+* $2x^3 + x^2$
+- $2x^3 + x^2 - 4x$
+- $4x^3 + x^2 - 4x$
+- $3x^3$
+V (()=>{const g=x=>3*x**3+x*x-2*x-(x**3-2*x);return [same(x=>2*x**3+x*x,g),same(x=>2*x**3+x*x-4*x,g),same(x=>4*x**3+x*x-4*x,g),same(x=>3*x**3,g)]})()
+E $M = 3x^3 + x^2 - 2x - (x^3 - 2x) = 3x^3 + x^2 - 2x - x^3 + 2x = 2x^3 + x^2$. Phương án @2 quên đổi dấu của $-2x$.
+#TH t5 TD
+Q Rút gọn biểu thức $(6x^4 - 9x^2) : 3x^2 - x(2x - 1)$ ta được
+* $x - 3$
+- $-x - 3$
+- $4x^2 - x - 3$
+- $x + 3$
+V (()=>{const g=x=>(6*x**4-9*x*x)/(3*x*x)-x*(2*x-1);return [same(x=>x-3,g),same(x=>-x-3,g),same(x=>4*x*x-x-3,g),same(x=>x+3,g)]})()
+E $(6x^4 - 9x^2) : 3x^2 = 2x^2 - 3$; $x(2x - 1) = 2x^2 - x$. Hiệu: $2x^2 - 3 - 2x^2 + x = x - 3$. Phương án @2 quên đổi dấu của $-x$.
+#VD t5 GQ
+Q Chia đa thức $2x^3 - 3x^2 + x - 5$ cho đa thức $x^2 - x + 1$ ta được
+* thương $2x - 1$, dư $-2x - 4$
+- thương $2x - 1$, dư $-4$
+- thương $2x - 5$, dư $-6x$
+- thương $2x + 1$, dư $-6$
+V (()=>{const g=x=>2*x**3-3*x*x+x-5,B=x=>x*x-x+1;return [same(x=>B(x)*(2*x-1)-2*x-4,g),same(x=>B(x)*(2*x-1)-4,g),same(x=>B(x)*(2*x-5)-6*x,g),same(x=>B(x)*(2*x+1)-6,g)]})()
+E $2x^3 : x^2 = 2x$, dư thứ nhất: $-x^2 - x - 5$; $-x^2 : x^2 = -1$, dư thứ hai: $-x^2 - x - 5 + (x^2 - x + 1) = -2x - 4$, có bậc $1 < 2$. Vậy thương là $2x - 1$, dư là $-2x - 4$.
+#VD t6 MH,GQ tt
+Q Một sân bóng mini hình chữ nhật có diện tích $2x^2 + 7x + 3$ (m$^2$) và chiều rộng $x + 3$ (m). Chu vi của sân (m) là
+N Hình chữ nhật cơ bản, đề đã nêu đủ kích thước
+* $6x + 8$
+- $3x + 4$
+- $6x + 4$
+- $2x + 1$
+V (()=>{const g=x=>2*(x+3+(2*x*x+7*x+3)/(x+3));return [same(x=>6*x+8,g),same(x=>3*x+4,g),same(x=>6*x+4,g),same(x=>2*x+1,g)]})()
+E Chiều dài là $(2x^2 + 7x + 3) : (x + 3) = 2x + 1$ (m). Chu vi là $2(x + 3 + 2x + 1) = 6x + 8$ (m). Phương án @2 là nửa chu vi, phương án @4 là chiều dài.
+#VD t2 TD,GQ
+Q Đa thức $(m^2 - 1)x^3 + (m - 1)x^2 + 2x$ có bậc $2$ khi
+* $m = -1$
+- $m = 1$
+- $m = 1$ hoặc $m = -1$
+- $m \ne 1$
+V [-1,1].map(m=>m*m-1===0&&m-1!==0).concat(false,false)
+E Cần $m^2 - 1 = 0$ và $m - 1 \ne 0$. Từ $m^2 = 1$ có $m = 1$ hoặc $m = -1$; loại $m = 1$ vì khi đó đa thức chỉ còn $2x$ (bậc $1$). Vậy $m = -1$. Phương án @3 quên kiểm tra hệ số của $x^2$.
+#TH t3 TD
+Q Cho đa thức $A(x) = x^3 - x^2 - 4x + 4$.
++ $x = 1$ là một nghiệm của $A(x)$. || $A(1) = 1 - 1 - 4 + 4 = 0$.
++ Thương của phép chia $A(x)$ cho $x - 1$ là $x^2 - 4$. || $(x - 1)(x^2 - 4) = x^3 - 4x - x^2 + 4 = A(x)$.
+- Trong ba số $-2$; $1$; $2$ chỉ có hai số là nghiệm của $A(x)$. || $A(x) = (x - 1)(x^2 - 4)$ nên $A(-2) = A(1) = A(2) = 0$, cả ba số đều là nghiệm.
++ $A(3) = 10$. || $A(3) = (3 - 1)(9 - 4) = 2 · 5 = 10$.
+V (()=>{const A=x=>x**3-x*x-4*x+4;return [A(1)===0,same(A,x=>(x-1)*(x*x-4)),[-2,1,2].filter(x=>A(x)===0).length===2,A(3)===10]})()
+#VD t6 MH,GQ tt
+Q Một khu vườn hình vuông cạnh $x$ (m), $x > 2$. Người ta làm một lối đi rộng $1$ m sát hàng rào ở phía trong vườn (phần tô màu trong hình vẽ), phần còn lại để trồng cây.
+F {p:{a:[0,0],b:[4.4,0],c:[4.4,4.4],e:[0,4.4],i:[0.5,0.5],j:[3.9,0.5],k:[3.9,3.9],l:[0.5,3.9]},fill:['a b j i','b c k j','c e l k','e a i l'],sg:['a b','b c','c e','e a','i j','j k','k l','l i'],tx:[[2.2,2.2,'Trồng cây'],[2.2,-0.35,'x (m)'],[4.95,0.25,'1 m']]}
+- Cạnh của phần đất trồng cây là $x - 1$ (m). || Mỗi chiều bớt $1$ m ở cả hai phía nên cạnh là $x - 2$ (m).
++ Diện tích phần đất trồng cây là $x^2 - 4x + 4$ (m$^2$). || $(x - 2)(x - 2) = x^2 - 2x - 2x + 4 = x^2 - 4x + 4$ (m$^2$).
++ Diện tích lối đi là $4x - 4$ (m$^2$). || $x^2 - (x^2 - 4x + 4) = 4x - 4$ (m$^2$).
++ Khi $x = 20$, diện tích lối đi là $76$ m$^2$. || $4 · 20 - 4 = 76$ (m$^2$).
+V (()=>{const T=x=>(x-2)**2;return [same(x=>x-2,x=>x-1),same(T,x=>x*x-4*x+4),same(x=>x*x-T(x),x=>4*x-4),400-T(20)===76]})()
+#TH t1 GQ
+Q Cho hai số $x$, $y$ thoả mãn $[x|2] = [y|5]$ và $y - x = 9$. Tính $x + y$.
+A 21
+V 9/(5-2)*(2+5)
+E Theo tính chất của dãy tỉ số bằng nhau: $[x|2] = [y|5] = [y - x|5 - 2] = [9|3] = 3$. Suy ra $x = 6$, $y = 15$ và $x + y = 21$.
+#VD t5 GQ
+Q Biết $x^2 + ax + b = (x - 1)(x + 4)$ với mọi $x$. Tính tích $a · b$.
+A -12
+V (4-1)*(-1*4)
+E $(x - 1)(x + 4) = x^2 + 4x - x - 4 = x^2 + 3x - 4$. Suy ra $a = 3$, $b = -4$ và $a · b = -12$.
+#VD t6 MH,GQ tt
+Q Một tiệm bánh bán mỗi chiếc bánh giá $12$ nghìn đồng. Trong một ngày, chi phí để làm $x$ chiếc bánh là $5x + 210$ (nghìn đồng). Hôm nay tiệm bán hết số bánh đã làm và lãi $140$ nghìn đồng. Hỏi tiệm đã làm bao nhiêu chiếc bánh?
+A 50
+V (140+210)/(12-5)
+E Tiền lãi là $12x - (5x + 210) = 7x - 210$ (nghìn đồng). Ta có $7x - 210 = 140$, suy ra $7x = 350$ và $x = 50$ (chiếc).
+#VDC t5 TD,GQ
+Q Tìm số tự nhiên $n$ để giá trị của biểu thức $n^2 + 3n + 9$ chia hết cho $n + 2$.
+A 5
+V (()=>{const s=[...Array(500).keys()].filter(n=>(n*n+3*n+9)%(n+2)===0);return s.length===1?s[0]:NaN})()
+E $n^2 + 3n + 9 = (n + 2)(n + 1) + 7$ nên $7$ phải chia hết cho $n + 2$. Vì $n + 2 \ge 2$ nên $n + 2 = 7$, suy ra $n = 5$.
+
+## gioi DABCCBAD giá trị lớn nhất của biểu thức, suy luận về nghiệm và hệ số, điều kiện chia hết, bài toán doanh thu và so sánh chi phí.
+#TH t1 TD
+Q Giá trị lớn nhất của biểu thức $10 - |x - 2| - (y + 1)^2$ là
+* $10$
+- $7$
+- $2$
+- $13$
+V (()=>{let m=-1e9;for(let x=-9;x<10;x++)for(let y=-9;y<10;y++)m=Math.max(m,10-Math.abs(x-2)-(y+1)**2);return m})()
+E Vì $|x - 2| \ge 0$ và $(y + 1)^2 \ge 0$ nên biểu thức không vượt quá $10$. Dấu bằng xảy ra khi $x = 2$ và $y = -1$. Phương án @2 là giá trị tại $x = 0$, $y = 0$.
+#TH t4 TD
+Q Hai đa thức $P(x)$ và $Q(x)$ thoả mãn $P(x) + Q(x) = 0$ với mọi $x$. Biết $P(2) = 5$. Giá trị của đa thức $P(x) - Q(x)$ tại $x = 2$ là
+* $10$
+- $0$
+- $5$
+- $-10$
+V 5-(-5)
+E $Q(2) = -P(2) = -5$ nên $P(2) - Q(2) = 5 - (-5) = 10$. Phương án @2 là giá trị của tổng.
+#TH t5 TD
+Q Thương của phép chia $(x^3 + 27) : (x + 3)$ là
+* $x^2 - 3x + 9$
+- $x^2 + 3x + 9$
+- $x^2 + 9$
+- $x^2 - 9$
+V (()=>{const g=x=>(x**3+27)/(x+3);return [same(x=>x*x-3*x+9,g),same(x=>x*x+3*x+9,g),same(x=>x*x+9,g),same(x=>x*x-9,g)]})()
+E Đặt tính với $x^3 + 0x^2 + 0x + 27$: lần lượt được $x^2$; $-3x$; $9$ và dư $0$. Thử lại: $(x + 3)(x^2 - 3x + 9) = x^3 + 27$. Phương án @2 sai dấu của $-3x$.
+#VD t3 GQ
+Q Biết $x = 1$ là một nghiệm của đa thức $ax^2 - 5x + 3$. Nghiệm còn lại của đa thức đó là
+* $[3|2]$
+- $-[3|2]$
+- $[2|3]$
+- $3$
+V (()=>{const P=x=>2*x*x-5*x+3;return [ok(P(1.5),0),ok(P(-1.5),0),ok(P(2/3),0),ok(P(3),0)]})()
+E $a - 5 + 3 = 0$ nên $a = 2$. Chia $2x^2 - 5x + 3$ cho $x - 1$ được thương $2x - 3$, dư $0$. Do đó $2x^2 - 5x + 3 = (x - 1)(2x - 3)$, nghiệm còn lại thoả mãn $2x - 3 = 0$, tức là $x = [3|2]$.
+#VD t5 GQ
+Q Đa thức thu gọn của tích $(x^2 + mx + 2)(x - 3)$ không có hạng tử bậc $2$ khi $m$ bằng
+* $3$
+- $-3$
+- $0$
+- $[2|3]$
+V [3,-3,0].map(m=>m-3===0).concat(false)
+E Hệ số của $x^2$ trong tích là $-3 + m$. Hệ số này bằng $0$ khi $m = 3$. Phương án @4 làm mất hạng tử bậc $1$ chứ không phải bậc $2$.
+#VD t6 MH,GQ tt
+Q Một rạp xiếc bán vé giá $40$ nghìn đồng thì mỗi buổi có $100$ khách. Cứ mỗi lần giảm giá vé $2$ nghìn đồng thì có thêm $10$ khách. Sau $x$ lần giảm giá, số tiền bán vé mỗi buổi (nghìn đồng) là
+* $-20x^2 + 200x + 4000$
+- $-20x^2 + 600x + 4000$
+- $20x^2 + 200x + 4000$
+- $-20x^2 + 4000$
+V (()=>{const g=x=>(40-2*x)*(100+10*x);return [same(x=>-20*x*x+200*x+4000,g),same(x=>-20*x*x+600*x+4000,g),same(x=>20*x*x+200*x+4000,g),same(x=>-20*x*x+4000,g)]})()
+E Giá vé là $40 - 2x$ (nghìn đồng), số khách là $100 + 10x$. Số tiền: $(40 - 2x)(100 + 10x) = 4000 + 400x - 200x - 20x^2 = -20x^2 + 200x + 4000$ (nghìn đồng). Phương án @2 cộng nhầm $400x + 200x$.
+#VD t2 TD
+Q Hệ số của $x^3$ trong đa thức thu gọn của tích $(1 + x + x^2 + x^3)(1 - 2x + 3x^2 - 4x^3)$ là
+* $-2$
+- $-4$
+- $-3$
+- $10$
+V 1*-4+1*3+1*-2+1*1
+E Các tích cho hạng tử bậc $3$: $1 · (-4x^3)$; $x · 3x^2$; $x^2 · (-2x)$; $x^3 · 1$. Hệ số là $-4 + 3 - 2 + 1 = -2$. Phương án @3 bỏ sót tích $x^3 · 1$.
+#VDC t3 TD,GQ
+Q Cho đa thức $P(x) = x^3 + bx^2 + cx + d$ thoả mãn $P(1) = P(-1)$. Giá trị của $P(2) - P(-2)$ là
+* $12$
+- $0$
+- $16$
+- $20$
+V (()=>{const P=x=>x**3+5*x*x-x+7;return P(1)===P(-1)?P(2)-P(-2):NaN})()
+E $P(1) - P(-1) = 2 + 2c = 0$ nên $c = -1$. $P(2) - P(-2) = 16 + 4c = 16 - 4 = 12$. Phương án @2 suy luận nhầm rằng $P(x) = P(-x)$ với mọi $x$; phương án @4 lấy $c = 1$.
+#VD t5 TD,GQ
+Q Cho đa thức $A = x^4 + x^3 - 2x - 2$.
++ $A = (x + 1)(x^3 - 2)$. || $(x + 1)(x^3 - 2) = x^4 - 2x + x^3 - 2 = A$.
+- $A$ chia hết cho đa thức $x^2 + 1$. || Đặt tính được thương $x^2 + x - 1$ và dư $-3x - 1$, khác đa thức không.
++ $x = -1$ là một nghiệm của $A$. || Tại $x = -1$, thừa số $x + 1$ bằng $0$ nên giá trị của $A$ bằng $0$.
+- Đa thức $C$ thoả mãn $A - C = x^5$ có bậc $4$. || $C = A - x^5 = -x^5 + x^4 + x^3 - 2x - 2$ có bậc $5$.
+V (()=>{const A=x=>x**4+x**3-2*x-2;return [same(A,x=>(x+1)*(x**3-2)),!same(x=>A(x)-(x*x+1)*(x*x+x-1),x=>-3*x-1),A(-1)===0,-1===0]})()
+#VD t6 MH,GQ tt
+Q Lớp 7A cần đặt in $x$ chiếc áo đồng phục. Xưởng thứ nhất tính $60$ nghìn đồng một chiếc và thu thêm $200$ nghìn đồng tiền thiết kế. Xưởng thứ hai tính $70$ nghìn đồng một chiếc, không thu tiền thiết kế.
++ Số tiền trả xưởng thứ nhất nhiều hơn số tiền trả xưởng thứ hai là $200 - 10x$ (nghìn đồng), với $x < 20$. || $(60x + 200) - 70x = 200 - 10x$ (nghìn đồng); với $x < 20$ thì hiệu này dương.
++ Với $20$ chiếc áo, hai xưởng tính tiền bằng nhau. || $200 - 10 · 20 = 0$.
++ Với $30$ chiếc áo, đặt ở xưởng thứ nhất tiết kiệm được $100$ nghìn đồng. || $60 · 30 + 200 = 2000$; $70 · 30 = 2100$ (nghìn đồng). Xưởng thứ nhất rẻ hơn $100$ nghìn đồng.
+- Với $15$ chiếc áo, nên đặt ở xưởng thứ nhất để tốn ít tiền hơn. || $60 · 15 + 200 = 1100$; $70 · 15 = 1050$ (nghìn đồng). Xưởng thứ hai rẻ hơn.
+V (()=>{const a=x=>60*x+200,b=x=>70*x;return [same(x=>a(x)-b(x),x=>200-10*x),a(20)===b(20),b(30)-a(30)===100,a(15)<b(15)]})()
+#VD t4 GQ,TD
+Q Đa thức $P(x)$ thoả mãn $P(x) + 2P(-x) = 3x^2 - x + 6$ với mọi $x$. Tính $P(1)$.
+A 4
+V (2*(3+1+6)-(3-1+6))/3
+E Thay $x = 1$: $P(1) + 2P(-1) = 8$. Thay $x = -1$: $P(-1) + 2P(1) = 10$. Nhân đẳng thức sau với $2$ rồi trừ đẳng thức trước: $3P(1) = 20 - 8 = 12$. Vậy $P(1) = 4$.
+#VD t5 GQ
+Q Tìm số $a$ để đa thức $x^3 + ax^2 - 5x + 6$ chia hết cho đa thức $x - 1$.
+A -2
+V -(1-5+6)
+E Đa thức chia hết cho $x - 1$ thì có giá trị $0$ tại $x = 1$: $1 + a - 5 + 6 = 0$ nên $a = -2$. Thử lại: $x^3 - 2x^2 - 5x + 6 = (x - 1)(x^2 - x - 6)$.
+#VD t6 MH,GQ tt
+Q Bác Tư lái xe từ nhà lên thành phố với vận tốc $40$ km/h, lúc về đi cùng con đường đó với vận tốc $50$ km/h. Tổng thời gian cả đi và về (không tính thời gian nghỉ) là $4,5$ giờ. Tính độ dài quãng đường từ nhà bác Tư đến thành phố (đơn vị: km).
+A 100
+V Math.round(4.5/(1/40+1/50)*1e6)/1e6
+E Gọi quãng đường là $x$ (km). Tổng thời gian: $[x|40] + [x|50] = [5x + 4x|200] = [9x|200]$ (giờ). Ta có $[9x|200] = 4,5$ nên $9x = 900$ và $x = 100$ (km).
+#VDC t2 TD,GQ
+Q Thu gọn tích $(x - 1)(x - 1)(x - 1)(x - 1)$ ta được đa thức $ax^4 + bx^3 + cx^2 + dx + e$. Tính $a + c + e$.
+A 8
+V (()=>{const P=x=>(x-1)**4;return (P(1)+P(-1))/2})()
+E Gọi đa thức là $P(x)$. $P(1) = a + b + c + d + e = 0$ và $P(-1) = a - b + c - d + e = (-2)^4 = 16$. Cộng theo vế: $2(a + c + e) = 16$. Vậy $a + c + e = 8$.
