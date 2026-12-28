@@ -1,0 +1,324 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 2. Cách ghi số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai2-cach-ghi-so-tu-nhien-kha-01",
+      "title": "Bài 2. Cách ghi số tự nhiên — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): lập số theo điều kiện, so sánh giá trị các chữ số, biến đổi số có chữ chưa biết, số La Mã và tình huống thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết hàng, lớp và giá trị của chữ số",
+          "kien_thuc": "Hệ thập phân, giá trị các chữ số của một số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong số $52\\,582$, giá trị của chữ số $5$ ở bên trái gấp bao nhiêu lần giá trị của chữ số $5$ ở bên phải?",
+          "options": [
+            "$10$",
+            "$100$",
+            "$1\\,000$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "50000/500",
+          "explanation": "Chữ số $5$ bên trái ở hàng chục nghìn, có giá trị $50\\,000$; chữ số $5$ bên phải ở hàng trăm, có giá trị $500$. Vì $50\\,000 : 500 = 100$ nên gấp $100$ lần. Phương án C nhầm khi đếm số hàng cách nhau. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc, viết số La Mã",
+          "kien_thuc": "Số La Mã từ 1 đến 30",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số La Mã nào sau đây được sắp xếp theo thứ tự từ bé đến lớn?",
+          "options": [
+            "$\\mathrm{XI}; \\mathrm{IX}; \\mathrm{XIV}; \\mathrm{XVI}$",
+            "$\\mathrm{IX}; \\mathrm{XI}; \\mathrm{XVI}; \\mathrm{XIV}$",
+            "$\\mathrm{IX}; \\mathrm{XI}; \\mathrm{XIV}; \\mathrm{XVI}$",
+            "$\\mathrm{XIV}; \\mathrm{XVI}; \\mathrm{IX}; \\mathrm{XI}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$\\mathrm{IX} = 9$; $\\mathrm{XI} = 11$; $\\mathrm{XIV} = 14$; $\\mathrm{XVI} = 16$. Phương án B nhầm $\\mathrm{XIV}$ lớn hơn $\\mathrm{XVI}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Sự thay đổi của số khi thêm, đổi chữ số",
+          "kien_thuc": "Giá trị chữ số phụ thuộc vị trí",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết thêm chữ số $3$ vào bên phải một số tự nhiên có hai chữ số thì được số mới lớn hơn số cũ $480$ đơn vị. Số có hai chữ số đó là",
+          "options": [
+            "$53$",
+            "$48$",
+            "$54$",
+            "$43$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(10,99).find(x=>10*x+3-x===480)})()",
+          "explanation": "Khi viết thêm chữ số $3$ vào bên phải số $n$, ta được số bằng $10 \\cdot n + 3$. Số mới lớn hơn số cũ $9 \\cdot n + 3 = 480$, suy ra $9 \\cdot n = 477$ và $n = 53$. Thử lại: $533 - 53 = 480$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên nhỏ nhất có bốn chữ số khác nhau và đều là số lẻ là",
+          "options": [
+            "$1\\,023$",
+            "$1\\,111$",
+            "$1\\,359$",
+            "$1\\,357$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(1000,9999).find(x=>new Set(dig(x)).size===4&&dig(x).every(c=>c%2===1))})()",
+          "explanation": "Chọn lần lượt các chữ số lẻ nhỏ nhất, khác nhau từ hàng nghìn đến hàng đơn vị: $1; 3; 5; 7$. Phương án A có chữ số chẵn; phương án B có các chữ số giống nhau. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số mà chữ số hàng chục lớn hơn chữ số hàng đơn vị là $4$?",
+          "options": [
+            "$6$",
+            "$5$",
+            "$4$",
+            "$9$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(10,99).filter(x=>dig(x)[0]-dig(x)[1]===4).length})()",
+          "explanation": "Chữ số hàng đơn vị là $0; 1; 2; 3; 4; 5$ thì chữ số hàng chục tương ứng là $4; 5; 6; 7; 8; 9$. Các số đó là $40; 51; 62; 73; 84; 95$, có $6$ số. Phương án B bỏ sót số $40$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Viết số thành tổng giá trị các chữ số",
+          "kien_thuc": "Biểu diễn số tự nhiên thành tổng giá trị các chữ số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\overline{abc} = 6 \\cdot 100 + 4$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$a = 6$, $b = 4$, $c = 0$",
+            "$a = 0$, $b = 6$, $c = 4$",
+            "$a = 6$, $b = 0$, $c = 4$",
+            "$a = 6$, $b = 4$, $c = 4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$6 \\cdot 100 + 4 = 6 \\cdot 100 + 0 \\cdot 10 + 4 = 604$ nên $a = 6$, $b = 0$, $c = 4$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Tập hai của một bộ truyện có $5$ chương, đánh số La Mã từ $\\mathrm{XII}$ đến $\\mathrm{XVI}$. Bạn Tú đã đọc xong ba chương đầu của tập này. Chương tiếp theo bạn Tú sẽ đọc được đánh số",
+          "options": [
+            "$\\mathrm{XIV}$",
+            "$\\mathrm{XVI}$",
+            "$\\mathrm{XIII}$",
+            "$\\mathrm{XV}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Các chương đánh số $12; 13; 14; 15; 16$. Tú đã đọc các chương $\\mathrm{XII}, \\mathrm{XIII}, \\mathrm{XIV}$ nên chương tiếp theo là $\\mathrm{XV}$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên ghi số tờ tiền mỗi loại trong két của một cửa hàng. Tổng số tiền trong két là",
+          "image": "hinh/bai-02/kha-cau-08.svg",
+          "options": [
+            "$47$ nghìn đồng",
+            "$407$ nghìn đồng",
+            "$470$ nghìn đồng",
+            "$11$ nghìn đồng"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Tổng số tiền là $4 \\cdot 100 + 0 \\cdot 10 + 7 \\cdot 1 = 407$ (nghìn đồng). Phương án A bỏ mất chữ số $0$ ở hàng chục; phương án D cộng số tờ tiền. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Viết số thành tổng giá trị các chữ số",
+          "kien_thuc": "Biểu diễn số tự nhiên thành tổng giá trị các chữ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho số tự nhiên $n = \\overline{ab}$ có hai chữ số, $m = \\overline{ba}$ là số viết theo thứ tự ngược lại ($a$, $b$ khác $0$). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$n = a + b$.",
+            "$n + m = 11 \\cdot (a + b)$.",
+            "Nếu $a$ lớn hơn $b$ là $3$ thì $n$ lớn hơn $m$ là $27$.",
+            "Có đúng $8$ số $n$ mà $n = m$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return (L=>[L.every(n=>n===sum(dig(n))),L.every(n=>n+Number([...String(n)].reverse().join(''))===11*sum(dig(n))),L.filter(n=>dig(n)[0]-dig(n)[1]===3).every(n=>n-Number([...String(n)].reverse().join(''))===27),L.filter(n=>dig(n)[0]===dig(n)[1]).length===8])(rg(10,99).filter(n=>n%10))})()",
+          "explanation": "a) Sai. $n = \\overline{ab} = a \\cdot 10 + b$, khác $a + b$ vì $a \\ne 0$.\nb) Đúng. $n + m = (10a + b) + (10b + a) = 11a + 11b = 11 \\cdot (a + b)$.\nc) Đúng. $n - m = (10a + b) - (10b + a) = 9a - 9b = 9 \\cdot 3 = 27$.\nd) Sai. $n = m$ khi $a = b$: các số $11; 22; \\ldots; 99$, có $9$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biển số nhà trên một con phố chỉ dùng các tấm nhựa, mỗi tấm ghi một chữ số. Các nhà được đánh số liên tiếp từ $1$ đến $30$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có $9$ nhà chỉ cần dùng một tấm nhựa.",
+            "Cần tất cả $60$ tấm nhựa để làm biển số cho các nhà trên phố.",
+            "Số nhà cần dùng tấm nhựa ghi chữ số $2$ ở hàng chục là $10$ nhà.",
+            "Cần đúng $12$ tấm nhựa ghi chữ số $2$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return (L=>[L.filter(x=>x<10).length===9,L.flatMap(x=>dig(x)).length===60,L.filter(x=>x>9&&dig(x)[0]===2).length===10,L.flatMap(x=>dig(x)).filter(c=>c===2).length===12])(rg(1,30))})()",
+          "explanation": "a) Đúng. Đó là các nhà có số từ $1$ đến $9$.\nb) Sai. Có $9$ nhà dùng $1$ tấm và $21$ nhà (từ $10$ đến $30$) dùng $2$ tấm: $9 + 21 \\cdot 2 = 51$ (tấm).\nc) Đúng. Đó là các nhà từ $20$ đến $29$.\nd) Sai. Hàng chục có $10$ tấm; hàng đơn vị có các nhà $2; 12; 22$ nên thêm $3$ tấm. Tổng cộng $13$ tấm."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đọc, viết số La Mã",
+          "kien_thuc": "Số La Mã từ 1 đến 30",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số La Mã biểu diễn các số từ $1$ đến $30$ được viết chỉ bằng chữ số $\\mathrm{X}$?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,30).filter(x=>x%10===0).length})()",
+          "explanation": "Đó là $\\mathrm{X} = 10$; $\\mathrm{XX} = 20$; $\\mathrm{XXX} = 30$. Vậy có $3$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một số tự nhiên có ba chữ số, chữ số hàng trăm gấp đôi chữ số hàng đơn vị, chữ số hàng chục bằng $7$, tổng ba chữ số bằng $19$. Tìm số đó.",
+          "answer": [
+            "874"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).find(x=>{const [a,b,c]=dig(x);return a===2*c&&b===7&&a+b+c===19})})()",
+          "explanation": "Tổng của chữ số hàng trăm và hàng đơn vị là $19 - 7 = 12$. Chữ số hàng trăm gấp đôi chữ số hàng đơn vị nên chữ số hàng đơn vị là $12 : 3 = 4$, chữ số hàng trăm là $8$. Số cần tìm là $874$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Nhận biết hàng, lớp và giá trị của chữ số",
+          "kien_thuc": "Hệ thập phân, giá trị các chữ số của một số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một số tự nhiên gồm $13$ trăm, $4$ chục và $25$ đơn vị. Tìm số đó.",
+          "answer": [
+            "1365"
+          ],
+          "points": 0.5,
+          "verify": "13*100+4*10+25",
+          "explanation": "Số đó bằng $13 \\cdot 100 + 4 \\cdot 10 + 25 = 1\\,300 + 40 + 25 = 1\\,365$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta dùng que tính để xếp số La Mã: $\\mathrm{I}$ cần $1$ que, $\\mathrm{V}$ cần $2$ que, $\\mathrm{X}$ cần $2$ que. Cần bao nhiêu que tính để xếp số La Mã biểu diễn số $28$?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "2+2+2+3",
+          "explanation": "$28$ viết là $\\mathrm{XXVIII}$, gồm hai chữ số $\\mathrm{X}$, một chữ số $\\mathrm{V}$ và ba chữ số $\\mathrm{I}$. Số que là $2 \\cdot 2 + 2 + 3 = 9$ (que)."
+        }
+      ]
+    }
+  ]
+}

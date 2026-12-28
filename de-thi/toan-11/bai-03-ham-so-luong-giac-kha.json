@@ -1,0 +1,323 @@
+{
+  "grade": 11,
+  "chapter": "Chương I. Hàm số lượng giác và phương trình lượng giác",
+  "topic": "Bài 3. Hàm số lượng giác",
+  "exams": [
+    {
+      "slug": "toan11-bai3-ham-so-luong-giac-kha-01",
+      "title": "Bài 3. Hàm số lượng giác — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tập xác định, tính chẵn lẻ, chu kì sau khi biến đổi, đọc đồ thị, tìm tham số, bài toán dao động, thủy triều và đu quay.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tập xác định của hàm số lượng giác",
+          "kien_thuc": "Tập xác định của hàm số lượng giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số nào sau đây có tập xác định là $\\mathbb{R}$?",
+          "options": [
+            "$y = \\sqrt{\\cos x}$",
+            "$y = \\tan 2x$",
+            "$y = \\sqrt{2 + \\cos x}$",
+            "$y = \\dfrac{1}{1 + \\sin x}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Vì $\\cos x \\ge -1$ nên $2 + \\cos x \\ge 1 > 0$ với mọi $x$, do đó hàm số $y = \\sqrt{2 + \\cos x}$ xác định với mọi $x \\in \\mathbb{R}$. Hàm số $y = \\sqrt{\\cos x}$ không xác định khi $\\cos x < 0$ (chẳng hạn $x = \\pi$); $y = \\tan 2x$ không xác định tại $x = \\dfrac{\\pi}{4}$; $y = \\dfrac{1}{1 + \\sin x}$ không xác định tại $x = -\\dfrac{\\pi}{2}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét tính chẵn, lẻ, tính tuần hoàn và chu kì",
+          "kien_thuc": "Hàm số chẵn, hàm số lẻ, hàm số tuần hoàn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số nào sau đây là hàm số lẻ?",
+          "options": [
+            "$y = x\\sin x$",
+            "$y = x\\cos x$",
+            "$y = x^2 + \\cos x$",
+            "$y = \\sin x + 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Xét $f(x) = x\\cos x$ có tập xác định $\\mathbb{R}$ và $f(-x) = -x\\cos(-x) = -x\\cos x = -f(x)$ nên là hàm số lẻ. Các hàm số ở phương án A và C là hàm số chẵn; hàm số ở phương án D không chẵn, không lẻ. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét tính đồng biến, nghịch biến",
+          "kien_thuc": "Khoảng đồng biến, nghịch biến của hàm số lượng giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số nào sau đây đồng biến trên khoảng $\\left(\\dfrac{\\pi}{2}; \\pi\\right)$?",
+          "options": [
+            "$y = \\tan x$",
+            "$y = \\sin x$",
+            "$y = \\cos x$",
+            "$y = \\cot x$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Hàm số $y = \\tan x$ đồng biến trên mỗi khoảng $\\left(-\\dfrac{\\pi}{2} + k\\pi; \\dfrac{\\pi}{2} + k\\pi\\right)$; với $k = 1$, khoảng $\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)$ chứa khoảng $\\left(\\dfrac{\\pi}{2}; \\pi\\right)$. Ba hàm số còn lại đều nghịch biến trên khoảng $\\left(\\dfrac{\\pi}{2}; \\pi\\right)$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tập giá trị, giá trị lớn nhất, giá trị nhỏ nhất",
+          "kien_thuc": "Tập giá trị của hàm số lượng giác",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hàm số $y = m - 2|\\sin x|$ ($m$ là hằng số) có giá trị nhỏ nhất bằng $1$. Giá trị lớn nhất của hàm số bằng",
+          "options": [
+            "$5$",
+            "$1$",
+            "$2$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return (m=>Math.max(...[...Array(361)].map((_,i)=>m-2*Math.abs(Math.sin(i*Math.PI/180)))))(ints(m=>m-2===1)[0])})()",
+          "explanation": "Vì $-1 \\le \\sin x \\le 1$ nên $0 \\le |\\sin x| \\le 1$, suy ra $m - 2 \\le y \\le m$. Giá trị nhỏ nhất là $m - 2 = 1$ nên $m = 3$, giá trị lớn nhất là $m = 3$ (đạt được khi $\\sin x = 0$). Phương án A quên dấu giá trị tuyệt đối nên lấy giá trị lớn nhất là $m + 2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Đọc đồ thị của hàm số lượng giác",
+          "kien_thuc": "Đồ thị của các hàm số lượng giác",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đường cong trong hình bên là một phần đồ thị của hàm số nào sau đây?",
+          "image": "hinh/bai-03/kha-cau-05.svg",
+          "options": [
+            "$y = 2\\sin x$",
+            "$y = \\cos 2x$",
+            "$y = -2\\cos x$",
+            "$y = 2\\cos x$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Đồ thị đi qua điểm $(0; 2)$ và điểm $(\\pi; -2)$. Trong bốn hàm số chỉ có $y = 2\\cos x$ thỏa mãn. Hàm số $y = \\cos 2x$ có tập giá trị $[-1; 1]$ nên không phù hợp. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét tính chẵn, lẻ, tính tuần hoàn và chu kì",
+          "kien_thuc": "Hàm số chẵn, hàm số lẻ, hàm số tuần hoàn",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số $y = \\cos^2 x$ tuần hoàn với chu kì bằng",
+          "options": [
+            "$\\pi$",
+            "$2\\pi$",
+            "$\\dfrac{\\pi}{2}$",
+            "$4\\pi$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$. Hàm số $y = \\cos 2x$ có chu kì $\\dfrac{2\\pi}{2} = \\pi$ nên hàm số đã cho có chu kì $\\pi$. Phương án B lấy luôn chu kì của $y = \\cos x$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tập xác định của hàm số lượng giác",
+          "kien_thuc": "Tập xác định của hàm số lượng giác",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để hàm số $y = \\sqrt{m + 3\\cos x}$ có tập xác định là $\\mathbb{R}$ là",
+          "options": [
+            "$m > 3$",
+            "$m \\ge -3$",
+            "$m \\ge 3$",
+            "$m \\le 3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Hàm số có tập xác định $\\mathbb{R}$ khi $m + 3\\cos x \\ge 0$ với mọi $x$. Vì giá trị nhỏ nhất của $m + 3\\cos x$ là $m - 3$ nên điều kiện là $m - 3 \\ge 0$, tức là $m \\ge 3$. Phương án A bỏ sót trường hợp $m = 3$, khi đó biểu thức dưới căn vẫn không âm. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về hàm số lượng giác",
+          "kien_thuc": "Vận dụng hàm số lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một con lắc lò xo dao động điều hoà theo phương trình $x(t) = -6\\cos 3\\pi t$ (cm), trong đó $t$ tính bằng giây. Trong $4$ giây, con lắc thực hiện được bao nhiêu dao động toàn phần?",
+          "options": [
+            "$12$",
+            "$6$",
+            "$3$",
+            "$8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "4/(2/3)",
+          "explanation": "Thời gian thực hiện một dao động toàn phần là chu kì $T = \\dfrac{2\\pi}{3\\pi} = \\dfrac{2}{3}$ (giây). Trong $4$ giây có $4 : \\dfrac{2}{3} = 6$ dao động toàn phần. Phương án A lấy $3 \\cdot 4$, coi chu kì là $\\dfrac{1}{3}$ giây. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đọc đồ thị của hàm số lượng giác",
+          "kien_thuc": "Đồ thị của các hàm số lượng giác",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = a + b\\sin x$ có đồ thị trên đoạn $[-\\pi; 2\\pi]$ như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-03/kha-cau-09.svg",
+          "options": [
+            "$a = 1$.",
+            "$b = -2$.",
+            "Hàm số đồng biến trên khoảng $\\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$.",
+            "Trên đoạn $[0; 2\\pi]$, đường thẳng $y = 2$ cắt đồ thị tại ba điểm."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return (f=>[f(0)===1,ok(f(Math.PI/2)-1,-2),[-1.5,-0.5,0.5,1.5].every((x,i,a)=>!i||f(x)>f(a[i-1])),zs(x=>f(x)-2,0,2*Math.PI).length===3])(x=>1+2*Math.sin(x))})()",
+          "explanation": "a) Đúng. Đồ thị đi qua điểm $(0; 1)$ nên $a + b\\sin 0 = 1$, suy ra $a = 1$.\nb) Sai. Đồ thị đi qua điểm $\\left(\\dfrac{\\pi}{2}; 3\\right)$ nên $a + b = 3$, suy ra $b = 2$.\nc) Đúng. Trên khoảng này đồ thị đi lên từ trái sang phải.\nd) Sai. Trên đoạn $[0; 2\\pi]$, đường thẳng $y = 2$ chỉ cắt phần đồ thị nằm giữa $x = 0$ và $x = \\pi$ tại hai điểm (ứng với $\\sin x = \\dfrac{1}{2}$)."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về hàm số lượng giác",
+          "kien_thuc": "Vận dụng hàm số lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Độ sâu của mực nước trong một con kênh tại thời điểm $t$ (giờ, $0 \\le t \\le 24$, tính từ nửa đêm) được cho bởi công thức $h(t) = 5 + 2\\sin \\dfrac{\\pi t}{6}$ (m). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Cứ sau $12$ giờ, độ sâu của mực nước lại lặp lại như cũ.",
+            "Độ sâu lớn nhất của mực nước là $7$ m.",
+            "Trong ngày, mực nước sâu nhất vào lúc $3$ giờ và $15$ giờ.",
+            "Vào lúc nửa đêm $(t = 0)$, mực nước thấp nhất."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (h=>[ok(2*6,12)&&[0,1.3,5].every(t=>ok(h(t),h(t+12))),ok(h(3),7),[...Array(241)].map((_,i)=>i/10).filter(t=>h(t)>7-1e-9).join()==='3,15',[...Array(241)].every((_,i)=>h(i/10)>=h(0)-1e-9)])(t=>5+2*Math.sin(Math.PI*t/6))})()",
+          "explanation": "a) Đúng. Hàm số $h(t)$ có chu kì $2\\pi : \\dfrac{\\pi}{6} = 12$ (giờ).\nb) Đúng. Vì $\\sin \\dfrac{\\pi t}{6} \\le 1$ nên $h(t) \\le 7$, dấu bằng xảy ra chẳng hạn khi $t = 3$.\nc) Đúng. Trong một chu kì $0 \\le t < 12$, $\\sin \\dfrac{\\pi t}{6} = 1$ chỉ khi $\\dfrac{\\pi t}{6} = \\dfrac{\\pi}{2}$, tức là $t = 3$. Cộng thêm một chu kì ta được $t = 15$.\nd) Sai. $h(0) = 5$ m, trong khi độ sâu nhỏ nhất là $5 - 2 = 3$ (m), đạt được chẳng hạn khi $t = 9$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tập giá trị, giá trị lớn nhất, giá trị nhỏ nhất",
+          "kien_thuc": "Tập giá trị của hàm số lượng giác",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \\cos^2 x + 4\\sin x + 1$. Tính $2M + m$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (a=>rd(2*Math.max(...a)+Math.min(...a),6))([...Array(361)].map((_,i)=>Math.cos(i*Math.PI/180)**2+4*Math.sin(i*Math.PI/180)+1))})()",
+          "explanation": "Đặt $t = \\sin x$, $-1 \\le t \\le 1$. Khi đó $y = 1 - t^2 + 4t + 1 = -t^2 + 4t + 2 = 6 - (t - 2)^2$. Hàm số bậc hai này đồng biến trên khoảng $(-\\infty; 2)$ nên trên đoạn $[-1; 1]$ giá trị lớn nhất đạt tại $t = 1$: $M = 5$, giá trị nhỏ nhất đạt tại $t = -1$: $m = -3$. Vậy $2M + m = 10 - 3 = 7$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đọc đồ thị của hàm số lượng giác",
+          "kien_thuc": "Đồ thị của các hàm số lượng giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "hình vẽ sẽ làm lộ đáp số",
+          "prompt": "Đồ thị hàm số $y = \\cos x$ và đường thẳng $y = 1$ có bao nhiêu điểm chung có hoành độ thuộc đoạn $[-2\\pi; 6\\pi]$?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(k=>2*k>=-2&&2*k<=6)})()",
+          "explanation": "Từ đồ thị hàm số $y = \\cos x$, $\\cos x = 1$ khi $x = k2\\pi$ $(k \\in \\mathbb{Z})$. Trên đoạn $[-2\\pi; 6\\pi]$ có các giá trị $-2\\pi$, $0$, $2\\pi$, $4\\pi$, $6\\pi$. Vậy có $5$ điểm chung."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xét tính chẵn, lẻ, tính tuần hoàn và chu kì",
+          "kien_thuc": "Hàm số chẵn, hàm số lẻ, hàm số tuần hoàn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu giá trị thực của tham số $m$ để hàm số $f(x) = 2\\sin x + \\left(m^2 - 9\\right)\\cos x$ là hàm số lẻ?",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>[0.5,1.2].every(x=>ok(2*Math.sin(-x)+(m*m-9)*Math.cos(x),-(2*Math.sin(x)+(m*m-9)*Math.cos(x)))))})()",
+          "explanation": "Hàm số có tập xác định $\\mathbb{R}$. Nếu $f$ là hàm số lẻ thì $f(-0) = -f(0)$ nên $f(0) = 0$, tức là $m^2 - 9 = 0$, $m = \\pm 3$. Ngược lại, với $m = \\pm 3$ thì $f(x) = 2\\sin x$ là hàm số lẻ. Vậy có $2$ giá trị của $m$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về hàm số lượng giác",
+          "kien_thuc": "Vận dụng hàm số lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khi đu quay hoạt động, độ cao của một cabin so với mặt đất sau $t$ phút được cho bởi công thức $h(t) = 30 - 28\\cos \\dfrac{\\pi t}{12}$ (m). Trong vòng quay đầu tiên $(0 \\le t \\le 24)$, cabin ở độ cao từ $44$ m trở lên trong bao nhiêu phút?",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return (f=>f[1]-f[0])(zs(t=>30-28*Math.cos(Math.PI*t/12)-44,0,24).map(x=>rd(x,6)))})()",
+          "explanation": "Điều kiện $h(t) \\ge 44$ tương đương $-28\\cos \\dfrac{\\pi t}{12} \\ge 14$, hay $\\cos \\dfrac{\\pi t}{12} \\le -\\dfrac{1}{2}$. Khi $0 \\le t \\le 24$ thì $0 \\le \\dfrac{\\pi t}{12} \\le 2\\pi$. Dựa vào đồ thị hàm số $y = \\cos x$ trên đoạn $[0; 2\\pi]$, điều kiện này xảy ra khi $\\dfrac{2\\pi}{3} \\le \\dfrac{\\pi t}{12} \\le \\dfrac{4\\pi}{3}$, tức là $8 \\le t \\le 16$. Vậy cabin ở độ cao từ $44$ m trở lên trong $16 - 8 = 8$ (phút)."
+        }
+      ]
+    }
+  ]
+}

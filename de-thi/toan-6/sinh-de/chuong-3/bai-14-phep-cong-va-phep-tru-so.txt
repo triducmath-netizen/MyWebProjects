@@ -1,0 +1,318 @@
+@chapter Chương III. Số nguyên
+@topic Bài 14. Phép cộng và phép trừ số nguyên
+@file bai-14-phep-cong-va-phep-tru-so
+@slug bai14-phep-cong-va-phep-tru-so-nguyen
+@hinh bai-14
+@t1 Cộng hai số nguyên | Quy tắc cộng hai số nguyên cùng dấu, khác dấu
+@t2 Số đối, trừ hai số nguyên | Số đối và quy tắc trừ hai số nguyên
+@t3 Tính hợp lí | Tính chất giao hoán, kết hợp của phép cộng
+@t4 Tìm số chưa biết, tính giá trị biểu thức | Quan hệ giữa phép cộng và phép trừ
+@t5 Suy luận về tổng, hiệu số nguyên | Phép cộng trên trục số, dấu của tổng và hiệu
+@t6 Bài toán thực tế về cộng, trừ số nguyên | Vận dụng cộng, trừ số nguyên vào thực tế
+
+## tb DACBADCB nhận biết quy tắc cộng, trừ hai số nguyên, số đối, tính chất phép cộng và bài toán nhiệt độ, độ cao đơn giản.
+#NB t2 TD
+Q Số đối của $-9$ là
+* $9$
+- $-9$
+- $0$
+- $-(-(-9))$
+V [9,-9,0,-9].map(x=>x-9===0)
+E Hai số đối nhau có tổng bằng $0$: $(-9) + 9 = 0$ nên số đối của $-9$ là $9$. Phương án @4 bằng $-9$.
+#NB t1 TD bm
+Q Kết quả của phép tính $(-12) + (-8)$ là
+* $-20$
+- $20$
+- $-4$
+- $4$
+V -12-8
+E Cộng phần số tự nhiên rồi đặt dấu "$-$" trước kết quả: $(-12) + (-8) = -(12 + 8) = -20$.
+#NB t2 TD
+Q Với hai số nguyên $a$, $b$, hiệu $a - b$ bằng
+* $a + (-b)$
+- $-a + b$
+- $b - a$
+- $a + b$
+V [[3,5],[-2,7],[4,-9]].reduce((r,[a,b])=>r.map((v,i)=>v&&[a+(-b),-a+b,b-a,a+b][i]===a-b),[true,true,true,true])
+E Muốn trừ số nguyên $a$ cho số nguyên $b$, ta cộng $a$ với số đối của $b$: $a - b = a + (-b)$.
+#NB t1 TD
+Q Tổng của hai số nguyên nào sau đây bằng $0$?
+* $15$ và $-15$
+- $15$ và $15$
+- $-15$ và $-15$
+- $-15$ và $5$
+V [0,30,-30,-10].map(x=>x===0)
+E Hai số đối nhau thì có tổng bằng $0$; $15$ và $-15$ là hai số đối nhau.
+#TH t5 TD,GT
+Q Hình vẽ bên minh hoạ phép tính nào?
+F {nl:{a:-8,b:4,n:12,lab:[-6,0,1],mv:[[0,-6],[-6,-2]]}}
+* $(-6) + 4$
+- $(-6) + (-4)$
+- $6 + (-4)$
+- $(-6) + (-2)$
+V [[-6,4],[-6,-4],[6,-4],[-6,-2]].map(([a,b])=>a===D[0][1]&&b===D[1][1]-D[1][0])
+E Từ gốc $0$ đi sang trái $6$ đơn vị đến điểm $-6$, sau đó đi sang phải $4$ đơn vị đến điểm $-2$. Đó là phép tính $(-6) + 4 = -2$. Phương án @4 nhầm điểm đến $-2$ là số hạng thứ hai.
+#TH t2 TD
+Q Phép trừ $(-7) - (-10)$ được chuyển thành phép cộng nào sau đây?
+* $(-7) + 10$
+- $(-7) + (-10)$
+- $7 + 10$
+- $7 + (-10)$
+V [3,-17,17,-3].map(x=>x===-7+10)
+E Số đối của $-10$ là $10$ nên $(-7) - (-10) = (-7) + 10 = 3$.
+#TH t3 TD
+Q Để tính hợp lí tổng $(-37) + 145 + (-63)$, ta nên nhóm
+* $[(-37) + (-63)] + 145$
+- $[(-37) + 145] + (-63)$
+- $(-37) + [145 + (-63)]$
+- $(37 + 63) + 145$
+E $(-37) + (-63) = -100$ là số tròn trăm nên tính nhanh được: $-100 + 145 = 45$. Phương án @2, @3 cho kết quả đúng nhưng không thuận lợi; phương án @4 sai dấu.
+#TH t6 MH tt
+Q Buổi trưa nhiệt độ ở đỉnh núi là $2°"C"$. Đến đêm nhiệt độ giảm $7°"C"$. Nhiệt độ ban đêm ở đó là
+* $-5°"C"$
+- $5°"C"$
+- $-9°"C"$
+- $9°"C"$
+V 2-7
+E Nhiệt độ ban đêm là $2 - 7 = 2 + (-7) = -5$ (độ C).
+#TH t1 TD
+Q Xét tính đúng sai của các khẳng định sau:
++ $(-25) + 13 = -12$. || Hai số khác dấu, $25 > 13$ nên $(-25) + 13 = -(25 - 13) = -12$.
+- $30 + (-18) = -12$. || $30 > 18$ nên $30 + (-18) = 30 - 18 = 12$.
+- Tổng của hai số nguyên âm là một số nguyên dương. || Tổng của hai số nguyên âm là một số nguyên âm, ví dụ $(-2) + (-3) = -5$.
++ $(-14) - 6 = -20$. || $(-14) - 6 = (-14) + (-6) = -20$.
+V [-25+13===-12,30-18===-12,false,-14-6===-20]
+#TH t6 MH,GT tt
+Q Bảng bên ghi số tiền lãi hoặc lỗ của một cửa hàng trong bốn tuần (đơn vị: triệu đồng, số âm là lỗ). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tuần','1','2','3','4'],['Tiền lãi','8','-3','-6','9']]}
++ Có hai tuần cửa hàng bị lỗ. || Tuần 2 và tuần 3 có số tiền lãi là số âm.
+- Sau hai tuần đầu, cửa hàng lãi $11$ triệu đồng. || $8 + (-3) = 5$ (triệu đồng).
++ Trong hai tuần 2 và 3, cửa hàng lỗ tất cả $9$ triệu đồng. || $(-3) + (-6) = -9$ nên lỗ $9$ triệu đồng.
++ Sau bốn tuần, cửa hàng lãi $8$ triệu đồng. || $8 + (-3) + (-6) + 9 = 8$ (triệu đồng).
+V (t=>[t.filter(x=>x<0).length===2,t[0]+t[1]===11,t[1]+t[2]===-9,sum(t)===8])(D[1])
+#TH t4 TD
+Q Tìm số nguyên $x$, biết $x + 15 = 6$.
+A -9
+V 6-15
+E $x = 6 - 15 = 6 + (-15) = -9$.
+#TH t1 TD
+Q Tính giá trị của biểu thức $a + b$ khi $a = -46$ và $b = 80$.
+A 34
+V -46+80
+E $a + b = (-46) + 80 = 80 - 46 = 34$.
+#VD t3 TD,GQ
+Q Tính một cách hợp lí: $(-2) + 5 + (-6) + 9 + (-10) + 13$.
+A 9
+V -2+5-6+9-10+13
+E Nhóm từng cặp: $[(-2) + 5] + [(-6) + 9] + [(-10) + 13] = 3 + 3 + 3 = 9$.
+#VD t6 MH,GQ tt
+Q Một tàu ngầm đang ở độ cao $-120$ m so với mực nước biển. Tàu nổi lên $45$ m rồi lại lặn xuống $30$ m. Khi đó tàu ở độ cao bao nhiêu mét?
+A -105
+V -120+45-30
+E Sau khi nổi lên, tàu ở độ cao $(-120) + 45 = -75$ (m). Sau khi lặn xuống, tàu ở độ cao $(-75) - 30 = -105$ (m).
+
+## kha ACDBCBAD cộng, trừ số nguyên trên trục số, tính hợp lí, tìm số chưa biết, dấu của tổng và bài toán thực tế.
+#TH t5 TD,GT
+Q Hình vẽ bên minh hoạ phép tính nào?
+F {nl:{a:-6,b:6,n:12,lab:[0,1,4],mv:[[0,4],[4,-5]]}}
+* $4 - 9$
+- $4 - 5$
+- $4 + 9$
+- $-5 + 4$
+V [4-9,4-5,4+9,-5+4].map((x,i)=>i===0&&x===D[1][1])
+E Từ gốc $0$ đi sang phải $4$ đơn vị đến điểm $4$, rồi đi sang trái $9$ đơn vị đến điểm $-5$. Đó là phép tính $4 + (-9) = 4 - 9 = -5$. Phương án @2 lấy điểm đến là số trừ.
+#TH t4 TD
+Q Giá trị của biểu thức $(-156) - x$ khi $x = -26$ là
+* $-130$
+- $-182$
+- $130$
+- $182$
+V -156+26
+E $(-156) - (-26) = (-156) + 26 = -(156 - 26) = -130$. Phương án @2 quên đổi dấu của $-26$.
+#VD t4 TD,GQ
+Q Số nguyên $x$ thoả mãn $12 - x = -20$ là
+* $32$
+- $-32$
+- $-8$
+- $8$
+V 12+20
+M Phải đổi vai trò số trừ rồi trừ số nguyên âm
+E $x = 12 - (-20) = 12 + 20 = 32$. Phương án @3 lấy $-20 + 12$.
+#VD t5 TD,GQ
+Q Cho $a$ là số nguyên dương, $b$ là số nguyên âm. Khẳng định nào sau đây luôn đúng?
+* $a - b$ là số nguyên dương
+- $a + b$ là số nguyên dương
+- $b - a$ là số nguyên dương
+- $a + b$ là số nguyên âm
+V (P=>[P.every(([a,b])=>a-b>0),P.every(([a,b])=>a+b>0),P.every(([a,b])=>b-a>0),P.every(([a,b])=>a+b<0)])([[3,-5],[7,-2],[4,-4]])
+E $a - b = a + (-b)$ là tổng của hai số nguyên dương nên luôn dương. Dấu của $a + b$ phụ thuộc vào phần số tự nhiên lớn hơn; $b - a = b + (-a)$ là tổng của hai số âm nên âm.
+#TH t3 TD
+Q Tổng của tất cả các số nguyên $x$ thoả mãn $-5 ≤ x ≤ 5$ bằng
+* $0$
+- $5$
+- $-5$
+- $30$
+V sum(rg(-5,5))
+E Các số đó gồm từng cặp số đối nhau ($-5$ và $5$; $-4$ và $4$; …) và số $0$ nên tổng bằng $0$.
+#VD t3 TD,GQ
+Q Giá trị của biểu thức $152 + (-73) - (-48) - 127$ là
+* $0$
+- $-96$
+- $146$
+- $254$
+V 152-73+48-127
+M Yêu cầu nhóm hợp lí, các nhiễu là lỗi sai dấu
+E $152 + (-73) + 48 + (-127) = (152 + 48) + [(-73) + (-127)] = 200 + (-200) = 0$. Phương án @2 do lấy $-(-48)$ thành $-48$.
+#VD t6 MH,GQ tt
+Q Nhiệt độ bên ngoài máy bay ở độ cao $10 000$ m là $-48°"C"$. Khi hạ cánh, nhiệt độ ở sân bay là $27°"C"$. Hai nhiệt độ này chênh lệch
+* $75°"C"$
+- $21°"C"$
+- $-21°"C"$
+- $-75°"C"$
+V 27+48
+E $27 - (-48) = 27 + 48 = 75$ (độ C). Phương án @2 lấy $48 - 27$.
+#TH t6 MH tt
+Q Bạn Bình nợ bạn An $15$ nghìn đồng (ghi là $-15$). Bình trả An $10$ nghìn đồng rồi lại vay thêm $8$ nghìn đồng. Số tiền của Bình đối với An lúc này được ghi là
+* $-13$ nghìn đồng
+- $-17$ nghìn đồng
+- $13$ nghìn đồng
+- $-33$ nghìn đồng
+V -15+10-8
+E Trả $10$ nghìn đồng: $(-15) + 10 = -5$. Vay thêm $8$ nghìn đồng: $(-5) + (-8) = -13$. Bình còn nợ $13$ nghìn đồng.
+#VD t5 TD,GQ
+Q Cho $a = -18$, $b = 25$ và $c = -7$. Xét tính đúng sai của các khẳng định sau:
++ $a + b + c = 0$. || $(-18) + (-7) + 25 = (-25) + 25 = 0$.
++ $a - c = -11$. || $(-18) - (-7) = (-18) + 7 = -11$.
+- $b - a = 7$. || $25 - (-18) = 25 + 18 = 43$.
++ $a - b < c$. || $a - b = -18 - 25 = -43$ và $-43 < -7$.
+V ((a,b,c)=>[a+b+c===0,a-c===-11,b-a===7,a-b<c])(-18,25,-7)
+#VD t6 MH,GQ,GT tt
+Q Hai ca nô cùng xuất phát từ $C$, chạy trên đường thẳng $AB$ (hình vẽ bên). Quy ước chiều từ $C$ đến $B$ là chiều dương nên vận tốc của ca nô chạy về phía $A$ được ghi bằng số âm. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'n'],C:[3,0,'n'],B:[7,0,'n'],X:[-0.6,0],Y:[7.6,0]},sg:['X Y']}
+- Ca nô có vận tốc $-9$ km/h chạy về phía $B$. || Vận tốc âm nghĩa là chạy theo chiều âm, từ $C$ về phía $A$.
++ Nếu vận tốc lần lượt là $15$ km/h và $9$ km/h thì sau $1$ giờ hai ca nô cách nhau $6$ km. || Hai ca nô chạy cùng chiều: $15 - 9 = 6$ (km).
+- Nếu vận tốc lần lượt là $15$ km/h và $-9$ km/h thì sau $1$ giờ hai ca nô cách nhau $6$ km. || Hai ca nô chạy ngược chiều: $15 - (-9) = 24$ (km).
+- Nếu vận tốc lần lượt là $-15$ km/h và $-9$ km/h thì sau $1$ giờ hai ca nô ở hai phía của điểm $C$. || Cả hai cùng chạy về phía $A$ nên ở cùng một phía của $C$.
+V [-9>0,15-9===6,15+9===6,(-15>0)!==(-9>0)]
+#TH t2 TD
+Q Tính hiệu của số đối của $-34$ và số $50$.
+A -16
+V 34-50
+E Số đối của $-34$ là $34$. Hiệu cần tính là $34 - 50 = 34 + (-50) = -16$.
+#TH t1 TD
+Q Tính tổng của số nguyên âm lớn nhất có hai chữ số và số nguyên dương lớn nhất có một chữ số.
+A -1
+V -10+9
+E Số nguyên âm lớn nhất có hai chữ số là $-10$, số nguyên dương lớn nhất có một chữ số là $9$. Tổng là $(-10) + 9 = -1$.
+#VD t4 TD,GQ
+Q Tìm chữ số $a$, biết $\left(-\overline{6a}\right) + (-34) = -100$.
+A 6
+V rg(0,9).find(a=>-(60+a)-34===-100)
+E $-(\overline{6a} + 34) = -100$ nên $\overline{6a} + 34 = 100$, $\overline{6a} = 66$. Vậy $a = 6$.
+#VD t6 MH,GQ tt
+Q Tài khoản của chú Tư có $500$ nghìn đồng. Trong ngày có ba giao dịch: $+160$; $-420$; $-90$ (đơn vị: nghìn đồng). Cuối ngày tài khoản còn bao nhiêu nghìn đồng?
+A 150
+V 500+160-420-90
+E $500 + 160 + (-420) + (-90) = 660 + (-510) = 150$ (nghìn đồng).
+
+## gioi BDCADACB tính nhanh tổng nhiều số nguyên, suy luận về dấu, tìm số nguyên theo điều kiện và bài toán thực tế nhiều bước.
+#VD t3 TD,GQ
+Q Giá trị của biểu thức $S = 1 + (-2) + 3 + (-4) + \ldots + 49 + (-50)$ là
+* $-25$
+- $25$
+- $-50$
+- $0$
+V sum(rg(1,50).map(k=>k%2?k:-k))
+E Nhóm từng cặp: $[1 + (-2)] + [3 + (-4)] + \ldots + [49 + (-50)]$ có $25$ cặp, mỗi cặp bằng $-1$. Vậy $S = -25$.
+#VD t4 TD,GQ
+Q Tổng của tất cả các số nguyên $x$ thoả mãn $-13 < x ≤ 10$ bằng
+* $-23$
+- $-36$
+- $-12$
+- $23$
+V sum(rg(-12,10))
+E Các số từ $-10$ đến $10$ có tổng bằng $0$. Còn lại $-12$ và $-11$: tổng là $(-12) + (-11) = -23$. Phương án @2 tính cả $-13$.
+#VD t5 TD,GQ
+Q Cho hai số nguyên $a$, $b$ thoả mãn hiệu $a - b$ lớn hơn cả $a$ và $b$. Cặp số nào sau đây thoả mãn?
+* $a = 3$ và $b = -2$
+- $a = 3$ và $b = 2$
+- $a = -5$ và $b = -2$
+- $a = -3$ và $b = 2$
+V [[3,-2],[3,2],[-5,-2],[-3,2]].map(([a,b])=>a-b>a&&a-b>b)
+E Với $a = 3$, $b = -2$: $a - b = 3 + 2 = 5$, lớn hơn cả $3$ và $-2$. Các cặp còn lại có $a - b$ lần lượt là $1$; $-3$; $-5$, đều không lớn hơn cả hai số. Chẳng hạn ở phương án @3, $-3 > -5$ nhưng $-3 < -2$.
+#VD t4 TD,GQ
+Q Cho $x$, $y$ là hai số nguyên thoả mãn $x + y = -4$ và $x - y = 10$. Giá trị của $x$ là
+* $3$
+- $-7$
+- $7$
+- $-3$
+V rg(-50,50).find(x=>x-(-4-x)===10)
+E $x$ lớn hơn $y$ là $10$ đơn vị, tức là $x = y + 10$. Thay vào: $y + 10 + y = -4$ nên $y + y = -14$, $y = -7$ và $x = -7 + 10 = 3$. Phương án @2 là giá trị của $y$.
+#TH t2 TD
+Q Với $a$ là số nguyên bất kì, số đối của $a - 5$ là
+* $5 - a$
+- $a + 5$
+- $-a - 5$
+- $-5 - a$
+V [-9,0,4,12].reduce((r,a)=>r.map((v,i)=>v&&(a-5)+[5-a,a+5,-a-5,-5-a][i]===0),[true,true,true,true])
+E Thử với $a = 7$: $a - 5 = 2$, số đối là $-2 = 5 - 7$. Tổng quát, $(a - 5) + (5 - a) = a + (-5) + 5 + (-a) = 0$ nên số đối của $a - 5$ là $5 - a$.
+#VD t5 TD,GQ
+Q Dãy số $-20; -17; -14; -11; \ldots$ có quy luật mỗi số bằng số đứng liền trước cộng với $3$. Số thứ $12$ của dãy là
+* $13$
+- $16$
+- $10$
+- $-53$
+V -20+11*3
+E Từ số thứ nhất đến số thứ $12$ phải cộng thêm $11$ lần số $3$: $-20 + 3 \cdot 11 = -20 + 33 = 13$. Phương án @2 cộng $12$ lần.
+#VD t6 MH,GQ tt
+Q Một thành phố ở múi giờ chậm hơn Hà Nội $12$ giờ, một thành phố khác nhanh hơn Hà Nội $2$ giờ. Khi ở thành phố thứ hai là $7$ giờ sáng ngày 10 thì ở thành phố thứ nhất là
+* $17$ giờ ngày 9
+- $21$ giờ ngày 9
+- $19$ giờ ngày 9
+- $5$ giờ ngày 10
+V 7-2-12+24
+E Ở Hà Nội là $7 - 2 = 5$ (giờ) ngày 10. Ở thành phố thứ nhất là $5 - 12 = -7$, tức là $7$ giờ trước lúc $0$ giờ ngày 10: $24 - 7 = 17$ (giờ) ngày 9.
+#TH t6 MH tt
+Q Trong một trò chơi, sau ba lượt bạn Hà có tổng $-5$ điểm. Lượt một được $20$ điểm, lượt hai bị trừ $32$ điểm. Lượt ba bạn Hà
+* được $7$ điểm
+- bị trừ $7$ điểm
+- được $17$ điểm
+- bị trừ $17$ điểm
+V (k=>[k===7,k===-7,k===17,k===-17])(-5-20+32)
+E Sau hai lượt: $20 + (-32) = -12$ (điểm). Lượt ba: $-5 - (-12) = -5 + 12 = 7$ nên Hà được $7$ điểm.
+#VD t5 TD,GQ
+Q Cho tập hợp $A = \{-9; -4; 3; 7\}$. Lấy hai số khác nhau của $A$ rồi tính tổng và hiệu. Xét tính đúng sai của các khẳng định sau:
+- Tổng nhỏ nhất là $-5$. || Tổng nhỏ nhất là $(-9) + (-4) = -13$.
++ Hiệu lớn nhất là $16$. || Lấy số lớn nhất trừ số nhỏ nhất: $7 - (-9) = 16$.
++ Có đúng $2$ tổng là số nguyên dương. || Các tổng là $-13; -6; -2; -1; 3; 10$, có $2$ tổng dương là $(-4) + 7 = 3$ và $3 + 7 = 10$.
+- Có một tổng bằng $0$. || Trong $A$ không có hai số đối nhau.
+V (A=>(T=>[Math.min(...T)===-5,Math.max(...A)-Math.min(...A)===16,T.filter(x=>x>0).length===2,T.includes(0)])(A.flatMap((a,i)=>A.slice(i+1).map(b=>a+b))))([-9,-4,3,7])
+#VD t6 MH,GQ,GT tt
+Q Bảng bên ghi sự thay đổi mực nước hồ so với ngày hôm trước (đơn vị: cm). Cuối Chủ nhật, mực nước ở vạch $0$. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Ngày','Hai','Ba','Tư','Năm','Sáu'],['Thay đổi','-8','5','-6','-4','15']]}
++ Cuối ngày thứ Ba, mực nước thấp hơn vạch $0$ là $3$ cm. || $(-8) + 5 = -3$ (cm).
+- Mực nước xuống thấp nhất vào cuối ngày thứ Tư. || Mực nước cuối các ngày lần lượt là $-8; -3; -9; -13; 2$; thấp nhất là $-13$ cm vào cuối thứ Năm.
++ Cuối ngày thứ Sáu, mực nước cao hơn vạch $0$. || $(-13) + 15 = 2$ (cm).
++ Mực nước cao nhất và thấp nhất ở cuối các ngày trong bảng chênh lệch $15$ cm. || $2 - (-13) = 15$ (cm).
+V (L=>[L[1]===-3,Math.min(...L)===L[2],L[4]>0,Math.max(...L)-Math.min(...L)===15])(D[1].reduce((a,x)=>[...a,(a.length?a[a.length-1]:0)+x],[]))
+#TH t4 TD
+Q Tìm số nguyên $x$, biết $(-28) + x = (-15) - (-9)$.
+A 22
+V -15+9+28
+E $(-15) - (-9) = -15 + 9 = -6$. Vậy $x = -6 - (-28) = -6 + 28 = 22$.
+#VDC t5 TD,GQ
+Q Thay mỗi chữ cái bởi một số nguyên sao cho tổng ba số liền nhau bất kì trong dãy ô ở hình vẽ bên đều bằng $-6$. Tìm số ở ô ghi $x$.
+F {bd:[['-9','a','b','c','d','5','e','x']]}
+A -2
+V (()=>{let r=[];for(let a=-60;a<=60;a++){const L=[-9,a];for(let i=2;i<8;i++)L.push(-6-L[i-1]-L[i-2]);if(L[5]===5)r.push(L[7])}return r.length===1?r[0]:NaN})()
+E Vì $(-9) + a + b = a + b + c$ nên $c = -9$; tương tự $e = c = -9$. Ba ô cuối có tổng $5 + (-9) + x = -6$ nên $(-4) + x = -6$, suy ra $x = -6 + 4 = -2$.
+#VD t2 TD,GQ
+Q Hai số nguyên có tổng bằng $-30$, số thứ nhất là số đối của $48$. Tính hiệu của số thứ hai và số thứ nhất.
+A 66
+V (-30+48)+48
+E Số thứ nhất là $-48$. Số thứ hai là $-30 - (-48) = -30 + 48 = 18$. Hiệu cần tính là $18 - (-48) = 18 + 48 = 66$.
+#VDC t6 MH,GQ tt
+Q Tàu lặn thứ nhất đang ở độ cao $-10$ m, mỗi phút lặn xuống thêm $25$ m. Cùng lúc đó, tàu lặn thứ hai đang ở độ cao $-145$ m, mỗi phút nổi lên $2$ m. Sau bao nhiêu phút thì hai tàu ở cùng một độ cao?
+A 5
+V rg(0,99).find(t=>-10-25*t===-145+2*t)
+E Lúc đầu hai tàu ở hai độ cao chênh lệch $(-10) - (-145) = -10 + 145 = 135$ (m). Mỗi phút khoảng chênh lệch giảm $25 + 2 = 27$ (m). Thời gian cần tìm là $135 : 27 = 5$ (phút). Khi đó cả hai tàu ở độ cao $-135$ m.

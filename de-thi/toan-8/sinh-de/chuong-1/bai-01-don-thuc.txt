@@ -1,0 +1,310 @@
+@chapter Chương I. Đa thức
+@topic Bài 1. Đơn thức
+@file bai-01-don-thuc
+@slug bai01-don-thuc
+@hinh bai-01
+@t1 Nhận biết đơn thức | Khái niệm đơn thức
+@t2 Thu gọn đơn thức | Đơn thức thu gọn
+@t3 Tìm hệ số, phần biến, bậc của đơn thức | Hệ số, phần biến và bậc của đơn thức
+@t4 Nhận biết và tạo đơn thức đồng dạng | Đơn thức đồng dạng
+@t5 Cộng, trừ đơn thức đồng dạng và tính giá trị | Cộng, trừ đơn thức đồng dạng
+@t6 Bài toán thực tế | Lập đơn thức biểu thị đại lượng trong thực tế
+
+## tb CADBBDAC nhận biết đơn thức, thu gọn đơn thức, hệ số, phần biến, bậc, đơn thức đồng dạng, cộng và trừ đơn thức đồng dạng.
+#NB t1 TD
+Q Trong các biểu thức sau, biểu thức nào là đơn thức?
+* $-7x^2y$
+- $x^2 - 7y$
+- $[7|x] + y$
+- $2 + xy$
+E Đơn thức chỉ gồm một số, một biến hoặc tích của những số và biến. Biểu thức $-7x^2y$ là tích của số $-7$ với các biến. Ba biểu thức còn lại đều chứa phép cộng hoặc phép trừ.
+#NB t3 TD
+Q Hệ số của đơn thức $-x^3y^2$ là
+* $-1$
+- $1$
+- $3$
+- $5$
+V coef('-x^3y^2','x^3y^2')
+E Ta có $-x^3y^2 = (-1)x^3y^2$ nên hệ số là $-1$. Phương án @4 là bậc của đơn thức.
+#NB t3 TD
+Q Bậc của đơn thức $6x^2yz^4$ là
+* $7$
+- $6$
+- $4$
+- $13$
+V deg('6x^2yz^4')
+E Bậc của đơn thức là tổng số mũ của các biến: $2 + 1 + 4 = 7$. Phương án @2 quên số mũ $1$ của biến $y$; phương án @4 cộng cả hệ số.
+#NB t4 TD
+Q Đơn thức nào sau đây đồng dạng với đơn thức $3xy^2$?
+* $-[1|2]xy^2$
+- $3x^2y$
+- $3xy$
+- $3x^2y^2$
+E Hai đơn thức đồng dạng có hệ số khác $0$ và có phần biến giống nhau. Phần biến của $3xy^2$ là $xy^2$, trùng với phần biến của $-[1|2]xy^2$. Phương án @2 có cùng bậc nhưng khác phần biến.
+#TH t2 TD
+Q Thu gọn đơn thức $5x \cdot (-2) \cdot x^2y$ ta được
+* $-10x^3y$
+- $-10x^2y$
+- $10x^3y$
+- $3x^3y$
+V ~ 5x*(-2)*x^2y
+E $5x \cdot (-2) \cdot x^2y = [5 \cdot (-2)] \cdot (x \cdot x^2) \cdot y = -10x^3y$. Phương án @4 cộng $5$ với $-2$ thay vì nhân.
+#TH t5 TD
+Q Tổng của hai đơn thức $4x^2y$ và $-9x^2y$ là
+* $-5x^2y$
+- $5x^2y$
+- $-5x^4y^2$
+- $13x^2y$
+V ~ 4x^2y+(-9)x^2y
+E Cộng các hệ số và giữ nguyên phần biến: $[4 + (-9)]x^2y = -5x^2y$. Phương án @3 cộng cả số mũ của các biến.
+#TH t6 MH tt
+Q Một cửa hàng bán gạo với giá $18$ nghìn đồng mỗi kilôgam. Một bếp ăn mua $y$ bao gạo, mỗi bao nặng $x$ kg. Đơn thức biểu thị số tiền phải trả (nghìn đồng) là
+* $18xy$
+- $18x + y$
+- $18(x + y)$
+- $18x^2y$
+V ~ 18*x*y
+E Khối lượng gạo là $xy$ (kg) nên số tiền phải trả là $18 \cdot xy = 18xy$ (nghìn đồng).
+#TH t1 TD
+Q Trong các biểu thức $-4$; $[x^2y|3]$; $(1 + \sqrt{2})xy$; $x + 5$; $[2|x]$ có bao nhiêu đơn thức?
+* $3$
+- $2$
+- $4$
+- $5$
+V [1,1,1,0,0].reduce((a,b)=>a+b)
+E Các đơn thức là $-4$ (một số), $[x^2y|3] = [1|3]x^2y$ và $(1 + \sqrt{2})xy$ (vì $1 + \sqrt{2}$ là một số). Biểu thức $x + 5$ chứa phép cộng, biểu thức $[2|x]$ có biến ở mẫu nên không là đơn thức.
+#TH t2 TD
+Q Cho đơn thức $A = 0,5x^2y \cdot 6xy^3$. Xét tính đúng sai của các khẳng định sau:
++ Dạng thu gọn của $A$ là $3x^3y^4$. || $A = (0{,}5 \cdot 6)(x^2 \cdot x)(y \cdot y^3) = 3x^3y^4$.
+- Hệ số của $A$ là $6,5$. || Hệ số của $A$ là $0,5 \cdot 6 = 3$; số $6,5$ là do cộng nhầm hai số.
++ $A$ có bậc là $7$. || Tổng số mũ của các biến trong dạng thu gọn là $3 + 4 = 7$.
+- Giá trị của $A$ tại $x = -1$; $y = 1$ là $3$. || Tại $x = -1$; $y = 1$ ta có $A = 3 \cdot (-1)^3 \cdot 1^4 = -3$.
+V [eq('0,5x^2y*6xy^3','3x^3y^4'),coef('0,5x^2y*6xy^3','x^3y^4')===6.5,deg('0,5x^2y*6xy^3')===7,at('0,5x^2y*6xy^3',{x:-1,y:1})===3]
+#TH t6 MH,GQ tt
+Q Để tặng quà cho học sinh vùng cao, một nhóm thiện nguyện chuẩn bị $y$ phần quà giống nhau. Mỗi phần quà gồm $x$ quyển vở giá $8$ nghìn đồng một quyển và $x$ chiếc bút giá $5$ nghìn đồng một chiếc. Xét tính đúng sai của các khẳng định sau:
++ Số tiền mua vở là $8xy$ (nghìn đồng). || Có $y$ phần quà, mỗi phần $x$ quyển vở nên có $xy$ quyển, giá $8xy$ nghìn đồng.
++ Số tiền mua vở và số tiền mua bút được biểu thị bởi hai đơn thức đồng dạng. || Hai đơn thức $8xy$ và $5xy$ có cùng phần biến $xy$.
+- Tổng số tiền mua quà là $13x^2y^2$ (nghìn đồng). || Tổng số tiền là $8xy + 5xy = 13xy$ (nghìn đồng); khi cộng phải giữ nguyên phần biến.
++ Nếu $x = 4$ và $y = 50$ thì tổng số tiền mua quà là $2600$ nghìn đồng. || $13xy = 13 \cdot 4 \cdot 50 = 2600$ (nghìn đồng).
+V [eq('8xy','8*x*y'),true,eq('8xy+5xy','13x^2y^2'),at('8xy+5xy',{x:4,y:50})===2600]
+#TH t3 TD
+Q Tìm bậc của đơn thức $2x^3y \cdot (-5)xy^2z$.
+A 8
+V deg('2x^3y*(-5)xy^2z')
+E Thu gọn: $2x^3y \cdot (-5)xy^2z = -10x^4y^3z$. Bậc của đơn thức là $4 + 3 + 1 = 8$.
+#TH t5 TD
+Q Biết $7x^3y - 2x^3y + x^3y = kx^3y$ với $k$ là một số. Tìm $k$.
+A 6
+V coef('7x^3y-2x^3y+x^3y','x^3y')
+E $7x^3y - 2x^3y + x^3y = (7 - 2 + 1)x^3y = 6x^3y$. Vậy $k = 6$. Chú ý hệ số của $x^3y$ là $1$.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $n$ để hai đơn thức $5x^ny^3$ và $-2x^4y^3$ đồng dạng.
+A 4
+V [0,1,2,3,4,5,6,7].find(n=>n===4&&deg('2x^4y^3')===n+3)
+E Hai đơn thức đồng dạng khi phần biến giống nhau: $x^ny^3$ trùng với $x^4y^3$. Do đó $n = 4$.
+#VD t6 MH,GT tt
+Q Một mảnh vườn gồm hai hình chữ nhật ghép lại với các kích thước (tính bằng mét) như hình vẽ. Diện tích mảnh vườn được biểu thị bởi đơn thức $kxy$. Tìm số $k$.
+F {p:{A:[0,0],B:[3,0],C:[3,1.6],D:[0,1.6],E:[4.8,0],G:[4.8,3.2],H:[3,3.2]},fl:[['A B C D','#dff0d8'],['B E G H','#cfe3ff']],sg:['A B','B E','E G','G H','H B','C D','D A'],dm:['A B 5x -0.45','B E 3x -0.45','E G 4y -0.45','A D 2y 0.45']}
+A 22
+V coef('5x*2y+3x*4y','xy')
+E Diện tích hai hình chữ nhật là $5x \cdot 2y = 10xy$ và $3x \cdot 4y = 12xy$. Diện tích mảnh vườn là $10xy + 12xy = 22xy$ (m$^2$). Vậy $k = 22$.
+
+## kha BDCACDBA thu gọn đơn thức, tìm bậc, đơn thức đồng dạng có số mũ chưa biết, cộng trừ đơn thức đồng dạng và lập đơn thức từ hình vẽ, tình huống thực tế.
+#TH t1 TD
+Q Biểu thức nào sau đây không phải là đơn thức?
+* $[5x|y]$
+- $[x^2y|7]$
+- $(2 - \sqrt{3})x^2$
+- $-2024$
+E Biểu thức $[5x|y]$ có biến ở mẫu nên không phải là đơn thức. Ba biểu thức còn lại là đơn thức vì $[x^2y|7] = [1|7]x^2y$, $2 - \sqrt{3}$ là một số và $-2024$ là một số.
+#TH t2 TD
+Q Thu gọn đơn thức $(-2x^2y)^2 \cdot 3xy$ ta được
+* $12x^5y^3$
+- $-12x^5y^3$
+- $12x^4y^3$
+- $-6x^5y^3$
+V ~ (-2x^2y)^2*3xy
+E $(-2x^2y)^2 = 4x^4y^2$ nên $(-2x^2y)^2 \cdot 3xy = 12x^5y^3$. Phương án @2 quên rằng bình phương của số âm là số dương.
+#TH t3 TD
+Q Đơn thức nào sau đây có hệ số bằng $-4$ và có bậc bằng $6$?
+* $-4x^3y^2z$
+- $-4x^6y$
+- $4x^3y^3$
+- $-4xy^2z^2$
+V ['-4x^3y^2z','-4x^6y','4x^3y^3','-4xy^2z^2'].map((s,i)=>[[-4,6],[-4,7],[4,6],[-4,5]][i]).map(([c,d])=>c===-4&&d===6)
+E Đơn thức $-4x^3y^2z$ có hệ số $-4$, bậc $3 + 2 + 1 = 6$. Phương án @2 có bậc $7$, phương án @3 có hệ số $4$, phương án @4 có bậc $5$.
+#VD t5 TD,GQ
+Q Đơn thức $M$ thoả mãn $M - 3x^2y^3 = -8x^2y^3$ là
+* $-5x^2y^3$
+- $-11x^2y^3$
+- $5x^2y^3$
+- $11x^2y^3$
+V ~ -8x^2y^3+3x^2y^3
+E $M = -8x^2y^3 + 3x^2y^3 = -5x^2y^3$. Phương án @2 không đổi dấu khi chuyển $-3x^2y^3$ sang vế kia.
+#TH t4 TD
+Q Khẳng định nào sau đây đúng?
+* Hai đơn thức đồng dạng thì có cùng bậc.
+- Hai đơn thức cùng bậc thì đồng dạng.
+- Hai đơn thức có cùng hệ số thì đồng dạng.
+- Tổng của hai đơn thức cùng bậc luôn là một đơn thức.
+E Hai đơn thức đồng dạng có phần biến giống nhau nên cùng bậc. Các khẳng định còn lại sai, chẳng hạn $x^2y$ và $xy^2$ có cùng bậc $3$, cùng hệ số $1$ nhưng không đồng dạng và tổng của chúng không là đơn thức.
+#VD t6 MH,GT tt
+Q Một sân chơi hình chữ nhật có các kích thước $6x$ mét và $4y$ mét. Người ta làm một bồn hoa hình chữ nhật ở góc sân như hình vẽ. Diện tích phần sân còn lại (m$^2$) là
+F {p:{A:[0,0],B:[6,0],C:[6,3.2],D:[0,3.2],E:[4,3.2],F:[4,2],G:[6,2]},fl:[['A B C D','#f4ecd8'],['E F G C','#c8e6c9']],sg:['A B','B C','C D','D A','E F','F G'],dm:['A B 6x -0.45','A D 4y 0.45','E C 2x 0.4','G C 1,5y -0.5'],tx:[[5,2.6,'bồn hoa']]}
+* $21xy$
+- $27xy$
+- $24xy$
+- $22,5xy$
+V ~ 6x*4y-2x*1,5y
+E Diện tích cả sân là $6x \cdot 4y = 24xy$ (m$^2$), diện tích bồn hoa là $2x \cdot 1{,}5y = 3xy$ (m$^2$). Phần còn lại là $24xy - 3xy = 21xy$ (m$^2$). Phương án @2 cộng hai diện tích.
+#VD t4 TD,GQ
+Q Cho hai đơn thức $2x^{m+1}y^4$ và $-7x^5y^{n}$ đồng dạng với nhau ($m$, $n$ là các số tự nhiên). Giá trị của $m + n$ là
+* $8$
+- $9$
+- $7$
+- $10$
+V (5-1)+4
+E Hai đơn thức đồng dạng nên $m + 1 = 5$ và $n = 4$, suy ra $m = 4$, $n = 4$ và $m + n = 8$. Phương án @2 lấy $m = 5$.
+#VD t5 TD
+Q Biết tại $x = a$; $y = b$ đơn thức $3x^2y$ có giá trị bằng $12$. Tại $x = a$; $y = b$ biểu thức $5x^2y - 9x^2y$ có giá trị là
+* $-16$
+- $16$
+- $-48$
+- $-4$
+V (5-9)*(12/3)
+E Từ $3a^2b = 12$ suy ra $a^2b = 4$. Ta có $5x^2y - 9x^2y = -4x^2y$ nên giá trị cần tìm là $-4 \cdot 4 = -16$. Phương án @3 lấy $-4 \cdot 12$.
+#VD t5 TD,GQ
+Q Cho ba đơn thức $A = 2x^3y^2$, $B = -5x^3y^2$, $C = [1|2]x \cdot 4x^2y^2$. Xét tính đúng sai của các khẳng định sau:
++ Ba đơn thức $A$, $B$, $C$ đôi một đồng dạng. || $C = 2x^3y^2$ nên cả ba đơn thức có cùng phần biến $x^3y^2$.
++ $A + B + C = -x^3y^2$. || $A + B + C = (2 - 5 + 2)x^3y^2 = -x^3y^2$.
+- $A - B - C = -5x^3y^2$. || $A - B - C = (2 + 5 - 2)x^3y^2 = 5x^3y^2$.
+- Tại $x = -1$ và $y = 2$ thì $A + B + C$ có giá trị là $-4$. || $A + B + C = -(-1)^3 \cdot 2^2 = 4$.
+V [eq('[1|2]x*4x^2y^2','2x^3y^2'),eq('2x^3y^2-5x^3y^2+[1|2]x*4x^2y^2','-x^3y^2'),eq('2x^3y^2+5x^3y^2-[1|2]x*4x^2y^2','-5x^3y^2'),at('-x^3y^2',{x:-1,y:2})===-4]
+#VD t6 MH,GQ tt
+Q Một khách sạn có hai bể bơi dạng hình hộp chữ nhật. Bể thứ nhất sâu $1,2$ m, đáy là hình chữ nhật có chiều dài $x$ mét, chiều rộng $y$ mét. Bể thứ hai sâu $1,5$ m, hai kích thước của đáy đều gấp $2$ lần hai kích thước của đáy bể thứ nhất (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F JN(H3(0,0,2,0.72,0.7,0.6,'x','1,2 m','y'),H3(5,0,4,0.9,1.4,1.2,'2x','1,5 m','2y'))
++ Thể tích nước để đầy bể thứ nhất là $1,2xy$ (m$^3$). || Thể tích hình hộp chữ nhật là $x \cdot y \cdot 1{,}2 = 1{,}2xy$ (m$^3$).
+- Thể tích nước để đầy bể thứ hai là $3xy$ (m$^3$). || Đáy bể thứ hai có diện tích $2x \cdot 2y = 4xy$ (m$^2$) nên thể tích là $4xy \cdot 1{,}5 = 6xy$ (m$^3$).
++ Tổng thể tích nước để đầy cả hai bể là $7,2xy$ (m$^3$). || $1{,}2xy + 6xy = 7{,}2xy$ (m$^3$).
++ Nếu $x = 10$ và $y = 5$ thì cần $360$ m$^3$ nước để đầy cả hai bể. || $7{,}2 \cdot 10 \cdot 5 = 360$ (m$^3$).
+V [eq('x*y*1,2','1,2xy'),eq('2x*2y*1,5','3xy'),eq('1,2xy+2x*2y*1,5','7,2xy'),at('1,2xy+2x*2y*1,5',{x:10,y:5})===360]
+#TH t3 TD
+Q Cho đơn thức $P = [2|3]x^2y \cdot (-6)xy^3 \cdot [1|4]y$. Tổng của hệ số và bậc của $P$ bằng bao nhiêu?
+A 7
+V coef('[2|3]x^2y*(-6)xy^3*[1|4]y','x^3y^5')+deg('[2|3]x^2y*(-6)xy^3*[1|4]y')
+E $P = [2|3] \cdot (-6) \cdot [1|4] \cdot (x^2 \cdot x)(y \cdot y^3 \cdot y) = -x^3y^5$. Hệ số là $-1$, bậc là $3 + 5 = 8$. Tổng bằng $-1 + 8 = 7$.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $n$ để đơn thức $-3x^{n}y^{2}z$ có bậc bằng bậc của đơn thức $x^2y \cdot 5xy^4$.
+A 5
+V deg('x^2y*5xy^4')-3
+E $x^2y \cdot 5xy^4 = 5x^3y^5$ có bậc $8$. Đơn thức $-3x^ny^2z$ có bậc $n + 2 + 1 = n + 3$. Từ $n + 3 = 8$ suy ra $n = 5$.
+#VD t5 TD,GQ
+Q Tìm số $a$ để tổng của ba đơn thức $ax^2y$; $-3x^2y$ và $7,5x^2y$ bằng $2x^2y$.
+A -2,5
+V 2+3-7.5
+E Tổng của ba đơn thức là $(a - 3 + 7{,}5)x^2y = (a + 4{,}5)x^2y$. Từ $a + 4{,}5 = 2$ suy ra $a = -2{,}5$.
+#VD t6 MH,GQ tt
+Q Một xe tải chở $x$ thùng nước mỗi chuyến, mỗi thùng có $24$ chai và mỗi chai chứa $y$ lít nước. Buổi sáng xe chở $3$ chuyến, buổi chiều xe chở $2$ chuyến. Số lít nước xe chở cả ngày được biểu thị bởi đơn thức $kxy$. Tìm $k$.
+A 120
+V coef('3*24xy+2*24xy','xy')
+E Mỗi chuyến xe chở $24xy$ (lít). Cả ngày xe chở $3 \cdot 24xy + 2 \cdot 24xy = 5 \cdot 24xy = 120xy$ (lít). Vậy $k = 120$.
+
+## gioi DBACABDC lập đơn thức có điều kiện, đếm đơn thức, đơn thức đồng dạng có tham số, suy luận về dấu và giá trị của đơn thức, bài toán thực tế.
+#TH t3 TD
+Q Cho $a$ là một số khác $0$ và đơn thức $M = -2ax^2y \cdot 3a^2xy^3$ với các biến $x$, $y$. Hệ số và bậc của $M$ lần lượt là
+* $-6a^3$ và $7$
+- $-6$ và $10$
+- $-6a^3$ và $10$
+- $-6$ và $7$
+E Vì $a$ là số nên $M = (-2a \cdot 3a^2)(x^2 \cdot x)(y \cdot y^3) = -6a^3x^3y^4$. Hệ số là $-6a^3$, bậc là $3 + 4 = 7$. Phương án @3 tính cả số mũ của $a$ vào bậc.
+#VD t4 TD,GQ
+Q Có bao nhiêu phần biến khác nhau của các đơn thức thu gọn bậc $4$ chứa đúng hai biến $x$ và $y$ (mỗi biến đều có mặt)?
+* $3$
+- $4$
+- $5$
+- $2$
+V [1,2,3,4].filter(i=>4-i>=1).length
+E Phần biến có dạng $x^my^n$ với $m \ge 1$, $n \ge 1$ và $m + n = 4$. Có ba khả năng: $xy^3$, $x^2y^2$, $x^3y$. Phương án @3 tính cả $x^4$ và $y^4$, là những phần biến chỉ có một biến.
+#VD t5 TD,GQ
+Q Cho $S = x^2y + 2x^2y + 3x^2y + \ldots + 20x^2y$. Dạng thu gọn của $S$ là
+* $210x^2y$
+- $200x^2y$
+- $20x^2y$
+- $420x^2y$
+V ~ (20*21:2)*x^2y
+E Cộng các hệ số: $1 + 2 + 3 + \ldots + 20 = [20 \cdot 21|2] = 210$. Vậy $S = 210x^2y$. Phương án @4 quên chia cho $2$.
+#VD t4 TD,GQ
+Q Biết tổng $ax^3y^n + 5x^{m}y^2$ là đơn thức $-x^3y^2$ ($m$, $n$ là các số tự nhiên). Giá trị của $a + m + n$ là
+* $-1$
+- $11$
+- $1$
+- $9$
+V (-1-5)+3+2
+E Tổng bằng đơn thức $-x^3y^2$ nên hai đơn thức đồng dạng với $x^3y^2$, tức là $m = 3$, $n = 2$. Khi đó $a + 5 = -1$ nên $a = -6$. Vậy $a + m + n = -6 + 3 + 2 = -1$.
+#VD t3 TD
+Q Cho đơn thức $A = -[1|2]x^2y^5$. Khẳng định nào sau đây đúng với mọi $x \ne 0$, $y \ne 0$?
+* $A$ và $y$ luôn trái dấu.
+- $A$ luôn âm.
+- $A$ và $x$ luôn trái dấu.
+- $A$ và $y$ luôn cùng dấu.
+E Với $x \ne 0$ thì $x^2 > 0$. Lũy thừa $y^5$ có số mũ lẻ nên cùng dấu với $y$. Hệ số $-[1|2] < 0$ nên $A$ trái dấu với $y$. Phương án @2 sai, chẳng hạn khi $x = 1$, $y = -1$ thì $A = [1|2] > 0$.
+#VD t6 MH,GQ tt
+Q Rùa chạy với vận tốc $v$ (m/phút), Thỏ chạy nhanh gấp $50$ lần Rùa. Thỏ chạy $t$ phút rồi dừng lại ngủ quên, còn Rùa chạy liên tục trong $80t$ phút thì đến đích. Quãng đường Rùa đã chạy dài hơn quãng đường Thỏ đã chạy là
+* $30vt$ (mét)
+- $130vt$ (mét)
+- $1,6vt$ (mét)
+- $30v$ (mét)
+V [true,false,false,false]
+E Quãng đường Thỏ chạy là $50v \cdot t = 50vt$ (mét), quãng đường Rùa chạy là $v \cdot 80t = 80vt$ (mét). Hiệu là $80vt - 50vt = 30vt$ (mét). Phương án @3 lấy tỉ số $80 : 50 = 1{,}6$.
+#VD t5 TD,GQ
+Q Cho $x$, $y$ thoả mãn $x^2y = -3$. Giá trị của biểu thức $T = 2x^4y^2 - 5x^2y$ là
+* $33$
+- $3$
+- $-33$
+- $51$
+V 2*9+15
+E Ta có $x^4y^2 = (x^2y)^2 = 9$. Do đó $T = 2 \cdot 9 - 5 \cdot (-3) = 18 + 15 = 33$. Phương án @2 lấy $18 - 15$.
+#TH t2 TD
+Q Đơn thức $B$ có hệ số $2$ thoả mãn $B^3 = 8x^6y^9$. Đơn thức $B$ là
+* $2x^2y^3$
+- $2x^3y^6$
+- $8x^2y^3$
+- $2x^3y^3$
+V ['2x^2y^3','2x^3y^6','8x^2y^3','2x^3y^3'].map((_,i)=>[eq('(2x^2y^3)^3','8x^6y^9'),eq('(2x^3y^6)^3','8x^6y^9'),eq('(8x^2y^3)^3','8x^6y^9'),eq('(2x^3y^3)^3','8x^6y^9')][i])
+E Vì $8 = 2^3$, $x^6 = (x^2)^3$ và $y^9 = (y^3)^3$ nên $8x^6y^9 = (2x^2y^3)^3$. Vậy $B = 2x^2y^3$. Phương án @2 lấy số mũ trừ đi $3$ thay vì chia cho $3$.
+#VD t5 TD,GQ
+Q Cho hai đơn thức $A = (m - 2)x^4y^3$ và $B = 3x^4y^3$ với $m$ là một số. Xét tính đúng sai của các khẳng định sau:
+- Hai đơn thức $A$ và $B$ đồng dạng với mọi giá trị của $m$. || Khi $m = 2$ thì $A = 0$ có hệ số bằng $0$ nên $A$ và $B$ không đồng dạng. Chúng đồng dạng khi $m \ne 2$.
++ $A + B = (m + 1)x^4y^3$. || $A + B = (m - 2 + 3)x^4y^3 = (m + 1)x^4y^3$.
++ Có đúng một giá trị của $m$ để $A + B = 0$ với mọi $x$, $y$. || $A + B = 0$ với mọi $x$, $y$ khi $m + 1 = 0$, tức là $m = -1$.
+- Khi $m = 7$ thì $A - B$ có giá trị dương tại $x = -1$; $y = -2$. || Khi $m = 7$: $A - B = 5x^4y^3 - 3x^4y^3 = 2x^4y^3$. Tại $x = -1$, $y = -2$ giá trị là $2 \cdot 1 \cdot (-8) = -16 < 0$.
+V [2-2!==0,eq('(m-2)x^4y^3+3x^4y^3','(m+1)x^4y^3'),-1+1===0,at('(m-2)x^4y^3-3x^4y^3',{m:7,x:-1,y:-2})>0]
+#VD t6 MH,GQ tt
+Q Một xưởng làm hộp quà dạng hình hộp chữ nhật có đáy là hình vuông cạnh $x$ (cm) và chiều cao $y$ (cm). Để làm loại hộp mới, xưởng tăng gấp đôi cạnh đáy và giảm chiều cao còn một nửa. Bốn mặt bên của hộp được dán giấy màu (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F JN(H3(0,0,1.4,2.4,0.55,0.5,'x','y','x'),H3(4,0,2.8,1.2,1.1,1,'2x','','2x'),{tx:[[0.9,-0.9,'hộp cũ'],[5.8,-0.9,'hộp mới']]})
+- Thể tích hộp mới bằng thể tích hộp cũ. || Thể tích hộp cũ là $x^2y$; thể tích hộp mới là $(2x)^2 \cdot [y|2] = 2x^2y$, gấp $2$ lần.
++ Diện tích giấy màu dán bốn mặt bên của hộp mới bằng của hộp cũ. || Hộp cũ: $4 \cdot x \cdot y = 4xy$. Hộp mới: $4 \cdot 2x \cdot [y|2] = 4xy$.
++ Thể tích của $3$ hộp mới lớn hơn thể tích của $5$ hộp cũ. || $3$ hộp mới có thể tích $6x^2y$, $5$ hộp cũ có thể tích $5x^2y$; hiệu là $x^2y > 0$.
++ Nếu $x = 10$ và $y = 12$ thì thể tích hộp mới là $2400$ cm$^3$. || $2x^2y = 2 \cdot 10^2 \cdot 12 = 2400$ (cm$^3$).
+V [eq('(2x)^2*[y|2]','x^2y'),eq('4*2x*[y|2]','4xy'),coef('3*(2x)^2*[y|2]-5x^2y','x^2y')>0,at('(2x)^2*[y|2]',{x:10,y:12})===2400]
+#VDC t4 TD,GQ
+Q Có bao nhiêu cặp số tự nhiên $(m; n)$ để đơn thức $5x^{m}y^{n}z^2$ có bậc bằng $6$ và có đủ ba biến $x$, $y$, $z$ (mỗi biến có số mũ ít nhất là $1$)?
+A 3
+V [0,1,2,3,4].filter(m=>m>=1&&4-m>=1).length
+E Bậc của đơn thức là $m + n + 2 = 6$ nên $m + n = 4$. Vì $m \ge 1$ và $n \ge 1$ nên các cặp $(m; n)$ là $(1; 3)$, $(2; 2)$, $(3; 1)$. Có $3$ cặp.
+#VD t5 TD,GQ
+Q Cho $x$, $y$ thoả mãn $xy^2 = 0,5$. Tính giá trị của biểu thức $Q = 9xy^2 - 4xy^2 + 8x^2y^4$.
+A 4,5
+V 5*0.5+8*0.25
+E $Q = 5xy^2 + 8(xy^2)^2 = 5 \cdot 0{,}5 + 8 \cdot 0{,}25 = 2{,}5 + 2 = 4{,}5$.
+#VD t2 TD,GQ
+Q Cho đơn thức $M = (-x)^2y \cdot (-2x)^3 \cdot [1|4]y^2$. Tìm tích của hệ số với bậc của $M$.
+A -16
+V coef('(-x)^2y*(-2x)^3*[1|4]y^2','x^5y^3')*deg('(-x)^2y*(-2x)^3*[1|4]y^2')
+E $M = x^2y \cdot (-8x^3) \cdot [1|4]y^2 = -2x^5y^3$. Hệ số là $-2$, bậc là $8$. Tích bằng $-2 \cdot 8 = -16$.
+#VDC t6 MH,GT,GQ tt
+Q Bác An lát sân hình chữ nhật có các kích thước $5x$ mét và $4y$ mét. Phần được tô đậm trong hình vẽ lát gạch đỏ, phần còn lại lát gạch trắng. Diện tích phần gạch trắng nhiều hơn diện tích phần gạch đỏ là $kxy$ (m$^2$). Tìm số $k$.
+F {p:{A:[0,0],B:[6,0],C:[6,3.2],D:[0,3.2],E:[1.2,0],F:[1.2,1.6],G:[4.8,1.6],H:[4.8,0]},fl:[['A B C D','#ffffff'],['E F G H','#e9a89b']],sg:['A B','B C','C D','D A','E F','F G','G H'],dm:['D C 5x 0.45','A D 4y 0.45','E H 3x -0.45','H G 2y 0.4']}
+A 8
+V coef('5x*4y-2*3x*2y','xy')
+E Diện tích cả sân là $5x \cdot 4y = 20xy$, phần gạch đỏ là $3x \cdot 2y = 6xy$ nên phần gạch trắng là $20xy - 6xy = 14xy$ (m$^2$). Phần gạch trắng nhiều hơn phần gạch đỏ $14xy - 6xy = 8xy$. Vậy $k = 8$.

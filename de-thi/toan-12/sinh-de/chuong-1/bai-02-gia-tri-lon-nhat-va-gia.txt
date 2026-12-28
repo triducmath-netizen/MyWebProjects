@@ -1,0 +1,335 @@
+@chapter Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@topic Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+@file bai-02-gia-tri-lon-nhat-va-gia
+@slug bai2-gia-tri-lon-nhat-nho-nhat
+@hinh bai-02
+@t1 Nhận biết giá trị lớn nhất, nhỏ nhất qua định nghĩa, đồ thị, bảng biến thiên | Định nghĩa giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp
+@t2 Tìm giá trị lớn nhất, nhỏ nhất trên một đoạn | Các bước tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một đoạn
+@t3 Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định | Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất
+@t4 Giá trị lớn nhất, nhỏ nhất của hàm số mũ, lôgarit, lượng giác | Đạo hàm của hàm số mũ, lôgarit, lượng giác và giá trị lớn nhất, nhỏ nhất
+@t5 Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất | Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất
+@t6 Bài toán thực tế về giá trị lớn nhất, nhỏ nhất | Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất
+
+## tb CADBBDCA định nghĩa giá trị lớn nhất – nhỏ nhất, đọc đồ thị và bảng biến thiên, tìm giá trị lớn nhất – nhỏ nhất trên đoạn, trên khoảng, bài toán thực tế.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ được gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$ nếu
+* $f(x) ≤ M$ với mọi $x ∈ D$ và tồn tại $x_0 ∈ D$ sao cho $f(x_0) = M$
+- $f(x) ≤ M$ với mọi $x ∈ D$
+- $f(x) < M$ với mọi $x ∈ D$
+- $f(x) ≥ M$ với mọi $x ∈ D$ và tồn tại $x_0 ∈ D$ sao cho $f(x_0) = M$
+E Theo định nghĩa, $M$ là giá trị lớn nhất của hàm số trên $D$ nếu đồng thời: $f(x) ≤ M$ với mọi $x ∈ D$ và có $x_0 ∈ D$ để $f(x_0) = M$. Phương án @2 thiếu điều kiện đạt được giá trị $M$; phương án @4 là định nghĩa giá trị nhỏ nhất.
+#NB t1 GT
+Q Hàm số $y = f(x)$ liên tục trên đoạn $[-1; 2]$ và có đồ thị như hình bên. Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 2]$ là
+F {ax:[-2.2,3.2,-1.9,3.9],u:46,xt:[1,2],yt:[-1,2,3],tx:[[-1,0.38,'−1',{size:16}]],fn:[{f:'-x*x+2*x+2',a:-1,b:2}],p:{A:[-1,-1],A1:[-1,0],A2:[0,-1],B:[1,3],B1:[1,0],B2:[0,3],C:[2,2],C1:[2,0],C2:[0,2]},ds:['A A1','A A2','B B1','B B2','C C1','C C2']}
+* $-1$
+- $3$
+- $2$
+- $1$
+V mn(x=>-(x*x)+2*x+2,-1,2)
+E Điểm thấp nhất của đồ thị trên đoạn $[-1; 2]$ có toạ độ $(-1; -1)$ nên giá trị nhỏ nhất của hàm số là $-1$, đạt được tại $x = -1$. Phương án @2 là giá trị lớn nhất; phương án @3 là giá trị tại đầu mút $x = 2$.
+#NB t1 GT
+Q Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Khẳng định nào sau đây đúng?
+F {bbt:{x:['−∞','−1','0','1','+∞'],d:['+','0','−','0','+','0','−'],y:[['−∞','l'],['4','h'],['1','m'],['4','h'],['−∞','l']],cw:105}}
+* Hàm số có giá trị lớn nhất bằng $4$ và không có giá trị nhỏ nhất
+- Hàm số có giá trị lớn nhất bằng $4$ và giá trị nhỏ nhất bằng $1$
+- Hàm số có giá trị nhỏ nhất bằng $1$ và không có giá trị lớn nhất
+- Hàm số không có giá trị lớn nhất và không có giá trị nhỏ nhất
+E Từ bảng biến thiên, $f(x) ≤ 4$ với mọi $x$ và dấu bằng xảy ra tại $x = \pm 1$ nên giá trị lớn nhất là $4$. Khi $x → \pm ∞$ thì $f(x) → -∞$ nên hàm số không có giá trị nhỏ nhất. Phương án @2 nhầm giá trị cực tiểu $1$ với giá trị nhỏ nhất.
+#TH t2 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x + 2)^2$ với mọi $x ∈ ℝ$. Giá trị nhỏ nhất của hàm số trên đoạn $[-3; 3]$ bằng
+* $f(1)$
+- $f(-2)$
+- $f(-3)$
+- $f(3)$
+V (f=>[1,-2,-3,3].map(a=>nr(f(a),mn(f,-3,3))))(x=>x**4/4+x**3-4*x)
+E $f'(x) = 0 \Leftrightarrow x = 1$ hoặc $x = -2$. Vì $(x + 2)^2 ≥ 0$ nên trên $[-3; 1]$ ta có $f'(x) ≤ 0$, hàm số nghịch biến; trên $[1; 3]$ ta có $f'(x) ≥ 0$, hàm số đồng biến. Vậy giá trị nhỏ nhất là $f(1)$. Tại $x = -2$ đạo hàm không đổi dấu nên phương án @2 sai.
+#TH t2 TD
+Q Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^3 - 3x^2 + a$ ($a$ là hằng số) trên đoạn $[-1; 1]$. Giá trị của $M - m$ bằng
+* $4$
+- $2$
+- $6$
+- $0$
+V (f=>mx(f,-1,1)-mn(f,-1,1))(x=>x**3-3*x*x+7)
+E $y' = 3x^2 - 6x$; trên $(-1; 1)$, $y' = 0 \Leftrightarrow x = 0$. Ta có $y(-1) = a - 4$, $y(0) = a$, $y(1) = a - 2$. Vậy $M = a$, $m = a - 4$ và $M - m = 4$. Phương án @2 chỉ so sánh $y(0)$ với $y(1)$ mà quên đầu mút $x = -1$.
+#TH t3 TD
+Q Hàm số $y = \sqrt{8 - 2x - x^2}$ đạt giá trị lớn nhất tại
+* $x = -1$
+- $x = 1$
+- $x = 2$
+- $x = -4$
+V (f=>[-1,1,2,-4].map(a=>nr(f(a),mx(f,-4,2))))(x=>Math.sqrt(Math.max(0,8-2*x-x*x)))
+E Tập xác định: $[-4; 2]$. Với $x ∈ (-4; 2)$: $y' = \dfrac{-1 - x}{\sqrt{8 - 2x - x^2}}$; $y' = 0 \Leftrightarrow x = -1$. $y'$ đổi dấu từ dương sang âm khi qua $x = -1$ nên hàm số đạt giá trị lớn nhất tại $x = -1$ (giá trị lớn nhất là $3$). Tại $x = -4$ và $x = 2$ hàm số bằng $0$, là giá trị nhỏ nhất.
+#TH t3 TD
+Q Khẳng định nào sau đây đúng về hàm số $y = x + \dfrac{9}{x}$ trên khoảng $(0; +∞)$?
+* Hàm số có giá trị nhỏ nhất bằng $6$ và không có giá trị lớn nhất
+- Hàm số có giá trị lớn nhất bằng $6$ và không có giá trị nhỏ nhất
+- Hàm số có giá trị nhỏ nhất bằng $3$ và không có giá trị lớn nhất
+- Hàm số có giá trị nhỏ nhất bằng $-6$ và giá trị lớn nhất bằng $6$
+V (f=>(m=>[m===6,mx(f,.01,99)===6,m===3,m===-6])(mn(f,.01,12.01)))(x=>x+9/x)
+E $y' = 1 - \dfrac{9}{x^2}$; với $x > 0$, $y' = 0 \Leftrightarrow x = 3$. Hàm số nghịch biến trên $(0; 3)$, đồng biến trên $(3; +∞)$ nên giá trị nhỏ nhất là $y(3) = 6$. Vì $\lim\limits_{x → +∞} y = +∞$ nên hàm số không có giá trị lớn nhất. Phương án @3 nhầm $x = 3$ với giá trị của hàm số.
+#TH t6 MH tt
+Q Một quầy hàng ước tính: nếu mỗi ngày bán $x$ chiếc bánh ($0 ≤ x ≤ 50$) thì lợi nhuận là $P(x) = -x^2 + 60x - 500$ (nghìn đồng). Lợi nhuận lớn nhất mà quầy hàng có thể đạt được trong một ngày là
+* $400$ nghìn đồng
+- $30$ nghìn đồng
+- $500$ nghìn đồng
+- $900$ nghìn đồng
+V mx(x=>-(x*x)+60*x-500,0,50)
+E $P'(x) = -2x + 60$; $P'(x) = 0 \Leftrightarrow x = 30$. Ta có $P(0) = -500$, $P(30) = -900 + 1800 - 500 = 400$, $P(50) = 0$. Vậy lợi nhuận lớn nhất là $400$ nghìn đồng, khi bán $30$ chiếc bánh. Phương án @2 nhầm số bánh với lợi nhuận; phương án @4 quên trừ $500$.
+#TH t2 TD,GQ
+Q Cho hàm số $f(x) = x^4 - 8x^2 + 3$ xét trên đoạn $[-1; 3]$. Xét tính đúng sai của các khẳng định sau:
++ $f'(x) = 4x^3 - 16x$. || $f'(x) = \left(x^4 - 8x^2 + 3\right)' = 4x^3 - 16x$.
+- Trên khoảng $(-1; 3)$, phương trình $f'(x) = 0$ có ba nghiệm. || $f'(x) = 4x(x^2 - 4) = 0 \Leftrightarrow x = 0$ hoặc $x = \pm 2$. Trên khoảng $(-1; 3)$ chỉ có hai nghiệm $x = 0$ và $x = 2$.
++ Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-13$. || $f(-1) = -4$, $f(0) = 3$, $f(2) = 16 - 32 + 3 = -13$, $f(3) = 81 - 72 + 3 = 12$. Số nhỏ nhất là $-13$.
+- Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $3$. || Số lớn nhất trong các giá trị trên là $f(3) = 12$; số $3$ chỉ là giá trị cực đại $f(0)$.
+V (f=>[[-2.5,.5,1.5].every(x=>nr(df(f,x),4*x**3-16*x)),[-2,0,2].filter(x=>x>-1&&x<3).length===3,mn(f,-1,3)===-13,mx(f,-1,3)===3])(x=>x**4-8*x*x+3)
+#TH t6 MH,GQ tt
+Q Từ một tấm bìa hình vuông cạnh $30$ cm, bạn An cắt bỏ bốn hình vuông bằng nhau có cạnh $x$ (cm) ở bốn góc rồi gập lại thành một chiếc hộp có dạng hình hộp chữ nhật không có nắp (hình bên), $0 < x < 15$. Xét tính đúng sai của các khẳng định sau:
+F {u:40,fill:[[[0,0],[1.4,0],[1.4,1.4],[0,1.4]],[[4.6,0],[6,0],[6,1.4],[4.6,1.4]],[[0,4.6],[1.4,4.6],[1.4,6],[0,6]],[[4.6,4.6],[6,4.6],[6,6],[4.6,6]]],p:{A:[0,0],B:[6,0],C:[6,6],D:[0,6],a:[1.4,0],b:[4.6,0],c:[1.4,6],d:[4.6,6],e:[0,1.4],f:[0,4.6],g:[6,1.4],h:[6,4.6]},sg:['A B','B C','C D','D A'],ds:['a c','b d','e g','f h'],dm:['A B 30_cm -0.5','B g x -0.5']}
++ Đáy của chiếc hộp là hình vuông có cạnh $30 - 2x$ (cm). || Mỗi cạnh của tấm bìa bị cắt đi hai đoạn dài $x$ (cm) nên cạnh đáy của hộp là $30 - 2x$ (cm).
+- Thể tích của chiếc hộp là $V(x) = x(30 - x)^2$ (cm$^3$). || Hộp có đáy là hình vuông cạnh $30 - 2x$ và chiều cao $x$ nên $V(x) = x(30 - 2x)^2$.
++ $V'(x) = 12(x - 5)(x - 15)$. || $V(x) = 4x^3 - 120x^2 + 900x$ nên $V'(x) = 12x^2 - 240x + 900 = 12(x - 5)(x - 15)$.
++ Thể tích lớn nhất của chiếc hộp là $2000$ cm$^3$. || Trên $(0; 15)$, $V'(x)$ đổi dấu từ dương sang âm khi qua $x = 5$ nên $V(x)$ lớn nhất tại $x = 5$: $V(5) = 5 · 20^2 = 2000$ (cm$^3$).
+V (V=>[30-2*4===22,V(4)===4*26**2,[2,7,11].every(x=>nr(df(V,x),12*(x-5)*(x-15),1e-2)),mx(V,0,15)===2000])(x=>x*(30-2*x)**2)
+#TH t4 TD
+Q Giá trị lớn nhất của hàm số $y = 6xe^{-2x}$ trên $ℝ$ bằng $\dfrac{a}{e}$ với $a$ là số nguyên. Tìm $a$.
+A 3
+V rd(mx(x=>6*x*Math.exp(-2*x),-1,2)*Math.E,3)
+E $y' = 6e^{-2x} - 12xe^{-2x} = 6e^{-2x}(1 - 2x)$; $y' = 0 \Leftrightarrow x = \dfrac{1}{2}$. $y'$ đổi dấu từ dương sang âm khi qua $x = \dfrac{1}{2}$ nên giá trị lớn nhất của hàm số là $y\left(\dfrac{1}{2}\right) = 3e^{-1} = \dfrac{3}{e}$. Vậy $a = 3$.
+#TH t1 GT
+Q Hàm số $y = f(x)$ liên tục trên đoạn $[-3; 4]$ và có bảng biến thiên như hình bên. Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-3; 4]$. Tính $M + 2m$.
+F {bbt:{x:['−3','−1','2','4'],d:['+','0','−','0','+'],y:[['1','m'],['5','h'],['−2','l'],['3','m']]}}
+A 1
+V (y=>Math.max(...y)+2*Math.min(...y))([1,5,-2,3])
+E Từ bảng biến thiên: $M = f(-1) = 5$ và $m = f(2) = -2$. Vậy $M + 2m = 5 + 2 · (-2) = 1$.
+#VD t6 MH,GQ tt
+Q Bác Bình có $40$ m lưới để rào một mảnh vườn hình chữ nhật nằm sát bờ sông; phía bờ sông không phải rào (hình bên). Diện tích lớn nhất của mảnh vườn mà bác Bình có thể rào được là bao nhiêu mét vuông?
+F {u:40,fill:[[[-1.3,2.1],[7.3,2.1],[7.3,2.8],[-1.3,2.8]]],p:{A:[0,0],B:[6,0],C:[6,2.1],D:[0,2.1],s:[-1.3,2.1],t:[7.3,2.1]},sg:['A B','B C','D A','s t'],tx:[[3,2.46,'bờ sông'],[3,1.05,'mảnh vườn'],[-0.65,1.05,'x (m)',{it:true}],[6.65,1.05,'x (m)',{it:true}]]}
+A 200
+V mx(x=>x*(40-2*x),0,20)
+E Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với bờ sông, $0 < x < 20$. Cạnh còn lại phải rào dài $40 - 2x$ (m). Diện tích mảnh vườn: $S(x) = x(40 - 2x) = 40x - 2x^2$ (m$^2$).
+E $S'(x) = 40 - 4x = 0 \Leftrightarrow x = 10$; $S'(x)$ đổi dấu từ dương sang âm khi qua $x = 10$ nên diện tích lớn nhất là $S(10) = 10 · 20 = 200$ (m$^2$).
+#VD t5 GQ
+Q Tìm giá trị của tham số $m$ để giá trị nhỏ nhất của hàm số $y = x^2 - 4x + m$ trên đoạn $[0; 3]$ bằng $5$.
+A 9
+V ints(m=>mn(x=>x*x-4*x+m,0,3)===5,-20,20)[0]
+E $y' = 2x - 4$; $y' = 0 \Leftrightarrow x = 2 ∈ (0; 3)$. Ta có $y(0) = m$, $y(2) = m - 4$, $y(3) = m - 3$ nên giá trị nhỏ nhất là $m - 4$. Từ $m - 4 = 5$ suy ra $m = 9$.
+
+## kha BCADDACB đọc đồ thị, hàm số hợp, hàm số chứa căn, mũ, lôgarit, lượng giác, bài toán chứa tham số, bài toán tối ưu trong thực tế.
+#TH t1 GT
+Q Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$. Giá trị của $M - m$ bằng
+F {ax:[-2.7,2.9,-2.4,4],u:44,xt:[1,[2,'']],yt:[[1,'1','r'],3,[-1,'']],tx:[[-1,0.38,'−1',{size:16}],[2.12,0.38,'2',{size:16}],[-0.35,-1.25,'−1',{size:16}]],fn:['-x*x*x+3*x+1'],p:{M:[1,3],M1:[1,0],M2:[0,3],N:[-1,-1],N1:[-1,0],Q:[2,-1],Q1:[2,0]},ds:['M M1','M M2','N N1','N Q','Q Q1']}
+* $4$
+- $2$
+- $3$
+- $1$
+V (f=>mx(f,0,2)-mn(f,0,2))(x=>-(x**3)+3*x+1)
+E Trên đoạn $[0; 2]$, đồ thị có điểm cao nhất $(1; 3)$ và điểm thấp nhất $(2; -1)$ nên $M = 3$, $m = -1$ và $M - m = 4$. Phương án @2 là $M + m$ hoặc do lấy nhầm $m = f(0) = 1$.
+#VD t5 GQ
+Q Tìm tất cả các giá trị của tham số $m$ để giá trị nhỏ nhất của hàm số $y = \dfrac{x - m^2}{x + 8}$ trên đoạn $[0; 3]$ bằng $-2$.
+* $m = 4$ hoặc $m = -4$
+- $m = 4$
+- $m = 5$ hoặc $m = -5$
+- $m = 16$
+V [[4,-4],[4],[5,-5],[16]].map(s=>eq([...s].sort((a,b)=>a-b),ints(m=>nr(mn(x=>(x-m*m)/(x+8),0,3),-2),-20,20)))
+E $y' = \dfrac{8 + m^2}{(x + 8)^2} > 0$ với mọi $x ∈ [0; 3]$ nên hàm số đồng biến trên $[0; 3]$, giá trị nhỏ nhất là $y(0) = -\dfrac{m^2}{8}$. Từ $-\dfrac{m^2}{8} = -2$ suy ra $m^2 = 16$, tức là $m = \pm 4$. Phương án @3 là đáp số khi lấy nhầm giá trị tại $x = 3$: $\dfrac{3 - m^2}{11} = -2$.
+#VD t3 TD,GQ
+Q Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \sqrt{x - 1} + \sqrt{5 - x}$. Giá trị của $M^2 + m^2$ bằng
+* $12$
+- $4$
+- $8$
+- $16$
+V (f=>rd(mx(f,1,5)**2+mn(f,1,5)**2,3))(x=>Math.sqrt(Math.max(0,x-1))+Math.sqrt(Math.max(0,5-x)))
+E Tập xác định: $[1; 5]$. Với $x ∈ (1; 5)$: $y' = \dfrac{1}{2\sqrt{x - 1}} - \dfrac{1}{2\sqrt{5 - x}}$; $y' = 0 \Leftrightarrow x - 1 = 5 - x \Leftrightarrow x = 3$. Ta có $y(1) = 2$, $y(3) = 2\sqrt{2}$, $y(5) = 2$ nên $M = 2\sqrt{2}$, $m = 2$. Vậy $M^2 + m^2 = 8 + 4 = 12$. Phương án @2 là $M^2 - m^2$; phương án @3 chỉ là $M^2$.
+#TH t4 GQ
+Q Giá trị lớn nhất của hàm số $y = x + 2\cos x$ trên đoạn $\left[0; \dfrac{\pi}{2}\right]$ được viết dưới dạng $\sqrt{a} + \dfrac{\pi}{b}$ với $a$, $b$ là các số nguyên dương. Giá trị của $a + b$ bằng
+* $9$
+- $6$
+- $7$
+- $4$
+V nr(mx(x=>x+2*Math.cos(x),0,Math.PI/2),Math.sqrt(3)+Math.PI/6)?3+6:0
+E $y' = 1 - 2\sin x$; trên $\left(0; \dfrac{\pi}{2}\right)$, $y' = 0 \Leftrightarrow \sin x = \dfrac{1}{2} \Leftrightarrow x = \dfrac{\pi}{6}$. Ta có $y(0) = 2$, $y\left(\dfrac{\pi}{6}\right) = \dfrac{\pi}{6} + \sqrt{3} \approx 2,26$, $y\left(\dfrac{\pi}{2}\right) = \dfrac{\pi}{2} \approx 1,57$. Giá trị lớn nhất là $\sqrt{3} + \dfrac{\pi}{6}$ nên $a = 3$, $b = 6$ và $a + b = 9$. Phương án @4 do lấy nhầm nghiệm $x = \dfrac{\pi}{3}$ (khi đó $y = \sqrt{1} + \dfrac{\pi}{3}$).
+#VD t1 GT,TD,GQ
+Q Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $g(x) = f(\cos x)$ trên $ℝ$. Giá trị của $M + m$ bằng
+F {ax:[-2,3.7,-3.9,2.4],u:44,xt:[1,2],yt:[[1,'1','r'],[-1,''],[-3,'']],tx:[[-1,0.38,'−1',{size:16}],[-0.35,-1.15,'−1',{size:16}],[0.4,-3.3,'−3',{size:16}]],fn:['x*x*x-3*x*x+1'],p:{A:[-1,-3],A1:[-1,0],B:[2,-3],B1:[2,0],C:[1,-1],C1:[1,0],C2:[0,-1]},ds:['A A1','A B','B B1','C C1','C C2']}
+* $-2$
+- $0$
+- $-4$
+- $-6$
+V (f=>mx(x=>f(Math.cos(x)),0,2*Math.PI)+mn(x=>f(Math.cos(x)),0,2*Math.PI))(t=>t**3-3*t*t+1)
+E Đặt $t = \cos x$ thì $t$ nhận mọi giá trị trong đoạn $[-1; 1]$. Khi đó $M$, $m$ là giá trị lớn nhất, giá trị nhỏ nhất của $f(t)$ trên $[-1; 1]$. Từ đồ thị: điểm cao nhất là $(0; 1)$, điểm thấp nhất là $(-1; -3)$ nên $M = 1$, $m = -3$ và $M + m = -2$. Phương án @2 do lấy nhầm $m = f(1) = -1$.
+#VD t6 MH,TD tt
+Q Số người bị nhiễm một loại virus ở một địa phương sau $t$ tuần được mô hình hoá bằng hàm số $N(t) = -t^3 + 18t^2$ (trăm người), $0 ≤ t ≤ 18$. Đạo hàm $N'(t)$ biểu thị tốc độ lây lan của virus. Virus lây lan nhanh nhất tại thời điểm
+* $t = 6$ (tuần)
+- $t = 12$ (tuần)
+- $t = 9$ (tuần)
+- $t = 18$ (tuần)
+V (f=>[6,12,9,18].map(a=>nr(f(a),mx(f,0,18))))(t=>-3*t*t+36*t)
+E Tốc độ lây lan là $N'(t) = -3t^2 + 36t$. Cần tìm $t$ để $N'(t)$ lớn nhất trên $[0; 18]$: $N''(t) = -6t + 36 = 0 \Leftrightarrow t = 6$; $N'(0) = 0$, $N'(6) = 108$, $N'(18) = -324$. Vậy virus lây lan nhanh nhất tại $t = 6$. Phương án @2 là thời điểm số người nhiễm $N(t)$ lớn nhất.
+#TH t3 GQ
+Q Trên khoảng $(1; +∞)$, hàm số $y = \dfrac{x^2 - 2x + 10}{x - 1}$ đạt giá trị nhỏ nhất $y_0$ tại $x = x_0$. Giá trị của $x_0 + y_0$ bằng
+* $10$
+- $9$
+- $6$
+- $4$
+V (f=>(m=>m+[...Array(2000)].map((_,i)=>1.01+i/100).find(x=>nr(f(x),m,1e-9)))(mn(f,1.01,13.01)))(x=>(x*x-2*x+10)/(x-1))
+E $y' = \dfrac{(2x - 2)(x - 1) - (x^2 - 2x + 10)}{(x - 1)^2} = \dfrac{x^2 - 2x - 8}{(x - 1)^2}$. Trên $(1; +∞)$, $y' = 0 \Leftrightarrow x = 4$; $y' < 0$ trên $(1; 4)$ và $y' > 0$ trên $(4; +∞)$. Vậy $x_0 = 4$, $y_0 = y(4) = \dfrac{18}{3} = 6$ và $x_0 + y_0 = 10$. Phương án @3 và @4 chỉ là $y_0$ hoặc $x_0$.
+#TH t2 GT,TD
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$, đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[0; 3]$ bằng
+F {ax:[-1.1,4.6,-1.7,4],u:46,xt:[],yt:[3],tx:[[0.78,-0.36,'1',{size:16}],[3.25,-0.36,'3',{size:16}],[2.9,2.6,"y = f'(x)",{c:'#1565c0'}]],fn:['(x-1)*(x-3)']}
+* $f(1)$
+- $f(0)$
+- $f(2)$
+- $f(3)$
+V (f=>[1,0,2,3].map(a=>nr(f(a),mx(f,0,3))))(x=>x**3/3-2*x*x+3*x)
+E Trên $(0; 1)$ đồ thị $f'(x)$ nằm phía trên trục hoành nên $f'(x) > 0$, $f(x)$ đồng biến; trên $(1; 3)$ đồ thị nằm phía dưới trục hoành nên $f'(x) < 0$, $f(x)$ nghịch biến. Vậy trên $[0; 3]$ hàm số $f(x)$ đạt giá trị lớn nhất tại $x = 1$, bằng $f(1)$. Phương án @2 nhầm $f'(x)$ với $f(x)$.
+#VD t3 TD,GQ
+Q Cho hàm số $f(x) = x\sqrt{4 - x^2}$. Xét tính đúng sai của các khẳng định sau:
+- Tập xác định của hàm số là $(-2; 2)$. || Điều kiện $4 - x^2 ≥ 0 \Leftrightarrow -2 ≤ x ≤ 2$ nên tập xác định là đoạn $[-2; 2]$.
+- Phương trình $f'(x) = 0$ có đúng một nghiệm. || Với $x ∈ (-2; 2)$: $f'(x) = \sqrt{4 - x^2} - \dfrac{x^2}{\sqrt{4 - x^2}} = \dfrac{4 - 2x^2}{\sqrt{4 - x^2}}$; $f'(x) = 0 \Leftrightarrow x = \pm\sqrt{2}$, có hai nghiệm.
++ Giá trị lớn nhất của hàm số bằng $2$. || $f(-2) = f(2) = 0$, $f(-\sqrt{2}) = -2$, $f(\sqrt{2}) = 2$ nên giá trị lớn nhất là $2$.
++ Bất phương trình $f(x) ≤ m$ nghiệm đúng với mọi $x ∈ [-2; 2]$ khi và chỉ khi $m ≥ 2$. || $f(x) ≤ m$ với mọi $x ∈ [-2; 2]$ khi và chỉ khi $m$ không nhỏ hơn giá trị lớn nhất của $f(x)$ trên $[-2; 2]$, tức là $m ≥ 2$.
+V (f=>[Number.isNaN(f(2)),ex(f,-2,2).length===1,nr(mx(f,-2,2),2),[1.5,1.9,2,2.5].every(m=>(mx(f,-2,2)<=m+1e-5)===(m>=2))])(x=>x*Math.sqrt(4-x*x))
+#VD t6 MH,GQ tt
+Q Người ta xây một bể chứa nước có dạng hình hộp chữ nhật không có nắp, thể tích $32$ m$^3$, đáy là hình vuông cạnh $x$ (m), chiều cao $h$ (m) như hình bên. Chi phí xây đáy và các mặt bên đều là $500$ nghìn đồng/m$^2$ (bỏ qua độ dày thành bể). Xét tính đúng sai của các khẳng định sau:
+F {u:52,p3:{A:[0,0,0],B:[3.4,0,0],C:[3.4,3.4,0],D:[0,3.4,0],E:[0,0,2.77],F:[3.4,0,2.77],G:[3.4,3.4,2.77],H:[0,3.4,2.77]},sg:['B C','C D','B F','C G','D H','F G','G H','H E','E F'],ds:['A B','A D','A E'],tx:[[0,-1.85,'x',{it:true}],[2.85,-0.95,'x',{it:true}],[3.68,1.4,'h',{it:true}]]}
++ $h = \dfrac{32}{x^2}$. || Thể tích bể là $x^2h = 32$ nên $h = \dfrac{32}{x^2}$.
++ Tổng diện tích đáy và các mặt bên của bể là $S(x) = x^2 + \dfrac{128}{x}$ (m$^2$). || Bể không có nắp nên $S = x^2 + 4xh = x^2 + 4x · \dfrac{32}{x^2} = x^2 + \dfrac{128}{x}$.
+- $S(x)$ đạt giá trị nhỏ nhất khi $x = 8$. || $S'(x) = 2x - \dfrac{128}{x^2} = 0 \Leftrightarrow x^3 = 64 \Leftrightarrow x = 4$; $S'(x)$ đổi dấu từ âm sang dương khi qua $x = 4$ nên $S(x)$ nhỏ nhất khi $x = 4$.
++ Chi phí xây bể thấp nhất là $24$ triệu đồng. || $S(4) = 16 + 32 = 48$ (m$^2$). Chi phí thấp nhất: $48 · 500 = 24\,000$ (nghìn đồng), tức là $24$ triệu đồng.
+V (S=>[4*4*(32/16)===32,S(5)===25+4*5*32/25,nr(S(8),mn(S,1,13)),mn(S,1,13)*500/1000===24])(x=>x*x+128/x)
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để bất phương trình $x^3 - 3x + m ≤ 0$ nghiệm đúng với mọi $x ∈ [0; 2]$?
+A 9
+V cnt(m=>mx(x=>x**3-3*x+m,0,2)<=0,-10,10)
+E Bất phương trình tương đương $m ≤ -x^3 + 3x$. Xét $g(x) = -x^3 + 3x$ trên $[0; 2]$: $g'(x) = -3x^2 + 3 = 0 \Leftrightarrow x = 1$ (vì $x ∈ (0; 2)$). $g(0) = 0$, $g(1) = 2$, $g(2) = -2$ nên giá trị nhỏ nhất của $g(x)$ là $-2$.
+E Bất phương trình nghiệm đúng với mọi $x ∈ [0; 2]$ khi $m ≤ -2$. Các giá trị nguyên thuộc $[-10; 10]$ là $-10$, $-9$, …, $-2$: có $9$ giá trị.
+#TH t4 GQ
+Q Giá trị nhỏ nhất của hàm số $y = x - 4\ln x$ trên khoảng $(0; +∞)$ được viết dưới dạng $a + b\ln 2$ với $a$, $b$ là các số nguyên. Tính $a + b$.
+A -4
+V nr(mn(x=>x-4*Math.log(x),1,13),4-8*Math.LN2)?4-8:0
+E $y' = 1 - \dfrac{4}{x} = \dfrac{x - 4}{x}$; $y' = 0 \Leftrightarrow x = 4$; $y'$ đổi dấu từ âm sang dương khi qua $x = 4$. Giá trị nhỏ nhất là $y(4) = 4 - 4\ln 4 = 4 - 8\ln 2$. Vậy $a = 4$, $b = -8$ và $a + b = -4$.
+#VD t6 MH,GQ tt
+Q Một trường học muốn rào một khu vườn thực nghiệm hình chữ nhật có diện tích $288$ m$^2$. Một cạnh của khu vườn là bức tường có sẵn nên chỉ cần rào ba cạnh còn lại (hình bên). Cần ít nhất bao nhiêu mét rào?
+F {u:40,fill:[[[-0.6,2.1],[6.6,2.1],[6.6,2.4],[-0.6,2.4]]],p:{A:[0,0],B:[6,0],C:[6,2.1],D:[0,2.1],s:[-0.6,2.1],t:[6.6,2.1]},sg:['A B','B C','D A','s t'],tx:[[3,2.72,'tường có sẵn'],[3,1.05,'288 m²']]}
+A 48
+V mn(x=>2*x+288/x,2,50)
+E Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với tường, $x > 0$. Cạnh song song với tường dài $\dfrac{288}{x}$ (m). Độ dài rào: $L(x) = 2x + \dfrac{288}{x}$ (m).
+E $L'(x) = 2 - \dfrac{288}{x^2} = 0 \Leftrightarrow x^2 = 144 \Leftrightarrow x = 12$; $L'(x)$ đổi dấu từ âm sang dương khi qua $x = 12$. Vậy cần ít nhất $L(12) = 24 + 24 = 48$ (m) rào.
+#VDC t5 TD,GQ
+Q Tính tổng tất cả các giá trị của tham số $m$ để giá trị lớn nhất của hàm số $y = |x^2 - 2x + m|$ trên đoạn $[0; 3]$ bằng $5$.
+A -2
+V ints(m=>mx(x=>Math.abs(x*x-2*x+m),0,3)===5,-20,20).reduce((a,b)=>a+b,0)
+E Xét $u = x^2 - 2x + m$ trên $[0; 3]$: $u' = 2x - 2 = 0 \Leftrightarrow x = 1$; $u(0) = m$, $u(1) = m - 1$, $u(3) = m + 3$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 1; m + 3]$ và giá trị lớn nhất của $|u|$ là số lớn hơn trong hai số $|m - 1|$, $|m + 3|$.
+E Trường hợp $|m + 3| = 5$ và $|m - 1| ≤ 5$: $m = 2$ (thoả mãn), $m = -8$ (loại vì $|-9| > 5$).
+E Trường hợp $|m - 1| = 5$ và $|m + 3| ≤ 5$: $m = -4$ (thoả mãn), $m = 6$ (loại vì $|9| > 5$).
+E Tổng các giá trị của $m$ là $2 + (-4) = -2$.
+
+## gioi ADCBBCDA biện luận theo tham số, hàm số hợp, giá trị lớn nhất của hàm số chứa dấu giá trị tuyệt đối, bất phương trình nghiệm đúng với mọi x, bài toán tối ưu nhiều bước.
+#VD t5 GQ
+Q Tìm tất cả các giá trị của tham số $m$ để giá trị lớn nhất của hàm số $y = x^3 + (m^2 + 1)x + m + 1$ trên đoạn $[0; 1]$ bằng $5$.
+* $m = 1$ hoặc $m = -2$
+- $m = 4$
+- $m = -1$ hoặc $m = 2$
+- $m = 1$
+V [[-2,1],[4],[-1,2],[1]].map(s=>eq(s,ints(m=>nr(mx(x=>x**3+(m*m+1)*x+m+1,0,1),5),-20,20)))
+E $y' = 3x^2 + m^2 + 1 > 0$ với mọi $x$ nên hàm số đồng biến trên $[0; 1]$. Giá trị lớn nhất là $y(1) = 1 + m^2 + 1 + m + 1 = m^2 + m + 3$. Ta có $m^2 + m + 3 = 5 \Leftrightarrow m^2 + m - 2 = 0 \Leftrightarrow m = 1$ hoặc $m = -2$. Phương án @2 do lấy nhầm giá trị tại $x = 0$.
+#VD t1 GT,TD,GQ
+Q Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Giá trị nhỏ nhất của hàm số $g(x) = f(4x - x^2)$ trên đoạn $[0; 3]$ bằng
+F {bbt:{x:['−∞','−1','3','+∞'],d:['+','0','−','0','+'],y:[['−∞','l'],['5','h'],['−2','l'],['+∞','h']]}}
+* $-2$
+- $5$
+- $3$
+- $-1$
+V mn(x=>(t=>7*(t**3-3*t*t-9*t-5)/32+5)(4*x-x*x),0,3)
+E Đặt $t = 4x - x^2$. Với $x ∈ [0; 3]$: $t' = 4 - 2x = 0 \Leftrightarrow x = 2$; $t(0) = 0$, $t(2) = 4$, $t(3) = 3$ nên $t$ nhận mọi giá trị trong đoạn $[0; 4]$. Từ bảng biến thiên, trên $[0; 4]$ hàm số $f(t)$ nghịch biến trên $[0; 3]$ và đồng biến trên $[3; 4]$ nên giá trị nhỏ nhất là $f(3) = -2$. Phương án @3 và @4 nhầm giá trị của biến với giá trị của hàm số.
+#VD t4 TD,GQ
+Q Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = 2\cos^3 x + 3\sin^2 x - 2$ trên $ℝ$. Giá trị của $M + m$ bằng
+* $-3$
+- $1$
+- $-4$
+- $5$
+V (f=>mx(f,0,2*Math.PI)+mn(f,0,2*Math.PI))(x=>2*Math.cos(x)**3+3*Math.sin(x)**2-2)
+E Đặt $t = \cos x$, $t ∈ [-1; 1]$. Ta có $y = 2t^3 + 3(1 - t^2) - 2 = 2t^3 - 3t^2 + 1$. Xét $h(t) = 2t^3 - 3t^2 + 1$ trên $[-1; 1]$: $h'(t) = 6t^2 - 6t$; trên $(-1; 1)$, $h'(t) = 0 \Leftrightarrow t = 0$. $h(-1) = -4$, $h(0) = 1$, $h(1) = 0$. Vậy $M = 1$, $m = -4$ và $M + m = -3$. Phương án @2 do bỏ sót đầu mút $t = -1$, lấy $m = 0$.
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để giá trị lớn nhất của hàm số $y = |x^3 - 3x + m|$ trên đoạn $[0; 2]$ không vượt quá $3$?
+* $3$
+- $5$
+- $2$
+- $7$
+V cnt(m=>mx(x=>Math.abs(x**3-3*x+m),0,2)<=3,-20,20)
+E Xét $u = x^3 - 3x + m$ trên $[0; 2]$: $u' = 3x^2 - 3 = 0 \Leftrightarrow x = 1$; $u(0) = m$, $u(1) = m - 2$, $u(2) = m + 2$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 2; m + 2]$. Giá trị lớn nhất của $|u|$ không vượt quá $3$ khi $m - 2 ≥ -3$ và $m + 2 ≤ 3$, tức là $-1 ≤ m ≤ 1$. Các giá trị nguyên là $-1$, $0$, $1$: có $3$ giá trị. Phương án @4 do chỉ xét $|m| ≤ 3$.
+#VD t3 TD,GQ
+Q Cho hai số dương $x$, $y$ thay đổi thoả mãn $x + y = 6$. Giá trị lớn nhất của biểu thức $P = x^2y$ bằng
+* $32$
+- $27$
+- $36$
+- $25$
+V mx(x=>x*x*(6-x),0,6)
+E Từ $x + y = 6$ suy ra $y = 6 - x$ với $0 < x < 6$. Khi đó $P = x^2(6 - x) = 6x^2 - x^3$. $P' = 12x - 3x^2 = 3x(4 - x)$; trên $(0; 6)$, $P' = 0 \Leftrightarrow x = 4$ và $P'$ đổi dấu từ dương sang âm. Giá trị lớn nhất là $P(4) = 16 · 2 = 32$. Phương án @2 do cho rằng $P$ lớn nhất khi $x = y = 3$.
+#VD t6 MH,GQ tt
+Q Một nhà máy sản xuất hộp sữa hình trụ có nắp, thể tích $54\pi$ cm$^3$ (hình bên). Bỏ qua độ dày của vỏ hộp. Để diện tích vật liệu làm vỏ hộp nhỏ nhất thì chiều cao của hộp bằng
+F {u:44,cv:[{x:'1.2*Math.cos(t)',y:'3.4+0.35*Math.sin(t)',a:0,b:6.284},{x:'1.2*Math.cos(t)',y:'0.35*Math.sin(t)',a:3.1416,b:6.284},{x:'1.2*Math.cos(t)',y:'0.35*Math.sin(t)',a:0,b:3.1416,dash:1,w:1.4}],p:{A:[-1.2,0],B:[-1.2,3.4],C:[1.2,0],D:[1.2,3.4],O:[0,3.4],I:[0,0]},sg:['A B 0 #1565c0','C D 0 #1565c0','O D'],ds:['I C','O I'],tx:[[0.6,3.98,'r',{it:true}],[1.5,1.7,'h',{it:true}]]}
+* $6$ cm
+- $3$ cm
+- $9$ cm
+- $12$ cm
+V (r=>54/(r*r))([...Array(900)].map((_,i)=>.5+i/100).reduce((a,b)=>2*b*b+108/b<2*a*a+108/a-1e-9?b:a))
+E Gọi $r$, $h$ (cm) là bán kính đáy và chiều cao của hộp. Từ $\pi r^2h = 54\pi$ suy ra $h = \dfrac{54}{r^2}$. Diện tích toàn phần: $S(r) = 2\pi r^2 + 2\pi rh = 2\pi\left(r^2 + \dfrac{54}{r}\right)$, $r > 0$. $S'(r) = 2\pi\left(2r - \dfrac{54}{r^2}\right) = 0 \Leftrightarrow r^3 = 27 \Leftrightarrow r = 3$; $S'(r)$ đổi dấu từ âm sang dương khi qua $r = 3$. Khi đó $h = \dfrac{54}{9} = 6$ (cm). Phương án @2 là bán kính đáy.
+#TH t4 GQ
+Q Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = (x^2 - 3)e^x$ trên đoạn $[-2; 2]$. Tích $M · m$ bằng
+* $-2e^3$
+- $-2e^{-1}$
+- $-3e^2$
+- $-2e$
+V (f=>{const p=mx(f,-2,2)*mn(f,-2,2),e=Math.E;return [-2*e**3,-2/e,-3*e*e,-2*e].map(v=>nr(v,p,1e-3))})(x=>(x*x-3)*Math.exp(x))
+E $y' = (x^2 + 2x - 3)e^x$; trên $(-2; 2)$, $y' = 0 \Leftrightarrow x = 1$ ($x = -3$ bị loại). $y(-2) = e^{-2}$, $y(1) = -2e$, $y(2) = e^2$. Vậy $M = e^2$, $m = -2e$ và $M · m = -2e^3$. Phương án @2 do lấy nhầm $M = y(-2) = e^{-2}$.
+#VD t5 GT,TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $ℝ$. Đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Tìm tất cả các giá trị của tham số $m$ để bất phương trình $f(x) < x + m$ nghiệm đúng với mọi $x ∈ (0; 2)$.
+F {ax:[-1.4,3.5,-1.1,3.9],u:50,xt:[1,2],yt:[],tx:[[-0.22,1.25,'1',{size:16}],[1.75,2.6,"y = f'(x)",{c:'#1565c0'}]],fn:['(x-1)*(x-1)'],p:{B:[2,1],B1:[2,0],B2:[0,1]},ds:['B B1','B B2']}
+* $m ≥ f(0)$
+- $m > f(0)$
+- $m ≥ f(2) - 2$
+- $m > f(2) - 2$
+V (h=>[h(0),h(0),h(2),h(2)].map((s,i)=>i%2===0&&[-1e-6,0,1e-6].every(d=>[...Array(1999)].every((_,k)=>h((k+1)/1000)<s+d)===(d>=0))))(x=>(x-1)**3/3-x)
+E Bất phương trình tương đương $m > h(x)$ với $h(x) = f(x) - x$. Ta có $h'(x) = f'(x) - 1$. Từ đồ thị, trên khoảng $(0; 2)$ ta có $f'(x) < 1$ nên $h'(x) < 0$, $h(x)$ nghịch biến trên $[0; 2]$. Do đó $h(x) < h(0) = f(0)$ với mọi $x ∈ (0; 2)$ và $h(x)$ gần $f(0)$ tuỳ ý khi $x → 0^+$. Vậy $m ≥ f(0)$. Phương án @2 loại nhầm $m = f(0)$: khi đó vẫn có $h(x) < f(0) = m$ với mọi $x ∈ (0; 2)$.
+#VD t5 TD,GQ
+Q Cho hàm số $f(x) = x^3 - 3x^2 + m$ ($m$ là tham số) xét trên đoạn $[-1; 3]$. Xét tính đúng sai của các khẳng định sau:
+- Phương trình $f'(x) = 0$ có đúng một nghiệm thuộc khoảng $(-1; 3)$. || $f'(x) = 3x^2 - 6x = 0 \Leftrightarrow x = 0$ hoặc $x = 2$; cả hai nghiệm đều thuộc $(-1; 3)$.
++ Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $m$. || $f(-1) = m - 4$, $f(0) = m$, $f(2) = m - 4$, $f(3) = m$. Số lớn nhất là $m$.
++ Hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ không phụ thuộc vào $m$. || Giá trị lớn nhất là $m$, giá trị nhỏ nhất là $m - 4$; hiệu của chúng luôn bằng $4$.
+- Có đúng $4$ giá trị nguyên của $m$ để giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ trái dấu nhau. || Hai giá trị trái dấu khi $m(m - 4) < 0 \Leftrightarrow 0 < m < 4$. Các giá trị nguyên là $1$, $2$, $3$: có $3$ giá trị.
+V (F=>[ex(F(0),-1,3).length===1,[-3,0,5].every(m=>mx(F(m),-1,3)===m),[-3,0,5].every(m=>mx(F(m),-1,3)-mn(F(m),-1,3)===4),cnt(m=>mx(F(m),-1,3)*mn(F(m),-1,3)<0,-9,9)===4])(m=>x=>x**3-3*x*x+m)
+#VD t6 MH,GQ tt
+Q Một người đang ở trên thuyền tại điểm $A$ cách bờ biển thẳng một khoảng $AB = 4$ km. Người đó cần đến trạm y tế $C$ trên bờ, $BC = 10$ km. Người đó chèo thuyền thẳng đến điểm $D$ nằm giữa $B$ và $C$ với $BD = x$ (km) rồi đi bộ dọc bờ biển đến $C$ (hình bên). Vận tốc chèo thuyền là $3$ km/h, vận tốc đi bộ là $5$ km/h. Xét tính đúng sai của các khẳng định sau:
+F {u:46,p:{A:[0,2.8,'w'],B:[0,0,'sw'],C:[7,0,'se'],D:[3.3,0,'s']},sg:['A B','B C','A D'],an:['A B C v'],dm:['B C 10_km -0.75'],tx:[[-0.5,1.4,'4 km'],[1.65,0.28,'x',{it:true}]]}
++ Quãng đường chèo thuyền là $AD = \sqrt{x^2 + 16}$ (km). || Tam giác $ABD$ vuông tại $B$ nên $AD = \sqrt{AB^2 + BD^2} = \sqrt{16 + x^2}$.
++ Thời gian đi từ $A$ đến $C$ là $T(x) = \dfrac{\sqrt{x^2 + 16}}{3} + \dfrac{10 - x}{5}$ (giờ). || Thời gian chèo thuyền là $\dfrac{AD}{3}$, thời gian đi bộ quãng đường $DC = 10 - x$ là $\dfrac{10 - x}{5}$.
+- Người đó đến trạm y tế sớm nhất khi chèo thuyền thẳng đến $B$ rồi đi bộ. || $T'(x) = \dfrac{x}{3\sqrt{x^2 + 16}} - \dfrac{1}{5} = 0 \Leftrightarrow 5x = 3\sqrt{x^2 + 16} \Leftrightarrow x = 3$ (với $x ≥ 0$); $T'(x)$ đổi dấu từ âm sang dương nên $T(x)$ nhỏ nhất khi $x = 3$, không phải $x = 0$.
++ Thời gian ngắn nhất để đi từ $A$ đến $C$ là $184$ phút. || $T(3) = \dfrac{5}{3} + \dfrac{7}{5} = \dfrac{46}{15}$ (giờ), tức là $\dfrac{46}{15} · 60 = 184$ (phút).
+V (T=>[Math.hypot(4,3)===Math.sqrt(9+16),nr(T(6),Math.hypot(4,6)/3+4/5),nr(T(0),mn(T,0,10)),nr(mn(T,0,10)*60,184,1e-3)])(x=>Math.sqrt(x*x+16)/3+(10-x)/5)
+#VDC t5 TD,GQ
+Q Với mỗi giá trị của tham số $m$, gọi $M(m)$ là giá trị lớn nhất của hàm số $y = |x^3 - 3x^2 + m|$ trên đoạn $[1; 3]$. Tìm $m$ để $M(m)$ đạt giá trị nhỏ nhất.
+A 2
+V (L=>[...Array(201)].map((_,i)=>i/10-10).reduce((a,b)=>(g=>g(b)<g(a)-1e-9?b:a)(m=>Math.max(...L.map(u=>Math.abs(u+m))))))([...Array(41)].map((_,i)=>1+i/20).map(x=>x**3-3*x*x))
+E Xét $u = x^3 - 3x^2 + m$ trên $[1; 3]$: $u' = 3x^2 - 6x = 0 \Leftrightarrow x = 2$ (vì $x ∈ (1; 3)$); $u(1) = m - 2$, $u(2) = m - 4$, $u(3) = m$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 4; m]$ và $M(m)$ là số lớn hơn trong hai số $|m|$, $|m - 4|$.
+E Ta có $2M(m) ≥ |m| + |4 - m| ≥ |m + 4 - m| = 4$ nên $M(m) ≥ 2$. Dấu bằng xảy ra khi $|m| = |m - 4| = 2$, tức là $m = 2$.
+#VD t3 GQ
+Q Cho $a$ là số thực dương. Biết giá trị nhỏ nhất của hàm số $y = x^2 + \dfrac{2a}{x}$ trên khoảng $(0; +∞)$ bằng $12$. Tìm $a$.
+A 8
+V ints(a=>a>0&&nr(mn(x=>x*x+2*a/x,.5,12.5),12),1,30)[0]
+E $y' = 2x - \dfrac{2a}{x^2} = \dfrac{2(x^3 - a)}{x^2}$; $y' = 0 \Leftrightarrow x = \sqrt[3]{a}$. $y'$ đổi dấu từ âm sang dương nên giá trị nhỏ nhất đạt tại $x_0 = \sqrt[3]{a}$. Vì $a = x_0^3$ nên $y(x_0) = x_0^2 + 2x_0^2 = 3x_0^2$. Từ $3x_0^2 = 12$ và $x_0 > 0$ suy ra $x_0 = 2$, do đó $a = 8$.
+#VD t6 MH,GQ tt
+Q Một khu đất có dạng nửa hình tròn bán kính $10$ m. Người ta muốn làm trên đó một sân chơi hình chữ nhật có một cạnh nằm trên đường kính và hai đỉnh còn lại nằm trên nửa đường tròn (hình bên). Diện tích lớn nhất của sân chơi là bao nhiêu mét vuông?
+F {u:60,fill:['M N P Q'],cv:[{x:'3*Math.cos(t)',y:'3*Math.sin(t)',a:0,b:3.14160}],p:{A:[-3,0],B:[3,0],O:[0,0,'s'],M:[-2.4,0],N:[2.4,0],P:[2.4,1.8],Q:[-2.4,1.8]},sg:['A B','M Q','N P','Q P','O P'],tx:[[0.85,1.12,'10 m'],[-1.1,0.9,'sân chơi']]}
+A 100
+V Math.round(mx(x=>2*x*Math.sqrt(100-x*x),0,10)*100)/100
+E Gọi $x$ (m) là khoảng cách từ tâm nửa hình tròn đến mỗi đỉnh nằm trên đường kính, $0 < x < 10$. Hai cạnh của hình chữ nhật là $2x$ và $\sqrt{100 - x^2}$. Diện tích: $S(x) = 2x\sqrt{100 - x^2}$.
+E $S'(x) = 2\sqrt{100 - x^2} - \dfrac{2x^2}{\sqrt{100 - x^2}} = \dfrac{200 - 4x^2}{\sqrt{100 - x^2}}$; $S'(x) = 0 \Leftrightarrow x = 5\sqrt{2}$, và $S'(x)$ đổi dấu từ dương sang âm. Diện tích lớn nhất: $S(5\sqrt{2}) = 2 · 5\sqrt{2} · 5\sqrt{2} = 100$ (m$^2$).
+#VDC t6 MH,GQ tt
+Q Một nhà xuất bản thiết kế trang sách hình chữ nhật. Phần in chữ có diện tích $384$ cm$^2$; lề trên và lề dưới đều rộng $3$ cm, lề trái và lề phải đều rộng $2$ cm (hình bên). Diện tích nhỏ nhất của trang sách là bao nhiêu xentimét vuông?
+F {u:30,fill:['E F G H'],p:{A:[0,0],B:[6,0],C:[6,6.3],D:[0,6.3],E:[0.5,0.75],F:[5.5,0.75],G:[5.5,5.55],H:[0.5,5.55]},sg:['A B','B C','C D','D A'],ds:['E F','F G','G H','H E'],tx:[[3,3.15,'phần in chữ'],[3,5.92,'lề 3 cm'],[3,0.37,'lề 3 cm'],[7.2,3.15,'lề 2 cm'],[-1.2,3.15,'lề 2 cm']]}
+A 600
+V mn(x=>(x+4)*(384/x+6),4,28)
+E Gọi $x$ (cm) là chiều rộng phần in chữ, $x > 0$; chiều cao phần in chữ là $\dfrac{384}{x}$ (cm). Trang sách có chiều rộng $x + 4$ và chiều cao $\dfrac{384}{x} + 6$ nên diện tích là
+E $S(x) = (x + 4)\left(\dfrac{384}{x} + 6\right) = 408 + 6x + \dfrac{1536}{x}$ (cm$^2$).
+E $S'(x) = 6 - \dfrac{1536}{x^2} = 0 \Leftrightarrow x^2 = 256 \Leftrightarrow x = 16$; $S'(x)$ đổi dấu từ âm sang dương khi qua $x = 16$. Diện tích nhỏ nhất: $S(16) = 20 · 30 = 600$ (cm$^2$).

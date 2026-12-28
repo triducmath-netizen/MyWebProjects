@@ -1,0 +1,318 @@
+@chapter Chương I. Số hữu tỉ
+@topic Ôn tập Chương I. Số hữu tỉ
+@file on-tap-chuong-1
+@slug on-tap-chuong-1
+@hinh on-tap-chuong-1
+@t1 Số hữu tỉ, số đối, biểu diễn trên trục số | Tập hợp các số hữu tỉ
+@t2 So sánh, sắp xếp các số hữu tỉ | Thứ tự trong tập hợp các số hữu tỉ
+@t3 Cộng, trừ, nhân, chia, tính hợp lí | Các phép tính với số hữu tỉ
+@t4 Tính và so sánh lũy thừa | Lũy thừa với số mũ tự nhiên
+@t5 Thứ tự phép tính, tìm số chưa biết | Thứ tự thực hiện phép tính, quy tắc chuyển vế
+@t6 Bài toán thực tế với số hữu tỉ | Vận dụng số hữu tỉ vào thực tế
+
+## tb BCADDACB ôn tập khái niệm số hữu tỉ, thứ tự, bốn phép tính, lũy thừa và quy tắc chuyển vế ở mức cơ bản.
+#NB t1 TD
+Q Khẳng định nào sau đây là đúng?
+* Số $-1[2|5]$ là số hữu tỉ âm.
+- Số $0$ không là số hữu tỉ.
+- Số đối của $-0,6$ là $-[3|5]$.
+- Số $[7|-3]$ là số hữu tỉ dương.
+V [-1.4<0,false,ok(0.6,-0.6),7/-3>0]
+E Ta có $-1[2|5] = -[7|5] < 0$ nên là số hữu tỉ âm. Số $0 = [0|1]$ là số hữu tỉ; số đối của $-0,6$ là $0,6 = [3|5]$; $[7|-3] = -[7|3] < 0$.
+#NB t1 GT,TD
+Q Điểm B trong hình vẽ biểu diễn số hữu tỉ nào?
+F {so:{a:-2,b:1,n:3,p:{B:-4/3}}}
+* $-[4|3]$
+- $-[3|4]$
+- $-[2|3]$
+- $[4|3]$
+V -4/3
+E Mỗi đoạn đơn vị được chia thành $3$ phần bằng nhau. Điểm B nằm trước gốc O và cách O bốn phần nên biểu diễn số $-[4|3]$.
+#NB t4 TD
+Q Với $x$ là số hữu tỉ khác $0$, kết quả của phép tính $x^{10} : x^5$ là
+* $x^5$
+- $x^2$
+- $x^{15}$
+- $1$
+V [x=>x**5,x=>x*x,x=>x**15,x=>1].map(f=>same(f,x=>x**10/x**5))
+E Khi chia hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và trừ hai số mũ: $x^{10} : x^5 = x^{10 - 5} = x^5$. Phương án @2 do chia hai số mũ.
+#TH t2 TD
+Q Sắp xếp các số $-0,8$; $[1|3]$; $-[5|6]$; $0$ theo thứ tự từ nhỏ đến lớn, ta được
+* $-[5|6]$; $-0,8$; $0$; $[1|3]$
+- $-0,8$; $-[5|6]$; $0$; $[1|3]$
+- $0$; $[1|3]$; $-0,8$; $-[5|6]$
+- $-[5|6]$; $-0,8$; $[1|3]$; $0$
+V [[-5/6,-0.8,0,1/3],[-0.8,-5/6,0,1/3],[0,1/3,-0.8,-5/6],[-5/6,-0.8,1/3,0]].map(a=>a.every((x,i)=>!i||a[i-1]<x))
+E Ta có $-0,8 = -[4|5] = [-24|30]$ và $-[5|6] = [-25|30]$ nên $-[5|6] < -0,8 < 0 < [1|3]$. Phương án @2 so sánh nhầm hai số âm.
+#TH t3 TD
+Q Biểu thức $[4|9] · 2,5 - [4|9] · 7$ bằng biểu thức nào sau đây?
+* $[4|9] · (2,5 - 7)$
+- $[4|9] · (2,5 + 7)$
+- $(([4|9]))^2 · (2,5 - 7)$
+- $[4|9] · (7 - 2,5)$
+V [4/9*-4.5,4/9*9.5,16/81*-4.5,4/9*4.5].map(x=>ok(x,4/9*2.5-4/9*7))
+E Áp dụng tính chất phân phối của phép nhân đối với phép trừ: $a · b - a · c = a · (b - c)$ với $a = [4|9]$; $b = 2,5$; $c = 7$. Biểu thức bằng $[4|9] · (-4,5) = -2$.
+#TH t5 TD
+Q Số hữu tỉ $x$ thoả mãn $x - [1|3] = -[5|6]$ là
+* $-[1|2]$
+- $-[7|6]$
+- $[1|2]$
+- $[7|6]$
+V Math.round((-5/6+1/3)*1e12)/1e12
+E Chuyển vế: $x = -[5|6] + [1|3] = -[5|6] + [2|6] = -[3|6] = -[1|2]$. Phương án @2 quên đổi dấu khi chuyển vế.
+#TH t4 TD
+Q Cách viết nào sau đây đúng?
+* $((-[1|2]))^6 = (([1|4]))^3$
+- $((-[1|2]))^6 = -(([1|2]))^6$
+- $((-[1|2]))^6 = ((-[1|8]))^3$
+- $((-[1|2]))^6 = ((-[1|2]))^2 · ((-[1|2]))^3$
+V [0.25**3,-(0.5**6),(-1/8)**3,(-0.5)**5].map(x=>ok(x*64,1))
+E Ta có $((-[1|2]))^6 = ((-[1|2]))^{2 · 3} = (([1|4]))^3$. Phương án @4 bằng $((-[1|2]))^5$ vì số mũ phải cộng: $2 + 3 = 5$.
+#TH t6 MH,TD tt
+Q Theo dự báo, nhiệt độ thấp nhất ở Sa Pa trong bốn ngày liên tiếp là $1,5$ °C; $-0,7$ °C; $-1,2$ °C; $0,4$ °C. Nhiệt độ cao nhất và thấp nhất trong các số đó chênh nhau
+* $2,7$ °C
+- $0,3$ °C
+- $2,2$ °C
+- $1,9$ °C
+V 1.5+1.2
+E Số lớn nhất là $1,5$, số nhỏ nhất là $-1,2$. Độ chênh là $1,5 - (-1,2) = 1,5 + 1,2 = 2,7$ (°C). Phương án @2 do lấy $1,5 - 1,2$.
+#TH t5 TD
+Q Cho biểu thức $A = 5 - (([1|2]))^2 · 8 + 6 : 3$.
++ Phép tính cần thực hiện đầu tiên là lũy thừa $(([1|2]))^2$. || Biểu thức không có phép tính nào trong ngoặc nên tính lũy thừa trước.
++ $(([1|2]))^2 · 8 = 2$. || Ta có $[1|4] · 8 = 2$.
+- $A = [5 - (([1|2]))^2] · 8 + 6 : 3$. || Phải nhân trước khi trừ nên không được đặt dấu ngoặc như vậy.
++ $A = 5$. || Ta có $A = 5 - 2 + 2 = 5$.
+V [true,0.25*8===2,(5-0.25)*8+2===5-0.25*8+2,5-0.25*8+6/3===5]
+#TH t6 MH,GQ tt
+Q Chị Trang định mua $4$ cái bánh pizza, giá niêm yết mỗi cái $125$ nghìn đồng. Chị có phiếu giảm giá $12,5$ nghìn đồng cho mỗi cái bánh.
+- Nếu không có phiếu giảm giá, chị phải trả $450$ nghìn đồng. || Số tiền là $4 · 125 = 500$ (nghìn đồng).
++ Giá mỗi cái bánh sau khi giảm là $112,5$ nghìn đồng. || Ta có $125 - 12,5 = 112,5$ (nghìn đồng).
++ Số tiền chị phải trả là $4 · (125 - 12,5)$ nghìn đồng. || Mỗi cái bánh giá $125 - 12,5$ (nghìn đồng), mua $4$ cái.
+- Mỗi cái bánh được giảm $[1|8]$ giá niêm yết. || Tỉ số giữa số tiền giảm và giá niêm yết là $12,5 : 125 = [1|10]$.
+V [4*125===450,125-12.5===112.5,4*(125-12.5)===450,12.5/125===1/8]
+#TH t2 TD
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-2,4 < x < [13|6]$?
+A 5
+V [...Array(21).keys()].map(k=>k-10).filter(x=>x>-2.4&&x<13/6).length
+E Ta có $[13|6] = 2[1|6]$. Các số nguyên $x$ là $-2$; $-1$; $0$; $1$; $2$. Vậy có $5$ số.
+#TH t3 TD
+Q Biết $a + b = 0,75$. Tính giá trị của biểu thức $(a - [1|4]) + (b + 2)$.
+A 2,5
+V 0.75-0.25+2
+E Nhóm các số hạng: $(a + b) - [1|4] + 2 = 0,75 - 0,25 + 2 = 2,5$.
+#VD t4 TD
+Q Tìm số tự nhiên $n$ biết $[4^3|2^n] = 2$.
+A 5
+V [...Array(12).keys()].find(n=>64/2**n===2)
+E Ta có $4^3 = (2^2)^3 = 2^6$ nên $[4^3|2^n] = 2^{6 - n} = 2^1$. Do đó $6 - n = 1$, suy ra $n = 5$.
+#VD t6 MH,GQ tt
+Q Một thùng có $24$ lít nước mắm. Người ta rót hết vào các chai $0,75$ lít. Cần bao nhiêu chai?
+A 32
+V 24/0.75
+E Số chai cần dùng là $24 : 0,75 = 24 : [3|4] = 24 · [4|3] = 32$ (chai).
+
+## kha ADCBDBAC phối hợp các phép tính, lũy thừa, quy tắc chuyển vế; đọc trục số; bài toán độ cao, mua bán và chuyển động.
+#NB t4 TD
+Q Với $x$, $y$ là các số hữu tỉ, $y ≠ 0$, khẳng định nào sau đây sai?
+* $x^2 + y^2 = (x + y)^2$
+- $x^2 · y^2 = (x · y)^2$
+- $[x^2|y^2] = (([x|y]))^2$
+- $x^2 · x^3 = x^5$
+V [(x,y)=>x*x+y*y===(x+y)**2,(x,y)=>ok(x*x*y*y,(x*y)**2),(x,y)=>ok(x*x/(y*y),(x/y)**2),(x,y)=>ok(x*x*x**3,x**5)].map(f=>!f(2,3))
+E Chẳng hạn $x = 2$, $y = 3$ thì $x^2 + y^2 = 13$ còn $(x + y)^2 = 25$ nên phương án @1 sai. Các phương án còn lại là quy tắc lũy thừa của tích, của thương và nhân hai lũy thừa cùng cơ số.
+#TH t1 GT,TD
+Q Trên trục số trong hình vẽ, số đối của số mà điểm M biểu diễn được biểu diễn bởi điểm nào?
+F {so:{a:-2,b:2,n:5,p:{M:-1.4,N:-0.4,P:1.2,Q:1.4}}}
+* Điểm Q
+- Điểm P
+- Điểm N
+- Không có điểm nào trong hình
+V [1.4,1.2,-0.4,99].map(x=>ok(x,1.4))
+E Mỗi vạch nhỏ cách nhau $[1|5]$ đơn vị. Điểm M cách O bảy phần về phía trước nên biểu diễn số $-[7|5]$. Số đối là $[7|5]$, được biểu diễn bởi điểm nằm sau O bảy phần, đó là điểm Q. Điểm P chỉ cách O sáu phần.
+#TH t3 TD
+Q Bỏ dấu ngoặc rồi tính $(([17|11] - [6|5])) - (([6|11] - [16|5]))$, ta được kết quả là
+M cần bỏ dấu ngoặc và nhóm hợp lí
+* $3$
+- $-1$
+- $1$
+- $-3$
+V Math.round((17/11-6/5-6/11+16/5)*1e9)/1e9
+E Ta có $[17|11] - [6|5] - [6|11] + [16|5] = (([17|11] - [6|11])) + (([16|5] - [6|5])) = 1 + 2 = 3$. Phương án @2 do tính nhầm dấu của nhóm thứ hai: $1 - 2 = -1$.
+#TH t5 TD
+Q Cho đẳng thức $a - 2 · b = c + 3$. Khẳng định nào sau đây đúng?
+* $a - c = 2 · b + 3$
+- $a + c = 2 · b + 3$
+- $a - c = 3 - 2 · b$
+- $a - 3 = c - 2 · b$
+V [(a,b,c)=>a-c===2*b+3,(a,b,c)=>a+c===2*b+3,(a,b,c)=>a-c===3-2*b,(a,b,c)=>a-3===c-2*b].map(f=>[[8,1,3],[3,-2,4]].every(t=>f(...t)))
+E Chuyển $c$ sang vế trái và $-2 · b$ sang vế phải, đều đổi dấu: $a - c = 2 · b + 3$. Phương án @4 quên đổi dấu của $-2 · b$.
+#VD t4 TD,GQ
+Q Cho $A = [2^{13} · 9^4|6^6 · 8^2]$. Khẳng định nào sau đây đúng?
+M cần đưa về lũy thừa cơ số $2$ và $3$
+* $A = 2 · 3^2$
+- $A = 2 · 3^{14}$
+- $A = 2^7 · 3^2$
+- $A = 6$
+V [18,2*3**14,2**7*9,6].map(x=>ok(x,2**13*9**4/(6**6*64)))
+E Ta có $9^4 = 3^8$; $6^6 = 2^6 · 3^6$; $8^2 = 2^6$. Do đó $A = [2^{13} · 3^8|2^{12} · 3^6] = 2 · 3^2$. Phương án @3 do quên thừa số $8^2$ ở mẫu.
+#VD t2 TD,GQ
+Q Có bao nhiêu số nguyên $a$ để $-1[1|2] < [a|4] < -[1|3]$?
+* $4$
+- $5$
+- $3$
+- $6$
+V [...Array(41).keys()].map(k=>k-20).filter(a=>a/4>-1.5&&a/4<-1/3).length
+E Quy đồng mẫu $12$: $[-18|12] < [3a|12] < [-4|12]$ nên $-18 < 3a < -4$. Số nguyên $a$ nhận các giá trị $-5$; $-4$; $-3$; $-2$. Vậy có $4$ số.
+#VD t6 MH,GQ tt
+Q Một chiếc quạt giá $480$ nghìn đồng. Lần thứ nhất cửa hàng tăng giá thêm $[1|8]$ giá ban đầu, lần thứ hai giảm $[1|9]$ giá đang bán. Giá bán sau hai lần thay đổi so với giá ban đầu
+* bằng giá ban đầu
+- cao hơn $6[2|3]$ nghìn đồng
+- thấp hơn $60$ nghìn đồng
+- cao hơn $60$ nghìn đồng
+V [480,486+2/3,420,540].map(x=>ok(x,480*9/8*8/9))
+E Sau lần thứ nhất, giá là $480 · [9|8] = 540$ (nghìn đồng). Sau lần thứ hai, giá là $540 · [8|9] = 480$ (nghìn đồng), bằng giá ban đầu. Phương án @2 do tính $[1|9]$ theo giá ban đầu $480$ nghìn đồng.
+#VD t5 TD,GQ
+Q Tổng các số hữu tỉ $x$ thoả mãn $((x + [1|3]))^2 = [1|9]$ là
+* $-[2|3]$
+- $0$
+- $[2|3]$
+- $-[1|3]$
+V 0+(-2/3)
+E Ta có $[1|9] = (([1|3]))^2 = ((-[1|3]))^2$ nên $x + [1|3] = [1|3]$ hoặc $x + [1|3] = -[1|3]$. Suy ra $x = 0$ hoặc $x = -[2|3]$. Tổng là $-[2|3]$. Phương án @2 do bỏ sót trường hợp âm.
+#VD t6 MH,GT tt
+Q Hình vẽ mô tả vị trí của bốn điểm A, B, C, D so với mực nước biển. Độ cao (km) của mỗi điểm so với mực nước biển là một trong các số $[7|4]$; $-[5|6]$; $1,8$; $-[7|8]$.
+F {u:52,p:{x:[-0.4,0],y:[7.6,0],p1:[0,0],A:[1,1.75,'n'],p2:[1.9,0.6],B:[2.9,2.1,'n'],p3:[4.2,0],a0:[1,0],b0:[2.9,0],C:[5.2,-0.7,'s'],D:[6.7,-1.25,'s'],c0:[5.2,0],d0:[6.7,0]},sg:['x y','p1 A','A p2','p2 B','B p3'],ds:['A a0','B b0','C c0','D d0'],tx:[[6.2,0.35,'mực nước biển']]}
++ Độ cao của điểm A là $[7|4]$ km. || Điểm A và B ở trên mực nước biển nên có độ cao dương; A thấp hơn B. Vì $[7|4] = 1,75 < 1,8$ nên độ cao của A là $[7|4]$ km.
+- Độ cao của điểm C là $-[7|8]$ km. || Điểm C ở cao hơn điểm D. Vì $-[5|6] = -[20|24] > -[21|24] = -[7|8]$ nên độ cao của C là $-[5|6]$ km.
++ Điểm B cao hơn điểm A $0,05$ km. || Ta có $1,8 - 1,75 = 0,05$ (km).
++ Độ cao của điểm A là số đối của hai lần độ cao của điểm D. || Độ cao của D là $-[7|8]$ km; ta có $(-2) · ((-[7|8])) = [7|4]$.
+V (()=>{const A=Math.min(7/4,1.8),B=1.8,C=Math.max(-5/6,-7/8),D=Math.min(-5/6,-7/8);return [A===7/4,C===-7/8,ok(B-A,0.05),ok(A,-2*D)]})()
+#VD t5 TD,GQ
+Q Cho $x$ là số hữu tỉ thoả mãn $1,5 - 2 · ((x - [1|4])) = -0,5$.
+- $2 · ((x - [1|4])) = 1$. || Chuyển vế: $2 · ((x - [1|4])) = 1,5 + 0,5 = 2$.
++ $x - [1|4] = 1$. || Từ $2 · ((x - [1|4])) = 2$ suy ra $x - [1|4] = 1$.
+- $x = [3|4]$. || Ta có $x = 1 + [1|4] = [5|4]$.
++ $x^2 > 1,5$. || Ta có $x^2 = [25|16] = 1[9|16] > 1[8|16] = 1,5$.
+V (()=>{const x=(1.5+0.5)/2+0.25;return [2*(x-0.25)===1,x-0.25===1,x===0.75,x*x>1.5]})()
+#TH t3 TD
+Q Biết $x · y = -[4|3]$. Tính giá trị của biểu thức $((-[3|2] · x)) · ((5 · y))$.
+A 10
+V Math.round(-1.5*5*(-4/3)*1e9)/1e9
+E Ta có $((-[3|2] · x)) · (5 · y) = -[3|2] · 5 · (x · y) = -[15|2] · ((-[4|3])) = 10$.
+#TH t4 TD
+Q Biết $2^{10} = 1024$. Số $4^5 + 2^{11}$ bằng bao nhiêu lần $2^{10}$?
+A 3
+V (4**5+2**11)/2**10
+E Ta có $4^5 = (2^2)^5 = 2^{10}$ và $2^{11} = 2 · 2^{10}$. Tổng bằng $2^{10} + 2 · 2^{10} = 3 · 2^{10}$, tức là $3$ lần.
+#VD t6 MH,GQ tt
+Q Một ô tô đi từ A đến B gồm hai chặng. Chặng đầu dài $45$ km đi với vận tốc $60$ km/h, chặng sau đi trong $1[1|4]$ giờ với vận tốc $48$ km/h. Nếu cả quãng đường đi đều với vận tốc $42$ km/h thì hết bao nhiêu giờ?
+A 2,5
+V (45+1.25*48)/42
+E Chặng sau dài $1[1|4] · 48 = [5|4] · 48 = 60$ (km). Cả quãng đường dài $45 + 60 = 105$ (km). Đi với vận tốc $42$ km/h thì hết $105 : 42 = 2,5$ (giờ).
+#VDC t5 TD,GQ
+Q Tìm số tự nhiên $n$ biết $[1|3] · 3^n + 4 · 3^{n - 1} = 5 · 3^6$.
+A 7
+V [...Array(15).keys()].find(n=>ok(3**n/3+4*3**(n-1),5*729))
+E Ta có $[1|3] · 3^n = 3^n : 3 = 3^{n - 1}$. Vế trái bằng $3^{n - 1} + 4 · 3^{n - 1} = 5 · 3^{n - 1}$. Do đó $3^{n - 1} = 3^6$, suy ra $n = 7$.
+
+## gioi CABDBDCA tổng hợp kiến thức chương: suy luận về dấu và thứ tự, lũy thừa, tổng theo quy luật, tìm số nguyên và bài toán thực tế nhiều bước.
+#TH t2 TD
+Q Cho hai số hữu tỉ $a$, $b$ thoả mãn $0 < a < b < 1$. Khẳng định nào sau đây luôn đúng?
+* $a^2 < a · b < b^2$
+- $a^2 > b^2$
+- $a < a^2$
+- $a · b > a$
+V [(a,b)=>a*a<a*b&&a*b<b*b,(a,b)=>a*a>b*b,(a,b)=>a<a*a,(a,b)=>a*b>a].map(f=>[[0.2,0.5],[0.8,0.9]].every(t=>f(...t)))
+E Nhân hai vế của $a < b$ với số dương $a$ được $a^2 < a · b$; nhân với số dương $b$ được $a · b < b^2$. Vì $a < 1$ nên $a^2 < a$; vì $b < 1$ nên $a · b < a$.
+#VD t3 TD,GQ
+Q Giá trị của tổng $[1|2 · 5] + [1|5 · 8] + [1|8 · 11] + [1|11 · 14]$ là
+M cần tách mỗi phân số thành hiệu theo quy luật
+* $[1|7]$
+- $[3|7]$
+- $[1|14]$
+- $[4|15]$
+V 1/10+1/40+1/88+1/154
+E Ta có $[3|2 · 5] = [1|2] - [1|5]$; $[3|5 · 8] = [1|5] - [1|8]$; … nên $3$ lần tổng bằng $[1|2] - [1|14] = [6|14] = [3|7]$. Vậy tổng bằng $[1|7]$. Phương án @2 quên chia cho $3$.
+#VD t4 TD,GQ
+Q Trong các số $2^{36}$; $3^{24}$; $5^{12}$; $7^{12}$, số lớn nhất là
+* $3^{24}$
+- $2^{36}$
+- $5^{12}$
+- $7^{12}$
+V [3**24,2**36,5**12,7**12].map((x,i,a)=>x===Math.max(...a))
+E Đưa về cùng số mũ $12$: $2^{36} = (2^3)^{12} = 8^{12}$; $3^{24} = (3^2)^{12} = 9^{12}$. Vì $5 < 7 < 8 < 9$ nên số lớn nhất là $9^{12} = 3^{24}$.
+#VD t5 TD,GQ
+Q Biết $x + y = -1$; $y + z = 2,5$; $z + x = 0,5$. Giá trị của $x · y · z$ là
+* $-1,5$
+- $1,5$
+- $-1$
+- $1$
+V (()=>{const s=(-1+2.5+0.5)/2;return (s-2.5)*(s-0.5)*(s+1)})()
+E Cộng ba đẳng thức: $2 · (x + y + z) = 2$ nên $x + y + z = 1$. Suy ra $z = 1 - (-1) = 2$; $x = 1 - 2,5 = -1,5$; $y = 1 - 0,5 = 0,5$. Do đó $x · y · z = -1,5 · 0,5 · 2 = -1,5$.
+#VD t2 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để $[3|n]$ (với $n ≠ 0$) nhỏ hơn $-[1|2]$?
+* $5$
+- $6$
+- $4$
+- $7$
+V [...Array(81).keys()].map(k=>k-40).filter(n=>n&&3/n<-0.5).length
+E Phân số phải âm nên $n < 0$. Viết $-[1|2] = [3|-6]$. Với $n < 0$, số đối $[3|-n]$ phải lớn hơn $[3|6]$ nên $-n < 6$, tức là $n ∈ \{-5; -4; -3; -2; -1\}$. Vậy có $5$ số. Phương án @2 tính cả $n = -6$.
+#VD t6 MH,GQ tt
+Q Bác Ba bán một sọt cam. Lần đầu bác bán $[1|2]$ số cam và thêm $0,5$ kg; lần sau bác bán $[1|2]$ số cam còn lại và thêm $0,5$ kg thì còn $2$ kg. Lúc đầu sọt cam nặng (không tính vỏ sọt)
+* $11$ kg
+- $10$ kg
+- $9$ kg
+- $12$ kg
+V ((2+0.5)*2+0.5)*2
+E Tính ngược từ cuối. Trước lần bán thứ hai, một nửa số cam là $2 + 0,5 = 2,5$ (kg) nên có $5$ kg. Trước lần bán đầu, một nửa số cam là $5 + 0,5 = 5,5$ (kg) nên có $11$ kg.
+#VD t1 TD
+Q Cho số hữu tỉ $x = [2 · a - 7|3]$ với $a$ là số nguyên. Giá trị nhỏ nhất của $a$ để $x$ là số hữu tỉ dương là
+* $4$
+- $3$
+- $5$
+- $7$
+V [...Array(41).keys()].map(k=>k-20).find(a=>(2*a-7)/3>0)
+E Mẫu $3 > 0$ nên $x > 0$ khi $2 · a - 7 > 0$, tức là $2 · a > 7$, $a > 3,5$. Số nguyên $a$ nhỏ nhất là $4$.
+#VDC t4 TD,GQ
+Q Cho $S = [1|3] + [1|3^2] + [1|3^3] + … + [1|3^{50}]$. Khẳng định nào sau đây đúng?
+* $S < [1|2]$
+- $S > [1|2]$
+- $S = [1|2]$
+- $S > 1$
+V (()=>{let s=0n,p=3n**50n;for(let k=1n;k<=50n;k++)s+=p/3n**k;return [2n*s<p,2n*s>p,2n*s===p,s>p]})()
+E Ta có $3 · S = 1 + [1|3] + [1|3^2] + … + [1|3^{49}]$. Lấy $3 · S - S$, các số hạng chung triệt tiêu: $2 · S = 1 - [1|3^{50}] < 1$. Vậy $S < [1|2]$.
+#VD t5 TD,GQ
+Q Cho biểu thức $P = [3 · n + 2|n - 1]$ với $n$ là số nguyên, $n ≠ 1$.
++ Khi $n = 0$ thì $P = -2$. || Ta có $P = [2|-1] = -2$.
++ $P = 3 + [5|n - 1]$. || Vì $3 · n + 2 = 3 · (n - 1) + 5$.
+- Có đúng $2$ giá trị của $n$ để $P$ là số nguyên. || $P$ là số nguyên khi $n - 1$ là ước của $5$: $n - 1 ∈ \{1; -1; 5; -5\}$, tức là $n ∈ \{2; 0; 6; -4\}$. Có $4$ giá trị.
++ Khi $n > 1$, giá trị lớn nhất của $P$ là $8$. || Khi $n > 1$ thì $n - 1 ≥ 1$ nên $[5|n - 1] ≤ 5$ và $P ≤ 8$, xảy ra khi $n = 2$.
+V (()=>{const P=n=>(3*n+2)/(n-1),N=[...Array(101).keys()].map(k=>k-50).filter(n=>n!==1);return [P(0)===-2,N.every(n=>ok(P(n),3+5/(n-1))),N.filter(n=>(3*n+2)%(n-1)===0).length===2,Math.max(...N.filter(n=>n>1).map(P))===8]})()
+#VD t6 MH,GQ tt
+Q Bác Tư chạy chương trình tập luyện: ngày đầu chạy $3$ km, mỗi ngày sau chạy nhiều hơn ngày liền trước $0,25$ km.
+- Ngày thứ $5$ bác chạy $4,25$ km. || Ngày thứ $5$ hơn ngày đầu $4$ lần $0,25$ km nên chạy $3 + 4 · 0,25 = 4$ (km).
++ Ngày thứ $n$ bác chạy $3 + 0,25 · (n - 1)$ km. || Từ ngày đầu đến ngày thứ $n$ có $n - 1$ lần tăng thêm $0,25$ km.
++ Ngày đầu tiên bác chạy hơn $5$ km là ngày thứ $10$. || Cần $0,25 · (n - 1) > 2$, tức là $n - 1 > 8$, $n > 9$. Vậy là ngày thứ $10$.
+- Trong $5$ ngày đầu bác chạy tổng cộng $17$ km. || Tổng là $3 + 3,25 + 3,5 + 3,75 + 4 = 17,5$ (km).
+V (()=>{const f=n=>3+0.25*(n-1);return [f(5)===4.25,f(1)===3&&f(2)===3.25,[...Array(30).keys()].map(k=>k+1).find(n=>f(n)>5)===10,f(1)+f(2)+f(3)+f(4)+f(5)===17]})()
+#VD t3 TD,GQ
+Q Tính giá trị của biểu thức $((1 + [1|2])) · ((1 + [1|3])) · ((1 + [1|4])) · … · ((1 + [1|99]))$.
+M cần nhận ra quy luật rút gọn của tích
+A 50
+V Math.round([...Array(98).keys()].reduce((p,k)=>p*(1+1/(k+2)),1)*1e6)/1e6
+E Tích bằng $[3|2] · [4|3] · [5|4] · … · [100|99]$. Rút gọn tử của mỗi phân số với mẫu của phân số tiếp theo, còn lại $[100|2] = 50$.
+#VD t5 TD,GQ
+Q Tìm số hữu tỉ $x$ biết $[x|2] + [x|6] + [x|12] = 4,5$.
+A 6
+V 4.5/(1/2+1/6+1/12)
+E Ta có $x · (([1|2] + [1|6] + [1|12])) = 4,5$. Vì $[1|2] + [1|6] + [1|12] = [6 + 2 + 1|12] = [3|4]$ nên $x = 4,5 : [3|4] = 6$.
+#VD t6 MH,GQ tt
+Q Một cửa hàng nhập một lô áo rồi bán. Ngày đầu bán được $[2|5]$ lô, ngày thứ hai bán được $[1|3]$ lô, ngày thứ ba bán nốt $48$ chiếc còn lại. Ngày đầu cửa hàng bán được bao nhiêu chiếc áo?
+A 72
+V Math.round(48/(1-2/5-1/3)*2/5*1e9)/1e9
+E Phần còn lại sau hai ngày là $1 - [2|5] - [1|3] = [4|15]$ (lô). Số áo của cả lô là $48 : [4|15] = 180$ (chiếc). Ngày đầu bán được $[2|5] · 180 = 72$ (chiếc).
+#VDC t4 TD,GQ
+Q Tìm số tự nhiên $n$ lớn nhất để $2^n$ là ước của $6^{20} + 6^{21} + 6^{20}$.
+A 23
+V (()=>{let a=6n**20n*2n+6n**21n,n=0;while(a%2n===0n){a/=2n;n++}return n})()
+E Tổng bằng $6^{20} · (1 + 6 + 1) = 6^{20} · 8 = 2^{20} · 3^{20} · 2^3 = 2^{23} · 3^{20}$. Vì $3^{20}$ là số lẻ nên số $n$ lớn nhất là $23$.

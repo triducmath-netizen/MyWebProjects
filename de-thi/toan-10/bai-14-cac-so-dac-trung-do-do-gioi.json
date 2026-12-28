@@ -1,0 +1,327 @@
+{
+  "grade": 10,
+  "chapter": "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+  "topic": "Bài 14. Các số đặc trưng đo độ phân tán",
+  "exams": [
+    {
+      "slug": "toan10-bai14-cac-so-dac-trung-do-do-phan-tan-gioi-01",
+      "title": "Bài 14. Các số đặc trưng đo độ phân tán — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): bài toán có tham số về phương sai, khoảng tứ phân vị, giá trị bất thường và so sánh số liệu thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Giải thích ý nghĩa, xét sự thay đổi của các số đo",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo độ phân tán",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $x_1; x_2; …; x_n$ có độ lệch chuẩn bằng $2$. Phương sai của mẫu số liệu $7 - 3x_1; 7 - 3x_2; …; 7 - 3x_n$ bằng",
+          "options": [
+            "$6$",
+            "$12$",
+            "$36$",
+            "$43$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))};return ps([-2,2].map(x=>7-3*(x+4)))})()",
+          "explanation": "Phương sai của mẫu ban đầu là $2^2 = 4$. Nhân mỗi giá trị với $-3$ thì phương sai được nhân với $(-3)^2 = 9$; cộng thêm $7$ thì phương sai không đổi. Phương sai mới là $9 \\cdot  4 = 36$. Phương án A là độ lệch chuẩn mới. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $10$ giá trị có tổng các giá trị bằng $60$ và tổng các bình phương của các giá trị bằng $410$. Phương sai của mẫu số liệu là",
+          "options": [
+            "$41$",
+            "$35$",
+            "$6$",
+            "$5$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "410/10-6**2",
+          "explanation": "$\\overline{x} = 6$. Ta có $(x_i - 6)^2 = x_i^2 - 12x_i + 36$. Cộng $10$ đẳng thức: $410 - 12 \\cdot  60 + 36 \\cdot  10 = 50$. Vậy $s^2 = \\dfrac{50}{10} = 5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính khoảng tứ phân vị",
+          "kien_thuc": "Khoảng tứ phân vị",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $1; 4; m; 9; 10; 13; m + 9; 20$ đã được sắp xếp theo thứ tự không giảm. Khoảng tứ phân vị của mẫu số liệu bằng",
+          "options": [
+            "$m + 9$",
+            "$9$",
+            "$13$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]};return (q=>q[2]-q[0])(tpv([1,4,6,9,10,13,15,20]))})()",
+          "explanation": "$Q_1 = \\dfrac{4 + m}{2}$; $Q_3 = \\dfrac{13 + (m + 9)}{2} = \\dfrac{m + 22}{2}$. Do đó $Δ_Q = \\dfrac{m + 22 - 4 - m}{2} = 9$, không phụ thuộc $m$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phát hiện giá trị bất thường",
+          "kien_thuc": "Giá trị bất thường, biểu đồ hộp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Lượng nước tiêu thụ trong tháng (đơn vị m³) của $9$ hộ gia đình được sắp xếp như sau: $10; 12; 14; 15; 16; 18; 19; 21; x$. Công ty nước sẽ kiểm tra đồng hồ của hộ có số liệu là giá trị bất thường. Hộ cuối cùng bị kiểm tra khi",
+          "options": [
+            "$x > 30{,}5$",
+            "$x > 27$",
+            "$x > 31{,}5$",
+            "$x > 28$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Với $x \\ge  21$: $Q_2 = 16$, $Q_1 = \\dfrac{12 + 14}{2} = 13$, $Q_3 = \\dfrac{19 + 21}{2} = 20$, $Δ_Q = 7$. Giá trị $x$ là bất thường khi $x > 20 + 1{,}5 \\cdot  7 = 30{,}5$. Phương án B quên nhân $1{,}5$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính khoảng biến thiên",
+          "kien_thuc": "Khoảng biến thiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khẳng định nào sau đây đúng về các số đo độ phân tán của một mẫu số liệu?",
+          "options": [
+            "Khoảng biến thiên không bị ảnh hưởng bởi giá trị bất thường.",
+            "Phương sai luôn lớn hơn độ lệch chuẩn.",
+            "Độ lệch chuẩn có thể là số âm.",
+            "Khoảng tứ phân vị không vượt quá khoảng biến thiên."
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$Q_1$ không nhỏ hơn giá trị nhỏ nhất, $Q_3$ không lớn hơn giá trị lớn nhất nên $Δ_Q \\le  R$. Khoảng biến thiên rất dễ bị ảnh hưởng bởi giá trị bất thường; khi $s = 0{,}5$ thì $s^2 = 0{,}25 < s$; độ lệch chuẩn là căn bậc hai số học nên không âm. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $3; 5; x; 11$ có số trung bình bằng $7$. Độ lệch chuẩn của mẫu số liệu bằng",
+          "options": [
+            "$\\sqrt{10}$",
+            "$10$",
+            "$2\\sqrt{10}$",
+            "$\\sqrt{8}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$x = 4 \\cdot  7 - (3 + 5 + 11) = 9$. $s^2 = \\dfrac{(-4)^2 + (-2)^2 + 2^2 + 4^2}{4} = \\dfrac{40}{4} = 10$. Vậy $s = \\sqrt{10}$. Phương án B là phương sai. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một huấn luyện viên chọn một trong hai xạ thủ có điểm $5$ lần bắn như sau. Xạ thủ $I$: $8; 8; 9; 10; 10$. Xạ thủ $II$: $7; 9; 9; 10; 10$. Huấn luyện viên chọn người có điểm trung bình cao hơn; nếu điểm trung bình bằng nhau thì chọn người có phương sai nhỏ hơn. Khi đó người được chọn là",
+          "options": [
+            "xạ thủ $II$, có phương sai $1{,}2$.",
+            "xạ thủ $I$, có phương sai $1$.",
+            "xạ thủ $I$, có phương sai $0{,}8$.",
+            "xạ thủ $II$, có phương sai $0{,}8$."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Hai xạ thủ cùng có điểm trung bình $\\dfrac{45}{5} = 9$. Phương sai của xạ thủ $I$: $\\dfrac{1 + 1 + 0 + 1 + 1}{5} = 0{,}8$; của xạ thủ $II$: $\\dfrac{4 + 0 + 0 + 1 + 1}{5} = 1{,}2$. Vì $0{,}8 < 1{,}2$ nên chọn xạ thủ $I$. Phương án B chia cho $4$ thay cho $5$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Giải thích ý nghĩa, xét sự thay đổi của các số đo",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo độ phân tán",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu gồm $5$ số nguyên đôi một khác nhau. Phương sai nhỏ nhất có thể của mẫu số liệu là",
+          "options": [
+            "$0$",
+            "$2$",
+            "$2{,}5$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))},rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (()=>{let m=1e9;for(let b=1;b<7;b++)for(let c=b+1;c<8;c++)for(let d=c+1;d<9;d++)for(let e=d+1;e<10;e++)m=Math.min(m,ps([0,b,c,d,e]));return rd(m,6)})()})()",
+          "explanation": "Phương sai nhỏ nhất khi các số tập trung nhất, tức là $5$ số nguyên liên tiếp $a - 2; a - 1; a; a + 1; a + 2$. Khi đó $s^2 = \\dfrac{4 + 1 + 0 + 1 + 4}{5} = 2$. Phương án A chỉ xảy ra khi các số bằng nhau. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu gồm bốn số $1; 3; 5; m$ với $m$ là số thực. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Khi $m = 7$, phương sai của mẫu số liệu bằng $5$.",
+            "Có đúng một giá trị của $m$ để khoảng biến thiên của mẫu số liệu bằng $6$.",
+            "Khi $m$ thay đổi, khoảng biến thiên của mẫu số liệu có thể bằng $3$.",
+            "Khi $m = 3$, phương sai của mẫu số liệu bằng $2$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))},cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return (f=>{const R=m=>Math.max(5,m)-Math.min(1,m);return [ps(f(7))===5,cnt(m=>R(m)===6)===1,cnt(m=>R(m)<=3)>0,ps(f(3))===2]})(m=>[1,3,5,m])})()",
+          "explanation": "a) Đúng. $\\overline{x} = 4$, $s^2 = \\dfrac{9 + 1 + 1 + 9}{4} = 5$.\nb) Sai. $m - 1 = 6$ cho $m = 7$; $5 - m = 6$ cho $m = -1$. Có hai giá trị.\nc) Sai. Mẫu luôn chứa $1$ và $5$ nên $R \\ge  5 - 1 = 4$.\nd) Đúng. $\\overline{x} = 3$, $s^2 = \\dfrac{4 + 0 + 4 + 0}{4} = 2$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ ở hình bên cho biết số khách (đơn vị người) đến một quán cà phê trong $7$ ngày của một tuần. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-14/gioi-cau-10.svg",
+          "options": [
+            "Khoảng biến thiên của mẫu số liệu là $60$.",
+            "Khoảng tứ phân vị của mẫu số liệu là $53$.",
+            "Số khách của ngày chủ nhật là giá trị bất thường của mẫu số liệu.",
+            "Nếu chỉ xét $5$ ngày từ thứ Hai đến thứ Sáu thì phương sai giảm."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))};return (a=>{const q=tpv(a),d=q[2]-q[0];return [Math.max(...a)-Math.min(...a)===60,d===53,100>q[2]+1.5*d,ps(a.slice(0,5))<ps(a)]})([40,44,42,46,50,95,100])})()",
+          "explanation": "a) Đúng. $R = 100 - 40 = 60$.\nb) Đúng. Sắp xếp: $40; 42; 44; 46; 50; 95; 100$; $Q_1 = 42$, $Q_3 = 95$ nên $Δ_Q = 53$.\nc) Sai. $Q_3 + 1{,}5Δ_Q = 95 + 79{,}5 = 174{,}5 > 100$ nên $100$ không phải giá trị bất thường.\nd) Đúng. Trong $5$ ngày đầu tuần, số khách từ $40$ đến $50$ nên $s^2 = \\dfrac{19{,}36 + 0{,}16 + 5{,}76 + 2{,}56 + 31{,}36}{5} = 11{,}84$. Xét cả tuần, số trung bình khoảng $59{,}6$, các giá trị $95$ và $100$ lệch trên $35$ nên phương sai lớn hơn nhiều."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính khoảng biến thiên",
+          "kien_thuc": "Khoảng biến thiên",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $x$ để mẫu số liệu $6; 9; 13; x$ có khoảng biến thiên không vượt quá $10$?",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(x=>Math.max(13,x)-Math.min(6,x)<=10)})()",
+          "explanation": "Nếu $6 \\le  x \\le  13$ thì $R = 7$ (thoả mãn). Nếu $x > 13$ thì $R = x - 6 \\le  10$, $x \\le  16$. Nếu $x < 6$ thì $R = 13 - x \\le  10$, $x \\ge  3$.\nVậy $3 \\le  x \\le  16$, có $14$ số nguyên $x$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Nhiệt độ lúc $6$ giờ sáng trong $4$ ngày tại một trạm quan trắc là $18^\\circ\\text{C}$; $21^\\circ\\text{C}$; $23^\\circ\\text{C}$; $26^\\circ\\text{C}$. Người ta phát hiện nhiệt kế có lỗi: hai số đo nhỏ hơn $22^\\circ\\text{C}$ bị thấp hơn thực tế $1^\\circ\\text{C}$, hai số đo còn lại bị cao hơn thực tế $1^\\circ\\text{C}$. Sau khi sửa lỗi, phương sai của mẫu số liệu giảm đi bao nhiêu so với ban đầu?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))};return ps([18,21,23,26])-ps([19,22,22,25])})()",
+          "explanation": "Số trung bình ban đầu là $\\dfrac{88}{4} = 22$, phương sai là $\\dfrac{16 + 1 + 1 + 16}{4} = 8{,}5$.\nSau khi sửa lỗi, các số đo là $19; 22; 22; 25$, số trung bình vẫn là $22$, phương sai là $\\dfrac{9 + 0 + 0 + 9}{4} = 4{,}5$. Phương sai giảm đi $8{,}5 - 4{,}5 = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Phát hiện giá trị bất thường",
+          "kien_thuc": "Giá trị bất thường, biểu đồ hộp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu có $Q_1 = 18$, $Q_3 = 26$. Có bao nhiêu số nguyên dương nhỏ hơn $Q_1 - 1{,}5Δ_Q$?",
+          "answer": [
+            "5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(x=>x>0&&x<18-1.5*8)})()",
+          "explanation": "$Δ_Q = 26 - 18 = 8$ nên $Q_1 - 1{,}5Δ_Q = 18 - 12 = 6$. Các số nguyên dương nhỏ hơn $6$ là $1; 2; 3; 4; 5$, có $5$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhóm $5$ học sinh có số trung bình của điểm kiểm tra là $7$ và phương sai là $4$. Thêm một học sinh có điểm là $x$ vào nhóm thì điểm trung bình của $6$ học sinh vẫn bằng $7$. Tính phương sai của mẫu số liệu gồm $6$ điểm đó (làm tròn đến hàng phần chục).",
+          "answer": [
+            "3,3",
+            "3.3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(5*4/6,1)})()",
+          "explanation": "Điểm trung bình không đổi nên $x = 6 \\cdot  7 - 5 \\cdot  7 = 7$. Tổng bình phương các độ lệch của $5$ học sinh ban đầu so với $7$ là $5 \\cdot  4 = 20$.\nVì số trung bình của mẫu mới vẫn là $7$ nên tổng bình phương các độ lệch của $6$ điểm là $20 + (7 - 7)^2 = 20$. Phương sai mới là $\\dfrac{20}{6} ≈ 3{,}3$."
+        }
+      ]
+    }
+  ]
+}

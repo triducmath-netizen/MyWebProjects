@@ -1,0 +1,349 @@
+@chapter Chương V. Thu thập và biểu diễn dữ liệu
+@topic Bài 19. Biểu đồ đoạn thẳng
+@file bai-19-bieu-do-doan-thang
+@slug bai19-bieu-do-doan-thang
+@hinh bai-19
+@t1 Nhận biết thành phần, đọc giá trị trên biểu đồ | Đọc biểu đồ đoạn thẳng
+@t2 Nhận xét xu thế tăng, giảm | Xu thế của dữ liệu theo thời gian
+@t3 So sánh mức tăng, giảm giữa các thời điểm | Phân tích biểu đồ đoạn thẳng
+@t4 Biểu diễn dữ liệu vào biểu đồ đoạn thẳng | Vẽ biểu đồ đoạn thẳng
+@t5 Đọc biểu đồ có hai đường gấp khúc | Biểu đồ có nhiều đường
+@t6 Bài toán thực tế với biểu đồ đoạn thẳng | Vận dụng biểu đồ đoạn thẳng vào thực tế
+
+## tb DBCAACBD đọc giá trị, nhận xét xu thế tăng giảm và so sánh đơn giản trên biểu đồ đoạn thẳng.
+#NB t1 TD
+Q Trong biểu đồ đoạn thẳng biểu diễn sự thay đổi của một đại lượng theo thời gian, trục nằm ngang thường biểu diễn
+N câu hỏi lí thuyết
+* thời gian
+- giá trị của đại lượng
+- tỉ lệ phần trăm
+- tên biểu đồ
+E Trục nằm ngang biểu diễn thời gian, trục thẳng đứng biểu diễn đại lượng đang được quan tâm.
+#NB t1 MH
+Q Biểu đồ dưới đây cho biết nhiệt độ tại một địa điểm trong một ngày. Nhiệt độ lúc 10 giờ là
+F {doan:{t:'Nhiệt độ trong ngày tại một địa điểm',x:['7','10','13','16','19'],y:[0,5,10,15,20,25,30],ox:'Thời điểm (giờ)',oy:'Nhiệt độ (°C)',d:[['Nhiệt độ',[18,23,28,26,21],1]]}}
+* $23$ °C
+- $18$ °C
+- $28$ °C
+- $26$ °C
+V [23,18,28,26].map(v=>v===[18,23,28,26,21][1])
+E Từ mốc 10 giờ trên trục nằm ngang dóng lên biểu đồ, ta đọc được $23$ °C.
+#NB t2 TD
+Q Trong biểu đồ đoạn thẳng, đoạn thẳng nối hai điểm liên tiếp đi lên từ trái sang phải cho biết giá trị của đại lượng trong khoảng thời gian đó
+N câu hỏi lí thuyết
+* tăng
+- giảm
+- không đổi
+- bằng $0$
+E Đoạn thẳng đi lên từ trái sang phải nghĩa là giá trị ở thời điểm sau lớn hơn giá trị ở thời điểm trước, tức là đại lượng tăng.
+#TH t2 MH,TD
+Q Biểu đồ dưới đây cho biết số học sinh đến thư viện trong tuần. Số học sinh đến thư viện giảm trong khoảng thời gian nào?
+F {doan:{t:'Số học sinh đến thư viện trong tuần',x:['Hai','Ba','Tư','Năm','Sáu'],y:[0,10,20,30,40,50],ox:'Thứ',oy:'Số học sinh',d:[['Số học sinh',[20,28,35,24,42],1]]}}
+* Từ thứ Tư đến thứ Năm
+- Từ thứ Hai đến thứ Ba
+- Từ thứ Ba đến thứ Tư
+- Từ thứ Năm đến thứ Sáu
+V [24<35,28<20,35<28,42<24]
+E Chỉ có đoạn thẳng từ thứ Tư đến thứ Năm đi xuống: số học sinh giảm từ $35$ xuống $24$.
+#TH t3 MH,GQ
+Q Biểu đồ dưới đây cho biết chiều cao của một cây đậu trong năm ngày. Từ ngày 2 đến ngày 4, cây đậu cao thêm
+F {doan:{t:'Chiều cao của cây đậu',x:['1','2','3','4','5'],y:[0,2,4,6,8,10],ox:'Ngày',oy:'Chiều cao (cm)',d:[['Chiều cao',[1,2.5,5,7,8],1]]}}
+* $4,5$ cm
+- $7$ cm
+- $2,5$ cm
+- $9,5$ cm
+V 7-2.5
+E Ngày 2 cây cao $2,5$ cm, ngày 4 cây cao $7$ cm nên cây cao thêm $7 - 2,5 = 4,5$ (cm). Phương án @4 do cộng hai giá trị.
+#TH t4 MH,GQ
+Q Bảng dưới đây ghi lượng mưa của bốn tháng. Khi vẽ biểu đồ đoạn thẳng biểu diễn dữ liệu này, điểm cao nhất trên biểu đồ ứng với tháng nào?
+F {tab:[['Tháng','5','6','7','8'],['Lượng mưa (mm)','190','240','290','320']]}
+* Tháng 8
+- Tháng 5
+- Tháng 6
+- Tháng 7
+V [320,190,240,290].map(v=>v===Math.max(190,240,290,320))
+E Điểm cao nhất ứng với giá trị lớn nhất. Lượng mưa lớn nhất là $320$ mm, vào tháng 8.
+#TH t5 MH,TD
+Q Biểu đồ dưới đây cho biết số sách bán được của hai cửa hàng trong bốn tháng. Tháng nào hai cửa hàng bán được số sách bằng nhau?
+F {doan:{t:'Số sách bán được của hai cửa hàng',x:['1','2','3','4'],y:[0,50,100,150,200],ox:'Tháng',oy:'Số cuốn sách',d:[['Cửa hàng 1',[80,100,130,170],0],['Cửa hàng 2',[120,140,130,110],0]]}}
+* Tháng 3
+- Tháng 1
+- Tháng 2
+- Tháng 4
+V [130===130,80===120,100===140,170===110]
+E Hai đường gấp khúc gặp nhau tại điểm ứng với tháng 3 nên trong tháng 3 hai cửa hàng bán được số sách bằng nhau.
+#TH t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết số khách du lịch đến một điểm tham quan. Năm nào số khách vượt $30$ nghìn lượt lần đầu tiên?
+F {doan:{t:'Số lượt khách đến điểm tham quan',x:['2021','2022','2023','2024','2025'],y:[0,10,20,30,40,50],ox:'Năm',oy:'Nghìn lượt',d:[['Số lượt',[12,18,27,34,45],1]]}}
+* 2024
+- 2023
+- 2025
+- 2022
+V [2021,2022,2023,2024,2025][[12,18,27,34,45].findIndex(v=>v>30)]
+E Số khách các năm 2021, 2022, 2023 đều dưới $30$ nghìn lượt. Năm 2024 có $34$ nghìn lượt nên là năm đầu tiên vượt $30$ nghìn lượt.
+#TH t3 MH,TD
+Q Biểu đồ dưới đây cho biết số điểm mười của một lớp trong sáu tuần.
+F {doan:{t:'Số điểm mười của lớp',x:['1','2','3','4','5','6'],y:[0,5,10,15,20,25],ox:'Tuần',oy:'Số điểm mười',d:[['Số điểm',[8,12,10,15,21,18],1]]}}
++ Tuần 5 có nhiều điểm mười nhất. || Tuần 5 có $21$ điểm mười, lớn hơn các tuần còn lại.
++ Từ tuần 2 đến tuần 3, số điểm mười giảm $2$. || $12 - 10 = 2$.
+- Số điểm mười tăng liên tục trong sáu tuần. || Số điểm mười giảm từ tuần 2 đến tuần 3 và từ tuần 5 đến tuần 6.
+- Trong sáu tuần, lớp có tất cả $74$ điểm mười. || $8 + 12 + 10 + 15 + 21 + 18 = 84$ (điểm mười).
+V [Math.max(8,12,10,15,21,18)===21,12-10===2,false,8+12+10+15+21+18===74]
+#TH t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết số tiền điện của một gia đình trong năm tháng.
+F {doan:{t:'Tiền điện của gia đình',x:['3','4','5','6','7'],y:[0,200,400,600,800,1000],ox:'Tháng',oy:'Nghìn đồng',d:[['Tiền điện',[350,420,600,850,780],1]]}}
+- Tiền điện tháng 7 cao nhất. || Tháng 6 có tiền điện cao nhất: $850$ nghìn đồng.
++ Từ tháng 3 đến tháng 6, tiền điện tăng qua từng tháng. || $350 < 420 < 600 < 850$.
++ Tiền điện tháng 6 nhiều hơn tháng 5 là $250$ nghìn đồng. || $850 - 600 = 250$ (nghìn đồng).
++ Tổng tiền điện của tháng 6 và tháng 7 là $1,63$ triệu đồng. || $850 + 780 = 1630$ (nghìn đồng), tức là $1,63$ triệu đồng.
+V [780>850,350<420&&420<600&&600<850,850-600===250,850+780===1630]
+#TH t1 MH
+Q Biểu đồ dưới đây cho biết số trận thắng của một đội bóng qua các mùa giải. Có bao nhiêu mùa giải đội thắng ít nhất $12$ trận?
+F {doan:{t:'Số trận thắng của đội bóng qua các mùa giải',x:['Mùa 1','Mùa 2','Mùa 3','Mùa 4','Mùa 5','Mùa 6'],y:[0,4,8,12,16,20],ox:'Mùa giải',oy:'Số trận thắng',d:[['Số trận',[9,12,15,11,14,17],1]]}}
+A 4
+V [9,12,15,11,14,17].filter(x=>x>=12).length
+E Các mùa giải đội thắng từ $12$ trận trở lên là mùa 2 (12), mùa 3 (15), mùa 5 (14), mùa 6 (17). Vậy có $4$ mùa giải.
+#TH t4 MH,GQ
+Q Bảng dưới đây ghi số cây xanh trồng được của một xã. Khi vẽ biểu đồ đoạn thẳng biểu diễn dữ liệu này, có bao nhiêu đoạn thẳng nối các điểm liên tiếp?
+F {tab:[['Năm','2020','2021','2022','2023','2024','2025'],['Số cây','320','410','380','450','520','600']]}
+A 5
+V 6-1
+E Có $6$ năm nên trên biểu đồ có $6$ điểm. Nối từng cặp điểm liên tiếp được $6 - 1 = 5$ đoạn thẳng.
+#TH t5 MH,GQ
+Q Biểu đồ dưới đây cho biết nhiệt độ cao nhất và thấp nhất trong năm ngày. Ngày thứ Tư, nhiệt độ cao nhất hơn nhiệt độ thấp nhất bao nhiêu độ C?
+F {doan:{t:'Nhiệt độ cao nhất và thấp nhất trong ngày',x:['Hai','Ba','Tư','Năm','Sáu'],y:[0,5,10,15,20,25,30],ox:'Thứ',oy:'Nhiệt độ (°C)',d:[['Cao nhất',[24,26,27,22,20],1],['Thấp nhất',[17,18,16,14,13],-1]]}}
+A 11
+V 27-16
+E Ngày thứ Tư, nhiệt độ cao nhất là $27$ °C, thấp nhất là $16$ °C. Hiệu là $27 - 16 = 11$ (°C).
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết số xe đạp điện một cửa hàng bán được. Mỗi xe cửa hàng lãi $1,2$ triệu đồng. Trong tháng bán được nhiều xe nhất, cửa hàng lãi bao nhiêu triệu đồng?
+F {doan:{t:'Số xe đạp điện bán được',x:['5','6','7','8','9'],y:[0,10,20,30,40],ox:'Tháng',oy:'Số xe',d:[['Số xe',[14,19,26,35,22],1]]}}
+A 42
+V Math.max(14,19,26,35,22)*1.2
+E Tháng 8 cửa hàng bán được nhiều xe nhất: $35$ xe. Số tiền lãi là $35 · 1,2 = 42$ (triệu đồng).
+
+## kha BCADDBCA phân tích xu thế, so sánh mức tăng giảm, đọc biểu đồ hai đường và biểu diễn dữ liệu.
+#NB t1 TD
+Q Biểu đồ đoạn thẳng thường được dùng để biểu diễn
+N câu hỏi lí thuyết
+* sự thay đổi của một đại lượng theo thời gian
+- tỉ lệ các phần trong toàn bộ dữ liệu
+- danh sách tên các đối tượng
+- các câu hỏi trong phiếu khảo sát
+E Biểu đồ đoạn thẳng cho thấy sự thay đổi của một đại lượng theo thời gian. Để biểu diễn tỉ lệ các phần trong toàn bộ dữ liệu, ta dùng biểu đồ hình quạt tròn.
+#TH t3 MH,TD
+Q Biểu đồ dưới đây cho biết số thành viên của một câu lạc bộ. Số thành viên tăng nhiều nhất trong khoảng thời gian nào?
+F {doan:{t:'Số thành viên của câu lạc bộ',x:['2020','2021','2022','2023','2024'],y:[0,20,40,60,80,100],ox:'Năm',oy:'Số thành viên',d:[['Số thành viên',[25,34,56,68,82],1]]}}
+* Từ năm 2021 đến năm 2022
+- Từ năm 2020 đến năm 2021
+- Từ năm 2022 đến năm 2023
+- Từ năm 2023 đến năm 2024
+V [22,9,12,14].map(v=>v===Math.max(34-25,56-34,68-56,82-68))
+E Mức tăng của các giai đoạn lần lượt là 9; 22; 12; 14. Mức tăng lớn nhất là $22$ thành viên, từ năm 2021 đến năm 2022 (đoạn thẳng dốc nhất).
+#TH t2 MH,TD
+Q Biểu đồ dưới đây cho biết thời gian chạy $1500$ m của một vận động viên qua các tháng tập luyện. Nhận xét nào sau đây đúng?
+F {doan:{t:'Thời gian chạy 1500 m của vận động viên',x:['1','2','3','4','5'],y:[300,310,320,330,340],ox:'Tháng',oy:'Thời gian (giây)',d:[['Thời gian',[335,330,322,318,310],1]]}}
+* Thành tích tốt dần vì thời gian chạy giảm dần
+- Thành tích kém dần vì đường gấp khúc đi xuống
+- Thành tích không thay đổi
+- Tháng 1 có thành tích tốt nhất
+E Thời gian chạy giảm từ $335$ giây xuống $310$ giây, nghĩa là vận động viên chạy nhanh hơn. Vì vậy thành tích tốt dần, tháng 5 có thành tích tốt nhất.
+#TH t4 MH,GQ
+Q Bảng dưới đây ghi dân số của một huyện (nghìn người). Khi vẽ biểu đồ đoạn thẳng, để thấy rõ sự thay đổi, nên chọn trục thẳng đứng gồm các giá trị
+F {tab:[['Năm','2021','2022','2023','2024','2025'],['Dân số','182','184','187','189','193']]}
+* từ $180$ đến $195$
+- từ $0$ đến $1000$
+- từ $0$ đến $100$
+- từ $185$ đến $195$
+V [180<=182&&195>=193&&195-180<50,false,100>=193,185<=182]
+E Các số liệu từ $182$ đến $193$ nên trục đứng cần chứa đủ các giá trị này và không quá dài. Phương án @4 không biểu diễn được $182$ và $184$; phương án @2 làm các điểm gần như nằm ngang.
+#VD t5 MH,GQ
+Q Biểu đồ dưới đây cho biết số máy tính bán được của một cửa hàng. Năm nào số máy tính xách tay bán được gấp đôi số máy tính để bàn?
+F {doan:{t:'Số máy tính bán được của cửa hàng',x:['2021','2022','2023','2024','2025'],y:[0,50,100,150,200,250],ox:'Năm',oy:'Số máy',d:[['Xách tay',[90,120,150,180,210],1],['Để bàn',[110,100,85,90,70],-1]]}}
+* 2024
+- 2022
+- 2023
+- 2025
+V [2021,2022,2023,2024,2025].find((n,i)=>[90,120,150,180,210][i]===2*[110,100,85,90,70][i])
+E Năm 2024 cửa hàng bán được $180$ máy tính xách tay và $90$ máy tính để bàn, $180 = 2 · 90$. Năm 2025 số máy tính xách tay gấp ba lần số máy tính để bàn: $210 = 3 · 70$.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết sản lượng cà phê của một nông trại. So với năm 2022, sản lượng năm 2025 tăng
+F {doan:{t:'Sản lượng cà phê của nông trại',x:['2021','2022','2023','2024','2025'],y:[0,10,20,30,40,50,60],ox:'Năm',oy:'Sản lượng (tấn)',d:[['Sản lượng',[35,40,38,46,52],1]]}}
+* 30%
+- 12%
+- 52%
+- 23%
+V [30,12,52,23].map(v=>ok(v,(52-40)/40*100))
+E Sản lượng tăng thêm $52 - 40 = 12$ (tấn). So với năm 2022, sản lượng tăng $12 : 40 = 0,3$, tức là 30%. Phương án @2 lấy luôn số tấn tăng thêm làm tỉ lệ.
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết mực nước của một hồ chứa đo lúc 6 giờ sáng các ngày. Khi mực nước đạt $24$ m, hồ phải xả nước. Nếu từ ngày 5, mỗi ngày mực nước tăng thêm bằng mức tăng từ ngày 4 đến ngày 5 thì hồ phải xả nước vào ngày nào?
+F {doan:{t:'Mực nước của hồ chứa',x:['1','2','3','4','5'],y:[16,17,18,19,20,21,22],ox:'Ngày',oy:'Mực nước (m)',d:[['Mực nước',[17,17.5,18.5,19.5,21],1]]}}
+* Ngày 7
+- Ngày 6
+- Ngày 8
+- Ngày 9
+V [7,6,8,9].map(v=>v===5+(24-21)/1.5)
+E Từ ngày 4 đến ngày 5, mực nước tăng $21 - 19,5 = 1,5$ (m). Để đạt $24$ m, mực nước cần tăng thêm $24 - 21 = 3$ (m), tức là $3 : 1,5 = 2$ (ngày) nữa. Vậy hồ phải xả nước vào ngày 7.
+#VD t5 MH,TD
+Q Biểu đồ dưới đây cho biết số huy chương của hai trường tại hội khoẻ qua bốn năm. Khẳng định nào sau đây đúng?
+F {doan:{t:'Số huy chương của hai trường',x:['2022','2023','2024','2025'],y:[0,5,10,15,20,25],ox:'Năm',oy:'Số huy chương',d:[['Trường 1',[8,11,16,21],-1],['Trường 2',[14,15,18,19],1]]}}
+* Khoảng cách giữa hai trường giảm dần từ năm 2022 đến năm 2024
+- Năm nào trường 2 cũng có nhiều huy chương hơn
+- Số huy chương của trường 2 tăng nhanh hơn trường 1
+- Tổng số huy chương bốn năm của trường 1 nhiều hơn trường 2
+V [14-8>15-11&&15-11>18-16,false,19-14>21-8,8+11+16+21>14+15+18+19]
+E Khoảng cách từ năm 2022 đến năm 2024 lần lượt là 6; 4; 2 nên giảm dần. Năm 2025 trường 1 nhiều hơn; trường 1 tăng $13$ huy chương, trường 2 chỉ tăng $5$; tổng của trường 1 là $56$, của trường 2 là $66$.
+#TH t3 MH,GQ
+Q Biểu đồ dưới đây cho biết cân nặng của một em bé trong sáu tháng đầu.
+F {doan:{t:'Cân nặng của em bé trong sáu tháng đầu',x:['1','2','3','4','5','6'],y:[3,4,5,6,7,8],ox:'Tháng',oy:'Cân nặng (kg)',d:[['Cân nặng',[4.2,5.1,5.9,6.5,7,7.4],1]]}}
++ Cân nặng của em bé tăng qua từng tháng. || $4,2 < 5,1 < 5,9 < 6,5 < 7 < 7,4$.
+- Mức tăng cân từ tháng 5 đến tháng 6 lớn hơn từ tháng 1 đến tháng 2. || Mức tăng lần lượt là $0,4$ kg và $0,9$ kg.
++ Từ tháng 1 đến tháng 6, em bé tăng $3,2$ kg. || $7,4 - 4,2 = 3,2$ (kg).
+- Tháng 3 em bé nặng $6,5$ kg. || Tháng 3 em bé nặng $5,9$ kg; tháng 4 mới nặng $6,5$ kg.
+V [true,7.4-7>5.1-4.2,ok(7.4-4.2,3.2),5.9===6.5]
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết doanh thu và chi phí của một cửa hàng trong năm tháng (lãi bằng doanh thu trừ chi phí).
+F {doan:{t:'Doanh thu và chi phí của cửa hàng',x:['1','2','3','4','5'],y:[0,20,40,60,80,100],ox:'Tháng',oy:'Triệu đồng',d:[['Doanh thu',[50,45,62,75,90],1],['Chi phí',[38,36,44,50,68],-1]]}}
+- Tháng có doanh thu cao nhất cũng là tháng có lãi cao nhất. || Tháng 5 doanh thu cao nhất nhưng lãi $22$ triệu đồng, thấp hơn tháng 4 lãi $25$ triệu đồng.
++ Tháng 2 cửa hàng có lãi thấp nhất. || Lãi các tháng lần lượt là 12; 9; 18; 25; 22 (triệu đồng).
++ Tổng tiền lãi của năm tháng là $86$ triệu đồng. || $12 + 9 + 18 + 25 + 22 = 86$ (triệu đồng).
++ Từ tháng 4 đến tháng 5, chi phí tăng nhiều hơn doanh thu. || Chi phí tăng $18$ triệu đồng, doanh thu tăng $15$ triệu đồng.
+V [90-68===Math.max(12,9,18,25,22),45-36===Math.min(12,9,18,25,22),12+9+18+25+22===86,68-50>90-75]
+#TH t1 MH,GQ
+Q Biểu đồ dưới đây cho biết số vé bán được của một bể bơi. Tổng số vé bán được trong hai ngày cuối tuần (thứ Bảy, Chủ nhật) là bao nhiêu?
+F {doan:{t:'Số vé bán được của bể bơi',x:['Tư','Năm','Sáu','Bảy','CN'],y:[0,50,100,150,200,250],ox:'Ngày trong tuần',oy:'Số vé',d:[['Số vé',[60,75,110,190,235],1]]}}
+A 425
+V 190+235
+E Thứ Bảy bán được $190$ vé, Chủ nhật bán được $235$ vé. Tổng là $190 + 235 = 425$ (vé).
+#TH t2 MH,TD
+Q Biểu đồ dưới đây cho biết giá của một loại rau trong bảy ngày. Có bao nhiêu lần giá rau giảm so với ngày liền trước?
+F {doan:{t:'Giá của một loại rau trong bảy ngày',x:['1','2','3','4','5','6','7'],y:[0,5,10,15,20,25],ox:'Ngày',oy:'Nghìn đồng/kg',d:[['Giá',[15,18,16,14,17,21,19],1]]}}
+A 3
+V [15,18,16,14,17,21,19].filter((v,i,a)=>i&&v<a[i-1]).length
+E Giá giảm vào ngày 3 (từ $18$ xuống $16$), ngày 4 (từ $16$ xuống $14$) và ngày 7 (từ $21$ xuống $19$). Vậy có $3$ lần.
+#VD t4 GQ
+Q Trên trục thẳng đứng của một biểu đồ đoạn thẳng, mỗi xăng-ti-mét biểu diễn $25$ sản phẩm và gốc trục ứng với $100$ sản phẩm. Điểm biểu diễn $240$ sản phẩm cách trục nằm ngang bao nhiêu xăng-ti-mét?
+N dữ kiện cho đủ bằng lời
+A 5,6
+V (240-100)/25
+E Vì gốc trục ứng với $100$ sản phẩm nên phần cần biểu diễn là $240 - 100 = 140$ (sản phẩm). Khoảng cách từ điểm đó đến trục nằm ngang là $140 : 25 = 5,6$ (cm).
+#VDC t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết quãng đường một người đi xe đạp đã đi được tính từ lúc xuất phát. Người đó dừng nghỉ một lần. Trong thời gian thực sự đạp xe, mỗi giờ người đó đi được bao nhiêu ki-lô-mét (biết tốc độ khi đạp xe không đổi)?
+F {doan:{t:'Quãng đường đi được của người đi xe đạp',x:['0','1','2','3','4','5'],y:[0,10,20,30,40,50,60],ox:'Thời gian (giờ)',oy:'Quãng đường (km)',d:[['Quãng đường',[0,14,28,28,42,56],1]]}}
+A 14
+V 56/4
+E Từ giờ thứ hai đến giờ thứ ba, quãng đường không đổi ($28$ km) nên người đó dừng nghỉ $1$ giờ. Thời gian thực sự đạp xe là $5 - 1 = 4$ (giờ). Mỗi giờ người đó đi được $56 : 4 = 14$ (km).
+
+## gioi CABDCDAB suy luận từ biểu đồ một đường, hai đường, dự đoán xu thế và phát hiện nhận xét sai trong tình huống thực tế.
+#TH t2 MH,TD
+Q Biểu đồ dưới đây cho biết số ca mắc cúm của một phường qua các tuần. Nhận xét nào sau đây đúng?
+F {doan:{t:'Số ca mắc cúm qua các tuần',x:['1','2','3','4','5','6'],y:[0,20,40,60,80,100],ox:'Tuần',oy:'Số ca',d:[['Số ca',[15,32,58,84,61,36],1]]}}
+* Số ca mắc tăng đến tuần 4 rồi giảm dần
+- Số ca mắc tăng liên tục trong sáu tuần
+- Số ca mắc giảm từ tuần 3
+- Số ca mắc tuần 6 ít hơn tuần 1
+V [true,false,84<58,36<15]
+E Số ca mắc tăng từ $15$ (tuần 1) lên $84$ (tuần 4), sau đó giảm còn $61$ và $36$. Số ca tuần 6 vẫn nhiều hơn tuần 1.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết giá một loại điện thoại qua các năm. Giai đoạn nào giá giảm với tỉ lệ phần trăm lớn nhất so với đầu giai đoạn?
+F {doan:{t:'Giá của một loại điện thoại',x:['2021','2022','2023','2024','2025'],y:[0,5,10,15,20,25],ox:'Năm',oy:'Triệu đồng',d:[['Giá',[20,16,12,8,6],1]]}}
+* 2023 – 2024
+- 2021 – 2022
+- 2022 – 2023
+- 2024 – 2025
+V (()=>{const r=[4/20,4/16,4/12,2/8],m=Math.max(...r);return [r[2],r[0],r[1],r[3]].map(v=>v===m)})()
+E Tỉ lệ giảm lần lượt là: $4 : 20 = 20\%$; $4 : 16 = 25\%$; $4 : 12 ≈ 33\%$; $2 : 8 = 25\%$. Tỉ lệ lớn nhất ở giai đoạn 2023 – 2024. Ba giai đoạn đầu cùng giảm $4$ triệu đồng nhưng giá đầu giai đoạn khác nhau.
+#VD t5 MH,GQ
+Q Biểu đồ dưới đây cho biết số xe vào và ra một bãi đỗ trong từng giờ. Lúc 7 giờ bãi có $20$ xe. Lúc 10 giờ bãi có bao nhiêu xe?
+F {doan:{t:'Số xe vào và ra bãi đỗ trong từng giờ',x:['7 – 8','8 – 9','9 – 10','10 – 11'],y:[0,10,20,30,40,50],ox:'Khoảng thời gian (giờ)',oy:'Số xe',d:[['Xe vào',[42,35,24,18],1],['Xe ra',[6,12,17,30],-1]]}}
+* $86$
+- $66$
+- $74$
+- $101$
+V 20+42+35+24-6-12-17
+E Từ 7 giờ đến 10 giờ có $42 + 35 + 24 = 101$ xe vào và $6 + 12 + 17 = 35$ xe ra. Lúc 10 giờ bãi có $20 + 101 - 35 = 86$ (xe). Phương án @2 quên $20$ xe có sẵn; phương án @3 tính cả khoảng từ 10 giờ đến 11 giờ.
+#VD t4 MH,TD
+Q Hai bạn vẽ biểu đồ đoạn thẳng cho cùng một bảng số liệu dưới đây. Bạn thứ nhất chọn trục đứng từ $0$ đến $500$; bạn thứ hai chọn trục đứng từ $400$ đến $450$, hai trục dài bằng nhau. Nhận xét nào sau đây đúng?
+F {tab:[['Năm','2022','2023','2024','2025'],['Số học sinh','410','418','429','440']]}
+* Hai biểu đồ cùng đúng nhưng biểu đồ của bạn thứ hai trông dốc hơn
+- Biểu đồ của bạn thứ hai sai vì trục đứng không bắt đầu từ $0$
+- Biểu đồ của bạn thứ hai cho thấy số học sinh tăng nhiều hơn thực tế
+- Biểu đồ của bạn thứ nhất trông dốc hơn
+V [50<500,false,false,500<50]
+E Cả hai biểu đồ biểu diễn đúng số liệu. Trên trục của bạn thứ hai, mỗi đơn vị được biểu diễn bởi độ dài lớn hơn nên đường gấp khúc dốc hơn và dễ thấy sự thay đổi. Mức tăng thực tế vẫn như nhau.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết tổng số trang sách Mai đã đọc tính đến cuối mỗi ngày. Ngày Mai đọc được nhiều trang nhất là
+F {doan:{t:'Tổng số trang sách đã đọc tính đến cuối mỗi ngày',x:['Hai','Ba','Tư','Năm','Sáu','Bảy'],y:[0,30,60,90,120,150],ox:'Thứ',oy:'Số trang',d:[['Số trang',[18,40,54,88,110,130],1]]}}
+* thứ Năm
+- thứ Bảy
+- thứ Ba
+- thứ Sáu
+V (()=>{const a=[18,40-18,54-40,88-54,110-88,130-110],m=Math.max(...a);return [a[3],a[5],a[1],a[4]].map(v=>v===m)})()
+E Số trang đọc trong từng ngày bằng hiệu của hai tổng liên tiếp: 18; 22; 14; 34; 22; 20. Ngày thứ Năm Mai đọc được nhiều nhất: $34$ trang. Phương án @2 nhầm tổng số trang với số trang đọc trong ngày.
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết lượng nước còn lại trong một bể. Biết mỗi giờ lượng nước chảy ra không đổi. Bể hết nước sau bao nhiêu giờ kể từ lúc bắt đầu?
+F {doan:{t:'Lượng nước còn lại trong bể',x:['0','1','2','3','4'],y:[0,200,400,600,800,1000],ox:'Thời gian (giờ)',oy:'Lượng nước (lít)',d:[['Lượng nước',[900,780,660,540,420],1]]}}
+* $7,5$ giờ
+- $3,5$ giờ
+- $9$ giờ
+- $8$ giờ
+V 900/120
+E Mỗi giờ lượng nước giảm $900 - 780 = 120$ (lít). Bể hết nước sau $900 : 120 = 7,5$ (giờ). Phương án @2 là thời gian tính từ giờ thứ tư: $420 : 120 = 3,5$ (giờ).
+#VD t5 MH,GQ
+Q Biểu đồ dưới đây cho biết số sản phẩm làm được của hai tổ. Tính đến hết tháng nào thì tổng số sản phẩm của tổ 2 lần đầu vượt tổng số sản phẩm của tổ 1?
+F {doan:{t:'Số sản phẩm làm được của hai tổ',x:['1','2','3','4','5'],y:[0,20,40,60,80,100],ox:'Tháng',oy:'Số sản phẩm',d:[['Tổ 1',[60,58,52,50,48],1],['Tổ 2',[40,50,64,72,85],-1]]}}
+* Tháng 4
+- Tháng 3
+- Tháng 5
+- Tháng 2
+V (()=>{let a=0,b=0,k=0;[[60,40],[58,50],[52,64],[50,72],[48,85]].forEach(([x,y],i)=>{a+=x;b+=y;if(!k&&b>a)k=i+1});return [4,3,5,2].map(v=>v===k)})()
+E Tổng của tổ 1 tính đến hết các tháng là 60; 118; 170; 220; của tổ 2 là 40; 90; 154; 226. Đến hết tháng 4, tổ 2 vượt tổ 1 ($226 > 220$). Phương án @2 là tháng đầu tiên tổ 2 làm được nhiều hơn tổ 1 trong một tháng.
+#VDC t3 MH,GQ
+Q Biểu đồ dưới đây cho biết mức thay đổi số học sinh của một trường so với năm liền trước. Năm 2020 trường có $500$ học sinh. Năm nào trường có nhiều học sinh nhất?
+F {doan:{t:'Mức thay đổi số học sinh so với năm liền trước',x:['2021','2022','2023','2024','2025'],y:[-40,-20,0,20,40,60],ox:'Năm',oy:'Số học sinh',d:[['Thay đổi',[30,45,20,-15,10],1]]}}
+* 2023
+- 2022
+- 2025
+- 2021
+V (()=>{let s=500;const a=[30,45,20,-15,10].map(v=>s+=v),m=Math.max(...a);return 2021+a.indexOf(m)})()
+E Số học sinh từng năm: năm 2021 có $530$; năm 2022 có $575$; năm 2023 có $595$; năm 2024 có $580$; năm 2025 có $590$. Vậy năm 2023 có nhiều học sinh nhất. Phương án @2 là năm có mức tăng lớn nhất.
+#VD t5 MH,GQ
+Q Biểu đồ dưới đây cho biết quãng đường đi được của hai xe cùng xuất phát từ một nơi, đi cùng chiều trên một con đường.
+F {doan:{t:'Quãng đường đi được của hai xe',x:['0','1','2','3','4'],y:[0,40,80,120,160,200],ox:'Thời gian (giờ)',oy:'Quãng đường (km)',d:[['Xe 1',[0,50,100,100,150],-1],['Xe 2',[0,40,80,120,160],1]]}}
++ Sau $2$ giờ, xe 1 đi được nhiều hơn xe 2 là $20$ km. || $100 - 80 = 20$ (km).
+- Xe 2 dừng lại một giờ trên đường. || Xe 1 dừng lại từ giờ thứ hai đến giờ thứ ba (quãng đường giữ nguyên $100$ km); xe 2 luôn đi.
+- Sau $4$ giờ, xe 1 vẫn đi trước xe 2. || Sau $4$ giờ, xe 1 đi được $150$ km, xe 2 đi được $160$ km.
++ Trong thời gian xe 1 dừng lại, xe 2 đã vượt xe 1. || Sau $2$ giờ xe 2 đi sau ($80 < 100$), sau $3$ giờ xe 2 đã đi trước ($120 > 100$).
+V [100-80===20,false,150>160,80<100&&120>100]
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết số lượt khách của một khu du lịch. Giá vé là $50$ nghìn đồng mỗi lượt.
+F {doan:{t:'Số lượt khách của khu du lịch',x:['2021','2022','2023','2024','2025'],y:[0,20,40,60,80,100],ox:'Năm',oy:'Nghìn lượt',d:[['Số lượt',[20,32,48,64,80],1]]}}
++ Năm 2025, số lượt khách gấp $4$ lần năm 2021. || $80 : 20 = 4$.
++ Năm 2023, tiền bán vé là $2,4$ tỉ đồng. || $48$ nghìn lượt với giá $50$ nghìn đồng: $48 · 50 = 2400$ (triệu đồng), tức là $2,4$ tỉ đồng.
+- Từ năm 2021 đến năm 2022, số lượt khách tăng nhiều hơn từ năm 2024 đến năm 2025. || Mức tăng lần lượt là $12$ nghìn lượt và $16$ nghìn lượt.
++ So với năm 2022, số lượt khách năm 2024 tăng 100%. || $(64 - 32) : 32 = 1$, tức là tăng 100%.
+V [80/20===4,48*50===2400,32-20>80-64,(64-32)/32===1]
+#TH t1 MH,GQ
+Q Biểu đồ dưới đây cho biết nhiệt độ của một thành phố trong một ngày mùa đông. Nhiệt độ cao nhất hơn nhiệt độ thấp nhất bao nhiêu độ C?
+F {doan:{t:'Nhiệt độ trong một ngày mùa đông',x:['1','5','9','13','17','21'],y:[-6,-4,-2,0,2,4,6,8],ox:'Thời điểm (giờ)',oy:'Nhiệt độ (°C)',d:[['Nhiệt độ',[-2,-4,1,7,4,0],1]]}}
+A 11
+V 7-(-4)
+E Nhiệt độ cao nhất là $7$ °C (lúc 13 giờ), thấp nhất là $-4$ °C (lúc 5 giờ). Hiệu là $7 - (-4) = 11$ (°C).
+#VD t4 GQ
+Q Trên trục thẳng đứng của biểu đồ đoạn thẳng, điểm biểu diễn $150$ tấn cách gốc trục $3$ cm, điểm biểu diễn $210$ tấn cách gốc trục $5$ cm. Gốc trục ứng với bao nhiêu tấn?
+N dữ kiện cho đủ bằng lời
+A 60
+V 150-3*(210-150)/(5-3)
+E Khoảng cách $5 - 3 = 2$ (cm) ứng với $210 - 150 = 60$ (tấn) nên mỗi xăng-ti-mét ứng với $30$ tấn. Gốc trục ứng với $150 - 3 · 30 = 60$ (tấn).
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết số tiền tiết kiệm của Bình tính đến cuối mỗi tháng. Bình muốn mua một chiếc xe đạp giá $2,5$ triệu đồng. Nếu từ tháng 6, mỗi tháng Bình để dành được số tiền bằng tháng 5 thì đến cuối tháng mấy Bình đủ tiền mua xe?
+F {doan:{t:'Số tiền tiết kiệm tính đến cuối mỗi tháng',x:['1','2','3','4','5'],y:[0,300,600,900,1200,1500],ox:'Tháng',oy:'Nghìn đồng',d:[['Số tiền',[200,450,650,1000,1300],1]]}}
+A 9
+V 5+Math.ceil((2500-1300)/(1300-1000))
+E Trong tháng 5, Bình để dành được $1300 - 1000 = 300$ (nghìn đồng). Số tiền còn thiếu là $2500 - 1300 = 1200$ (nghìn đồng), cần thêm $1200 : 300 = 4$ (tháng). Vậy đến cuối tháng 9 Bình đủ tiền mua xe.
+#VDC t5 MH,GQ
+Q Biểu đồ dưới đây cho biết số học sinh nam và nữ của một trường. Nếu mỗi năm sau năm 2025, số nam và số nữ tiếp tục thay đổi như giai đoạn 2024 – 2025 thì sau bao nhiêu năm kể từ năm 2025 số nữ bằng số nam?
+F {doan:{t:'Số học sinh nam và nữ của trường',x:['2022','2023','2024','2025'],y:[200,220,240,260,280,300,320],ox:'Năm',oy:'Số học sinh',d:[['Nam',[300,296,292,288],1],['Nữ',[220,226,232,238],-1]]}}
+A 5
+V (288-238)/((292-288)+(238-232))
+E Từ năm 2024 đến năm 2025, số nam giảm $292 - 288 = 4$, số nữ tăng $238 - 232 = 6$ nên khoảng cách giữa hai số giảm $4 + 6 = 10$ mỗi năm. Năm 2025 khoảng cách là $288 - 238 = 50$. Vậy sau $50 : 10 = 5$ (năm) thì số nữ bằng số nam (năm 2030, đều là $268$ học sinh).

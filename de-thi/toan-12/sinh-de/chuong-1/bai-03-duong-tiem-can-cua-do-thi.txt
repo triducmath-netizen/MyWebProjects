@@ -1,0 +1,359 @@
+@chapter Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@topic Bài 3. Đường tiệm cận của đồ thị hàm số
+@file bai-03-duong-tiem-can-cua-do-thi
+@slug bai3-duong-tiem-can
+@hinh bai-03
+@t1 Tìm tiệm cận ngang của đồ thị hàm số | Đường tiệm cận ngang và giới hạn của hàm số tại vô cực
+@t2 Tìm tiệm cận đứng của đồ thị hàm số | Đường tiệm cận đứng và giới hạn vô cực tại một điểm
+@t3 Tìm tiệm cận xiên của đồ thị hàm số | Đường tiệm cận xiên và cách xác định hệ số $a$, $b$
+@t4 Nhận biết tiệm cận qua đồ thị, bảng biến thiên | Hình ảnh hình học của các đường tiệm cận
+@t5 Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện | Điều kiện của tham số về các đường tiệm cận
+@t6 Bài toán thực tế về đường tiệm cận | Ý nghĩa thực tiễn của các đường tiệm cận
+
+## tb DBACBADC nhận biết và tìm tiệm cận ngang, tiệm cận đứng, tiệm cận xiên của đồ thị hàm số, đọc đồ thị và bảng biến thiên, ý nghĩa thực tế của tiệm cận.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ có $\lim\limits_{x → +∞} f(x) = 3$. Khẳng định nào sau đây đúng?
+* Đường thẳng $y = 3$ là tiệm cận ngang của đồ thị hàm số
+- Đường thẳng $x = 3$ là tiệm cận đứng của đồ thị hàm số
+- Đường thẳng $x = 3$ là tiệm cận ngang của đồ thị hàm số
+- Đồ thị hàm số không có tiệm cận ngang vì chưa biết $\lim\limits_{x → -∞} f(x)$
+N Câu lí thuyết về định nghĩa tiệm cận ngang, vẽ hình sẽ lộ đáp án.
+E Đường thẳng $y = y_0$ là tiệm cận ngang nếu $\lim\limits_{x → +∞} f(x) = y_0$ hoặc $\lim\limits_{x → -∞} f(x) = y_0$. Chỉ cần một trong hai giới hạn nên $y = 3$ là tiệm cận ngang; phương án @4 sai.
+#NB t2 TD
+Q Cho hàm số $y = f(x)$ xác định trên $ℝ \setminus \{2\}$ và có $\lim\limits_{x → 2^+} f(x) = -∞$. Khẳng định nào sau đây đúng?
+* Đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số
+- Đường thẳng $y = 2$ là tiệm cận ngang của đồ thị hàm số
+- Đường thẳng $x = -2$ là tiệm cận đứng của đồ thị hàm số
+- Đường thẳng $x = 2$ không là tiệm cận đứng vì chưa biết $\lim\limits_{x → 2^-} f(x)$
+N Câu lí thuyết về định nghĩa tiệm cận đứng, vẽ hình sẽ lộ đáp án.
+E Chỉ cần một trong các giới hạn một bên của $f(x)$ khi $x → 2^+$ hoặc $x → 2^-$ bằng $+∞$ hoặc $-∞$ thì $x = 2$ là tiệm cận đứng. Vì $\lim\limits_{x → 2^+} f(x) = -∞$ nên $x = 2$ là tiệm cận đứng.
+#NB t4 GT
+Q Cho hàm số $y = f(x)$ có đồ thị như hình bên. Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số lần lượt là các đường thẳng
+F {ax:[-3.4,5.4,-2.4,6],u:34,xt:[],yt:[],tx:[[1.32,-0.42,'1',{size:16}],[-0.32,2.42,'2',{size:16}]],fn:[{f:'2+1/(x-1)',a:-3.4,b:0.99},{f:'2+1/(x-1)',a:1.01,b:5.4}],p:{a:[1,-2.4],b:[1,6],c:[-3.4,2],d:[5.4,2]},ds:['a b','c d']}
+* $x = 1$ và $y = 2$
+- $x = 2$ và $y = 1$
+- $x = -1$ và $y = 2$
+- $x = 1$ và $y = -2$
+E Khi $x$ dần tới $1$, đồ thị tiến sát đường thẳng $x = 1$ và đi ra vô tận nên $x = 1$ là tiệm cận đứng. Khi $x → \pm ∞$, đồ thị tiến sát đường thẳng $y = 2$ nên $y = 2$ là tiệm cận ngang. Phương án @2 đổi nhầm vai trò của hai đường.
+#TH t5 TD
+Q Biết đồ thị hàm số $y = \dfrac{ax + 1}{3 - x}$ ($a$ là số thực) có tiệm cận ngang là đường thẳng $y = -4$. Giá trị của $a$ bằng
+* $4$
+- $-4$
+- $3$
+- $-12$
+N Vẽ đồ thị sẽ lộ công thức hàm số cần tìm.
+V ints(a=>nr((a*1e7+1)/(3-1e7),-4,1e-3),-20,20)[0]
+E $\lim\limits_{x → +∞} \dfrac{ax + 1}{3 - x} = \lim\limits_{x → +∞} \dfrac{a + \frac{1}{x}}{\frac{3}{x} - 1} = -a$, tương tự khi $x → -∞$. Tiệm cận ngang là $y = -a$. Từ $-a = -4$ suy ra $a = 4$. Phương án @2 quên dấu trừ của $x$ ở mẫu.
+#NB t3 TD
+Q Tiệm cận xiên của đồ thị hàm số $y = 2x - 1 + \dfrac{3}{x + 2}$ là đường thẳng
+* $y = 2x - 1$
+- $y = 2x + 3$
+- $y = x + 2$
+- $y = -2x + 1$
+N Vẽ đồ thị sẽ lộ tiệm cận xiên.
+V [x=>2*x-1,x=>2*x+3,x=>x+2,x=>1-2*x].map(g=>nr(2e6-1+3/(1e6+2)-g(1e6),0,1e-3))
+E Ta có $\lim\limits_{x → +∞} \left[y - (2x - 1)\right] = \lim\limits_{x → +∞} \dfrac{3}{x + 2} = 0$, tương tự khi $x → -∞$. Vậy tiệm cận xiên là đường thẳng $y = 2x - 1$.
+#TH t2 TD
+Q Đồ thị của hàm số nào sau đây không có tiệm cận đứng?
+* $y = \dfrac{x^2 - 1}{x - 1}$
+- $y = \dfrac{1}{x}$
+- $y = \dfrac{x + 1}{x - 2}$
+- $y = \dfrac{x^2 + 1}{x}$
+V [x=>(x*x-1)/(x-1),x=>1/x,x=>(x+1)/(x-2),x=>(x*x+1)/x].map((f,i)=>Math.abs(f([1,0,2,0][i]+1e-6))<100)
+E Với $x ≠ 1$: $\dfrac{x^2 - 1}{x - 1} = x + 1$ nên $\lim\limits_{x → 1} y = 2$ là số hữu hạn, đồ thị không có tiệm cận đứng. Đồ thị các hàm số ở phương án @2, @3, @4 lần lượt có tiệm cận đứng $x = 0$, $x = 2$, $x = 0$. Mẫu bằng $0$ chưa đủ để kết luận có tiệm cận đứng.
+#TH t4 GT
+Q Cho hàm số $y = f(x)$ xác định trên $ℝ \setminus \{1\}$ và có bảng biến thiên như hình bên. Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số là
+F {bbt:{x:['−∞','1','+∞'],d:['−','||','−'],y:[['2','h'],['||','−∞','l','+∞','h'],['5','l']],cw:170}}
+* $3$
+- $1$
+- $2$
+- $0$
+V new Set([2,5]).size+1
+E Từ bảng biến thiên: $\lim\limits_{x → -∞} f(x) = 2$ và $\lim\limits_{x → +∞} f(x) = 5$ nên đồ thị có hai tiệm cận ngang $y = 2$, $y = 5$; $\lim\limits_{x → 1^-} f(x) = -∞$ nên có một tiệm cận đứng $x = 1$. Tổng cộng có $3$ tiệm cận. Phương án @3 chỉ đếm một tiệm cận ngang.
+#TH t6 MH,TD tt
+Q Chi phí để một xưởng sản xuất $x$ chiếc ghế là $C(x) = 3x + 60$ (trăm nghìn đồng). Khi đó $f(x) = \dfrac{C(x)}{x}$ là chi phí trung bình cho mỗi chiếc ghế. Đồ thị hàm số $f(x)$ có tiệm cận ngang $y = 3$. Điều này cho biết
+* khi số ghế sản xuất càng lớn thì chi phí trung bình mỗi chiếc càng gần $300$ nghìn đồng
+- chi phí trung bình mỗi chiếc ghế luôn bằng $300$ nghìn đồng
+- chi phí trung bình mỗi chiếc ghế không vượt quá $300$ nghìn đồng
+- chỉ được sản xuất tối đa $3$ chiếc ghế
+N Đề đã cho biết tiệm cận ngang, chỉ hỏi ý nghĩa thực tế.
+V (f=>[nr(f(1e7),3,1e-3),f(10)===3,f(10)<=3,false])(x=>(3*x+60)/x)
+E $f(x) = 3 + \dfrac{60}{x}$ nên $\lim\limits_{x → +∞} f(x) = 3$: khi $x$ rất lớn, chi phí trung bình gần bằng $3$ trăm nghìn đồng, tức là $300$ nghìn đồng. Vì $\dfrac{60}{x} > 0$ nên chi phí trung bình luôn lớn hơn $300$ nghìn đồng, phương án @3 sai.
+#TH t3 TD,GQ
+Q Cho hàm số $y = \dfrac{x^2 + 2x - 1}{x - 1}$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:
++ Với mọi $x ≠ 1$, ta có $y = x + 3 + \dfrac{2}{x - 1}$. || $(x + 3)(x - 1) + 2 = x^2 + 2x - 3 + 2 = x^2 + 2x - 1$ nên đẳng thức đúng với mọi $x ≠ 1$.
++ Đường thẳng $x = 1$ là tiệm cận đứng của $(C)$. || $\lim\limits_{x → 1^+} y = \lim\limits_{x → 1^+} \left(x + 3 + \dfrac{2}{x - 1}\right) = +∞$ nên $x = 1$ là tiệm cận đứng.
+- Đường thẳng $y = x + 2$ là tiệm cận xiên của $(C)$. || $\lim\limits_{x → \pm∞} \left[y - (x + 3)\right] = \lim\limits_{x → \pm∞} \dfrac{2}{x - 1} = 0$ nên tiệm cận xiên là $y = x + 3$, không phải $y = x + 2$.
++ Tiệm cận xiên của $(C)$ đi qua điểm $A(-3; 0)$. || Tiệm cận xiên là $y = x + 3$; thay $x = -3$ được $y = 0$ nên đường thẳng đi qua $A(-3; 0)$.
+N Vẽ đồ thị sẽ lộ các đường tiệm cận.
+V (f=>[[0,2,5].every(x=>nr(f(x),x+3+2/(x-1))),f(1+1e-7)>1e5,nr(f(1e6),1e6+2,1e-2),nr(f(1e6)-1e6,3,1e-2)&&-3+3===0])(x=>(x*x+2*x-1)/(x-1))
+#TH t6 MH,TD tt
+Q Để loại bỏ $p\%$ một loại tảo độc khỏi một hồ nước, người ta ước tính chi phí cần bỏ ra là $C(p) = \dfrac{60p}{100 - p}$ (triệu đồng), với $0 ≤ p < 100$. Xét tính đúng sai của các khẳng định sau:
++ Để loại bỏ $50\%$ tảo độc, cần chi $60$ triệu đồng. || $C(50) = \dfrac{60 · 50}{100 - 50} = 60$ (triệu đồng).
+- Đồ thị hàm số $C(p)$ có tiệm cận đứng là đường thẳng $p = 60$. || Mẫu bằng $0$ khi $p = 100$ và $\lim\limits_{p → 100^-} C(p) = +∞$ nên tiệm cận đứng là $p = 100$.
++ Khi $p$ càng gần $100$ thì chi phí càng tăng lên rất lớn, nên không thể loại bỏ được $100\%$ tảo độc. || $\lim\limits_{p → 100^-} \dfrac{60p}{100 - p} = +∞$ nên chi phí tăng vượt mọi mức khi $p$ dần tới $100$; hàm số không xác định tại $p = 100$.
+- Với $540$ triệu đồng, người ta loại bỏ được $95\%$ tảo độc. || $\dfrac{60p}{100 - p} = 540 \Leftrightarrow 60p = 54000 - 540p \Leftrightarrow p = 90$. Chỉ loại bỏ được $90\%$ tảo độc.
+N Vẽ đồ thị sẽ lộ tiệm cận đứng cần xác định.
+V (C=>[C(50)===60,C(60-1e-7)>1e5,C(100-1e-7)>1e5,nr(C(95),540)])(p=>60*p/(100-p))
+#TH t5 TD
+Q Biết đồ thị hàm số $y = \dfrac{ax + 1}{x + b}$ ($a$, $b$ là các số thực) có tiệm cận đứng $x = 3$ và tiệm cận ngang $y = 2$. Tính $a + b$.
+N Vẽ đồ thị sẽ lộ công thức hàm số cần tìm.
+A -1
+V 2+(-3)
+E Tiệm cận ngang là $y = a$ nên $a = 2$. Tiệm cận đứng là $x = -b$ nên $-b = 3$, tức là $b = -3$ (khi đó tử $2x + 1$ khác $0$ tại $x = 3$, thoả mãn). Vậy $a + b = -1$.
+#TH t3 TD
+Q Đồ thị hàm số $y = \dfrac{2x^2 + 7x - 1}{x + 2}$ có tiệm cận xiên là đường thẳng $y = ax + b$. Tính $a + b$.
+N Vẽ đồ thị sẽ lộ tiệm cận xiên.
+A 5
+V (f=>(a=>a+Math.round(f(1e5)-a*1e5))(Math.round(f(1e6)/1e6)))(x=>(2*x*x+7*x-1)/(x+2))
+E Chia tử cho mẫu: $y = 2x + 3 - \dfrac{7}{x + 2}$. Vì $\lim\limits_{x → \pm∞} \left[y - (2x + 3)\right] = \lim\limits_{x → \pm∞} \dfrac{-7}{x + 2} = 0$ nên tiệm cận xiên là $y = 2x + 3$. Vậy $a = 2$, $b = 3$ và $a + b = 5$.
+#VD t6 MH tt
+Q Số dân của một thị trấn sau $t$ năm kể từ năm $2020$ được ước tính bởi $N(t) = \dfrac{45t + 60}{t + 3}$ (nghìn người), $t ≥ 0$. Theo mô hình này, số dân luôn tăng nhưng không bao giờ vượt quá $a$ nghìn người, với $a$ là số nhỏ nhất có thể. Tìm $a$.
+A 45
+V Math.round((45*1e8+60)/(1e8+3))
+E $N(t) = 45 - \dfrac{75}{t + 3}$ nên $N'(t) = \dfrac{75}{(t + 3)^2} > 0$: số dân luôn tăng và $N(t) < 45$ với mọi $t ≥ 0$. Mặt khác $\lim\limits_{t → +∞} N(t) = 45$ nên số dân gần $45$ nghìn người tuỳ ý, không có ngưỡng nào nhỏ hơn. Vậy $a = 45$.
+#VD t1 GQ
+Q Hai đường tiệm cận của đồ thị hàm số $y = \dfrac{3x + 1}{x - 4}$ cùng với hai trục toạ độ tạo thành một hình chữ nhật. Tính diện tích hình chữ nhật đó.
+N Vẽ đồ thị sẽ lộ hai đường tiệm cận.
+A 12
+V 4*Math.round((3e8+1)/(1e8-4))
+E $\lim\limits_{x → \pm∞} y = 3$ nên tiệm cận ngang là $y = 3$; $\lim\limits_{x → 4^+} y = +∞$ nên tiệm cận đứng là $x = 4$. Hình chữ nhật giới hạn bởi $x = 0$, $x = 4$, $y = 0$, $y = 3$ có diện tích $4 · 3 = 12$.
+
+## kha ACDBCBDA tiệm cận của đồ thị hàm số chứa căn, đếm số tiệm cận, đọc đồ thị và bảng biến thiên, tham số, bài toán về nồng độ, chất phóng xạ, chu vi mảnh vườn.
+#TH t1 TD
+Q Tất cả các tiệm cận ngang của đồ thị hàm số $y = \dfrac{\sqrt{4x^2 + 3}}{x}$ là
+* $y = 2$ và $y = -2$
+- $y = 2$
+- $y = 4$ và $y = -4$
+- $y = 4$
+N Vẽ đồ thị sẽ lộ các tiệm cận ngang.
+V (f=>[[2,-2],[2],[4,-4],[4]].map(s=>eq(s,[...new Set([Math.round(f(1e6)),Math.round(f(-1e6))])])))(x=>Math.sqrt(4*x*x+3)/x)
+E Khi $x > 0$: $y = \sqrt{4 + \dfrac{3}{x^2}}$ nên $\lim\limits_{x → +∞} y = 2$. Khi $x < 0$: $y = -\sqrt{4 + \dfrac{3}{x^2}}$ nên $\lim\limits_{x → -∞} y = -2$. Đồ thị có hai tiệm cận ngang $y = 2$ và $y = -2$. Phương án @2 quên rằng $\sqrt{x^2} = -x$ khi $x < 0$.
+#TH t2 TD
+Q Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \dfrac{x^2 - 3x + 2}{x^2 - 4x + 3}$ là
+* $2$
+- $3$
+- $1$
+- $4$
+N Vẽ đồ thị sẽ lộ số tiệm cận.
+V (f=>[1,3].filter(a=>Math.abs(f(a+1e-6))>1e4).length+new Set([rd(f(1e7),3),rd(f(-1e7),3)]).size)(x=>(x*x-3*x+2)/(x*x-4*x+3))
+E Tập xác định: $ℝ \setminus \{1; 3\}$. Ta có $y = \dfrac{(x - 1)(x - 2)}{(x - 1)(x - 3)} = \dfrac{x - 2}{x - 3}$ với $x ≠ 1$, $x ≠ 3$. Do đó $\lim\limits_{x → 1} y = \dfrac{1}{2}$, $\lim\limits_{x → 3^+} y = +∞$: chỉ có một tiệm cận đứng $x = 3$. Tiệm cận ngang là $y = 1$. Tổng số là $2$. Phương án @2 tính cả $x = 1$ là tiệm cận đứng.
+#VD t2 TD,GQ
+Q Đồ thị hàm số $y = \dfrac{\sqrt{x + 4} - 2}{x^2 + x}$ có tất cả các tiệm cận đứng là
+* $x = -1$
+- $x = 0$
+- $x = 0$ và $x = -1$
+- $x = -4$
+N Vẽ đồ thị sẽ lộ tiệm cận đứng.
+V (f=>[[-1],[0],[0,-1],[-4]].map(s=>eq(s,[0,-1,-4].filter(a=>Math.abs(f(a+1e-6))>1e4))))(x=>(Math.sqrt(x+4)-2)/(x*x+x))
+E Tập xác định: $x ≥ -4$, $x ≠ 0$, $x ≠ -1$. Nhân liên hợp: $y = \dfrac{x}{x(x + 1)(\sqrt{x + 4} + 2)} = \dfrac{1}{(x + 1)(\sqrt{x + 4} + 2)}$.
+E Do đó $\lim\limits_{x → 0} y = \dfrac{1}{4}$ nên $x = 0$ không là tiệm cận đứng; $\lim\limits_{x → -1^+} y = +∞$ nên $x = -1$ là tiệm cận đứng. Phương án @3 chỉ xét mẫu bằng $0$.
+#TH t4 GT
+Q Đồ thị hàm số $y = f(x)$ như hình bên có tiệm cận xiên là đường thẳng
+F {ax:[-3.4,4.8,-3.6,6.4],u:34,O:'ne',xt:[],yt:[],tx:[[1.32,-0.42,'1',{size:16}],[-1.35,0.42,'−1',{size:16}],[-0.3,1.35,'1',{size:16}]],fn:[{f:'x+1+1/(x-1)',a:-3.4,b:0.99},{f:'x+1+1/(x-1)',a:1.01,b:4.8}],p:{a:[1,-3.6],b:[1,6.4],c:[-3.4,-2.4],d:[4.8,5.8]},ds:['a b','c d']}
+* $y = x + 1$
+- $y = x - 1$
+- $y = -x + 1$
+- $x = 1$
+V [[0,1,-1,0],[0,-1,1,0],[0,1,1,0],[1,0,1,1]].map(p=>p[0]===0&&p[1]===1&&p[2]===-1)
+E Đồ thị tiến sát đường thẳng (nét đứt) đi qua hai điểm $(0; 1)$ và $(-1; 0)$ khi $x → \pm∞$. Đường thẳng đó có phương trình $y = x + 1$. Đường thẳng $x = 1$ ở phương án @4 là tiệm cận đứng.
+#VD t5 TD,GQ
+Q Tìm tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \dfrac{x + 1}{x^2 - 2x + m}$ có đúng hai tiệm cận đứng.
+* $m < 1$ và $m ≠ -3$
+- $m < 1$
+- $m > 1$
+- $m ≤ 1$ và $m ≠ -3$
+N Đồ thị phụ thuộc tham số m.
+V (h=>[m=>m<1&&m!==-3,m=>m<1,m=>m>1,m=>m<=1&&m!==-3].map(p=>[-5,-3,-1,0,1,2].every(m=>p(m)===h(m))))(m=>rts(1,-2,m).filter(r=>Math.abs(r+1)>1e-9).length===2)
+E Đồ thị có hai tiệm cận đứng khi mẫu $x^2 - 2x + m$ có hai nghiệm phân biệt đều khác $-1$: $\Delta' = 1 - m > 0$ và $(-1)^2 - 2 · (-1) + m ≠ 0$, tức là $m < 1$ và $m ≠ -3$. Khi $m = -3$: $y = \dfrac{x + 1}{(x + 1)(x - 3)}$ chỉ có một tiệm cận đứng $x = 3$. Phương án @2 bỏ sót trường hợp này.
+#VD t5 GQ
+Q Tìm giá trị của tham số $m$ để tiệm cận xiên của đồ thị hàm số $y = \dfrac{x^2 + mx + 1}{x - 1}$ đi qua điểm $A(1; 4)$.
+* $m = 2$
+- $m = 3$
+- $m = 4$
+- $m = -2$
+N Đồ thị phụ thuộc tham số m.
+V [2,3,4,-2].map(m=>(f=>nr(f(1e5)-1e5+1,4,1e-2))(x=>(x*x+m*x+1)/(x-1)))
+E Chia tử cho mẫu: $y = x + m + 1 + \dfrac{m + 2}{x - 1}$. Với $m ≠ -2$, tiệm cận xiên là $y = x + m + 1$. Đường thẳng đi qua $A(1; 4)$ khi $4 = 1 + m + 1$, tức là $m = 2$ (thoả mãn). Phương án @2 do lấy nhầm tiệm cận xiên là $y = x + m$.
+#TH t6 MH,TD tt
+Q Khối lượng còn lại của một mẫu chất phóng xạ sau $t$ ngày được cho bởi $m(t) = 20e^{-0,02t}$ (gam), $t ≥ 0$. Khẳng định nào sau đây đúng?
+* Đồ thị có tiệm cận ngang $y = 0$: sau thời gian rất dài, khối lượng còn lại gần bằng $0$ gam
+- Đồ thị có tiệm cận ngang $y = 20$: sau thời gian rất dài, khối lượng còn lại gần bằng $20$ gam
+- Đồ thị có tiệm cận đứng $t = 0$: ban đầu khối lượng chất phóng xạ lớn vô hạn
+- Đồ thị không có tiệm cận: khối lượng giảm đều mỗi ngày $0,02$ gam
+N Vẽ đồ thị sẽ lộ tiệm cận.
+V (m=>[nr(m(2000),0),nr(m(2000),20),m(1e-9)>1e4,nr(m(1)-m(2),.02)])(t=>20*Math.exp(-.02*t))
+E $\lim\limits_{t → +∞} 20e^{-0,02t} = 0$ nên đồ thị có tiệm cận ngang $y = 0$, nghĩa là sau thời gian rất dài lượng chất phóng xạ còn lại gần như bằng $0$. Phương án @2 nhầm với khối lượng ban đầu $m(0) = 20$; vì $m(0)$ hữu hạn nên $t = 0$ không là tiệm cận đứng.
+#VD t3 TD,GQ
+Q Khi $x → +∞$, đồ thị hàm số $y = \sqrt{x^2 + 4x}$ có tiệm cận xiên là đường thẳng
+* $y = x + 2$
+- $y = x + 4$
+- $y = x$
+- $y = -x - 2$
+N Vẽ đồ thị sẽ lộ tiệm cận xiên.
+V [x=>x+2,x=>x+4,x=>x,x=>-x-2].map(g=>nr(Math.sqrt(1e10+4e5),g(1e5),1e-3))
+E $a = \lim\limits_{x → +∞} \dfrac{\sqrt{x^2 + 4x}}{x} = \lim\limits_{x → +∞} \sqrt{1 + \dfrac{4}{x}} = 1$; $b = \lim\limits_{x → +∞} \left(\sqrt{x^2 + 4x} - x\right) = \lim\limits_{x → +∞} \dfrac{4x}{\sqrt{x^2 + 4x} + x} = \dfrac{4}{1 + 1} = 2$. Vậy tiệm cận xiên khi $x → +∞$ là $y = x + 2$. Phương án @4 là tiệm cận xiên khi $x → -∞$.
+#VD t4 GT,TD
+Q Cho hàm số $y = f(x)$ xác định trên $ℝ \setminus \{-1; 2\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {bbt:{x:['−∞','−1','2','+∞'],d:['+','||','+','||','+'],y:[['1','l'],['||','+∞','h','−∞','l'],['||','5','h','−∞','l'],['3','h']],cw:170}}
++ Đường thẳng $x = -1$ là tiệm cận đứng của đồ thị hàm số. || $\lim\limits_{x → -1^-} f(x) = +∞$ (và $\lim\limits_{x → -1^+} f(x) = -∞$) nên $x = -1$ là tiệm cận đứng.
+- Đường thẳng $x = 2$ không phải là tiệm cận đứng vì $\lim\limits_{x → 2^-} f(x) = 5$. || Chỉ cần một giới hạn một bên bằng vô cực: $\lim\limits_{x → 2^+} f(x) = -∞$ nên $x = 2$ vẫn là tiệm cận đứng.
++ Đồ thị hàm số có đúng hai tiệm cận ngang. || $\lim\limits_{x → -∞} f(x) = 1$, $\lim\limits_{x → +∞} f(x) = 3$ nên có hai tiệm cận ngang $y = 1$ và $y = 3$.
++ Đồ thị hàm số $g(x) = \dfrac{1}{f(x)}$ có hai tiệm cận ngang $y = 1$ và $y = \dfrac{1}{3}$. || $\lim\limits_{x → -∞} g(x) = \dfrac{1}{1} = 1$ và $\lim\limits_{x → +∞} g(x) = \dfrac{1}{3}$.
+V (L=>[!isFinite(L.a[0])||!isFinite(L.a[1]),isFinite(L.b[0])&&isFinite(L.b[1]),new Set(L.v).size===2,1/L.v[0]===1&&1/L.v[1]===1/3])({a:[1/0,-1/0],b:[5,-1/0],v:[1,3]})
+#VD t6 MH,TD tt
+Q Một mảnh vườn hình chữ nhật có diện tích $100$ m$^2$, độ dài một cạnh là $x$ (m), $x > 0$. Gọi $P(x)$ (m) là chu vi của mảnh vườn. Xét tính đúng sai của các khẳng định sau:
++ $P(x) = 2x + \dfrac{200}{x}$. || Cạnh còn lại dài $\dfrac{100}{x}$ (m) nên $P(x) = 2\left(x + \dfrac{100}{x}\right) = 2x + \dfrac{200}{x}$.
++ Đồ thị hàm số $y = P(x)$ có tiệm cận đứng $x = 0$. || $\lim\limits_{x → 0^+} \left(2x + \dfrac{200}{x}\right) = +∞$ nên $x = 0$ là tiệm cận đứng.
+- Đồ thị hàm số $y = P(x)$ có tiệm cận xiên $y = 2x + 200$. || $\lim\limits_{x → +∞} \left[P(x) - 2x\right] = \lim\limits_{x → +∞} \dfrac{200}{x} = 0$ nên tiệm cận xiên là $y = 2x$.
++ Khi cạnh $x$ rất lớn, chu vi mảnh vườn gần bằng $2x$ nhưng luôn lớn hơn $2x$. || $P(x) - 2x = \dfrac{200}{x} > 0$ và dần tới $0$ khi $x → +∞$: cạnh còn lại rất nhỏ nên chu vi gần bằng hai lần cạnh $x$.
+N Vẽ đồ thị sẽ lộ các tiệm cận; mảnh vườn là hình chữ nhật đơn giản.
+V (P=>[[4,5,20].every(x=>nr(2*(x+100/x),2*x+200/x)),P(1e-6)>1e5,nr(P(1e6)-2e6,200,1),P(1e6)>2e6&&nr(P(1e6)-2e6,0,1e-2)])(x=>2*(x+100/x))
+#VD t5 GQ
+Q Gọi $I$ là giao điểm của hai đường tiệm cận của đồ thị hàm số $y = \dfrac{2x - 1}{x - m}$ ($m$ là tham số dương, $m ≠ \dfrac{1}{2}$). Tìm $m$ để $OI = 2\sqrt{5}$, với $O$ là gốc toạ độ.
+N Đồ thị phụ thuộc tham số m.
+A 4
+V ints(m=>m>0&&m*m+4===20)[0]
+E Đồ thị có tiệm cận đứng $x = m$, tiệm cận ngang $y = 2$ nên $I(m; 2)$. $OI = \sqrt{m^2 + 4} = 2\sqrt{5} \Leftrightarrow m^2 + 4 = 20 \Leftrightarrow m = \pm 4$. Vì $m > 0$ nên $m = 4$.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có $\lim\limits_{x → +∞} f(x) = 3$ và $\lim\limits_{x → -∞} f(x) = -1$. Đồ thị hàm số $g(x) = \dfrac{2f(x) + 1}{f(x) - 1}$ có hai tiệm cận ngang $y = a$ và $y = b$. Tính $a + b$.
+N Hàm số f(x) không có công thức cụ thể để vẽ.
+A 4
+V (h=>h(3)+h(-1))(u=>(2*u+1)/(u-1))
+E $\lim\limits_{x → +∞} g(x) = \dfrac{2 · 3 + 1}{3 - 1} = \dfrac{7}{2}$; $\lim\limits_{x → -∞} g(x) = \dfrac{2 · (-1) + 1}{-1 - 1} = \dfrac{1}{2}$. Hai tiệm cận ngang là $y = \dfrac{7}{2}$ và $y = \dfrac{1}{2}$ nên $a + b = 4$.
+#VD t6 MH,GQ tt
+Q Một bể đang chứa $500$ lít nước tinh khiết. Người ta bơm vào bể nước muối có nồng độ $20$ gam/lít với tốc độ $25$ lít/phút và khuấy đều (bể đủ lớn, không có nước chảy ra). Sau thời gian đủ dài, nồng độ muối trong bể tăng dần tới gần giá trị bao nhiêu gam/lít?
+A 20
+V Math.round(500*1e9/(500+25*1e9))
+E Sau $t$ phút, trong bể có $500 + 25t$ (lít) nước và $20 · 25t = 500t$ (gam) muối. Nồng độ muối là $C(t) = \dfrac{500t}{500 + 25t} = \dfrac{20t}{20 + t}$ (gam/lít). Vì $\lim\limits_{t → +∞} C(t) = 20$ nên đồ thị hàm số $C(t)$ có tiệm cận ngang $y = 20$: nồng độ muối tăng dần tới gần $20$ gam/lít.
+#VDC t5 TD,GQ
+Q Tính tổng tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \dfrac{x - 1}{x^2 - 2mx + m + 2}$ có đúng một tiệm cận đứng.
+N Đồ thị phụ thuộc tham số m.
+A 4
+V ints(m=>{const r=rts(1,-2*m,m+2);return r.length===1||(r.length===2&&r.some(x=>ok(x,1)))}).reduce((a,b)=>a+b,0)
+E Xét mẫu $g(x) = x^2 - 2mx + m + 2$, $\Delta' = m^2 - m - 2$.
+E Trường hợp 1: $g(x)$ có nghiệm kép: $m^2 - m - 2 = 0 \Leftrightarrow m = -1$ hoặc $m = 2$. Khi đó mẫu là $(x + 1)^2$ hoặc $(x - 2)^2$, đồ thị có đúng một tiệm cận đứng (thoả mãn).
+E Trường hợp 2: $g(x)$ có hai nghiệm phân biệt, trong đó một nghiệm là $x = 1$: $g(1) = 3 - m = 0 \Leftrightarrow m = 3$. Khi đó $y = \dfrac{x - 1}{(x - 1)(x - 5)}$ có đúng một tiệm cận đứng $x = 5$ (thoả mãn).
+E Vậy $m ∈ \{-1; 2; 3\}$, tổng bằng $4$.
+
+## gioi CBADADBC đếm tiệm cận của đồ thị hàm số hợp, tiệm cận của đồ thị hàm số chứa căn, biện luận theo tham số, bài toán thấu kính, nồng độ dung dịch, chi phí trung bình.
+#VD t4 GT,TD
+Q Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $g(x) = \dfrac{1}{f(x) + 4}$ là
+F {ax:[-2.4,4.2,-5.2,2.4],u:40,O:'nw',xt:[],yt:[[-4,'']],tx:[[-1,0.4,'−1',{size:16}],[2,0.4,'2',{size:16}],[3.25,-0.42,'3',{size:16}],[0.4,-4.35,'−4',{size:16}]],fn:['x*x*x-3*x*x'],p:{A:[-1,-4],A1:[-1,0],B:[2,-4],B1:[2,0]},ds:['A A1','A B','B B1']}
+* $3$
+- $2$
+- $4$
+- $1$
+V (f=>[-1,2].filter(a=>nr(f(a),-4)).length+1)(x=>x**3-3*x*x)
+E Mẫu bằng $0$ khi $f(x) = -4$. Đường thẳng $y = -4$ cắt đồ thị tại điểm có hoành độ $-1$ và tiếp xúc với đồ thị tại điểm có hoành độ $2$, nên $f(x) + 4 = 0$ tại $x = -1$ và $x = 2$; tử bằng $1 ≠ 0$ nên có hai tiệm cận đứng. Vì $\lim\limits_{x → \pm∞} f(x) = \pm∞$ nên $\lim\limits_{x → \pm∞} g(x) = 0$: có một tiệm cận ngang $y = 0$. Tổng số là $3$. Phương án @2 bỏ quên tiệm cận ngang.
+#VD t4 GT,TD
+Q Cho hàm số $y = f(x)$ liên tục trên $ℝ$ và có bảng biến thiên như hình bên. Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $g(x) = \dfrac{1}{2f(x) + 3}$ là
+F {bbt:{x:['−∞','0','+∞'],d:['−','0','+'],y:[['+∞','h'],['−3','l'],['1','m']],cw:160}}
+* $4$
+- $3$
+- $2$
+- $5$
+V (L=>[[1/0,-3],[-3,1]].filter(p=>(p[0]+1.5)*(p[1]+1.5)<0).length+new Set(L.map(u=>1/(2*u+3))).size)([1/0,1])
+E Mẫu bằng $0$ khi $f(x) = -\dfrac{3}{2}$. Vì $-3 < -\dfrac{3}{2} < 1$ nên phương trình có một nghiệm trên $(-∞; 0)$ và một nghiệm trên $(0; +∞)$: có hai tiệm cận đứng. Khi $x → -∞$, $f(x) → +∞$ nên $g(x) → 0$; khi $x → +∞$, $f(x) → 1$ nên $g(x) → \dfrac{1}{5}$: có hai tiệm cận ngang $y = 0$, $y = \dfrac{1}{5}$. Tổng số là $4$. Phương án @2 bỏ sót một tiệm cận ngang.
+#VD t5 GQ
+Q Gọi $I$ là giao điểm của tiệm cận đứng và tiệm cận xiên của đồ thị hàm số $y = \dfrac{x^2 - mx + 2}{x - 1}$ ($m$ là tham số, $m ≠ 3$). Tìm $m$ để $I$ thuộc đường thẳng $y = 3x + 1$.
+* $m = -2$
+- $m = 2$
+- $m = -3$
+- $m = 6$
+N Đồ thị phụ thuộc tham số m.
+V [-2,2,-3,6].map(m=>nr(1+(1-m),3*1+1))
+E $y = x + 1 - m + \dfrac{3 - m}{x - 1}$. Với $m ≠ 3$, tiệm cận đứng là $x = 1$, tiệm cận xiên là $y = x + 1 - m$ nên $I(1; 2 - m)$. $I$ thuộc đường thẳng $y = 3x + 1$ khi $2 - m = 4 \Leftrightarrow m = -2$. Phương án @3 do lấy nhầm tiệm cận xiên là $y = x - m$.
+#VD t5 TD,GQ
+Q Tìm tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \dfrac{x + 3}{\sqrt{mx^2 + 1}}$ có hai tiệm cận ngang.
+* $m > 0$
+- $m ≥ 0$
+- $m < 0$
+- $m ≠ 0$
+N Đồ thị phụ thuộc tham số m.
+V (h=>[m=>m>0,m=>m>=0,m=>m<0,m=>m!==0].map(p=>[-2,-1,0,1,4].every(m=>p(m)===h(m))))(m=>(f=>{const a=f(1e6),b=f(-1e6);return isFinite(a)&&isFinite(b)&&Math.abs(a)<100&&Math.abs(b)<100&&Math.abs(a-b)>.01})(x=>(x+3)/Math.sqrt(m*x*x+1)))
+E Nếu $m < 0$: hàm số chỉ xác định trên khoảng hữu hạn $\left(-\dfrac{1}{\sqrt{-m}}; \dfrac{1}{\sqrt{-m}}\right)$ nên không có tiệm cận ngang.
+E Nếu $m = 0$: $y = x + 3$, đồ thị là đường thẳng, không có tiệm cận ngang.
+E Nếu $m > 0$: $\lim\limits_{x → +∞} y = \dfrac{1}{\sqrt{m}}$, $\lim\limits_{x → -∞} y = -\dfrac{1}{\sqrt{m}}$ nên có hai tiệm cận ngang. Vậy $m > 0$.
+#VD t3 GQ
+Q Tìm tất cả các giá trị của tham số $m$ để tiệm cận xiên của đồ thị hàm số $y = \dfrac{2x^2 + (m - 2)x + 3 - m}{x - 1}$ tạo với hai trục toạ độ một tam giác có diện tích bằng $4$.
+* $m = 4$ hoặc $m = -4$
+- $m = 4$
+- $m = 2\sqrt{2}$ hoặc $m = -2\sqrt{2}$
+- $m = 8$ hoặc $m = -8$
+N Đồ thị phụ thuộc tham số m.
+V [[4,-4],[4],[2*Math.SQRT2,-2*Math.SQRT2],[8,-8]].map(s=>s.every(m=>nr(m*m/4,4))&&s.length===2)
+E $(2x + m)(x - 1) = 2x^2 + (m - 2)x - m$ nên $y = 2x + m + \dfrac{3}{x - 1}$, tiệm cận xiên là $y = 2x + m$. Đường thẳng này cắt trục tung tại $(0; m)$, cắt trục hoành tại $\left(-\dfrac{m}{2}; 0\right)$. Diện tích tam giác: $\dfrac{1}{2} · |m| · \dfrac{|m|}{2} = \dfrac{m^2}{4} = 4 \Leftrightarrow m = \pm 4$. Phương án @3 do quên hệ số $\dfrac{1}{2}$ trong công thức diện tích.
+#VD t2 TD,GQ
+Q Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \dfrac{\sqrt{x^2 + 8} - 3}{x^2 - x}$ là
+* $2$
+- $3$
+- $1$
+- $4$
+N Vẽ đồ thị sẽ lộ số tiệm cận.
+V (f=>[0,1].filter(a=>Math.abs(f(a+1e-6))>1e4).length+new Set([Math.round(f(1e5)*1e3),Math.round(f(-1e5)*1e3)].map(v=>v+0)).size)(x=>(Math.sqrt(x*x+8)-3)/(x*x-x))
+E Tập xác định: $ℝ \setminus \{0; 1\}$. Tại $x = 0$: tử dần tới $2\sqrt{2} - 3 ≠ 0$, mẫu dần tới $0$ nên $x = 0$ là tiệm cận đứng.
+E Tại $x = 1$: $y = \dfrac{x^2 - 1}{x(x - 1)(\sqrt{x^2 + 8} + 3)} = \dfrac{x + 1}{x(\sqrt{x^2 + 8} + 3)} → \dfrac{1}{3}$ nên $x = 1$ không là tiệm cận đứng.
+E Khi $x → \pm∞$ thì $y → 0$ nên có một tiệm cận ngang $y = 0$. Tổng số là $2$. Phương án @2 tính cả $x = 1$.
+#TH t1 TD
+Q Đồ thị hàm số $y = \sqrt{x^2 + 2x} - x$ có tiệm cận ngang là đường thẳng
+* $y = 1$
+- $y = 0$
+- $y = 2$
+- $y = -1$
+N Vẽ đồ thị sẽ lộ tiệm cận ngang.
+V [1,0,2,-1].map(v=>nr(Math.sqrt(1e10+2e5)-1e5,v,1e-3))
+E $\lim\limits_{x → +∞} \left(\sqrt{x^2 + 2x} - x\right) = \lim\limits_{x → +∞} \dfrac{2x}{\sqrt{x^2 + 2x} + x} = \lim\limits_{x → +∞} \dfrac{2}{\sqrt{1 + \frac{2}{x}} + 1} = 1$. Khi $x → -∞$ thì $y → +∞$. Vậy chỉ có một tiệm cận ngang $y = 1$. Phương án @2 do cho rằng $\sqrt{x^2 + 2x} - x$ dần tới $0$.
+#VD t6 MH,TD tt
+Q Một thấu kính hội tụ có tiêu cự $10$ cm. Khoảng cách $p$ (cm) từ vật đến thấu kính ($p > 10$) và khoảng cách $q$ (cm) từ ảnh đến thấu kính liên hệ bởi $\dfrac{1}{p} + \dfrac{1}{q} = \dfrac{1}{10}$. Khẳng định nào sau đây đúng?
+* Khi vật ở rất xa thấu kính thì ảnh ở gần vị trí cách thấu kính $10$ cm
+- Khi vật ở rất xa thấu kính thì ảnh cũng ở rất xa thấu kính
+- Khi $p$ dần tới $10$ (và $p > 10$) thì ảnh tiến lại sát thấu kính
+- Khi $p$ dần tới $10$ (và $p > 10$) thì ảnh ở gần vị trí cách thấu kính $10$ cm
+V (q=>[nr(q(1e7),10,1e-3),q(1e7)>1e4,q(10+1e-7)<1,nr(q(10+1e-7),10,1)])(p=>10*p/(p-10))
+E Từ hệ thức suy ra $q = \dfrac{10p}{p - 10}$ với $p > 10$. $\lim\limits_{p → +∞} q = 10$: tiệm cận ngang $q = 10$ cho biết khi vật ở rất xa, ảnh cách thấu kính gần $10$ cm. $\lim\limits_{p → 10^+} q = +∞$: khi $p$ dần tới $10$, ảnh lùi ra rất xa, nên các phương án @3 và @4 đều sai.
+#VD t1 TD,GQ
+Q Cho hàm số $y = \dfrac{2x + 1}{x - 1}$ có đồ thị $(C)$. Gọi $M$ là điểm bất kì thuộc $(C)$; $d_1$, $d_2$ lần lượt là khoảng cách từ $M$ đến tiệm cận đứng và tiệm cận ngang của $(C)$. Xét tính đúng sai của các khẳng định sau:
+- Hai đường tiệm cận của $(C)$ cắt nhau tại điểm $I(2; 1)$. || Tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$ nên giao điểm là $I(1; 2)$.
++ Tích $d_1 · d_2$ luôn bằng $3$. || Với $M(x; y)$: $d_1 = |x - 1|$, $d_2 = |y - 2| = \left|\dfrac{3}{x - 1}\right|$ nên $d_1 · d_2 = 3$.
++ Giá trị nhỏ nhất của $d_1 + d_2$ là $2\sqrt{3}$. || Đặt $u = |x - 1| > 0$, $d_1 + d_2 = u + \dfrac{3}{u}$; đạo hàm $1 - \dfrac{3}{u^2} = 0$ khi $u = \sqrt{3}$ và đổi dấu từ âm sang dương nên giá trị nhỏ nhất là $\sqrt{3} + \sqrt{3} = 2\sqrt{3}$.
+- Trên $(C)$ có đúng $2$ điểm có cả hoành độ và tung độ là số nguyên. || $y = 2 + \dfrac{3}{x - 1}$ nguyên khi $x - 1 ∈ \{1; -1; 3; -3\}$, tức là $x ∈ \{2; 0; 4; -2\}$. Có $4$ điểm.
+N Vẽ đồ thị sẽ lộ các tiệm cận.
+V (f=>[Math.abs(f(2+1e-7))>1e5,[0,3,7].every(x=>nr(Math.abs(x-1)*Math.abs(f(x)-2),3)),nr(mn(u=>u+3/u,.5,12.5),2*Math.sqrt(3)),cnt(x=>x!==1&&(2*x+1)%(x-1)===0)===2])(x=>(2*x+1)/(x-1))
+#VD t6 MH,GQ tt
+Q Một cốc chứa $40$ ml dung dịch KOH với nồng độ $90$ mg/ml. Người ta rót thêm vào cốc $x$ (ml) dung dịch KOH khác có nồng độ $10$ mg/ml ($x ≥ 0$) và khuấy đều. Gọi $C(x)$ (mg/ml) là nồng độ KOH trong cốc sau khi rót. Xét tính đúng sai của các khẳng định sau:
++ $C(x) = \dfrac{3600 + 10x}{40 + x}$. || Khối lượng KOH là $40 · 90 + 10x = 3600 + 10x$ (mg), thể tích dung dịch là $40 + x$ (ml).
+- Đồ thị hàm số $y = C(x)$ có tiệm cận ngang $y = 90$. || $\lim\limits_{x → +∞} C(x) = 10$ nên tiệm cận ngang là $y = 10$; số $90$ là nồng độ ban đầu $C(0)$.
++ Khi rót thêm, nồng độ KOH trong cốc giảm dần nhưng luôn lớn hơn $10$ mg/ml. || $C(x) = 10 + \dfrac{3200}{40 + x} > 10$ và $C'(x) = -\dfrac{3200}{(40 + x)^2} < 0$ với mọi $x ≥ 0$.
++ Để nồng độ KOH trong cốc không vượt quá $30$ mg/ml, cần rót thêm ít nhất $120$ ml. || $10 + \dfrac{3200}{40 + x} ≤ 30 \Leftrightarrow 40 + x ≥ 160 \Leftrightarrow x ≥ 120$.
+N Vẽ đồ thị sẽ lộ tiệm cận ngang.
+V (C=>[nr(C(10),(40*90+100)/50),nr(C(1e8),90,1e-2),dn(C,0,1000)&&C(1e6)>10,nr(C(120),30)&&C(119)>30])(x=>(40*90+10*x)/(40+x))
+#VDC t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để đồ thị hàm số $y = \dfrac{x + 1}{x^3 - 3x^2 - m}$ có đúng một tiệm cận đứng?
+N Đồ thị phụ thuộc tham số m.
+A 17
+V cnt(m=>{const g=x=>x**3-3*x*x-m,r=[];for(let i=-600;i<800;i++){const a=i/100;if(Math.abs(g(a))<1e-9)r.push(a);else if(g(a)*g(a+.01)<0&&Math.abs(g(a+.01))>1e-9)r.push(a+.005)}return r.filter(x=>Math.abs((x+1e-7+1)/g(x+1e-7))>1e3||(g(x)!==0&&Math.abs(x+1)>.02)).length===1},-10,10)
+E Xét $h(x) = x^3 - 3x^2$, $h'(x) = 3x^2 - 6x = 0 \Leftrightarrow x = 0$ hoặc $x = 2$; giá trị cực đại $h(0) = 0$, giá trị cực tiểu $h(2) = -4$. Mẫu bằng $0$ khi $h(x) = m$; tử bằng $0$ khi $x = -1$, mà $h(-1) = -4$.
+E • $m > 0$ hoặc $m < -4$: $h(x) = m$ có đúng một nghiệm, nghiệm này khác $-1$ nên có đúng một tiệm cận đứng (thoả mãn).
+E • $m = 0$: mẫu là $x^2(x - 3)$, có hai tiệm cận đứng (loại). • $-4 < m < 0$: ba nghiệm phân biệt khác $-1$, có ba tiệm cận đứng (loại).
+E • $m = -4$: mẫu là $(x + 1)(x - 2)^2$ nên $y = \dfrac{1}{(x - 2)^2}$ với $x ≠ -1$, có đúng một tiệm cận đứng $x = 2$ (thoả mãn).
+E Các giá trị nguyên: từ $-10$ đến $-4$ có $7$ giá trị, từ $1$ đến $10$ có $10$ giá trị. Tổng cộng $17$ giá trị.
+#VD t3 GQ
+Q Khi $x → +∞$, đồ thị hàm số $y = x + \sqrt{4x^2 + 12x}$ có tiệm cận xiên là đường thẳng $y = ax + b$. Tính $a + b$.
+N Vẽ đồ thị sẽ lộ tiệm cận xiên.
+A 6
+V (f=>(a=>a+Math.round(f(1e5)-a*1e5))(Math.round(f(1e6)/1e6)))(x=>x+Math.sqrt(4*x*x+12*x))
+E $a = \lim\limits_{x → +∞} \dfrac{y}{x} = \lim\limits_{x → +∞} \left(1 + \sqrt{4 + \dfrac{12}{x}}\right) = 3$.
+E $b = \lim\limits_{x → +∞} (y - 3x) = \lim\limits_{x → +∞} \left(\sqrt{4x^2 + 12x} - 2x\right) = \lim\limits_{x → +∞} \dfrac{12x}{\sqrt{4x^2 + 12x} + 2x} = \dfrac{12}{4} = 3$. Vậy $a + b = 6$.
+#VD t6 MH,GQ tt
+Q Một cơ sở in áo đồng phục phải đầu tư ban đầu $80$ triệu đồng cho máy móc; sau đó mỗi chiếc áo tốn thêm $0,1$ triệu đồng tiền nguyên liệu và nhân công. Khi số áo in ra rất lớn, chi phí trung bình cho mỗi chiếc áo giảm dần tới gần một mức $L$ (triệu đồng). Cần in ít nhất bao nhiêu chiếc áo để chi phí trung bình mỗi chiếc lớn hơn $L$ không quá $0,1$ triệu đồng?
+A 800
+V [...Array(2000)].map((_,i)=>i+1).find(x=>(80+.1*x)/x-.1<=.1+1e-12)
+E Chi phí in $x$ chiếc áo là $C(x) = 80 + 0,1x$ (triệu đồng). Chi phí trung bình mỗi chiếc: $f(x) = \dfrac{80 + 0,1x}{x} = 0,1 + \dfrac{80}{x}$. Vì $\lim\limits_{x → +∞} f(x) = 0,1$ nên $L = 0,1$.
+E Yêu cầu: $f(x) - L = \dfrac{80}{x} ≤ 0,1 \Leftrightarrow x ≥ 800$. Vậy cần in ít nhất $800$ chiếc áo.
+#VD t5 GQ
+Q Tính tổng các giá trị của tham số $m$ để khoảng cách từ gốc toạ độ $O$ đến tiệm cận xiên của đồ thị hàm số $y = \dfrac{x^2 + mx - 1}{x - 1}$ bằng $3\sqrt{2}$.
+N Đồ thị phụ thuộc tham số m.
+A -2
+V ints(m=>m!==0&&nr(dl(1,-1,m+1,0,0),3*Math.SQRT2)).reduce((a,b)=>a+b,0)
+E $y = x + m + 1 + \dfrac{m}{x - 1}$. Với $m ≠ 0$, tiệm cận xiên là $y = x + m + 1$, hay $x - y + m + 1 = 0$. Khoảng cách từ $O$ đến đường thẳng này là $\dfrac{|m + 1|}{\sqrt{2}} = 3\sqrt{2} \Leftrightarrow |m + 1| = 6 \Leftrightarrow m = 5$ hoặc $m = -7$ (thoả mãn $m ≠ 0$). Tổng các giá trị là $5 + (-7) = -2$.

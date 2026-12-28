@@ -1,0 +1,350 @@
+@chapter Chương IV. Vectơ
+@topic Bài 9. Tích của một vectơ với một số
+@file bai-09-tich-cua-mot-vecto-voi-mot
+@slug bai09-tich-cua-mot-vecto-voi-mot-so
+@hinh bai-09
+@t1 Xác định hướng, độ dài của tích một vectơ với một số | Định nghĩa tích của một vectơ với một số
+@t2 Thu gọn biểu thức vectơ | Tính chất của phép nhân vectơ với một số
+@t3 Sử dụng tính chất trung điểm, trọng tâm | Trung điểm của đoạn thẳng, trọng tâm của tam giác
+@t4 Phân tích một vectơ theo hai vectơ không cùng phương | Biểu thị vectơ theo hai vectơ không cùng phương
+@t5 Xét tính cùng phương, thẳng hàng, xác định điểm | Điều kiện để hai vectơ cùng phương
+@t6 Bài toán khối tâm, lực, vận tốc | Vận dụng tích của vectơ với một số trong thực tế
+
+## tb ACBDDABC định nghĩa, tính chất của phép nhân vectơ với một số, hệ thức trung điểm, trọng tâm và phân tích vectơ đơn giản.
+#NB t1 TD
+Q Cho vectơ $«a» ≠ «0»$. Vectơ $-3«a»$
+* ngược hướng với $«a»$ và có độ dài bằng $3|«a»|$.
+- cùng hướng với $«a»$ và có độ dài bằng $3|«a»|$.
+- ngược hướng với $«a»$ và có độ dài bằng $-3|«a»|$.
+- cùng hướng với $«a»$ và có độ dài bằng $-3|«a»|$.
+V ((a,b)=>[-1,1,-1,1].map((h,i)=>h*tvh(a,b)>0&&ok(dd(b),(i<2?3:-3)*dd(a))))([1,2],[-3,-6])
+E Vì $-3 < 0$ nên $-3«a»$ ngược hướng với $«a»$ và có độ dài $|-3| · |«a»| = 3|«a»|$. Độ dài của vectơ không thể là số âm.
+#NB t3 TD
+Q Cho I là trung điểm của đoạn thẳng AB. Với điểm O tuỳ ý, tổng $«OA» + «OB»$ bằng
+* $2«OI»$
+- $«OI»$
+- $\dfrac{1}{2}«OI»$
+- $3«OI»$
+V ((O,A,B)=>[2,1,0.5,3].map(k=>bn(cg(vv(O,A),vv(O,B)),nh(k,vv(O,nh(0.5,cg(A,B)))))))([1,-4],[2,3],[6,1])
+E Ta có $«OA» + «OB» = («OI» + «IA») + («OI» + «IB») = 2«OI» + («IA» + «IB») = 2«OI»$.
+#NB t2 GQ
+Q Biểu thức $2(«a» - «b») + 3«b»$ bằng
+* $2«a» + «b»$
+- $2«a» - «b»$
+- $2«a» + 5«b»$
+- $2«a» + 2«b»$
+V ((a,b)=>[[2,1],[2,-1],[2,5],[2,2]].map(([x,y])=>bn(cg(nh(x,a),nh(y,b)),cg(nh(2,cg(a,nh(-1,b))),nh(3,b)))))([1,2],[3,-1])
+E $2(«a» - «b») + 3«b» = 2«a» - 2«b» + 3«b» = 2«a» + «b»$. Phương án @4 quên nhân $2$ với $-«b»$.
+#TH t1 GT
+Q Trên đường thẳng ở hình bên, các vạch chia cách đều nhau. Khẳng định nào sau đây đúng?
+F {p:{A:[0.8,0,'n'],M:[2.4,0,'n'],B:[5.6,0,'n'],x:[0,0],y:[6.4,0],...Object.fromEntries([1,2,3,4,5,6,7].flatMap(i=>[['u'+i,[i*0.8,-0.09]],['v'+i,[i*0.8,0.09]]]))},sg:['x y',...[1,2,3,4,5,6,7].map(i=>'u'+i+' v'+i)],u:52}
+* $«MB» = -2«MA»$
+- $«MB» = 2«MA»$
+- $«MA» = -2«MB»$
+- $«MA» = \dfrac{1}{2}«MB»$
+V ((a,b)=>[ok(b,-2*a),ok(b,2*a),ok(a,-2*b),ok(a,b/2)])(-2,4)
+E MA dài $2$ khoảng, MB dài $4$ khoảng và M nằm giữa A và B nên $«MB»$ ngược hướng với $«MA»$, dài gấp đôi. Vậy $«MB» = -2«MA»$.
+#TH t3 TD
+Q Cho tam giác ABC có trung tuyến AM và trọng tâm G như hình bên. Khẳng định nào sau đây đúng?
+F {p:{A:[1.4,2.7,'n'],B:[0,0,'sw'],C:[4.6,0,'se'],M:[2.3,0,'s'],G:[2,0.9,'e']},sg:['A B','B C','C A','A M'],u:55}
+* $«AG» = \dfrac{2}{3}«AM»$
+- $«AG» = \dfrac{1}{3}«AM»$
+- $«GA» = \dfrac{2}{3}«AM»$
+- $«GM» = \dfrac{1}{2}«GA»$
+V ((A,M,G)=>[bn(vv(A,G),nh(2/3,vv(A,M))),bn(vv(A,G),nh(1/3,vv(A,M))),bn(vv(G,A),nh(2/3,vv(A,M))),bn(vv(G,M),nh(0.5,vv(G,A)))])([1,6],[2.5,0],[2,2])
+E Trọng tâm G nằm trên trung tuyến AM và $AG = \dfrac{2}{3}AM$, hai vectơ $«AG»$, $«AM»$ cùng hướng nên $«AG» = \dfrac{2}{3}«AM»$. Hai phương án @3, @4 sai về hướng.
+#TH t4 TD
+Q Cho tam giác ABC có M là trung điểm của cạnh AC như hình bên. Phân tích vectơ $«BM»$ theo hai vectơ $«BA»$ và $«BC»$ ta được
+F {p:{A:[1.2,2.5,'n'],B:[0,0,'sw'],C:[4.4,0,'se'],M:[2.8,1.25,'ne']},sg:['C A'],vc:['B A','B C','B M'],u:55}
+* $«BM» = \dfrac{1}{2}«BA» + \dfrac{1}{2}«BC»$
+- $«BM» = «BA» + «BC»$
+- $«BM» = \dfrac{1}{2}«BC» - \dfrac{1}{2}«BA»$
+- $«BM» = «BA» + \dfrac{1}{2}«BC»$
+V ((a,c)=>[[0.5,0.5],[1,1],[-0.5,0.5],[1,0.5]].map(([x,y])=>bn(cg(nh(x,a),nh(y,c)),nh(0.5,cg(a,c)))))([1,6],[5,0])
+E M là trung điểm của AC nên $«BA» + «BC» = 2«BM»$. Suy ra $«BM» = \dfrac{1}{2}«BA» + \dfrac{1}{2}«BC»$.
+#TH t5 TD
+Q Cho hai vectơ $«a»$, $«b»$ không cùng phương. Vectơ nào sau đây cùng phương với vectơ $«u» = 2«a» - 3«b»$?
+* $-4«a» + 6«b»$
+- $4«a» + 6«b»$
+- $2«a» + 3«b»$
+- $3«a» - 2«b»$
+V ((a,b)=>[[-4,6],[4,6],[2,3],[3,-2]].map(([x,y])=>cp(cg(nh(x,a),nh(y,b)),cg(nh(2,a),nh(-3,b)))))([1,2],[3,-1])
+E $-4«a» + 6«b» = -2(2«a» - 3«b») = -2«u»$ nên vectơ này cùng phương (ngược hướng) với $«u»$. Ba vectơ còn lại không có dạng $k«u»$.
+#TH t6 MH tt
+Q Một người đi xe đạp về hướng đông với tốc độ $15$ km/h, vận tốc được biểu diễn bởi vectơ $«v»$. Một ô tô chạy về hướng tây với tốc độ $60$ km/h. Vận tốc của ô tô được biểu diễn bởi vectơ
+* $-4«v»$
+- $4«v»$
+- $-\dfrac{1}{4}«v»$
+- $-45«v»$
+V [-4,4,-0.25,-45].map(k=>ok(k*15,-60))
+E Hướng tây ngược với hướng đông và $60 = 4 · 15$ nên vận tốc của ô tô ngược hướng với $«v»$, có độ dài gấp $4$ lần. Vậy đó là vectơ $-4«v»$.
+#TH t4 TD
+Q Cho hình bình hành ABCD có tâm O, M là trung điểm của BC như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'sw'],B:[1.1,2.2,'nw'],C:[5,2.2,'ne'],D:[3.9,0,'se'],O:[2.5,1.1,'s'],M:[3.05,2.2,'n']},sg:['A B','B C','C D','D A','A C','B D','A M','O M'],u:55}
++ $«AB» + «AD» = 2«AO»$. || $«AB» + «AD» = «AC» = 2«AO»$.
+- $«BD» = 2«OB»$. || $«BD»$ và $«OB»$ ngược hướng nên $«BD» = -2«OB»$.
++ $«AM» = «AB» + \dfrac{1}{2}«AD»$. || $«AM» = «AB» + «BM» = «AB» + \dfrac{1}{2}«BC» = «AB» + \dfrac{1}{2}«AD»$.
+- $«OM» = \dfrac{1}{2}«BA»$. || OM là đường trung bình của tam giác ABC nên $«OM» = \dfrac{1}{2}«AB»$.
+V ((A,B,C,D,O,M)=>[bn(cg(vv(A,B),vv(A,D)),nh(2,vv(A,O))),bn(vv(B,D),nh(2,vv(O,B))),bn(vv(A,M),cg(vv(A,B),nh(0.5,vv(A,D)))),bn(vv(O,M),nh(0.5,vv(B,A)))])([0,0],[1,2],[5,2],[4,0],[2.5,1],[3,2])
+#VD t6 MH,GQ tt
+Q Ở hai đầu một thanh cứng AB dài $120$ cm (coi như không có trọng lượng), người ta gắn hai vật: vật $2$ kg ở A và vật $4$ kg ở B. Khối tâm M của hệ hai vật là điểm thoả mãn $2«MA» + 4«MB» = «0»$, đặt trụ đỡ tại M thì thanh cân bằng (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'s'],B:[4.8,0,'s'],M:[3.2,0,'n'],m1:[2.95,-0.55],m2:[3.45,-0.55]},fill:['M m1 m2'],sg:['A B','M m1','m1 m2','m2 M'],ci:[[0,0.28,0.24,'#666'],[4.8,0.36,0.33,'#666']],tx:[[0.62,0.36,'2 kg'],[4.15,0.45,'4 kg']],u:58}
++ $«MA» = -2«MB»$. || Từ $2«MA» + 4«MB» = «0»$ suy ra $2«MA» = -4«MB»$, tức là $«MA» = -2«MB»$.
++ M nằm giữa A và B. || $«MA»$ và $«MB»$ ngược hướng nên M nằm giữa A và B.
+- $MA = 40$ cm. || $MA = 2MB$ và $MA + MB = 120$ cm nên $MA = 80$ cm, $MB = 40$ cm.
++ $«AM» = \dfrac{2}{3}«AB»$. || $«AM»$, $«AB»$ cùng hướng và $\dfrac{AM}{AB} = \dfrac{80}{120} = \dfrac{2}{3}$.
+V (m=>[ok(0-m,-2*(120-m)),m>0&&m<120,ok(m,40),ok(m,2/3*120)])((2*0+4*120)/6)
+#TH t1 GQ,TD
+Q Cho ba điểm A, B, M thẳng hàng sao cho A nằm giữa B và M, $AB = 4$, $AM = 10$. Tìm số thực $k$ để $«AM» = k«AB»$.
+A -2,5
+V -10/4
+E A nằm giữa B và M nên $«AM»$ và $«AB»$ ngược hướng, do đó $k < 0$. Ta có $|k| = \dfrac{AM}{AB} = \dfrac{10}{4} = 2,5$. Vậy $k = -2,5$.
+#TH t3 TD
+N đẳng thức đúng với mọi điểm M, hình không giúp thêm
+Q Cho tam giác ABC có trọng tâm G và M là điểm tuỳ ý khác G. Tìm số thực $k$ để $«MA» + «MB» + «MC» = k«GM»$.
+A -3
+V ((A,B,C,G,M)=>ints(k=>bn(cg(vv(M,A),vv(M,B),vv(M,C)),nh(k,vv(G,M))),-9,9)[0])([1,6],[0,0],[5,0],[2,2],[7,-3])
+E Vì G là trọng tâm của tam giác ABC nên $«MA» + «MB» + «MC» = 3«MG» = -3«GM»$. Vậy $k = -3$.
+#TH t1 GQ
+N chỉ cần dùng quy tắc hình bình hành
+Q Cho hình chữ nhật ABCD có $AB = 6$, $AD = 8$. Tính độ dài của vectơ $2«AB» + 2«AD»$.
+A 20
+V dd(cg(nh(2,[6,0]),nh(2,[0,8])))
+E $2«AB» + 2«AD» = 2(«AB» + «AD») = 2«AC»$. Ta có $AC = √{6^2 + 8^2} = 10$ nên độ dài cần tìm là $2 · 10 = 20$.
+#VD t6 MH,GQ tt
+Q Một ô tô chạy thẳng đều từ A đến B hết $5$ giờ. Gọi M là vị trí của ô tô sau khi xuất phát từ A được $3,5$ giờ. Tìm số thực $k$ để $«MB» = k«AB»$.
+A 0,3
+V rd((5-3.5)/5,9)
+E Ô tô chạy đều nên $AM = \dfrac{3,5}{5}AB = 0,7AB$, suy ra $MB = 0,3AB$. Hai vectơ $«MB»$, $«AB»$ cùng hướng nên $«MB» = 0,3«AB»$. Vậy $k = 0,3$.
+
+## kha BDACCBAD thu gọn, phân tích vectơ, điều kiện cùng phương, xác định điểm và bài toán khối tâm, cân bằng lực.
+#TH t2 GQ
+Q Biểu thức $3(«a» + 2«b») - 2(«a» - «b»)$ bằng
+* $«a» + 8«b»$
+- $«a» + 4«b»$
+- $«a» + 5«b»$
+- $5«a» + 4«b»$
+V ((a,b)=>[[1,8],[1,4],[1,5],[5,4]].map(([x,y])=>bn(cg(nh(x,a),nh(y,b)),cg(nh(3,cg(a,nh(2,b))),nh(-2,cg(a,nh(-1,b)))))))([1,2],[3,-1])
+E $3(«a» + 2«b») - 2(«a» - «b») = 3«a» + 6«b» - 2«a» + 2«b» = «a» + 8«b»$. Phương án @2 sai dấu khi bỏ ngoặc: $-2 · (-«b») = +2«b»$.
+#TH t3 TD
+Q Cho tam giác ABC có trọng tâm G, M là trung điểm của BC như hình bên. Khẳng định nào sau đây sai?
+F {p:{A:[3.2,2.6,'n'],B:[0,0,'sw'],C:[4.6,0,'se'],M:[2.3,0,'s'],G:[2.6,0.8667,'w']},sg:['A B','B C','C A','A M'],u:55}
+* $«AG» = -2«GM»$
+- $«GB» + «GC» = 2«GM»$
+- $«AM» = 3«GM»$
+- $«AB» + «AC» = 3«AG»$
+V ((A,B,C,M,G)=>[bn(vv(A,G),nh(-2,vv(G,M))),bn(cg(vv(G,B),vv(G,C)),nh(2,vv(G,M))),bn(vv(A,M),nh(3,vv(G,M))),bn(cg(vv(A,B),vv(A,C)),nh(3,vv(A,G)))].map(x=>!x))([4,6],[0,0],[5,0],[2.5,0],[3,2])
+E $«AG»$ và $«GM»$ cùng hướng, $AG = 2GM$ nên $«AG» = 2«GM»$; khẳng định ở phương án @1 sai. Phương án @4 đúng vì $«AB» + «AC» = 2«AM» = 2 · \dfrac{3}{2}«AG» = 3«AG»$.
+#VD t4 GQ,TD
+Q Cho tam giác ABC, điểm M thuộc cạnh BC sao cho $MB = 2MC$ như hình bên. Phân tích vectơ $«AM»$ theo hai vectơ $«AB»$, $«AC»$ ta được
+F {p:{A:[1.3,2.5,'n'],B:[0,0,'sw'],C:[4.8,0,'se'],M:[3.2,0,'s']},sg:['B C'],vc:['A B','A C','A M'],u:55}
+* $«AM» = \dfrac{1}{3}«AB» + \dfrac{2}{3}«AC»$
+- $«AM» = \dfrac{2}{3}«AB» + \dfrac{1}{3}«AC»$
+- $«AM» = «AB» + \dfrac{2}{3}«AC»$
+- $«AM» = -\dfrac{1}{3}«AB» + \dfrac{2}{3}«AC»$
+V ((b,c)=>[[1/3,2/3],[2/3,1/3],[1,2/3],[-1/3,2/3]].map(([x,y])=>bn(cg(nh(x,b),nh(y,c)),cg(b,nh(2/3,cg(c,nh(-1,b)))))))([-1,-6],[4,-6])
+E $MB = 2MC$ và M thuộc cạnh BC nên $«BM» = \dfrac{2}{3}«BC»$. Do đó $«AM» = «AB» + \dfrac{2}{3}«BC» = «AB» + \dfrac{2}{3}(«AC» - «AB») = \dfrac{1}{3}«AB» + \dfrac{2}{3}«AC»$.
+#VD t5 GQ,TD
+Q Cho hai điểm phân biệt A, B và điểm K thoả mãn $«KA» - 3«KB» = «0»$. Khẳng định nào sau đây đúng?
+* $«AK» = \dfrac{3}{2}«AB»$
+- $«AK» = \dfrac{3}{4}«AB»$
+- $«AK» = -\dfrac{1}{2}«AB»$
+- $«AK» = \dfrac{1}{4}«AB»$
+V [1.5,0.75,-0.5,0.25].map(k=>ok(-k-3*(1-k),0))
+E $«KA» = 3«KB» = 3(«KA» + «AB»)$ nên $-2«KA» = 3«AB»$, tức là $«AK» = \dfrac{3}{2}«AB»$. Phương án @2 ứng với đẳng thức $«KA» + 3«KB» = «0»$.
+#TH t1 GT
+Q Cho hai vectơ $«a»$, $«u»$ trên lưới ô vuông như hình bên. Khẳng định nào sau đây đúng?
+F {g:[0,0,9,5],p:{a1:[1,1],a2:[5,3],b1:[8,4],b2:[2,1]},vc:['a1 a2 >a -1.2','b1 b2 >u -1.2 #1565c0'],u:42}
+* $«u» = -\dfrac{3}{2}«a»$
+- $«u» = \dfrac{3}{2}«a»$
+- $«u» = -\dfrac{2}{3}«a»$
+- $«u» = -2«a»$
+V [-1.5,1.5,-2/3,-2].map(k=>bn([-6,-3],nh(k,[4,2])))
+E $«a»$ ứng với sang phải $4$ ô, lên trên $2$ ô; $«u»$ ứng với sang trái $6$ ô, xuống dưới $3$ ô. Hai vectơ ngược hướng và độ dài của $«u»$ gấp $\dfrac{6}{4} = \dfrac{3}{2}$ lần độ dài của $«a»$. Vậy $«u» = -\dfrac{3}{2}«a»$.
+#VD t5 GQ
+Q Cho hai vectơ $«a»$, $«b»$ không cùng phương. Giá trị của $m$ để hai vectơ $«u» = 2«a» + (m - 1)«b»$ và $«v» = «a» - 2«b»$ cùng phương là
+* $-3$
+- $-4$
+- $5$
+- $0$
+V ints(m=>cp(cg(nh(2,[1,2]),nh(m-1,[3,-1])),cg([1,2],nh(-2,[3,-1]))),-20,20)[0]
+E $«u»$, $«v»$ cùng phương khi có số $k$ để $«u» = k«v»$, tức là $2«a» + (m - 1)«b» = k«a» - 2k«b»$. Vì $«a»$, $«b»$ không cùng phương nên $k = 2$ và $m - 1 = -4$. Vậy $m = -3$.
+#VD t4 GT,GQ
+Q Trên lưới ô vuông ở hình bên cho ba vectơ $«a»$, $«b»$, $«u»$. Phân tích $«u»$ theo $«a»$ và $«b»$ ta được
+F {g:[0,0,9,6],p:{a1:[0,4],a2:[2,5],b1:[4,4],b2:[5,6],c1:[4,3],c2:[7,3]},vc:['a1 a2 >a','b1 b2 >b','c1 c2 >u 1 #1565c0'],u:42}
+* $«u» = 2«a» - «b»$
+- $«u» = 2«a» + «b»$
+- $«u» = «a» + «b»$
+- $«u» = -«a» + 2«b»$
+V [[2,-1],[2,1],[1,1],[-1,2]].map(([x,y])=>bn(cg(nh(x,[2,1]),nh(y,[1,2])),[3,0]))
+E $2«a»$ ứng với sang phải $4$ ô, lên trên $2$ ô; $-«b»$ ứng với sang trái $1$ ô, xuống dưới $2$ ô. Cộng lại được sang phải $3$ ô, đúng bằng $«u»$. Vậy $«u» = 2«a» - «b»$.
+#VD t6 MH,GQ tt
+Q Tại ba đỉnh A, B, C của một tấm ván mỏng hình tam giác (coi như không có trọng lượng), người ta đặt ba vật có khối lượng lần lượt là $1$ kg, $1$ kg, $2$ kg. Khối tâm M của hệ ba vật được xác định bởi $«MA» + «MB» + 2«MC» = «0»$. Gọi I là trung điểm của AB. Vị trí của M là
+N vẽ hình sẽ lộ vị trí điểm M
+* trung điểm của đoạn thẳng CI.
+- trọng tâm của tam giác ABC.
+- điểm thuộc đoạn thẳng CI sao cho $CM = 2MI$.
+- điểm thuộc đoạn thẳng CI sao cho $MI = 2CM$.
+V ((A,B,C)=>{const I=nh(0.5,cg(A,B)),t=k=>cg(C,nh(k,vv(C,I)));return [t(0.5),nh(1/3,cg(A,B,C)),t(2/3),t(1/3)].map(M=>bn(cg(vv(M,A),vv(M,B),nh(2,vv(M,C))),[0,0]))})([1,6],[0,0],[5,1])
+E I là trung điểm của AB nên $«MA» + «MB» = 2«MI»$. Đẳng thức trở thành $2«MI» + 2«MC» = «0»$, tức là $«MI» + «MC» = «0»$. Vậy M là trung điểm của CI.
+#VD t5 GQ,TD
+Q Cho tam giác ABC có M là trung điểm của BC, I là trung điểm của AM và N thuộc cạnh AC sao cho $AN = \dfrac{1}{3}AC$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F ((A,B,C)=>{const M=[(B[0]+C[0])/2,0],I=[(A[0]+M[0])/2,A[1]/2],N=[A[0]+(C[0]-A[0])/3,A[1]*2/3];return {p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],M:[...M,'s'],I:[...I,'se'],N:[...N,'ne']},sg:['A B','B C','C A','A M','B N'],u:55}})([1.2,2.8],[0,0],[4.8,0])
++ $«AI» = \dfrac{1}{4}«AB» + \dfrac{1}{4}«AC»$. || $«AI» = \dfrac{1}{2}«AM» = \dfrac{1}{2} · \dfrac{1}{2}(«AB» + «AC»)$.
+- $«BN» = «AB» - \dfrac{1}{3}«AC»$. || $«BN» = «AN» - «AB» = -«AB» + \dfrac{1}{3}«AC»$.
++ $«BI» = -\dfrac{3}{4}«AB» + \dfrac{1}{4}«AC»$. || $«BI» = «AI» - «AB» = \dfrac{1}{4}«AB» + \dfrac{1}{4}«AC» - «AB»$.
++ Ba điểm B, I, N thẳng hàng. || $«BI» = \dfrac{3}{4}\left(-«AB» + \dfrac{1}{3}«AC»\right) = \dfrac{3}{4}«BN»$ nên $«BI»$, $«BN»$ cùng phương.
+V ((A,B,C)=>{const b=vv(A,B),c=vv(A,C),M=nh(0.5,cg(B,C)),I=nh(0.5,cg(A,M)),N=cg(A,nh(1/3,c)),t=(x,y)=>cg(nh(x,b),nh(y,c));return [bn(vv(A,I),t(.25,.25)),bn(vv(B,N),t(1,-1/3)),bn(vv(B,I),t(-.75,.25)),cp(vv(B,I),vv(B,N))]})([1,6],[0,0],[5,1])
+#TH t6 MH,GQ tt
+Q Một chiếc vòng nhỏ đặt tại A đứng yên dưới tác dụng của ba lực $\vec{F_1}$, $\vec{F_2}$, $\vec{F_3}$ như hình bên, tức là $\vec{F_1} + \vec{F_2} + \vec{F_3} = «0»$. Biết $\vec{F_1}$ vuông góc với $\vec{F_2}$, góc tạo bởi $\vec{F_2}$ và $\vec{F_3}$ bằng $120°$, $\vec{F_2}$ có độ lớn $20$ N. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'sw'],a:[0,-1.7321],b:[1,0],c:[-1,1.7321]},vc:['A a >F_1 -1.4 #1565c0','A b >F_2 1.2','A c >F_3 1.4 #0a7a3d'],an:['b A c 120° 0.32','a A b v'],u:62}
++ $\vec{F_3} = -(\vec{F_1} + \vec{F_2})$. || Suy ra trực tiếp từ $\vec{F_1} + \vec{F_2} + \vec{F_3} = «0»$.
++ $\vec{F_3}$ có độ lớn $40$ N. || Hợp lực $\vec{F_1} + \vec{F_2}$ ngược hướng với $\vec{F_3}$ nên tạo với $\vec{F_2}$ góc $180° - 120° = 60°$. Độ lớn của hợp lực là $20 : cos 60° = 40$ (N).
+- $\vec{F_1}$ có độ lớn $20$ N. || $|\vec{F_1}| = 20 · tan 60° = 20√{3}$ (N).
+- $\vec{F_3} = -2\vec{F_2}$. || $\vec{F_3}$ có độ lớn gấp đôi $\vec{F_2}$ nhưng hai vectơ không cùng phương.
+V ((F2)=>{const F3=[-20,20*Math.sqrt(3)],F1=nh(-1,cg(F2,F3));return [Math.abs(tvh(F1,F2))<1e-9&&ok(tvh(F2,F3)/dd(F2)/dd(F3),-0.5)&&bn(F3,nh(-1,cg(F1,F2))),ok(dd(F3),40),ok(dd(F1),20),bn(F3,nh(-2,F2))]})([20,0])
+#VD t3 GQ,TD
+Q Cho tứ giác ABCD. Gọi M, N lần lượt là trung điểm của AB, CD như hình bên. Tìm số thực $k$ để $«AC» + «BD» + «AD» + «BC» = k«MN»$.
+F {p:{A:[0.5,2.4,'nw'],B:[0,0,'sw'],C:[4.8,0.3,'se'],D:[3.6,2.7,'ne'],M:[0.25,1.2,'w'],N:[4.2,1.5,'e']},sg:['A B','B C','C D','D A'],vc:['M N'],u:52}
+A 4
+V ((A,B,C,D)=>ints(k=>bn(cg(vv(A,C),vv(B,D),vv(A,D),vv(B,C)),nh(k,vv(nh(.5,cg(A,B)),nh(.5,cg(C,D))))),-9,9)[0])([1,6],[0,0],[7,1],[5,8])
+E Ta có $«AC» = «AM» + «MN» + «NC»$ và $«BD» = «BM» + «MN» + «ND»$. Vì $«AM» + «BM» = «0»$, $«NC» + «ND» = «0»$ nên $«AC» + «BD» = 2«MN»$.
+E Tương tự $«AD» + «BC» = 2«MN»$. Vậy tổng đã cho bằng $4«MN»$, $k = 4$.
+#TH t3 GQ
+N chỉ cần dùng tính chất trung tuyến ứng với cạnh huyền
+Q Cho tam giác ABC vuông tại A có $AB = 6$, $AC = 8$. Tính độ dài của vectơ $«AB» + «AC»$.
+A 10
+V dd(cg([6,0],[0,8]))
+E Gọi M là trung điểm của BC thì $«AB» + «AC» = 2«AM»$. Tam giác ABC vuông tại A nên $AM = \dfrac{BC}{2}$. Do đó $|«AB» + «AC»| = 2AM = BC = √{6^2 + 8^2} = 10$.
+#VD t5 GQ
+Q Cho hai vectơ $«a»$, $«b»$ không cùng phương và $«OA» = «a» + «b»$, $«OB» = 2«a» - «b»$, $«OC» = m«a» + 5«b»$. Tìm số thực $m$ để ba điểm A, B, C thẳng hàng.
+A -1
+V ints(m=>cp([1,-2],[m-1,4]),-20,20)[0]
+E $«AB» = «OB» - «OA» = «a» - 2«b»$, $«AC» = «OC» - «OA» = (m - 1)«a» + 4«b»$. Ba điểm A, B, C thẳng hàng khi $«AC» = k«AB»$, tức là $4 = -2k$ và $m - 1 = k$. Suy ra $k = -2$, $m = -1$.
+#VD t6 MH,GQ tt
+Q Một người gánh hai thùng hàng ở hai đầu A, B của một chiếc đòn gánh dài $1,5$ m: thùng ở A nặng $12$ kg, thùng ở B nặng $18$ kg. Bỏ qua trọng lượng của đòn gánh. Để đòn gánh cân bằng, vai người đó phải đặt tại điểm M thoả mãn $12«MA» + 18«MB» = «0»$. Tính độ dài đoạn thẳng MA theo mét.
+A 0,9
+V rd(18*1.5/30,9)
+E Từ giả thiết: $«MA» = -\dfrac{3}{2}«MB»$ nên M nằm giữa A và B, $MA = \dfrac{3}{2}MB$. Vì $MA + MB = 1,5$ m nên $MA = 1,5 · \dfrac{3}{5} = 0,9$ (m).
+
+## gioi CABDBDCA phân tích vectơ, tập hợp điểm, thẳng hàng, cực trị và khối tâm trong các bài toán nâng cao.
+#TH t3 TD
+N đẳng thức đúng với mọi vị trí của hai tam giác
+Q Cho hai tam giác ABC và DEF lần lượt có trọng tâm G và K. Tổng $«AD» + «BE» + «CF»$ bằng
+* $3«GK»$
+- $3«KG»$
+- $«GK»$
+- $«0»$
+V ((T,U)=>{const G=nh(1/3,cg(...T)),K=nh(1/3,cg(...U)),s=cg(...T.map((p,i)=>vv(p,U[i])));return [nh(3,vv(G,K)),nh(3,vv(K,G)),vv(G,K),[0,0]].map(v=>bn(v,s))})([[1,6],[0,0],[5,1]],[[8,3],[9,-2],[12,7]])
+E $«AD» = «AG» + «GK» + «KD»$, $«BE» = «BG» + «GK» + «KE»$, $«CF» = «CG» + «GK» + «KF»$. Cộng lại và dùng $«AG» + «BG» + «CG» = «0»$, $«KD» + «KE» + «KF» = «0»$ được tổng bằng $3«GK»$.
+#VD t4 GQ,TD
+Q Cho hình bình hành ABCD, M là trung điểm của BC, I là giao điểm của AM và BD như hình bên. Phân tích vectơ $«AI»$ theo hai vectơ $«AB»$, $«AD»$ ta được
+F {p:{A:[0,0,'sw'],B:[1.1,2.4,'nw'],C:[5.3,2.4,'ne'],D:[4.2,0,'se'],M:[3.2,2.4,'n'],I:[2.1333,1.6,'e']},sg:['A B','B C','C D','D A','A M','B D'],u:55}
+* $«AI» = \dfrac{2}{3}«AB» + \dfrac{1}{3}«AD»$
+- $«AI» = \dfrac{1}{3}«AB» + \dfrac{2}{3}«AD»$
+- $«AI» = \dfrac{1}{2}«AB» + \dfrac{1}{4}«AD»$
+- $«AI» = \dfrac{2}{3}«AB» + \dfrac{2}{3}«AD»$
+V [[2/3,1/3],[1/3,2/3],[1/2,1/4],[2/3,2/3]].map(([x,y])=>ok(x+y,1)&&ok(y,x/2))
+E Gọi O là tâm của hình bình hành. Trong tam giác ABC, BO và AM là hai trung tuyến nên I là trọng tâm, $«AI» = \dfrac{2}{3}«AM»$.
+E Mà $«AM» = «AB» + «BM» = «AB» + \dfrac{1}{2}«AD»$. Vậy $«AI» = \dfrac{2}{3}«AB» + \dfrac{1}{3}«AD»$.
+#VD t5 GQ,TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Cho tam giác đều ABC có cạnh bằng $6$, trọng tâm G. Tập hợp các điểm M thoả mãn $|«MA» + «MB» + «MC»| = |«MB» - «MC»|$ là
+* đường tròn tâm G, bán kính $2$.
+- đường tròn tâm G, bán kính $6$.
+- đường tròn tâm G, bán kính $3$.
+- đường tròn tâm G, bán kính $18$.
+V ((A,B,C,G)=>[2,6,3,18].map(r=>[10,77,200].every(d=>{const M=cg(G,[r*cd(d),r*sd(d)]);return ok(dd(cg(vv(M,A),vv(M,B),vv(M,C))),dd(cg(vv(M,B),nh(-1,vv(M,C)))))})))([3,6*sd(60)],[0,0],[6,0],[3,2*sd(60)])
+E $«MA» + «MB» + «MC» = 3«MG»$ và $«MB» - «MC» = «CB»$. Giả thiết trở thành $3MG = CB = 6$, tức là $MG = 2$. Vậy M thuộc đường tròn tâm G, bán kính $2$.
+#VD t5 GQ
+Q Cho tam giác ABC và điểm M thoả mãn $«MA» + 2«MB» - «MC» = «0»$. Khẳng định nào sau đây đúng?
+N vẽ hình sẽ lộ vị trí điểm M
+* $«BM» = \dfrac{1}{2}«CA»$
+- $«BM» = \dfrac{1}{2}«AC»$
+- $«BM» = «CA»$
+- $«BM» = \dfrac{1}{4}«AC»$
+V ((A,B,C)=>[[C,A,.5],[A,C,.5],[C,A,1],[A,C,.25]].map(([p,q,k])=>{const M=cg(B,nh(k,vv(p,q)));return bn(cg(vv(M,A),nh(2,vv(M,B)),nh(-1,vv(M,C))),[0,0])}))([1,6],[0,0],[5,1])
+E Theo quy tắc hiệu: $«MA» - «MC» = «CA»$ nên đẳng thức trở thành $«CA» + 2«MB» = «0»$, tức là $2«BM» = «CA»$. Vậy $«BM» = \dfrac{1}{2}«CA»$.
+#VD t6 MH,GQ tt
+Q Một tấm ván mỏng hình vuông ABCD tâm O (coi như không có trọng lượng) được đặt bốn vật tại bốn đỉnh: ba vật $1$ kg ở A, B, C và một vật $3$ kg ở D (hình bên). Khối tâm M của hệ được xác định bởi $«MA» + «MB» + «MC» + 3«MD» = «0»$. Khi đó
+F {p:{A:[0,2.6,'nw'],B:[2.6,2.6,'ne'],C:[2.6,0,'se'],D:[0,0,'sw'],O:[1.3,1.3,'n']},sg:['A B','B C','C D','D A'],ds:['A C','B D'],tx:[[0.42,2.85,'1 kg'],[2.18,2.85,'1 kg'],[2.18,-0.27,'1 kg'],[0.42,-0.27,'3 kg']],u:55}
+* $«OM» = \dfrac{1}{3}«OD»$
+- $«OM» = \dfrac{1}{2}«OD»$
+- $«OM» = \dfrac{1}{6}«OD»$
+- $«OM» = \dfrac{1}{3}«OB»$
+V ((A,B,C,D)=>[nh(1/3,D),nh(1/2,D),nh(1/6,D),nh(1/3,B)].map(M=>bn(cg(vv(M,A),vv(M,B),vv(M,C),nh(3,vv(M,D))),[0,0])))([-1,1],[1,1],[1,-1],[-1,-1])
+E Vì O là tâm của hình vuông nên $«MA» + «MB» + «MC» + «MD» = 4«MO»$. Đẳng thức trở thành $4«MO» + 2«MD» = «0»$, tức là $4«MO» + 2(«MO» + «OD») = «0»$.
+E Suy ra $6«OM» = 2«OD»$, $«OM» = \dfrac{1}{3}«OD»$.
+#VD t4 GQ,TD
+Q Cho tam giác ABC có trọng tâm G. Một đường thẳng đi qua G cắt hai cạnh AB, AC lần lượt tại M, N như hình bên. Biết $AM = \dfrac{3}{5}AB$. Khi đó tỉ số $\dfrac{AN}{AC}$ bằng
+F ((A,B,C)=>({p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],G:[(A[0]+C[0])/3,A[1]/3,'s'],M:[A[0]*0.4,A[1]*0.4,'nw'],N:[A[0]+0.75*(C[0]-A[0]),A[1]*0.25,'ne']},sg:['A B','B C','C A','M N'],u:58}))([1.6,2.9],[0,0],[4.8,0])
+* $\dfrac{3}{4}$
+- $\dfrac{2}{3}$
+- $\dfrac{3}{5}$
+- $\dfrac{4}{5}$
+V 1/(3-5/3)
+E Đặt $«AN» = t«AC»$. Ta có $3«AG» = «AB» + «AC» = \dfrac{5}{3}«AM» + \dfrac{1}{t}«AN»$.
+E Thay $«AM» = «AG» + «GM»$, $«AN» = «AG» + «GN»$ được $\left(3 - \dfrac{5}{3} - \dfrac{1}{t}\right)«AG» = \dfrac{5}{3}«GM» + \dfrac{1}{t}«GN»$. Vế phải cùng phương với $«MN»$, còn $«AG»$ không cùng phương với $«MN»$ nên $3 - \dfrac{5}{3} - \dfrac{1}{t} = 0$.
+E Suy ra $\dfrac{1}{t} = \dfrac{4}{3}$, $t = \dfrac{3}{4}$. Vậy $\dfrac{AN}{AC} = \dfrac{3}{4}$.
+#TH t1 GQ
+N chỉ cần dựng thêm một hình chữ nhật
+Q Cho hình chữ nhật ABCD có $AB = 3$, $AD = 2$. Độ dài của vectơ $«AC» + «AD»$ bằng
+* $5$
+- $√{13} + 2$
+- $√{13}$
+- $7$
+V dd(cg([3,2],[0,2]))
+E $«AC» + «AD» = («AB» + «AD») + «AD» = «AB» + 2«AD»$. Lấy điểm E sao cho $«AE» = 2«AD»$ thì $AE = 4$ và $AE ⊥ AB$. Độ dài vectơ tổng bằng đường chéo hình chữ nhật có hai cạnh $3$ và $4$, tức là $5$. Phương án @2 lấy $AC + AD$.
+#VD t5 TD,GQ
+Q Cho tam giác ABC và điểm M thoả mãn $«AM» = x«AB» + y«AC»$. Điều kiện cần và đủ để M thuộc đường thẳng BC là
+N điều kiện tổng quát, hình không giúp thêm
+* $x + y = 1$
+- $x + y = 0$
+- $x = y$
+- $xy = 1$
+V ((A,B,C)=>[(x,y)=>ok(x+y,1),(x,y)=>ok(x+y,0),(x,y)=>ok(x,y),(x,y)=>ok(x*y,1)].map(f=>[[.5,.5],[2,-1],[1,-1],[1,1],[.25,.75],[2,.5],[0,1],[0,0]].every(([x,y])=>f(x,y)===cp(vv(B,cg(A,nh(x,vv(A,B)),nh(y,vv(A,C)))),vv(B,C)))))([1,6],[0,0],[5,1])
+E M thuộc đường thẳng BC khi và chỉ khi có số $t$ để $«BM» = t«BC»$, tức là $«AM» = «AB» + t(«AC» - «AB») = (1 - t)«AB» + t«AC»$. Vì cách phân tích là duy nhất nên $x = 1 - t$, $y = t$. Điều này tương đương với $x + y = 1$.
+#VD t4 GQ,TD
+Q Cho hình bình hành ABCD. Điểm M thuộc cạnh AB sao cho $AM = \dfrac{1}{3}AB$, N là trung điểm của CD, G là trọng tâm của tam giác BMN và I là giao điểm của AG với BC như hình bên. Xét tính đúng sai của các khẳng định sau:
+F ((b,d)=>{const t=(x,y)=>[x*b[0]+y*d[0],x*b[1]+y*d[1]];return {p:{A:[0,0,'sw'],B:[...b,'se'],C:[...t(1,1),'ne'],D:[...d,'nw'],M:[...t(1/3,0),'s'],N:[...t(.5,1),'n'],G:[...t(11/18,1/3),'nw'],I:[...t(1,6/11),'e']},sg:['A B','B C','C D','D A','M N','N B','A I'],u:55}})([4.6,0],[0.9,2.6])
++ $«AN» = \dfrac{1}{2}«AB» + «AD»$. || $«AN» = «AD» + «DN» = «AD» + \dfrac{1}{2}«DC» = «AD» + \dfrac{1}{2}«AB»$.
++ $«MN» = \dfrac{1}{6}«AB» + «AD»$. || $«MN» = «AN» - «AM» = \dfrac{1}{2}«AB» + «AD» - \dfrac{1}{3}«AB»$.
++ $«AG» = \dfrac{11}{18}«AB» + \dfrac{1}{3}«AD»$. || $3«AG» = «AB» + «AM» + «AN» = \left(1 + \dfrac{1}{3} + \dfrac{1}{2}\right)«AB» + «AD» = \dfrac{11}{6}«AB» + «AD»$.
+- I là trung điểm của BC. || $«AI» = k«AG»$ và $«AI» = «AB» + t«AD»$ nên $\dfrac{11}{18}k = 1$, $t = \dfrac{k}{3} = \dfrac{6}{11}$. Do đó $BI = \dfrac{6}{11}BC$, I không là trung điểm của BC.
+V ((b,d)=>{const t=(x,y)=>cg(nh(x,b),nh(y,d)),M=t(1/3,0),N=t(.5,1),G=nh(1/3,cg(b,M,N));return [bn(N,t(.5,1)),bn(vv(M,N),t(1/6,1)),bn(G,t(11/18,1/3)),cp(G,t(1,.5))]})([5,0],[1,3])
+#VD t6 MH,GQ tt
+Q Một robot trong kho hàng chỉ nhận hai lệnh: lệnh P làm robot dịch chuyển theo vectơ $«p»$ (về hướng đông $3$ m), lệnh Q làm robot dịch chuyển theo vectơ $«q»$ (về hướng bắc $4$ m). Robot xuất phát từ điểm O. Xét tính đúng sai của các khẳng định sau:
+- Sau hai lệnh P và một lệnh Q, robot cách O $10$ m. || Vectơ dịch chuyển là $2«p» + «q»$, có độ dài $√{6^2 + 4^2} = 2√{13} ≈ 7,2$ (m).
++ $|«p» + «q»| = 5$ (m). || $«p»$, $«q»$ vuông góc với nhau nên $|«p» + «q»| = √{3^2 + 4^2} = 5$ (m).
++ Sau bốn lệnh P và ba lệnh Q, robot ở đúng hướng đông bắc của O. || $4«p»$ dài $12$ m về hướng đông, $3«q»$ dài $12$ m về hướng bắc nên $4«p» + 3«q»$ chỉ hướng đông bắc.
++ Nếu $«OM» = 3«p» + 2«q»$ và $«ON» = 6«p» + 4«q»$ thì ba điểm O, M, N thẳng hàng. || $«ON» = 2(3«p» + 2«q») = 2«OM»$ nên $«ON»$, $«OM»$ cùng phương.
+V ((p,q)=>{const t=(x,y)=>cg(nh(x,p),nh(y,q));return [ok(dd(t(2,1)),10),ok(dd(t(1,1)),5),ok(t(4,3)[0],t(4,3)[1]),cp(t(3,2),t(6,4))]})([3,0],[0,4])
+#VD t5 GQ,TD
+Q Cho hai điểm A, B nằm cùng phía đối với đường thẳng $d$, khoảng cách từ A và B đến $d$ lần lượt là $6$ và $3$ (hình bên). Điểm M thay đổi trên $d$. Tìm giá trị nhỏ nhất của $|«MA» + 2«MB»|$.
+F {p:{A:[0.8,2.4,'n'],B:[4,1.2,'n'],H:[0.8,0],K:[4,0],M:[1.8,0,'s'],d1:[0,0],d2:[5,0]},sg:['d1 d2'],ds:['A H','B K'],vc:['M A','M B'],an:['A H d1 v','B K d2 v'],tx:[[0.55,1.2,'6'],[4.25,0.6,'3'],[4.85,-0.25,'d']],u:58}
+A 12
+V rd(Math.min(...[...Array(401).keys()].map(i=>dd(cg([-(i/20-5),6],nh(2,[7.5-(i/20-5),3]))))),6)
+E Lấy điểm K thuộc đoạn AB sao cho $«KA» + 2«KB» = «0»$, tức là $AK = \dfrac{2}{3}AB$. Khi đó $«MA» + 2«MB» = 3«MK»$ nên $|«MA» + 2«MB»| = 3MK$.
+E MK nhỏ nhất khi M là hình chiếu của K trên $d$. Đi từ A đến B, khoảng cách đến $d$ giảm đều từ $6$ xuống $3$ nên khoảng cách từ K đến $d$ là $6 - \dfrac{2}{3} · 3 = 4$. Vậy giá trị nhỏ nhất là $3 · 4 = 12$.
+#VD t4 GQ
+Q Cho tam giác ABC có $AB = 4$, $AC = 6$, đường phân giác trong AD như hình bên. Biết $«AD» = x«AB» + y«AC»$. Tìm $x$.
+F tg(5,6,4,{nhan:['','6','4'],them:{p:P=>({D:[P[2][0]*0.4,0,'s']}),sg:['A D'],an:['B A D - 0.5','D A C - 0.58']}})
+A 0,6
+V rd(6/10,9)
+E Theo tính chất đường phân giác: $\dfrac{DB}{DC} = \dfrac{AB}{AC} = \dfrac{2}{3}$ nên $«BD» = \dfrac{2}{5}«BC»$.
+E Do đó $«AD» = «AB» + \dfrac{2}{5}(«AC» - «AB») = \dfrac{3}{5}«AB» + \dfrac{2}{5}«AC»$. Vậy $x = 0,6$.
+#VD t5 GQ,TD
+N hình vẽ sẽ lộ vị trí điểm M
+Q Cho tam giác ABC có diện tích bằng $36$ và điểm M thoả mãn $«MA» + 2«MB» + 3«MC» = «0»$. Tính diện tích tam giác MBC.
+A 6
+V ((A,B,C)=>rd(36*dt([nh(1/6,cg(A,nh(2,B),nh(3,C))),B,C])/dt([A,B,C]),6))([1,6],[0,0],[5,1])
+E Lấy điểm D thuộc cạnh BC sao cho $2«DB» + 3«DC» = «0»$. Khi đó $2«MB» + 3«MC» = 5«MD»$, đẳng thức đã cho trở thành $«MA» + 5«MD» = «0»$.
+E Suy ra M thuộc đoạn AD và $MD = \dfrac{1}{6}AD$. Khoảng cách từ M đến BC bằng $\dfrac{1}{6}$ khoảng cách từ A đến BC nên $S_{MBC} = \dfrac{1}{6} · 36 = 6$.
+#VDC t6 MH,GQ tt
+Q Một tấm tôn phẳng đồng chất hình chữ nhật ABCD tâm O, kích thước $48$ cm và $36$ cm. Người ta cắt bỏ một phần tư tấm tôn là hình chữ nhật có một đỉnh là O và một đỉnh là C (hình bên). Biết khối lượng mỗi phần tôn tỉ lệ với diện tích, khối tâm của tấm tôn hình chữ nhật là tâm của hình chữ nhật; nếu một vật gồm hai phần có khối lượng $m_1$, $m_2$ và khối tâm $G_1$, $G_2$ thì khối tâm I của vật thoả mãn $m_1\overrightarrow{IG_1} + m_2\overrightarrow{IG_2} = «0»$. Khối tâm G của phần tôn còn lại cách O bao nhiêu xăng-ti-mét?
+F {p:{A:[0,3,'nw'],B:[4,3,'ne'],C:[4,0,'se'],D:[0,0,'sw'],O:[2,1.5,'nw'],E:[4,1.5],F:[2,0]},fill:['A B E O F D'],sg:['A B','B E','E O','O F','F D','D A'],ds:['E C','C F'],tx:[[2,3.27,'48 cm'],[-0.45,1.5,'36 cm']],u:55}
+A 5
+V (()=>{const c=[[[-12,9],1],[[12,9],1],[[-12,-9],1]],s=nh(1/3,cg(...c.map(x=>x[0])));return rd(dd(s),9)})()
+E Gọi K là tâm của hình chữ nhật bị cắt bỏ. Diện tích phần còn lại gấp $3$ lần diện tích phần bị cắt nên có thể coi hai phần có khối lượng $3m$ và $m$.
+E Ghép hai phần lại được cả tấm tôn có khối tâm O, do đó $3m«OG» + m«OK» = «0»$, tức là $«OG» = -\dfrac{1}{3}«OK»$.
+E Hình chữ nhật bị cắt có kích thước $24$ cm và $18$ cm nên đường chéo $OC = √{24^2 + 18^2} = 30$ (cm), $OK = 15$ cm. Vậy $OG = \dfrac{15}{3} = 5$ (cm).

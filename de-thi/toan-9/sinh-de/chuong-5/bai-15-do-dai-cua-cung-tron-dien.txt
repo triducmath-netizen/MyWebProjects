@@ -1,0 +1,357 @@
+@chapter Chương V. Đường tròn
+@topic Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên
+@file bai-15-do-dai-cua-cung-tron-dien
+@slug bai15-do-dai-cung-tron-dien-tich-hinh-quat-hinh-vanh-khuyen
+@hinh bai-15
+@t1 Độ dài đường tròn, độ dài cung tròn | Công thức độ dài cung có số đo n độ
+@t2 Diện tích hình quạt tròn | Tính theo số đo cung hoặc theo độ dài cung
+@t3 Diện tích hình vành khuyên | Hiệu diện tích hai hình tròn đồng tâm
+@t4 Tìm bán kính, số đo cung | Dùng ngược các công thức
+@t5 Diện tích hình ghép, hình viên phân | Cộng, trừ diện tích các hình đã biết
+@t6 Bài toán thực tế | Bánh xe, quạt giấy, bồn hoa, bia bắn
+
+## tb BCDAABDC công thức độ dài cung, diện tích hình quạt tròn, hình vành khuyên và các tình huống về bánh pizza, bánh xe, lối đi quanh bồn hoa.
+#NB t1 TD
+Q Độ dài $l$ của cung có số đo $n°$ trên đường tròn bán kính $R$ được tính theo công thức
+N Câu hỏi công thức, không cần hình.
+* $l = \dfrac{n}{180}πR$
+- $l = \dfrac{n}{360}πR$
+- $l = \dfrac{n}{360}πR^2$
+- $l = \dfrac{n}{180}πR^2$
+V ((n,R)=>[n/180*Math.PI*R,n/360*Math.PI*R,n/360*Math.PI*R*R,n/180*Math.PI*R*R].map(v=>ok(v,n/360*2*Math.PI*R)))(50,7)
+E Cả đường tròn ($360°$) có độ dài $2πR$ nên cung $n°$ có độ dài $\dfrac{n}{360} · 2πR = \dfrac{n}{180}πR$. Phương án @3 là công thức diện tích hình quạt tròn.
+#NB t2 TD
+Q Diện tích hình quạt tròn bán kính $R$ ứng với cung $n°$ là
+N Câu hỏi công thức, không cần hình.
+* $\dfrac{n}{360}πR^2$
+- $\dfrac{n}{180}πR^2$
+- $\dfrac{n}{180}πR$
+- $\dfrac{n}{360}πR$
+V ((n,R)=>[n/360*Math.PI*R*R,n/180*Math.PI*R*R,n/180*Math.PI*R,n/360*Math.PI*R].map(v=>ok(v,n/360*Math.PI*R*R)))(50,7)
+E Hình tròn ($360°$) có diện tích $πR^2$ nên hình quạt ứng với cung $n°$ có diện tích $\dfrac{n}{360}πR^2$. Phương án @3 là độ dài cung.
+#NB t3 TD
+Q Diện tích hình vành khuyên tạo bởi hai đường tròn đồng tâm có bán kính $R$ và $r$ ($R > r$) là
+F {u:40,van:[[0,0,2.2,1.3]],ci:[[0,0,2.2],[0,0,1.3]],p:{O:[0,0,'s'],A:pc(0,0,2.2,150),B:pc(0,0,1.3,0)},sg:['O A','O B'],tx:[[-0.55,0.62,'R',{it:true}],[0.65,0.25,'r',{it:true}]]}
+* $π(R^2 - r^2)$
+- $π(R - r)^2$
+- $π(R^2 + r^2)$
+- $2π(R - r)$
+V ((R,r)=>[R*R-r*r,(R-r)**2,R*R+r*r,2*(R-r)].map(v=>ok(v,R*R-r*r)))(7,4)
+E Diện tích hình vành khuyên bằng hiệu diện tích hai hình tròn: $πR^2 - πr^2 = π(R^2 - r^2)$.
+#TH t1 TD,GQ
+Q Độ dài cung $40°$ của đường tròn bán kính $9$ cm là
+N Áp dụng công thức, không cần hình.
+* $2π$ cm
+- $4π$ cm
+- $9π$ cm
+- $π$ cm
+V [2,4,9,1].map(v=>ok(v,40/180*9))
+E Độ dài cung là $l = \dfrac{40}{180} · π · 9 = 2π$ (cm). Phương án @4 dùng nhầm mẫu số $360$; phương án @3 là diện tích hình quạt tương ứng.
+#TH t2 TD,GQ
+Q Diện tích hình quạt tròn bán kính $6$ cm ứng với cung $60°$ (phần tô màu trong hình vẽ) là
+F {u:46,sec:[[0,0,2,30,90]],ci:[[0,0,2]],p:{O:[0,0,'s'],A:pc(0,0,2,30,'ne'),B:pc(0,0,2,90,'n')},sg:['O A','O B'],an:['A O B 60°'],tx:[[1.15,0.32,'6 cm']]}
+* $6π$ cm$^2$
+- $2π$ cm$^2$
+- $36π$ cm$^2$
+- $12π$ cm$^2$
+V [6,2,36,12].map(v=>ok(v,60/360*36))
+E Diện tích hình quạt là $S = \dfrac{60}{360} · π · 6^2 = 6π$ (cm$^2$). Phương án @2 là số đo độ dài cung, phương án @3 là diện tích cả hình tròn.
+#TH t3 TD,GQ
+Q Diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính $7$ cm và $4$ cm là
+N Áp dụng công thức, không cần hình.
+* $33π$ cm$^2$
+- $9π$ cm$^2$
+- $3π$ cm$^2$
+- $65π$ cm$^2$
+V [33,9,3,65].map(v=>ok(v,49-16))
+E Ta có $S = π(7^2 - 4^2) = 33π$ (cm$^2$). Phương án @2 tính nhầm $π(7 - 4)^2$; phương án @4 cộng thay vì trừ.
+#TH t2 TD,GQ
+Q Một hình quạt tròn có bán kính $5$ cm và độ dài cung tương ứng bằng $6π$ cm. Diện tích hình quạt đó là
+N Áp dụng công thức, không cần hình.
+* $15π$ cm$^2$
+- $30π$ cm$^2$
+- $11π$ cm$^2$
+- $25π$ cm$^2$
+V [15,30,11,25].map(v=>ok(v,6*5/2))
+E Áp dụng công thức $S = \dfrac{l · R}{2} = \dfrac{6π · 5}{2} = 15π$ (cm$^2$). Phương án @2 quên chia đôi.
+#TH t6 MH,GQ tt
+Q Một chiếc bánh pizza hình tròn đường kính $30$ cm được cắt thành $8$ miếng đều nhau có dạng hình quạt tròn. Diện tích bề mặt mỗi miếng bánh (làm tròn đến hàng phần mười) là
+N Học sinh tự hình dung miếng bánh.
+* $88,4$ cm$^2$
+- $353,4$ cm$^2$
+- $11,8$ cm$^2$
+- $44,2$ cm$^2$
+V rd(Math.PI*15*15/8,1)
+E Bán kính bánh là $15$ cm. Diện tích mỗi miếng là $\dfrac{π · 15^2}{8} ≈ 88,4$ (cm$^2$). Phương án @2 dùng nhầm đường kính thay cho bán kính; phương án @3 là số đo độ dài viền mỗi miếng.
+#TH t1 TD,GQ
+Q Cho hai điểm $A$, $B$ thuộc đường tròn $(O; 12$ cm$)$ sao cho $\widehat{AOB} = 150°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:46,sec:[[0,0,2,15,165]],ci:[[0,0,2]],p:{O:[0,0,'s'],A:pc(0,0,2,165,'w'),B:pc(0,0,2,15,'e')},sg:['O A','O B'],an:['B O A 150° 0.5']}
++ Số đo cung nhỏ $AB$ bằng $150°$. || Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó.
++ Độ dài cung nhỏ $AB$ bằng $10π$ cm. || $l = \dfrac{150}{180} · π · 12 = 10π$ (cm).
++ Diện tích hình quạt tròn ứng với cung nhỏ $AB$ bằng $60π$ cm$^2$. || $S = \dfrac{150}{360} · π · 12^2 = 60π$ (cm$^2$).
+- Độ dài cung lớn $AB$ bằng $12π$ cm. || Cung lớn có số đo $210°$ nên dài $\dfrac{210}{180} · π · 12 = 14π$ (cm).
+V [true,ok(150/180*12,10),ok(150/360*144,60),ok(210/180*12,12)]
+#VD t6 MH,GQ tt
+Q Bánh xe của một chiếc xe đạp có đường kính $60$ cm (khi bơm căng). Xe chạy thẳng, bánh xe lăn không trượt. Xét tính đúng sai của các khẳng định sau:
+N Bánh xe quen thuộc, không cần hình.
++ Khi bánh xe quay một vòng, xe đi được khoảng $188,5$ cm. || Chu vi bánh xe là $60π ≈ 188,5$ (cm).
++ Khi bánh xe quay $10$ vòng, xe đi được hơn $18$ m. || $10 · 60π ≈ 1885$ (cm), tức là khoảng $18,85$ m.
+- Để đi được $1$ km, bánh xe quay chưa đến $500$ vòng. || $1000 : (0,6π) ≈ 531$ (vòng).
++ Khi bánh xe quay một góc $90°$, xe đi được khoảng $47,1$ cm. || Độ dài cung $90°$ là $\dfrac{90}{180} · π · 30 = 15π ≈ 47,1$ (cm).
+V [rd(60*Math.PI,1)===188.5,6*Math.PI>18,1000/(0.6*Math.PI)<500,rd(15*Math.PI,1)===47.1]
+#TH t4 TD,GQ
+Q Trên đường tròn bán kính $6$ cm, một cung có độ dài $3π$ cm. Tính số đo (độ) của cung đó.
+N Áp dụng công thức, không cần hình.
+A 90
+V 3*180/6
+E Từ $l = \dfrac{n}{180}πR$ suy ra $n = \dfrac{180 · l}{πR} = \dfrac{180 · 3π}{6π} = 90$. Vậy cung có số đo $90°$.
+#TH t4 TD,GQ
+Q Một đường tròn có độ dài bằng $16π$ cm. Tính bán kính của đường tròn đó (đơn vị: cm).
+N Áp dụng công thức, không cần hình.
+A 8
+V 16/2
+E Từ $C = 2πR$ ta có $2πR = 16π$, suy ra $R = 8$ (cm).
+#VD t5 TD,GQ
+Q Cho hình vuông $ABCD$ cạnh $10$ cm. Vẽ cung tròn tâm $A$ đi qua $B$ và $D$ nằm trong hình vuông (hình vẽ). Tính diện tích phần hình vuông không thuộc hình quạt tròn (phần không tô màu; đơn vị: cm$^2$, làm tròn đến hàng phần mười).
+F {u:46,sec:[[0,0,4,0,90]],arc:[[0,0,4,0,90]],p:{A:[0,0,'sw'],B:[4,0,'se'],C:[4,4,'ne'],D:[0,4,'nw']},sg:['A B','B C','C D','D A'],tx:[[2,-0.4,'10 cm']]}
+A 21,5
+V rd(100-25*Math.PI,1)
+E Diện tích hình vuông là $10^2 = 100$ (cm$^2$). Hình quạt tâm $A$ bán kính $10$ cm, góc $90°$ có diện tích $\dfrac{90}{360} · π · 10^2 = 25π$ (cm$^2$). Phần cần tìm có diện tích $100 - 25π ≈ 21,5$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Một bồn hoa hình tròn có bán kính $3$ m. Người ta làm một lối đi rộng $1$ m bao quanh sát bồn hoa (hình vẽ). Tính diện tích lối đi (đơn vị: m$^2$, làm tròn đến hàng đơn vị).
+F {u:32,van:[[0,0,4,3]],ci:[[0,0,4],[0,0,3]],p:{O:[0,0,'s'],A:[3,0],B:pc(0,0,3,140),C:pc(0,0,4,140)},sg:['O A','B C'],tx:[[1.5,0.4,'3 m'],[-3.75,2.8,'1 m']]}
+A 22
+V rd(Math.PI*(16-9))
+E Lối đi có dạng hình vành khuyên với $r = 3$ m, $R = 3 + 1 = 4$ (m). Diện tích là $π(4^2 - 3^2) = 7π ≈ 22$ (m$^2$).
+
+## kha ABDCBDAC tìm bán kính, số đo cung, diện tích hình viên phân, hình ghép và bài toán thực tế về biểu đồ hình quạt, xe đạp, quạt giấy, cần gạt nước.
+#TH t4 TD,GQ
+Q Một hình quạt tròn ứng với cung $120°$ có diện tích $12π$ cm$^2$. Bán kính của hình quạt đó là
+N Áp dụng công thức, không cần hình.
+* $6$ cm
+- $36$ cm
+- $18$ cm
+- $12$ cm
+V sq(12*360/120)
+E Từ $\dfrac{120}{360}πR^2 = 12π$ suy ra $R^2 = 36$, $R = 6$ (cm). Phương án @2 quên lấy căn bậc hai.
+#TH t1 TD,GQ
+Q Cho hai điểm $A$, $B$ thuộc đường tròn $(O; 6$ cm$)$ sao cho $\widehat{AOB} = 80°$ (hình vẽ). Độ dài cung lớn $AB$ là
+F {u:46,ci:[[0,0,2]],p:{O:[0,0,'s'],A:pc(0,0,2,130,'nw'),B:pc(0,0,2,50,'ne')},sg:['O A','O B'],an:['B O A 80°'],tx:[[1.2,0.6,'6 cm']]}
+* $\dfrac{28π}{3}$ cm
+- $\dfrac{8π}{3}$ cm
+- $\dfrac{14π}{3}$ cm
+- $12π$ cm
+V [28/3,8/3,14/3,12].map(v=>ok(v,280/180*6))
+E Cung lớn $AB$ có số đo $360° - 80° = 280°$ nên có độ dài $\dfrac{280}{180} · π · 6 = \dfrac{28π}{3}$ (cm). Phương án @2 là độ dài cung nhỏ, phương án @4 là độ dài cả đường tròn.
+#VD t2 TD,GQ
+Q Người ta uốn một sợi dây dài $16$ cm thành đường viền của một hình quạt tròn bán kính $5$ cm (viền gồm hai bán kính và cung tròn). Diện tích hình quạt đó là
+N Học sinh tự vẽ hình quạt.
+* $15$ cm$^2$
+- $30$ cm$^2$
+- $40$ cm$^2$
+- $25$ cm$^2$
+V (16-10)*5/2
+E Độ dài cung là $l = 16 - 2 · 5 = 6$ (cm). Diện tích hình quạt là $S = \dfrac{l · R}{2} = \dfrac{6 · 5}{2} = 15$ (cm$^2$). Phương án @3 lấy cả sợi dây làm độ dài cung.
+#TH t3 TD,GQ
+Q Hình vành khuyên tạo bởi hai đường tròn đồng tâm có diện tích $20π$ cm$^2$, bán kính đường tròn lớn là $6$ cm. Bán kính đường tròn nhỏ là
+N Áp dụng công thức, không cần hình.
+* $4$ cm
+- $16$ cm
+- $2\sqrt{5}$ cm
+- $2\sqrt{14}$ cm
+V [4,16,2*sq(5),2*sq(14)].map(v=>ok(v,sq(36-20)))
+E Ta có $π(6^2 - r^2) = 20π$ nên $r^2 = 16$, $r = 4$ (cm). Phương án @4 lớn hơn bán kính đường tròn lớn nên không thể đúng.
+#VD t5 TD,GQ
+Q Hình viên phân là hình giới hạn bởi một cung nhỏ và dây căng cung đó. Diện tích hình viên phân ứng với cung $60°$ của đường tròn bán kính $6$ cm (phần tô màu trong hình vẽ) là
+F {u:46,van:[[0,0,2,1.999]],ci:[[0,0,2]],fill:[Array.from({length:31},(_,i)=>pc(0,0,2,60+2*i))],p:{O:[0,0,'s'],A:pc(0,0,2,120,'nw'),B:pc(0,0,2,60,'ne')},sg:['O A','O B','A B'],an:['B O A 60°']}
+* $6π - 9\sqrt{3}$ cm$^2$
+- $12π - 9\sqrt{3}$ cm$^2$
+- $6π - 9$ cm$^2$
+- $6π + 9\sqrt{3}$ cm$^2$
+V [6*Math.PI-9*sq(3),12*Math.PI-9*sq(3),6*Math.PI-9,6*Math.PI+9*sq(3)].map(v=>ok(v,Math.PI*36/6-36*sn(60)/2))
+E Diện tích hình quạt $OAB$ là $\dfrac{60}{360} · π · 6^2 = 6π$ (cm$^2$). Tam giác $OAB$ đều cạnh $6$ cm có diện tích $\dfrac{1}{2} · 6 · 6 · \sin 60° = 9\sqrt{3}$ (cm$^2$). Diện tích hình viên phân là $6π - 9\sqrt{3}$ (cm$^2$).
+#VD t3 TD,GQ
+Q Cho hai đường tròn đồng tâm $O$. Dây $AB = 8$ cm của đường tròn lớn có trung điểm $H$ thuộc đường tròn nhỏ (hình vẽ). Diện tích hình vành khuyên tạo bởi hai đường tròn là
+F {u:28,van:[[0,0,5,3]],ci:[[0,0,5],[0,0,3]],p:{O:[0,0,'n'],A:[-4,-3,'sw'],B:[4,-3,'se'],H:[0,-3,'s']},sg:['A B','O H','O A'],an:['O H B v']}
+* $16π$ cm$^2$
+- $64π$ cm$^2$
+- $8π$ cm$^2$
+- $4π$ cm$^2$
+V [16,64,8,4].map(v=>ok(v,(8/2)**2))
+E Tam giác $OAB$ cân tại $O$ có $H$ là trung điểm $AB$ nên $OH \perp AB$. Gọi $R$, $r$ là bán kính hai đường tròn, ta có $R^2 - r^2 = OA^2 - OH^2 = AH^2 = 4^2 = 16$. Vậy diện tích hình vành khuyên là $16π$ cm$^2$.
+#TH t6 MH,GQ tt
+Q Kết quả khảo sát cho thấy $35\%$ học sinh của một trường thích môn bơi. Khi vẽ biểu đồ hình quạt tròn, hình quạt biểu thị số liệu này ứng với cung có số đo
+N Bài tính tỉ lệ, không cần hình.
+* $126°$
+- $35°$
+- $63°$
+- $140°$
+V [126,35,63,140].map(v=>ok(v,360*0.35))
+E Số đo cung bằng $35\%$ của $360°$: $360° · 0,35 = 126°$. Phương án @3 dùng nhầm $180°$.
+#VD t6 MH,GQ tt
+Q Một chiếc xe đạp có giò đĩa bán kính $12$ cm, líp bán kính $4$ cm và bánh xe đường kính $70$ cm. Xích truyền chuyển động từ giò đĩa sang líp, líp gắn liền với bánh sau. Khi giò đĩa quay một vòng, xe đi được quãng đường khoảng (làm tròn đến hàng phần mười)
+N Bộ truyền động quen thuộc, đã mô tả đủ.
+* $6,6$ m
+- $2,2$ m
+- $0,7$ m
+- $13,2$ m
+V rd(12/4*0.7*Math.PI,1)
+E Khi giò đĩa quay một vòng, xích chạy được $2π · 12$ (cm) nên líp quay $\dfrac{2π · 12}{2π · 4} = 3$ (vòng). Bánh xe cũng quay $3$ vòng, xe đi được $3 · 0,7π ≈ 6,6$ (m). Phương án @2 là quãng đường khi bánh xe quay một vòng.
+#VD t1 TD,GQ
+Q Cho đường tròn $(O; 4$ cm$)$ và ba điểm $A$, $B$, $C$ thuộc đường tròn sao cho tam giác $ABC$ nhọn, cân tại $A$ và số đo cung nhỏ $BC$ bằng $80°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:46,ci:[[0,0,2]],p:{O:[0,0,'n'],A:pc(0,0,2,90,'n'),B:pc(0,0,2,230,'sw'),C:pc(0,0,2,310,'se')},sg:['A B 1','B C','C A 1','O B','O C'],an:['B O C 80° 0.5']}
++ Hai cung nhỏ $AB$ và $AC$ bằng nhau. || $\triangle AOB = \triangle AOC$ (c.c.c) nên $\widehat{AOB} = \widehat{AOC}$, hai cung nhỏ có cùng số đo.
++ Số đo cung nhỏ $AB$ bằng $140°$. || $(360° - 80°) : 2 = 140°$.
++ Độ dài cung nhỏ $BC$ bằng $\dfrac{16π}{9}$ cm. || $l = \dfrac{80}{180} · π · 4 = \dfrac{16π}{9}$ (cm).
+- Diện tích hình quạt tròn ứng với cung nhỏ $BC$ bằng $4π$ cm$^2$. || $S = \dfrac{80}{360} · π · 4^2 = \dfrac{32π}{9}$ (cm$^2$).
+V [true,ok((360-80)/2,140),ok(80/180*4,16/9),ok(80/360*16,4)]
+#VD t6 MH,GQ tt
+Q Một chiếc quạt giấy khi xoè ra có dạng hình quạt tròn bán kính $25$ cm, góc ở tâm $150°$. Phần giấy được dán từ khoảng cách $10$ cm tính từ tâm ra đến mép ngoài (phần tô màu trong hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:60,van:[[0,0,2.5,1,15,165]],arc:[[0,0,2.5,15,165],[0,0,1,15,165]],p:{O:[0,0,'s'],A:pc(0,0,2.5,15),B:pc(0,0,2.5,165)},sg:['O A','O B'],an:['A O B 150° 0.45'],tx:[[1.6,0.08,'25 cm']]}
++ Mép ngoài của quạt là cung dài khoảng $65,4$ cm. || $l = \dfrac{150}{180} · π · 25 ≈ 65,4$ (cm).
++ Diện tích phần giấy (một mặt) khoảng $687$ cm$^2$. || $S = \dfrac{150}{360} · π · (25^2 - 10^2) = 218,75π ≈ 687$ (cm$^2$).
+- Nếu xoè quạt thành nửa hình tròn thì phần giấy có diện tích gấp $1,5$ lần. || Diện tích tỉ lệ với số đo cung nên gấp $\dfrac{180}{150} = 1,2$ lần.
++ Mép trong của phần giấy là cung dài khoảng $26,2$ cm. || $l = \dfrac{150}{180} · π · 10 ≈ 26,2$ (cm).
+V [rd(150/180*Math.PI*25,1)===65.4,rd(150/360*Math.PI*525)===687,ok(180/150,1.5),rd(150/180*Math.PI*10,1)===26.2]
+#TH t4 TD,GQ
+Q Một hình quạt tròn có diện tích bằng $\dfrac{2}{5}$ diện tích hình tròn cùng bán kính. Tính số đo (độ) của cung tương ứng với hình quạt đó.
+N Bài tính tỉ lệ, không cần hình.
+A 144
+V 360*2/5
+E Tỉ số giữa diện tích hình quạt ứng với cung $n°$ và diện tích hình tròn bằng $\dfrac{n}{360}$. Do đó $\dfrac{n}{360} = \dfrac{2}{5}$, suy ra $n = 144$.
+#VD t4 TD,GQ
+Q Một cung tròn có số đo $75°$ và độ dài $10π$ cm. Tính bán kính của đường tròn chứa cung đó (đơn vị: cm).
+N Áp dụng công thức, không cần hình.
+A 24
+V 10*180/75
+E Từ $\dfrac{75}{180}πR = 10π$ suy ra $R = \dfrac{10 · 180}{75} = 24$ (cm).
+#VD t5 TD,GQ
+Q Cho hình vuông $ABCD$ cạnh $8$ cm. Vẽ bốn cung tròn có tâm là bốn đỉnh, bán kính $4$ cm nằm trong hình vuông (hình vẽ). Tính diện tích phần hình vuông nằm ngoài bốn hình quạt (phần không tô màu; đơn vị: cm$^2$, làm tròn đến hàng phần mười).
+F {u:46,sec:[[0,0,2,0,90],[4,0,2,90,180],[4,4,2,180,270],[0,4,2,270,360]],arc:[[0,0,2,0,90],[4,0,2,90,180],[4,4,2,180,270],[0,4,2,270,360]],p:{A:[0,0,'sw'],B:[4,0,'se'],C:[4,4,'ne'],D:[0,4,'nw']},sg:['A B','B C','C D','D A'],tx:[[2,-0.4,'8 cm']]}
+A 13,7
+V rd(64-16*Math.PI,1)
+E Bốn hình quạt góc $90°$, bán kính $4$ cm ghép lại thành một hình tròn có diện tích $π · 4^2 = 16π$ (cm$^2$). Phần cần tìm có diện tích $8^2 - 16π = 64 - 16π ≈ 13,7$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Cần gạt nước của một ô tô quay quanh điểm $O$. Lưỡi gạt nằm trên cần, đầu gần cách $O$ là $1,5$ dm, đầu xa cách $O$ là $6$ dm. Khi hoạt động, cần quét một góc $120°$ (hình vẽ). Tính diện tích phần kính được gạt (đơn vị: dm$^2$, làm tròn đến hàng phần mười).
+F {u:34,van:[[0,0,6,1.5,30,150]],arc:[[0,0,6,30,150],[0,0,1.5,30,150]],p:{O:[0,0,'s'],A:pc(0,0,1.5,30),B:pc(0,0,6,30),C:pc(0,0,1.5,150),D:pc(0,0,6,150)},ds:['O A','O C'],sg:['A B','C D'],an:['A O C 120° 0.5'],tx:[[4.2,1.5,'4,5 dm'],[1.35,0.2,'1,5 dm']]}
+A 35,3
+V rd(Math.PI*(36-2.25)/3,1)
+E Phần kính được gạt là hiệu của hai hình quạt góc $120°$, bán kính $6$ dm và $1,5$ dm. Diện tích là $\dfrac{120}{360} · π · (6^2 - 1,5^2) = 11,25π ≈ 35,3$ (dm$^2$).
+
+## gioi CADBDBAC diện tích các hình ghép từ cung tròn, bài toán lớn nhất, so sánh độ dài đường đi và mô hình hoá tình huống thực tế về vùng di chuyển, đường chạy, bia bắn, đồng hồ.
+#TH t1 TD,GQ
+Q Nếu bán kính của một đường tròn tăng thêm $5$ cm thì độ dài đường tròn
+N Câu hỏi suy luận từ công thức, không cần hình.
+* tăng thêm $10π$ cm
+- tăng thêm $5π$ cm
+- tăng thêm $25π$ cm
+- tăng thêm một lượng phụ thuộc vào bán kính ban đầu
+V [10,5,25,0].map(v=>ok(v,2*(7+5)-2*7)&&ok(v,2*(30+5)-2*30))
+E Độ dài đường tròn mới là $2π(R + 5) = 2πR + 10π$ nên tăng thêm $10π$ cm với mọi bán kính ban đầu.
+#VD t5 TD,GQ
+Q Cho tam giác đều $ABC$ cạnh $6$ cm. Vẽ ba cung tròn tâm $A$, $B$, $C$ cùng bán kính $3$ cm nằm trong tam giác (hình vẽ). Diện tích phần tam giác nằm ngoài ba hình quạt (phần không tô màu) là
+F {u:40,sec:[[0,0,3,0,60],[6,0,3,120,180],[3,5.196,3,240,300]],arc:[[0,0,3,0,60],[6,0,3,120,180],[3,5.196,3,240,300]],p:{A:[3,5.196,'n'],B:[0,0,'sw'],C:[6,0,'se']},sg:['A B','B C','C A'],tx:[[3,-0.5,'6 cm']]}
+* $9\sqrt{3} - \dfrac{9π}{2}$ cm$^2$
+- $18\sqrt{3} - \dfrac{9π}{2}$ cm$^2$
+- $9\sqrt{3} - \dfrac{3π}{2}$ cm$^2$
+- $9\sqrt{3} - 3π$ cm$^2$
+V [9*sq(3)-4.5*Math.PI,18*sq(3)-4.5*Math.PI,9*sq(3)-1.5*Math.PI,9*sq(3)-3*Math.PI].map(v=>ok(v,36*sn(60)/2-3*Math.PI*9/6))
+E Diện tích tam giác đều cạnh $6$ cm là $\dfrac{1}{2} · 6 · 6 · \sin 60° = 9\sqrt{3}$ (cm$^2$). Ba hình quạt góc $60°$ có tổng diện tích bằng nửa hình tròn bán kính $3$ cm: $\dfrac{9π}{2}$ (cm$^2$). Vậy phần cần tìm có diện tích $9\sqrt{3} - \dfrac{9π}{2}$ (cm$^2$). Phương án @3 mới trừ một hình quạt.
+#VD t5 TD,GQ
+Q Cho tam giác đều $ABC$ cạnh $4\sqrt{3}$ cm. Nửa đường tròn tâm $O$ đường kính $BC$ cắt cạnh $AB$ tại $D$ khác $B$ (hình vẽ). Diện tích hình giới hạn bởi dây $BD$ và cung nhỏ $BD$ (phần tô màu) là
+F {u:32,fill:[Array.from({length:31},(_,i)=>pc(0,0,3.4641,120+2*i))],arc:[[0,0,3.4641,0,180]],p:{O:[0,0,'s'],B:[-3.4641,0,'w'],C:[3.4641,0,'e'],A:[0,6,'n'],D:pc(0,0,3.4641,120,'nw')},sg:['A B','B C','C A'],ds:['O D']}
+* $2π - 3\sqrt{3}$ cm$^2$
+- $4π - 3\sqrt{3}$ cm$^2$
+- $2π - 3$ cm$^2$
+- $2π - \sqrt{3}$ cm$^2$
+V [2*Math.PI-3*sq(3),4*Math.PI-3*sq(3),2*Math.PI-3,2*Math.PI-sq(3)].map(v=>ok(v,Math.PI*12/6-12*sn(60)/2))
+E Bán kính là $R = 2\sqrt{3}$ cm. Tam giác $OBD$ có $OB = OD$, $\widehat{B} = 60°$ nên đều, $\widehat{BOD} = 60°$. Diện tích hình quạt $OBD$ là $\dfrac{60}{360} · π · 12 = 2π$ (cm$^2$), diện tích tam giác $OBD$ là $\dfrac{1}{2} · 12 · \sin 60° = 3\sqrt{3}$ (cm$^2$). Phần tô màu có diện tích $2π - 3\sqrt{3}$ (cm$^2$).
+#VD t3 TD,GQ
+Q Cho hình tròn $(O; 6$ cm$)$. Một đường tròn đồng tâm bán kính $r$ chia hình tròn thành một hình tròn nhỏ và một hình vành khuyên có diện tích bằng nhau (hình vẽ). Giá trị của $r$ là
+F {u:26,van:[[0,0,4,2.828]],ci:[[0,0,4],[0,0,2.828]],p:{O:[0,0,'s'],A:pc(0,0,4,150),B:[2.828,0]},sg:['O A','O B'],tx:[[-0.6,1.05,'6 cm'],[1.4,0.4,'r',{it:true}]]}
+* $3\sqrt{2}$ cm
+- $3$ cm
+- $2\sqrt{3}$ cm
+- $3\sqrt{3}$ cm
+V [3*sq(2),3,2*sq(3),3*sq(3)].map(r=>ok(r*r,36-r*r))
+E Ta có $πr^2 = π(6^2 - r^2)$ nên $2r^2 = 36$, $r^2 = 18$, $r = 3\sqrt{2}$ (cm). Phương án @2 cho rằng bán kính giảm một nửa thì diện tích giảm một nửa là sai.
+#VD t2 TD,GQ
+Q Dùng một sợi dây dài $20$ cm uốn thành đường viền của một hình quạt tròn (gồm hai bán kính và cung tròn). Diện tích lớn nhất của hình quạt tạo được là
+N Hình thay đổi theo bán kính nên không vẽ.
+* $25$ cm$^2$
+- $50$ cm$^2$
+- $100$ cm$^2$
+- $24$ cm$^2$
+V Math.max(...day(1,99).map(k=>k/10).map(R=>(20-2*R)*R/2))
+E Gọi bán kính là $R$ (cm), $0 < R < 10$. Độ dài cung là $l = 20 - 2R$ nên $S = \dfrac{l · R}{2} = R(10 - R) = 25 - (R - 5)^2 ≤ 25$. Dấu bằng xảy ra khi $R = 5$, $l = 10$ (nhỏ hơn chu vi $10π$ nên tạo được hình quạt). Vậy diện tích lớn nhất là $25$ cm$^2$.
+#VD t1 TD,GQ
+Q Cho đoạn thẳng $AB = 10$ cm và điểm $C$ thuộc đoạn $AB$ sao cho $AC = 4$ cm. Vẽ nửa đường tròn đường kính $AB$ và hai nửa đường tròn đường kính $AC$, $CB$ (hình vẽ). Độ dài đường đi từ $A$ đến $B$ theo hai nửa đường tròn nhỏ là
+F {u:36,arc:[[5,0,5,0,180],[2,0,2,0,180,'#1565c0',3],[7,0,3,0,180,'#1565c0',3]],p:{A:[0,0,'sw'],B:[10,0,'se'],C:[4,0,'s']},sg:['A B'],tx:[[2,-0.45,'4 cm'],[7,-0.45,'6 cm']]}
+* $5π$ cm
+- $10π$ cm
+- $4,8π$ cm
+- $6π$ cm
+V [5,10,4.8,6].map(v=>ok(v,4/2+6/2))
+E Độ dài hai nửa đường tròn nhỏ là $\dfrac{4π}{2} + \dfrac{6π}{2} = 5π$ (cm), đúng bằng độ dài nửa đường tròn đường kính $AB$.
+#VD t6 MH,GQ tt
+Q Một chú chó được buộc bằng dây dài $6$ m vào góc $A$ bên ngoài một ngôi nhà có nền là hình chữ nhật kích thước $5$ m và $3$ m. Chó không vào được trong nhà. Diện tích phần sân chó có thể đi tới (phần tô màu trong hình vẽ, làm tròn đến hàng phần mười) là
+F {u:22,sec:[[0,0,6,90,360],[5,0,1,0,90],[0,3,3,0,90]],arc:[[0,0,6,90,360],[5,0,1,0,90],[0,3,3,0,90]],p:{A:[0,0,'sw'],B:[5,0],C:[5,3],D:[0,3],E:[-6,0]},sg:['A E','A B','B C','C D','D A'],tx:[[2.5,1.5,'nhà'],[-3,0.5,'6 m'],[2.5,0.62,'5 m'],[4.3,1.6,'3 m']]}
+* $92,7$ m$^2$
+- $84,8$ m$^2$
+- $113,1$ m$^2$
+- $91,9$ m$^2$
+V rd(Math.PI*(36*3/4+1/4+9/4),1)
+E Vùng đi tới gồm $\dfrac{3}{4}$ hình tròn bán kính $6$ m; khi dây vòng qua hai góc nhà còn lại $6 - 5 = 1$ (m) và $6 - 3 = 3$ (m), thêm hai hình quạt góc $90°$ bán kính $1$ m và $3$ m.
+E Diện tích là $\dfrac{3}{4} · 36π + \dfrac{1}{4} · π + \dfrac{1}{4} · 9π = 29,5π ≈ 92,7$ (m$^2$). Phương án @2 quên hai hình quạt nhỏ.
+#VD t6 MH,GQ tt
+Q Một đường chạy gồm hai đoạn thẳng song song và hai nửa đường tròn ở hai đầu. Vạch trong của làn $1$ có hai nửa đường tròn bán kính $30$ m, làn $2$ nằm ngay phía ngoài và vạch trong của nó cách vạch trong của làn $1$ là $1,2$ m (hình vẽ). Chạy một vòng theo vạch trong, làn $2$ dài hơn làn $1$ khoảng (làm tròn đến hàng phần mười)
+F {u:36,arc:[[0,0,1.5,90,270],[5,0,1.5,-90,90],[0,0,1.85,90,270],[5,0,1.85,-90,90]],p:{A:[0,1.5],B:[5,1.5],C:[0,-1.5],D:[5,-1.5],E:[0,1.85],F:[5,1.85],G:[0,-1.85],H:[5,-1.85],O:[5,0,'w'],K:[6.5,0]},sg:['A B','C D','E F','G H','O K'],tx:[[5.75,0.3,'30 m']]}
+* $7,5$ m
+- $3,8$ m
+- $2,4$ m
+- $15,1$ m
+V rd(2*Math.PI*1.2,1)
+E Hai làn có đoạn thẳng dài như nhau. Hai nửa đường tròn của làn $1$ dài $2π · 30$ (m), của làn $2$ dài $2π · 31,2$ (m). Phần chênh là $2π · 1,2 ≈ 7,5$ (m). Phương án @2 mới tính một nửa đường tròn.
+#VD t5 TD,GQ
+Q Cho hình vuông $ABCD$ cạnh $4$ cm. Vẽ cung tròn tâm $A$ và cung tròn tâm $C$ cùng đi qua $B$, $D$ và nằm trong hình vuông; phần chung của hai hình quạt được tô màu (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:46,fill:[[...Array.from({length:31},(_,i)=>pc(0,0,4,3*i)),...Array.from({length:31},(_,i)=>pc(4,4,4,180+3*i))]],arc:[[0,0,4,0,90],[4,4,4,180,270]],p:{A:[0,0,'sw'],B:[4,0,'se'],C:[4,4,'ne'],D:[0,4,'nw']},sg:['A B','B C','C D','D A'],ds:['B D'],tx:[[2,-0.4,'4 cm']]}
++ Diện tích hình quạt tâm $A$ bằng $4π$ cm$^2$. || $\dfrac{90}{360} · π · 4^2 = 4π$ (cm$^2$).
++ Đường chéo $BD$ chia phần tô màu thành hai hình viên phân bằng nhau. || Hai hình này ứng với cung $90°$ của hai đường tròn cùng bán kính $4$ cm.
++ Diện tích phần tô màu bằng $8π - 16$ (cm$^2$). || Mỗi hình viên phân có diện tích $4π - 8$ (cm$^2$) nên cả phần tô màu là $2(4π - 8) = 8π - 16$ (cm$^2$).
+- Phần tô màu chiếm hơn $60\%$ diện tích hình vuông. || $(8π - 16) : 16 ≈ 0,57$, tức là khoảng $57\%$.
+V [ok(16/4,4),true,ok(2*(4*Math.PI-8),8*Math.PI-16),(8*Math.PI-16)/16>0.6]
+#VD t6 MH,GQ tt
+Q Một tấm bia gồm năm đường tròn đồng tâm bán kính $5$ cm, $10$ cm, $15$ cm, $20$ cm, $25$ cm (hình vẽ). Một người ném phi tiêu ngẫu nhiên và luôn trúng bia; xác suất trúng một phần của bia bằng tỉ số diện tích phần đó và diện tích hình tròn lớn nhất. Xét tính đúng sai của các khẳng định sau:
+F {u:20,van:[[0,0,5,4],[0,0,3,2]],dia2:[],sec:[[0,0,1,0,360]],ci:[[0,0,1],[0,0,2],[0,0,3],[0,0,4],[0,0,5]]}
++ Hình vành khuyên ngoài cùng có diện tích $225π$ cm$^2$. || $π(25^2 - 20^2) = 225π$ (cm$^2$).
++ Xác suất trúng hình tròn nhỏ nhất bằng $0,04$. || $\dfrac{π · 5^2}{π · 25^2} = \dfrac{1}{25} = 0,04$.
+- Xác suất trúng hình vành khuyên giữa đường tròn bán kính $10$ cm và $15$ cm bằng $0,25$. || $\dfrac{15^2 - 10^2}{25^2} = \dfrac{125}{625} = 0,2$.
++ Xác suất trúng hình vành khuyên ngoài cùng bằng $0,36$. || $\dfrac{225}{625} = 0,36$.
+V [ok(625-400,225),ok(25/625,0.04),ok(125/625,0.25),ok(225/625,0.36)]
+#VD t4 TD,GQ
+Q Hình quạt tròn thứ nhất có bán kính $9$ cm, ứng với cung $40°$. Hình quạt tròn thứ hai có bán kính $6$ cm và có cùng diện tích với hình thứ nhất. Tính số đo (độ) của cung ứng với hình quạt thứ hai.
+N Áp dụng công thức, không cần hình.
+A 90
+V 40*81/36
+E Ta có $\dfrac{n}{360} · π · 6^2 = \dfrac{40}{360} · π · 9^2$, suy ra $n = \dfrac{40 · 81}{36} = 90$.
+#VD t3 TD,GQ
+Q Hai đường tròn đồng tâm $O$ có bán kính $10$ cm và $5$ cm. Một góc ở tâm $72°$ cắt hình vành khuyên thành hai phần. Tính diện tích phần nhỏ (phần tô màu trong hình vẽ; đơn vị: cm$^2$, làm tròn đến hàng phần mười).
+F {u:40,van:[[0,0,2.6,1.3,18,90]],ci:[[0,0,2.6],[0,0,1.3]],p:{O:[0,0,'s'],A:pc(0,0,2.6,18),B:pc(0,0,2.6,90)},sg:['O A','O B'],an:['A O B 72° 0.5']}
+A 47,1
+V rd(Math.PI*75/5,1)
+E Diện tích hình vành khuyên là $π(10^2 - 5^2) = 75π$ (cm$^2$). Phần tô màu bằng $\dfrac{72}{360} = \dfrac{1}{5}$ hình vành khuyên nên có diện tích $15π ≈ 47,1$ (cm$^2$).
+#VDC t5 TD,GQ
+Q Cho hình quạt tròn $OAB$ có $\widehat{AOB} = 90°$, $OA = 6$ cm. Vẽ hai nửa đường tròn đường kính $OA$ và $OB$ nằm trong hình quạt (hình vẽ). Tính diện tích phần hình quạt nằm ngoài cả hai nửa hình tròn (phần tô màu; đơn vị: cm$^2$, làm tròn đến hàng phần mười).
+F {u:36,fill:[[...Array.from({length:46},(_,i)=>pc(0,0,6,2*i)),...Array.from({length:31},(_,i)=>pc(0,3,3,90-3*i)),...Array.from({length:31},(_,i)=>pc(3,0,3,90-3*i))]],arc:[[0,0,6,0,90],[3,0,3,0,180],[0,3,3,-90,90]],p:{O:[0,0,'sw'],A:[6,0,'se'],B:[0,6,'nw']},sg:['O A','O B'],an:['A O B v'],tx:[[3,-0.5,'6 cm']]}
+A 5,1
+V rd(4.5*Math.PI-9,1)
+E Diện tích hình quạt là $\dfrac{1}{4} · 36π = 9π$ (cm$^2$). Hai nửa hình tròn bán kính $3$ cm có tổng diện tích $2 · \dfrac{9π}{2} = 9π$ (cm$^2$), bằng diện tích hình quạt. Vì hai nửa hình tròn có phần chung nên phần nằm ngoài cả hai có diện tích đúng bằng diện tích phần chung đó.
+E Phần chung gồm hai hình viên phân ứng với cung $90°$ của đường tròn bán kính $3$ cm. Mỗi hình có diện tích $\dfrac{9π}{4} - \dfrac{9}{2}$ (cm$^2$).
+E Vậy diện tích cần tìm là $2\left(\dfrac{9π}{4} - \dfrac{9}{2}\right) = \dfrac{9π}{2} - 9 ≈ 5,1$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Một đồng hồ treo tường có kim phút dài $12$ cm, kim giờ dài $8$ cm (tính từ trục quay đến đầu kim). Từ $7$ giờ đến $7$ giờ $45$ phút, đầu kim phút đi được quãng đường dài hơn đầu kim giờ bao nhiêu xăng-ti-mét (làm tròn đến hàng phần mười)?
+N Mặt đồng hồ quen thuộc, không cần hình.
+A 53,4
+V rd(Math.PI*(270/180*12-22.5/180*8),1)
+E Trong $45$ phút, kim phút quay $360° · \dfrac{45}{60} = 270°$, đầu kim phút đi được $\dfrac{270}{180} · π · 12 = 18π$ (cm).
+E Kim giờ quay $30° · \dfrac{45}{60} = 22,5°$, đầu kim giờ đi được $\dfrac{22,5}{180} · π · 8 = π$ (cm). Quãng đường chênh lệch là $17π ≈ 53,4$ (cm).

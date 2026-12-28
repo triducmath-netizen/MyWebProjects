@@ -1,0 +1,316 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 6. Lũy thừa với số mũ tự nhiên
+@file bai-06-luy-thua-voi-so-mu-tu
+@slug bai6-luy-thua-voi-so-mu-tu-nhien
+@hinh bai-06
+@t1 Nhận biết luỹ thừa, cơ số, số mũ | Định nghĩa luỹ thừa với số mũ tự nhiên
+@t2 Nhân, chia hai luỹ thừa cùng cơ số | Quy tắc nhân, chia hai luỹ thừa cùng cơ số
+@t3 Viết số bằng luỹ thừa của 10 | Biểu diễn số tự nhiên bằng tổng các luỹ thừa của 10
+@t4 Tìm số mũ, cơ số chưa biết | So sánh số mũ, cơ số của hai luỹ thừa bằng nhau
+@t5 So sánh, số chính phương, quy luật | Bình phương, lập phương, so sánh luỹ thừa
+@t6 Bài toán thực tế về luỹ thừa | Vận dụng luỹ thừa vào thực tế
+
+## tb ADCBBACD định nghĩa luỹ thừa, cơ số, số mũ, quy tắc nhân và chia hai luỹ thừa cùng cơ số, bình phương và lập phương.
+#NB t1 TD
+Q Tích $5 \cdot 5 \cdot 5 \cdot 5$ viết dưới dạng một luỹ thừa là
+* $5^4$
+- $4^5$
+- $5 \cdot 4$
+- $5^3$
+V [5**4===625,4**5===625,20===625,5**3===625]
+E Tích có $4$ thừa số bằng nhau và bằng $5$ nên viết là $5^4$. Phương án @2 đổi chỗ cơ số và số mũ.
+#NB t1 TD
+Q Trong luỹ thừa $7^3$, cơ số và số mũ lần lượt là
+* $7$ và $3$
+- $3$ và $7$
+- $7$ và $21$
+- $3$ và $21$
+E Trong luỹ thừa $a^n$, $a$ là cơ số và $n$ là số mũ. Vậy $7^3$ có cơ số $7$, số mũ $3$.
+#NB t2 TD
+Q Với $a$ là số tự nhiên khác $0$ và $m$, $n$ là các số tự nhiên, khẳng định nào sau đây đúng?
+* $a^m \cdot a^n = a^{m + n}$
+- $a^m \cdot a^n = a^{m \cdot n}$
+- $a^m \cdot a^n = a^{m - n}$
+- $a^m + a^n = a^{m + n}$
+V [[2,3,4],[3,2,5]].reduce((r,[a,m,n])=>r.map((v,i)=>v&&[a**m*a**n===a**(m+n),a**m*a**n===a**(m*n),a**m*a**n===a**(m-n),a**m+a**n===a**(m+n)][i]),[true,true,true,true])
+E Khi nhân hai luỹ thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ. Phương án @2 nhân các số mũ là lỗi thường gặp.
+#NB t1 TD bm
+Q Giá trị của $2^5$ là
+* $32$
+- $10$
+- $25$
+- $16$
+V 2**5
+E $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Phương án @2 lấy $2 \cdot 5$; phương án @3 lấy $5^2$.
+#TH t2 TD
+Q Kết quả của phép chia $10^7 : 10^4$ viết dưới dạng một luỹ thừa là
+* $10^3$
+- $10^{11}$
+- $1^3$
+- $10^{28}$
+V [3,11,null,28].map(k=>k===7-4)
+E $10^7 : 10^4 = 10^{7 - 4} = 10^3$. Phương án @2 cộng số mũ; phương án @3 chia cả cơ số.
+#TH t3 TD
+Q Số $4 257$ viết thành tổng giá trị các chữ số bằng cách dùng các luỹ thừa của $10$ là
+* $4 \cdot 10^3 + 2 \cdot 10^2 + 5 \cdot 10 + 7$
+- $4 \cdot 10^4 + 2 \cdot 10^3 + 5 \cdot 10^2 + 7$
+- $4 \cdot 10^3 + 2 \cdot 10^2 + 5 \cdot 10^1 + 7 \cdot 10$
+- $4 \cdot 10^2 + 2 \cdot 10^3 + 5 \cdot 10 + 7$
+V [4000+200+50+7,40000+2000+500+7,4000+200+50+70,400+2000+50+7].map(x=>x===4257)
+E Chữ số $4$ ở hàng nghìn ($10^3$), $2$ ở hàng trăm ($10^2$), $5$ ở hàng chục ($10$), $7$ ở hàng đơn vị.
+#TH t6 MH,GT tt
+Q Một vườn cây hình vuông trồng thành các hàng như hình vẽ bên, mỗi chấm là một cây. Nếu mở rộng vườn để mỗi hàng có $9$ cây và có $9$ hàng thì số cây trong vườn là
+F {dots:{r:4,c:4}}
+* $9^2$ cây
+- $9 \cdot 2$ cây
+- $2^9$ cây
+- $4^2$ cây
+V [9*9===81,9*2===81,2**9===81,4**2===81]
+E Có $9$ hàng, mỗi hàng $9$ cây nên số cây là $9 \cdot 9 = 9^2 = 81$ (cây). Phương án @4 là số cây trong hình vẽ.
+#TH t6 MH tt
+Q Một loại vi khuẩn cứ sau $20$ phút lại tăng số lượng gấp đôi. Ban đầu có $1$ con, sau $1$ giờ số vi khuẩn là
+* $2^3$ con
+- $2^2$ con
+- $3^2$ con
+- $2 \cdot 3$ con
+V [8,4,9,6].map(x=>x===2**(60/20))
+E $1$ giờ $= 60$ phút, có $60 : 20 = 3$ lần tăng gấp đôi. Số vi khuẩn là $1 \cdot 2 \cdot 2 \cdot 2 = 2^3 = 8$ (con). Phương án @4 lấy $2 \cdot 3$.
+#TH t2 TD
+Q Cho $A = 3^2 \cdot 3^4$ và $B = 3^6 : 3^6$. Xét tính đúng sai của các khẳng định sau:
++ $A = 3^6$. || $3^2 \cdot 3^4 = 3^{2 + 4} = 3^6$.
+- $B = 0$. || $3^6 : 3^6 = 3^0 = 1$.
+- $A = 9^6$. || Khi nhân hai luỹ thừa cùng cơ số phải giữ nguyên cơ số $3$, không nhân cơ số.
++ $A : 3^5 = 3$. || $3^6 : 3^5 = 3^1 = 3$.
+V [3**2*3**4===3**6,3**6/3**6===0,3**6===9**6,3**6/3**5===3]
+#TH t6 MH,GT tt
+Q Theo truyền thuyết về bàn cờ vua, ô thứ nhất đặt $1$ hạt thóc, mỗi ô sau đặt số hạt gấp đôi ô liền trước (bảng bên). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Ô thứ','1','2','3','4','5','…'],['Số hạt thóc','1','2','4','8','16','…']]}
++ Ô thứ $6$ có $32$ hạt thóc. || Gấp đôi ô thứ $5$: $16 \cdot 2 = 32$ (hạt).
+- Ô thứ $8$ có $2^8$ hạt thóc. || Ô thứ $n$ có $2^{n - 1}$ hạt nên ô thứ $8$ có $2^7$ hạt.
++ Ô thứ $10$ có số hạt gấp $4$ lần ô thứ $8$. || $2^9 : 2^7 = 2^2 = 4$.
+- Tổng số hạt thóc ở $5$ ô đầu là $32$ hạt. || $1 + 2 + 4 + 8 + 16 = 31$ (hạt).
+V [D[1][4]*2===32,2**7===2**8,2**9/2**7===4,sum(D[1].slice(0,5))===32]
+#TH t4 TD
+Q Tìm số tự nhiên $n$, biết $6^n \cdot 6^3 = 6^{10}$.
+A 7
+M Dùng quy tắc nhân hai luỹ thừa cùng cơ số rồi so sánh số mũ
+V 10-3
+E $6^n \cdot 6^3 = 6^{n + 3} = 6^{10}$ nên $n + 3 = 10$, suy ra $n = 7$.
+#TH t5 TD
+Q Có bao nhiêu số chính phương trong các số $1; 8; 16; 25; 32; 49; 50$?
+A 4
+V [1,8,16,25,32,49,50].filter(x=>rg(0,10).some(k=>k*k===x)).length
+E $1 = 1^2$; $16 = 4^2$; $25 = 5^2$; $49 = 7^2$. Các số $8; 32; 50$ không là bình phương của số tự nhiên nào. Vậy có $4$ số chính phương.
+#VD t5 TD,GQ
+Q Biết $2^{10} = 1 024$. Tính $2^{11} - 2^9$.
+A 1536
+V 2**11-2**9
+E $2^{11} = 1 024 \cdot 2 = 2 048$; $2^9 = 1 024 : 2 = 512$. Hiệu là $2 048 - 512 = 1 536$.
+#VD t3 TD,GQ
+Q Cho số $\overline{a0b} = 7 \cdot 10^2 + 9$. Tính $a + b$.
+A 16
+V 7+9
+E $7 \cdot 10^2 + 9 = 7 \cdot 10^2 + 0 \cdot 10 + 9 = 709$ nên $a = 7$, $b = 9$. Vậy $a + b = 16$.
+
+## kha BACDDCAB nhân và chia nhiều luỹ thừa cùng cơ số, tìm số mũ, so sánh luỹ thừa, số chính phương và bài toán thực tế.
+#TH t2 TD
+Q Kết quả của phép tính $a^8 : a^2 \cdot a^3$ (với $a \ne 0$) là
+* $a^9$
+- $a^3$
+- $a^7$
+- $a^{12}$
+V [9,3,7,12].map(k=>k===8-2+3)
+E Thực hiện từ trái sang phải: $a^8 : a^2 = a^6$; $a^6 \cdot a^3 = a^9$. Phương án @2 lấy $a^8 : a^{2 + 3}$; phương án @3 chia số mũ $8 : 2$ rồi cộng $3$.
+#TH t1 TD
+Q Tích $4 \cdot 4 \cdot 4 \cdot 16$ viết dưới dạng một luỹ thừa của $4$ là
+* $4^5$
+- $4^4$
+- $4^7$
+- $4^3$
+V [5,4,7,3].map(k=>4**k===4*4*4*16)
+E $16 = 4 \cdot 4$ nên tích có $5$ thừa số $4$, bằng $4^5$. Phương án @2 đếm $16$ là một thừa số $4$.
+#VD t4 TD,GQ
+Q Biết $3^{n + 1} : 9 = 27$ với $n$ là số tự nhiên. Giá trị của $n$ là
+* $4$
+- $5$
+- $2$
+- $3$
+M Cần viết 9 và 27 dưới dạng luỹ thừa của 3 rồi so sánh số mũ
+V rg(1,12).find(n=>3**(n+1)/9===27)
+E $9 = 3^2$; $27 = 3^3$ nên $3^{n + 1} = 3^3 \cdot 3^2 = 3^5$. Suy ra $n + 1 = 5$, $n = 4$. Phương án @2 là giá trị của $n + 1$.
+#VD t5 TD
+Q Trong các luỹ thừa $2^6$; $3^4$; $4^3$; $6^2$, luỹ thừa có giá trị lớn nhất là
+* $3^4$
+- $2^6$
+- $4^3$
+- $6^2$
+V [3**4,2**6,4**3,6**2].map((x,i,a)=>x===Math.max(...a))
+E $2^6 = 64$; $3^4 = 81$; $4^3 = 64$; $6^2 = 36$. Lớn nhất là $3^4$.
+#TH t3 TD
+Q Số $n = 5 \cdot 10^4 + 3 \cdot 10^2 + 8$ là
+* $50 308$
+- $5 308$
+- $53 008$
+- $50 038$
+V 5*10**4+3*100+8
+E $n = 5 \cdot 10^4 + 0 \cdot 10^3 + 3 \cdot 10^2 + 0 \cdot 10 + 8 = 50 308$. Phương án @2 bỏ sót chữ số $0$ ở hàng nghìn.
+#VD t6 MH,GQ tt
+Q Một tờ giấy được gấp đôi liên tiếp. Mỗi lần gấp, số lớp giấy tăng gấp đôi. Sau khi gấp $6$ lần, tập giấy dày $8$ mm. Độ dày của tập giấy sau khi gấp $4$ lần là
+* $2$ mm
+- $4$ mm
+- $1$ mm
+- $6$ mm
+V 8/2**(6-4)
+E Từ lần gấp thứ $4$ đến lần gấp thứ $6$, số lớp giấy (và độ dày) gấp $2^2 = 4$ lần. Độ dày sau $4$ lần gấp là $8 : 4 = 2$ (mm). Phương án @2 chỉ chia cho $2$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số chính phương lớn hơn $50$ và nhỏ hơn $200$?
+* $7$
+- $8$
+- $6$
+- $14$
+V rg(51,199).filter(x=>rg(0,20).some(k=>k*k===x)).length
+E $7^2 = 49 < 50 < 64 = 8^2$ và $14^2 = 196 < 200 < 225 = 15^2$. Các số chính phương cần đếm là $8^2; 9^2; \ldots; 14^2$, có $7$ số. Phương án @2 tính cả $49$.
+#TH t6 MH tt
+Q Bộ nhớ của máy tính dùng đơn vị: $1$ KB $= 2^{10}$ byte, $1$ MB $= 2^{10}$ KB. Một tấm ảnh có dung lượng $4$ MB thì bằng
+* $2^{22}$ byte
+- $2^{20}$ byte
+- $4^{20}$ byte
+- $2^{40}$ byte
+V [2**22,2**20,4**20,2**40].map(x=>x===4*2**20)
+E $4$ MB $= 2^2 \cdot 2^{10}$ KB $= 2^2 \cdot 2^{10} \cdot 2^{10}$ byte $= 2^{22}$ byte. Phương án @2 quên nhân với $4 = 2^2$.
+#VD t4 TD,GQ
+Q Cho số tự nhiên $n$ thoả mãn $2^n \cdot 4 = 128$. Xét tính đúng sai của các khẳng định sau:
++ $2^n = 32$. || $2^n = 128 : 4 = 32$.
+- $n = 7$. || $32 = 2^5$ nên $n = 5$ ($2^7 = 128$ là giá trị của $2^n \cdot 4$).
+- $3^n = 125$. || $3^5 = 243$; còn $125 = 5^3$.
++ $n^2 > 2^4$. || $5^2 = 25$ và $2^4 = 16$.
+V (n=>[2**n===32,n===7,3**n===125,n*n>2**4])(rg(0,12).find(n=>2**n*4===128))
+#VD t6 MH,GQ tt
+Q Người ta xếp các khối gỗ lập phương nhỏ bằng nhau thành các khối lập phương lớn. Để xếp khối lớn có mỗi cạnh gồm $n$ khối nhỏ cần $n^3$ khối nhỏ. Xét tính đúng sai của các khẳng định sau:
+N Dữ kiện đã cho đủ bằng công thức n mũ 3, hình không gian chưa học ở lớp 6 nên không cần vẽ
++ Khối lớn có mỗi cạnh gồm $4$ khối nhỏ cần $64$ khối nhỏ. || $4^3 = 64$.
++ Có $125$ khối nhỏ thì xếp được vừa đủ một khối lớn có mỗi cạnh gồm $5$ khối nhỏ. || $5^3 = 125$.
+- Khi số khối nhỏ trên mỗi cạnh tăng gấp đôi thì tổng số khối nhỏ tăng gấp $6$ lần. || Từ $n^3$ thành $2n \cdot 2n \cdot 2n = 8 \cdot n^3$, tức là tăng gấp $8$ lần.
+- Với $100$ khối nhỏ, xếp được một khối lớn có mỗi cạnh nhiều nhất $5$ khối nhỏ. || $5^3 = 125 > 100$ và $4^3 = 64 ≤ 100$ nên mỗi cạnh nhiều nhất $4$ khối nhỏ.
+V [4**3===64,5**3===125,(2*3)**3/3**3===6,Math.max(...rg(1,9).filter(n=>n**3<=100))===5]
+#TH t2 TD
+Q Viết tích $5^2 \cdot 5^4 \cdot 5$ dưới dạng luỹ thừa của $5$ thì số mũ bằng bao nhiêu?
+A 7
+V 2+4+1
+E $5 = 5^1$ nên $5^2 \cdot 5^4 \cdot 5 = 5^{2 + 4 + 1} = 5^7$. Số mũ bằng $7$ (đừng quên số mũ $1$ của thừa số $5$).
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $x$, biết $(x - 3)^2 = 144$ và $x > 3$.
+A 15
+V rg(4,99).find(x=>(x-3)**2===144)
+M Cần viết 144 thành bình phương của một số tự nhiên rồi suy ra x
+E $144 = 12^2$ nên $x - 3 = 12$, suy ra $x = 15$.
+#TH t5 TD
+Q Tổng $1 + 3 + 5 + 7 + 9 + 11$ bằng bình phương của số tự nhiên nào?
+A 6
+V Math.sqrt(1+3+5+7+9+11)
+E $1 + 3 + 5 + 7 + 9 + 11 = 36 = 6^2$. Nhận xét: tổng của $n$ số lẻ đầu tiên bằng $n^2$.
+#VD t6 MH,GQ tt
+Q Trong một trò chơi, bạn Minh gửi tin nhắn cho $3$ bạn; mỗi bạn nhận được lại gửi cho đúng $3$ bạn mới, và cứ tiếp tục như thế. Ở lượt thứ $4$ có bao nhiêu bạn mới nhận được tin nhắn?
+A 81
+V 3**4
+E Lượt thứ nhất có $3$ bạn, lượt thứ hai có $3 \cdot 3 = 3^2$ bạn, lượt thứ ba có $3^3$ bạn, lượt thứ tư có $3^4 = 81$ bạn.
+
+## gioi DCABCBDA so sánh luỹ thừa, chữ số tận cùng, tổng các luỹ thừa, tìm số mũ và bài toán tăng gấp nhiều lần trong thực tế.
+#VD t5 TD,GQ
+Q Khẳng định nào sau đây đúng?
+* $2^{30} < 3^{20}$
+- $2^{30} > 3^{20}$
+- $2^{30} = 6^{10}$
+- $2^{30} = 3^{20}$
+V [2**30<3**20,2**30>3**20,2**30===6**10,2**30===3**20]
+E $2^{30}$ là tích của $10$ nhóm $2 \cdot 2 \cdot 2 = 8$ nên $2^{30} = 8^{10}$. $3^{20}$ là tích của $10$ nhóm $3 \cdot 3 = 9$ nên $3^{20} = 9^{10}$. Vì $8 < 9$ nên $8^{10} < 9^{10}$, tức là $2^{30} < 3^{20}$.
+#VD t5 TD,GQ
+Q Chữ số tận cùng của $7^{23}$ là
+* $3$
+- $7$
+- $9$
+- $1$
+V rg(1,23).reduce(x=>x*7%10,1)
+E Chữ số tận cùng của $7^1; 7^2; 7^3; 7^4$ lần lượt là $7; 9; 3; 1$ rồi lặp lại theo chu kì $4$. Vì $23 = 4 \cdot 5 + 3$ nên $7^{23}$ có cùng chữ số tận cùng với $7^3$, là $3$.
+#VD t2 TD,GQ
+Q Cho $S = 1 + 2 + 2^2 + 2^3 + \ldots + 2^{9}$. Khẳng định nào sau đây đúng?
+* $S = 2^{10} - 1$
+- $S = 2^{10}$
+- $S = 2^{9} - 1$
+- $S = 2^{45}$
+V (s=>[s===1023,s===1024,s===511,s===2**45])(sum(rg(0,9).map(k=>2**k)))
+E $2S = 2 + 2^2 + 2^3 + \ldots + 2^{10}$. Lấy $2S - S$ được $S = 2^{10} - 1 = 1 023$. Phương án @4 cộng số mũ, chỉ đúng với phép nhân.
+#TH t2 TD
+Q Biết $a^3 \cdot a^m = a^{12}$ và $a^{15} : a^n = a^{11}$ với $a > 1$. Giá trị của $m + n$ là
+* $13$
+- $8$
+- $5$
+- $30$
+V (12-3)+(15-11)
+E $3 + m = 12$ nên $m = 9$; $15 - n = 11$ nên $n = 4$. Vậy $m + n = 13$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ thoả mãn $30 < 2^n ≤ 512$?
+* $5$
+- $4$
+- $6$
+- $9$
+V rg(0,20).filter(n=>30<2**n&&2**n<=512).length
+E $2^4 = 16 < 30 < 32 = 2^5$ và $512 = 2^9$. Vậy $n ∈ \{5; 6; 7; 8; 9\}$, có $5$ số. Phương án @2 bỏ sót $n = 9$.
+#VD t3 TD,GQ
+Q Kết quả của phép tính $10^{5} - 10^{2}$ là số có tổng các chữ số bằng
+* $27$
+- $18$
+- $45$
+- $3$
+V sum(dig(10**5-10**2))
+E $10^5 - 10^2 = 100 000 - 100 = 99 900$. Tổng các chữ số là $9 + 9 + 9 = 27$. Phương án @4 lấy hiệu hai số mũ.
+#TH t6 MH tt
+Q Mỗi giây cơ thể người trung bình tạo ra khoảng $25 \cdot 10^5$ tế bào hồng cầu. Trong $4$ phút, số tế bào hồng cầu được tạo ra khoảng
+* $6 \cdot 10^8$
+- $10^7$
+- $6 \cdot 10^7$
+- $15 \cdot 10^7$
+V [6e8,1e7,6e7,15e7].map(x=>x===25*10**5*240)
+E $4$ phút $= 240$ giây. Số tế bào là $240 \cdot 25 \cdot 10^5 = 6 000 \cdot 10^5 = 6 \cdot 10^3 \cdot 10^5 = 6 \cdot 10^8$. Phương án @2 chỉ tính $4$ giây; phương án @4 chỉ tính $1$ phút.
+#VD t6 MH,GQ tt
+Q Bèo phủ trên mặt ao, cứ sau mỗi ngày diện tích bèo tăng gấp đôi. Sau $20$ ngày bèo phủ kín mặt ao. Bèo phủ được một phần tám mặt ao sau
+* $17$ ngày
+- $16$ ngày
+- $3$ ngày
+- $10$ ngày
+V 20-Math.log2(8)
+E Lùi lại $1$ ngày thì diện tích bèo giảm một nửa. Một phần tám ứng với chia cho $8 = 2^3$, tức là lùi lại $3$ ngày: $20 - 3 = 17$ (ngày). Phương án @3 là số ngày lùi lại.
+#VD t4 TD,GQ
+Q Cho $x$ là số tự nhiên thoả mãn $2^x + 2^{x + 1} + 2^{x + 2} = 112$. Xét tính đúng sai của các khẳng định sau:
++ $2^{x + 2} = 4 \cdot 2^x$. || $2^{x + 2} = 2^x \cdot 2^2 = 4 \cdot 2^x$.
++ $7 \cdot 2^x = 112$. || $2^x + 2 \cdot 2^x + 4 \cdot 2^x = 7 \cdot 2^x$.
+- $x = 5$. || $2^x = 112 : 7 = 16 = 2^4$ nên $x = 4$.
++ $x^2 = 2^x$. || $4^2 = 16$ và $2^4 = 16$.
+V (x=>[rg(0,9).every(k=>2**(k+2)===4*2**k),7*2**x===112,x===5,x*x===2**x])(rg(0,12).find(x=>2**x+2**(x+1)+2**(x+2)===112))
+#VD t6 MH,GQ tt
+Q Một loại tế bào cứ sau $30$ phút lại phân đôi một lần. Ban đầu có $5$ tế bào. Xét tính đúng sai của các khẳng định sau:
+- Sau $1$ giờ có $10$ tế bào. || Sau $1$ giờ có $2$ lần phân đôi: $5 \cdot 2^2 = 20$ (tế bào).
++ Sau $3$ giờ có $5 \cdot 2^6$ tế bào. || $3$ giờ có $6$ lần phân đôi.
+- Số tế bào sau $4$ giờ gấp $2$ lần số tế bào sau $3$ giờ. || Thêm $1$ giờ có $2$ lần phân đôi nên gấp $2^2 = 4$ lần.
++ Cần ít nhất $4$ giờ để có trên $1 000$ tế bào. || Sau $3$ giờ $30$ phút có $5 \cdot 2^7 = 640$; sau $4$ giờ có $5 \cdot 2^8 = 1 280$ (tế bào).
+V (f=>[f(2)===10,f(6)===5*2**6,f(8)/f(6)===2,rg(0,20).find(k=>f(k)>1000)===8])(k=>5*2**k)
+#VD t5 TD,GQ
+Q Số $\overline{ab}$ có hai chữ số là số chính phương và tổng hai chữ số $a + b$ cũng là số chính phương. Tìm số $\overline{ab}$ lớn nhất.
+A 81
+V Math.max(...rg(10,99).filter(x=>Number.isInteger(Math.sqrt(x))&&Number.isInteger(Math.sqrt(sum(dig(x))))))
+E Các số chính phương có hai chữ số là $16; 25; 36; 49; 64; 81$ với tổng các chữ số lần lượt là $7; 7; 9; 13; 10; 9$. Các số thoả mãn là $36$ và $81$. Số lớn nhất là $81$.
+#VDC t4 TD,GQ
+Q Tìm số tự nhiên $n$, biết $3^{n + 2} - 3^n = 648$.
+A 4
+V rg(0,12).find(n=>3**(n+2)-3**n===648)
+E $3^{n + 2} - 3^n = 3^n \cdot 3^2 - 3^n = 3^n \cdot (9 - 1) = 8 \cdot 3^n$. Do đó $3^n = 648 : 8 = 81 = 3^4$ nên $n = 4$.
+#VDC t2 TD,GQ
+Q Số $4^{8} \cdot 5^{13}$ khi viết trong hệ thập phân có bao nhiêu chữ số?
+A 14
+V String(8n*10n**13n).length
+E $4^8 = (2 \cdot 2) \cdot (2 \cdot 2) \cdot \ldots$ gồm $8$ nhóm nên $4^8 = 2^{16} = 2^3 \cdot 2^{13}$. Ghép $13$ cặp $2 \cdot 5 = 10$: $4^8 \cdot 5^{13} = 2^3 \cdot 10^{13} = 8 \cdot 10^{13}$. Số này gồm chữ số $8$ và $13$ chữ số $0$, có $14$ chữ số.
+#VD t6 MH,GQ tt
+Q Một giải cờ vua đấu loại trực tiếp: ở mỗi vòng, các kì thủ chia thành từng cặp, người thua bị loại. Giải có $2^6$ kì thủ. Sau bao nhiêu vòng đấu thì còn lại $4$ kì thủ?
+A 4
+V Math.log2(2**6/4)
+E Sau mỗi vòng, số kì thủ giảm một nửa. Từ $2^6$ còn $4 = 2^2$ cần $6 - 2 = 4$ vòng.

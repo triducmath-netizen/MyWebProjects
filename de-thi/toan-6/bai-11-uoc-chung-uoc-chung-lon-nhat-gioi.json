@@ -1,0 +1,330 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 11. Ước chung. Ước chung lớn nhất",
+  "exams": [
+    {
+      "slug": "toan6-bai11-uoc-chung-uoc-chung-lon-nhat-gioi-01",
+      "title": "Bài 11. Ước chung. Ước chung lớn nhất — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận với ƯCLN, tìm hai số biết ƯCLN, phân số tối giản theo điều kiện và bài toán thực tế nhiều bước.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về ước chung",
+          "kien_thuc": "Suy luận với ước chung và ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai số tự nhiên có tổng bằng $60$ và ƯCLN bằng $12$, số lớn hơn $40$. Số lớn là",
+          "options": [
+            "$36$",
+            "$54$",
+            "$42$",
+            "$48$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return rg(41,59).filter(a=>gcd(a,60-a)===12)[0]})()",
+          "explanation": "Hai số đều chia hết cho $12$ và có tổng $60$. Bội của $12$ lớn hơn $40$ và nhỏ hơn $60$ là $48$, số kia là $12$. ƯCLN$(48, 12) = 12$ thoả mãn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Rút gọn phân số về tối giản",
+          "kien_thuc": "Phân số tối giản, hai số nguyên tố cùng nhau",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên $n$ từ $1$ đến $20$ để $\\dfrac{n}{10}$ là phân số tối giản?",
+          "options": [
+            "$8$",
+            "$10$",
+            "$12$",
+            "$4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return rg(1,20).filter(n=>gcd(n,10)===1).length})()",
+          "explanation": "$10 = 2 \\cdot 5$ nên phân số tối giản khi $n$ không chia hết cho $2$ và không chia hết cho $5$. Các số đó là $1; 3; 7; 9; 11; 13; 17; 19$, có $8$ số. Phương án B quên loại $5$ và $15$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về ước chung",
+          "kien_thuc": "Suy luận với ước chung và ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với mọi số tự nhiên $n$ khác $0$, ƯCLN$(n, n + 1)$ bằng",
+          "options": [
+            "$n$",
+            "$n + 1$",
+            "$1$",
+            "$2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Gọi $k$ là một ước chung của $n$ và $n + 1$ thì $k$ là ước của hiệu $(n + 1) - n = 1$ nên $k = 1$. Vậy ƯCLN$(n, n + 1) = 1$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm ước chung từ ước chung lớn nhất",
+          "kien_thuc": "Tìm ước chung thông qua ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tổng tất cả các ước chung của $84$ và $140$ là",
+          "options": [
+            "$28$",
+            "$56$",
+            "$27$",
+            "$55$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0),sum=a=>a.reduce((x,y)=>x+y,0);return sum(dv(gcd(84,140)))})()",
+          "explanation": "$84 = 2^2 \\cdot 3 \\cdot 7$; $140 = 2^2 \\cdot 5 \\cdot 7$ nên ƯCLN là $28$. Các ước chung là $1; 2; 4; 7; 14; 28$, có tổng $56$. Phương án D bỏ sót số $1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm ước chung lớn nhất",
+          "kien_thuc": "Tìm ƯCLN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết ƯCLN$(a, 72) = 72$ với $a$ là số tự nhiên khác $0$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$72$ chia hết cho $a$ và $a < 72$",
+            "$a$ là ước của $36$",
+            "$a$ chia hết cho $72$",
+            "$a$ và $72$ nguyên tố cùng nhau"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "ƯCLN$(a, 72) = 72$ nên $72$ là ước của $a$, tức là $a \\ \\vdots\\  72$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về ước chung",
+          "kien_thuc": "Suy luận với ước chung và ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho ƯCLN$(a, b) = 9$. Khi đó ƯCLN$(4a, 4b)$ bằng",
+          "options": [
+            "$9$",
+            "$13$",
+            "$18$",
+            "$36$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return [[9,18],[27,36],[45,63]].map(([a,b])=>gcd(4*a,4*b)).reduce((x,y)=>x===y?x:NaN)})()",
+          "explanation": "Viết $a = 9m$, $b = 9n$ với $m$, $n$ nguyên tố cùng nhau. Khi đó $4a = 36m$, $4b = 36n$ nên ƯCLN$(4a, 4b) = 36$. Phương án B lấy $9 + 4$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về ước chung lớn nhất",
+          "kien_thuc": "Vận dụng ước chung, ƯCLN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Chỉ cần hai kích thước đã cho; vẽ cây sẽ làm lộ đáp án",
+          "prompt": "Trên một mảnh đất hình chữ nhật dài $96$ m, rộng $60$ m, người ta trồng cây ở bốn góc và dọc theo các cạnh sao cho khoảng cách giữa hai cây liên tiếp đều bằng nhau (số tự nhiên mét) và lớn nhất. Số cây trồng được là",
+          "options": [
+            "$26$",
+            "$27$",
+            "$13$",
+            "$12$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return (96+60)*2/gcd(96,60)})()",
+          "explanation": "Khoảng cách lớn nhất là ƯCLN$(96, 60) = 12$ (m). Chu vi mảnh đất là $2 \\cdot (96 + 60) = 312$ (m). Trồng theo đường khép kín nên số cây bằng số khoảng cách: $312 : 12 = 26$ (cây). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về ước chung lớn nhất",
+          "kien_thuc": "Vận dụng ước chung, ƯCLN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Học sinh ba lớp đóng tiền mua vé tham quan, mỗi em một vé, giá vé như nhau và là số tự nhiên nghìn đồng lớn hơn $10$. Ba lớp lần lượt nộp $480$, $560$ và $640$ nghìn đồng. Giá vé cao nhất có thể là",
+          "options": [
+            "$40$ nghìn đồng",
+            "$80$ nghìn đồng",
+            "$160$ nghìn đồng",
+            "$20$ nghìn đồng"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Giá vé là ước chung của $480$, $560$, $640$. $480 = 2^5 \\cdot 3 \\cdot 5$; $560 = 2^4 \\cdot 5 \\cdot 7$; $640 = 2^7 \\cdot 5$ nên ƯCLN là $2^4 \\cdot 5 = 80$. Giá vé cao nhất là $80$ nghìn đồng. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về ước chung",
+          "kien_thuc": "Suy luận với ước chung và ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai số tự nhiên $a = 6m$, $b = 6n$ với $m$, $n$ là hai số nguyên tố cùng nhau và $a > b > 0$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "ƯCLN$(a, b) = 6$.",
+            "$a - b$ có thể không chia hết cho $6$.",
+            "Nếu $a + b = 42$ thì có đúng $3$ cặp số $(a; b)$.",
+            "Nếu $a = 48$ thì $b$ có thể bằng $36$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return (P=>[P.every(([m,n])=>gcd(6*m,6*n)===6),P.some(([m,n])=>(6*m-6*n)%6!==0),P.filter(([m,n])=>m+n===7).length===3,P.some(([m,n])=>m===8&&n===6)])(rg(1,20).flatMap(m=>rg(1,m-1).filter(n=>gcd(m,n)===1).map(n=>[m,n])))})()",
+          "explanation": "a) Đúng. $m$ và $n$ không có ước chung nào khác $1$ nên ƯCLN$(6m, 6n) = 6$.\nb) Sai. $a \\ \\vdots\\  6$ và $b \\ \\vdots\\  6$ nên $(a - b) \\ \\vdots\\  6$.\nc) Đúng. $m + n = 7$, $m > n$: $(6; 1)$, $(5; 2)$, $(4; 3)$, các cặp này đều nguyên tố cùng nhau.\nd) Sai. $m = 8$, $n = 6$ có ước chung $2$, khi đó ƯCLN$(48, 36) = 12$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về ước chung lớn nhất",
+          "kien_thuc": "Vận dụng ước chung, ƯCLN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Cô giáo có $132$ quyển vở, $77$ bút chì và $44$ cục tẩy, chia đều thành các phần thưởng như nhau gồm cả ba loại, không thừa đồ dùng nào. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có thể chia thành $4$ phần thưởng.",
+            "Chia được nhiều nhất $11$ phần thưởng.",
+            "Khi số phần thưởng nhiều nhất, mỗi phần có $23$ món đồ.",
+            "Nếu có thêm $11$ bút chì nữa thì chia được nhiều nhất $44$ phần thưởng."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return (g=>[77%4===0,g===11,(132+77+44)/g===23,gcd(gcd(132,88),44)===44])(gcd(gcd(132,77),44))})()",
+          "explanation": "a) Sai. $77 \\not\\vdots\\  4$ nên không chia đều được bút chì.\nb) Đúng. $132 = 2^2 \\cdot 3 \\cdot 11$; $77 = 7 \\cdot 11$; $44 = 2^2 \\cdot 11$ nên ƯCLN là $11$.\nc) Đúng. $132 : 11 + 77 : 11 + 44 : 11 = 12 + 7 + 4 = 23$.\nd) Đúng. Số bút chì là $88$; ƯCLN$(132, 88, 44) = 44$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Rút gọn phân số về tối giản",
+          "kien_thuc": "Phân số tối giản, hai số nguyên tố cùng nhau",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phân số $\\dfrac{a}{b}$ bằng phân số $\\dfrac{18}{27}$ và ƯCLN$(a, b) = 5$. Tính $a$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return 18/gcd(18,27)*5})()",
+          "explanation": "Rút gọn: $\\dfrac{18}{27} = \\dfrac{2}{3}$ là phân số tối giản. Vì ƯCLN$(a, b) = 5$ nên $a = 2 \\cdot 5 = 10$ và $b = 3 \\cdot 5 = 15$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm số thoả mãn điều kiện về ước chung",
+          "kien_thuc": "Suy luận với ước chung và ƯCLN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp số tự nhiên $(a; b)$ với $a > b$, $a + b = 72$ và ƯCLN$(a, b) = 8$?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return rg(1,71).filter(a=>a>72-a&&gcd(a,72-a)===8).length})()",
+          "explanation": "Đặt $a = 8m$, $b = 8n$ với $m$, $n$ nguyên tố cùng nhau, $m > n > 0$ và $m + n = 9$. Các cặp $(m; n)$ là $(8; 1)$, $(7; 2)$, $(6; 3)$, $(5; 4)$; loại $(6; 3)$ vì có ước chung $3$. Vậy có $3$ cặp: $(64; 8)$, $(56; 16)$, $(40; 32)$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm ước chung lớn nhất",
+          "kien_thuc": "Tìm ƯCLN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $a$ lớn nhất nhỏ hơn $100$ sao cho ƯCLN$(a, 60) = 15$.",
+          "answer": [
+            "75"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return Math.max(...rg(1,99).filter(a=>gcd(a,60)===15))})()",
+          "explanation": "$a$ là bội của $15$ nhỏ hơn $100$: $90; 75; 60; \\ldots$ Với $a = 90$: ƯCLN$(90, 60) = 30$ (loại). Với $a = 75$: ƯCLN$(75, 60) = 15$ (thoả mãn). Vậy $a = 75$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về ước chung lớn nhất",
+          "kien_thuc": "Vận dụng ước chung, ƯCLN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Chỉ cần hai kích thước đã cho; vẽ các hình vuông sẽ làm lộ đáp án",
+          "prompt": "Một tấm bìa hình chữ nhật dài $112$ cm, rộng $84$ cm được cắt hết thành các hình vuông bằng nhau, cạnh là số tự nhiên xăng-ti-mét và số hình vuông ít nhất. Mỗi hình vuông được bán với giá $5$ nghìn đồng. Bán hết các hình vuông thì thu được bao nhiêu nghìn đồng?",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return 112*84/gcd(112,84)**2*5})()",
+          "explanation": "Số hình vuông ít nhất khi cạnh lớn nhất. $112 = 2^4 \\cdot 7$; $84 = 2^2 \\cdot 3 \\cdot 7$ nên cạnh là $2^2 \\cdot 7 = 28$ (cm). Số hình vuông là $(112 : 28) \\cdot (84 : 28) = 4 \\cdot 3 = 12$. Số tiền là $12 \\cdot 5 = 60$ (nghìn đồng)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 4. Phép cộng và phép trừ số tự nhiên
+@file bai-04-phep-cong-va-phep-tru-so
+@slug bai4-phep-cong-va-phep-tru-so-tu-nhien
+@hinh bai-04
+@t1 Thực hiện phép cộng, phép trừ | Phép cộng, phép trừ số tự nhiên và các thuật ngữ
+@t2 Tính hợp lí tổng, hiệu | Tính chất giao hoán, kết hợp của phép cộng
+@t3 Tìm số chưa biết | Quan hệ giữa các thành phần của phép cộng, phép trừ
+@t4 Sự thay đổi của tổng và hiệu | Quan hệ giữa tổng, hiệu và các số hạng, số bị trừ, số trừ
+@t5 Tính tổng nhiều số theo quy luật | Tổng các số cách đều
+@t6 Bài toán thực tế về cộng, trừ | Vận dụng phép cộng, phép trừ vào thực tế
+
+## tb DBACCADB thuật ngữ của phép cộng và phép trừ, tính chất giao hoán, kết hợp, tìm số chưa biết và bài toán mua bán đơn giản.
+#NB t1 TD
+Q Trong phép trừ $a - b = c$, số $a$ được gọi là
+* số bị trừ
+- số trừ
+- hiệu
+- số hạng
+E Trong phép trừ $a - b = c$: $a$ là số bị trừ, $b$ là số trừ, $c$ là hiệu.
+#NB t2 TD
+Q Đẳng thức $(a + b) + c = a + (b + c)$ thể hiện tính chất nào của phép cộng số tự nhiên?
+* Tính chất kết hợp
+- Tính chất giao hoán
+- Tính chất cộng với số $0$
+- Tính chất bắc cầu
+E Đẳng thức cho phép thay đổi nhóm các số hạng, đó là tính chất kết hợp. Tính chất giao hoán là $a + b = b + a$.
+#NB t1 TD bm
+Q Kết quả của phép tính $865 - 247$ là
+* $618$
+- $622$
+- $628$
+- $1 112$
+V 865-247
+E $865 - 247 = 618$. Phương án @2 lấy $7 - 5$ ở hàng đơn vị mà không mượn; phương án @4 cộng thay vì trừ.
+#NB t1 TD
+Q Trong tập hợp số tự nhiên, phép trừ nào sau đây **không** thực hiện được?
+* $15 - 16$
+- $16 - 15$
+- $15 - 15$
+- $15 - 0$
+V [[15,16],[16,15],[15,15],[15,0]].map(([a,b])=>a<b)
+E Phép trừ $a - b$ chỉ thực hiện được khi $a ≥ b$. Vì $15 < 16$ nên $15 - 16$ không thực hiện được trong $ℕ$.
+#TH t2 TD
+Q Để tính hợp lí tổng $136 + 275 + 64 + 125$, cách nhóm nào sau đây thuận tiện nhất?
+* $(136 + 64) + (275 + 125)$
+- $(136 + 275) + (64 + 125)$
+- $(136 + 125) + (275 + 64)$
+- $136 + (275 + 64) + 125$
+V [[136+64,275+125],[136+275,64+125],[136+125,275+64],[275+64]].map(a=>a.every(x=>x%100===0))
+E $136 + 64 = 200$ và $275 + 125 = 400$ là các số tròn trăm nên tổng bằng $600$. Các cách nhóm khác không cho số tròn trăm.
+#TH t3 TD
+Q Số tự nhiên $x$ thoả mãn $x$ bớt đi $56$ được $140$. Giá trị của $x$ là
+* $196$
+- $84$
+- $94$
+- $186$
+V 140+56
+E Ta có $x - 56 = 140$ nên $x = 140 + 56 = 196$. Phương án @2 lấy $140 - 56$.
+#TH t6 MH tt
+Q Mai đi chợ mua cà tím hết $18$ nghìn đồng, cà chua hết $25$ nghìn đồng và rau cải hết $12$ nghìn đồng. Mai đưa cho cô bán hàng tờ $100$ nghìn đồng. Số tiền Mai được trả lại là
+* $45$ nghìn đồng
+- $55$ nghìn đồng
+- $57$ nghìn đồng
+- $35$ nghìn đồng
+V 100-(18+25+12)
+E Số tiền mua hàng là $18 + 25 + 12 = 55$ (nghìn đồng). Mai được trả lại $100 - 55 = 45$ (nghìn đồng). Phương án @2 là số tiền mua hàng.
+#TH t4 TD
+Q Tổng của hai số bằng $350$. Nếu một số hạng tăng thêm $20$ và số hạng kia giữ nguyên thì tổng mới bằng
+* $370$
+- $330$
+- $390$
+- $350$
+V 350+20
+E Khi một số hạng tăng $20$ đơn vị, số hạng kia giữ nguyên thì tổng tăng $20$ đơn vị: $350 + 20 = 370$.
+#TH t3 TD
+Q Cho hai số tự nhiên $x$, $y$ thoả mãn $45 + x = 120$ và $90 - y = 35$. Xét tính đúng sai của các khẳng định sau:
++ $x = 120 - 45$. || Muốn tìm số hạng chưa biết, lấy tổng trừ đi số hạng đã biết.
+- $y = 90 + 35$. || Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu: $y = 90 - 35$.
++ $x > y$. || $x = 75$; $y = 55$ nên $x > y$.
+- $x + y = 120$. || $x + y = 75 + 55 = 130$.
+V ((x,y)=>[45+x===120,y===90+35,x>y,x+y===120])(120-45,90-35)
+#TH t6 MH,GT tt
+Q Bảng bên ghi số cuốn sách thư viện cho mượn trong bốn ngày. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Ngày','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],['Số sách cho mượn','125','148','75','152']]}
++ Thứ Hai và thứ Tư thư viện cho mượn tổng cộng $200$ cuốn. || $125 + 75 = 200$ (cuốn).
++ Thứ Năm cho mượn nhiều hơn thứ Ba $4$ cuốn. || $152 - 148 = 4$ (cuốn).
+- Cả bốn ngày thư viện cho mượn $400$ cuốn. || $(125 + 75) + (148 + 152) = 200 + 300 = 500$ (cuốn).
+- Ngày cho mượn nhiều nhất hơn ngày cho mượn ít nhất $27$ cuốn. || Nhiều nhất là thứ Năm ($152$ cuốn), ít nhất là thứ Tư ($75$ cuốn): $152 - 75 = 77$ (cuốn).
+V (v=>[v[0]+v[2]===200,v[3]-v[1]===4,sum(v)===400,Math.max(...v)-Math.min(...v)===27])(D[1])
+#TH t2 TD
+Q Biết $a + b = 100$. Tính $a + 57 + b + 43$.
+A 200
+V 100+57+43
+E Áp dụng tính chất giao hoán và kết hợp: $(a + b) + (57 + 43) = 100 + 100 = 200$.
+#TH t1 TD,GT
+Q Hình vẽ bên minh hoạ một phép cộng: đoạn thứ nhất ứng với $5$ ô, đoạn thứ hai ứng với $4$ ô, mỗi ô ứng với $20$ đơn vị. Tổng nhận được bằng bao nhiêu?
+F {tape:{n:9,k:5,t:'Số hạng thứ nhất',all:'Tổng: ?'}}
+A 180
+V D.n*20
+E Số hạng thứ nhất là $5 \cdot 20 = 100$, số hạng thứ hai là $4 \cdot 20 = 80$. Tổng là $100 + 80 = 180$.
+#VD t5 TD,GQ
+Q Tính tổng $11 + 12 + 13 + 14 + 16 + 17 + 18 + 19$ bằng cách nhóm hợp lí. Tổng đó bằng bao nhiêu lần số $30$?
+A 4
+V (11+12+13+14+16+17+18+19)/30
+E Nhóm $(11 + 19) + (12 + 18) + (13 + 17) + (14 + 16)$, mỗi nhóm bằng $30$. Có $4$ nhóm nên tổng gấp $4$ lần số $30$.
+#VD t6 MH,GQ tt
+Q Lớp 6A quyên góp được $185$ quyển vở, lớp 6B quyên góp ít hơn lớp 6A $27$ quyển. Cả hai lớp quyên góp được bao nhiêu quyển vở?
+A 343
+V 185+185-27
+E Lớp 6B quyên góp được $185 - 27 = 158$ (quyển). Cả hai lớp quyên góp được $185 + 158 = 343$ (quyển).
+
+## kha ACDBBDCA tính hợp lí, tìm số chưa biết qua nhiều bước, tổng các số cách đều và bài toán thực tế nhiều phép tính.
+#TH t2 TD
+Q Cho $a + b = 247$ và $b + c = 353$. Giá trị của $a + 2b + c$ bằng
+* $600$
+- $500$
+- $106$
+- $847$
+V 247+353
+E $a + 2b + c = (a + b) + (b + c) = 247 + 353 = 600$. Phương án @3 lấy hiệu $353 - 247$.
+#TH t4 TD
+Q Hiệu của hai số tự nhiên bằng $120$. Nếu số bị trừ tăng thêm $15$ và số trừ tăng thêm $15$ thì hiệu mới bằng
+* $120$
+- $150$
+- $90$
+- $135$
+V 120+15-15
+E Hiệu mới là $(a + 15) - (b + 15) = a - b = 120$. Cùng thêm một số vào số bị trừ và số trừ thì hiệu không đổi. Phương án @4 chỉ tính phần tăng của số bị trừ.
+#VD t3 TD,GQ
+Q Bạn Nam nghĩ ra một số, cộng số đó với $38$ rồi lấy $150$ trừ đi kết quả vừa tìm được thì ra $47$. Số Nam nghĩ ra là
+* $65$
+- $103$
+- $141$
+- $75$
+V 150-47-38
+E Trước khi thực hiện phép trừ, Nam có số $150 - 47 = 103$. Số Nam nghĩ ra là $103 - 38 = 65$. Phương án @2 quên bước trừ $38$; phương án @3 lấy $103 + 38$.
+#VD t5 TD,GQ
+Q Tổng của tất cả các số tự nhiên lẻ có hai chữ số nhỏ hơn $30$ là
+* $200$
+- $180$
+- $220$
+- $189$
+V sum(rg(10,29).filter(x=>x%2===1))
+E Các số đó là $11; 13; 15; \ldots; 29$, có $(29 - 11) : 2 + 1 = 10$ số. Ghép thành $5$ cặp, mỗi cặp có tổng $11 + 29 = 40$. Tổng là $5 \cdot 40 = 200$.
+#TH t1 TD
+Q Cho phép cộng $\overline{4a6} + \overline{3b} = 511$ với $a$, $b$ là các chữ số. Giá trị của $a$ và $b$ là
+* $a = 7$, $b = 5$
+- $a = 8$, $b = 5$
+- $a = 7$, $b = 4$
+- $a = 8$, $b = 4$
+V [[7,5],[8,5],[7,4],[8,4]].map(([a,b])=>406+10*a+30+b===511)
+E Hàng đơn vị: $6 + b$ có tận cùng là $1$ nên $b = 5$, nhớ $1$. Hàng chục: $a + 3 + 1$ có tận cùng là $1$ nên $a = 7$, nhớ $1$. Hàng trăm: $4 + 1 = 5$ (đúng). Phương án @2 quên nhớ $1$ ở hàng chục.
+#VD t6 MH,GQ tt
+Q Một đoàn tàu xuất phát với $245$ hành khách. Đến ga thứ nhất có $38$ người xuống và $55$ người lên. Đến ga thứ hai có $62$ người xuống và một số người lên thì trên tàu có $230$ hành khách. Số người lên tàu ở ga thứ hai là
+* $30$
+- $47$
+- $15$
+- $68$
+V 230-(245-38+55-62)
+E Rời ga thứ nhất, tàu có $245 - 38 + 55 = 262$ người. Sau khi $62$ người xuống còn $200$ người. Số người lên ở ga thứ hai là $230 - 200 = 30$. Phương án @2 lấy $230 - (245 - 62)$, bỏ qua thay đổi ở ga thứ nhất.
+#VD t6 MH,GT tt
+Q Hình vẽ bên là sơ đồ một quãng đường gồm ba chặng $AB$, $BC$, $CD$. Độ dài chặng $BC$ là
+F {p:{A:[0,0,'n'],B:[3.4,0,'n'],C:[5.6,0,'n'],D:[9.4,0,'n']},sg:['A B','B C','C D'],dm:['A C 175_km -0.7','B D 190_km -1.5','A D 295_km 1.1']}
+* $70$ km
+- $15$ km
+- $120$ km
+- $105$ km
+V 175+190-295
+E Tổng $175 + 190 = 365$ (km) tính chặng $BC$ hai lần, còn cả quãng đường $AD$ dài $295$ km. Độ dài chặng $BC$ là $365 - 295 = 70$ (km). Phương án @3 là độ dài chặng $CD$; phương án @4 là độ dài chặng $AB$.
+#TH t2 TD
+Q Để tính nhẩm $624 - 198$, cách viết nào sau đây đúng?
+* $(624 + 2) - (198 + 2)$
+- $(624 - 2) - (198 + 2)$
+- $624 - 200 - 2$
+- $(624 + 2) - (198 - 2)$
+V [626-200,622-200,624-200-2,626-196].map(x=>x===624-198)
+E Cùng thêm $2$ vào số bị trừ và số trừ thì hiệu không đổi: $626 - 200 = 426$. Phương án @3 sai vì trừ $200$ là đã trừ thừa $2$ nên phải cộng thêm $2$.
+#VD t5 TD,GQ
+Q Cho dãy số $4; 9; 14; 19; \ldots; 99$, mỗi số hơn số liền trước nó trong dãy $5$ đơn vị. Xét tính đúng sai của các khẳng định sau:
++ Số thứ năm của dãy là $24$. || $19 + 5 = 24$.
+- Dãy có $19$ số. || Số các số hạng là $(99 - 4) : 5 + 1 = 20$.
+- Tổng các số của dãy bằng $1 000$. || Có $10$ cặp, mỗi cặp có tổng $4 + 99 = 103$ nên tổng là $1 030$.
++ Số $74$ có trong dãy. || $74 - 4 = 70$ và $70 : 5 = 14$ nên $74$ là số thứ $15$ của dãy.
+V (L=>[L[4]===24,L.length===19,sum(L)===1000,L.includes(74)])(rg(0,19).map(i=>4+5*i))
+#VD t6 MH,GQ tt
+Q Một cửa hàng nhập về $500$ kg gạo. Ngày thứ nhất bán $135$ kg, ngày thứ hai bán nhiều hơn ngày thứ nhất $25$ kg, ngày thứ ba bán ít hơn ngày thứ hai $40$ kg. Xét tính đúng sai của các khẳng định sau:
+- Ngày thứ hai cửa hàng bán $110$ kg gạo. || $135 + 25 = 160$ (kg).
++ Ngày thứ ba cửa hàng bán $120$ kg gạo. || $160 - 40 = 120$ (kg).
++ Sau ba ngày cửa hàng còn $85$ kg gạo. || $500 - (135 + 160 + 120) = 500 - 415 = 85$ (kg).
+- Nếu nhập thêm $30$ kg thì số gạo còn lại bằng số gạo bán ngày thứ ba. || $85 + 30 = 115$ (kg), chưa bằng $120$ kg.
+V ((a,b,c)=>[b===110,c===120,500-a-b-c===85,500-a-b-c+30===c])(135,160,120)
+#TH t3 TD
+Q Tìm số tự nhiên $x$, biết $(x - 35) + 80 = 165$.
+A 120
+M Phải biến đổi ngược hai bước theo quan hệ giữa các thành phần của phép tính
+V 165-80+35
+E $x - 35 = 165 - 80 = 85$ nên $x = 85 + 35 = 120$.
+#VD t4 TD,GQ
+Q Tổng của hai số tự nhiên bằng $246$. Nếu bớt số thứ nhất đi $46$ đơn vị thì hai số bằng nhau. Tìm số thứ nhất.
+A 146
+V rg(0,246).find(a=>a-46===246-a)
+E Sau khi bớt, tổng hai số bằng $246 - 46 = 200$ và hai số bằng nhau nên mỗi số bằng $100$. Số thứ nhất là $100 + 46 = 146$.
+#TH t1 TD
+Q Tính hiệu giữa số lớn nhất có ba chữ số khác nhau và số nhỏ nhất có ba chữ số khác nhau.
+A 885
+V 987-102
+E Số lớn nhất có ba chữ số khác nhau là $987$, số nhỏ nhất có ba chữ số khác nhau là $102$. Hiệu là $987 - 102 = 885$.
+#VD t6 MH,GQ tt
+Q Bốn ngày đầu tuần, đội công nhân trồng được lần lượt $47$; $58$; $53$ và $42$ cây. Theo kế hoạch cả tuần phải trồng $350$ cây. Đội công nhân còn phải trồng bao nhiêu cây nữa?
+A 150
+V 350-(47+58+53+42)
+E Bốn ngày đầu trồng được $(47 + 53) + (58 + 42) = 200$ (cây). Còn phải trồng $350 - 200 = 150$ (cây).
+
+## gioi BDCAACBD tổng các số cách đều, bài toán tính ngược, phép cộng có chữ số chưa biết và suy luận trong tình huống thực tế.
+#VD t5 TD,GQ
+Q Giá trị của biểu thức $100 - 99 + 98 - 97 + \ldots + 4 - 3 + 2 - 1$ là
+* $50$
+- $100$
+- $49$
+- $1$
+V sum(rg(1,50).map(k=>2*k-(2*k-1)))
+E Ghép từng cặp: $(100 - 99) + (98 - 97) + \ldots + (2 - 1)$. Có $100 : 2 = 50$ cặp, mỗi cặp bằng $1$ nên giá trị biểu thức là $50$.
+#VD t4 TD,GQ
+Q Cho phép trừ có tổng của số bị trừ, số trừ và hiệu bằng $860$. Số bị trừ bằng
+* $430$
+- $860$
+- $215$
+- $420$
+V rg(0,860).find(a=>a+a===860)
+E Số trừ cộng hiệu bằng số bị trừ nên tổng ba số bằng hai lần số bị trừ. Số bị trừ là $860 : 2 = 430$. Phương án @3 chia nhầm cho $4$.
+#VD t1 TD,GQ
+Q Cho phép cộng $\overline{ab} + \overline{ba} = 132$ với $a > b$. Có bao nhiêu số $\overline{ab}$ thoả mãn?
+* $3$
+- $4$
+- $7$
+- $6$
+V rg(10,99).filter(x=>{const [a,b]=dig(x);return b>0&&a>b&&10*a+b+10*b+a===132}).length
+E $\overline{ab} + \overline{ba} = 11a + 11b = 11 \cdot (a + b) = 132$ nên $a + b = 12$. Vì $a > b$ và $a ≤ 9$ nên các số là $93; 84; 75$, có $3$ số. Phương án @3 không xét điều kiện $a > b$.
+#VD t5 TD,GQ
+Q Người ta viết dãy số $3; 7; 11; 15; \ldots$ (mỗi số hơn số liền trước $4$ đơn vị). Tổng của $20$ số đầu tiên của dãy là
+* $820$
+- $790$
+- $860$
+- $410$
+V sum(rg(0,19).map(i=>3+4*i))
+E Số thứ $20$ là $3 + 19 \cdot 4 = 79$. Tổng là $(3 + 79) \cdot 20 : 2 = 820$. Phương án @3 lấy số cuối là $83$; phương án @4 chia thừa cho $2$.
+#TH t2 TD
+Q Cho ba số tự nhiên $a$, $b$, $c$ thoả mãn $a + b = 25$; $b + c = 37$; $a + c = 32$. Tổng $a + b + c$ bằng
+* $47$
+- $94$
+- $62$
+- $57$
+V (25+37+32)/2
+E Cộng ba đẳng thức được $2 \cdot (a + b + c) = 25 + 37 + 32 = 94$ nên $a + b + c = 47$. Phương án @2 quên chia cho $2$.
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ thoả mãn $150 < x + 68 ≤ 160$?
+* $10$
+- $9$
+- $11$
+- $92$
+V rg(0,300).filter(x=>150<x+68&&x+68<=160).length
+E $x + 68$ nhận các giá trị $151; 152; \ldots; 160$, có $10$ giá trị nên có $10$ số $x$ (từ $83$ đến $92$). Phương án @3 tính cả $150$.
+#VD t6 MH,GQ tt
+Q Đồng hồ công-tơ-mét của xe máy chỉ $4 528$ km khi bác Tâm rời nhà. Bác đi đến cơ quan, từ đó đi giao hàng một vòng dài $36$ km và quay lại cơ quan, rồi về nhà theo đúng đường lúc đi. Khi về đến nhà, đồng hồ chỉ $4 590$ km. Quãng đường từ nhà đến cơ quan là
+* $13$ km
+- $26$ km
+- $62$ km
+- $31$ km
+V (4590-4528-36)/2
+E Tổng quãng đường đã đi là $4 590 - 4 528 = 62$ (km). Trừ đoạn giao hàng còn $62 - 36 = 26$ (km), gồm hai lượt đi và về. Quãng đường từ nhà đến cơ quan là $26 : 2 = 13$ (km).
+#TH t6 MH,GT tt
+Q Bảng bên ghi số học sinh khối 6 của một trường, trong đó một ô bị mờ. Số học sinh nữ của lớp 6B là
+F {tab:[['','6A','6B','6C','Tổng'],['Nam','20','18','22','60'],['Nữ','21','?','17','62']]}
+* $24$
+- $20$
+- $22$
+- $42$
+V D[2][3]-D[2][0]-D[2][2]
+E Số học sinh nữ của lớp 6B là $62 - (21 + 17) = 62 - 38 = 24$. Phương án @4 là tổng số học sinh cả lớp 6B: $18 + 24$.
+#VD t4 TD,GQ
+Q Cho hai số tự nhiên có tổng bằng $180$ và hiệu bằng $36$. Xét tính đúng sai của các khẳng định sau:
++ Hai lần số lớn bằng $216$. || Tổng cộng hiệu bằng hai lần số lớn: $180 + 36 = 216$.
+- Số bé bằng $108$. || Số lớn bằng $216 : 2 = 108$, số bé bằng $180 - 108 = 72$.
+- Nếu thêm $10$ vào số lớn và bớt $10$ ở số bé thì hiệu vẫn bằng $36$. || Hiệu mới là $118 - 62 = 56$.
++ Phải chuyển $18$ đơn vị từ số lớn sang số bé để hai số bằng nhau. || $108 - 18 = 90$ và $72 + 18 = 90$.
+V ((a,b)=>[2*a===216,b===108,a+10-(b-10)===36,a-18===b+18])((180+36)/2,(180-36)/2)
+#VD t6 MH,GQ tt
+Q Ba bạn Hải, Nga, Quân góp tiền mua quà. Hải và Nga góp $95$ nghìn đồng, Nga và Quân góp $110$ nghìn đồng, Hải và Quân góp $105$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
+- Cả ba bạn góp $310$ nghìn đồng. || $95 + 110 + 105 = 310$ là hai lần số tiền cả ba bạn góp, nên cả ba bạn góp $310 : 2 = 155$ (nghìn đồng).
++ Quân góp $60$ nghìn đồng. || $155 - 95 = 60$ (nghìn đồng).
++ Hải góp ít tiền nhất. || Hải góp $155 - 110 = 45$, Nga góp $155 - 105 = 50$, Quân góp $60$ (nghìn đồng).
+- Quà có giá $140$ nghìn đồng thì mỗi bạn được trả lại $5$ nghìn đồng nếu chia đều tiền thừa, và khi đó Nga chỉ phải trả $50$ nghìn đồng. || Tiền thừa là $155 - 140 = 15$, mỗi bạn được trả lại $5$ nghìn đồng nên Nga chỉ phải trả $50 - 5 = 45$ (nghìn đồng).
+V (t=>[t===310,t-95===60,t-110<t-105&&t-110<t-95,(t-140)/3===5&&t-105-5===50])((95+110+105)/2)
+#VD t3 TD,GQ
+Q Tìm số tự nhiên $x$, biết $(x + 1) + (x + 2) + (x + 3) + \ldots + (x + 10) = 175$.
+A 12
+V rg(0,99).find(x=>sum(rg(1,10).map(k=>x+k))===175)
+E Tổng có $10$ số hạng nên bằng $10 \cdot x + (1 + 2 + \ldots + 10) = 10 \cdot x + 55$. Do đó $10 \cdot x = 175 - 55 = 120$ và $x = 12$.
+#VDC t1 TD,GQ
+Q Cho phép cộng $\overline{abc} + \overline{ab} + a = 654$ với $a$, $b$, $c$ là các chữ số. Tìm số $\overline{abc}$.
+A 590
+V rg(100,999).find(x=>x+Math.floor(x/10)+Math.floor(x/100)===654)
+E Ta có $\overline{abc} + \overline{ab} + a = 111 \cdot a + 11 \cdot b + c = 654$. Vì $11 \cdot b + c ≤ 108$ nên $111 \cdot a ≥ 546$, suy ra $a = 5$ ($111 \cdot 5 = 555$; nếu $a = 6$ thì $666 > 654$). Khi đó $11 \cdot b + c = 99$ nên $b = 9$, $c = 0$ (nếu $b = 8$ thì $c = 11$, loại). Số cần tìm là $590$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số hạng trong tổng $1 + 2 + 3 + \ldots + n$ để tổng đó bằng $210$?
+A 20
+V rg(1,99).find(n=>n*(n+1)/2===210)
+E Tổng bằng $n \cdot (n + 1) : 2 = 210$ nên $n \cdot (n + 1) = 420 = 20 \cdot 21$. Vậy $n = 20$, tổng có $20$ số hạng.
+#VD t6 MH,GQ tt
+Q Một phòng họp xếp ghế thành các hàng: hàng đầu $12$ ghế, mỗi hàng sau nhiều hơn hàng liền trước $2$ ghế. Phòng có $10$ hàng ghế. Hỏi phòng họp có tất cả bao nhiêu ghế?
+A 210
+V sum(rg(0,9).map(i=>12+2*i))
+E Hàng cuối có $12 + 9 \cdot 2 = 30$ (ghế). Tổng số ghế là $(12 + 30) \cdot 10 : 2 = 210$ (ghế).

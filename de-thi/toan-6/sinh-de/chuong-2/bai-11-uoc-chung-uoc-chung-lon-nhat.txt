@@ -1,0 +1,315 @@
+@chapter Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@topic Bài 11. Ước chung. Ước chung lớn nhất
+@file bai-11-uoc-chung-uoc-chung-lon-nhat
+@slug bai11-uoc-chung-uoc-chung-lon-nhat
+@hinh bai-11
+@t1 Nhận biết ước chung, ước chung lớn nhất | Ước chung và ước chung lớn nhất
+@t2 Tìm ước chung lớn nhất | Tìm ƯCLN bằng cách phân tích ra thừa số nguyên tố
+@t3 Tìm ước chung từ ước chung lớn nhất | Tìm ước chung thông qua ƯCLN
+@t4 Rút gọn phân số về tối giản | Phân số tối giản, hai số nguyên tố cùng nhau
+@t5 Tìm số thoả mãn điều kiện về ước chung | Suy luận với ước chung và ƯCLN
+@t6 Bài toán thực tế về ước chung lớn nhất | Vận dụng ước chung, ƯCLN vào thực tế
+
+## tb BCADACDB nhận biết ước chung, ước chung lớn nhất, tìm ƯCLN, rút gọn phân số và bài toán chia đều đơn giản.
+#NB t1 TD
+Q Số nào sau đây là ước chung của $12$ và $18$?
+* $3$
+- $4$
+- $9$
+- $36$
+V [3,4,9,36].map(x=>12%x===0&&18%x===0)
+E $12 ⋮ 3$ và $18 ⋮ 3$ nên $3$ là ước chung của $12$ và $18$. Số $4$ không là ước của $18$, số $9$ không là ước của $12$; $36$ là bội của cả hai số.
+#NB t1 TD
+Q Ước chung lớn nhất của hai hay nhiều số là
+* số lớn nhất trong tập hợp các ước chung của các số đó
+- số lớn nhất trong các số đó
+- tập hợp tất cả các ước chung của các số đó
+- số lớn nhất chia hết cho tất cả các số đó
+E Theo định nghĩa, ƯCLN là số lớn nhất trong tập hợp các ước chung. Phương án @3 là tập hợp ước chung, không phải một số.
+#NB t2 TD
+Q ƯCLN$(7, 21)$ bằng
+* $7$
+- $21$
+- $1$
+- $3$
+V gcd(7,21)
+E Vì $21 ⋮ 7$ nên ƯCLN$(7, 21) = 7$. Số $3$ là thương của $21 : 7$.
+#NB t4 TD
+Q Phân số nào sau đây là phân số tối giản?
+* $[8|15]$
+- $[6|15]$
+- $[10|15]$
+- $[12|15]$
+V [8,6,10,12].map(a=>gcd(a,15)===1)
+E ƯCLN$(8, 15) = 1$ nên $[8|15]$ tối giản. Các phân số còn lại rút gọn được: tử và mẫu có ước chung $3$ hoặc $5$.
+#TH t1 TD
+Q Biết Ư$(8) = \{1; 2; 4; 8\}$ và Ư$(20) = \{1; 2; 4; 5; 10; 20\}$. Tập hợp ƯC$(8, 20)$ là
+* $\{1; 2; 4\}$
+- $\{2; 4\}$
+- $\{1; 2; 4; 5; 8; 10; 20\}$
+- $\{4\}$
+V [[1,2,4],[2,4],[1,2,4,5,8,10,20],[4]].map(a=>eqs(a,dv(8).filter(x=>20%x===0)))
+E Các số có mặt trong cả hai tập hợp là $1; 2; 4$. Phương án @2 bỏ sót số $1$; phương án @3 gộp cả hai tập hợp; phương án @4 chỉ ghi ƯCLN.
+#TH t2 TD
+Q Biết $36 = 2^2 \cdot 3^2$ và $60 = 2^2 \cdot 3 \cdot 5$. ƯCLN$(36, 60)$ bằng
+* $2^2 \cdot 3$
+- $2^2 \cdot 3^2 \cdot 5$
+- $2 \cdot 3$
+- $2^2 \cdot 3^2$
+V [12,180,6,36].map(x=>x===gcd(36,60))
+E Thừa số nguyên tố chung là $2$ và $3$; số mũ nhỏ nhất của $2$ là $2$, của $3$ là $1$. Vậy ƯCLN$(36, 60) = 2^2 \cdot 3 = 12$. Phương án @2 lấy số mũ lớn nhất và cả thừa số riêng.
+#TH t4 TD
+Q Rút gọn phân số $[24|36]$ về phân số tối giản, ta được
+* $[2|3]$
+- $[4|6]$
+- $[12|18]$
+- $[3|2]$
+V [[2,3],[4,6],[12,18],[3,2]].map(([a,b])=>a*36===b*24&&gcd(a,b)===1)
+E ƯCLN$(24, 36) = 12$ nên $[24|36] = [24 : 12|36 : 12] = [2|3]$. Các phân số ở phương án @2 và @3 bằng phân số đã cho nhưng chưa tối giản.
+#TH t6 MH tt
+Q Có $16$ cây bút và $24$ quyển vở, chia đều cả hai loại vào một số túi quà (mỗi túi có cả bút và vở, các túi như nhau). Số túi quà nhiều nhất là
+* $8$
+- $4$
+- $16$
+- $40$
+V gcd(16,24)
+E Số túi quà là ước chung của $16$ và $24$; nhiều nhất là ƯCLN$(16, 24) = 8$. Phương án @2 là một ước chung nhưng chưa lớn nhất.
+#TH t2 TD
+Q Cho hai số $a = 28$ và $b = 42$. Xét tính đúng sai của các khẳng định sau:
++ $a = 2^2 \cdot 7$. || $28 = 2 \cdot 2 \cdot 7 = 2^2 \cdot 7$.
+- $b = 2 \cdot 21$ là kết quả phân tích $b$ ra thừa số nguyên tố. || $21$ là hợp số; phân tích đúng là $42 = 2 \cdot 3 \cdot 7$.
++ ƯCLN$(a, b) = 14$. || Các thừa số nguyên tố chung là $2$ và $7$ với số mũ nhỏ nhất đều là $1$ nên ƯCLN là $2 \cdot 7 = 14$.
+- Hai số $a$ và $b$ có đúng $3$ ước chung. || Ước chung là các ước của $14$: $1; 2; 7; 14$, có $4$ số.
+V [28===4*7,isP(21),gcd(28,42)===14,dv(14).length===3]
+#TH t6 MH,GT tt
+Q Một nhóm tình nguyện có số học sinh nam, nữ ghi ở bảng bên. Người ta chia nhóm thành các tổ sao cho số nam ở các tổ bằng nhau và số nữ ở các tổ bằng nhau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Học sinh','Nam','Nữ'],['Số bạn','18','30']]}
++ Có thể chia thành $3$ tổ. || $18 ⋮ 3$ và $30 ⋮ 3$, mỗi tổ có $6$ nam và $10$ nữ.
+- Có thể chia thành $5$ tổ. || $30 ⋮ 5$ nhưng $18 ⋮̸ 5$.
+- Có thể chia được nhiều nhất $3$ tổ. || Số tổ nhiều nhất là ƯCLN$(18, 30) = 6$.
++ Khi chia được nhiều tổ nhất, mỗi tổ có $5$ bạn nữ. || Có $6$ tổ, mỗi tổ có $30 : 6 = 5$ bạn nữ.
+V (([a,b])=>[a%3===0&&b%3===0,a%5===0&&b%5===0,gcd(a,b)===3,b/gcd(a,b)===5])(D[1].map(Number))
+#TH t2 TD
+Q Tìm ƯCLN$(40, 70)$.
+A 10
+V gcd(40,70)
+E $40 = 2^3 \cdot 5$; $70 = 2 \cdot 5 \cdot 7$. Thừa số chung là $2$ và $5$, số mũ nhỏ nhất đều là $1$. ƯCLN$(40, 70) = 2 \cdot 5 = 10$.
+#TH t3 TD
+Q Biết ƯCLN$(75, 105) = 15$. Hai số $75$ và $105$ có bao nhiêu ước chung?
+A 4
+V dv(gcd(75,105)).length
+E Ước chung của $75$ và $105$ là các ước của $15$: $1; 3; 5; 15$. Vậy có $4$ ước chung.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $a$ lớn nhất, biết $45 ⋮ a$ và $60 ⋮ a$.
+A 15
+V gcd(45,60)
+E $a$ là ƯCLN của $45$ và $60$. Ta có $45 = 3^2 \cdot 5$; $60 = 2^2 \cdot 3 \cdot 5$ nên $a = 3 \cdot 5 = 15$.
+#VD t6 MH,GQ tt
+Q Bác thợ mộc có hai tấm gỗ dài $24$ dm và $40$ dm, muốn cắt thành các thanh gỗ có độ dài như nhau (số tự nhiên đề-xi-mét) mà không thừa gỗ. Mỗi thanh gỗ dài nhất bao nhiêu đề-xi-mét?
+A 8
+V gcd(24,40)
+E Độ dài lớn nhất của mỗi thanh là ƯCLN$(24, 40)$. $24 = 2^3 \cdot 3$; $40 = 2^3 \cdot 5$ nên ƯCLN$(24, 40) = 2^3 = 8$. Mỗi thanh dài nhất $8$ dm.
+
+## kha CDBAABDC tìm ƯCLN của hai, ba số, tìm ước chung theo điều kiện, phân số tối giản và bài toán chia nhóm, cắt gỗ, lát gạch.
+#TH t2 TD
+Q ƯCLN của $2^3 \cdot 3^2 \cdot 5$ và $2^2 \cdot 3^3 \cdot 7$ là
+* $2^2 \cdot 3^2$
+- $2^3 \cdot 3^3$
+- $2^3 \cdot 3^3 \cdot 5 \cdot 7$
+- $2 \cdot 3$
+V [36,216,7560,6].map(x=>x===gcd(360,756))
+E Thừa số nguyên tố chung là $2$ và $3$. Số mũ nhỏ nhất của $2$ là $2$, của $3$ là $2$ nên ƯCLN là $2^2 \cdot 3^2$. Phương án @2 lấy số mũ lớn nhất.
+#TH t4 TD
+Q Hai số nào sau đây là hai số nguyên tố cùng nhau?
+* $9$ và $16$
+- $9$ và $15$
+- $14$ và $21$
+- $22$ và $33$
+V [[9,16],[9,15],[14,21],[22,33]].map(([a,b])=>gcd(a,b)===1)
+E ƯCLN$(9, 16) = 1$ nên $9$ và $16$ là hai số nguyên tố cùng nhau, dù cả hai đều là hợp số. Các cặp còn lại có ƯCLN lần lượt là $3$; $7$; $11$.
+#VD t3 TD,GQ
+Q Có bao nhiêu ước chung lớn hơn $5$ của $72$ và $96$?
+* $4$
+- $5$
+- $8$
+- $3$
+V dv(gcd(72,96)).filter(x=>x>5).length
+E $72 = 2^3 \cdot 3^2$; $96 = 2^5 \cdot 3$ nên ƯCLN$(72, 96) = 2^3 \cdot 3 = 24$. Các ước của $24$ lớn hơn $5$ là $6; 8; 12; 24$, có $4$ số. Phương án @3 đếm tất cả ước chung.
+#VD t2 TD,GQ
+Q ƯCLN$(56, 84, 126)$ bằng
+* $14$
+- $28$
+- $7$
+- $42$
+V gcd(gcd(56,84),126)
+M Cần phân tích ba số ra thừa số nguyên tố rồi chọn số mũ nhỏ nhất
+E $56 = 2^3 \cdot 7$; $84 = 2^2 \cdot 3 \cdot 7$; $126 = 2 \cdot 3^2 \cdot 7$. Thừa số chung là $2$ và $7$, số mũ nhỏ nhất đều là $1$ nên ƯCLN là $2 \cdot 7 = 14$. Phương án @2 là ƯCLN$(56, 84)$; phương án @4 là ƯCLN$(84, 126)$.
+#TH t4 TD
+Q Khi rút gọn phân số $[90|126]$ về phân số tối giản, ta phải chia cả tử và mẫu cho
+* $18$
+- $9$
+- $6$
+- $90$
+V gcd(90,126)
+E Chia cả tử và mẫu cho ƯCLN$(90, 126)$. $90 = 2 \cdot 3^2 \cdot 5$; $126 = 2 \cdot 3^2 \cdot 7$ nên ƯCLN là $18$, ta được $[5|7]$. Chia cho $9$ hoặc $6$ thì phân số thu được chưa tối giản.
+#TH t6 MH tt
+Q Bố có $20$ quả bóng xanh và $35$ quả bóng đỏ, muốn chia hết số bóng cho các cháu sao cho mỗi cháu có số bóng xanh như nhau và số bóng đỏ như nhau. Bố có thể chia cho nhiều nhất
+* $5$ cháu
+- $4$ cháu
+- $7$ cháu
+- $55$ cháu
+V gcd(20,35)
+E Số cháu là ước chung của $20$ và $35$, nhiều nhất là ƯCLN$(20, 35) = 5$. Phương án @2 và @3 lần lượt là số bóng xanh và số bóng đỏ của mỗi cháu.
+#VD t6 MH,GQ,GT tt
+Q Người ta lát kín nền phòng hình chữ nhật (hình vẽ bên) bằng các viên gạch hình vuông bằng nhau, không phải cắt gạch. Cạnh viên gạch lớn nhất có thể dùng là
+F {p:{A:[0,3.2],B:[5.6,3.2],C:[5.6,0],D:[0,0]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['D C 420_cm -0.5','B C 240_cm 0.5']}
+* $60$ cm
+- $30$ cm
+- $120$ cm
+- $240$ cm
+V gcd(420,240)
+E Cạnh viên gạch là ước chung của $420$ và $240$. $420 = 2^2 \cdot 3 \cdot 5 \cdot 7$; $240 = 2^4 \cdot 3 \cdot 5$ nên ƯCLN là $2^2 \cdot 3 \cdot 5 = 60$. Vậy cạnh lớn nhất là $60$ cm. Phương án @3: $420 ⋮̸ 120$.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $x$, biết $48 ⋮ x$, $80 ⋮ x$ và $10 < x < 20$.
+* $16$
+- $12$
+- $15$
+- $8$
+V rg(11,19).filter(x=>48%x===0&&80%x===0)[0]
+E ƯCLN$(48, 80) = 2^4 = 16$. Ước chung là $1; 2; 4; 8; 16$. Trong khoảng từ $10$ đến $20$ chỉ có $16$. Số $12$ không là ước của $80$.
+#VD t3 TD,GQ
+Q Cho ba số $60$, $90$ và $150$. Xét tính đúng sai của các khẳng định sau:
++ $6$ là ước chung của ba số. || $60$, $90$, $150$ đều chia hết cho $6$.
++ ƯCLN của ba số là $30$. || $60 = 2^2 \cdot 3 \cdot 5$; $90 = 2 \cdot 3^2 \cdot 5$; $150 = 2 \cdot 3 \cdot 5^2$ nên ƯCLN là $2 \cdot 3 \cdot 5 = 30$.
+- Ba số có đúng $7$ ước chung. || Các ước của $30$ là $1; 2; 3; 5; 6; 10; 15; 30$, có $8$ số.
++ Có đúng $3$ ước chung lớn hơn $6$. || Đó là $10; 15; 30$.
+V (g=>[[60,90,150].every(x=>x%6===0),g===30,dv(g).length===7,dv(g).filter(x=>x>6).length===3])(gcd(gcd(60,90),150))
+#VD t6 MH,GQ tt
+Q Ba trung đội có $24$, $36$ và $42$ chiến sĩ. Khi diễu binh, cả ba trung đội xếp thành số hàng dọc như nhau, không chiến sĩ nào bị lẻ hàng. Xét tính đúng sai của các khẳng định sau:
+- Có thể xếp mỗi trung đội thành $4$ hàng dọc. || $42$ chia cho $4$ dư $2$ nên trung đội thứ ba có chiến sĩ bị lẻ hàng.
++ Xếp được nhiều nhất $6$ hàng dọc. || ƯCLN$(24, 36, 42) = 6$.
+- Khi số hàng dọc nhiều nhất, trung đội thứ hai có $4$ chiến sĩ ở mỗi hàng. || $36 : 6 = 6$ (chiến sĩ); số $4$ là của trung đội thứ nhất.
++ Khi số hàng dọc nhiều nhất, cả ba trung đội có tất cả $17$ chiến sĩ ở một hàng dọc. || $4 + 6 + 7 = 17$ (chiến sĩ).
+V (g=>[42%4===0,g===6,36/g===4,(24+36+42)/g===17])(gcd(gcd(24,36),42))
+#TH t4 TD
+Q Rút gọn phân số $[75|120]$ về phân số tối giản $[a|b]$. Tính $a + b$.
+A 13
+V (75+120)/gcd(75,120)
+E ƯCLN$(75, 120) = 15$ nên $[75|120] = [75 : 15|120 : 15] = [5|8]$. Vậy $a + b = 13$.
+#TH t2 TD
+Q Tìm ƯCLN$(54, 90)$.
+A 18
+V gcd(54,90)
+E $54 = 2 \cdot 3^3$; $90 = 2 \cdot 3^2 \cdot 5$. ƯCLN$(54, 90) = 2 \cdot 3^2 = 18$.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $a$ lớn nhất, biết khi chia $53$ và $77$ cho $a$ thì đều có số dư là $5$.
+A 24
+V gcd(48,72)
+E $53 - 5 = 48$ và $77 - 5 = 72$ đều chia hết cho $a$. $a$ lớn nhất là ƯCLN$(48, 72) = 24$ (thoả mãn $24 > 5$).
+#VD t6 MH,GQ tt
+Q Từ ba tấm gỗ dài $56$ dm, $48$ dm và $40$ dm, bác thợ cắt thành các thanh gỗ dài bằng nhau, dài nhất có thể mà không thừa gỗ. Bác được tất cả bao nhiêu thanh gỗ?
+A 18
+V (56+48+40)/gcd(gcd(56,48),40)
+E Độ dài mỗi thanh là ƯCLN$(56, 48, 40) = 2^3 = 8$ (dm). Số thanh là $56 : 8 + 48 : 8 + 40 : 8 = 7 + 6 + 5 = 18$ (thanh).
+
+## gioi DACBCDAB suy luận với ƯCLN, tìm hai số biết ƯCLN, phân số tối giản theo điều kiện và bài toán thực tế nhiều bước.
+#VD t5 TD,GQ
+Q Hai số tự nhiên có tổng bằng $60$ và ƯCLN bằng $12$, số lớn hơn $40$. Số lớn là
+* $48$
+- $36$
+- $54$
+- $42$
+V rg(41,59).filter(a=>gcd(a,60-a)===12)[0]
+E Hai số đều chia hết cho $12$ và có tổng $60$. Bội của $12$ lớn hơn $40$ và nhỏ hơn $60$ là $48$, số kia là $12$. ƯCLN$(48, 12) = 12$ thoả mãn.
+#VD t4 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ từ $1$ đến $20$ để $[n|10]$ là phân số tối giản?
+* $8$
+- $10$
+- $12$
+- $4$
+V rg(1,20).filter(n=>gcd(n,10)===1).length
+E $10 = 2 \cdot 5$ nên phân số tối giản khi $n$ không chia hết cho $2$ và không chia hết cho $5$. Các số đó là $1; 3; 7; 9; 11; 13; 17; 19$, có $8$ số. Phương án @2 quên loại $5$ và $15$.
+#VD t5 TD,GQ
+Q Với mọi số tự nhiên $n$ khác $0$, ƯCLN$(n, n + 1)$ bằng
+* $1$
+- $n$
+- $n + 1$
+- $2$
+V (L=>[L.every(n=>gcd(n,n+1)===1),L.every(n=>gcd(n,n+1)===n),L.every(n=>gcd(n,n+1)===n+1),L.every(n=>gcd(n,n+1)===2)])(rg(1,50))
+E Gọi $k$ là một ước chung của $n$ và $n + 1$ thì $k$ là ước của hiệu $(n + 1) - n = 1$ nên $k = 1$. Vậy ƯCLN$(n, n + 1) = 1$.
+#VD t3 TD,GQ
+Q Tổng tất cả các ước chung của $84$ và $140$ là
+* $56$
+- $28$
+- $27$
+- $55$
+V sum(dv(gcd(84,140)))
+E $84 = 2^2 \cdot 3 \cdot 7$; $140 = 2^2 \cdot 5 \cdot 7$ nên ƯCLN là $28$. Các ước chung là $1; 2; 4; 7; 14; 28$, có tổng $56$. Phương án @4 bỏ sót số $1$.
+#TH t2 TD
+Q Biết ƯCLN$(a, 72) = 72$ với $a$ là số tự nhiên khác $0$. Khẳng định nào sau đây đúng?
+* $a$ chia hết cho $72$
+- $72$ chia hết cho $a$ và $a < 72$
+- $a$ là ước của $36$
+- $a$ và $72$ nguyên tố cùng nhau
+V (L=>[L.every(a=>a%72===0),L.every(a=>a<72),L.every(a=>36%a===0),L.every(a=>gcd(a,72)===1)])(rg(1,500).filter(a=>gcd(a,72)===72))
+E ƯCLN$(a, 72) = 72$ nên $72$ là ước của $a$, tức là $a ⋮ 72$.
+#VD t5 TD,GQ
+Q Cho ƯCLN$(a, b) = 9$. Khi đó ƯCLN$(4a, 4b)$ bằng
+* $36$
+- $9$
+- $13$
+- $18$
+V [[9,18],[27,36],[45,63]].map(([a,b])=>gcd(4*a,4*b)).reduce((x,y)=>x===y?x:NaN)
+E Viết $a = 9m$, $b = 9n$ với $m$, $n$ nguyên tố cùng nhau. Khi đó $4a = 36m$, $4b = 36n$ nên ƯCLN$(4a, 4b) = 36$. Phương án @3 lấy $9 + 4$.
+#VD t6 MH,GQ tt
+Q Trên một mảnh đất hình chữ nhật dài $96$ m, rộng $60$ m, người ta trồng cây ở bốn góc và dọc theo các cạnh sao cho khoảng cách giữa hai cây liên tiếp đều bằng nhau (số tự nhiên mét) và lớn nhất. Số cây trồng được là
+* $26$
+- $27$
+- $13$
+- $12$
+N Chỉ cần hai kích thước đã cho; vẽ cây sẽ làm lộ đáp án
+V (96+60)*2/gcd(96,60)
+E Khoảng cách lớn nhất là ƯCLN$(96, 60) = 12$ (m). Chu vi mảnh đất là $2 \cdot (96 + 60) = 312$ (m). Trồng theo đường khép kín nên số cây bằng số khoảng cách: $312 : 12 = 26$ (cây).
+#VD t6 MH,GQ tt
+Q Học sinh ba lớp đóng tiền mua vé tham quan, mỗi em một vé, giá vé như nhau và là số tự nhiên nghìn đồng lớn hơn $10$. Ba lớp lần lượt nộp $480$, $560$ và $640$ nghìn đồng. Giá vé cao nhất có thể là
+* $80$ nghìn đồng
+- $40$ nghìn đồng
+- $160$ nghìn đồng
+- $20$ nghìn đồng
+V gcd(gcd(480,560),640)
+E Giá vé là ước chung của $480$, $560$, $640$. $480 = 2^5 \cdot 3 \cdot 5$; $560 = 2^4 \cdot 5 \cdot 7$; $640 = 2^7 \cdot 5$ nên ƯCLN là $2^4 \cdot 5 = 80$. Giá vé cao nhất là $80$ nghìn đồng.
+#VD t5 TD,GQ
+Q Cho hai số tự nhiên $a = 6m$, $b = 6n$ với $m$, $n$ là hai số nguyên tố cùng nhau và $a > b > 0$. Xét tính đúng sai của các khẳng định sau:
++ ƯCLN$(a, b) = 6$. || $m$ và $n$ không có ước chung nào khác $1$ nên ƯCLN$(6m, 6n) = 6$.
+- $a - b$ có thể không chia hết cho $6$. || $a ⋮ 6$ và $b ⋮ 6$ nên $(a - b) ⋮ 6$.
++ Nếu $a + b = 42$ thì có đúng $3$ cặp số $(a; b)$. || $m + n = 7$, $m > n$: $(6; 1)$, $(5; 2)$, $(4; 3)$, các cặp này đều nguyên tố cùng nhau.
+- Nếu $a = 48$ thì $b$ có thể bằng $36$. || $m = 8$, $n = 6$ có ước chung $2$, khi đó ƯCLN$(48, 36) = 12$.
+V (P=>[P.every(([m,n])=>gcd(6*m,6*n)===6),P.some(([m,n])=>(6*m-6*n)%6!==0),P.filter(([m,n])=>m+n===7).length===3,P.some(([m,n])=>m===8&&n===6)])(rg(1,20).flatMap(m=>rg(1,m-1).filter(n=>gcd(m,n)===1).map(n=>[m,n])))
+#VD t6 MH,GQ tt
+Q Cô giáo có $132$ quyển vở, $77$ bút chì và $44$ cục tẩy, chia đều thành các phần thưởng như nhau gồm cả ba loại, không thừa đồ dùng nào. Xét tính đúng sai của các khẳng định sau:
+- Có thể chia thành $4$ phần thưởng. || $77 ⋮̸ 4$ nên không chia đều được bút chì.
++ Chia được nhiều nhất $11$ phần thưởng. || $132 = 2^2 \cdot 3 \cdot 11$; $77 = 7 \cdot 11$; $44 = 2^2 \cdot 11$ nên ƯCLN là $11$.
++ Khi số phần thưởng nhiều nhất, mỗi phần có $23$ món đồ. || $132 : 11 + 77 : 11 + 44 : 11 = 12 + 7 + 4 = 23$.
++ Nếu có thêm $11$ bút chì nữa thì chia được nhiều nhất $44$ phần thưởng. || Số bút chì là $88$; ƯCLN$(132, 88, 44) = 44$.
+V (g=>[77%4===0,g===11,(132+77+44)/g===23,gcd(gcd(132,88),44)===44])(gcd(gcd(132,77),44))
+#TH t4 TD
+Q Phân số $[a|b]$ bằng phân số $[18|27]$ và ƯCLN$(a, b) = 5$. Tính $a$.
+A 10
+V 18/gcd(18,27)*5
+E Rút gọn: $[18|27] = [2|3]$ là phân số tối giản. Vì ƯCLN$(a, b) = 5$ nên $a = 2 \cdot 5 = 10$ và $b = 3 \cdot 5 = 15$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu cặp số tự nhiên $(a; b)$ với $a > b$, $a + b = 72$ và ƯCLN$(a, b) = 8$?
+A 3
+V rg(1,71).filter(a=>a>72-a&&gcd(a,72-a)===8).length
+E Đặt $a = 8m$, $b = 8n$ với $m$, $n$ nguyên tố cùng nhau, $m > n > 0$ và $m + n = 9$. Các cặp $(m; n)$ là $(8; 1)$, $(7; 2)$, $(6; 3)$, $(5; 4)$; loại $(6; 3)$ vì có ước chung $3$. Vậy có $3$ cặp: $(64; 8)$, $(56; 16)$, $(40; 32)$.
+#VD t2 TD,GQ
+Q Tìm số tự nhiên $a$ lớn nhất nhỏ hơn $100$ sao cho ƯCLN$(a, 60) = 15$.
+A 75
+V Math.max(...rg(1,99).filter(a=>gcd(a,60)===15))
+E $a$ là bội của $15$ nhỏ hơn $100$: $90; 75; 60; \ldots$ Với $a = 90$: ƯCLN$(90, 60) = 30$ (loại). Với $a = 75$: ƯCLN$(75, 60) = 15$ (thoả mãn). Vậy $a = 75$.
+#VDC t6 MH,GQ tt
+Q Một tấm bìa hình chữ nhật dài $112$ cm, rộng $84$ cm được cắt hết thành các hình vuông bằng nhau, cạnh là số tự nhiên xăng-ti-mét và số hình vuông ít nhất. Mỗi hình vuông được bán với giá $5$ nghìn đồng. Bán hết các hình vuông thì thu được bao nhiêu nghìn đồng?
+A 60
+N Chỉ cần hai kích thước đã cho; vẽ các hình vuông sẽ làm lộ đáp án
+V 112*84/gcd(112,84)**2*5
+E Số hình vuông ít nhất khi cạnh lớn nhất. $112 = 2^4 \cdot 7$; $84 = 2^2 \cdot 3 \cdot 7$ nên cạnh là $2^2 \cdot 7 = 28$ (cm). Số hình vuông là $(112 : 28) \cdot (84 : 28) = 4 \cdot 3 = 12$. Số tiền là $12 \cdot 5 = 60$ (nghìn đồng).

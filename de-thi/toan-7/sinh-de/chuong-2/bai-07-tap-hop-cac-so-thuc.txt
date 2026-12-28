@@ -1,0 +1,315 @@
+@chapter Chương II. Số thực
+@topic Bài 7. Tập hợp các số thực
+@file bai-07-tap-hop-cac-so-thuc
+@slug bai07-tap-hop-cac-so-thuc
+@hinh bai-07
+@t1 Tập hợp số thực, số đối, trục số thực | Khái niệm số thực và trục số thực
+@t2 So sánh các số thực | Thứ tự trong tập hợp các số thực
+@t3 Tính giá trị tuyệt đối | Giá trị tuyệt đối của một số thực
+@t4 Tìm số khi biết giá trị tuyệt đối | Khoảng cách từ một điểm đến gốc O
+@t5 So sánh căn bậc hai số học | Thứ tự của các căn bậc hai số học
+@t6 Bài toán thực tế về số thực, giá trị tuyệt đối | Vận dụng số thực vào thực tế
+
+## tb ACDBCADB nhận biết số thực, số đối, trục số thực; so sánh số thực và tính giá trị tuyệt đối ở mức cơ bản.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng?
+* $\sqrt{2} ∈ ℝ$
+- $\sqrt{2} ∈ ℚ$
+- $-3 ∉ ℝ$
+- $0,(5) ∉ ℚ$
+E Số vô tỉ $\sqrt{2}$ là số thực nên $\sqrt{2} ∈ ℝ$. Các phương án khác sai vì $\sqrt{2}$ không là số hữu tỉ; $-3$ là số thực; $0,(5) = [5|9]$ là số hữu tỉ.
+#NB t3 TD
+Q Giá trị tuyệt đối của số $-3,7$ là
+* $3,7$
+- $-3,7$
+- $0$
+- $7,3$
+V Math.abs(-3.7)
+E Vì $-3,7 < 0$ nên $|-3,7| = -(-3,7) = 3,7$.
+#NB t1 TD
+Q Số đối của $\sqrt{5}$ là
+* $-\sqrt{5}$
+- $[1|\sqrt{5}]$
+- $\sqrt{5}$
+- $5$
+V [-Math.sqrt(5),1/Math.sqrt(5),Math.sqrt(5),5].map(x=>x+Math.sqrt(5)===0)
+E Số đối của số thực $a$ là $-a$ nên số đối của $\sqrt{5}$ là $-\sqrt{5}$. Phương án @2 là số nghịch đảo.
+#TH t1 GT,TD
+Q Điểm A trong hình vẽ biểu diễn số thực nào?
+F {so:{a:4,b:5,n:10,p:{A:4.7},u:300,goc:false}}
+* $4,7$
+- $4,07$
+- $5,3$
+- $4,6$
+V 4.7
+E Đoạn từ $4$ đến $5$ được chia thành $10$ phần bằng nhau, mỗi phần dài $0,1$ đơn vị. Điểm A cách điểm biểu diễn số $4$ bảy phần nên biểu diễn số $4,7$.
+#TH t2 TD
+Q Trong các số $3$; $\sqrt{8}$; $\sqrt{10}$; $2,9$, số lớn nhất là
+* $\sqrt{10}$
+- $\sqrt{8}$
+- $3$
+- $2,9$
+V [Math.sqrt(10),Math.sqrt(8),3,2.9].map((x,i,a)=>x===Math.max(...a))
+E Ta có $3 = \sqrt{9}$. Vì $8 < 9 < 10$ nên $\sqrt{8} < 3 < \sqrt{10}$. Mặt khác $2,9 < 3$. Vậy số lớn nhất là $\sqrt{10}$.
+#TH t4 TD
+Q Tất cả các số thực $x$ thoả mãn $|x| = 2,5$ là
+* $x = 2,5$ hoặc $x = -2,5$
+- $x = 2,5$
+- $x = -2,5$
+- $x = 0$ hoặc $x = 2,5$
+V [[2.5,-2.5],[2.5],[-2.5],[0,2.5]].map(a=>a.length===2&&a.every(x=>Math.abs(x)===2.5))
+E Có hai điểm trên trục số cách gốc O một khoảng $2,5$ đơn vị, biểu diễn hai số đối nhau $2,5$ và $-2,5$.
+#TH t2 TD
+Q Dãy số nào sau đây được viết theo thứ tự từ nhỏ đến lớn?
+* $-2$; $-\sqrt{3}$; $1,5$; $\sqrt{3}$
+- $-\sqrt{3}$; $-2$; $1,5$; $\sqrt{3}$
+- $-2$; $-\sqrt{3}$; $\sqrt{3}$; $1,5$
+- $\sqrt{3}$; $1,5$; $-\sqrt{3}$; $-2$
+V (()=>{const t=Math.sqrt(3);return [[-2,-t,1.5,t],[-t,-2,1.5,t],[-2,-t,t,1.5],[t,1.5,-t,-2]].map(a=>a.every((x,i)=>!i||a[i-1]<x))})()
+E Ta có $1,5 = \sqrt{2,25} < \sqrt{3} < \sqrt{4} = 2$. Suy ra $-2 < -\sqrt{3}$. Vậy thứ tự từ nhỏ đến lớn là $-2$; $-\sqrt{3}$; $1,5$; $\sqrt{3}$.
+#TH t6 MH,TD tt
+Q Khi kiểm tra bốn gói đường loại $500$ g, người ta ghi lại độ chênh lệch khối lượng của mỗi gói so với $500$ g như trong bảng. Gói nào có khối lượng gần $500$ g nhất?
+F {tab:[['Gói','1','2','3','4'],['Chênh lệch (g)','−2,5','1,8','−1,2','2,1']]}
+* Gói $3$
+- Gói $1$
+- Gói $2$
+- Gói $4$
+V [-1.2,-2.5,1.8,2.1].map((x,i,a)=>Math.abs(x)===Math.min(...a.map(Math.abs)))
+E So sánh giá trị tuyệt đối của các độ chênh lệch: $1,2 < 1,8 < 2,1 < 2,5$. Gói $3$ có $|-1,2| = 1,2$ nhỏ nhất nên có khối lượng gần $500$ g nhất. Phương án @2 là gói có độ chênh lệch nhỏ nhất nhưng lại xa $500$ g nhất.
+#TH t3 TD
+Q Cho $a = -4,2$.
++ $|a| = 4,2$. || Vì $a < 0$ nên $|a| = -a = 4,2$.
+- $-|a| = 4,2$. || Ta có $|a| = 4,2$ nên $-|a| = -4,2$.
++ $|a| + |3,8| = 8$. || Ta có $4,2 + 3,8 = 8$.
+- $|a| < |4|$. || Ta có $|a| = 4,2 > 4 = |4|$.
+V [Math.abs(-4.2)===4.2,-Math.abs(-4.2)===4.2,ok(4.2+3.8,8),4.2<4]
+#TH t6 MH,GQ tt
+Q So với mực nước biển, một thợ lặn đang ở độ cao $-15,5$ m, một con rùa biển ở độ cao $-9,4$ m và một con hải âu ở độ cao $12$ m.
++ Thợ lặn cách mực nước biển $15,5$ m. || Khoảng cách đến mực nước biển là $|-15,5| = 15,5$ (m).
+- Hải âu ở xa mực nước biển hơn thợ lặn. || Hải âu cách mực nước biển $|12| = 12$ (m), nhỏ hơn $15,5$ m.
+- Rùa biển ở vị trí thấp hơn thợ lặn. || Vì $-9,4 > -15,5$ nên rùa biển ở vị trí cao hơn thợ lặn.
++ Trong ba đối tượng, rùa biển ở gần mực nước biển nhất. || Ta có $|-9,4| = 9,4 < 12 < 15,5$.
+V [Math.abs(-15.5)===15.5,12>15.5,-9.4< -15.5,Math.min(15.5,9.4,12)===9.4]
+#TH t4 TD
+Q Có bao nhiêu số nguyên $x$ thoả mãn $|x| < 3$?
+A 5
+V [...Array(21).keys()].map(k=>k-10).filter(x=>Math.abs(x)<3).length
+E Các số nguyên có khoảng cách đến gốc O nhỏ hơn $3$ là $-2$; $-1$; $0$; $1$; $2$. Vậy có $5$ số.
+#TH t5 TD
+Q Tìm số tự nhiên lớn nhất nhỏ hơn $\sqrt{50}$.
+A 7
+V [...Array(20).keys()].filter(n=>n*n<50).pop()
+E Vì $49 < 50 < 64$ nên $7 < \sqrt{50} < 8$. Số tự nhiên lớn nhất nhỏ hơn $\sqrt{50}$ là $7$.
+#TH t3 TD
+Q Cho $a = -1,5$. Tính giá trị của biểu thức $|a| + |-2 · a|$.
+A 4,5
+V Math.abs(-1.5)+Math.abs(3)
+E Ta có $|a| = 1,5$ và $-2 · a = 3$ nên $|-2 · a| = 3$. Tổng bằng $1,5 + 3 = 4,5$.
+#VD t6 MH,GQ tt
+Q Bác Hùng cần mua lưới để rào kín xung quanh một mảnh vườn hình vuông có diện tích $30$ m². Cửa hàng chỉ bán lưới theo số nguyên mét. Bác cần mua ít nhất bao nhiêu mét lưới?
+A 22
+V Math.ceil(4*Math.sqrt(30))
+E Cạnh vườn dài $\sqrt{30} = 5,477…$ (m). Chu vi vườn là $4 · \sqrt{30} = 21,90…$ (m). Số mét lưới là số nguyên không nhỏ hơn chu vi nên cần mua ít nhất $22$ m.
+
+## kha CBADBDAC so sánh số thực có chứa căn, giá trị tuyệt đối của số âm, tìm số nguyên thoả mãn điều kiện; sai lệch và khoảng cách trong thực tế.
+#NB t1 TD
+Q Khẳng định nào sau đây sai?
+* Mọi số thực đều là số hữu tỉ.
+- Mọi số hữu tỉ đều là số thực.
+- Mỗi số thực được biểu diễn bởi một điểm trên trục số.
+- Số đối của số thực $a$ là $-a$.
+E Phương án @1 sai, chẳng hạn $\sqrt{2}$ là số thực nhưng không là số hữu tỉ. Ba phương án còn lại đều đúng.
+#TH t4 GT,TD
+Q Trong bốn số thực được biểu diễn bởi các điểm M, N, P, Q trên hình vẽ, số có giá trị tuyệt đối lớn nhất được biểu diễn bởi điểm nào?
+F {so:{a:-2,b:2,n:4,p:{M:-1.75,N:-0.5,P:1.25,Q:1.5}}}
+* Điểm M
+- Điểm Q
+- Điểm N
+- Điểm P
+V [-1.75,1.5,-0.5,1.25].map((x,i,a)=>Math.abs(x)===Math.max(...a.map(Math.abs)))
+E Giá trị tuyệt đối của một số là khoảng cách từ điểm biểu diễn số đó đến gốc O. Điểm M cách O bảy vạch nhỏ, xa nhất trong bốn điểm. Phương án @2 là điểm biểu diễn số lớn nhất.
+#TH t5 TD
+Q Khẳng định nào sau đây đúng?
+* $-\sqrt{24} > -5$
+- $\sqrt{24} > 5$
+- $3 > \sqrt{10}$
+- $-\sqrt{10} > -3$
+V [-Math.sqrt(24)>-5,Math.sqrt(24)>5,3>Math.sqrt(10),-Math.sqrt(10)>-3]
+E Ta có $\sqrt{24} < \sqrt{25} = 5$ nên $-\sqrt{24} > -5$. Tương tự $\sqrt{10} > \sqrt{9} = 3$ nên $-\sqrt{10} < -3$.
+#TH t4 TD
+Q Tất cả các số thực $x$ thoả mãn $|x| + 2 = 7,5$ là
+* $x = 5,5$ hoặc $x = -5,5$
+- $x = 5,5$
+- $x = 9,5$ hoặc $x = -9,5$
+- $x = 5,5$ hoặc $x = -9,5$
+V [[5.5,-5.5],[5.5],[9.5,-9.5],[5.5,-9.5]].map(a=>a.length===2&&a.every(x=>Math.abs(x)+2===7.5))
+E Ta có $|x| = 7,5 - 2 = 5,5$ nên $x = 5,5$ hoặc $x = -5,5$. Phương án @3 quên đổi dấu khi chuyển vế.
+#VD t3 TD,GQ
+Q Với $x$ là số thực âm, biểu thức $|x| + |-2 · x|$ bằng
+* $-3 · x$
+- $3 · x$
+- $-x$
+- $x$
+V [x=>-3*x,x=>3*x,x=>-x,x=>x].map(f=>[-1,-2.5,-7].every(x=>ok(f(x),Math.abs(x)+Math.abs(-2*x))))
+E Vì $x < 0$ nên $|x| = -x$. Mặt khác $-2 · x > 0$ nên $|-2 · x| = -2 · x$. Tổng bằng $-x - 2 · x = -3 · x$ (là số dương). Phương án @2 là số âm nên không thể đúng.
+#VD t5 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ thoả mãn $\sqrt{10} < n < \sqrt{50}$?
+* $4$
+- $3$
+- $5$
+- $39$
+V [...Array(60).keys()].filter(n=>n*n>10&&n*n<50).length
+E Vì $n > 0$ nên $n = \sqrt{n^2}$; điều kiện trở thành $10 < n^2 < 50$. Các số $n$ thoả mãn là $4$; $5$; $6$; $7$. Vậy có $4$ số. Phương án @4 đếm các số từ $11$ đến $49$.
+#VD t6 MH,GQ tt
+Q Trên một con đường thẳng, lấy trạm xăng làm gốc O, chiều dương hướng về phía Đông, đơn vị là ki-lô-mét. Nhà bạn An ở vị trí biểu diễn số $-2,5$ và trường học ở vị trí biểu diễn số $1,8$. Quãng đường từ nhà An đến trường dài
+* $4,3$ km
+- $0,7$ km
+- $1,8$ km
+- $2,5$ km
+V Math.abs(-2.5)+Math.abs(1.8)
+E Nhà An và trường ở hai phía của trạm xăng. Nhà An cách trạm xăng $|-2,5| = 2,5$ (km), trường cách trạm xăng $|1,8| = 1,8$ (km). Quãng đường dài $2,5 + 1,8 = 4,3$ (km). Phương án @2 lấy hiệu của hai khoảng cách.
+#VD t4 TD,GQ
+Q Số các số nguyên $x$ thoả mãn $2 < |x| ≤ 5$ là
+* $6$
+- $3$
+- $8$
+- $7$
+V [...Array(41).keys()].map(k=>k-20).filter(x=>Math.abs(x)>2&&Math.abs(x)<=5).length
+E Ta có $|x| ∈ \{3; 4; 5\}$. Mỗi giá trị cho hai số nguyên đối nhau: $3$; $-3$; $4$; $-4$; $5$; $-5$. Vậy có $6$ số. Phương án @2 quên các số âm.
+#TH t2 TD
+Q Cho hai số $a = -\sqrt{7}$ và $b = \sqrt{6,25}$.
++ $b$ là số hữu tỉ. || Ta có $b = \sqrt{6,25} = 2,5$ là số hữu tỉ.
++ $a < -2,5$. || Vì $\sqrt{7} > \sqrt{6,25} = 2,5$ nên $-\sqrt{7} < -2,5$.
+- $|a| < |b|$. || Ta có $|a| = \sqrt{7} > \sqrt{6,25} = |b|$.
+- $a + b > 0$. || Vì $a < -2,5$ nên $a + b < -2,5 + 2,5 = 0$.
+V (()=>{const a=-Math.sqrt(7),b=Math.sqrt(6.25);return [b===2.5,a< -2.5,Math.abs(a)<b,a+b>0]})()
+#VD t6 MH,GQ tt
+Q Một xưởng sản xuất bu lông có đường kính tiêu chuẩn $12$ mm. Bu lông đạt yêu cầu nếu giá trị tuyệt đối của độ sai lệch so với tiêu chuẩn không vượt quá $0,05$ mm. Bảng sau ghi độ sai lệch của bốn chiếc bu lông.
+F {tab:[['Bu lông','1','2','3','4'],['Độ sai lệch (mm)','0,04','−0,06','−0,05','0,02']]}
++ Bu lông $1$ đạt yêu cầu. || Ta có $|0,04| = 0,04 < 0,05$.
+- Bu lông $2$ đạt yêu cầu vì $-0,06 < 0,05$. || Phải so sánh giá trị tuyệt đối: $|-0,06| = 0,06 > 0,05$ nên bu lông $2$ không đạt yêu cầu.
++ Bu lông $3$ có đường kính $11,95$ mm và đạt yêu cầu. || Đường kính là $12 - 0,05 = 11,95$ (mm) và $|-0,05| = 0,05$, không vượt quá $0,05$.
++ Bu lông $4$ có đường kính gần tiêu chuẩn nhất trong bốn chiếc. || Ta có $|0,02| = 0,02$ là giá trị tuyệt đối nhỏ nhất.
+V [0.04<=0.05,Math.abs(-0.06)<=0.05,ok(12-0.05,11.95)&&0.05<=0.05,Math.min(0.04,0.06,0.05,0.02)===0.02]
+#TH t3 TD
+Q Cho $a = -3$ và $b = \sqrt{16}$. Tính $|a - b|$.
+A 7
+V Math.abs(-3-Math.sqrt(16))
+E Ta có $b = 4$ nên $a - b = -3 - 4 = -7$. Vậy $|a - b| = |-7| = 7$.
+#TH t2 TD
+Q Trong số thập phân $-3{,}a5$, chữ số hàng phần mười là $a$. Tìm chữ số $a$ lớn nhất để $-3{,}a5 > -3,62$.
+A 5
+V [...Array(10).keys()].filter(a=>-(3+a/10+0.05)>-3.62).pop()
+E Bất đẳng thức tương đương với $3{,}a5 < 3,62$. Với $a = 6$ thì $3,65 > 3,62$ (loại); với $a = 5$ thì $3,55 < 3,62$ (thoả mãn). Vậy chữ số lớn nhất là $5$.
+#VD t6 MH,GQ tt
+Q Một tàu ngầm đang ở độ cao $-45,5$ m so với mực nước biển. Tàu nổi lên $20$ m rồi lại lặn xuống thêm $12,5$ m. Khi đó tàu cách mực nước biển bao nhiêu mét?
+A 38
+V Math.abs(-45.5+20-12.5)
+E Độ cao mới của tàu là $-45,5 + 20 - 12,5 = -38$ (m). Khoảng cách từ tàu đến mực nước biển là $|-38| = 38$ (m).
+#VD t4 TD,GQ
+Q Tìm giá trị lớn nhất của biểu thức $A = 7,5 - 2 · |x|$ với $x$ là số thực.
+A 7,5
+V Math.max(...[...Array(41).keys()].map(k=>7.5-2*Math.abs((k-20)/4)))
+E Vì $|x| ≥ 0$ với mọi số thực $x$ nên $2 · |x| ≥ 0$ và $A ≤ 7,5$. Dấu bằng xảy ra khi $x = 0$. Vậy giá trị lớn nhất của $A$ là $7,5$.
+
+## gioi DACBBCDA suy luận về dấu, thứ tự và giá trị tuyệt đối; kẹp căn bậc hai số học giữa hai số nguyên; bài toán thực tế về chuyển động, diện tích và sai lệch.
+#TH t2 TD
+Q Cho hai số thực $a$, $b$ thoả mãn $a < 0 < b$ và $|a| > |b|$. Khẳng định nào sau đây đúng?
+* $a + b < 0$
+- $a · b > 0$
+- $-a < b$
+- $|a + b| = |a| + |b|$
+V [(a,b)=>a+b<0,(a,b)=>a*b>0,(a,b)=>-a<b,(a,b)=>ok(Math.abs(a+b),Math.abs(a)+Math.abs(b))].map(f=>[[-3,2],[-1.5,0.4]].every(t=>f(...t)))
+E Vì $a < 0$ nên $|a| = -a$; vì $b > 0$ nên $|b| = b$. Từ $|a| > |b|$ suy ra $-a > b$, tức là $a + b < 0$. Phương án @4 sai, chẳng hạn $a = -3$; $b = 2$ thì $|a + b| = 1$ còn $|a| + |b| = 5$.
+#VD t1 GT,TD
+Q Hai số thực $a$, $b$ được biểu diễn trên trục số như hình vẽ. Khẳng định nào sau đây đúng?
+F {so:{a:-2,b:2,n:1,p:{a:-0.6,b:1.5}}}
+* $|a| < 1 < |b|$
+- $a + b < 0$
+- $|a| > |b|$
+- $-a > 1$
+V (()=>{const a=-0.6,b=1.5;return [Math.abs(a)<1&&1<b,a+b<0,Math.abs(a)>b,-a>1]})()
+E Điểm biểu diễn $a$ nằm giữa điểm $-1$ và gốc O nên $|a| < 1$. Điểm biểu diễn $b$ nằm sau điểm $1$ nên $|b| > 1$. Do đó $b > -a$, suy ra $a + b > 0$.
+#VD t5 TD,GQ
+Q Trong các số $7$; $7,0(5)$; $\sqrt{50}$; $\sqrt{48}$, số lớn nhất là
+* $\sqrt{50}$
+- $7,0(5)$
+- $7$
+- $\sqrt{48}$
+V [Math.sqrt(50),7+5/90,7,Math.sqrt(48)].map((x,i,a)=>x===Math.max(...a))
+E Ta có $\sqrt{48} < \sqrt{49} = 7 < 7,0(5)$. Mặt khác $7,0(5) = 7,055… < 7,06$ và $7,06^2 = 49,8436 < 50$ nên $7,0(5) < 7,06 < \sqrt{50}$. Vậy số lớn nhất là $\sqrt{50}$.
+#VD t4 TD,GQ
+Q Tổng tất cả các số nguyên $x$ thoả mãn $|x| ≤ 6$ và $x > -3,5$ là
+* $15$
+- $21$
+- $18$
+- $0$
+V [...Array(41).keys()].map(k=>k-20).filter(x=>Math.abs(x)<=6&&x>-3.5).reduce((s,x)=>s+x,0)
+E Từ $|x| ≤ 6$ suy ra $x$ là các số nguyên từ $-6$ đến $6$. Kết hợp $x > -3,5$ được $x ∈ \{-3; -2; -1; 0; 1; 2; 3; 4; 5; 6\}$. Các cặp số đối nhau triệt tiêu, tổng còn lại $4 + 5 + 6 = 15$.
+#VD t3 TD,GQ
+Q Cho hai số thực $a$, $b$ thoả mãn $|a| = 5$; $|b| = 3$ và $a < b$. Giá trị lớn nhất của $a + b$ là
+* $-2$
+- $2$
+- $8$
+- $-8$
+V Math.max(...[[5,3],[5,-3],[-5,3],[-5,-3]].filter(([a,b])=>a<b).map(([a,b])=>a+b))
+E Ta có $a = 5$ hoặc $a = -5$; $b = 3$ hoặc $b = -3$. Vì $a < b$ nên $a = -5$. Khi đó $a + b = -5 + 3 = -2$ hoặc $a + b = -5 - 3 = -8$. Giá trị lớn nhất là $-2$. Phương án @3 không thoả mãn điều kiện $a < b$.
+#VD t6 MH,GQ tt
+Q Một rô-bốt di chuyển trên một đường ray thẳng có gắn trục số (đơn vị mét). Rô-bốt đi từ điểm biểu diễn số $-3,2$ đến điểm biểu diễn số $4,5$ rồi quay lại điểm biểu diễn số $-1,1$. Rô-bốt đã đi tổng cộng
+* $13,3$ m
+- $2,1$ m
+- $7,7$ m
+- $11,1$ m
+V Math.round((3.2+4.5+4.5+1.1)*1e6)/1e6
+E Hai điểm ở mỗi chặng nằm về hai phía của gốc O. Chặng đầu dài $|-3,2| + |4,5| = 7,7$ (m). Chặng sau dài $|4,5| + |-1,1| = 5,6$ (m). Tổng cộng $7,7 + 5,6 = 13,3$ (m). Phương án @2 chỉ là khoảng cách từ điểm đầu đến điểm cuối.
+#VD t5 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ thoả mãn $5 < \sqrt{n} < 6$?
+* $10$
+- $9$
+- $11$
+- $12$
+V [...Array(60).keys()].filter(n=>n>25&&n<36).length
+E Ta có $5 = \sqrt{25}$ và $6 = \sqrt{36}$ nên $25 < n < 36$. Các số $n$ là $26$; $27$; …; $35$. Vậy có $35 - 26 + 1 = 10$ số.
+#VD t3 TD,GQ
+Q Với $x$ là số nguyên khác $0$, giá trị lớn nhất của biểu thức $P = \dfrac{12}{|x| + 3}$ là
+* $3$
+- $4$
+- $12$
+- $6$
+V Math.max(...[...Array(41).keys()].map(k=>k-20).filter(x=>x).map(x=>12/(Math.abs(x)+3)))
+E Vì $x$ là số nguyên khác $0$ nên $|x| ≥ 1$, suy ra $|x| + 3 ≥ 4$. Tử số $12$ là số dương nên $P ≤ [12|4] = 3$. Dấu bằng xảy ra khi $x = 1$ hoặc $x = -1$. Phương án @2 ứng với $x = 0$, không thoả mãn điều kiện.
+#VD t5 TD,GQ
+Q Cho $x = \sqrt{15}$.
++ $3 < x < 4$. || Vì $9 < 15 < 16$ nên $3 < \sqrt{15} < 4$.
+- $-x < -4$. || Vì $x < 4$ nên $-x > -4$.
++ $|x - 4| = 4 - x$. || Vì $x < 4$ nên $x - 4 < 0$, do đó $|x - 4| = -(x - 4) = 4 - x$.
+- Số nguyên gần $x$ nhất là $3$. || Ta có $3,5^2 = 12,25 < 15$ nên $x > 3,5$. Do đó $x$ gần $4$ hơn.
+V (()=>{const x=Math.sqrt(15);return [3<x&&x<4,-x< -4,ok(Math.abs(x-4),4-x),Math.round(x)===3]})()
+#VD t6 MH,GQ tt
+Q Khu vườn thứ nhất hình vuông có diện tích $20$ m². Khu vườn thứ hai hình vuông có cạnh dài $4,5$ m.
+- Số đo cạnh (tính bằng mét) của khu vườn thứ nhất là số hữu tỉ. || Cạnh dài $\sqrt{20}$ m; $20$ không là bình phương của số tự nhiên nên $\sqrt{20}$ là số vô tỉ.
++ Cạnh khu vườn thứ nhất ngắn hơn cạnh khu vườn thứ hai. || Ta có $4,5 = \sqrt{20,25} > \sqrt{20}$.
+- Chu vi khu vườn thứ nhất lớn hơn $18$ m. || Chu vi là $4 · \sqrt{20} < 4 · 4,5 = 18$ (m).
++ Khu vườn thứ hai có diện tích lớn hơn khu vườn thứ nhất $0,25$ m². || Diện tích khu vườn thứ hai là $4,5^2 = 20,25$ (m²), lớn hơn $20,25 - 20 = 0,25$ (m²).
+V [Number.isInteger(Math.sqrt(20)),Math.sqrt(20)<4.5,4*Math.sqrt(20)>18,ok(4.5**2-20,0.25)]
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-\sqrt{17} < x < \sqrt{11}$?
+A 8
+V [...Array(41).keys()].map(k=>k-20).filter(x=>x>-Math.sqrt(17)&&x<Math.sqrt(11)).length
+E Vì $4 = \sqrt{16} < \sqrt{17} < \sqrt{25} = 5$ nên $-5 < -\sqrt{17} < -4$. Mặt khác $3 < \sqrt{11} < 4$. Do đó $x ∈ \{-4; -3; -2; -1; 0; 1; 2; 3\}$, có $8$ số.
+#VD t4 TD,GQ
+Q Tìm số thực $x$ dương thoả mãn $|-x| + x = 2 · \sqrt{6,25}$.
+A 2,5
+V 2*Math.sqrt(6.25)/2
+E Vì $x > 0$ nên $|-x| = x$. Vế trái bằng $2 · x$. Do đó $x = \sqrt{6,25} = 2,5$.
+#VD t6 MH,GQ tt
+Q Bảng sau ghi độ chênh lệch thể tích sữa trong $5$ hộp so với thể tích ghi trên vỏ. Tính trung bình cộng các giá trị tuyệt đối của độ chênh lệch (đơn vị ml).
+F {tab:[['Hộp','1','2','3','4','5'],['Chênh lệch (ml)','−3','2,5','−1','4','−0,5']]}
+A 2,2
+V [-3,2.5,-1,4,-0.5].reduce((s,x)=>s+Math.abs(x),0)/5
+E Các giá trị tuyệt đối là $3$; $2,5$; $1$; $4$; $0,5$, có tổng bằng $11$. Trung bình cộng là $11 : 5 = 2,2$ (ml).
+#VDC t4 TD,GQ
+Q Có bao nhiêu cặp số nguyên $(x; y)$ thoả mãn $|x| + 2 · |y| = 6$?
+A 12
+V (()=>{let c=0;for(let x=-9;x<10;x++)for(let y=-9;y<10;y++)if(Math.abs(x)+2*Math.abs(y)===6)c++;return c})()
+E Vì $2 · |y| ≤ 6$ nên $|y| ∈ \{0; 1; 2; 3\}$. Nếu $y = 0$ thì $|x| = 6$: có $2$ cặp. Nếu $|y| = 1$ thì $|x| = 4$: có $2 · 2 = 4$ cặp. Nếu $|y| = 2$ thì $|x| = 2$: có $4$ cặp. Nếu $|y| = 3$ thì $x = 0$: có $2$ cặp. Tổng cộng $2 + 4 + 4 + 2 = 12$ cặp.

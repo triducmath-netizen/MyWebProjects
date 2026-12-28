@@ -1,0 +1,329 @@
+@chapter Chương II. Phương trình và bất phương trình bậc nhất một ẩn
+@topic Bài 4. Phương trình quy về phương trình bậc nhất một ẩn
+@file bai-04-phuong-trinh-quy-ve-phuong-trinh
+@slug bai04-phuong-trinh-quy-ve-phuong-trinh
+@hinh bai-04
+@t1 Giải phương trình tích | Phương trình dạng (ax + b)(cx + d) = 0
+@t2 Đưa phương trình về phương trình tích | Phân tích đa thức thành nhân tử
+@t3 Điều kiện xác định của phương trình | Tất cả các mẫu thức khác 0
+@t4 Giải phương trình chứa ẩn ở mẫu | Quy đồng, khử mẫu, đối chiếu điều kiện xác định
+@t5 Phương trình có tham số | Tìm tham số theo điều kiện về nghiệm
+@t6 Bài toán thực tế | Lập phương trình tích hoặc phương trình chứa ẩn ở mẫu từ tình huống thực tế
+
+## tb CDABBADC giải phương trình tích, đưa phương trình về phương trình tích, điều kiện xác định, các bước giải phương trình chứa ẩn ở mẫu và tình huống thực tế.
+#NB t1 TD bm
+Q Phương trình $(2x + 1)(3x - 2) = 0$ có hai nghiệm là
+* $x = -\dfrac{1}{2}$ và $x = \dfrac{2}{3}$
+- $x = \dfrac{1}{2}$ và $x = -\dfrac{2}{3}$
+- $x = -2$ và $x = \dfrac{3}{2}$
+- $x = -1$ và $x = 2$
+V [[-1/2,2/3],[1/2,-2/3],[-2,1.5],[-1,2]].map(p=>p.every(x=>ok((2*x+1)*(3*x-2),0)))
+E Ta có $2x + 1 = 0$ hoặc $3x - 2 = 0$. Từ đó $x = -\dfrac{1}{2}$ hoặc $x = \dfrac{2}{3}$. Phương án @2 sai dấu cả hai nghiệm; phương án @4 quên chia cho hệ số của $x$.
+#NB t3 TD
+Q Điều kiện xác định của phương trình $\dfrac{5x + 2}{x - 3} = 0$ là
+* $x ≠ 3$
+- $x ≠ -\dfrac{2}{5}$
+- $x ≠ -3$
+- $x ≠ 0$
+E Phương trình xác định khi mẫu thức $x - 3 ≠ 0$, tức là $x ≠ 3$. Phương án @2 đặt điều kiện cho tử thức là sai.
+#NB t3 TD
+Q Điều kiện xác định của phương trình $\dfrac{x}{x - 4} + \dfrac{2}{x + 1} = 3$ là
+* $x ≠ 4$ và $x ≠ -1$
+- $x ≠ -4$ và $x ≠ 1$
+- $x ≠ 4$
+- $x ≠ 0$, $x ≠ 4$ và $x ≠ -1$
+E Cả hai mẫu thức phải khác $0$: $x - 4 ≠ 0$ và $x + 1 ≠ 0$, tức là $x ≠ 4$ và $x ≠ -1$. Phương án @4 thừa điều kiện $x ≠ 0$ vì $x$ chỉ nằm ở tử thức.
+#NB t1 TD
+Q Để giải phương trình tích $(ax + b)(cx + d) = 0$, ta giải hai phương trình
+* $ax + b = 0$ và $cx + d = 0$, rồi lấy tất cả các nghiệm của chúng
+- $ax + b = 0$ và $cx + d = 0$, rồi chỉ lấy nghiệm chung của chúng
+- $ax + b = 1$ và $cx + d = 0$, rồi lấy tất cả các nghiệm của chúng
+- $ax + b = cx + d$ và $ax + b = 0$, rồi lấy tất cả các nghiệm của chúng
+E Tích hai thừa số bằng $0$ khi ít nhất một thừa số bằng $0$. Vì vậy ta giải $ax + b = 0$ và $cx + d = 0$ rồi lấy tất cả các nghiệm của chúng. Phương án @2 sai vì không cần cả hai thừa số cùng bằng $0$.
+#TH t2 TD,GQ
+Q Phương trình $x^2 - 5x = 2x - 10$ được đưa về phương trình tích nào sau đây?
+* $(x - 5)(x - 2) = 0$
+- $(x - 5)(x + 2) = 0$
+- $(x + 5)(x - 2) = 0$
+- $(x - 5)(x - 10) = 0$
+V [x=>(x-5)*(x-2),x=>(x-5)*(x+2),x=>(x+5)*(x-2),x=>(x-5)*(x-10)].map(f=>same(f,x=>x*x-5*x-2*x+10))
+M Hỏi dạng phương trình tích, không hỏi nghiệm.
+E Ta có $x(x - 5) = 2(x - 5)$, hay $x(x - 5) - 2(x - 5) = 0$, tức là $(x - 5)(x - 2) = 0$. Phương án @2 quên đổi dấu khi chuyển $2(x - 5)$ sang vế trái.
+#TH t4 TD,GQ
+Q Quy đồng mẫu rồi khử mẫu hai vế của phương trình $\dfrac{3}{x - 1} + \dfrac{2}{x + 2} = \dfrac{4}{(x - 1)(x + 2)}$ ta được
+* $3(x + 2) + 2(x - 1) = 4$
+- $3(x - 1) + 2(x + 2) = 4$
+- $3 + 2 = 4$
+- $3(x + 2) + 2(x - 1) = 4(x - 1)(x + 2)$
+E Mẫu thức chung là $(x - 1)(x + 2)$. Nhân tử phụ của $\dfrac{3}{x - 1}$ là $x + 2$, của $\dfrac{2}{x + 2}$ là $x - 1$ nên ta được $3(x + 2) + 2(x - 1) = 4$. Phương án @2 nhân nhầm nhân tử phụ; phương án @4 nhân thừa mẫu chung vào vế phải.
+#TH t1 TD,GQ
+Q Tổng tất cả các nghiệm của phương trình $(x - 3)(2x + 5) = 0$ bằng
+* $\dfrac{1}{2}$
+- $\dfrac{11}{2}$
+- $-\dfrac{1}{2}$
+- $-2$
+V 3-5/2
+M Phải tìm cả hai nghiệm rồi mới tính tổng.
+E Phương trình có hai nghiệm $x = 3$ và $x = -\dfrac{5}{2}$. Tổng là $3 - \dfrac{5}{2} = \dfrac{1}{2}$. Phương án @2 do sai dấu nghiệm thứ hai; phương án @4 lấy nghiệm thứ hai là $-5$.
+#TH t6 MH,GQ tt
+Q Một khu vườn hình vuông có cạnh $20$ m. Người ta làm một lối đi xung quanh vườn, bề rộng $x$ m (phần để trắng trong hình vẽ), phần đất còn lại có diện tích $256$ m$^2$. Bề rộng của lối đi là
+F {u:20,p:{A:[0,0],B:[10,0],C:[10,10],D:[0,10],E:[1,1],F:[9,1],G:[9,9],H:[1,9],I:[9,5],J:[10,5]},fill:['E F G H'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],dm:['D C 20_m 0.8'],tx:[[9.5,5,'x'],[5,5,'256 m²']]}
+* $2$ m
+- $4$ m
+- $18$ m
+- $1$ m
+V (20-Math.sqrt(256))/2
+E Phần đất còn lại là hình vuông cạnh $20 - 2x$ (m) với $0 < x < 10$. Ta có $(20 - 2x)^2 = 256$, hay $(20 - 2x)^2 - 16^2 = 0$, tức là $(4 - 2x)(36 - 2x) = 0$. Suy ra $x = 2$ hoặc $x = 18$ (loại vì $x < 10$). Phương án @2 quên rằng lối đi có ở cả hai phía.
+#TH t4 TD,GQ
+Q Cho phương trình $\dfrac{x}{x - 2} = \dfrac{2}{x - 2}$. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện xác định của phương trình là $x ≠ 2$. || Mẫu thức $x - 2 ≠ 0$ khi $x ≠ 2$.
++ Khử mẫu hai vế ta được $x = 2$. || Hai vế có cùng mẫu thức $x - 2$ nên khử mẫu được $x = 2$.
+- $x = 2$ là nghiệm của phương trình đã cho. || $x = 2$ không thoả mãn điều kiện xác định nên không là nghiệm.
++ Phương trình đã cho vô nghiệm. || Giá trị duy nhất tìm được bị loại nên phương trình vô nghiệm.
+V [2-2===0,[1.5,3,7].every(x=>ok((x/(x-2)-2/(x-2))*(x-2),x-2)),2-2!==0,2-2===0]
+M Các ý hỏi về điều kiện xác định và loại nghiệm.
+#TH t6 MH,GQ tt
+Q Để loại bỏ $x\%$ chất thải trong nước thải, một nhà máy ước tính phải chi $C(x) = \dfrac{40x}{100 - x}$ (triệu đồng), với $0 ≤ x < 100$. Xét tính đúng sai của các khẳng định sau:
++ Muốn loại bỏ $50\%$ chất thải, nhà máy phải chi $40$ triệu đồng. || $C(50) = \dfrac{40 · 50}{100 - 50} = 40$.
+- Muốn loại bỏ $20\%$ chất thải, nhà máy phải chi $8$ triệu đồng. || $C(20) = \dfrac{40 · 20}{100 - 20} = \dfrac{800}{80} = 10$ (triệu đồng).
++ Nếu nhà máy chi $160$ triệu đồng thì $x$ thoả mãn phương trình $40x = 160(100 - x)$. || $\dfrac{40x}{100 - x} = 160$; với $0 ≤ x < 100$, khử mẫu được $40x = 160(100 - x)$.
++ Với $160$ triệu đồng, nhà máy loại bỏ được $80\%$ chất thải. || $40x = 16000 - 160x$, hay $200x = 16000$, $x = 80$ (thoả mãn điều kiện).
+V (C=>[ok(C(50),40),ok(C(20),8),ok(40*80,160*20),ok(C(80),160)])(x=>40*x/(100-x))
+#TH t2 TD,GQ
+Q Tính tích tất cả các nghiệm của phương trình $(x^2 - 4) + x(x - 2) = 0$.
+A -2
+V tong(ints(x=>x*x-4+x*(x-2)===0))===1?ints(x=>x*x-4+x*(x-2)===0).reduce((a,b)=>a*b,1):0
+M Phải đưa về phương trình tích để tìm đủ hai nghiệm rồi tính tích.
+E Ta có $(x - 2)(x + 2) + x(x - 2) = 0$, hay $(x - 2)(2x + 2) = 0$. Suy ra $x = 2$ hoặc $x = -1$. Tích hai nghiệm là $2 · (-1) = -2$.
+#TH t5 TD,GQ
+Q Phương trình $(2x - m)(x + 1) = 0$ (ẩn $x$, tham số $m$) có một nghiệm là $x = 3$. Tìm giá trị của $m$.
+A 6
+V 2*3
+E Thay $x = 3$ vào phương trình: $(6 - m) · 4 = 0$, suy ra $6 - m = 0$, $m = 6$.
+#VD t5 TD,GQ
+Q Biết phương trình $\dfrac{x + a}{x - 1} = \dfrac{x + 8}{x + 2}$ (ẩn $x$) có nghiệm là $x = 4$. Tìm giá trị của $a$.
+A 2
+V (4+8)/(4+2)*(4-1)-4
+E Điều kiện xác định: $x ≠ 1$, $x ≠ -2$. Thay $x = 4$: $\dfrac{4 + a}{3} = \dfrac{12}{6} = 2$, suy ra $4 + a = 6$, $a = 2$.
+#VD t6 MH,GQ tt
+Q Bác An có mảnh đất hình chữ nhật dài $16$ m, rộng $12$ m. Bác dự định xây nhà trên phần đất hình chữ nhật có diện tích $120$ m$^2$, phần còn lại làm sân vườn với các kích thước như hình vẽ. Hỏi $x$ bằng bao nhiêu mét?
+F {u:24,p:{A:[0,0],B:[16,0],C:[16,12],D:[0,12],E:[12,0],F:[12,10],G:[0,10]},fill:['A E F G'],sg:['A B','B C','C D','D A','E F','F G'],dm:['D C 16_m 0.9','B C 12_m -0.9','G D x 0.9','E B (x_+_2)_m -0.9'],tx:[[6,5,'Nhà'],[10,11,'Sân vườn']]}
+A 2
+V day(1,11).find(x=>(16-x-2)*(12-x)===120)
+E Phần đất xây nhà có hai kích thước là $16 - (x + 2) = 14 - x$ (m) và $12 - x$ (m) với $0 < x < 12$. Ta có $(14 - x)(12 - x) = 120$, hay $x^2 - 26x + 48 = 0$. Phân tích: $x^2 - 2x - 24x + 48 = (x - 2)(x - 24) = 0$, suy ra $x = 2$ hoặc $x = 24$ (loại). Vậy $x = 2$ m.
+
+## kha BADCDBCA phân tích thành nhân tử bằng hằng đẳng thức, điều kiện xác định, loại nghiệm không thoả mãn điều kiện, tìm tham số, lập phương trình cho bài toán chuyển động, công việc, dung dịch.
+#TH t2 TD,GQ
+Q Phương trình $(3x - 1)^2 - 4x^2 = 0$ được đưa về phương trình tích nào sau đây?
+* $(x - 1)(5x - 1) = 0$
+- $(x - 1)(5x + 1) = 0$
+- $(x + 1)(5x - 1) = 0$
+- $(-x - 1)(7x - 1) = 0$
+V [x=>(x-1)*(5*x-1),x=>(x-1)*(5*x+1),x=>(x+1)*(5*x-1),x=>(-x-1)*(7*x-1)].map(f=>same(f,x=>(3*x-1)**2-4*x*x))
+M Hỏi dạng phương trình tích, không hỏi nghiệm.
+E Ta có $(3x - 1)^2 - (2x)^2 = (3x - 1 - 2x)(3x - 1 + 2x) = (x - 1)(5x - 1)$. Phương án @4 coi $4x^2$ là $(4x)^2$.
+#TH t3 TD
+Q Điều kiện xác định của phương trình $\dfrac{x}{x^2 - 4} - \dfrac{3}{x^2 + 1} = \dfrac{1}{x - 2}$ là
+* $x ≠ 2$ và $x ≠ -2$
+- $x ≠ 2$, $x ≠ -2$ và $x ≠ -1$
+- $x ≠ 2$
+- $x ≠ 4$ và $x ≠ 2$
+E Ta có $x^2 - 4 = (x - 2)(x + 2) ≠ 0$ khi $x ≠ 2$ và $x ≠ -2$; $x^2 + 1 > 0$ với mọi $x$; $x - 2 ≠ 0$ khi $x ≠ 2$. Vậy điều kiện là $x ≠ 2$ và $x ≠ -2$. Phương án @2 nhầm rằng $x^2 + 1 = 0$ khi $x = -1$.
+#TH t4 TD,GQ
+Q Quy đồng, khử mẫu rồi thu gọn phương trình $\dfrac{1}{x - 1} - \dfrac{4x}{x^3 - 1} = \dfrac{x}{x^2 + x + 1}$ (với $x ≠ 1$) ta được phương trình
+* $-2x + 1 = 0$
+- $-4x + 1 = 0$
+- $2x + 1 = 0$
+- $-2x - 1 = 0$
+V [x=>-2*x+1,x=>-4*x+1,x=>2*x+1,x=>-2*x-1].map(f=>same(f,x=>x*x+x+1-4*x-x*(x-1)))
+E Mẫu thức chung là $x^3 - 1 = (x - 1)(x^2 + x + 1)$. Khử mẫu: $(x^2 + x + 1) - 4x = x(x - 1)$, hay $x^2 - 3x + 1 = x^2 - x$, tức là $-2x + 1 = 0$. Phương án @2 khai triển nhầm $x(x - 1)$ thành $x^2 + x$.
+#VD t5 TD,GQ
+Q Giá trị của $m$ để phương trình $(x^2 - 1) - (x - 1)(2x - m) = 0$ có đúng một nghiệm là
+* $0$
+- $1$
+- $-1$
+- $2$
+V ints(m=>ok(m+1,1))[0]
+E Ta có $(x - 1)(x + 1) - (x - 1)(2x - m) = (x - 1)(-x + 1 + m) = 0$, suy ra $x = 1$ hoặc $x = m + 1$. Phương trình có đúng một nghiệm khi hai giá trị này trùng nhau: $m + 1 = 1$, tức là $m = 0$.
+#TH t4 TD,GQ
+Q Khi giải phương trình $\dfrac{x}{x + 2} - \dfrac{3}{x - 2} = \dfrac{2x - 16}{x^2 - 4}$, sau khi khử mẫu và thu gọn, bạn Nam nhận được $(x - 2)(x - 5) = 0$. Kết luận nào sau đây đúng?
+* Phương trình đã cho có nghiệm duy nhất $x = 5$
+- Phương trình đã cho có hai nghiệm $x = 2$ và $x = 5$
+- Phương trình đã cho có nghiệm duy nhất $x = 2$
+- Phương trình đã cho vô nghiệm
+V [ok(5/7-3/3,(10-16)/21),false,false,false]
+M Trọng tâm là đối chiếu điều kiện xác định để loại nghiệm.
+E Điều kiện xác định: $x ≠ 2$ và $x ≠ -2$. Từ $(x - 2)(x - 5) = 0$ được $x = 2$ (loại vì không thoả mãn điều kiện) hoặc $x = 5$ (thoả mãn). Vậy phương trình có nghiệm duy nhất $x = 5$. Phương án @2 quên đối chiếu điều kiện xác định.
+#VD t5 TD,GQ
+Q Giá trị của $m$ để phương trình $\dfrac{x + m}{x - 2} = 3$ vô nghiệm là
+* $-2$
+- $2$
+- $-6$
+- $6$
+V 2*2-6
+E Điều kiện xác định: $x ≠ 2$. Khử mẫu: $x + m = 3x - 6$, suy ra $x = \dfrac{m + 6}{2}$. Phương trình vô nghiệm khi giá trị này bị loại: $\dfrac{m + 6}{2} = 2$, tức là $m = -2$. Phương án @3 cho $x = 0$, vẫn là nghiệm.
+#TH t6 MH tt
+Q Bác Hùng đi xe máy từ nhà lên thị xã trên quãng đường $60$ km với vận tốc $x$ km/h. Lúc về, bác đi trên cùng quãng đường đó với vận tốc lớn hơn lúc đi $10$ km/h nên thời gian về ít hơn thời gian đi $30$ phút. Phương trình biểu thị tình huống này là
+* $\dfrac{60}{x} - \dfrac{60}{x + 10} = \dfrac{1}{2}$
+- $\dfrac{60}{x + 10} - \dfrac{60}{x} = \dfrac{1}{2}$
+- $\dfrac{60}{x} - \dfrac{60}{x + 10} = 30$
+- $\dfrac{x}{60} - \dfrac{x + 10}{60} = \dfrac{1}{2}$
+V [x=>60/x-60/(x+10)-0.5,x=>60/(x+10)-60/x-0.5,x=>60/x-60/(x+10)-30,x=>x/60-(x+10)/60-0.5].map(f=>ok(f(30),0))
+E Thời gian đi là $\dfrac{60}{x}$ giờ, thời gian về là $\dfrac{60}{x + 10}$ giờ. Thời gian về ít hơn $30$ phút, tức là $\dfrac{1}{2}$ giờ, nên $\dfrac{60}{x} - \dfrac{60}{x + 10} = \dfrac{1}{2}$. Phương án @3 quên đổi phút ra giờ.
+#VD t6 MH,GQ tt
+Q Một sân cỏ hình chữ nhật dài $20$ m, rộng $15$ m. Người ta làm hai lối đi cùng bề rộng $x$ m, vuông góc với nhau và song song với các cạnh của sân (phần để trắng trong hình vẽ). Diện tích phần cỏ còn lại là $234$ m$^2$. Bề rộng của mỗi lối đi là
+F {u:20,p:{A:[0,0],B:[20,0],C:[20,15],D:[0,15],E:[8,0],F:[10,0],G:[10,15],H:[8,15],I:[0,6],J:[20,6],K:[20,8],L:[0,8],M:[8,6],N:[10,6],P:[10,8],R:[8,8]},fill:['A E M I','F B J N','L R H D','P K C G'],sg:['A B','B C','C D','D A','E M','M I','F N','N J','R H','L R','P G','P K'],dm:['D C 20_m 1','B C 15_m -1'],tx:[[9,1.2,'x'],[19.2,7,'x']]}
+* $2$ m
+- $3$ m
+- $1$ m
+- $33$ m
+V day(1,14).find(x=>(20-x)*(15-x)===234)
+E Dồn các phần cỏ lại ta được hình chữ nhật có kích thước $20 - x$ và $15 - x$ (m), $0 < x < 15$. Ta có $(20 - x)(15 - x) = 234$, hay $x^2 - 35x + 66 = 0$, tức là $(x - 2)(x - 33) = 0$. Vậy $x = 2$ (giá trị $x = 33$ bị loại).
+#VD t5 TD,GQ
+Q Cho phương trình $\dfrac{(x + 2)(x - m)}{x - 3} = 0$ với ẩn $x$ và tham số $m$. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện xác định của phương trình là $x ≠ 3$. || Mẫu thức $x - 3 ≠ 0$ khi $x ≠ 3$.
++ Khi $m = 1$, phương trình có hai nghiệm là $x = -2$ và $x = 1$. || Khử mẫu được $(x + 2)(x - 1) = 0$; cả hai giá trị $-2$ và $1$ đều thoả mãn $x ≠ 3$.
+- Khi $m = 3$, phương trình có hai nghiệm. || Khi $m = 3$ ta được $x = -2$ hoặc $x = 3$; giá trị $x = 3$ bị loại nên phương trình chỉ có một nghiệm $x = -2$.
++ Có đúng hai giá trị của $m$ để phương trình có đúng một nghiệm. || Hai giá trị tìm được là $-2$ và $m$. Phương trình có đúng một nghiệm khi $m = -2$ (trùng nhau) hoặc $m = 3$ (bị loại).
+V (n=>[true,n(1)===2,n(3)===2,ints(m=>n(m)===1).length===2])(m=>[...new Set([-2,m])].filter(x=>x!==3).length)
+#VD t6 MH,GQ tt
+Q Hai máy cày cùng cày một cánh đồng thì xong trong $12$ giờ. Hai máy cùng cày được $6$ giờ thì máy thứ nhất phải dừng, máy thứ hai cày thêm $10$ giờ nữa mới xong. Gọi $x$ (giờ, $x > 12$) là thời gian máy thứ nhất cày một mình xong cánh đồng. Xét tính đúng sai của các khẳng định sau:
++ Trong một giờ, máy thứ nhất cày được $\dfrac{1}{x}$ cánh đồng. || Máy thứ nhất cày một mình xong trong $x$ giờ nên mỗi giờ cày được $\dfrac{1}{x}$ cánh đồng.
++ Trong một giờ, máy thứ hai cày được $\dfrac{1}{12} - \dfrac{1}{x}$ cánh đồng. || Mỗi giờ cả hai máy cày được $\dfrac{1}{12}$ cánh đồng, trừ phần của máy thứ nhất.
++ $x$ là nghiệm của phương trình $\dfrac{6}{12} + 10\left(\dfrac{1}{12} - \dfrac{1}{x}\right) = 1$. || Trong $6$ giờ hai máy cày được $\dfrac{6}{12}$ cánh đồng, trong $10$ giờ máy thứ hai cày được $10\left(\dfrac{1}{12} - \dfrac{1}{x}\right)$ cánh đồng, tổng bằng cả cánh đồng.
+- Máy thứ nhất cày một mình thì xong trong $20$ giờ. || Từ phương trình trên: $\dfrac{1}{12} - \dfrac{1}{x} = \dfrac{1}{20}$, $\dfrac{1}{x} = \dfrac{1}{30}$, $x = 30$. Số $20$ giờ là thời gian của máy thứ hai.
+V (x=>[true,ok(1/12-1/x,1/20),ok(6/12+10*(1/12-1/x),1),x===20])(30)
+M Phải lập phương trình từ tình huống làm chung công việc.
+#TH t1 TD,GQ
+Q Tính tích tất cả các nghiệm của phương trình $(4x - 10)(3x + 6) = 0$.
+A -5
+V 10/4*(-6/3)
+M Phải tìm cả hai nghiệm rồi mới tính tích.
+E Từ $4x - 10 = 0$ được $x = 2,5$; từ $3x + 6 = 0$ được $x = -2$. Tích hai nghiệm là $2,5 · (-2) = -5$.
+#VD t2 TD,GQ
+Q Tính tổng bình phương các nghiệm của phương trình $3x(x - 4) = x^2 - 16$.
+A 20
+V tong(ints(x=>3*x*(x-4)===x*x-16).map(x=>x*x))
+M Phải đưa về phương trình tích để tìm đủ hai nghiệm rồi tính.
+E Ta có $3x(x - 4) - (x - 4)(x + 4) = 0$, hay $(x - 4)(2x - 4) = 0$. Suy ra $x = 4$ hoặc $x = 2$. Tổng bình phương hai nghiệm là $16 + 4 = 20$.
+#VD t4 TD,GQ
+Q Cho hai biểu thức $A = \dfrac{x + 1}{x - 2}$ và $B = \dfrac{x + 5}{x}$. Tìm $x$ để hai biểu thức có giá trị bằng nhau.
+A 5
+V ints(x=>x!==2&&x!==0&&ok((x+1)/(x-2),(x+5)/x))[0]
+E Điều kiện: $x ≠ 2$, $x ≠ 0$. Ta có $\dfrac{x + 1}{x - 2} = \dfrac{x + 5}{x}$. Khử mẫu: $x(x + 1) = (x + 5)(x - 2)$, hay $x^2 + x = x^2 + 3x - 10$, suy ra $2x = 10$, $x = 5$ (thoả mãn điều kiện).
+#VD t6 MH,GQ tt
+Q Có $200$ g dung dịch muối nồng độ $10\%$. Cần pha thêm bao nhiêu gam muối để được dung dịch có nồng độ $20\%$?
+A 25
+V day(1,100).find(x=>5*(20+x)===200+x)
+E Khối lượng muối ban đầu là $10\% · 200 = 20$ (g). Gọi $x$ (g, $x > 0$) là lượng muối cần thêm, ta có $\dfrac{20 + x}{200 + x} = \dfrac{1}{5}$. Khử mẫu: $5(20 + x) = 200 + x$, hay $4x = 100$, suy ra $x = 25$. Cần pha thêm $25$ g muối.
+
+## gioi ABCDCDAB phương trình tích nhiều nhân tử, điều kiện xác định của mẫu phân tích được, phương trình có tham số vô nghiệm hoặc có nghiệm nguyên, vận tốc trung bình, pha loãng dung dịch.
+#TH t2 TD,GQ
+Q Phương trình $x^2 - 9 = (x - 3)(5x - 1)$ được đưa về phương trình tích nào sau đây?
+* $(x - 3)(4 - 4x) = 0$
+- $(x - 3)(6x + 2) = 0$
+- $(x - 3)(2 - 4x) = 0$
+- $(x + 3)(4 - 4x) = 0$
+V [x=>(x-3)*(4-4*x),x=>(x-3)*(6*x+2),x=>(x-3)*(2-4*x),x=>(x+3)*(4-4*x)].map(f=>same(f,x=>x*x-9-(x-3)*(5*x-1)))
+M Hỏi dạng phương trình tích, không hỏi nghiệm.
+E Ta có $(x - 3)(x + 3) - (x - 3)(5x - 1) = (x - 3)(x + 3 - 5x + 1) = (x - 3)(4 - 4x)$. Phương án @3 sai dấu khi bỏ ngoặc: $x + 3 - 5x - 1$.
+#TH t3 TD
+Q Điều kiện xác định của phương trình $\dfrac{2}{x^2 - 3x} + \dfrac{1}{x^2 - 6x + 9} = \dfrac{x}{x + 1}$ là
+* $x ≠ 0$, $x ≠ 3$ và $x ≠ -1$
+- $x ≠ 3$ và $x ≠ -1$
+- $x ≠ 0$, $x ≠ 3$, $x ≠ -3$ và $x ≠ -1$
+- $x ≠ 0$ và $x ≠ -1$
+V [[0,3,-1],[3,-1],[0,3,-3,-1],[0,-1]].map(s=>[-4,-3,-1,0,1,3,5].every(x=>!s.includes(x)===(x*x-3*x!==0&&x*x-6*x+9!==0&&x+1!==0)))
+E Ta có $x^2 - 3x = x(x - 3) ≠ 0$ khi $x ≠ 0$ và $x ≠ 3$; $x^2 - 6x + 9 = (x - 3)^2 ≠ 0$ khi $x ≠ 3$; $x + 1 ≠ 0$ khi $x ≠ -1$. Vậy điều kiện là $x ≠ 0$, $x ≠ 3$ và $x ≠ -1$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ không vượt quá $10$ để mọi nghiệm của phương trình $(x - 4)(2x - m) = 0$ (ẩn $x$) đều là số nguyên dương?
+* $5$
+- $10$
+- $4$
+- $6$
+V cnt(m=>m<=10&&m>0&&m%2===0)
+E Phương trình có các nghiệm $x = 4$ và $x = \dfrac{m}{2}$. Để $\dfrac{m}{2}$ là số nguyên dương thì $m$ là số chẵn dương. Vì $m ≤ 10$ nên $m ∈ \{2; 4; 6; 8; 10\}$, có $5$ giá trị (với $m = 8$ phương trình chỉ có nghiệm $x = 4$, vẫn thoả mãn). Phương án @3 loại nhầm $m = 8$.
+#VDC t5 TD,GQ
+Q Tổng tất cả các giá trị của $m$ để phương trình $\dfrac{x}{x - 1} = \dfrac{x + m}{x + 2}$ (ẩn $x$) vô nghiệm là
+* $5$
+- $3$
+- $2$
+- $6$
+V tong(ints(m=>m===3||[1,-2].includes(-m/(3-m))))
+E Điều kiện xác định: $x ≠ 1$, $x ≠ -2$. Khử mẫu: $x(x + 2) = (x + m)(x - 1)$, hay $x^2 + 2x = x^2 + (m - 1)x - m$, tức là $(3 - m)x = -m$.
+E Nếu $m = 3$ thì $0x = -3$, phương trình vô nghiệm.
+E Nếu $m ≠ 3$ thì $x = \dfrac{-m}{3 - m}$. Giá trị này bị loại khi bằng $1$ hoặc $-2$. $-m = 3 - m$ không xảy ra; $-m = -2(3 - m)$ cho $3m = 6$, $m = 2$.
+E Vậy $m ∈ \{2; 3\}$, tổng bằng $5$. Phương án @2 bỏ sót trường hợp nghiệm bị loại.
+#VD t4 TD,GQ
+Q Tất cả các nghiệm của phương trình $\dfrac{1}{x(x + 1)} + \dfrac{1}{(x + 1)(x + 2)} + \dfrac{1}{(x + 2)(x + 3)} = \dfrac{3}{10}$ là
+* $x = 2$ và $x = -5$
+- $x = 2$
+- $x = -2$ và $x = 5$
+- $x = -5$
+V (f=>[f(2)&&f(-5),!f(-5)&&f(2),false,f(-5)&&!f(2)])(x=>ok(1/(x*(x+1))+1/((x+1)*(x+2))+1/((x+2)*(x+3)),0.3))
+M Phải tìm đủ các nghiệm bằng cách tách phân thức.
+E Điều kiện xác định: $x ∉ \{0; -1; -2; -3\}$. Vì $\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$ (tương tự với hai phân thức còn lại) nên vế trái bằng $\dfrac{1}{x} - \dfrac{1}{x + 3} = \dfrac{3}{x(x + 3)}$. Ta có $\dfrac{3}{x(x + 3)} = \dfrac{3}{10}$, suy ra $x^2 + 3x - 10 = 0$, hay $(x - 2)(x + 5) = 0$. Vậy $x = 2$ và $x = -5$ (đều thoả mãn điều kiện).
+#VD t2 TD,GQ
+Q Tổng bình phương tất cả các nghiệm của phương trình $x^3 - 2x^2 - 9x + 18 = 0$ là
+* $22$
+- $13$
+- $4$
+- $2$
+V tong(ints(x=>x**3-2*x*x-9*x+18===0).map(x=>x*x))
+M Phải phân tích thành nhân tử để tìm đủ nghiệm rồi tính tổng bình phương.
+E Ta có $x^2(x - 2) - 9(x - 2) = 0$, hay $(x - 2)(x - 3)(x + 3) = 0$. Phương trình có ba nghiệm $2$; $3$; $-3$. Tổng bình phương là $4 + 9 + 9 = 22$. Phương án @2 bỏ sót nghiệm $-3$; phương án @4 là tổng các nghiệm.
+#VD t6 MH,GQ tt
+Q Một ô tô đi từ thành phố Huế đến Đà Nẵng với vận tốc trung bình $40$ km/h. Lúc về trên cùng quãng đường, ô tô phải đi với vận tốc trung bình bao nhiêu để vận tốc trung bình cả đi và về là $48$ km/h?
+* $60$ km/h
+- $56$ km/h
+- $50$ km/h
+- $58$ km/h
+V [56,50,58,60].find(v=>ok(2/(1/40+1/v),48))
+E Gọi quãng đường một chiều là $s$ (km), vận tốc lúc về là $x$ (km/h, $x > 0$). Tổng thời gian là $\dfrac{s}{40} + \dfrac{s}{x}$ nên $\dfrac{2s}{\dfrac{s}{40} + \dfrac{s}{x}} = 48$, suy ra $\dfrac{1}{40} + \dfrac{1}{x} = \dfrac{1}{24}$. Do đó $\dfrac{1}{x} = \dfrac{1}{24} - \dfrac{1}{40} = \dfrac{1}{60}$, $x = 60$. Phương án @2 do lấy trung bình cộng hai vận tốc là sai.
+#VD t6 MH,GQ tt
+Q Một bức tranh hình chữ nhật kích thước $20$ cm $\times$ $15$ cm được đặt trong khung có bề rộng $x$ cm như nhau ở bốn phía (hình vẽ). Diện tích cả tranh và khung là $456$ cm$^2$. Bề rộng của khung là
+F {u:18,p:{A:[0,0],B:[12,0],C:[12,9.5],D:[0,9.5],E:[1,1],F:[11,1],G:[11,8.5],H:[1,8.5]},fill:['A B C D'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],tx:[[6,1.7,'20 cm'],[2.5,4.7,'15 cm'],[11.5,4.7,'x'],[6,9,'x'],[6.5,5,'Tranh']]}
+* $2$ cm
+- $4$ cm
+- $3$ cm
+- $1$ cm
+V day(1,9).find(x=>(20+2*x)*(15+2*x)===456)
+E Kích thước cả khung là $20 + 2x$ và $15 + 2x$ (cm, $x > 0$). Ta có $(20 + 2x)(15 + 2x) = 456$, hay $4x^2 + 70x - 156 = 0$, tức là $2x^2 + 35x - 78 = 0$. Phân tích: $2x^2 - 4x + 39x - 78 = (x - 2)(2x + 39) = 0$. Vì $x > 0$ nên $x = 2$. Phương án @2 quên rằng khung có ở cả hai phía.
+#VD t5 TD,GQ
+Q Cho phương trình $\dfrac{x^2 - (m + 1)x + m}{x - 2} = 0$ với ẩn $x$ và tham số $m$. Xét tính đúng sai của các khẳng định sau:
++ Tử thức phân tích được thành $(x - 1)(x - m)$. || $(x - 1)(x - m) = x^2 - mx - x + m = x^2 - (m + 1)x + m$.
++ Với mọi $m$, phương trình luôn có nghiệm $x = 1$. || $x = 1$ làm tử thức bằng $0$ và thoả mãn điều kiện $x ≠ 2$.
+- Khi $m = 2$, phương trình vô nghiệm. || Khi $m = 2$, giá trị $x = 2$ bị loại nhưng $x = 1$ vẫn là nghiệm.
+- Chỉ có một giá trị của $m$ để phương trình có nghiệm duy nhất. || Phương trình có nghiệm duy nhất khi $m = 1$ (hai giá trị trùng nhau) hoặc $m = 2$ (giá trị $x = m$ bị loại). Có hai giá trị của $m$.
+V (n=>[[-2,3,5].every(m=>same(x=>(x-1)*(x-m),x=>x*x-(m+1)*x+m)),1!==2,n(2)===0,ints(m=>n(m)===1).length===1])(m=>[...new Set([1,m])].filter(x=>x!==2).length)
+#VD t6 MH,GQ tt
+Q Một xưởng làm $x$ chiếc bàn cùng loại thì chi phí trung bình cho mỗi chiếc là $T = \dfrac{120 + 2x}{x}$ (triệu đồng), trong đó $120$ triệu đồng là chi phí cố định ban đầu. Xét tính đúng sai của các khẳng định sau:
++ Nếu làm $40$ chiếc thì chi phí trung bình mỗi chiếc là $5$ triệu đồng. || $T = \dfrac{120 + 80}{40} = 5$.
++ Để chi phí trung bình mỗi chiếc là $4$ triệu đồng thì xưởng phải làm $60$ chiếc. || $\dfrac{120 + 2x}{x} = 4$, khử mẫu được $120 + 2x = 4x$, $x = 60$.
+- Nếu làm đủ nhiều thì chi phí trung bình mỗi chiếc có thể đúng bằng $2$ triệu đồng. || $\dfrac{120 + 2x}{x} = 2$ dẫn đến $120 = 0$, vô lí. Không có số chiếc bàn nào thoả mãn.
++ Để chi phí trung bình giảm từ $5$ triệu đồng xuống $3$ triệu đồng thì số bàn phải tăng gấp ba lần. || $\dfrac{120 + 2x}{x} = 3$ cho $x = 120$, gấp $3$ lần $40$.
+V (T=>[ok(T(40),5),ok(T(60),4),day(1,5000).some(x=>ok(T(x),2)),ok(T(120),3)&&120/40===3])(x=>(120+2*x)/x)
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên dương $a$ nhỏ hơn $20$ để phương trình $\dfrac{x + 1}{x - 1} - \dfrac{x - 1}{x + 1} = \dfrac{a}{x^2 - 1}$ có nghiệm là số nguyên?
+A 3
+V cnt(a=>a>0&&a<20&&a%4===0&&a/4!==1)
+E Điều kiện xác định: $x ≠ 1$, $x ≠ -1$. Khử mẫu: $(x + 1)^2 - (x - 1)^2 = a$, hay $4x = a$, $x = \dfrac{a}{4}$. Để $x$ nguyên thì $a$ chia hết cho $4$: $a ∈ \{4; 8; 12; 16\}$. Với $a = 4$ thì $x = 1$ (loại). Vậy có $3$ giá trị: $8$; $12$; $16$.
+#VD t1 TD,GQ
+Q Tìm $m$ để tổng hai nghiệm của phương trình $(2x - 5)^2 = (x - m)^2$ (ẩn $x$) bằng $4$.
+A 4
+V ints(m=>ok((5-m)+(5+m)/3,4))[0]
+E Ta có $(2x - 5 - x + m)(2x - 5 + x - m) = 0$, hay $(x - 5 + m)(3x - 5 - m) = 0$. Suy ra $x = 5 - m$ hoặc $x = \dfrac{5 + m}{3}$. Tổng hai nghiệm bằng $4$: $5 - m + \dfrac{5 + m}{3} = 4$, hay $15 - 3m + 5 + m = 12$, suy ra $2m = 8$, $m = 4$ (khi đó hai nghiệm là $1$ và $3$).
+#VD t2 TD,GQ
+Q Biết hai nghiệm của phương trình $(x^2 - 5x + 6) + (x - 2)(2x - 9) = 0$ là độ dài hai cạnh (tính bằng cm) của một hình chữ nhật. Tính chu vi hình chữ nhật đó (đơn vị: cm).
+N Kích thước là nghiệm cần tìm nên không vẽ hình.
+A 12
+V 2*tong(ints(x=>x*x-5*x+6+(x-2)*(2*x-9)===0))
+E Ta có $x^2 - 5x + 6 = (x - 2)(x - 3)$ nên phương trình trở thành $(x - 2)(x - 3 + 2x - 9) = 0$, hay $(x - 2)(3x - 12) = 0$. Suy ra $x = 2$ hoặc $x = 4$. Chu vi hình chữ nhật là $2(2 + 4) = 12$ (cm).
+#VDC t6 MH,GQ tt
+Q Một bình chứa $20$ lít cồn nguyên chất. Lần thứ nhất, người ta rút ra $x$ lít cồn rồi đổ thêm nước cho đầy $20$ lít và khuấy đều. Lần thứ hai, người ta rút ra $x$ lít dung dịch rồi lại đổ thêm nước cho đầy $20$ lít. Cuối cùng thu được dung dịch có nồng độ cồn $36\%$ (tính theo thể tích). Tìm $x$.
+A 8
+V day(1,19).find(x=>ok((1-x/20)*(1-x/20),0.36))
+E Sau lần thứ nhất, lượng cồn còn $20 - x$ (lít), nồng độ là $\dfrac{20 - x}{20}$ ($0 < x < 20$).
+E Lần thứ hai rút ra $x$ lít dung dịch, lượng cồn còn lại là $(20 - x) · \dfrac{20 - x}{20} = \dfrac{(20 - x)^2}{20}$ (lít).
+E Nồng độ cuối cùng là $36\%$ nên $\dfrac{(20 - x)^2}{400} = \dfrac{36}{100}$, hay $(20 - x)^2 = 144$, tức là $(20 - x - 12)(20 - x + 12) = 0$.
+E Suy ra $x = 8$ hoặc $x = 32$ (loại). Vậy $x = 8$.

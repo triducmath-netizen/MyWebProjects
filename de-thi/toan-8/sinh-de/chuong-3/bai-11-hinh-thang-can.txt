@@ -1,0 +1,354 @@
+@chapter Chương III. Tứ giác
+@topic Bài 11. Hình thang cân
+@file bai-11-hinh-thang-can
+@slug bai11-hinh-thang-can
+@hinh bai-11
+@t1 Nhận biết hình thang, hình thang cân | Khái niệm hình thang, hình thang cân và các yếu tố
+@t2 Tính góc của hình thang | Hai góc kề một cạnh bên của hình thang, hai góc kề một đáy của hình thang cân
+@t3 Tính độ dài cạnh bên, đường chéo, đáy | Tính chất cạnh bên và đường chéo của hình thang cân
+@t4 Nhận biết hình thang là hình thang cân | Dấu hiệu nhận biết hình thang cân
+@t5 Suy luận tổng hợp trên hình thang | Kết hợp tam giác cân, tia phân giác, tam giác bằng nhau
+@t6 Bài toán thực tế | Vận dụng hình thang cân vào thực tế
+
+## tb DBCAACDB nhận biết hình thang, hình thang cân, tính góc, cạnh bên và đường chéo của hình thang cân.
+#NB t1 TD
+Q Hình thang là tứ giác có
+N Câu hỏi về định nghĩa.
+* hai cạnh đối song song
+- hai cạnh đối bằng nhau
+- hai góc đối bằng nhau
+- hai đường chéo bằng nhau
+E Theo định nghĩa, hình thang là tứ giác có hai cạnh đối song song.
+#NB t1 TD
+Q Cho hình thang cân MNPQ có hai đáy MN và PQ (hình vẽ). Hai cạnh bên của hình thang là
+F ((q)=>PP({M:q.A,N:q.B,P:q.C,Q:q.D}).F('M nw,N ne,P se,Q sw',{tg:'MNPQ'}))(HT(2.2,4.6,2.2).F('',{}).p)
+* MQ và NP
+- MN và PQ
+- MP và NQ
+- MN và NP
+E Hai đáy là MN và PQ nên hai cạnh còn lại MQ, NP là hai cạnh bên. MP và NQ là hai đường chéo.
+#NB t3 TD
+Q Khẳng định nào sau đây đúng với mọi hình thang cân?
+N Câu hỏi về định lí.
+* Hai đường chéo bằng nhau
+- Hai đường chéo vuông góc với nhau
+- Bốn góc bằng nhau
+- Hai đáy bằng nhau
+E Theo tính chất của hình thang cân, hai đường chéo bằng nhau. Các khẳng định còn lại chỉ đúng với một số hình đặc biệt.
+#TH t2 TD,GT
+Q Cho hình thang ABCD (AB // CD) có $<D> = 65°$ (hình vẽ). Số đo góc A bằng
+F Q4(115,105,2.6,2.2,2.2*Math.sin(65*Math.PI/180)/Math.sin(75*Math.PI/180)).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'A D C 65°'})
+* $115°$
+- $65°$
+- $125°$
+- $25°$
+V 180-65
+E Hai góc A và D kề cạnh bên AD nên bù nhau: $<A> = 180° - 65° = 115°$.
+#TH t2 TD,GT
+Q Cho hình thang cân ABCD (AB // CD) có $<C> = 55°$ (hình vẽ). Khẳng định nào sau đây đúng?
+F HT(2,2+2*2.1/Math.tan(55*Math.PI/180),2.1).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'B C D 55°'})
+* $<A> = 125°$
+- $<D> = 125°$
+- $<B> = 55°$
+- $<A> = 55°$
+V [ang(D,A,B)===125,ang(A,D,C)===125,ang(A,B,C)===55,ang(D,A,B)===55]
+E ABCD là hình thang cân nên $<D> = <C> = 55°$. Do đó $<A> = <B> = 180° - 55° = 125°$.
+#TH t4 TD,GT
+Q Hình thang nào trong các hình sau chắc chắn là hình thang cân?
+F JN(HT(1.4,3,1.5).F('',{tg:'ABCD',tx:[[1.5,-0.5,'Hình 1']],an:'A D C - 0.4,B C D - 0.4'}),((q)=>PP({E:q.A,F:q.B,G:q.C,H:q.D}).F('',{tg:'EFGH',tx:[[5.2,-0.5,'Hình 2']],an:'E H G v'}))({A:[4,1.5],B:[5.2,1.5],C:[6.4,0],D:[4,0]}),((q)=>PP({I:q.A,J:q.B,K:q.C,L:q.D}).F('',{tg:'IJKL',tx:[[8.9,-0.5,'Hình 3']],an:'I L K 70° 0.4,J K L 45° 0.45'}))({A:[7.7+1.5/Math.tan(70*Math.PI/180),1.5],B:[9.1,1.5],C:[10.6,0],D:[7.7,0]}))
+* Hình 1
+- Hình 2
+- Hình 3
+- Không có hình nào
+V [ok(ang(A,D,C),ang(B,C,D)),ok(ang(E,H,G),ang(F,G,H)),ok(ang(I,L,K),ang(J,K,L)),false]
+E Hình 1 là hình thang có hai góc kề đáy lớn bằng nhau (kí hiệu cung góc như nhau) nên là hình thang cân. Hình 2 có một góc vuông và một góc nhọn kề đáy lớn; Hình 3 có hai góc $70°$ và $45°$ nên không phải hình thang cân.
+#TH t3 TD
+Q Hình thang cân ABCD (AB // CD) có $AB = 4$ cm, $CD = 10$ cm, $AD = 5$ cm (hình vẽ). Chu vi của hình thang bằng
+F HT(1.6,4,1.6).F('A nw,B ne,C se,D sw',{tg:'ABCD',tx:[[2,1.95,'4 cm'],[2,-0.35,'10 cm'],[0,1,'5 cm']]})
+* $24$ cm
+- $19$ cm
+- $29$ cm
+- $20$ cm
+V 4+10+5+5
+E ABCD là hình thang cân nên $BC = AD = 5$ cm. Chu vi: $4 + 10 + 5 + 5 = 24$ (cm). Phương án @2 quên cạnh bên BC.
+#TH t6 MH,GT tt
+Q Mặt bên của một chiếc thùng gỗ có dạng hình thang cân, hai góc ở đáy nhỏ đều bằng $108°$ (hình vẽ). Mỗi góc ở đáy lớn bằng
+F (h=>JN(HT(2.4,2.4+2*h*Math.tan(18*Math.PI/180),h).F('',{tg:'ABCD',fl:[['A B C D','#ead2ac']],an:'D A B 108° 0.45,A B C 108° 0.45,A D C ? 0.45'})))(2.2)
+* $72°$
+- $108°$
+- $82°$
+- $90°$
+V 180-108
+E Góc ở đáy nhỏ và góc ở đáy lớn cùng kề một cạnh bên thì bù nhau nên mỗi góc ở đáy lớn bằng $180° - 108° = 72°$.
+#TH t3 TD,GT
+Q Cho hình thang cân ABCD (AB // CD, $AB < CD$), hai đường chéo cắt nhau tại O (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F HT(2,4.6,2.4).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O s',{tg:'ABCD',sg:'A C,B D'})
++ $AC = BD$. || Hình thang cân có hai đường chéo bằng nhau.
++ $ΔACD = ΔBDC$. || Hai tam giác có $AD = BC$, $AC = BD$, cạnh CD chung nên bằng nhau (c.c.c).
+- $OA = OC$. || Từ $ΔACD = ΔBDC$ suy ra $<ODC> = <OCD>$, tam giác OCD cân tại O nên $OC = OD$; tương tự $OA = OB$. Vì $AB < CD$ nên $OA$ khác $OC$.
+- $<DAB> = <BCD>$. || $<DAB>$ và $<ADC>$ bù nhau, $<ADC> = <BCD>$ nên $<DAB> + <BCD> = 180°$; $<DAB>$ là góc tù, $<BCD>$ là góc nhọn.
+V [ok(d(A,C),d(B,D)),ok(d(A,D),d(B,C)),ok(d(O,A),d(O,C)),ok(ang(D,A,B),ang(B,C,D))]
+#TH t6 MH,GT,GQ tt
+Q Khung một chiếc cầu nhỏ có dạng hình thang cân ABCD (AB // CD), được gia cố bằng hai thanh giằng AC và BD (hình vẽ). Biết $AD = 6$ m, $AC = 11$ m, $<ADC> = 60°$. Xét tính đúng sai của các khẳng định sau:
+F HT(2.9,5.3,2.078).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'A C,B D',an:'A D C 60° 0.75'})
++ Thanh BC dài $6$ m. || Hai cạnh bên của hình thang cân bằng nhau nên $BC = AD = 6$ m.
+- Tổng độ dài hai thanh giằng là $17$ m. || $BD = AC = 11$ m nên tổng độ dài hai thanh giằng là $22$ m.
++ $<BAD> = 120°$. || $<BAD> = 180° - <ADC> = 180° - 60° = 120°$.
++ $<BCD> = 60°$. || Hai góc kề đáy CD bằng nhau: $<BCD> = <ADC> = 60°$.
+V [true,11+11===17,180-60===120,true]
+#TH t2 TD
+Q Hình thang ABCD (AB // CD) có $<A> = 3<D>$. Số đo góc D bằng bao nhiêu độ?
+N Vẽ hình làm lộ số đo góc cần tìm.
+A 45
+V 180/4
+E $<A> + <D> = 180°$ nên $4<D> = 180°$, $<D> = 45°$.
+#TH t3 TD
+Q Hình thang cân ABCD (AB // CD) có $AC = 13$ cm. Gọi O là giao điểm của hai đường chéo, biết $OB = 4$ cm (hình vẽ). Độ dài đoạn OD bằng bao nhiêu xentimét?
+F HT(2,4.5,2.2).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O s',{tg:'ABCD',sg:'A C,B D'})
+A 9
+V 13-4
+E $BD = AC = 13$ cm nên $OD = BD - OB = 13 - 4 = 9$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD) có $AB = AD$ và $<ABD> = 35°$ (hình vẽ). Số đo góc C bằng bao nhiêu độ?
+F (t=>HT(2.4,2.4+4.8*Math.cos(t),2.4*Math.sin(t)).F('A nw,B ne,C se,D sw',{sg:'A B 1,A D 1,B C 1,C D,B D',an:'A B D 35° 0.8'}))(70*Math.PI/180)
+A 70
+V 2*35
+E Tam giác ABD cân tại A nên $<ADB> = <ABD> = 35°$. Vì AB // CD nên $<BDC> = <ABD> = 35°$ (so le trong). Do đó $<ADC> = 70°$ và $<C> = <ADC> = 70°$.
+#VD t6 MH,GT,GQ tt
+Q Một mảnh vườn hình thang cân có đáy nhỏ $18$ m, đáy lớn $30$ m. Bác Tư rào kín xung quanh hết $78$ m lưới (hình vẽ). Mỗi cạnh bên của mảnh vườn dài bao nhiêu mét?
+F HT(2.4,4,1.81).F('',{tg:'ABCD',fl:[['A B C D','#e3f1dc']],tx:[[2,2.15,'18 m'],[2,-0.35,'30 m']]})
+A 15
+V (78-18-30)/2
+E Hai cạnh bên bằng nhau nên mỗi cạnh dài $[78 - 18 - 30|2] = 15$ (m).
+
+## kha ADCBDBAC vận dụng tính chất và dấu hiệu nhận biết hình thang cân để tính góc, độ dài, xét vị trí và giải bài toán thực tế.
+#TH t2 TD,GQ
+Q Hình thang ABCD (AB // CD) có $<A> - <D> = 40°$ và $<B> = 2<C>$. Số đo hai góc A và B lần lượt là
+N Vẽ hình làm lộ số đo góc cần tìm.
+* $110°$ và $120°$
+- $120°$ và $110°$
+- $110°$ và $60°$
+- $70°$ và $120°$
+V [110-(180-110)===40&&120===2*(180-120),120-(180-120)===40,110-(180-110)===40&&60===2*(180-60),70-(180-70)===40]
+E $<A> + <D> = 180°$ và $<A> - <D> = 40°$ nên $<A> = 110°$. $<B> + <C> = 180°$ và $<B> = 2<C>$ nên $3<C> = 180°$, $<C> = 60°$, $<B> = 120°$. Phương án @3 nhầm góc B với góc C.
+#TH t4 TD
+Q Cho hình thang ABCD (AB // CD). Điều kiện nào sau đây đủ để kết luận ABCD là hình thang cân?
+N Hình vẽ một trường hợp riêng dễ gây hiểu nhầm.
+* $AC = BD$
+- $AB = CD$
+- $<A> = <C>$
+- $<A> + <D> = 180°$
+E Hình thang có hai đường chéo bằng nhau là hình thang cân. Điều kiện $<A> + <D> = 180°$ đúng với mọi hình thang có AB // CD. Hai điều kiện còn lại không đủ để hai góc kề một đáy bằng nhau.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC cân tại A có $<A> = 50°$. Trên các cạnh AB, AC lần lượt lấy hai điểm D, E sao cho $AD = AE$ (hình vẽ). Số đo góc BDE bằng
+F PP({B:[0,0],C:[3.2,0],A:[1.6,1.6/Math.tan(25*Math.PI/180)]}).on('D','A','B',0.45).on('E','A','C',0.45).F('A n,B sw,C se,D w,E e',{tg:'ABC',sg:'D E,A D 1,A E 1',an:'B A C 50° 0.5'})
+* $115°$
+- $65°$
+- $130°$
+- $105°$
+V ang(B,D,E)
+E Tam giác ADE cân tại A: $<ADE> = [180° - 50°|2] = 65°$. Góc BDE kề bù với góc ADE nên $<BDE> = 115°$. (Tứ giác BDEC là hình thang cân.)
+#VD t3 TD,GT,GQ
+Q Hình thang cân ABCD (AB // CD) có $AB = 6$ cm, $CD = 14$ cm. Kẻ các đường cao AH, BK (H, K thuộc CD) như hình vẽ. Độ dài đoạn DH bằng
+F HT(2.1,4.9,2.2).H('H','A','C','D').H('K','B','C','D').F('A nw,B ne,C se,D sw,H s,K s',{tg:'ABCD',sg:'A H,B K',an:'A H D v,B K C v'})
+* $4$ cm
+- $8$ cm
+- $7$ cm
+- $3$ cm
+V (14-6)/2
+E $ΔAHD = ΔBKC$ (cạnh huyền – góc nhọn) nên $DH = CK$. Lại có $ΔAHK = ΔKBA$ nên $HK = AB = 6$ cm. Vậy $DH = [14 - 6|2] = 4$ (cm). Phương án @2 quên chia cho $2$.
+#TH t2 TD,GT
+Q Cho hình thang ABCD (AB // CD) có $<ABC> = 118°$, BD là tia phân giác của góc ADC và $<BDC> = 34°$ (hình vẽ). Số đo góc A bằng
+F (h=>PP({D:[0,0],C:[4.6,0],B:[h/tan(34),h],A:[h/tan(68),h]}).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'B D',an:'A B C 118° 0.4,B D C 34° 0.8,A D B - 0.65'}))(4.6/(1/tan(34)+1/tan(62)))
+* $112°$
+- $118°$
+- $68°$
+- $146°$
+V 180-2*34
+E $<ADC> = 2 \cdot 34° = 68°$. Hai góc A và D kề cạnh bên AD nên $<A> = 180° - 68° = 112°$. Phương án @2 coi nhầm ABCD là hình thang cân.
+#VD t5 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD, $AB < CD$). Hai đường thẳng AD và BC cắt nhau tại I, biết $<AIB> = 44°$ (hình vẽ). Số đo góc BAD bằng
+F ((t)=>HT(1.4,3.4,1/Math.tan(t)).X('I','A','D','B','C').F('A w,B e,C se,D sw,I n',{sg:'A B,D C,I D,I C',an:'A I B 44° 0.7'}))(22*Math.PI/180)
+* $112°$
+- $68°$
+- $136°$
+- $102°$
+V ang(B,A,D)
+E Vì $<D> = <C>$ nên tam giác ICD cân tại I: $<D> = [180° - 44°|2] = 68°$. Do đó $<BAD> = 180° - 68° = 112°$.
+#VD t6 MH,GT,GQ tt
+Q Một chiếc thang chữ A có hai chân bằng nhau, một thanh ngang nối hai chân song song với mặt đất. Khi mở thang, mỗi chân tạo với mặt đất một góc $74°$ (hình vẽ). Góc giữa hai chân thang tại đỉnh bằng
+F PP({B:[0,0],C:[2.2,0],A:[1.1,1.1*tan(74)],X:[-0.8,0],Y:[3,0]}).on('D','A','B',0.55).on('E','A','C',0.55).F('',{sg:'A B,A C,D E,X Y',an:'A B C 74° 0.45,B A C ? 0.7'})
+* $32°$
+- $16°$
+- $42°$
+- $74°$
+V 180-2*74
+E Hai chân thang bằng nhau nên tam giác tạo bởi hai chân thang và mặt đất là tam giác cân có góc ở đáy $74°$. Góc ở đỉnh: $180° - 2 \cdot 74° = 32°$.
+#TH t1 TD
+Q Cho tam giác đều ABC. Gọi D, E, F lần lượt là trung điểm của AB, BC, CA. Biết DF // BC, DE // AC và EF // AB (hình vẽ). Trên hình có bao nhiêu hình thang cân có đúng một cặp cạnh đối song song?
+F PP({B:[0,0],C:[4,0],A:[2,2*Math.sqrt(3)]}).on('D','A','B').on('E','B','C').on('F','A','C').F('A n,B sw,C se,D w,E s,F e',{tg:'ABC DEF'})
+* $3$
+- $6$
+- $1$
+- $4$
+V 3
+E Ba hình thang cân là BDFC, CEDA và AFEB; mỗi hình có hai góc kề đáy lớn bằng $60°$. Các tứ giác ADEF, BEFD, CFDE có hai cặp cạnh đối song song nên không tính.
+#VD t5 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD) có $<D> = 60°$, $AB = 5$ cm, $AD = 5$ cm. Trên đáy CD lấy điểm E sao cho $DE = 5$ cm (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F HT(2.5,5,2.5*Math.sin(Math.PI/3)).on('E','D','C',0.5).F('A nw,B ne,C se,D sw,E s',{sg:'A B 1,A D 1,D E 1,B C,E C,A E,B E',an:'A D C 60° 0.45'})
++ Tam giác ADE là tam giác đều. || $AD = DE = 5$ cm và $<ADE> = 60°$ nên tam giác ADE đều.
++ $BE = 5$ cm. || $<BAE> = <AED> = 60°$ (so le trong) và $AB = AE = 5$ cm nên tam giác ABE đều, $BE = 5$ cm.
+- $CD = 12$ cm. || Tam giác BEC có $BE = BC = 5$ cm, $<C> = 60°$ nên là tam giác đều, $EC = 5$ cm. Vậy $CD = 10$ cm.
+- Chu vi hình thang ABCD bằng $20$ cm. || Chu vi: $5 + 5 + 10 + 5 = 25$ (cm).
+V [ok(d(A,D),d(D,E))&&ang(A,D,E)===60,ok(d(B,E),d(A,B)),ok(d(C,D)/d(A,B),12/5),ok((d(A,B)+d(B,C)+d(C,D)+d(D,A))/d(A,B),4)]
+#VD t6 MH,GT,GQ tt
+Q Mặt bàn học ghép nhóm có dạng hình thang cân, hai góc ở đáy lớn bằng $60°$; đáy nhỏ và hai cạnh bên cùng dài $70$ cm, đáy lớn dài $140$ cm (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F HT(2,4,Math.sqrt(3)).F('',{fl:[['A B C D','#f5e6cc']],sg:'A B,B C,C D,D A',an:'A D C 60° 0.45,B C D 60° 0.45',tx:[[2,2.08,'70 cm'],[2,-0.35,'140 cm'],[-0.12,1.05,'70 cm'],[4.12,1.05,'70 cm']]})
++ Hai góc ở đáy nhỏ của mặt bàn đều bằng $120°$. || $180° - 60° = 120°$.
++ Ghép hai mặt bàn như thế theo cạnh đáy lớn thì được hình có tất cả các góc bằng $120°$. || Tại hai đầu đáy lớn, góc ghép là $60° + 60° = 120°$; bốn góc còn lại là góc ở đáy nhỏ, bằng $120°$.
+- Hình ghép được có chu vi $560$ cm. || Hình ghép có sáu cạnh, mỗi cạnh dài $70$ cm nên chu vi là $420$ cm.
++ Muốn dán nẹp quanh mép một mặt bàn cần $350$ cm nẹp. || Chu vi mặt bàn: $70 + 70 + 70 + 140 = 350$ (cm).
+V [180-60===120,60+60===120,6*70===560,70*3+140===350]
+#TH t3 TD
+Q Hình thang cân có chu vi $46$ cm, tổng hai đáy là $28$ cm. Mỗi cạnh bên dài bao nhiêu xentimét?
+N Hình vẽ không thêm dữ kiện.
+A 9
+V (46-28)/2
+E Tổng hai cạnh bên là $46 - 28 = 18$ (cm). Hai cạnh bên bằng nhau nên mỗi cạnh dài $9$ cm.
+#VD t2 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD) có AC là tia phân giác của góc A và $<ACB> = 90°$, với đáy lớn là AB (hình vẽ). Số đo góc B bằng bao nhiêu độ?
+F ((q)=>PP({A:q.D,B:q.C,C:q.B,D:q.A}).F('A sw,B se,C ne,D nw',{tg:'ABCD',sg:'A C',an:'A C B v,B A C - 0.85,C A D - 0.7'}))(HT(2.4,4.8,2.4*Math.sin(Math.PI/3)).F('',{}).p)
+A 60
+V ang(A,B,C)
+E Đặt $<BAC> = x$ thì $<BAD> = 2x$. ABCD là hình thang cân nên $<B> = <BAD> = 2x$. Tam giác ABC vuông tại C: $x + 2x = 90°$, suy ra $x = 30°$, $<B> = 60°$.
+#VD t5 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD). Hai tia phân giác của góc A và góc B cắt nhau tại điểm E thuộc cạnh CD (hình vẽ). Biết $AD = 6$ cm, $BC = 7$ cm. Độ dài đáy CD bằng bao nhiêu xentimét?
+F ((x)=>PP({D:[0,0],C:[5.2,0],A:[x,Math.sqrt(2.4*2.4-x*x)],B:[5.2-Math.sqrt(2.8*2.8-2.4*2.4+x*x),Math.sqrt(2.4*2.4-x*x)],E:[2.4,0]}).F('A nw,B ne,C se,D sw,E s',{tg:'ABCD',sg:'A E,B E',an:'D A E - 0.5,E A B - 0.6,A B E - 0.5,E B C - 0.6'}))(0.9)
+A 13
+V 6+7
+E Vì AB // CD nên $<DEA> = <EAB>$ (so le trong), mà $<EAB> = <DAE>$ nên tam giác ADE cân tại D: $DE = AD = 6$ cm. Tương tự $CE = BC = 7$ cm. Vậy $CD = 6 + 7 = 13$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Mặt cắt của một con mương có dạng hình thang cân, miệng mương rộng $3,2$ m, đáy mương rộng $1,6$ m, độ sâu là $1,5$ m (hình vẽ). Diện tích mặt cắt của con mương bằng bao nhiêu mét vuông?
+F JN(((q)=>PP({A:q.D,B:q.C,C:q.B,D:q.A}).F('',{sg:'A D,D C,C B',ds:'A B',fl:[['A B C D','#cfe3ff']],dm:['A B 3,2_m 0.35','D C 1,6_m -0.35']}))({D:[0,1.8],C:[3.84,1.8],B:[2.88,0],A:[0.96,0]}),{p:{X:[4.2,1.8],Y:[4.2,0]},dm:['X Y 1,5_m 0.15']})
+A 3,6
+V (3.2+1.6)*1.5/2
+E Diện tích hình thang bằng tổng hai đáy nhân với chiều cao rồi chia cho $2$: $[(3{,}2 + 1{,}6) \cdot 1{,}5|2] = 3{,}6$ (m$^2$).
+
+## gioi CBADDACB vận dụng tính chất, dấu hiệu nhận biết hình thang cân kết hợp tam giác cân, tia phân giác để chứng minh, tính toán và giải bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD) có đáy nhỏ AB bằng cạnh bên và đường chéo BD vuông góc với cạnh bên BC (hình vẽ). Số đo góc ADC bằng
+F HT(2.3,4.6,2.3*Math.sin(Math.PI/3)).F('A nw,B ne,C se,D sw',{sg:'A B 1,A D 1,B C 1,C D,B D',an:'D B C v'})
+* $60°$
+- $45°$
+- $30°$
+- $72°$
+V ang(A,D,C)
+E Đặt $<BDC> = x$. Vì AB // CD nên $<ABD> = x$; $AB = AD$ nên $<ADB> = x$. Do đó $<ADC> = 2x = <C>$. Tam giác BCD vuông tại B: $x + 2x = 90°$, $x = 30°$. Vậy $<ADC> = 60°$. Phương án @3 là số đo góc BDC.
+#VD t3 TD,GT,GQ
+Q Hình thang cân ABCD (AB // CD, $AB < CD$) có đường cao $AH = 6$ cm và $AB + CD = 16$ cm (hình vẽ). Độ dài đoạn CH bằng
+F HT(1.8,4.6,2.4).H('H','A','C','D').F('A nw,B ne,C se,D sw,H s',{tg:'ABCD',sg:'A H,A C',an:'A H D v'})
+* $8$ cm
+- $16$ cm
+- $10$ cm
+- $6$ cm
+V 16/2
+E Kẻ thêm đường cao BK. Ta có $DH = CK = [CD - AB|2]$ và $HK = AB$. Do đó $CH = CK + HK = [CD - AB|2] + AB = [AB + CD|2] = 8$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC cân tại A, các đường phân giác BD, CE (D thuộc AC, E thuộc AB). Biết $<A> = 40°$ (hình vẽ). Khẳng định nào sau đây đúng?
+F PP({B:[0,0],C:[3.2,0],A:[1.6,1.6*Math.tan(70*Math.PI/180)]}).bis('P','A','B','C').bis('Q','A','C','B').X('D','B','P','A','C').X('E','C','Q','A','B').F('A n,B sw,C se,D e,E w',{tg:'ABC',sg:'B D,C E,E D',an:'B A C 40° 0.6,A B D - 0.6,D B C - 0.5,A C E - 0.6,E C B - 0.5'})
+* $BE = ED = DC$
+- $BE = ED = BC$
+- $BD = BC$
+- $AE = ED$
+V [ok(d(B,E),d(E,D))&&ok(d(E,D),d(D,C)),ok(d(B,E),d(B,C)),ok(d(B,D),d(B,C)),ok(d(A,E),d(E,D))]
+E $ΔABD = ΔACE$ (g.c.g) nên $AD = AE$, suy ra $<AED> = <ABC> = 70°$, do đó ED // BC và BEDC là hình thang cân. Vì ED // BC nên $<EDB> = <DBC> = <EBD>$, tam giác EBD cân tại E: $BE = ED$. Mà $BE = CD$ nên $BE = ED = DC$.
+#VD t4 TD,GQ
+Q Cho tứ giác ABCD có $<A> = <B>$ và $AD = BC$. Khẳng định nào sau đây đúng?
+N Vẽ hình làm lộ kết luận.
+* $AC = BD$
+- $AB = CD$
+- $AC = AB$
+- AD // BC
+E $ΔABD = ΔBAC$ (c.g.c: AB chung, $<A> = <B>$, $AD = BC$) nên $BD = AC$. Các khẳng định khác không đúng trong trường hợp ABCD là hình thang cân có hai đáy không bằng nhau.
+#VD t2 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD) có $<BAC> = 25°$ và $<ACB> = 60°$ (hình vẽ). Số đo góc ADC bằng
+F (h=>PP({D:[0,0],C:[4,0],A:[h/tan(85),h],B:[4-h/tan(85),h]}).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'A C',an:'B A C 25° 0.8,A C B 60°'}))(4/(1/tan(85)+1/tan(25)))
+* $85°$
+- $95°$
+- $60°$
+- $75°$
+V ang(A,D,C)
+E AB // CD nên $<ACD> = <BAC> = 25°$. Do đó $<BCD> = 25° + 60° = 85°$. ABCD là hình thang cân nên $<ADC> = <BCD> = 85°$.
+#TH t4 TD
+Q Trong các khẳng định sau, có bao nhiêu khẳng định đúng?
+Q (1) Hình thang có hai góc kề một đáy bằng nhau là hình thang cân.
+Q (2) Hình thang có hai đường chéo bằng nhau là hình thang cân.
+Q (3) Tứ giác có hai đường chéo bằng nhau là hình thang cân.
+Q (4) Tứ giác có hai góc kề một cạnh bằng nhau là hình thang cân.
+N Câu lí thuyết tổng hợp.
+* $2$
+- $1$
+- $3$
+- $4$
+V [true,true,false,false].filter(Boolean).length
+E (1) đúng theo định nghĩa, (2) đúng theo dấu hiệu nhận biết. (3) và (4) sai vì tứ giác chưa chắc có hai cạnh đối song song. Có $2$ khẳng định đúng.
+#VD t6 MH,GT,GQ tt
+Q Một khung cửa sổ hình lục giác đều được ghép từ hai hình thang cân bằng nhau như hình vẽ. Mỗi hình thang có đáy nhỏ bằng cạnh bên và bằng $40$ cm. Thanh nẹp ở đáy lớn chung AD dài
+F ((s)=>PP({A:[0,0],B:[1,s],C:[3,s],D:[4,0],E:[3,-s],F:[1,-s]}).F('A w,B nw,C ne,D e,E se,F sw',{tg:'ABCDEF',sg:'A D',an:'B A D 60° 0.5'}))(Math.sqrt(3))
+* $80$ cm
+- $60$ cm
+- $120$ cm
+- $100$ cm
+V 40*d(A,D)/d(B,C)
+E Hình thang cân ABCD (BC // AD) có $<BAD> = 60°$, $AB = BC = CD = 40$ cm. Lấy điểm I trên AD sao cho $AI = 40$ cm. Tam giác ABI đều nên $BI = 40$ cm và $<IBC> = 60°$, suy ra tam giác BIC đều, $IC = 40$ cm. Tam giác CID có $IC = CD$, $<CDI> = 60°$ nên đều, $ID = 40$ cm. Vậy $AD = 80$ cm.
+#VD t5 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD) có $AB = 4$ cm, $CD = 9$ cm, $AD = 5$ cm và $<C> = 50°$ (hình vẽ). Số đo góc A bằng
+F ((t)=>PP({D:[0,0],C:[4.5,0],A:[2.5*Math.cos(80*t),2.5*Math.sin(80*t)],B:[2+2.5*Math.cos(80*t),2.5*Math.sin(80*t)]}).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'B C D 50°',tx:[[1.4,2.8,'4 cm'],[2.3,-0.35,'9 cm'],[-0.25,1.3,'5 cm']]}))(Math.PI/180)
+* $100°$
+- $130°$
+- $80°$
+- $120°$
+V ang(D,A,B)
+E Trên cạnh DC lấy điểm E sao cho $DE = 5$ cm, khi đó $EC = 4$ cm $= AB$. Vì AB // EC, $AB = EC$ và cạnh BE chung nên $ΔABE = ΔCEB$ (c.g.c), suy ra $<AEB> = <CBE>$, do đó AE // BC và $<AED> = <C> = 50°$. Tam giác ADE cân tại D ($DA = DE = 5$ cm) nên $<D> = 180° - 2 \cdot 50° = 80°$. Vậy $<A> = 180° - 80° = 100°$.
+#VD t5 TD,GT,GQ
+Q Cho hình thang cân ABCD (AB // CD, $AB < CD$). Hai đường thẳng AD và BC cắt nhau tại I, hai đường chéo cắt nhau tại J (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F HT(2,4.4,1.9).X('I','A','D','B','C').X('J','A','C','B','D').F('A w,B e,C se,D sw,I n,J s',{sg:'A B,D C,I D,I C,A C,B D'})
++ $IA = IB$. || $<IAB> = <D> = <C> = <IBA>$ (đồng vị) nên tam giác IAB cân tại I.
++ $JA = JB$. || $ΔABD = ΔBAC$ (c.c.c) nên $<JBA> = <JAB>$, tam giác JAB cân tại J.
++ Đường thẳng IJ là đường trung trực của đoạn thẳng CD. || $IC = ID$ (tam giác ICD cân tại I) và $JC = AC - JA = BD - JB = JD$ nên I và J cùng thuộc đường trung trực của CD.
+- $JA = JD$. || Nếu $JA = JD$ thì $JA = JB = JC = JD$ và $ΔJAB = ΔJCD$ (c.g.c), suy ra $AB = CD$, trái giả thiết.
+V [ok(d(I,A),d(I,B)),ok(d(J,A),d(J,B)),ok(d(I,C),d(I,D))&&ok(d(J,C),d(J,D)),ok(d(J,A),d(J,D))]
+#VD t6 MH,GT,GQ tt
+Q Từ một tấm tôn hình tam giác đều cạnh $90$ cm, người thợ cắt bỏ một tam giác đều nhỏ cạnh $x$ (cm) ở đỉnh bằng đường cắt song song với đáy, phần còn lại là một hình thang cân (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({B:[0,0],C:[4,0],A:[2,2*Math.sqrt(3)]}).on('D','A','B',0.4).on('E','A','C',0.4).F('',{sg:'D B,B C,C E,E D',ds:'A D,A E',fl:[['D B C E','#cfe3ff']],an:'D B C 60° 0.45,E C B 60° 0.45',dm:['B C 90_cm -0.35']})
++ Đáy nhỏ của hình thang dài $x$ (cm). || Đáy nhỏ là cạnh của tam giác đều nhỏ bị cắt đi.
+- Mỗi cạnh bên của hình thang dài $[90 - x|2]$ (cm). || Cạnh bên dài $90 - x$ (cm) vì cạnh tam giác lớn $90$ cm bớt đi $x$ (cm).
++ Chu vi hình thang là $270 - x$ (cm). || $90 + x + 2(90 - x) = 270 - x$ (cm).
+- Để chu vi hình thang bằng $240$ cm thì mỗi cạnh bên dài $30$ cm. || $270 - x = 240$ nên $x = 30$; cạnh bên dài $90 - 30 = 60$ (cm).
+V [true,false,same(x=>90+x+2*(90-x),x=>270-x),90-(270-240)===30]
+#VDC t5 TD,GT,GQ
+Q Cho tam giác đều ABC cạnh $12$ cm, M là một điểm nằm trong tam giác. Qua M kẻ đường thẳng song song với BC cắt AB tại P, kẻ đường thẳng song song với CA cắt BC tại Q, kẻ đường thẳng song song với AB cắt CA tại R (hình vẽ). Biết $MA + MB + MC = 23$ cm. Chu vi tam giác PQR bằng bao nhiêu xentimét?
+F ((s,m)=>PP({B:[0,0],C:[4,0],A:[2,2*s],M:m}).X('P','M',[m[0]+1,m[1]],'A','B').X('Q','M',[m[0]-1,m[1]+s],'B','C').X('R','M',[m[0]+1,m[1]+s],'C','A').F('A n,B sw,C se,M e,P w,Q s,R e',{tg:'ABC PQR',ds:'M A,M B,M C,M P,M Q,M R',u:60}))(Math.sqrt(3),[1.8,1.15])
+A 23
+V 23*(d(P,Q)+d(Q,R)+d(R,P))/(d(M,A)+d(M,B)+d(M,C))
+E Tứ giác APMR có MR // AP nên là hình thang. Vì MP // BC nên $<APM> = <ABC> = 60°$ (đồng vị), do đó $<APM> = <PAR> = 60°$. Vậy APMR là hình thang cân, hai đường chéo bằng nhau: $PR = MA$.
+E Tương tự, BQMP và CRMQ là các hình thang cân nên $PQ = MB$, $QR = MC$. Chu vi tam giác PQR bằng $MA + MB + MC = 23$ (cm).
+#VD t2 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD), hai tia phân giác của góc A và góc D cắt nhau tại K (hình vẽ). Số đo góc AKD bằng bao nhiêu độ?
+F Q4(110,100,2.6,2.4,2.4*Math.sin(70*Math.PI/180)/Math.sin(80*Math.PI/180)).bis('P','D','A','B').bis('Q','A','D','C').X('K','A','P','D','Q').F('A nw,B ne,C se,D sw,K e',{tg:'ABCD',sg:'A K,D K',an:'D A K - 0.45,K A B - 0.55,A D K - 0.45,K D C - 0.55'})
+A 90
+V ang(A,K,D)
+E $<A> + <D> = 180°$ nên $<DAK> + <ADK> = [180°|2] = 90°$. Trong tam giác AKD: $<AKD> = 180° - 90° = 90°$.
+#VD t3 TD,GT,GQ
+Q Hình thang cân ABCD (AB // CD) có $<D> = 60°$, $AD = 8$ cm, $CD = 19$ cm (hình vẽ). Độ dài đáy nhỏ AB bằng bao nhiêu xentimét?
+F HT(2.75,4.75,Math.sqrt(3)).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'A D C 60° 0.45',tx:[[-0.05,1.1,'8 cm'],[2.4,-0.35,'19 cm']]})
+A 11
+V 19*d(A,B)/d(C,D)
+E Lấy điểm E trên cạnh CD sao cho $DE = DA = 8$ cm. Tam giác ADE có $<D> = 60°$ nên là tam giác đều, $AE = 8$ cm $= BC$ và $<AED> = 60° = <C>$, suy ra AE // BC.
+E Khi đó $ΔAEB = ΔCBE$ (g.c.g: BE chung, các cặp góc so le trong bằng nhau) nên $AB = CE = 19 - 8 = 11$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Một bồn hoa hình thang cân có đáy nhỏ $5$ m, đáy lớn $9$ m, cạnh bên $6$ m. Người ta căng dây đèn dọc theo cả bốn cạnh và hai đường chéo, hết tất cả $44$ m dây (hình vẽ). Mỗi đường chéo của bồn hoa dài bao nhiêu mét?
+F HT(2.5,4.5,2.828).F('',{tg:'ABCD',sg:'A C,B D',fl:[['A B C D','#e3f1dc']]})
+A 9
+V (44-5-9-6-6)/2
+E Chu vi bồn hoa: $5 + 9 + 6 + 6 = 26$ (m). Hai đường chéo bằng nhau nên mỗi đường dài $[44 - 26|2] = 9$ (m).

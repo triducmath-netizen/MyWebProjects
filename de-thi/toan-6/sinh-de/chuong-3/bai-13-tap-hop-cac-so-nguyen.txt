@@ -1,0 +1,322 @@
+@chapter Chương III. Số nguyên
+@topic Bài 13. Tập hợp các số nguyên
+@file bai-13-tap-hop-cac-so-nguyen
+@slug bai13-tap-hop-cac-so-nguyen
+@hinh bai-13
+@t1 Nhận biết số nguyên âm, số nguyên dương | Tập hợp các số nguyên
+@t2 Đọc và biểu diễn số nguyên trên trục số | Trục số, điểm biểu diễn số nguyên
+@t3 So sánh, sắp xếp số nguyên | Thứ tự trong tập số nguyên
+@t4 Tìm số nguyên theo điều kiện thứ tự | Liệt kê số nguyên thoả mãn điều kiện
+@t5 Suy luận về vị trí và thứ tự | Khoảng cách trên trục số, lập luận về thứ tự
+@t6 Dùng số nguyên trong thực tế | Ý nghĩa của số nguyên âm trong thực tế
+
+## tb BCADDABC nhận biết số nguyên âm, số nguyên dương, đọc trục số, so sánh hai số nguyên và ý nghĩa của số nguyên âm trong đời sống.
+#NB t1 TD
+Q Số nào sau đây là số nguyên âm?
+* $-7$
+- $0$
+- $+7$
+- $12$
+V [-7,0,7,12].map(x=>x<0)
+E Các số $-1; -2; -3; \ldots$ là số nguyên âm nên $-7$ là số nguyên âm. Số $0$ không là số nguyên âm, cũng không là số nguyên dương.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng?
+* $-3 ∈ ℤ$
+- $-3 ∈ ℕ$
+- $5 ∉ ℤ$
+- $0 ∉ ℤ$
+E $ℤ$ gồm các số nguyên âm, số $0$ và các số nguyên dương. Vì vậy $-3 ∈ ℤ$, $5 ∈ ℤ$, $0 ∈ ℤ$, còn $-3 ∉ ℕ$.
+#NB t2 TD,GT
+Q Trên trục số ở hình vẽ bên, điểm $A$ biểu diễn số nào?
+F {nl:{a:-6,b:4,n:10,lab:[0,1],p:{A:-4}}}
+* $-4$
+- $4$
+- $-5$
+- $-3$
+V D.A
+E Điểm $A$ nằm bên trái gốc $0$ và cách gốc $4$ đơn vị nên biểu diễn số $-4$. Phương án @2 quên dấu âm.
+#NB t6 MH tt
+Q Độ sâu $30$ m dưới mực nước biển được biểu thị bằng độ cao
+* $-30$ m
+- $30$ m
+- $0$ m
+- $+30$ m
+E Người ta quy ước độ cao của mực nước biển là $0$ m, độ cao dưới mực nước biển được biểu thị bằng số âm. Vậy độ cao là $-30$ m.
+#TH t3 TD
+Q Khẳng định nào sau đây đúng?
+* $-8 < -3$
+- $-8 > -3$
+- $-3 > 0$
+- $2 < -9$
+V [-8<-3,-8>-3,-3>0,2<-9]
+E Vì $8 > 3$ nên $-8 < -3$. Mọi số nguyên âm đều nhỏ hơn $0$ và nhỏ hơn mọi số nguyên dương nên phương án @3, @4 sai.
+#TH t3 TD
+Q Sắp xếp các số $2; -4; 0; -1$ theo thứ tự tăng dần, ta được
+* $-4; -1; 0; 2$
+- $-1; -4; 0; 2$
+- $0; -1; 2; -4$
+- $2; 0; -1; -4$
+V [[-4,-1,0,2],[-1,-4,0,2],[0,-1,2,-4],[2,0,-1,-4]].map(a=>a.every((x,i)=>!i||a[i-1]<x))
+E Số âm nhỏ hơn $0$ và $-4 < -1$ nên thứ tự tăng dần là $-4; -1; 0; 2$. Phương án @4 là thứ tự giảm dần.
+#TH t2 TD
+Q Xuất phát từ gốc $0$ trên trục số nằm ngang (chiều dương từ trái sang phải), di chuyển $6$ đơn vị theo chiều âm thì đến điểm biểu diễn số
+* $-6$
+- $6$
+- $0$
+- $-5$
+V 0-6
+N Vẽ trục số sẽ làm lộ điểm cần tìm
+E Chiều âm là chiều từ phải sang trái. Từ gốc $0$ đi sang trái $6$ đơn vị thì đến điểm $-6$.
+#TH t6 MH,GT tt
+Q Nhiệt kế ở hình vẽ bên chỉ bao nhiêu độ C?
+F {thm:{a:-20,b:30,st:10,n:5,v:-8}}
+* $-8°"C"$
+- $8°"C"$
+- $-12°"C"$
+- $-4°"C"$
+V D
+E Mỗi khoảng nhỏ ứng với $10 : 5 = 2$ (độ). Mực chất lỏng ở dưới vạch $0$ là $4$ khoảng nhỏ, tức là $-8°"C"$. Phương án @4 coi mỗi khoảng nhỏ là $1$ độ.
+#TH t3 TD
+Q Cho các số $-15; 9; 0; -2; -20$. Xét tính đúng sai của các khẳng định sau:
++ Có đúng $3$ số nguyên âm. || Các số nguyên âm là $-15; -2; -20$.
+- Số nhỏ nhất là $-2$. || $20 > 15 > 2$ nên $-20 < -15 < -2$; số nhỏ nhất là $-20$.
+- $-15 < -20$. || Vì $15 < 20$ nên $-15 > -20$.
++ Số lớn nhất là $9$. || $9$ là số nguyên dương duy nhất nên lớn hơn các số còn lại.
+V (L=>[L.filter(x=>x<0).length===3,Math.min(...L)===-2,-15<-20,Math.max(...L)===9])([-15,9,0,-2,-20])
+#TH t6 MH,GT tt
+Q Bảng bên ghi nhiệt độ thấp nhất trong một ngày mùa đông ở bốn địa điểm (đơn vị: độ C). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Địa điểm','A','B','C','D'],['Nhiệt độ','-3','5','-8','0']]}
++ Địa điểm C lạnh nhất. || $-8 < -3 < 0 < 5$ nên $-8°"C"$ là nhiệt độ thấp nhất.
+- Có $3$ địa điểm có nhiệt độ dưới $0°"C"$. || Chỉ có A ($-3°"C"$) và C ($-8°"C"$); $0°"C"$ không phải là nhiệt độ dưới $0°"C"$.
++ Địa điểm A lạnh hơn địa điểm D. || $-3 < 0$.
+- Địa điểm A lạnh hơn địa điểm C. || $-3 > -8$ nên địa điểm C lạnh hơn.
+V (([a,b,c,e])=>[c===Math.min(a,b,c,e),[a,b,c,e].filter(x=>x<0).length===3,a<e,a<c])(D[1])
+#TH t4 TD
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-3 < x < 3$?
+A 5
+V rg(-9,9).filter(x=>-3<x&&x<3).length
+E Các số nguyên đó là $-2; -1; 0; 1; 2$, có $5$ số.
+#TH t2 TD
+Q Điểm biểu diễn số $-9$ cách gốc $0$ trên trục số bao nhiêu đơn vị?
+A 9
+N Khoảng cách đọc ngay từ số, vẽ trục số sẽ làm lộ đáp án
+V Math.abs(-9)
+E Điểm $-9$ nằm bên trái gốc $0$ và cách gốc $9$ đơn vị.
+#VD t4 TD,GQ
+Q Tìm số nguyên âm lớn nhất có hai chữ số.
+A -10
+V Math.max(...rg(-99,-10))
+E Các số nguyên âm có hai chữ số là $-99; -98; \ldots; -11; -10$. Vì $10 < 11 < \ldots < 99$ nên $-10$ là số lớn nhất.
+#VD t6 MH,GQ tt
+Q Một toà nhà có các tầng hầm được ghi trên bảng thang máy là $-1; -2; -3$ và tầng trệt ghi số $0$. Thang máy đang ở tầng $-3$ đi lên đến tầng $4$. Thang máy đã đi lên bao nhiêu tầng?
+A 7
+V rg(-2,4).length
+E Từ tầng $-3$ đến tầng $0$ đi lên $3$ tầng, từ tầng $0$ đến tầng $4$ đi lên $4$ tầng. Vậy thang máy đi lên $3 + 4 = 7$ (tầng).
+
+## kha DABCCBDA đọc trục số có vạch chia, sắp xếp số nguyên, tìm số nguyên theo điều kiện và so sánh các đại lượng thực tế.
+#TH t2 TD,GT
+Q Trên trục số ở hình vẽ bên, hai điểm $M$ và $N$ lần lượt biểu diễn các số
+F {nl:{a:-10,b:6,n:8,lab:[-2,0,2],p:{M:-8,N:4}}}
+* $-8$ và $4$
+- $-4$ và $2$
+- $-6$ và $4$
+- $8$ và $-4$
+V [D.M===-8&&D.N===4,D.M===-4,D.M===-6,D.M===8]
+E Hai vạch liền nhau cách nhau $2$ đơn vị. $M$ ở bên trái số $0$ là $4$ vạch nên biểu diễn số $-8$; $N$ ở bên phải số $0$ là $2$ vạch nên biểu diễn số $4$. Phương án @2 coi mỗi khoảng là $1$ đơn vị.
+#TH t3 TD
+Q Dãy số nào sau đây được sắp xếp theo thứ tự giảm dần?
+* $15; 0; -1; -7; -8$
+- $15; 0; -8; -7; -1$
+- $-8; -7; -1; 0; 15$
+- $15; -1; 0; -7; -8$
+V [[15,0,-1,-7,-8],[15,0,-8,-7,-1],[-8,-7,-1,0,15],[15,-1,0,-7,-8]].map(a=>a.every((x,i)=>!i||a[i-1]>x))
+E $15 > 0 > -1 > -7 > -8$. Phương án @2 xếp sai các số âm; phương án @3 là thứ tự tăng dần; phương án @4 có $-1$ đứng trước $0$.
+#VD t4 TD,GQ
+Q Tập hợp $A = \{x ∈ ℤ \mid -5 ≤ x < 2\}$ có bao nhiêu phần tử?
+* $7$
+- $6$
+- $8$
+- $3$
+V rg(-20,20).filter(x=>-5<=x&&x<2).length
+E $A = \{-5; -4; -3; -2; -1; 0; 1\}$ có $7$ phần tử. Phương án @2 bỏ sót $-5$ hoặc số $0$; phương án @3 lấy thêm số $2$.
+#VD t5 TD,GQ
+Q Trên trục số, có bao nhiêu điểm biểu diễn số nguyên nằm giữa hai điểm $-6$ và $5$?
+* $10$
+- $11$
+- $9$
+- $12$
+N Vẽ trục số sẽ làm lộ số điểm cần đếm
+V rg(-5,4).length
+E Các số nguyên lớn hơn $-6$ và nhỏ hơn $5$ là $-5; -4; \ldots; 3; 4$: có $5$ số âm, số $0$ và $4$ số dương, tất cả $10$ số. Phương án @4 tính cả $-6$ và $5$.
+#TH t1 TD
+Q Khẳng định nào sau đây **sai**?
+* Mọi số nguyên không âm đều là số nguyên dương
+- Mọi số tự nhiên đều là số nguyên
+- Mọi số nguyên âm đều nhỏ hơn mọi số tự nhiên
+- Số nguyên dương nhỏ nhất là $1$
+E Số $0$ là số nguyên không âm nhưng không phải là số nguyên dương. Các khẳng định còn lại đúng.
+#VD t3 TD,GQ
+Q Có bao nhiêu chữ số thay được cho dấu $*$ để $-\overline{2*5} > -245$?
+* $4$
+- $5$
+- $6$
+- $3$
+V rg(0,9).filter(c=>-(205+10*c)>-245).length
+E $-\overline{2*5} > -245$ khi $\overline{2*5} < 245$, tức là $* < 4$. Vậy $*$ có thể là $0; 1; 2; 3$, có $4$ chữ số. Phương án @2 tính cả $* = 4$, nhưng khi đó hai số bằng nhau.
+#VD t6 MH,GQ tt
+Q Bốn sinh vật biển đang ở các độ cao: cá mập $-150$ m, mực $-400$ m, sứa $-35$ m, cá ngừ $-210$ m. Sinh vật ở sâu thứ hai là
+* cá ngừ
+- mực
+- cá mập
+- sứa
+V (L=>['ngừ','mực','mập','sứa'].map(k=>[...L].sort((a,b)=>a[1]-b[1])[1][0]===k))([['mập',-150],['mực',-400],['sứa',-35],['ngừ',-210]])
+E $-400 < -210 < -150 < -35$ nên sâu nhất là mực, sâu thứ hai là cá ngừ.
+#TH t6 MH tt
+Q Trong sổ thu chi của lớp, khoản chi được ghi bằng số nguyên âm. Dòng ghi "$-250$ nghìn đồng" có nghĩa là
+* lớp đã chi $250$ nghìn đồng
+- lớp đã thu $250$ nghìn đồng
+- lớp còn $250$ nghìn đồng
+- lớp đã chi $-250$ nghìn đồng
+E Số âm biểu thị khoản chi nên $-250$ nghìn đồng nghĩa là đã chi $250$ nghìn đồng. Phương án @4 dùng cả từ "chi" và dấu âm nên không đúng nghĩa.
+#VD t5 TD,GQ
+Q Trên trục số nằm ngang, điểm $A$ biểu diễn số $-3$, điểm $B$ nằm bên phải $A$ và cách $A$ là $7$ đơn vị. Xét tính đúng sai của các khẳng định sau:
+N Vẽ trục số sẽ làm lộ vị trí điểm cần tìm
++ Điểm $B$ biểu diễn số $4$. || Từ $-3$ sang phải $3$ đơn vị đến $0$, thêm $4$ đơn vị nữa đến $4$.
++ Điểm $B$ cách gốc $0$ xa hơn điểm $A$. || $B$ cách gốc $4$ đơn vị, $A$ cách gốc $3$ đơn vị.
+- Có đúng $7$ số nguyên nằm giữa $A$ và $B$. || Đó là $-2; -1; 0; 1; 2; 3$, có $6$ số.
+- Điểm nằm bên trái $A$ và cách $A$ là $7$ đơn vị biểu diễn số $-4$. || Từ $-3$ sang trái $7$ đơn vị đến điểm $-10$.
+V [-3+7===4,Math.abs(4)>Math.abs(-3),rg(-2,3).length===7,-3-7===-4]
+#VD t6 MH,GQ,GT tt
+Q Biểu đồ nhiệt độ được ghi lại thành bảng bên (đơn vị: độ C) tại một trạm núi. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Thời điểm','0 giờ','6 giờ','12 giờ','18 giờ','22 giờ'],['Nhiệt độ','-6','-9','3','-1','-5']]}
+- Nhiệt độ lúc $0$ giờ cao hơn lúc $22$ giờ. || $-6 < -5$ nên lúc $0$ giờ lạnh hơn.
++ Thời điểm lạnh nhất là $6$ giờ. || $-9$ là số nhỏ nhất trong bảng.
++ Có $4$ thời điểm nhiệt độ dưới $0°"C"$. || Đó là $0$ giờ, $6$ giờ, $18$ giờ, $22$ giờ.
++ Sắp xếp nhiệt độ tăng dần thì nhiệt độ lúc $22$ giờ đứng thứ ba. || $-9 < -6 < -5 < -1 < 3$.
+V (t=>[t[0]>t[4],Math.min(...t)===t[1],t.filter(x=>x<0).length===4,[...t].sort((a,b)=>a-b)[2]===t[4]])(D[1])
+#TH t4 TD
+Q Tìm số nguyên lớn nhất nhỏ hơn $-12$.
+A -13
+V Math.max(...rg(-99,-13))
+E Các số nguyên nhỏ hơn $-12$ là $-13; -14; -15; \ldots$ Số lớn nhất là $-13$.
+#TH t2 TD
+Q Trên trục số có hai điểm cách gốc $0$ là $15$ đơn vị. Tìm số nguyên âm được biểu diễn bởi một trong hai điểm đó.
+A -15
+N Vẽ trục số sẽ làm lộ điểm cần tìm
+V rg(-30,-1).find(x=>Math.abs(x)===15)
+E Hai điểm cách gốc $0$ là $15$ đơn vị là điểm $15$ và điểm $-15$. Số nguyên âm là $-15$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên âm lớn hơn $-20$ và chia hết cho $3$ khi bỏ dấu âm?
+A 6
+V rg(-19,-1).filter(x=>x%3===0).length
+E Các số nguyên âm lớn hơn $-20$ là $-19; -18; \ldots; -1$. Phần số tự nhiên chia hết cho $3$: $-18; -15; -12; -9; -6; -3$, có $6$ số.
+#VD t6 MH,GQ tt
+Q Trong trò chơi, mỗi câu đúng được đi $3$ bước theo chiều dương, mỗi câu sai phải đi $2$ bước theo chiều âm trên một trục số, bắt đầu từ $0$. Bạn Nga trả lời đúng $2$ câu rồi sai $5$ câu. Bạn Nga đứng ở điểm biểu diễn số nào?
+A -4
+V 2*3-5*2
+E Đúng $2$ câu: đi $2 \cdot 3 = 6$ bước theo chiều dương, đến điểm $6$. Sai $5$ câu: đi $5 \cdot 2 = 10$ bước theo chiều âm. Đi $6$ bước thì về $0$, còn $4$ bước nữa thì đến điểm $-4$.
+
+## gioi CBDABDCA suy luận về thứ tự và khoảng cách trên trục số, tìm số nguyên theo nhiều điều kiện và bài toán thực tế.
+#VD t5 TD,GQ
+Q Cho $a$, $b$ là hai số nguyên thoả mãn $a < 0 < b$ và điểm $a$ cách gốc $0$ xa hơn điểm $b$. Khẳng định nào sau đây đúng?
+* $-b > a$
+- $-b < a$
+- $-a < b$
+- $a > b$
+N Vẽ trục số sẽ làm lộ vị trí cần suy luận
+V (P=>[P.every(([a,b])=>-b>a),P.every(([a,b])=>-b<a),P.every(([a,b])=>-a<b),P.every(([a,b])=>a>b)])([[-5,2],[-9,8],[-3,1]])
+E Điểm $-b$ nằm bên trái gốc $0$, cách gốc một khoảng bằng khoảng cách từ $b$ đến gốc, gần gốc hơn điểm $a$. Vậy $a$ nằm bên trái $-b$, tức là $-b > a$. Ví dụ $a = -5$, $b = 2$: $-2 > -5$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-15 < x ≤ 8$ và $x$ khác $0$?
+* $22$
+- $23$
+- $21$
+- $24$
+V rg(-14,8).filter(x=>x!==0).length
+E Có $14$ số âm từ $-14$ đến $-1$ và $8$ số dương từ $1$ đến $8$. Tất cả có $14 + 8 = 22$ số. Phương án @2 tính cả số $0$.
+#VD t3 TD,GQ
+Q Có bao nhiêu chữ số $a$ để $-\overline{53a} < -\overline{5a4}$?
+* $3$
+- $4$
+- $7$
+- $6$
+V rg(0,9).filter(a=>530+a>504+10*a).length
+E Cần $\overline{53a} > \overline{5a4}$. So sánh chữ số hàng chục: nếu $a < 3$ thì đúng, có $a = 0; 1; 2$; nếu $a = 3$ thì $533 > 534$ sai; nếu $a > 3$ thì sai. Vậy có $3$ chữ số. Phương án @2 tính cả $a = 3$.
+#VD t5 TD,GQ,GT
+Q Trên trục số ở hình vẽ bên, các vạch cách đều nhau. Điểm $P$ biểu diễn số nào?
+F {nl:{a:-30,b:10,n:8,lab:[-15,0],p:{P:-25}}}
+* $-25$
+- $-20$
+- $-17$
+- $-5$
+V D.P
+E Từ $-15$ đến $0$ có $3$ khoảng nên mỗi khoảng là $15 : 3 = 5$ (đơn vị). $P$ nằm bên trái điểm $-15$ là $2$ khoảng nên cách gốc $15 + 10 = 25$ đơn vị. Vậy $P$ biểu diễn số $-25$.
+#TH t1 TD
+Q Biết số nguyên $n$ không là số tự nhiên. Khẳng định nào sau đây đúng?
+* $n ≤ -1$
+- $n ≥ 0$
+- $n ≥ 1$
+- $n < -1$
+V (L=>[eqs(L,rg(-30,30).filter(n=>n<=-1)),eqs(L,rg(-30,30).filter(n=>n>=0)),false,eqs(L,rg(-30,30).filter(n=>n<-1))])(rg(-30,30).filter(n=>n<0))
+M So sánh các tập hợp nghiệm bằng máy, học sinh lập luận theo định nghĩa
+E Số nguyên không là số tự nhiên là số nguyên âm: $-1; -2; -3; \ldots$ nên $n ≤ -1$. Phương án @2 mô tả các số tự nhiên; phương án @4 sai vì bỏ sót $n = -1$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên âm có hai chữ số mà tổng hai chữ số bằng $5$?
+* $5$
+- $4$
+- $6$
+- $10$
+V rg(-99,-10).filter(x=>sum(dig(-x))===5).length
+E Phần số tự nhiên là $14; 23; 32; 41; 50$ nên các số cần tìm là $-14; -23; -32; -41; -50$, có $5$ số. Phương án @2 bỏ sót $-50$.
+#VD t6 MH,GQ tt
+Q Bốn cửa hàng báo kết quả kinh doanh trong tháng (triệu đồng; số âm là lỗ): A: $-12$; B: $5$; C: $-20$; D: $-3$. Sang tháng sau, cửa hàng C bớt lỗ $10$ triệu đồng, ba cửa hàng còn lại giữ nguyên. Khi đó cửa hàng có kết quả thấp nhất là
+* cửa hàng A
+- cửa hàng C
+- cửa hàng D
+- cửa hàng B
+V (o=>['A','C','D','B'].map(k=>o[k]===Math.min(...Object.values(o))))({A:-12,B:5,C:-10,D:-3})
+E Cửa hàng C còn lỗ $20 - 10 = 10$ (triệu đồng), tức là $-10$. Ta có $-12 < -10 < -3 < 5$ nên thấp nhất là cửa hàng A.
+#VD t6 MH,GQ tt
+Q Một kho lạnh giữ nhiệt độ $t$ (độ C, $t$ là số nguyên) sao cho $-18 ≤ t ≤ -12$. Loại kem A cần $t < -14$, loại thịt B cần $t > -17$. Có bao nhiêu giá trị $t$ phù hợp để giữ cả kem A và thịt B?
+* $2$
+- $3$
+- $4$
+- $7$
+V rg(-18,-12).filter(t=>t<-14&&t>-17).length
+E Cần $-17 < t < -14$ nên $t ∈ \{-16; -15\}$, cả hai giá trị đều thoả mãn $-18 ≤ t ≤ -12$. Vậy có $2$ giá trị.
+#VD t5 TD,GQ
+Q Trên trục số, điểm $A$ biểu diễn số $-8$, điểm $B$ biểu diễn số $6$. Xét tính đúng sai của các khẳng định sau:
+N Vẽ trục số sẽ làm lộ các vị trí cần tìm
++ Khoảng cách giữa hai điểm $A$ và $B$ là $14$ đơn vị. || $A$ và $B$ nằm về hai phía của gốc, cách gốc $8$ và $6$ đơn vị: $8 + 6 = 14$.
+- Điểm cách đều $A$ và $B$ biểu diễn số $1$. || Điểm đó cách $A$ là $14 : 2 = 7$ đơn vị về bên phải, là điểm $-1$.
++ Có đúng $2$ điểm cách $A$ là $3$ đơn vị: điểm $-11$ và điểm $-5$. || Từ $-8$ sang trái $3$ đơn vị đến $-11$, sang phải $3$ đơn vị đến $-5$.
+- Có nhiều hơn $13$ số nguyên nằm giữa $A$ và $B$. || Các số từ $-7$ đến $5$: có $7 + 1 + 5 = 13$ số, không nhiều hơn $13$.
+V [6+8===14,(-8+6)/2===1,-8-3===-11&&-8+3===-5,rg(-7,5).length>13]
+#VD t6 MH,GQ,GT tt
+Q Bảng bên ghi điểm của bốn đội sau vòng 1 của một trò chơi. Ở vòng 2, đội Đỏ được cộng thêm để đạt $0$ điểm, các đội khác giữ nguyên. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Đội','Xanh','Đỏ','Tím','Vàng'],['Điểm vòng 1','-15','-40','10','-5']]}
+- Sau vòng 1, đội Xanh xếp trên đội Vàng. || $-15 < -5$ nên đội Xanh xếp dưới đội Vàng.
+- Ở vòng 2, đội Đỏ được cộng $-40$ điểm. || Từ $-40$ đến $0$ phải tăng $40$ đơn vị nên đội Đỏ được cộng $40$ điểm.
++ Sau vòng 2, đội Đỏ xếp thứ hai. || $10 > 0 > -5 > -15$.
+- Sau vòng 2, thứ hạng của đội Tím thay đổi. || Đội Tím vẫn có điểm cao nhất ($10$ điểm).
+V (([x,d0,t,v])=>[x>v,0+d0===0,[t,0,v,x].sort((a,b)=>b-a)[1]===0,Math.max(x,0,t,v)!==t])(D[1])
+#TH t4 TD
+Q Tìm số nguyên $x$, biết $-7 < x < -3$, $x$ khác $-4$ và điểm $x$ cách gốc $0$ một số lẻ đơn vị.
+A -5
+V rg(-6,-4).filter(x=>x!==-4&&Math.abs(x)%2===1)[0]
+E Các số nguyên lớn hơn $-7$ và nhỏ hơn $-3$ là $-6; -5; -4$. Chỉ có điểm $-5$ cách gốc một số lẻ ($5$) đơn vị. Vậy $x = -5$.
+#VDC t5 TD,GQ
+Q Con kiến bò trên trục số từ điểm $0$: lần thứ nhất $1$ đơn vị theo chiều dương, lần thứ hai $2$ đơn vị theo chiều âm, lần thứ ba $3$ đơn vị theo chiều dương, cứ đổi chiều và tăng thêm $1$ đơn vị sau mỗi lần. Sau lần bò thứ $20$, kiến ở điểm biểu diễn số nào?
+A -10
+V rg(1,20).reduce((s,k)=>s+(k%2?k:-k),0)
+E Cứ hai lần bò liên tiếp (lần lẻ rồi lần chẵn) thì kiến dịch chuyển $1$ đơn vị theo chiều âm: $1$ sang phải, $2$ sang trái; $3$ sang phải, $4$ sang trái… $20$ lần bò gồm $10$ cặp như vậy nên kiến dịch $10$ đơn vị theo chiều âm, đến điểm $-10$.
+#VD t3 TD,GQ
+Q Dùng cả ba chữ số $2; 0; 7$ (mỗi chữ số một lần) và dấu "$-$" viết số nguyên âm có ba chữ số lớn nhất.
+A -207
+V Math.max(...rg(-999,-100).filter(x=>eqs(dig(-x),[2,0,7])))
+E Số nguyên âm lớn nhất khi phần số tự nhiên nhỏ nhất. Số nhỏ nhất có ba chữ số lập từ $2; 0; 7$ là $207$. Vậy số cần tìm là $-207$.
+#VDC t6 MH,GQ tt
+Q Một thợ lặn bắt đầu ở mặt nước (độ cao $0$ m). Mỗi phút người đó lặn xuống $6$ m rồi được dòng nước đẩy lên $2$ m. Sau bao nhiêu phút thì lần đầu tiên người đó chạm độ cao $-30$ m?
+A 7
+V (()=>{let h=0;for(let t=1;t<99;t++){h-=6;if(h<=-30)return t;h+=2}})()
+E Sau mỗi phút người thợ lặn xuống thêm $6 - 2 = 4$ (m). Sau $6$ phút, người đó ở độ cao $-24$ m. Phút thứ bảy lặn xuống $6$ m thì đến độ cao $-30$ m. Vậy sau $7$ phút (ngay trong phút thứ bảy) người đó chạm độ cao $-30$ m.

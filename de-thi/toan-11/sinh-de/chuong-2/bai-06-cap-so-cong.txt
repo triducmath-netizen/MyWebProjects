@@ -1,0 +1,318 @@
+@chapter Chương II. Dãy số. Cấp số cộng và cấp số nhân
+@topic Bài 6. Cấp số cộng
+@file bai-06-cap-so-cong
+@slug bai6-cap-so-cong
+@hinh bai-06
+@t1 Nhận biết cấp số cộng | Định nghĩa cấp số cộng, hệ thức truy hồi của cấp số cộng
+@t2 Tìm số hạng đầu, công sai | Xác định số hạng đầu và công sai của cấp số cộng
+@t3 Số hạng tổng quát | Công thức số hạng tổng quát của cấp số cộng
+@t4 Tổng của n số hạng đầu | Công thức tính tổng của n số hạng đầu của cấp số cộng
+@t5 Tính chất của cấp số cộng | Quan hệ giữa các số hạng của cấp số cộng
+@t6 Bài toán thực tế về cấp số cộng | Vận dụng cấp số cộng vào thực tiễn
+
+## tb DBACBDCA nhận biết cấp số cộng, công sai, số hạng tổng quát, tổng của n số hạng đầu, bài toán giá xe, hàng ghế khán đài và chồng ống thép.
+#NB t1 TD
+Q Dãy số hữu hạn nào sau đây là một cấp số cộng?
+* $1; 4; 7; 10; 13$
+- $1; 2; 4; 8; 16$
+- $1; 3; 6; 10; 15$
+- $2; 4; 6; 8; 9$
+V [[1,4,7,10,13],[1,2,4,8,16],[1,3,6,10,15],[2,4,6,8,9]].map(a=>a.every((x,i)=>!i||x-a[i-1]===a[1]-a[0]))
+E Dãy $1; 4; 7; 10; 13$ có mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng ngay trước cộng với $3$ nên là cấp số cộng với công sai $d = 3$. Ở các dãy còn lại, hiệu hai số hạng liên tiếp thay đổi.
+#NB t3 TD
+Q Cấp số cộng $(u_n)$ có $u_1 = 5$ và công sai $d = -2$. Số hạng tổng quát của cấp số cộng là
+* $u_n = 7 - 2n$
+- $u_n = 5 - 2n$
+- $u_n = 3 + 2n$
+- $u_n = 5 \cdot (-2)^{n-1}$
+V [n=>7-2*n,n=>5-2*n,n=>3+2*n,n=>5*(-2)**(n-1)].map(f=>[5,3,1,-1].every((v,i)=>f(i+1)===v))
+E Ta có $u_n = u_1 + (n - 1)d = 5 + (n - 1) \cdot (-2) = 7 - 2n$. Phương án @2 dùng nhầm $u_n = u_1 + nd$.
+#NB t2 GQ bm
+Q Cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Số hạng $u_{10}$ bằng
+* $39$
+- $43$
+- $40$
+- $35$
+V 3+9*4
+E Ta có $u_{10} = u_1 + 9d = 3 + 9 \cdot 4 = 39$. Phương án @2 lấy $u_1 + 10d$.
+#TH t2 GQ
+Q Cấp số cộng $(u_n)$ có $u_4 = 10$ và $u_7 = 19$. Công sai của cấp số cộng bằng
+* $3$
+- $9$
+- $\dfrac{9}{4}$
+- $-3$
+V [3,9,9/4,-3].map(d=>ok(10+3*d,19))
+E Ta có $u_7 - u_4 = (u_1 + 6d) - (u_1 + 3d) = 3d$. Do đó $3d = 19 - 10 = 9$, $d = 3$. Phương án @2 quên chia cho $3$.
+#TH t4 GQ
+Q Cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 3$. Tổng $20$ số hạng đầu của cấp số cộng bằng
+* $610$
+- $640$
+- $1220$
+- $590$
+V [...Array(20)].map((_,i)=>2+3*i).reduce((a,b)=>a+b)
+E Ta có $S_{20} = \dfrac{20}{2}\left[2 \cdot 2 + 19 \cdot 3\right] = 10 \cdot 61 = 610$. Phương án @2 lấy nhầm $20 \cdot 3$ thay cho $19 \cdot 3$; phương án @3 quên chia cho $2$.
+#TH t5 GQ
+Q Giá trị của $x$ để ba số $x - 2$; $5$; $2x + 3$ theo thứ tự đó lập thành một cấp số cộng là
+* $x = 3$
+- $x = \dfrac{4}{3}$
+- $x = 9$
+- $x = -5$
+V [3,4/3,9,-5].map(x=>ok(x-2+2*x+3,10))
+E Ba số lập thành cấp số cộng khi $5 - (x - 2) = (2x + 3) - 5$, hay $7 - x = 2x - 2$, suy ra $x = 3$. Khi đó ba số là $1; 5; 9$. Phương án @2 lấy tổng hai số ở hai đầu bằng $5$.
+#TH t1 TD
+Q Dãy số $(u_n)$ nào sau đây là một cấp số cộng?
+* $u_n = 3 - 7n$
+- $u_n = n^2 + 1$
+- $u_n = 2^n$
+- $u_n = \dfrac{1}{n}$
+V [n=>3-7*n,n=>n*n+1,n=>2**n,n=>1/n].map(f=>[2,3,4,5].every(n=>ok(f(n+1)-f(n),f(2)-f(1))))
+E Với $u_n = 3 - 7n$, $u_n - u_{n-1} = (3 - 7n) - [3 - 7(n - 1)] = -7$ không đổi với mọi $n \ge 2$ nên $(u_n)$ là cấp số cộng với công sai $d = -7$. Ở các dãy còn lại, hiệu hai số hạng liên tiếp phụ thuộc vào $n$.
+#TH t6 MH tt
+Q Giá của một chiếc ô tô lúc mới mua là $700$ triệu đồng. Cứ sau mỗi năm sử dụng, giá trị của xe giảm $50$ triệu đồng. Sau $6$ năm sử dụng, giá trị còn lại của xe là
+* $400$ triệu đồng
+- $450$ triệu đồng
+- $350$ triệu đồng
+- $300$ triệu đồng
+V [400,450,350,300].map(v=>v===700-6*50)
+E Giá trị xe sau $1$ năm, $2$ năm, … lập thành cấp số cộng có $u_1 = 650$, $d = -50$. Sau $6$ năm, giá trị xe là $u_6 = 650 + 5 \cdot (-50) = 400$ (triệu đồng). Phương án @2 lấy số hạng đầu là $700$ nên tính thiếu một năm; phương án @4 là số tiền xe mất giá.
+#TH t3 TD,GQ
+Q Cho dãy số $(u_n)$ với $u_n = 4n - 1$. Xét tính đúng sai của các khẳng định sau:
++ $u_1 = 3$. || $u_1 = 4 \cdot 1 - 1 = 3$.
+- $(u_n)$ là cấp số cộng với công sai $d = -1$. || $u_n - u_{n-1} = (4n - 1) - [4(n - 1) - 1] = 4$ nên công sai là $d = 4$.
++ Số $79$ là số hạng thứ $20$ của dãy số. || $4n - 1 = 79 \Leftrightarrow n = 20$.
++ Tổng $10$ số hạng đầu của dãy số bằng $210$. || $S_{10} = \dfrac{10(u_1 + u_{10})}{2} = 5(3 + 39) = 210$.
+V (f=>[f(1)===3,f(2)-f(1)===-1,f(20)===79,[...Array(10)].reduce((s,_,i)=>s+f(i+1),0)===210])(n=>4*n-1)
+#TH t6 MH,GQ tt
+Q Một khán đài có $15$ hàng ghế. Hàng thứ nhất có $20$ ghế, mỗi hàng sau nhiều hơn hàng liền trước nó $3$ ghế. Xét tính đúng sai của các khẳng định sau:
++ Hàng thứ hai có $23$ ghế. || $20 + 3 = 23$ (ghế).
++ Hàng thứ $n$ có $3n + 17$ ghế $(1 \le n \le 15)$. || Số ghế ở các hàng lập thành cấp số cộng có $u_1 = 20$, $d = 3$ nên $u_n = 20 + 3(n - 1) = 3n + 17$.
+- Hàng cuối cùng có $65$ ghế. || $u_{15} = 3 \cdot 15 + 17 = 62$ (ghế).
++ Khán đài có tất cả $615$ ghế. || $S_{15} = \dfrac{15(20 + 62)}{2} = 615$ (ghế).
+V (u=>[u[1]===23,u.every((x,i)=>x===3*(i+1)+17),u[14]===65,u.reduce((a,b)=>a+b)===615])([...Array(15)].map((_,i)=>20+3*i))
+#TH t2 GQ
+Q Cấp số cộng $(u_n)$ có $u_3 = 7$ và $u_8 = 22$. Tìm $u_{20}$.
+A 58
+V 7+17*(22-7)/5
+E Ta có $u_8 - u_3 = 5d = 15$ nên $d = 3$, $u_1 = u_3 - 2d = 1$. Vậy $u_{20} = 1 + 19 \cdot 3 = 58$.
+#TH t3 GQ
+Q Cấp số cộng hữu hạn $5; 9; 13; \ldots; 121$ có bao nhiêu số hạng?
+A 30
+V (121-5)/4+1
+E Cấp số cộng có $u_1 = 5$, $d = 4$ nên $u_n = 5 + 4(n - 1) = 4n + 1$. Ta có $4n + 1 = 121 \Leftrightarrow n = 30$. Vậy có $30$ số hạng.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có tổng của $n$ số hạng đầu là $S_n = 2n^2 + 3n$ với mọi $n \in \mathbb{N}^*$. Tìm $u_{10}$.
+A 41
+V (n=>2*n*n+3*n)(10)-(n=>2*n*n+3*n)(9)
+E Ta có $u_{10} = S_{10} - S_9 = (2 \cdot 100 + 30) - (2 \cdot 81 + 27) = 230 - 189 = 41$.
+#VD t6 MH,GQ tt
+Q Người ta xếp các ống thép thành chồng, mỗi lớp trên có ít hơn lớp ngay dưới nó $1$ ống (hình bên minh hoạ cách xếp). Một chồng có lớp dưới cùng gồm $20$ ống và lớp trên cùng gồm $6$ ống. Hỏi chồng đó có tất cả bao nhiêu ống thép?
+F {u:40,ci:[0,1,2,3].flatMap(r=>[...Array(7-r)].map((_,i)=>[i+r*0.5,r*0.866,0.48])),p:{a:[-0.9,-0.5],b:[6.9,-0.5]},sg:['a b']}
+A 195
+V [...Array(15)].map((_,i)=>20-i).reduce((a,b)=>a+b)
+E Số ống ở các lớp từ dưới lên lập thành cấp số cộng có $u_1 = 20$, $d = -1$, số hạng cuối là $6$. Từ $20 - (n - 1) = 6$ suy ra $n = 15$ (lớp). Tổng số ống là $S_{15} = \dfrac{15(20 + 6)}{2} = 195$.
+
+## kha BDACCBAD tính chất các số hạng cách đều, tìm số số hạng khi biết tổng, số hạng âm đầu tiên, tổng nhỏ nhất, bài toán khoan giếng, bỏ ống tiết kiệm và chạy bộ.
+#TH t1 TD
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$, $u_n = u_{n-1} - 3$ với $n \ge 2$. Khẳng định nào sau đây đúng?
+* $(u_n)$ là cấp số cộng và $u_n = 5 - 3n$
+- $(u_n)$ là cấp số cộng và $u_n = 2 - 3n$
+- $(u_n)$ là cấp số cộng và $u_n = 3n - 1$
+- $(u_n)$ không phải là cấp số cộng
+V [n=>5-3*n,n=>2-3*n,n=>3*n-1,()=>NaN].map(f=>[2,-1,-4,-7].every((v,i)=>f(i+1)===v))
+E Vì $u_n - u_{n-1} = -3$ không đổi nên $(u_n)$ là cấp số cộng có $u_1 = 2$, $d = -3$. Do đó $u_n = 2 + (n - 1)(-3) = 5 - 3n$. Phương án @2 lấy nhầm $u_n = u_1 + nd$.
+#TH t5 TD,GQ
+Q Cấp số cộng $(u_n)$ có $u_2 + u_8 = 20$. Số hạng $u_5$ bằng
+* $10$
+- $20$
+- $5$
+- $4$
+V (([a,d])=>rd(a+4*d,6))([6,1])
+E Ta có $u_2 + u_8 = (u_1 + d) + (u_1 + 7d) = 2(u_1 + 4d) = 2u_5$. Do đó $u_5 = 20 : 2 = 10$. Phương án @4 lấy $20 : 5$.
+#NB t5 TD
+Q Trong một cấp số cộng $(u_n)$ với công sai $d \ne 0$, khẳng định nào sau đây đúng với mọi $k \ge 2$?
+* $u_k = \dfrac{u_{k-1} + u_{k+1}}{2}$
+- $u_k = u_{k-1} + u_{k+1}$
+- $u_k = \dfrac{u_{k+1} - u_{k-1}}{2}$
+- $u_k^2 = u_{k-1} \cdot u_{k+1}$
+V [(a,b,c)=>ok(b,(a+c)/2),(a,b,c)=>ok(b,a+c),(a,b,c)=>ok(b,(c-a)/2),(a,b,c)=>ok(b*b,a*c)].map(g=>g(5,7,9)&&g(4,1,-2))
+E Ta có $u_{k-1} = u_k - d$ và $u_{k+1} = u_k + d$ nên $u_{k-1} + u_{k+1} = 2u_k$, tức là $u_k = \dfrac{u_{k-1} + u_{k+1}}{2}$. Biểu thức ở phương án @3 bằng công sai $d$.
+#VD t4 GQ
+Q Cần lấy tổng của bao nhiêu số hạng đầu của cấp số cộng $3; 7; 11; \ldots$ để được kết quả bằng $253$?
+* $11$
+- $12$
+- $22$
+- $10$
+V ints(n=>n>0&&n/2*(6+4*(n-1))===253)[0]
+E Cấp số cộng có $u_1 = 3$, $d = 4$ nên $S_n = \dfrac{n}{2}[2 \cdot 3 + 4(n - 1)] = 2n^2 + n$. Ta có $2n^2 + n = 253 \Leftrightarrow 2n^2 + n - 253 = 0$, suy ra $n = 11$ hoặc $n = -\dfrac{23}{2}$ (loại). Vậy cần lấy tổng $11$ số hạng đầu.
+#VD t5 GQ
+Q Ba số lập thành một cấp số cộng có tổng bằng $15$ và tích bằng $80$. Số lớn nhất trong ba số đó là
+* $8$
+- $5$
+- $10$
+- $16$
+V ints(d=>d>0&&(5-d)*5*(5+d)===80).map(d=>5+d)[0]
+E Gọi ba số là $a - d$, $a$, $a + d$. Từ tổng bằng $15$ suy ra $a = 5$. Khi đó $(5 - d) \cdot 5 \cdot (5 + d) = 80 \Leftrightarrow 25 - d^2 = 16 \Leftrightarrow d = \pm 3$. Ba số là $2; 5; 8$ (hoặc theo thứ tự ngược lại), số lớn nhất là $8$.
+#TH t3 GQ
+Q Cho cấp số cộng $50; 47; 44; \ldots$ Số hạng âm đầu tiên của cấp số cộng là số hạng thứ mấy?
+* Thứ $18$
+- Thứ $17$
+- Thứ $16$
+- Thứ $19$
+V (N=>[18,17,16,19].map(n=>n===N))(ints(n=>n>0&&50-3*(n-1)<0)[0])
+E Ta có $u_n = 50 - 3(n - 1) = 53 - 3n$. Khi đó $u_n < 0 \Leftrightarrow n > \dfrac{53}{3} \approx 17,7$. Vậy số hạng âm đầu tiên là $u_{18} = -1$.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $u_1 = -20$ và công sai $d = 3$. Tổng $S_n$ của $n$ số hạng đầu nhỏ nhất khi $n$ bằng
+* $7$
+- $8$
+- $6$
+- $20$
+V (a=>a.indexOf(Math.min(...a))+1)([...Array(40)].map((_,i)=>{const n=i+1;return n/2*(-40+3*(n-1))}))
+E Ta có $u_n = -20 + 3(n - 1) = 3n - 23$. Vì $u_n < 0$ khi $n \le 7$ và $u_n > 0$ khi $n \ge 8$ nên $S_n$ giảm dần đến $n = 7$ rồi tăng dần. Vậy $S_n$ nhỏ nhất khi $n = 7$.
+#VD t6 MH,GQ tt
+Q Một cơ sở khoan giếng tính giá như sau: mét đầu tiên giá $80$ nghìn đồng, từ mét thứ hai trở đi, giá mỗi mét tăng thêm $5$ nghìn đồng so với mét ngay trước đó. Số tiền phải trả khi khoan một giếng sâu $50$ m là
+* $10,125$ triệu đồng
+- $10,25$ triệu đồng
+- $16,25$ triệu đồng
+- $20,25$ triệu đồng
+V [10.125,10.25,16.25,20.25].map(v=>ok(v,50/2*(160+49*5)/1000))
+E Giá các mét khoan (nghìn đồng) lập thành cấp số cộng có $u_1 = 80$, $d = 5$. Số tiền phải trả là $S_{50} = \dfrac{50}{2}(2 \cdot 80 + 49 \cdot 5) = 25 \cdot 405 = 10\,125$ (nghìn đồng), tức là $10,125$ triệu đồng. Phương án @4 quên chia cho $2$; phương án @2 lấy $50 \cdot 5$ thay cho $49 \cdot 5$.
+#VD t2 TD,GQ
+Q Cấp số cộng $(u_n)$ có $u_3 = 8$ và $u_7 = -4$. Xét tính đúng sai của các khẳng định sau:
++ Công sai của cấp số cộng là $d = -3$. || $u_7 - u_3 = 4d = -12$ nên $d = -3$.
+- Số hạng đầu của cấp số cộng là $u_1 = 17$. || $u_1 = u_3 - 2d = 8 + 6 = 14$.
++ Cấp số cộng có đúng $5$ số hạng dương. || $u_n = 14 - 3(n - 1) = 17 - 3n > 0 \Leftrightarrow n < \dfrac{17}{3}$, tức là $n \in \{1; 2; 3; 4; 5\}$.
++ Giá trị lớn nhất của tổng $n$ số hạng đầu là $40$. || Các số hạng dương là $14; 11; 8; 5; 2$, các số hạng sau đều âm nên $S_n$ lớn nhất khi $n = 5$: $S_5 = 14 + 11 + 8 + 5 + 2 = 40$.
+V (u=>[u(3)===8&&u(7)===-4,u(1)===17,cnt(n=>n>0&&u(n)>0)===5,Math.max(...[...Array(30)].map((_,i)=>(i+1)*(u(1)+u(i+1))/2))===40])(n=>14-3*(n-1))
+#VD t6 MH,GQ tt
+Q Bạn Lan bỏ ống tiết kiệm: tuần thứ nhất $10$ nghìn đồng, mỗi tuần sau bỏ nhiều hơn tuần liền trước $5$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
++ Tuần thứ tư, Lan bỏ ống $25$ nghìn đồng. || Số tiền các tuần là $10; 15; 20; 25; \ldots$ (nghìn đồng).
++ Tuần thứ $n$, Lan bỏ ống $5n + 5$ (nghìn đồng). || Cấp số cộng có $u_1 = 10$, $d = 5$ nên $u_n = 10 + 5(n - 1) = 5n + 5$.
++ Sau $10$ tuần, Lan tiết kiệm được $325$ nghìn đồng. || $S_{10} = \dfrac{10(10 + 55)}{2} = 325$ (nghìn đồng).
+- Lan cần ít nhất $20$ tuần để tiết kiệm được từ $1$ triệu đồng trở lên. || $S_n = \dfrac{n(5n + 15)}{2}$. Ta có $S_{18} = 945 < 1000$ và $S_{19} = 1045 \ge 1000$ nên chỉ cần $19$ tuần.
+V (S=>[10+15===25,[1,2,7].every(n=>S(n)-S(n-1)===5*n+5),S(10)===325,ints(n=>n>0&&S(n)>=1000)[0]===20])(n=>n/2*(20+5*(n-1)))
+#TH t2 GQ
+Q Viết thêm $8$ số vào giữa hai số $4$ và $40$ để được một cấp số cộng có $10$ số hạng. Tìm công sai của cấp số cộng đó.
+A 4
+V (40-4)/9
+E Cấp số cộng có $u_1 = 4$, $u_{10} = 40$. Từ $40 = 4 + 9d$ suy ra $d = 4$.
+#TH t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $u_5 + u_{16} = 30$. Tính tổng của $20$ số hạng đầu.
+A 300
+V 20*30/2
+E Ta có $u_1 + u_{20} = 2u_1 + 19d = (u_1 + 4d) + (u_1 + 15d) = u_5 + u_{16} = 30$. Vậy $S_{20} = \dfrac{20(u_1 + u_{20})}{2} = 10 \cdot 30 = 300$.
+#VD t5 GQ
+Q Một tam giác vuông có chu vi bằng $36$ cm và độ dài ba cạnh lập thành một cấp số cộng. Tính diện tích của tam giác đó (đơn vị: cm²).
+N đề chỉ cho quan hệ độ dài các cạnh, học sinh tự lập phương trình
+A 54
+V ints(d=>d>0&&(12-d)**2+144===(12+d)**2).map(d=>(12-d)*12/2)[0]
+E Gọi độ dài ba cạnh là $a - d$, $a$, $a + d$ $(d > 0)$. Từ chu vi bằng $36$ suy ra $a = 12$. Theo định lí Pythagore, $(12 - d)^2 + 12^2 = (12 + d)^2 \Leftrightarrow 48d = 144 \Leftrightarrow d = 3$. Ba cạnh là $9; 12; 15$ (cm). Diện tích là $\dfrac{9 \cdot 12}{2} = 54$ (cm²).
+#VD t6 MH,GQ tt
+Q Anh Hải tập chạy để chuẩn bị cho một giải đấu. Ngày đầu anh chạy $2$ km, mỗi ngày sau chạy nhiều hơn ngày liền trước $0,5$ km. Hỏi sau ít nhất bao nhiêu ngày thì tổng quãng đường anh đã chạy đạt từ $50$ km trở lên?
+A 12
+V ints(n=>n>0&&n/2*(4+0.5*(n-1))>=50)[0]
+E Quãng đường mỗi ngày lập thành cấp số cộng có $u_1 = 2$, $d = 0,5$. Tổng quãng đường sau $n$ ngày là $S_n = \dfrac{n}{2}[4 + 0,5(n - 1)] = \dfrac{n(n + 7)}{4}$. Ta có $S_n \ge 50 \Leftrightarrow n(n + 7) \ge 200$. Vì $11 \cdot 18 = 198 < 200$ và $12 \cdot 19 = 228 \ge 200$ nên cần ít nhất $12$ ngày.
+
+## gioi DABCADCB tìm công sai từ tổng, các số hạng chung, tổng lớn nhất, nghiệm của phương trình lập thành cấp số cộng, bài toán trồng cây, cuộn băng dính và khung mái nhà.
+#TH t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $S_n = 3n^2 - n$ với mọi $n \in \mathbb{N}^*$. Công sai của cấp số cộng bằng
+* $6$
+- $3$
+- $2$
+- $8$
+V (S=>S(2)-2*S(1))(n=>3*n*n-n)
+E Ta có $u_1 = S_1 = 2$, $u_2 = S_2 - S_1 = 10 - 2 = 8$. Vậy $d = u_2 - u_1 = 6$. Phương án @4 là $u_2$; phương án @3 là $u_1$.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $S_{10} = 100$ và $S_{20} = 300$. Giá trị của $S_{30}$ bằng
+* $600$
+- $500$
+- $400$
+- $900$
+V (()=>{const d=1;const a=(100-45*d)/10;return ok(20*a+190*d,300)?30*a+435*d:NaN})()
+E Đặt $S_n = \dfrac{n}{2}[2u_1 + (n - 1)d]$. Từ giả thiết, $2u_1 + 9d = 20$ và $2u_1 + 19d = 30$, suy ra $d = 1$, $2u_1 = 11$. Vậy $S_{30} = 15(11 + 29) = 600$. Phương án @2 coi mỗi nhóm $10$ số hạng tiếp theo có cùng tổng $200$.
+#VD t5 TD,GQ
+Q Biết phương trình $x^4 - 10x^2 + m = 0$ có bốn nghiệm phân biệt lập thành một cấp số cộng. Giá trị của $m$ bằng
+* $9$
+- $16$
+- $24$
+- $25$
+V [9,16,24,25].find(m=>{const D=25-m;if(D<=0)return false;const a=Math.sqrt(5-Math.sqrt(D)),b=Math.sqrt(5+Math.sqrt(D));return ok(b,3*a)})
+E Bốn nghiệm có dạng $-b; -a; a; b$ với $0 < a < b$. Chúng lập thành cấp số cộng khi $b - a = 2a$, tức là $b = 3a$. Đặt $t = x^2$, phương trình $t^2 - 10t + m = 0$ có hai nghiệm $a^2$ và $9a^2$. Theo định lí Viète, $10a^2 = 10$ nên $a^2 = 1$ và $m = a^2 \cdot 9a^2 = 9$.
+#VD t3 TD,GQ
+Q Cho hai cấp số cộng hữu hạn, mỗi cấp số cộng có $100$ số hạng: $5; 8; 11; \ldots$ và $3; 7; 11; \ldots$ Có bao nhiêu số xuất hiện trong cả hai cấp số cộng?
+* $25$
+- $24$
+- $33$
+- $26$
+V [...Array(100)].map((_,i)=>5+3*i).filter(x=>x<=399&&(x-3)%4===0).length
+E Số hạng thứ $k$ của cấp số cộng thứ nhất là $3k + 2$, lớn nhất là $302$; số hạng thứ $m$ của cấp số cộng thứ hai là $4m - 1$, lớn nhất là $399$. Số chung đầu tiên là $11$; các số chung tiếp theo hơn kém nhau bội chung nhỏ nhất của $3$ và $4$ là $12$, nên có dạng $11 + 12j$ $(j \in \mathbb{N})$. Từ $11 + 12j \le 302$ suy ra $j \le 24,25$, tức là $j \in \{0; 1; \ldots; 24\}$. Vậy có $25$ số chung. Phương án @2 bỏ sót $j = 0$.
+#VD t4 GQ
+Q Tổng của tất cả các số tự nhiên có ba chữ số và chia hết cho $7$ bằng
+M phải lập cấp số cộng, tìm số số hạng rồi mới dùng công thức tổng
+* $70336$
+- $69787$
+- $71071$
+- $140672$
+V ([...Array(900)].map((_,i)=>i+100).filter(x=>x%7===0).reduce((a,b)=>a+b))
+E Các số đó lập thành cấp số cộng có $u_1 = 105$, $d = 7$, số hạng cuối là $994$. Số số hạng là $\dfrac{994 - 105}{7} + 1 = 128$. Tổng bằng $\dfrac{128(105 + 994)}{2} = 70\,336$. Phương án @4 quên chia cho $2$.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $u_1 > 0$ và $S_6 = S_{12}$. Tổng $S_n$ lớn nhất khi $n$ bằng
+* $9$
+- $18$
+- $6$
+- $10$
+V (a=>a.indexOf(Math.max(...a))+1)([...Array(40)].map((_,i)=>{const n=i+1;return n/2*(17-(n-1))}))
+E Từ $S_6 = S_{12}$ suy ra $6u_1 + 15d = 12u_1 + 66d$, hay $u_1 = -\dfrac{17}{2}d$. Vì $u_1 > 0$ nên $d < 0$. Ta có $u_n = u_1 + (n - 1)d = d\left(n - \dfrac{19}{2}\right)$, dương khi $n \le 9$ và âm khi $n \ge 10$. Vậy $S_n$ lớn nhất khi $n = 9$. Phương án @2 là số $n$ để $S_n = 0$.
+#VD t6 MH,GQ tt
+Q Hai đội cùng bắt đầu trồng cây. Đội A ngày đầu trồng $10$ cây, mỗi ngày sau trồng nhiều hơn ngày liền trước $3$ cây. Đội B mỗi ngày đều trồng $40$ cây. Sau bao nhiêu ngày thì tổng số cây hai đội đã trồng bằng nhau?
+* $21$ ngày
+- $11$ ngày
+- $20$ ngày
+- $27$ ngày
+V [21,11,20,27].map(n=>n/2*(20+3*(n-1))===40*n)
+E Sau $n$ ngày, đội A trồng được $S_n = \dfrac{n}{2}[20 + 3(n - 1)] = \dfrac{n(3n + 17)}{2}$ cây, đội B trồng được $40n$ cây. Hai số này bằng nhau khi $\dfrac{3n + 17}{2} = 40$ (vì $n > 0$), suy ra $n = 21$. Phương án @2 là ngày mà số cây trồng trong ngày của hai đội bằng nhau.
+#VD t1 TD,GQ
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 1$, $u_n = \dfrac{u_{n-1}}{1 + 2u_{n-1}}$ với $n \ge 2$. Số hạng $u_{50}$ bằng
+* $\dfrac{1}{99}$
+- $\dfrac{1}{100}$
+- $\dfrac{1}{101}$
+- $\dfrac{1}{51}$
+V (()=>{let u=1;for(let n=2;n<=50;n++)u=u/(1+2*u);return [99,100,101,51].map(k=>ok(rd(1/u,6),k))})()
+E Mọi số hạng đều dương. Ta có $\dfrac{1}{u_n} = \dfrac{1 + 2u_{n-1}}{u_{n-1}} = \dfrac{1}{u_{n-1}} + 2$ nên dãy số $(v_n)$ với $v_n = \dfrac{1}{u_n}$ là cấp số cộng có $v_1 = 1$, $d = 2$. Do đó $v_{50} = 1 + 49 \cdot 2 = 99$ và $u_{50} = \dfrac{1}{99}$. Phương án @3 lấy $v_{50} = 1 + 50 \cdot 2$.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có tổng của $n$ số hạng đầu là $S_n = 25n - n^2$ với mọi $n \in \mathbb{N}^*$. Xét tính đúng sai của các khẳng định sau:
++ $u_1 = 24$. || $u_1 = S_1 = 25 - 1 = 24$.
+- Công sai của cấp số cộng là $d = 2$. || $u_2 = S_2 - S_1 = 46 - 24 = 22$ nên $d = 22 - 24 = -2$.
++ Số hạng thứ $13$ của cấp số cộng bằng $0$. || $u_{13} = 24 + 12 \cdot (-2) = 0$.
+- Giá trị lớn nhất của $S_n$ là $156,25$. || $S_n = 156,25 - (n - 12,5)^2$ nhưng $n$ là số nguyên dương nên $S_n$ lớn nhất khi $n = 12$ hoặc $n = 13$, bằng $156$.
+V (S=>[S(1)===24,S(2)-2*S(1)===2,S(13)-S(12)===0,Math.max(...[...Array(40)].map((_,i)=>S(i+1)))===156.25])(n=>25*n-n*n)
+#VD t6 MH,GQ tt
+Q Một cuộn băng dính được quấn quanh lõi hình trụ có bán kính $30$ mm (hình bên). Băng dính dày $0,1$ mm và được quấn khít thành $200$ vòng. Coi mỗi vòng là một đường tròn: vòng thứ nhất có bán kính $30$ mm, mỗi vòng sau có bán kính lớn hơn vòng liền trước $0,1$ mm. Xét tính đúng sai của các khẳng định sau:
+F {u:40,ci:[[0,0,1.5],[0,0,1.75],[0,0,2],[0,0,2.25],[0,0,2.5]],p:{O:[0,0,'s'],A:[-1.5,0]},sg:['O A'],tx:[[-0.72,0.28,'30 mm'],[3.3,1.9,'các vòng'],[3.3,1.5,'băng dính']]}
++ Vòng thứ nhất dài $60\pi$ mm. || Chu vi đường tròn bán kính $30$ mm là $2\pi \cdot 30 = 60\pi$ (mm).
++ Vòng thứ $n$ dài $\pi(59,8 + 0,2n)$ mm. || Bán kính vòng thứ $n$ là $30 + 0,1(n - 1)$ (mm) nên độ dài là $2\pi[30 + 0,1(n - 1)] = \pi(59,8 + 0,2n)$ (mm).
+- Độ dài các vòng lập thành cấp số cộng có công sai $0,1\pi$ mm. || Theo ý b, mỗi vòng dài hơn vòng liền trước $0,2\pi$ mm.
++ Tổng độ dài băng dính là $15,98\pi$ m. || $S_{200} = \dfrac{200}{2}(60\pi + 99,8\pi) = 15\,980\pi$ (mm) $= 15,98\pi$ (m).
+V (l=>[ok(l(1),60),[1,5,99].every(n=>ok(l(n),59.8+0.2*n)),ok(l(2)-l(1),0.1),ok(rd(100*(l(1)+l(200))/1000,6),15.98)])(n=>2*(30+0.1*(n-1)))
+#TH t5 GQ
+Q Bốn góc của một tứ giác lồi có số đo lập thành một cấp số cộng, góc lớn nhất gấp $5$ lần góc nhỏ nhất. Tính số đo góc lớn thứ hai của tứ giác (đơn vị: độ).
+N chỉ dùng tổng các góc của tứ giác
+A 110
+V (a=>a+2*(4*a/3))(30)
+E Gọi số đo bốn góc theo thứ tự tăng dần là $u_1, u_2, u_3, u_4$ với công sai $d$. Ta có $u_1 + u_2 + u_3 + u_4 = 2(u_1 + u_4) = 360°$ nên $u_1 + u_4 = 180°$. Vì $u_4 = 5u_1$ nên $u_1 = 30°$, $u_4 = 150°$, $d = \dfrac{150° - 30°}{3} = 40°$. Góc lớn thứ hai là $u_3 = 30° + 80° = 110°$.
+#VDC t4 TD,GQ
+Q Có bao nhiêu cách viết số $2025$ thành tổng của ít nhất hai số nguyên dương liên tiếp (hai cách chỉ khác nhau thứ tự số hạng được coi là một)?
+A 14
+V cnt(n=>n>=2&&(2025-n*(n-1)/2)>0&&(2025-n*(n-1)/2)%n===0,2,70)
+E Giả sử $2025$ là tổng của $n$ số nguyên dương liên tiếp bắt đầu từ $a$ $(n \ge 2, a \ge 1)$. Các số này lập thành cấp số cộng có $d = 1$ nên $\dfrac{n}{2}(2a + n - 1) = 2025$, hay $n(2a + n - 1) = 4050$. Đặt $p = 2a + n - 1$ thì $np = 4050$, $p > n$ và $a = \dfrac{p - n + 1}{2}$ nguyên dương khi $p$, $n$ khác tính chẵn lẻ. Vì $4050 = 2 \cdot 3^4 \cdot 5^2$ chỉ chứa một thừa số $2$ nên trong hai thừa số $n$, $p$ luôn có một số chẵn và một số lẻ. Số ước nguyên dương của $4050$ là $2 \cdot 5 \cdot 3 = 30$, chia thành $15$ cặp $(n; p)$ với $n < p$. Loại cặp có $n = 1$, còn $14$ cách.
+#VD t4 TD,GQ
+Q Tính tổng $S = 100^2 - 99^2 + 98^2 - 97^2 + \ldots + 2^2 - 1^2$.
+M phải nhóm từng cặp để đưa về tổng của cấp số cộng
+A 5050
+V [...Array(100)].reduce((s,_,i)=>s+(i%2?1:-1)*(i+1)**2,0)
+E Nhóm từng cặp: $100^2 - 99^2 = 199$, $98^2 - 97^2 = 195$, …, $2^2 - 1^2 = 3$. Có $50$ cặp, giá trị các cặp lập thành cấp số cộng với $u_1 = 199$, $d = -4$, $u_{50} = 3$. Vậy $S = \dfrac{50(199 + 3)}{2} = 5050$.
+#VD t6 MH,GQ tt
+Q Khung một mái nhà có dạng tam giác $ABC$ vuông tại $B$. Đáy $AB$ được chia thành $9$ đoạn bằng nhau, tại mỗi điểm chia dựng một thanh chống thẳng đứng nối đáy với cạnh $AC$; thanh cuối cùng là $BC$ dài $2,7$ m (hình bên). Tính tổng độ dài của $9$ thanh thẳng đứng, kể cả thanh $BC$ (đơn vị: mét).
+F {u:42,...(()=>{const p={A:[0,0,'w'],B:[8.1,0,'e'],C:[8.1,2.7,'ne']},sg=['A B','A C','B C'];for(let i=1;i<9;i++){p['a'+i]=[0.9*i,0];p['b'+i]=[0.9*i,0.3*i];sg.push('a'+i+' b'+i+' 0 #1565c0')}return {p,sg}})(),tx:[[8.65,1.35,'2,7 m']]}
+A 13,5
+V rd([...Array(9)].reduce((s,_,i)=>s+2.7*(i+1)/9,0),6)
+E Các thanh thẳng đứng song song với $BC$ nên theo định lí Thalès, thanh thứ $k$ tính từ $A$ dài $\dfrac{k}{9} \cdot 2,7 = 0,3k$ (m). Độ dài các thanh lập thành cấp số cộng có $u_1 = 0,3$, $u_9 = 2,7$. Tổng độ dài là $S_9 = \dfrac{9(0,3 + 2,7)}{2} = 13,5$ (m).

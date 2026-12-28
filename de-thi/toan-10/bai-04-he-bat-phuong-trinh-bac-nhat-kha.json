@@ -1,0 +1,325 @@
+{
+  "grade": 10,
+  "chapter": "Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+  "topic": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+  "exams": [
+    {
+      "slug": "toan10-bai04-he-bat-phuong-trinh-bac-nhat-hai-an-kha-01",
+      "title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): đọc miền nghiệm, tìm tham số, giá trị lớn nhất, nhỏ nhất trên miền đa giác và các bài toán tối ưu.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Kiểm tra và tìm nghiệm của hệ",
+          "kien_thuc": "Nghiệm của hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để cặp số $(2; m)$ là nghiệm của hệ bất phương trình $\\begin{cases} x - y \\le  3 \\\\ x + 2y < 10 \\end{cases}$ là",
+          "options": [
+            "$-1 < m \\le  4$",
+            "$m \\ge  -1$",
+            "$m < 4$",
+            "$-1 \\le  m < 4$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Thay $x = 2$, $y = m$: $2 - m \\le  3$ và $2 + 2m < 10$, tức là $m \\ge  -1$ và $m < 4$. Vậy $-1 \\le  m < 4$. Phương án B và C mới chỉ giải một bất phương trình của hệ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phần được tô màu (kể cả hai tia biên) ở hình bên biểu diễn miền nghiệm của hệ bất phương trình nào sau đây?",
+          "image": "hinh/bai-04/kha-cau-02.svg",
+          "options": [
+            "$\\begin{cases} x + y \\ge  2 \\\\ x - y \\ge  -2 \\end{cases}$",
+            "$\\begin{cases} x + y \\ge  2 \\\\ x - y \\le  -2 \\end{cases}$",
+            "$\\begin{cases} x + y \\le  2 \\\\ x - y \\ge  -2 \\end{cases}$",
+            "$\\begin{cases} x + y \\le  2 \\\\ x - y \\le  -2 \\end{cases}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Đường thẳng qua $(2; 0)$, $(0; 2)$ là $x + y = 2$; đường thẳng qua $(-2; 0)$, $(0; 2)$ là $x - y = -2$. Điểm $(3; 1)$ thuộc phần tô màu, có $3 + 1 = 4 \\ge  2$ và $3 - 1 = 2 \\ge  -2$. Vậy hệ cần tìm là hệ ở phương án A. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Bài toán hai ẩn trên miền đa giác, học sinh phải tự tìm miền nghiệm và các đỉnh",
+          "prompt": "Giá trị nhỏ nhất của biểu thức $F(x; y) = 2x - 3y$ trên miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge  0 \\\\ 0 \\le  y \\le  4 \\\\ x - y \\le  1 \\\\ x + 2y \\le  10 \\end{cases}$ bằng",
+          "options": [
+            "$-8$",
+            "$-12$",
+            "$-1$",
+            "$2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)};return lp([[-1,0,0],[0,-1,0],[0,1,4],[1,-1,1],[1,2,10]],(x,y)=>2*x-3*y)[0]})()",
+          "explanation": "Miền nghiệm là miền ngũ giác có các đỉnh $(0; 0)$, $(1; 0)$, $(4; 3)$, $(2; 4)$, $(0; 4)$. Giá trị của $F$ tại các đỉnh lần lượt là $0; 2; -1; -8; -12$. Vậy giá trị nhỏ nhất là $-12$. Phương án D là giá trị lớn nhất. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "yêu cầu học sinh tự biểu diễn miền nghiệm",
+          "prompt": "Miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ 2x + y \\le  8 \\\\ x + y \\le  6 \\end{cases}$ là một miền tứ giác. Đỉnh của miền tứ giác đó không nằm trên trục toạ độ nào là",
+          "options": [
+            "$(4; 2)$",
+            "$(3; 3)$",
+            "$(2; 4)$",
+            "$(3; 2)$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Các đỉnh của miền nghiệm là $(0; 0)$, $(4; 0)$, $(0; 6)$ và giao điểm của hai đường thẳng $2x + y = 8$, $x + y = 6$. Trừ từng vế hai phương trình được $x = 2$, suy ra $y = 4$. Phương án A đổi vai trò của $x$ và $y$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để hai điểm $A(1; 2)$ và $B(3; -1)$ đều thuộc miền nghiệm của hệ bất phương trình $\\begin{cases} 2x + y \\ge  m \\\\ x - y \\le  m + 1 \\end{cases}$ là",
+          "options": [
+            "$-2 \\le  m \\le  4$",
+            "$3 \\le  m \\le  4$",
+            "$3 \\le  m \\le  5$",
+            "$m \\ge  3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Với $A$: $4 \\ge  m$ và $-1 \\le  m + 1$, tức là $-2 \\le  m \\le  4$. Với $B$: $5 \\ge  m$ và $4 \\le  m + 1$, tức là $3 \\le  m \\le  5$. Kết hợp lại được $3 \\le  m \\le  4$. Phương án A và C mới chỉ xét một điểm. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Để trộn thức ăn cho đàn lợn, một trang trại dùng hai loại cám. Mỗi kilôgam cám loại $I$ chứa $3$ đơn vị chất đạm, $1$ đơn vị chất béo và có giá $20$ nghìn đồng; mỗi kilôgam cám loại $II$ chứa $1$ đơn vị chất đạm, $2$ đơn vị chất béo và có giá $15$ nghìn đồng. Hỗn hợp cần ít nhất $9$ đơn vị chất đạm, $8$ đơn vị chất béo và mỗi loại cám dùng không quá $10$ kg. Chi phí ít nhất để mua cám là",
+          "options": [
+            "$85$ nghìn đồng",
+            "$135$ nghìn đồng",
+            "$160$ nghìn đồng",
+            "$75$ nghìn đồng"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Gọi $x$, $y$ là số kilôgam cám loại $I$, loại $II$. Ta có $0 \\le  x \\le  10$, $0 \\le  y \\le  10$, $3x + y \\ge  9$, $x + 2y \\ge  8$. Miền nghiệm là miền đa giác có các đỉnh $(0; 9)$, $(2; 3)$, $(8; 0)$, $(10; 0)$, $(10; 10)$, $(0; 10)$.\nChi phí $F = 20x + 15y$ (nghìn đồng) tại các đỉnh lần lượt là $135; 85; 160; 200; 350; 150$. Vậy chi phí ít nhất là $85$ nghìn đồng, khi mua $2$ kg cám loại $I$ và $3$ kg cám loại $II$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Kiểm tra và tìm nghiệm của hệ",
+          "kien_thuc": "Nghiệm của hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hệ bất phương trình nào sau đây nhận cặp số $(-1; 2)$ là nghiệm nhưng không nhận cặp số $(0; 0)$ là nghiệm?",
+          "options": [
+            "$\\begin{cases} x + y \\ge  0 \\\\ x - y \\le  0 \\end{cases}$",
+            "$\\begin{cases} x + y > 1 \\\\ x - y < 0 \\end{cases}$",
+            "$\\begin{cases} 2x + y \\ge  1 \\\\ x - y < 0 \\end{cases}$",
+            "$\\begin{cases} x + y \\ge  1 \\\\ x - y < 0 \\end{cases}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Với hệ ở phương án D: cặp $(-1; 2)$ cho $1 \\ge  1$ và $-3 < 0$ (đúng); cặp $(0; 0)$ cho $0 \\ge  1$ (sai). Hệ ở phương án A nhận cả hai cặp số là nghiệm. Hệ ở phương án B và C không nhận $(-1; 2)$ vì $1 > 1$ sai, $2 \\cdot  (-1) + 2 = 0 \\ge  1$ sai. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Hệ bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự liệt kê",
+          "prompt": "Số cặp số nguyên dương $(x; y)$ là nghiệm của hệ bất phương trình $\\begin{cases} x + y \\le  6 \\\\ x - y > 0 \\end{cases}$ là",
+          "options": [
+            "$9$",
+            "$15$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const dc=f=>{let n=0;for(let x=-40;x<=40;x++)for(let y=-40;y<=40;y++)if(f(x,y))n++;return n};return dc((x,y)=>x>0&&y>0&&x+y<=6&&x>y)})()",
+          "explanation": "Với $y = 1$: $1 < x \\le  5$ có $4$ cặp. Với $y = 2$: $2 < x \\le  4$ có $2$ cặp. Với $y \\ge  3$: $x > 3$ nên $x + y > 6$, không có cặp nào. Vậy có $4 + 2 = 6$ cặp số. Phương án A tính cả các cặp có $x = y$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ x + y \\le  5 \\\\ 2x + y \\le  8 \\end{cases}$ là miền tứ giác OABC (kể cả các cạnh) ở hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-04/kha-cau-09.svg",
+          "options": [
+            "Đỉnh $B$ có toạ độ là $(3; 2)$.",
+            "Giá trị lớn nhất của $F(x; y) = 3x + 2y$ trên miền tứ giác bằng $12$.",
+            "Diện tích của miền tứ giác OABC bằng $11{,}5$.",
+            "Biểu thức $G(x; y) = x + y$ đạt giá trị lớn nhất trên miền tứ giác tại duy nhất một điểm."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)},dt=v=>{const g=v.reduce((s,p)=>[s[0]+p[0]/v.length,s[1]+p[1]/v.length],[0,0]);const w=[...v].sort((a,b)=>Math.atan2(a[1]-g[1],a[0]-g[0])-Math.atan2(b[1]-g[1],b[0]-g[0]));return Math.round(1e9*Math.abs(w.reduce((s,p,i)=>{const q=w[(i+1)%w.length];return s+p[0]*q[1]-p[1]*q[0]},0))/2)/1e9},bn=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])<1e-9,ok=(a,b)=>Math.abs(a-b)<1e-9;return (K=>[dn(K).some(v=>bn(v,[3,2])),lp(K,(x,y)=>3*x+2*y)[1]===12,dt(dn(K))===11.5,dn(K).filter(v=>ok(v[0]+v[1],5)).length===1])([[-1,0,0],[0,-1,0],[1,1,5],[2,1,8]])})()",
+          "explanation": "a) Đúng. $B$ là giao điểm của hai đường thẳng $x + y = 5$ và $2x + y = 8$; trừ từng vế được $x = 3$, suy ra $y = 2$.\nb) Sai. Giá trị của $F$ tại $O$, $A(4; 0)$, $B(3; 2)$, $C(0; 5)$ lần lượt là $0; 12; 13; 10$ nên giá trị lớn nhất là $13$.\nc) Đúng. Chia thành hai tam giác: $S_{OAB} = \\dfrac{1}{2} \\cdot  4 \\cdot  2 = 4$ và $S_{OBC} = \\dfrac{1}{2} \\cdot  5 \\cdot  3 = 7{,}5$. Tổng bằng $11{,}5$.\nd) Sai. $G \\le  5$ và $G = 5$ tại mọi điểm của cạnh $BC$, nên có vô số điểm."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bác Lâm có $15$ triệu đồng để mua gà giống và vịt giống về nuôi trong khu chuồng chứa được tối đa $200$ con. Tổng chi phí nuôi mỗi con gà (gồm cả giống) là $60$ nghìn đồng, mỗi con vịt là $90$ nghìn đồng; tiền lãi mỗi con gà là $40$ nghìn đồng, mỗi con vịt là $50$ nghìn đồng. Gọi $x$, $y$ lần lượt là số gà, số vịt bác nuôi. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Điều kiện về tiền vốn là $2x + 3y \\le  500$.",
+            "Bác Lâm có thể nuôi $120$ con gà và $90$ con vịt.",
+            "Nếu nuôi $150$ con gà thì bác nuôi được nhiều nhất $50$ con vịt.",
+            "Tiền lãi nhiều nhất bác có thể thu được là $9$ triệu đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)},ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return (f=>[ok(60/30,2)&&90/30===3&&15000/30===500,f(120,90),Math.max(...ints(y=>f(150,y),0,300))===50,lp([[-1,0,0],[0,-1,0],[1,1,200],[60,90,15000]],(x,y)=>40*x+50*y)[1]===9000])((x,y)=>x+y<=200&&60*x+90*y<=15000)})()",
+          "explanation": "a) Đúng. $60x + 90y \\le  15 \\, 000$ (nghìn đồng), chia hai vế cho $30$ được $2x + 3y \\le  500$.\nb) Sai. Tổng số con là $210 > 200$ nên vượt quá sức chứa của chuồng.\nc) Đúng. Theo sức chứa: $y \\le  50$. Theo tiền vốn: $300 + 3y \\le  500$ hay $y \\le  66{,}6…$ Cả hai điều kiện cùng thoả mãn khi $y \\le  50$.\nd) Đúng. $F = 40x + 50y$. Các đỉnh của miền nghiệm là $(0; 0)$, $(200; 0)$, $(100; 100)$, $\\left(0; \\dfrac{500}{3}\\right)$; giá trị của $F$ lần lượt là $0; 8000; 9000$ và khoảng $8333$. Lớn nhất là $9000$ nghìn đồng, tức là $9$ triệu đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "đề đã cho toạ độ các đỉnh, chỉ cần thay số",
+          "prompt": "Miền nghiệm của một hệ bất phương trình là miền tứ giác ABCD với $A(0; 1)$, $B(2; -1)$, $C(4; 3)$, $D(1; 4)$. Tìm giá trị lớn nhất của biểu thức $F(x; y) = 4x - y$ trên miền tứ giác đó.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "Math.max(...[[0,1],[2,-1],[4,3],[1,4]].map(([x,y])=>4*x-y))",
+          "explanation": "Tại $A$: $F = -1$; tại $B$: $F = 9$; tại $C$: $F = 13$; tại $D$: $F = 0$. Giá trị lớn nhất đạt được tại một đỉnh nên bằng $13$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $m$ để điểm $M(m; 3)$ thuộc miền nghiệm của hệ bất phương trình $\\begin{cases} 2x - y < 9 \\\\ x + 4y \\ge  7 \\end{cases}$?",
+          "answer": [
+            "11"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>2*m-3<9&&m+12>=7)})()",
+          "explanation": "Thay toạ độ của $M$: $2m - 3 < 9$ và $m + 12 \\ge  7$, tức là $-5 \\le  m < 6$. Các số nguyên từ $-5$ đến $5$ gồm $11$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "yêu cầu học sinh tự biểu diễn miền nghiệm rồi tính diện tích",
+          "prompt": "Tính diện tích của miền nghiệm của hệ bất phương trình $\\begin{cases} y \\ge  0 \\\\ x - y \\ge  -2 \\\\ x + y \\le  6 \\end{cases}$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là $1$).",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},dt=v=>{const g=v.reduce((s,p)=>[s[0]+p[0]/v.length,s[1]+p[1]/v.length],[0,0]);const w=[...v].sort((a,b)=>Math.atan2(a[1]-g[1],a[0]-g[0])-Math.atan2(b[1]-g[1],b[0]-g[0]));return Math.round(1e9*Math.abs(w.reduce((s,p,i)=>{const q=w[(i+1)%w.length];return s+p[0]*q[1]-p[1]*q[0]},0))/2)/1e9};return dt(dn([[0,-1,0],[-1,1,2],[1,1,6]]))})()",
+          "explanation": "Miền nghiệm là miền tam giác có ba đỉnh $A(-2; 0)$, $B(6; 0)$ và $C$ là giao điểm của $x - y = -2$ với $x + y = 6$, tức là $C(2; 4)$. Đáy $AB = 8$, chiều cao hạ từ $C$ bằng $4$ nên diện tích là $\\dfrac{1}{2} \\cdot  8 \\cdot  4 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một công ty thuê xe chở ít nhất $180$ người và $12$ tấn hàng. Mỗi xe loại $A$ chở tối đa $30$ người và $1$ tấn hàng, giá thuê $5$ triệu đồng; mỗi xe loại $B$ chở tối đa $15$ người và $2$ tấn hàng, giá thuê $4$ triệu đồng. Nơi cho thuê có $10$ xe mỗi loại. Hỏi số tiền thuê xe ít nhất là bao nhiêu triệu đồng?",
+          "answer": [
+            "36"
+          ],
+          "points": 0.5,
+          "verify": "Math.min(...[...Array(121).keys()].map(i=>[i%11,Math.floor(i/11)]).filter(([x,y])=>30*x+15*y>=180&&x+2*y>=12).map(([x,y])=>5*x+4*y))",
+          "explanation": "Gọi $x$, $y$ là số xe loại $A$, loại $B$. Ta có $0 \\le  x \\le  10$, $0 \\le  y \\le  10$; $30x + 15y \\ge  180$ hay $2x + y \\ge  12$; $x + 2y \\ge  12$.\nMiền nghiệm là miền tứ giác có các đỉnh $(1; 10)$, $(4; 4)$, $(10; 1)$, $(10; 10)$. Số tiền thuê xe $F = 5x + 4y$ (triệu đồng) tại các đỉnh lần lượt là $45; 36; 54; 90$.\nVậy số tiền ít nhất là $36$ triệu đồng, khi thuê $4$ xe loại $A$ và $4$ xe loại $B$."
+        }
+      ]
+    }
+  ]
+}

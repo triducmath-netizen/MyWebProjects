@@ -1,0 +1,334 @@
+{
+  "grade": 10,
+  "chapter": "Chương IV. Vectơ",
+  "topic": "Bài 7. Các khái niệm mở đầu",
+  "exams": [
+    {
+      "slug": "toan10-bai07-vecto-cac-khai-niem-mo-dau-gioi-01",
+      "title": "Bài 7. Các khái niệm mở đầu — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): đếm vectơ, vectơ bằng nhau trong bài toán hình học, độ dài vectơ và bài toán thực tế mức nâng cao.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số vectơ thoả mãn điều kiện",
+          "kien_thuc": "Vectơ, vectơ-không, vectơ cùng phương và vectơ bằng nhau",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho lục giác đều ABCDEF có tâm $O$ như hình bên. Số vectơ khác vectơ-không, có điểm đầu và điểm cuối thuộc tập hợp $\\{A; B; C; D; E; F; O\\}$ và cùng phương với vectơ $\\overrightarrow{OA}$ (kể cả $\\overrightarrow{OA}$) là",
+          "image": "hinh/bai-07/gioi-cau-01.svg",
+          "options": [
+            "$9$",
+            "$10$",
+            "$6$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sd=x=>Math.sin(x*Math.PI/180),cd=x=>Math.cos(x*Math.PI/180),vv=(p,q)=>[q[0]-p[0],q[1]-p[1]],cp=(u,v)=>Math.abs(u[0]*v[1]-u[1]*v[0])<1e-9;return ((P)=>P.flatMap((p,i)=>P.map((q,j)=>i!==j&&cp(vv(p,q),P[1]))).filter(x=>x).length)([[0,0],...[120,60,0,300,240,180].map(d=>[cd(d),sd(d)])])})()",
+          "explanation": "Các vectơ cùng phương với $\\overrightarrow{OA}$ có giá là đường thẳng $AD$, $BC$ hoặc $EF$. Trên đường thẳng $AD$ có ba điểm $A$, $O$, $D$ cho $3 \\cdot  2 = 6$ vectơ. Mỗi đường thẳng $BC$, $EF$ cho $2$ vectơ. Vậy có $6 + 2 + 2 = 10$ vectơ. Phương án C bỏ sót các vectơ có giá song song với $AD$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét hai vectơ cùng phương, cùng hướng, ngược hướng",
+          "kien_thuc": "Hai vectơ cùng phương, cùng hướng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho ba điểm phân biệt $A$, $B$, $C$ sao cho $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ ngược hướng, $AB = 2$, $AC = 3$. Độ dài của vectơ $\\overrightarrow{BC}$ bằng",
+          "options": [
+            "$1$",
+            "$6$",
+            "$5$",
+            "$\\sqrt{13}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "Math.abs(-3-2)",
+          "explanation": "Hai vectơ $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ ngược hướng nên $A$ nằm giữa $B$ và $C$. Do đó $BC = AB + AC = 5$. Phương án A là trường hợp $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ cùng hướng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết, sử dụng hai vectơ bằng nhau",
+          "kien_thuc": "Hai vectơ bằng nhau",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "vẽ hình sẽ lộ thứ tự các đỉnh",
+          "prompt": "Cho bốn điểm $A$, $B$, $C$, $D$ trong đó không có ba điểm nào thẳng hàng và $\\overrightarrow{AB} = \\overrightarrow{CD}$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Tứ giác ABDC là hình bình hành.",
+            "Tứ giác ABCD là hình bình hành.",
+            "Tứ giác ACBD là hình bình hành.",
+            "Tứ giác ADBC là hình bình hành."
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ nên $AB$ và $CD$ song song, bằng nhau, đồng thời $B$ và $D$ nằm về cùng một phía của đường thẳng $AC$. Vì vậy tứ giác ABDC là hình bình hành. ABCD là hình bình hành khi $\\overrightarrow{AB} = \\overrightarrow{DC}$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính độ dài vectơ",
+          "kien_thuc": "Độ dài của vectơ",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án",
+          "prompt": "Cho hai điểm phân biệt $A$ và $B$. Tập hợp các điểm $M$ thoả mãn $|\\overrightarrow{MA}| = |\\overrightarrow{MB}|$ là",
+          "options": [
+            "trung điểm của đoạn thẳng $AB$.",
+            "đường tròn đường kính $AB$.",
+            "đường thẳng $AB$.",
+            "đường trung trực của đoạn thẳng $AB$."
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$|\\overrightarrow{MA}| = |\\overrightarrow{MB}|$ khi và chỉ khi $MA = MB$, tức là $M$ cách đều hai điểm $A$ và $B$. Tập hợp các điểm $M$ là đường trung trực của đoạn thẳng $AB$. Trung điểm của $AB$ chỉ là một trong các điểm đó. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm số vectơ thoả mãn điều kiện",
+          "kien_thuc": "Vectơ, vectơ-không, vectơ cùng phương và vectơ bằng nhau",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hình bên là lưới gồm $9$ điểm, hai điểm liền nhau trên cùng một hàng hoặc một cột cách nhau $1$ đơn vị. Số vectơ có điểm đầu và điểm cuối là các điểm của lưới và có độ dài bằng $\\sqrt{2}$ là",
+          "image": "hinh/bai-07/gioi-cau-05.svg",
+          "options": [
+            "$8$",
+            "$4$",
+            "$16$",
+            "$12$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const vv=(p,q)=>[q[0]-p[0],q[1]-p[1]],dd=v=>Math.hypot(v[0],v[1]),ok=(a,b)=>Math.abs(a-b)<1e-9;return (P=>P.flatMap(p=>P.map(q=>ok(dd(vv(p,q)),Math.sqrt(2)))).filter(x=>x).length)([0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j])))})()",
+          "explanation": "Vectơ có độ dài $\\sqrt{2}$ có giá là đường chéo của một ô vuông cạnh $1$. Lưới có $4$ ô vuông, mỗi ô có $2$ đường chéo, mỗi đường chéo cho $2$ vectơ. Vậy có $4 \\cdot  2 \\cdot  2 = 16$ vectơ. Phương án A chỉ đếm số đường chéo. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biểu thị lực, vận tốc, độ dịch chuyển bằng vectơ",
+          "kien_thuc": "Vận dụng vectơ trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một tàu khởi hành từ cảng $A$, đi thẳng về hướng đông $4$ hải lí đến vị trí $B$ rồi đi thẳng về hướng bắc $4\\sqrt{3}$ hải lí đến vị trí $C$. Vectơ $\\overrightarrow{AC}$ có",
+          "options": [
+            "độ dài $8$ hải lí và hướng $N30^\\circ E$.",
+            "độ dài $8$ hải lí và hướng $N60^\\circ E$.",
+            "độ dài $4 + 4\\sqrt{3}$ hải lí và hướng $N30^\\circ E$.",
+            "độ dài $4\\sqrt{2}$ hải lí và hướng $N60^\\circ E$."
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tam giác $ABC$ vuông tại $B$ nên $AC = \\sqrt{4^2 + (4\\sqrt{3})^2} = 8$ (hải lí). $\\tan  \\widehat{BAC} = \\dfrac{4\\sqrt{3}}{4} = \\sqrt{3}$ nên $\\widehat{BAC} = 60^\\circ$. Đây là góc giữa $AC$ và hướng đông, do đó góc giữa $AC$ và hướng bắc là $90^\\circ - 60^\\circ = 30^\\circ$. Vậy hướng của $\\overrightarrow{AC}$ là $N30^\\circ E$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính độ dài vectơ",
+          "kien_thuc": "Độ dài của vectơ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 9$, $AC = 12$ và trọng tâm $G$ như hình bên. Độ dài của vectơ $\\overrightarrow{AG}$ bằng",
+          "image": "hinh/bai-07/gioi-cau-07.svg",
+          "options": [
+            "$7{,}5$",
+            "$2{,}5$",
+            "$10$",
+            "$5$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const dd=v=>Math.hypot(v[0],v[1]);return dd([12/3,9/3])})()",
+          "explanation": "$BC = \\sqrt{9^2 + 12^2} = 15$. Gọi $M$ là trung điểm của $BC$ thì $AM = \\dfrac{BC}{2} = 7{,}5$ và $AG = \\dfrac{2}{3}AM = 5$. Phương án A là độ dài $AM$, phương án B là độ dài $GM$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết, sử dụng hai vectơ bằng nhau",
+          "kien_thuc": "Hai vectơ bằng nhau",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tam giác nhọn $ABC$ nội tiếp đường tròn tâm $O$, $H$ là trực tâm của tam giác và $D$ là điểm đối xứng với $B$ qua $O$ như hình bên. Khẳng định nào sau đây đúng?",
+          "image": "hinh/bai-07/gioi-cau-08.svg",
+          "options": [
+            "$\\overrightarrow{AH} = \\overrightarrow{CD}$",
+            "$\\overrightarrow{AH} = \\overrightarrow{DC}$",
+            "$\\overrightarrow{AH} = \\overrightarrow{DA}$",
+            "$\\overrightarrow{CH} = \\overrightarrow{AD}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$BD$ là đường kính nên $DC \\perp  BC$ và $DA \\perp  AB$. Vì $H$ là trực tâm nên $AH \\perp  BC$, $CH \\perp  AB$. Do đó $AH$ song song với $DC$, $CH$ song song với $DA$, tứ giác AHCD là hình bình hành. Vậy $\\overrightarrow{AH} = \\overrightarrow{DC}$. Tương tự $\\overrightarrow{CH} = \\overrightarrow{DA}$ nên phương án D sai. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Nhận biết, sử dụng hai vectơ bằng nhau",
+          "kien_thuc": "Hai vectơ bằng nhau",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình bình hành ABCD. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $CD$; $AN$ và $CM$ lần lượt cắt $BD$ tại $E$ và $F$ như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-07/gioi-cau-09.svg",
+          "options": [
+            "$\\overrightarrow{AM} = \\overrightarrow{NC}$.",
+            "$\\overrightarrow{AN} = \\overrightarrow{CM}$.",
+            "$\\overrightarrow{DE} = \\overrightarrow{EF}$.",
+            "$|\\overrightarrow{EF}| = \\dfrac{1}{2}|\\overrightarrow{BD}|$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const vv=(p,q)=>[q[0]-p[0],q[1]-p[1]],cg=(...a)=>a.reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]),nh=(k,v)=>[k*v[0],k*v[1]],dd=v=>Math.hypot(v[0],v[1]),bn=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])<1e-9,ok=(a,b)=>Math.abs(a-b)<1e-9,C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return ((A,B,C,D)=>{const M=[(A[0]+B[0])/2,(A[1]+B[1])/2],N=[(C[0]+D[0])/2,(C[1]+D[1])/2],X=(p,q,r,s)=>{const u=vv(p,q),v=vv(r,s),t=((r[0]-p[0])*v[1]-(r[1]-p[1])*v[0])/(u[0]*v[1]-u[1]*v[0]);return cg(p,nh(t,u))},E=X(A,N,B,D),F=X(C,M,B,D);return [bn(vv(A,M),vv(N,C)),bn(vv(A,N),vv(C,M)),bn(vv(D,E),vv(E,F)),ok(dd(vv(E,F)),dd(vv(B,D))/2)]})([1,3],[7,3],[6,0],[0,0])})()",
+          "explanation": "a) Đúng. $AM$ và $NC$ song song, cùng bằng nửa cạnh của hình bình hành và cùng hướng.\nb) Sai. Tứ giác AMCN là hình bình hành nên $\\overrightarrow{AN} = \\overrightarrow{MC}$; vectơ $\\overrightarrow{CM}$ ngược hướng với $\\overrightarrow{AN}$.\nc) Đúng. Trong tam giác $DCF$, $N$ là trung điểm của $CD$ và $NE$ song song với $CF$ nên $E$ là trung điểm của $DF$.\nd) Sai. Tương tự ý c, $F$ là trung điểm của $BE$ nên $DE = EF = FB$, do đó $|\\overrightarrow{EF}| = \\dfrac{1}{3}|\\overrightarrow{BD}|$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Biểu thị lực, vận tốc, độ dịch chuyển bằng vectơ",
+          "kien_thuc": "Vận dụng vectơ trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trên lưới ô vuông ở hình bên, mỗi cạnh ô vuông ứng với $1$ km. Một ca nô xuất phát từ vị trí $M$ và chuyển động thẳng đều với vận tốc (tính theo giờ) được biểu diễn bởi vectơ $\\vec{v}$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-07/gioi-cau-10.svg",
+          "options": [
+            "$\\overrightarrow{MN}$ và $\\vec{v}$ cùng hướng.",
+            "Ca nô đến $N$ sau $3$ giờ.",
+            "Tốc độ của ca nô là $3$ km/h.",
+            "Ca nô có đi qua vị trí $K$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const dd=v=>Math.hypot(v[0],v[1]),tvh=(u,v)=>u[0]*v[0]+u[1]*v[1],cp=(u,v)=>Math.abs(u[0]*v[1]-u[1]*v[0])<1e-9,ok=(a,b)=>Math.abs(a-b)<1e-9;return ((v,a,k)=>[cp(v,a)&&tvh(v,a)>0,ok(dd(a)/dd(v),3),ok(dd(v),3),cp(v,k)])([2,1],[6,3],[4,3])})()",
+          "explanation": "a) Đúng. $\\vec{v}$ ứng với sang phải $2$ ô, lên trên $1$ ô; $\\overrightarrow{MN}$ ứng với sang phải $6$ ô, lên trên $3$ ô, nên hai vectơ cùng hướng.\nb) Đúng. $MN = \\sqrt{6^2 + 3^2} = 3\\sqrt{5}$ (km), $|\\vec{v}| = \\sqrt{5}$ (km/h) nên thời gian là $3\\sqrt{5} : \\sqrt{5} = 3$ (giờ).\nc) Sai. $|\\vec{v}| = \\sqrt{2^2 + 1^2} = \\sqrt{5}$ (km/h).\nd) Sai. $\\overrightarrow{MK}$ ứng với sang phải $4$ ô, lên trên $3$ ô nên không cùng phương với $\\vec{v}$, $K$ không nằm trên đường đi của ca nô."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm số vectơ thoả mãn điều kiện",
+          "kien_thuc": "Vectơ, vectơ-không, vectơ cùng phương và vectơ bằng nhau",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $n$ điểm phân biệt $(n \\ge  2)$. Biết có tất cả $90$ vectơ khác vectơ-không có điểm đầu và điểm cuối là hai trong $n$ điểm đó. Tìm $n$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n*(n-1)===90,2,60)[0]})()",
+          "explanation": "Có $n$ cách chọn điểm đầu và $n - 1$ cách chọn điểm cuối khác điểm đầu nên số vectơ là $n(n - 1) = 90 = 10 \\cdot  9$. Vì $n \\ge  2$ nên $n = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính độ dài vectơ",
+          "kien_thuc": "Độ dài của vectơ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình chữ nhật ABCD có $AB = 4$, $AD = 3$ và $M$ là điểm thay đổi trên đường thẳng $BD$ như hình bên. Tìm giá trị nhỏ nhất của độ dài vectơ $\\overrightarrow{CM}$.",
+          "image": "hinh/bai-07/gioi-cau-12.svg",
+          "answer": [
+            "2,4",
+            "2.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dl=(a,b,c,x,y)=>Math.abs(a*x+b*y+c)/Math.hypot(a,b);return dl(3,-4,0,4,0)})()",
+          "explanation": "$|\\overrightarrow{CM}| = CM$ nhỏ nhất khi $M$ là hình chiếu của $C$ trên đường thẳng $BD$. Khi đó $CM$ là đường cao của tam giác $BCD$ vuông tại $C$, $BD = \\sqrt{4^2 + 3^2} = 5$ nên $CM = \\dfrac{CB \\cdot  CD}{BD} = \\dfrac{3 \\cdot  4}{5} = 2{,}4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Nhận biết, sử dụng hai vectơ bằng nhau",
+          "kien_thuc": "Hai vectơ bằng nhau",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "hình vẽ sẽ lộ vị trí của điểm D",
+          "prompt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3$, $AC = 8$. Gọi $D$ là điểm thoả mãn $\\overrightarrow{AD} = \\overrightarrow{BC}$. Tính độ dài của vectơ $\\overrightarrow{BD}$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const vv=(p,q)=>[q[0]-p[0],q[1]-p[1]],cg=(...a)=>a.reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]),dd=v=>Math.hypot(v[0],v[1]),C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},A=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};return ((A,B,C)=>dd(vv(B,cg(A,vv(B,C)))))([0,0],[3,0],[0,8])})()",
+          "explanation": "$\\overrightarrow{AD} = \\overrightarrow{BC}$ nên tứ giác ADCB là hình bình hành, hai đường chéo $AC$ và $BD$ cắt nhau tại trung điểm $I$ của mỗi đường. Ta có $AI = \\dfrac{AC}{2} = 4$.\nTam giác $ABI$ vuông tại $A$ nên $BI = \\sqrt{3^2 + 4^2} = 5$. Vậy $|\\overrightarrow{BD}| = 2BI = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Biểu thị lực, vận tốc, độ dịch chuyển bằng vectơ",
+          "kien_thuc": "Vận dụng vectơ trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai địa điểm $A$ và $B$ nằm ở hai bên một con sông có hai bờ là hai đường thẳng song song, rộng $1$ km. $A$ cách bờ gần nhất $2$ km, $B$ cách bờ gần nhất $3$ km, khoảng cách giữa hình chiếu của $A$ và hình chiếu của $B$ trên một bờ sông là $12$ km (hình bên). Người ta xây một cây cầu $MN$ vuông góc với hai bờ và làm hai đoạn đường thẳng $AM$, $NB$. Độ dài ngắn nhất của tuyến đường AMNB là bao nhiêu kilômét?",
+          "image": "hinh/bai-07/gioi-cau-14.svg",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(Math.min(...[...Array(1201).keys()].map(i=>1+Math.hypot(i/100,2)+Math.hypot(12-i/100,3)))*100,0)/100})()",
+          "explanation": "Dựng điểm $A'$ sao cho $\\overrightarrow{AA'} = \\overrightarrow{MN}$. Vì cầu luôn vuông góc với bờ và dài $1$ km nên $A'$ cố định. Tứ giác $AA'NM$ là hình bình hành nên $AM = A'N$.\nĐộ dài tuyến đường là $AM + MN + NB = 1 + A'N + NB \\ge  1 + A'B$. Dấu bằng xảy ra khi $N$ là giao điểm của $A'B$ với bờ sông phía $B$.\nKhoảng cách từ $A'$ đến bờ phía $B$ là $2$ km nên theo phương vuông góc với bờ, $A'$ và $B$ cách nhau $2 + 3 = 5$ (km); theo phương song song với bờ, chúng cách nhau $12$ km. Do đó $A'B = \\sqrt{12^2 + 5^2} = 13$ (km). Vậy tuyến đường ngắn nhất dài $1 + 13 = 14$ (km)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+@chapter Chương III. Hệ thức lượng trong tam giác
+@topic Bài 6. Hệ thức lượng trong tam giác
+@file bai-06-he-thuc-luong-trong-tam-giac
+@slug bai06-he-thuc-luong-trong-tam-giac
+@hinh bai-06
+@t1 Dùng định lí côsin tính cạnh, tính góc | Định lí côsin
+@t2 Dùng định lí sin tính cạnh, góc, bán kính đường tròn ngoại tiếp | Định lí sin
+@t3 Tính diện tích tam giác | Các công thức tính diện tích tam giác
+@t4 Giải tam giác | Giải tam giác khi biết ba yếu tố
+@t5 Nhận dạng tam giác, bài toán tổng hợp | Kết hợp định lí côsin, định lí sin và công thức diện tích
+@t6 Đo khoảng cách, chiều cao trong thực tế | Vận dụng giải tam giác vào thực tế
+
+## tb ABDCBCAD định lí côsin, định lí sin, diện tích tam giác và bài toán đo đạc đơn giản.
+#NB t1 TD
+N hỏi công thức tổng quát, hình không giúp thêm
+Q Cho tam giác ABC có $BC = a$, $CA = b$, $AB = c$. Khẳng định nào sau đây đúng?
+* $a^2 = b^2 + c^2 - 2bc cos A$
+- $a^2 = b^2 + c^2 + 2bc cos A$
+- $a^2 = b^2 + c^2 - bc cos A$
+- $a^2 = b^2 + c^2 - 2bc sin A$
+V ((b,c,A)=>[b*b+c*c-2*b*c*cd(A),b*b+c*c+2*b*c*cd(A),b*b+c*c-b*c*cd(A),b*b+c*c-2*b*c*sd(A)].map(x=>ok(x,36)))(7,8,gc(6,7,8))
+E Theo định lí côsin: $a^2 = b^2 + c^2 - 2bc cos A$. Các phương án còn lại sai dấu, thiếu hệ số $2$ hoặc nhầm côsin với sin.
+#NB t2 TD
+N hỏi công thức tổng quát, hình không giúp thêm
+Q Cho tam giác ABC có $BC = a$ và bán kính đường tròn ngoại tiếp bằng $R$. Khẳng định nào sau đây đúng?
+* $\dfrac{a}{sin A} = 2R$
+- $\dfrac{a}{sin A} = R$
+- $\dfrac{a}{cos A} = 2R$
+- $a · sin A = 2R$
+V ((A,R)=>[6/sd(A)-2*R,6/sd(A)-R,6/cd(A)-2*R,6*sd(A)-2*R].map(x=>ok(x,0)))(gc(6,7,8),6*7*8/4/hr(6,7,8))
+E Theo định lí sin: $\dfrac{a}{sin A} = \dfrac{b}{sin B} = \dfrac{c}{sin C} = 2R$.
+#NB t3 TD
+N hỏi công thức tổng quát, hình không giúp thêm
+Q Cho tam giác ABC có $BC = a$, $CA = b$, $AB = c$ và diện tích $S$. Khẳng định nào sau đây đúng?
+* $S = \dfrac{1}{2}ab sin C$
+- $S = \dfrac{1}{2}ab cos C$
+- $S = ab sin C$
+- $S = \dfrac{1}{2}ab sin A$
+V [21*sd(gc(8,6,7)),21*cd(gc(8,6,7)),42*sd(gc(8,6,7)),21*sd(gc(6,7,8))].map(x=>ok(x,hr(6,7,8)))
+E Diện tích tam giác bằng nửa tích hai cạnh nhân với sin của góc xen giữa. Góc xen giữa hai cạnh $BC = a$ và $CA = b$ là góc C nên $S = \dfrac{1}{2}ab sin C$.
+#TH t1 GQ
+Q Cho tam giác ABC có $AB = 5$, $AC = 8$ và $<A> = 60°$ như hình bên. Độ dài cạnh BC bằng
+F tg(7,8,5,{nhan:['','8','5'],goc:['60°','','']})
+* $7$
+- $49$
+- $√{129}$
+- $√{89}$
+V rd(Math.sqrt(25+64-2*5*8*cd(60)),9)
+E $BC^2 = AB^2 + AC^2 - 2 · AB · AC · cos A = 25 + 64 - 2 · 5 · 8 · \dfrac{1}{2} = 49$ nên $BC = 7$. Phương án @3 dùng nhầm dấu cộng; phương án @4 bỏ quên số hạng chứa $cos A$.
+#TH t2 GQ
+N chỉ cần thay số vào định lí sin
+Q Tam giác ABC có $BC = 10$ và $<A> = 30°$. Bán kính đường tròn ngoại tiếp tam giác ABC bằng
+* $10$
+- $20$
+- $5$
+- $10√{3}$
+V rd(10/sd(30)/2,9)
+E Theo định lí sin: $2R = \dfrac{BC}{sin A} = 10 : \dfrac{1}{2} = 20$, suy ra $R = 10$. Phương án @2 là $2R$.
+#TH t3 GQ
+N chỉ cần thay số vào công thức Heron
+Q Diện tích của tam giác có độ dài ba cạnh là $13$, $14$, $15$ bằng
+* $84$
+- $42$
+- $168$
+- $21$
+V rd(hr(13,14,15),9)
+E Nửa chu vi $p = \dfrac{13 + 14 + 15}{2} = 21$. Theo công thức Heron: $S = √{21 · (21 - 13) · (21 - 14) · (21 - 15)} = √{21 · 8 · 7 · 6} = √{7056} = 84$. Phương án @4 là nửa chu vi.
+#NB t3 TD bm
+N chỉ cần thay số vào công thức S = pr
+Q Tam giác ABC có diện tích $S = 24$ và nửa chu vi $p = 12$. Bán kính đường tròn nội tiếp tam giác ABC bằng
+* $2$
+- $4$
+- $0,5$
+- $1$
+V 24/12
+E Từ $S = pr$ suy ra $r = \dfrac{S}{p} = \dfrac{24}{12} = 2$. Phương án @4 dùng nhầm chu vi thay cho nửa chu vi.
+#TH t6 MH,GQ tt
+Q Để đo khoảng cách giữa hai điểm A và B ở hai bên một cái hồ, người ta chọn điểm C rồi đo được $CA = 80$ m, $CB = 50$ m và $<ACB> = 60°$ như hình bên. Khoảng cách giữa A và B là
+F tg(80,70,50,{ten:['B','C','A'],nhan:['80 m','','50 m'],goc:['','60°',''],them:{ds:[],cv:[{x:'2.75+0.62*Math.cos(t)',y:'1.12+0.42*Math.sin(t)',a:0,b:2*Math.PI,c:'#5aa9e6',w:1.6}],tx:[[3.35,1.75,'hồ',{c:'#1565c0'}]]}})
+* $70$ m
+- $94$ m
+- $114$ m
+- $130$ m
+V rd(Math.sqrt(6400+2500-8000*cd(60)),9)
+E $AB^2 = CA^2 + CB^2 - 2 · CA · CB · cos C = 6400 + 2500 - 2 · 80 · 50 · \dfrac{1}{2} = 4900$, suy ra $AB = 70$ (m). Phương án @2 dùng định lí Pythagore như thể góc C vuông; phương án @3 dùng nhầm dấu cộng.
+#TH t5 GQ
+Q Cho tam giác ABC có $BC = 7$, $CA = 8$, $AB = 5$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F tg(7,8,5,{nhan:['7','8','5']})
++ $<A> = 60°$. || $cos A = \dfrac{8^2 + 5^2 - 7^2}{2 · 8 · 5} = \dfrac{1}{2}$ nên $<A> = 60°$.
++ Diện tích tam giác ABC bằng $10√{3}$. || $S = \dfrac{1}{2} · 8 · 5 · sin 60° = 10√{3}$.
+- Bán kính đường tròn ngoại tiếp tam giác ABC bằng $7√{3}$. || $R = \dfrac{BC}{2sin A} = \dfrac{7}{√{3}} = \dfrac{7√{3}}{3}$.
++ Bán kính đường tròn nội tiếp tam giác ABC bằng $√{3}$. || Nửa chu vi $p = 10$ nên $r = \dfrac{S}{p} = \dfrac{10√{3}}{10} = √{3}$.
+V [rd(gc(7,8,5),6)===60,ok(hr(7,8,5),10*Math.sqrt(3)),ok(7*8*5/4/hr(7,8,5),7*Math.sqrt(3)),ok(hr(7,8,5)/10,Math.sqrt(3))]
+#VD t6 MH,GQ tt
+Q Để đo chiều cao CH của một ngọn tháp, người ta chọn hai điểm A, B trên mặt đất sao cho A, B, H thẳng hàng (B nằm giữa A và H), $AB = 50$ m. Từ A và B nhìn đỉnh tháp C, góc tạo bởi tia nhìn và mặt đất lần lượt là $30°$ và $60°$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'sw'],B:[2.6,0,'s'],H:[3.9,0,'se'],C:[3.9,2.2517,'n']},sg:['A H','A C','B C','H C'],an:['H A C 30° 0.6','H B C 60° 0.35','A H C v'],tx:[[1.3,-0.3,'50 m']],u:58}
++ $<ABC> = 120°$. || $<ABC> = 180° - <CBH> = 180° - 60° = 120°$.
+- $<ACB> = 60°$. || $<ACB> = 180° - 30° - 120° = 30°$.
++ $BC = 50$ m. || Tam giác ABC có $<CAB> = <ACB> = 30°$ nên cân tại B, suy ra $BC = AB = 50$ m.
++ Chiều cao của tháp (làm tròn đến hàng đơn vị) là $43$ m. || Tam giác BCH vuông tại H nên $CH = BC · sin 60° = 25√{3} ≈ 43$ (m).
+V [180-60===120,180-30-120===60,ok(50*sd(30)/sd(30),50),rd(50*sd(60))===43]
+#TH t1 GQ
+N chỉ cần thay số vào hệ quả của định lí côsin
+Q Tam giác ABC có $BC = 7$, $CA = 3$, $AB = 5$. Góc A có số đo bằng bao nhiêu độ?
+A 120
+V rd(gc(7,3,5),6)
+E $cos A = \dfrac{CA^2 + AB^2 - BC^2}{2 · CA · AB} = \dfrac{9 + 25 - 49}{2 · 3 · 5} = -\dfrac{1}{2}$. Vậy $<A> = 120°$.
+#TH t2 GQ
+N hình vẽ sẽ lộ số đo góc cần tìm
+Q Tam giác ABC có $BC = 6$, $CA = 6√{2}$, $<A> = 30°$ và góc B tù. Góc B có số đo bằng bao nhiêu độ?
+A 135
+V rd(180-Math.asin(6*Math.sqrt(2)*sd(30)/6)*180/Math.PI,6)
+E Theo định lí sin: $\dfrac{BC}{sin A} = \dfrac{CA}{sin B}$, suy ra $sin B = \dfrac{CA · sin A}{BC} = \dfrac{6√{2} · \dfrac{1}{2}}{6} = \dfrac{√{2}}{2}$. Vì góc B tù nên $<B> = 135°$.
+#TH t3 GQ
+N chỉ cần thay số vào công thức diện tích
+Q Tam giác ABC có $AB = 6$, $AC = 10$ và $<A> = 150°$. Tính diện tích tam giác ABC.
+A 15
+V rd(0.5*6*10*sd(150),9)
+E $S = \dfrac{1}{2} · AB · AC · sin A = \dfrac{1}{2} · 6 · 10 · \dfrac{1}{2} = 15$.
+#VD t6 MH,GQ tt
+Q Hai tàu thuỷ cùng xuất phát từ cảng P, đi thẳng theo hai hướng tạo với nhau góc $120°$ như hình bên. Tàu thứ nhất đi với tốc độ $14$ km/h, tàu thứ hai đi với tốc độ $16$ km/h. Sau $2$ giờ, hai tàu cách nhau bao nhiêu kilômét?
+F {p:{P:[0,0,'s'],A:[-2.4249,1.4,'nw'],B:[2.7713,1.6,'ne']},vc:['P A','P B'],ds:['A B'],an:['A P B 120° 0.4'],tx:[[-1.75,0.55,'14 km/h'],[1.9,0.6,'16 km/h']],u:52}
+A 52
+V rd(Math.sqrt(28*28+32*32-2*28*32*cd(120)),9)
+E Sau $2$ giờ, hai tàu ở hai vị trí A, B với $PA = 28$ km, $PB = 32$ km. Theo định lí côsin: $AB^2 = 28^2 + 32^2 - 2 · 28 · 32 · \left(-\dfrac{1}{2}\right) = 784 + 1024 + 896 = 2704$, suy ra $AB = 52$ (km).
+
+## kha CABDACDB phối hợp định lí côsin, định lí sin, diện tích; nhận dạng tam giác và bài toán đo đạc.
+#TH t5 TD
+N vẽ hình đúng tỉ lệ sẽ lộ đáp án
+Q Tam giác có độ dài ba cạnh là $5$, $6$, $8$ là
+* tam giác tù.
+- tam giác nhọn.
+- tam giác vuông.
+- tam giác cân.
+V [64>25+36,64<25+36,64===25+36,false]
+E Góc lớn nhất đối diện với cạnh dài $8$. Côsin của góc này là $\dfrac{5^2 + 6^2 - 8^2}{2 · 5 · 6} = -\dfrac{1}{20} < 0$ nên đó là góc tù. Vậy tam giác là tam giác tù.
+#VD t3 GQ
+N hình vẽ không cho thêm dữ kiện
+Q Tam giác ABC có $AB = 8$, $AC = 5$, góc A nhọn và diện tích bằng $10√{3}$. Độ dài cạnh BC bằng
+* $7$
+- $√{129}$
+- $13$
+- $√{89}$
+V (A=>rd(Math.sqrt(89-80*cd(A)),6))(Math.asin(10*Math.sqrt(3)/20)*180/Math.PI)
+E Từ $S = \dfrac{1}{2} · 8 · 5 · sin A = 10√{3}$ suy ra $sin A = \dfrac{√{3}}{2}$. Vì góc A nhọn nên $<A> = 60°$. Do đó $BC^2 = 64 + 25 - 2 · 8 · 5 · \dfrac{1}{2} = 49$ và $BC = 7$. Phương án @2 ứng với $<A> = 120°$.
+#TH t2 GQ
+Q Cho tam giác ABC có $<A> = 75°$, $<B> = 45°$ và $AB = 6$ như hình bên. Độ dài cạnh AC bằng
+F tg(6*Math.sin(75*Math.PI/180)/Math.sin(Math.PI/3),6*Math.sin(Math.PI/4)/Math.sin(Math.PI/3),6,{nhan:['','','6'],goc:['75°','45°','']})
+* $2√{6}$
+- $3√{6}$
+- $3√{2}$
+- $6√{2}$
+V (x=>[2*Math.sqrt(6),3*Math.sqrt(6),3*Math.sqrt(2),6*Math.sqrt(2)].map(y=>ok(x,y)))(6*sd(45)/sd(60))
+E $<C> = 180° - 75° - 45° = 60°$. Theo định lí sin: $\dfrac{AC}{sin B} = \dfrac{AB}{sin C}$ nên $AC = \dfrac{6sin 45°}{sin 60°} = \dfrac{3√{2} · 2}{√{3}} = 2√{6}$. Phương án @2 viết ngược tỉ số.
+#VD t5 GQ,TD
+N vẽ hình sẽ lộ dạng của tam giác
+Q Tam giác ABC có $BC = a$, $CA = b$, $AB = c$ thoả mãn $a = 2b cos C$. Tam giác ABC là tam giác
+* cân tại A.
+- vuông tại A.
+- cân tại C.
+- cân tại B.
+V [[[6,5,5],[4,7,7]],[[5,4,3],[13,5,12]],[[5,5,6],[7,7,4]],[[5,4,5],[7,3,7]]].map(T=>T.every(([a,b,c])=>ok(a,2*b*cd(gc(c,a,b)))))
+E Theo hệ quả của định lí côsin: $cos C = \dfrac{a^2 + b^2 - c^2}{2ab}$. Thay vào giả thiết: $a = \dfrac{a^2 + b^2 - c^2}{a}$, suy ra $a^2 = a^2 + b^2 - c^2$, tức là $b = c$. Vậy $CA = AB$, tam giác ABC cân tại A.
+#TH t3 GQ
+N chỉ cần thay số vào công thức
+Q Bán kính đường tròn nội tiếp tam giác có độ dài ba cạnh $13$, $14$, $15$ bằng
+* $4$
+- $8$
+- $2$
+- $\dfrac{65}{8}$
+V rd(hr(13,14,15)/21,9)
+E Nửa chu vi $p = 21$; $S = √{21 · 8 · 7 · 6} = 84$. Từ $S = pr$ suy ra $r = \dfrac{84}{21} = 4$. Phương án @4 là bán kính đường tròn ngoại tiếp.
+#VD t6 MH,GQ tt
+Q Từ hai điểm A, B trên bờ sông cách nhau $40$ m, người ta nhìn một gốc cây C ở bờ bên kia và đo được $<CAB> = 75°$, $<CBA> = 45°$ như hình bên. Khoảng cách từ A đến gốc cây C (làm tròn đến hàng đơn vị của mét) là
+F {p:{A:[0,0,'s'],B:[4,0,'s'],C:[0.8453,3.1547,'n'],a1:[-0.8,0],b1:[4.8,0],a2:[-0.8,3.1547],b2:[4.8,3.1547]},fill:['a1 b1 b2 a2'],sg:['A B','A C','B C'],ds:['a1 b1','a2 b2'],an:['B A C 75° 0.45','A B C 45° 0.5'],tx:[[2,-0.25,'40 m'],[4.05,1.9,'sông',{c:'#1565c0'}]],u:52}
+* $33$ m
+- $45$ m
+- $49$ m
+- $28$ m
+V rd(40*sd(45)/sd(60),0)
+E $<ACB> = 180° - 75° - 45° = 60°$. Theo định lí sin: $AC = \dfrac{AB · sin B}{sin C} = \dfrac{40sin 45°}{sin 60°} ≈ 33$ (m). Phương án @2 là khoảng cách BC; phương án @3 viết ngược tỉ số.
+#VD t1 GQ
+Q Cho tam giác ABC có $AB = 5$, $AC = 7$, $BC = 8$ và M là trung điểm của BC như hình bên. Độ dài đoạn thẳng AM bằng
+F tg(8,7,5,{nhan:['','7','5'],them:{p:P=>({M:[P[2][0]/2,0,'s']}),sg:['A M']}})
+* $√{21}$
+- $√{61}$
+- $√{41}$
+- $√{37}$
+V (m=>[21,61,41,37].map(x=>ok(m,x)))(25+16-2*5*4*cd(gc(7,5,8)))
+E Trong tam giác ABC: $cos B = \dfrac{5^2 + 8^2 - 7^2}{2 · 5 · 8} = \dfrac{1}{2}$. Trong tam giác ABM có $BM = 4$: $AM^2 = 5^2 + 4^2 - 2 · 5 · 4 · \dfrac{1}{2} = 21$ nên $AM = √{21}$. Phương án @3 coi góc B vuông.
+#TH t1 GQ,TD
+N vẽ hình đúng tỉ lệ sẽ lộ đáp án
+Q Tam giác ABC có $BC = a$, $CA = b$, $AB = c$ thoả mãn $a^2 = b^2 + c^2 + bc$. Số đo góc A bằng
+* $120°$
+- $60°$
+- $150°$
+- $30°$
+V rd(gc(7,3,5),6)*(49===9+25+15)
+E $cos A = \dfrac{b^2 + c^2 - a^2}{2bc} = \dfrac{-bc}{2bc} = -\dfrac{1}{2}$ nên $<A> = 120°$. Phương án @2 quên dấu âm.
+#VD t5 GQ,TD
+Q Cho tam giác ABC có $AB = 3$, $AC = 5$, $<A> = 120°$ và AD là đường phân giác trong (D thuộc cạnh BC) như hình bên. Xét tính đúng sai của các khẳng định sau:
+F tg(7,5,3,{nhan:['','5','3'],goc:['','',''],co:5,them:{p:P=>({D:[P[2][0]*3/8,0,'s']}),sg:['A D'],an:['B A D 60° 0.35','D A C 60° 0.5']}})
++ $BC = 7$. || $BC^2 = 9 + 25 - 2 · 3 · 5 · \left(-\dfrac{1}{2}\right) = 49$.
+- Diện tích tam giác ABC bằng $\dfrac{15√{3}}{2}$. || $S = \dfrac{1}{2} · 3 · 5 · sin 120° = \dfrac{15√{3}}{4}$.
++ Bán kính đường tròn ngoại tiếp tam giác ABC bằng $\dfrac{7√{3}}{3}$. || $R = \dfrac{BC}{2sin A} = \dfrac{7}{√{3}} = \dfrac{7√{3}}{3}$.
++ $AD = \dfrac{15}{8}$. || $S_{ABC} = S_{ABD} + S_{ACD}$ nên $\dfrac{15√{3}}{4} = \dfrac{1}{2} · AD · (3 + 5) · sin 60° = 2√{3} · AD$, suy ra $AD = \dfrac{15}{8}$.
+V [ok(Math.sqrt(34-30*cd(120)),7),ok(hr(7,5,3),15*Math.sqrt(3)/2),ok(7/2/sd(120),7*Math.sqrt(3)/3),ok(hr(7,5,3)/(0.5*8*sd(60)),15/8)]
+#VD t6 MH,GQ tt
+Q Một con tàu xuất phát từ cảng A, đi thẳng về hướng đông $30$ km đến vị trí B, sau đó chuyển sang hướng $N30°E$ và đi thẳng thêm $50$ km đến vị trí C như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'s'],B:[1.95,0,'s'],C:[3.575,2.8146,'ne'],E:[4.2,0],F:[1.95,2.6],N:[0,2.6]},sg:['A B','B C'],ds:['A N','B F','B E','A C'],an:['F B C 30° 0.7'],tx:[[0.95,-0.27,'30 km'],[3.2,1.25,'50 km'],[0,2.8,'Bắc'],[1.95,2.8,'Bắc'],[4.65,0,'Đông']],u:55}
++ $<ABC> = 120°$. || Tia BC tạo với hướng bắc góc $30°$ về phía đông nên tạo với hướng đông góc $60°$. Tia BA hướng về phía tây nên $<ABC> = 180° - 60° = 120°$.
++ Khoảng cách từ C đến cảng A là $70$ km. || $AC^2 = 30^2 + 50^2 - 2 · 30 · 50 · \left(-\dfrac{1}{2}\right) = 4900$.
++ $cos <BAC> = \dfrac{11}{14}$. || $cos <BAC> = \dfrac{30^2 + 70^2 - 50^2}{2 · 30 · 70} = \dfrac{3300}{4200} = \dfrac{11}{14}$.
+- Từ cảng A, vị trí C nằm theo hướng $N38°E$ (làm tròn số đo góc đến hàng đơn vị). || $<BAC> ≈ 38°$ là góc với hướng đông, nên góc với hướng bắc khoảng $90° - 38° = 52°$, tức là hướng $N52°E$.
+V [90+30===120,ok(Math.sqrt(900+2500-3000*cd(120)),70),ok(cd(gc(50,30,70)),11/14),rd(90-gc(50,30,70))===38]
+#TH t3 GQ
+N chỉ cần thay số vào công thức diện tích
+Q Hình bình hành ABCD có $AB = 8$, $AD = 5$ và $<BAD> = 30°$. Tính diện tích hình bình hành đó.
+A 20
+V rd(8*5*sd(30),9)
+E Hai tam giác ABD và CDB bằng nhau nên diện tích hình bình hành là $2S_{ABD} = 2 · \dfrac{1}{2} · 8 · 5 · sin 30° = 20$.
+#TH t2 GQ
+N chỉ cần thay số vào định lí sin
+Q Tam giác ABC có góc A nhọn, $BC = 8$ và bán kính đường tròn ngoại tiếp bằng $5$. Tính $cos A$.
+A 0,6
+V rd(Math.sqrt(1-(8/10)**2),9)
+E Theo định lí sin: $sin A = \dfrac{BC}{2R} = \dfrac{8}{10} = 0,8$. Vì góc A nhọn nên $cos A = √{1 - 0,64} = 0,6$.
+#VD t4 GQ,TD
+N hình vẽ sẽ lộ đáp án
+Q Tam giác ABC có $BC = 7$, $AC = 8$, $<A> = 60°$ và góc B tù. Tính độ dài cạnh AB.
+A 3
+V rts(1,-8,15).filter(c=>49+c*c-64<0)[0]
+E Đặt $AB = c > 0$. Theo định lí côsin: $49 = 64 + c^2 - 2 · 8 · c · \dfrac{1}{2}$, tức là $c^2 - 8c + 15 = 0$, suy ra $c = 3$ hoặc $c = 5$.
+E Góc B tù khi $cos B < 0$, tức là $BC^2 + AB^2 < AC^2$ hay $49 + c^2 < 64$. Với $c = 3$: $58 < 64$ (thoả mãn); với $c = 5$: $74 > 64$ (loại). Vậy $AB = 3$.
+#VD t6 MH,GQ tt
+Q Một thửa ruộng hình tam giác có ba cạnh dài $130$ m, $140$ m và $150$ m như hình bên. Mỗi $100$ m² ruộng cần bón $2$ kg phân. Hỏi cần bao nhiêu kilôgam phân để bón cho cả thửa ruộng?
+F tg(140,150,130,{nhan:['140 m','150 m','130 m'],them:{fill:['A B C']}})
+A 168
+V rd(hr(130,140,150)/100*2,6)
+E Nửa chu vi $p = 210$ m. Diện tích thửa ruộng là $S = √{210 · 80 · 70 · 60} = 8400$ (m²). Lượng phân cần dùng là $\dfrac{8400}{100} · 2 = 168$ (kg).
+
+## gioi BDCAACBD bài toán tổng hợp về hệ thức lượng, nhận dạng tam giác và bài toán thực tế mức nâng cao.
+#VD t2 GQ,TD
+N vẽ hình đúng tỉ lệ sẽ lộ đáp án
+Q Tam giác ABC thoả mãn $\dfrac{sin A}{3} = \dfrac{sin B}{5} = \dfrac{sin C}{7}$. Số đo góc C bằng
+* $120°$
+- $135°$
+- $150°$
+- $60°$
+V rd(gc(7,3,5),6)
+E Theo định lí sin, $sin A = \dfrac{a}{2R}$, $sin B = \dfrac{b}{2R}$, $sin C = \dfrac{c}{2R}$ nên $\dfrac{a}{3} = \dfrac{b}{5} = \dfrac{c}{7} = k$ $(k > 0)$. Khi đó $cos C = \dfrac{9k^2 + 25k^2 - 49k^2}{2 · 3k · 5k} = -\dfrac{1}{2}$, suy ra $<C> = 120°$.
+#VD t3 GQ,TD
+N vẽ hình đúng tỉ lệ sẽ lộ đáp án
+Q Tam giác ABC có $BC = a$, $CA = b$, $AB = c$ và diện tích $S = \dfrac{a^2 + b^2 - c^2}{4}$. Số đo góc C bằng
+* $45°$
+- $30°$
+- $60°$
+- $135°$
+V [45,30,60,135].map(C=>{const a=5,b=7,c2=a*a+b*b-2*a*b*cd(C);return ok(0.5*a*b*sd(C),(a*a+b*b-c2)/4)})
+E Theo định lí côsin: $a^2 + b^2 - c^2 = 2ab cos C$ nên $S = \dfrac{1}{2}ab cos C$. Mặt khác $S = \dfrac{1}{2}ab sin C$. Suy ra $sin C = cos C$, do đó $<C> = 45°$.
+#VD t3 GQ
+N hình vẽ không cho thêm dữ kiện
+Q Tam giác ABC có $BC = 7$, $<A> = 60°$ và $AB + AC = 13$. Diện tích tam giác ABC bằng
+* $10√{3}$
+- $20√{3}$
+- $10$
+- $40√{3}$
+V (S=>[10*Math.sqrt(3),20*Math.sqrt(3),10,40*Math.sqrt(3)].map(x=>ok(x,S)))(0.5*(169-49)/3*sd(60))
+E Đặt $AB = c$, $AC = b$. Theo định lí côsin: $49 = b^2 + c^2 - bc = (b + c)^2 - 3bc = 169 - 3bc$, suy ra $bc = 40$. Vậy $S = \dfrac{1}{2}bc sin 60° = \dfrac{1}{2} · 40 · \dfrac{√{3}}{2} = 10√{3}$. Phương án @2 quên nhân $\dfrac{1}{2}$.
+#VD t5 GQ
+Q Cho tam giác ABC có $AB = 3$, $AC = 6$, $<BAC> = 60°$ và AD là đường phân giác trong (D thuộc cạnh BC) như hình bên. Độ dài đoạn thẳng AD bằng
+F tg(Math.sqrt(27),6,3,{nhan:['','6','3'],them:{p:P=>({D:[P[2][0]/3,0,'s']}),sg:['A D'],an:['B A D 30° 1.15','D A C 30° 0.75']}})
+* $2√{3}$
+- $3√{3}$
+- $4√{3}$
+- $√{3}$
+V (d=>[2,3,4,1].map(k=>ok(d,k*Math.sqrt(3))))(0.5*18*sd(60)/(0.5*9*sd(30)))
+E $S_{ABC} = S_{ABD} + S_{ACD}$ nên $\dfrac{1}{2} · 3 · 6 · sin 60° = \dfrac{1}{2} · 3 · AD · sin 30° + \dfrac{1}{2} · 6 · AD · sin 30°$. Do đó $\dfrac{9√{3}}{2} = \dfrac{9}{4}AD$, suy ra $AD = 2√{3}$. Phương án @2 là độ dài cạnh BC.
+#VD t5 GQ,TD
+N hình phụ thuộc giá trị cần tìm
+Q Số các số nguyên $x$ để ba số $5$, $7$, $x$ là độ dài ba cạnh của một tam giác nhọn là
+* $4$
+- $9$
+- $5$
+- $3$
+V cnt(x=>x>2&&x<12&&x*x<74&&x*x+25>49,1,60)
+E Điều kiện để có tam giác: $2 < x < 12$. Tam giác nhọn khi bình phương mỗi cạnh nhỏ hơn tổng bình phương hai cạnh kia: $x^2 < 5^2 + 7^2 = 74$ và $7^2 < 5^2 + x^2$ hay $x^2 > 24$ (điều kiện $5^2 < 7^2 + x^2$ luôn đúng). Do đó $x ∈ \{5; 6; 7; 8\}$, có $4$ số. Phương án @2 chỉ xét điều kiện để có tam giác.
+#VD t6 MH,GQ tt
+Q Một cây BC mọc thẳng đứng trên một sườn đồi nghiêng $15°$ so với phương nằm ngang. Từ điểm A trên sườn đồi, cách gốc cây B $20$ m, người ta nhìn ngọn cây C theo góc $45°$ so với phương nằm ngang như hình bên. Chiều cao của cây (làm tròn đến hàng đơn vị của mét) là
+F {p:{A:[0,0,'sw'],B:[3.8637,1.0353,'se'],C:[3.8637,3.8637,'n'],x:[4.9,0],d:[4.8296,1.2941]},sg:['A d','B C'],ds:['A x','A C'],an:['x A B 15° 1.3','x A C - 0.6'],tx:[[0.85,0.45,'45°',{c:'#1565c0'}],[2.45,0.97,'20 m']],u:55}
+* $14$ m
+- $20$ m
+- $28$ m
+- $10$ m
+V rd(20*sd(30)/sd(45),0)
+E $<BAC> = 45° - 15° = 30°$. Vì cây thẳng đứng nên góc giữa AC và BC là $<ACB> = 90° - 45° = 45°$. Theo định lí sin trong tam giác ABC: $BC = \dfrac{AB · sin 30°}{sin 45°} = 10√{2} ≈ 14$ (m).
+#TH t2 GQ
+N hình vẽ sẽ lộ số đo góc cần tìm
+Q Tam giác ABC có góc A tù, bán kính đường tròn ngoại tiếp bằng $R$ và $BC = R√{3}$. Số đo góc A bằng
+* $120°$
+- $150°$
+- $135°$
+- $60°$
+V rd(180-Math.asin(Math.sqrt(3)/2)*180/Math.PI,6)
+E Theo định lí sin: $sin A = \dfrac{BC}{2R} = \dfrac{√{3}}{2}$. Vì góc A tù nên $<A> = 120°$. Phương án @4 là trường hợp góc A nhọn.
+#VD t3 GQ
+Q Cho tam giác ABC. Điểm M thuộc cạnh AB sao cho $AM = \dfrac{1}{3}AB$, điểm N thuộc cạnh AC sao cho $AN = \dfrac{3}{4}AC$ như hình bên. Tỉ số diện tích của tam giác AMN và tam giác ABC bằng
+F tg(6,6.2,5,{them:{p:P=>({M:[P[0][0]*2/3,P[0][1]*2/3,'w'],N:[P[0][0]+0.75*(P[2][0]-P[0][0]),P[0][1]/4,'e']}),sg:['M N'],fill:['A M N']}})
+* $\dfrac{1}{4}$
+- $\dfrac{3}{4}$
+- $\dfrac{4}{9}$
+- $\dfrac{1}{3}$
+V 1/3*3/4
+E Hai tam giác có chung góc A nên $\dfrac{S_{AMN}}{S_{ABC}} = \dfrac{\dfrac{1}{2} · AM · AN · sin A}{\dfrac{1}{2} · AB · AC · sin A} = \dfrac{AM}{AB} · \dfrac{AN}{AC} = \dfrac{1}{3} · \dfrac{3}{4} = \dfrac{1}{4}$. Phương án @2 quên tỉ số $\dfrac{AM}{AB}$; phương án @3 lấy tỉ số chia cho nhau.
+#VD t5 GQ,TD
+Q Cho tam giác ABC có $AB = 7$, $BC = 8$, $CA = 9$ và M là trung điểm của BC như hình bên. Xét tính đúng sai của các khẳng định sau:
+F tg(8,9,7,{nhan:['','9','7'],them:{p:P=>({M:[P[2][0]/2,0,'s']}),sg:['A M']}})
++ $cos B = \dfrac{2}{7}$. || $cos B = \dfrac{7^2 + 8^2 - 9^2}{2 · 7 · 8} = \dfrac{32}{112} = \dfrac{2}{7}$.
++ $AM = 7$. || $AM^2 = AB^2 + BM^2 - 2 · AB · BM · cos B = 49 + 16 - 2 · 7 · 4 · \dfrac{2}{7} = 49$.
+- Diện tích tam giác ABC bằng $24√{5}$. || Nửa chu vi $p = 12$, $S = √{12 · 5 · 4 · 3} = √{720} = 12√{5}$.
++ Bán kính đường tròn nội tiếp tam giác ABC bằng $√{5}$. || $r = \dfrac{S}{p} = \dfrac{12√{5}}{12} = √{5}$.
+V [ok(cd(gc(9,7,8)),2/7),ok(Math.sqrt(65-56*cd(gc(9,7,8))),7),ok(hr(7,8,9),24*Math.sqrt(5)),ok(hr(7,8,9)/12,Math.sqrt(5))]
+#VD t6 MH,GQ tt
+Q Để tính khoảng cách giữa hai điểm C, D ở bờ bên kia một con sông, người ta chọn hai điểm A, B ở bờ bên này với $AB = 100$ m và đo được $<BAC> = 90°$, $<ABC> = 45°$, $<BAD> = 60°$, $<ABD> = 60°$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'s'],B:[3.4,0,'s'],C:[0,3.4,'n'],D:[1.7,2.9445,'n']},sg:['A B','A C','A D','B C','B D'],ds:['C D'],an:['B A D 60° 0.45','A B C 45° 0.95','A B D - 0.45','B A C v'],tx:[[1.7,-0.28,'100 m'],[2.72,0.28,'60°',{c:'#1565c0'}]],u:60}
++ $BC = 100√{2}$ m. || Tam giác ABC vuông tại A có $<ABC> = 45°$ nên vuông cân, $AC = AB = 100$ m và $BC = 100√{2}$ m.
++ $AD = 100$ m. || Tam giác ABD có hai góc bằng $60°$ nên là tam giác đều, $AD = AB = 100$ m.
+- $<CAD> = 45°$. || $<CAD> = <BAC> - <BAD> = 90° - 60° = 30°$.
+- Khoảng cách giữa C và D lớn hơn $60$ m. || $CD^2 = 100^2 + 100^2 - 2 · 100 · 100 · cos 30° ≈ 2679$ nên $CD ≈ 52$ (m).
+V [ok(100/cd(45),100*Math.sqrt(2)),ok(100*sd(60)/sd(60),100),90-60===45,Math.sqrt(20000*(1-cd(30)))>60]
+#VD t1 GQ
+N vẽ hình đúng tỉ lệ sẽ lộ đáp án
+Q Tam giác ABC có $AB = 4$, $AC = 6$ và đường trung tuyến $AM = √{10}$. Tính độ dài cạnh BC.
+A 8
+V ints(a=>ok(2*(16+36)-a*a,40),1,20)[0]
+E Đặt $BM = CM = x$. Vì $<AMB> + <AMC> = 180°$ nên $cos <AMB> = -cos <AMC>$. Theo định lí côsin: $16 = 10 + x^2 - 2x√{10}cos <AMB>$ và $36 = 10 + x^2 - 2x√{10}cos <AMC>$.
+E Cộng từng vế: $52 = 20 + 2x^2$, suy ra $x^2 = 16$ và $x = 4$. Vậy $BC = 2x = 8$.
+#VD t1 GQ
+N hình vẽ sẽ lộ đáp án
+Q Một tam giác có độ dài ba cạnh là $n - 2$, $n$, $n + 2$ (với $n$ là số tự nhiên) và góc lớn nhất bằng $120°$. Tính chu vi của tam giác đó.
+A 15
+V 3*ints(n=>n>4&&ok(cd(gc(n+2,n,n-2)),-0.5),5,60)[0]
+E Góc lớn nhất đối diện với cạnh $n + 2$. Theo định lí côsin: $(n + 2)^2 = (n - 2)^2 + n^2 + n(n - 2)$, tức là $n^2 + 4n + 4 = 3n^2 - 6n + 4$.
+E Do đó $2n^2 - 10n = 0$, mà $n > 2$ nên $n = 5$. Ba cạnh là $3$, $5$, $7$ và chu vi bằng $15$.
+#VD t3 GQ
+Q Cho tứ giác ABCD có hai đường chéo $AC = 8$, $BD = 10$ cắt nhau tại O và $<AOB> = 30°$ như hình bên. Tính diện tích tứ giác ABCD.
+F {p:{O:[0,0,'n'],A:[-1.6,0,'w'],C:[2,0,'e'],B:[-2.0785,1.2,'nw'],D:[1.8187,-1.05,'se']},sg:['A B','B C','C D','D A','A C','B D'],an:['A O B 30° 0.8'],u:58}
+A 20
+V rd(0.5*8*10*sd(30),9)
+E Bốn góc tại O bằng $30°$ hoặc $150°$, đều có sin bằng $\dfrac{1}{2}$. Diện tích tứ giác bằng tổng diện tích bốn tam giác OAB, OBC, OCD, ODA:
+E $S = \dfrac{1}{2} · \dfrac{1}{2}(OA · OB + OB · OC + OC · OD + OD · OA) = \dfrac{1}{4}(OA + OC)(OB + OD) = \dfrac{1}{4} · 8 · 10 = 20$.
+#VDC t6 MH,GQ tt
+Q Lúc đầu, tàu thứ nhất ở vị trí A, tàu thứ hai ở vị trí B cách A $14$ km. Tàu thứ nhất đi thẳng về phía B với tốc độ $20$ km/h; cùng lúc đó tàu thứ hai đi dọc theo tia $Bx$ với tốc độ $10$ km/h, biết $<ABx> = 60°$ (hình bên). Sau bao nhiêu phút thì khoảng cách giữa hai tàu nhỏ nhất?
+F {p:{A:[0,0,'s'],B:[4.2,0,'s'],x:[2.4,3.1177,'n!']},sg:['A B','B x'],an:['A B x 60° 0.5'],tx:[[2.1,-0.28,'14 km']],u:55}
+A 30
+V (d=>[...Array(421).keys()].map(i=>i/10).reduce((m,t)=>d(t/60)<d(m/60)-1e-12?t:m,0))(t=>(14-20*t)**2+(10*t)**2-(14-20*t)*10*t)
+E Sau $t$ giờ $(0 ≤ t ≤ 0,7)$, tàu thứ nhất ở M với $BM = 14 - 20t$, tàu thứ hai ở N với $BN = 10t$. Theo định lí côsin trong tam giác BMN:
+E $MN^2 = (14 - 20t)^2 + (10t)^2 - 2(14 - 20t) · 10t · \dfrac{1}{2} = 700t^2 - 700t + 196$.
+E Ta có $700t^2 - 700t + 196 = 700\left(t - \dfrac{1}{2}\right)^2 + 21 ≥ 21$. Dấu bằng xảy ra khi $t = \dfrac{1}{2}$.
+E Khi $t > 0,7$ thì tàu thứ nhất đã qua B, hai tàu ở hai phía và ngày càng xa nhau hơn nên khoảng cách không nhỏ hơn giá trị trên. Vậy sau $\dfrac{1}{2}$ giờ, tức là $30$ phút, hai tàu gần nhau nhất.

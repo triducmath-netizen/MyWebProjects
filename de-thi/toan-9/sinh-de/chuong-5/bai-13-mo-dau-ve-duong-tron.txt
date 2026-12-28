@@ -1,0 +1,348 @@
+@chapter Chương V. Đường tròn
+@topic Bài 13. Mở đầu về đường tròn
+@file bai-13-mo-dau-ve-duong-tron
+@slug bai13-mo-dau-ve-duong-tron
+@hinh bai-13
+@t1 Vị trí của điểm đối với đường tròn | So sánh khoảng cách đến tâm với bán kính
+@t2 Đường tròn trên mặt phẳng toạ độ | Tính khoảng cách từ một điểm đến tâm
+@t3 Các điểm cùng thuộc một đường tròn | Tam giác vuông, hình chữ nhật, hình vuông
+@t4 Tâm đối xứng của đường tròn | Hai điểm đối xứng qua tâm
+@t5 Trục đối xứng của đường tròn | Hai điểm đối xứng qua đường thẳng đi qua tâm
+@t6 Bài toán thực tế | Vùng phủ sóng, vùng tưới, vòm cửa, tìm tâm hình tròn
+
+## tb CADBDABC vị trí của điểm đối với đường tròn, tâm đối xứng, trục đối xứng, đường tròn đi qua các đỉnh của tam giác vuông, hình chữ nhật và bài toán thực tế.
+#NB t1 TD
+Q Cho đường tròn $(O; R)$ và điểm $M$ thoả mãn $OM < R$. Khẳng định nào sau đây đúng?
+N Câu hỏi khái niệm, không cần hình.
+* Điểm $M$ nằm trong đường tròn $(O; R)$
+- Điểm $M$ nằm trên đường tròn $(O; R)$
+- Điểm $M$ nằm ngoài đường tròn $(O; R)$
+- Điểm $M$ trùng với tâm $O$
+E Điểm $M$ nằm trong đường tròn $(O; R)$ khi $OM < R$, nằm trên khi $OM = R$, nằm ngoài khi $OM > R$.
+#NB t4 TD
+Q Khẳng định nào sau đây về đường tròn $(O)$ là đúng?
+N Câu hỏi khái niệm, không cần hình.
+* $(O)$ có đúng một tâm đối xứng là điểm $O$
+- $(O)$ không có tâm đối xứng
+- $(O)$ có đúng hai tâm đối xứng
+- $(O)$ có vô số tâm đối xứng
+E Đường tròn là hình có tâm đối xứng; tâm của đường tròn là tâm đối xứng duy nhất của nó.
+#NB t5 TD
+Q Đường thẳng nào sau đây luôn là trục đối xứng của đường tròn $(O)$?
+N Câu hỏi khái niệm, không cần hình.
+* Đường thẳng bất kì đi qua $O$
+- Đường thẳng bất kì đi qua một điểm thuộc $(O)$
+- Đường thẳng bất kì cắt $(O)$ tại hai điểm
+- Đường thẳng bất kì không đi qua $O$
+E Mỗi đường thẳng đi qua tâm của đường tròn là một trục đối xứng của nó. Đường thẳng không qua tâm thì không phải trục đối xứng.
+#TH t1 TD
+Q Cho đường tròn $(O; 5$ cm$)$ và ba điểm $A$, $B$, $C$ thoả mãn $OA = 3$ cm, $OB = 5$ cm, $OC = 6$ cm. Khẳng định nào sau đây đúng?
+N Đề đã cho đủ khoảng cách, không cần hình.
+* $A$ nằm trong, $B$ nằm trên, $C$ nằm ngoài đường tròn
+- $A$ nằm ngoài, $B$ nằm trên, $C$ nằm trong đường tròn
+- $A$ và $B$ nằm trong, $C$ nằm ngoài đường tròn
+- $A$ nằm trong, $B$ và $C$ nằm ngoài đường tròn
+E So sánh với bán kính $R = 5$ cm: $OA = 3 < 5$ nên $A$ nằm trong; $OB = 5$ nên $B$ nằm trên; $OC = 6 > 5$ nên $C$ nằm ngoài đường tròn.
+#TH t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, điểm nào sau đây thuộc đường tròn $(O; 5)$?
+N Tính khoảng cách từ toạ độ, không cần hình.
+* $M(3; -4)$
+- $N(5; 1)$
+- $P(2; 3)$
+- $Q(4; 4)$
+V [[3,-4],[5,1],[2,3],[4,4]].map(([x,y])=>ok(x*x+y*y,25))
+E Ta có $OM = \sqrt{3^2 + (-4)^2} = 5$ nên $M$ thuộc $(O; 5)$. Các điểm còn lại có $ON = \sqrt{26}$, $OP = \sqrt{13}$, $OQ = \sqrt{32}$ đều khác $5$.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm, $AC = 8$ cm (hình vẽ). Bán kính của đường tròn đi qua ba điểm $A$, $B$, $C$ là
+F {u:26,ci:[[3,4,5]],p:{A:[0,0,'sw'],B:[6,0,'se'],C:[0,8,'nw']},sg:['A B','B C','C A'],an:['B A C v'],tx:[[3.4,0.5,'6 cm'],[0.95,3.4,'8 cm']]}
+* $5$ cm
+- $10$ cm
+- $7$ cm
+- $4,8$ cm
+V sq(36+64)/2
+E Gọi $O$ là trung điểm $BC$. Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền nên $OA = OB = OC$, đường tròn cần tìm có đường kính $BC = \sqrt{6^2 + 8^2} = 10$ (cm). Bán kính là $5$ cm. Phương án @2 là đường kính.
+#TH t6 MH,GQ tt
+Q Một vòi phun tự động đặt cố định tưới được mọi điểm cách vòi không quá $8$ m. Cây nào sau đây không được vòi này tưới tới?
+N Bài so sánh khoảng cách, không cần hình.
+* Cây cách vòi $8,4$ m
+- Cây cách vòi $8$ m
+- Cây cách vòi $7,9$ m
+- Cây cách vòi $3,5$ m
+V [8.4,8,7.9,3.5].map(x=>x>8)
+E Vùng được tưới là hình tròn tâm tại vòi phun, bán kính $8$ m. Cây không được tưới nằm ngoài đường tròn này, tức là cách vòi hơn $8$ m. Cây cách vòi đúng $8$ m nằm trên đường tròn nên vẫn được tưới.
+#TH t5 TD
+Q Cho đường tròn $(O)$, đường thẳng $d$ đi qua $O$ và điểm $A$ thuộc $(O)$ nhưng không thuộc $d$. Gọi $B$ là điểm đối xứng với $A$ qua $d$ (hình vẽ). Khẳng định nào sau đây đúng?
+F {u:46,ci:[[0,0,2]],p:{O:[0,0,'sw'],A:pc(0,0,2,50,'ne'),B:pc(0,0,2,-50,'se'),X:[-2.7,0],Y:[2.9,0],H:[1.2856,0]},sg:['X Y'],ds:['A B'],an:['A H Y v'],tx:[[2.8,0.28,'d']]}
+* $OA = OB$ và $B$ thuộc $(O)$
+- $B$ nằm trong đường tròn $(O)$
+- $B$ nằm ngoài đường tròn $(O)$
+- $O$ là trung điểm của đoạn thẳng $AB$
+E Đường thẳng $d$ đi qua tâm nên là trục đối xứng của $(O)$. Vì $A$ thuộc $(O)$ nên $B$ cũng thuộc $(O)$ và $OA = OB$. Phương án @4 chỉ đúng khi $B$ đối xứng với $A$ qua $O$.
+#TH t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho đường tròn $(O; \sqrt{10})$ và các điểm $M(1; 3)$, $N(3; 2)$, $P(-3; -1)$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F oxy(4,{u:34,ci:[[0,0,3.1623]],p:{M:[1,3,'ne'],N:[3,2,'ne'],P:[-3,-1,'sw']}})
++ Điểm $M$ nằm trên đường tròn. || $OM = \sqrt{1^2 + 3^2} = \sqrt{10}$, bằng bán kính.
++ Điểm $N$ nằm ngoài đường tròn. || $ON = \sqrt{3^2 + 2^2} = \sqrt{13} > \sqrt{10}$.
+- Điểm $P$ nằm trong đường tròn. || $OP = \sqrt{(-3)^2 + (-1)^2} = \sqrt{10}$ nên $P$ nằm trên đường tròn.
++ Điểm đối xứng với $M$ qua $O$ có toạ độ $(-1; -3)$ và cũng thuộc đường tròn. || $O$ là tâm đối xứng của đường tròn, điểm đối xứng với $M(1; 3)$ qua gốc toạ độ là $(-1; -3)$.
+V [ok(1+9,10),9+4>10,9+1<10,ok(1+9,10)]
+#VD t6 MH,GQ tt
+Q Một bộ phát sóng không dây đặt tại điểm $O$, phủ sóng đến mọi điểm cách $O$ không quá $30$ m trên mặt sân. Từ $O$ đi về phía đông $18$ m rồi về phía bắc $24$ m thì đến $A$; từ $O$ đi về phía đông $20$ m rồi về phía nam $25$ m thì đến $B$. Gọi $C$ là điểm đối xứng với $A$ qua $O$. Xét tính đúng sai của các khẳng định sau:
+N Học sinh tự vẽ sơ đồ từ mô tả.
++ Khoảng cách $OA$ bằng $30$ m. || $OA = \sqrt{18^2 + 24^2} = \sqrt{900} = 30$ (m).
+- Điểm $B$ nằm trong vùng phủ sóng. || $OB = \sqrt{20^2 + 25^2} = \sqrt{1025} > 30$ nên $B$ nằm ngoài vùng phủ sóng.
++ Điểm $C$ bắt được sóng. || $OC = OA = 30$ m nên $C$ nằm trên đường tròn giới hạn vùng phủ sóng.
++ Hai điểm $A$ và $C$ cách nhau $60$ m. || $O$ là trung điểm $AC$ nên $AC = 2 · 30 = 60$ (m).
+V [ok(sq(18*18+24*24),30),sq(400+625)<=30,sq(18*18+24*24)<=30,ok(2*sq(18*18+24*24),60)]
+#TH t1 TD
+Q Cho đoạn thẳng $AB = 13$ cm có trung điểm $O$. Đường tròn tâm $O$ đi qua $A$ và $B$ có bán kính bằng bao nhiêu xăng-ti-mét?
+N Bài đơn giản, học sinh tự vẽ.
+A 6,5
+V 13/2
+E Vì $O$ là trung điểm $AB$ nên $OA = OB = \dfrac{AB}{2} = 6,5$ (cm). Bán kính của đường tròn là $6,5$ cm.
+#TH t3 TD,GQ
+Q Cho hình chữ nhật $ABCD$ có $AB = 12$ cm, $BC = 9$ cm (hình vẽ). Tính bán kính của đường tròn đi qua bốn điểm $A$, $B$, $C$, $D$ (đơn vị: cm).
+F {u:20,ci:[[6,4.5,7.5]],p:{A:[0,0,'sw'],B:[12,0,'se'],C:[12,9,'ne'],D:[0,9,'nw']},sg:['A B','B C','C D','D A','A C','B D'],tx:[[6,-1,'12 cm'],[10.3,4.5,'9 cm']]}
+A 7,5
+V sq(144+81)/2
+E Hai đường chéo của hình chữ nhật bằng nhau và cắt nhau tại trung điểm $O$ của mỗi đường nên $OA = OB = OC = OD$. Ta có $AC = \sqrt{12^2 + 9^2} = 15$ (cm). Bán kính là $15 : 2 = 7,5$ (cm).
+#VD t5 TD,GQ
+Q Cho đường tròn $(O; 10$ cm$)$ đường kính $MN$ và điểm $A$ thuộc đường tròn. Kẻ $AH$ vuông góc với $MN$ tại $H$, biết $OH = 6$ cm. Gọi $B$ là điểm đối xứng với $A$ qua đường thẳng $MN$ (hình vẽ). Tính độ dài đoạn thẳng $AB$ (đơn vị: cm).
+F {u:14,ci:[[0,0,10]],p:{O:[0,0,'s'],M:[-10,0,'w'],N:[10,0,'e'],A:[6,8,'ne'],B:[6,-8,'se'],H:[6,0,'se']},sg:['M N','O A'],ds:['A B'],an:['A H N v'],tx:[[2.9,1.1,'6 cm'],[0.8,5.4,'10 cm']]}
+A 16
+V 2*sq(100-36)
+E Trong tam giác $OAH$ vuông tại $H$: $AH = \sqrt{10^2 - 6^2} = 8$ (cm). Vì $MN$ là đường trung trực của $AB$ và $AB$ vuông góc với $MN$ tại $H$ nên $H$ là trung điểm $AB$. Vậy $AB = 2 · 8 = 16$ (cm).
+#VD t6 MH,GQ tt
+Q Người ta khoét một lỗ hình tròn trên mặt bàn để đặt lọt một hộp có đáy là hình chữ nhật kích thước $30$ cm và $40$ cm. Bán kính nhỏ nhất của lỗ tròn là bao nhiêu xăng-ti-mét?
+N Học sinh tự vẽ hình chữ nhật và đường tròn.
+A 25
+V sq(900+1600)/2
+E Lỗ nhỏ nhất ứng với đường tròn đi qua bốn đỉnh của hình chữ nhật, có đường kính bằng đường chéo $\sqrt{30^2 + 40^2} = 50$ (cm). Bán kính là $25$ cm.
+
+## kha BDACCBAD điều kiện để điểm nằm trong, trên, ngoài đường tròn, các điểm cùng thuộc một đường tròn, tính đối xứng của đường tròn và bài toán thực tế về vùng chiếu sáng, trạm phát sóng, vòng quay.
+#TH t1 TD,GQ
+Q Cho đường tròn $(O; 4)$ và điểm $M$ có $OM = 2x - 1$ với $x > \dfrac{1}{2}$. Điểm $M$ nằm ngoài đường tròn khi
+N Bài lập bất đẳng thức, không cần hình.
+* $x > 2,5$
+- $x < 2,5$
+- $x ≥ 2,5$
+- $x > 1,5$
+V sol(x=>x>0.5&&2*x-1>4,[x=>x>2.5,x=>x>0.5&&x<2.5,x=>x>=2.5,x=>x>1.5])
+E Điểm $M$ nằm ngoài đường tròn khi $OM > 4$, tức là $2x - 1 > 4$, hay $x > 2,5$. Khi $x = 2,5$ thì $M$ nằm trên đường tròn.
+#TH t4 TD
+Q Cho hai điểm $A$, $B$ thuộc đường tròn $(O)$ sao cho $A$, $O$, $B$ không thẳng hàng. Gọi $C$, $D$ lần lượt là điểm đối xứng với $A$, $B$ qua $O$ (hình vẽ). Tứ giác $ABCD$ luôn là
+F {u:46,ci:[[0,0,2]],p:{O:[0,0,'s'],A:pc(0,0,2,150,'nw'),B:pc(0,0,2,40,'ne'),C:pc(0,0,2,-30,'se'),D:pc(0,0,2,220,'sw')},sg:['A B','B C','C D','D A','A C','B D']}
+* hình chữ nhật
+- hình thoi
+- hình vuông
+- hình thang cân có hai đáy không bằng nhau
+E Vì $O$ là tâm đối xứng của $(O)$ nên $C$, $D$ thuộc $(O)$. Tứ giác $ABCD$ có hai đường chéo $AC$, $BD$ bằng nhau (cùng là đường kính) và cắt nhau tại trung điểm $O$ của mỗi đường nên là hình chữ nhật.
+#VD t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, đường tròn tâm $I(1; 2)$ đi qua điểm $A(4; 6)$. Điểm nào sau đây cũng thuộc đường tròn đó?
+N Tính khoảng cách từ toạ độ, không cần hình.
+* $B(-2; -2)$
+- $C(6; 3)$
+- $D(1; 6)$
+- $E(-3; 4)$
+V [[-2,-2],[6,3],[1,6],[-3,4]].map(([x,y])=>ok((x-1)**2+(y-2)**2,25))
+E Điểm đối xứng với $A(4; 6)$ qua $I(1; 2)$ có hoành độ $2 · 1 - 4 = -2$, tung độ $2 · 2 - 6 = -2$, tức là $B(-2; -2)$. Vì $I$ là tâm đối xứng của đường tròn nên $B$ thuộc đường tròn. Bán kính là $IA = \sqrt{3^2 + 4^2} = 5$, còn $IC = \sqrt{26}$, $ID = 4$, $IE = \sqrt{20}$ đều khác $5$.
+#TH t5 TD
+Q Cho đường tròn $(O)$ và điểm $A$ khác $O$. Số trục đối xứng của $(O)$ đi qua điểm $A$ là
+N Câu hỏi suy luận, không cần hình.
+* $1$
+- $0$
+- $2$
+- vô số
+V [1,0,2,9].map(v=>v===1)
+E Trục đối xứng của $(O)$ phải đi qua $O$. Qua hai điểm phân biệt $O$ và $A$ có đúng một đường thẳng nên có đúng một trục đối xứng đi qua $A$.
+#VD t3 TD,GQ
+Q Cho tam giác nhọn $ABC$ có hai đường cao $BE$ và $CF$ cắt nhau tại $H$ (hình vẽ). Bốn điểm $B$, $C$, $E$, $F$ cùng thuộc
+F (()=>{const A=[1.6,3.4],B=[0,0],C=[5,0],ft=(P,U,V)=>{const t=((P[0]-U[0])*(V[0]-U[0])+(P[1]-U[1])*(V[1]-U[1]))/((V[0]-U[0])**2+(V[1]-U[1])**2);return[U[0]+t*(V[0]-U[0]),U[1]+t*(V[1]-U[1])]};const E=ft(B,A,C),F=ft(C,A,B);return{u:50,p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],E:[...E,'ne'],F:[...F,'w'],H:xl(B,E,C,F,'s')},sg:['A B','B C','C A','B E','C F'],an:['B E C v','C F B v']}})()
+* đường tròn đường kính $BC$
+- đường tròn đường kính $EF$
+- đường tròn đường kính $AH$
+- đường tròn đường kính $AB$
+E Tam giác $BEC$ vuông tại $E$ và tam giác $BFC$ vuông tại $F$ có chung cạnh huyền $BC$. Gọi $O$ là trung điểm $BC$ thì $OE = OF = OB = OC$ nên bốn điểm thuộc đường tròn đường kính $BC$. Đường tròn ở phương án @3 đi qua $E$, $F$ nhưng không đi qua $B$, $C$.
+#TH t3 TD,GQ
+Q Đường tròn đi qua bốn đỉnh của hình vuông cạnh $4$ cm (hình vẽ) có bán kính bằng
+F {u:42,ci:[[2,2,2.8284]],p:{A:[0,0,'sw'],B:[4,0,'se'],C:[4,4,'ne'],D:[0,4,'nw']},sg:['A B','B C','C D','D A'],tx:[[2,0.35,'4 cm']]}
+* $2\sqrt{2}$ cm
+- $4\sqrt{2}$ cm
+- $2$ cm
+- $4$ cm
+V [2*sq(2),4*sq(2),2,4].map(v=>ok(v,sq(32)/2))
+E Tâm đường tròn là giao điểm hai đường chéo. Đường chéo hình vuông dài $4\sqrt{2}$ cm nên bán kính là $2\sqrt{2}$ cm. Phương án @2 là đường kính.
+#TH t6 MH,GT tt
+Q Bạn Oanh có một mảnh giấy hình tròn không còn dấu vết của tâm. Cách nào sau đây giúp bạn tìm được tâm của hình tròn?
+N Câu hỏi về cách thực hiện, không cần hình.
+* Gấp đôi mảnh giấy theo hai cách khác nhau sao cho hai nửa trùng khít, tâm là giao điểm của hai nếp gấp
+- Gấp đôi mảnh giấy một lần sao cho hai nửa trùng khít, tâm là một đầu của nếp gấp
+- Gấp hai lần theo hai nếp bất kì, tâm là giao điểm của hai nếp gấp
+- Lấy trung điểm của đoạn thẳng nối hai điểm bất kì trên viền giấy
+E Nếp gấp chia mảnh giấy thành hai nửa trùng khít nằm trên một trục đối xứng nên đi qua tâm. Hai nếp gấp như vậy cắt nhau tại tâm. Các cách còn lại không bảo đảm nếp gấp hay điểm lấy được đi qua tâm.
+#VD t6 MH,GQ tt
+Q Một sân chơi hình vuông cạnh $20$ m có đèn đặt ở chính giữa, chiếu sáng mọi điểm trên sân cách đèn không quá $14$ m. Khẳng định nào sau đây đúng?
+N Học sinh tự vẽ hình vuông và đường tròn.
+* Đèn chiếu tới trung điểm mỗi cạnh nhưng không chiếu tới bốn góc sân
+- Đèn chiếu tới mọi điểm của sân
+- Đèn chiếu tới bốn góc sân nhưng không chiếu tới trung điểm mỗi cạnh
+- Đèn không chiếu tới trung điểm mỗi cạnh và không chiếu tới bốn góc sân
+V ((g,m)=>[m<=14&&g>14,g<=14,g<=14&&m>14,g>14&&m>14])(10*sq(2),10)
+E Khoảng cách từ đèn đến trung điểm mỗi cạnh là $10$ m $< 14$ m. Khoảng cách từ đèn đến mỗi góc sân bằng nửa đường chéo: $10\sqrt{2} ≈ 14,14$ (m) $> 14$ m. Vậy đèn chiếu tới trung điểm các cạnh nhưng không tới bốn góc.
+#VD t5 TD,GQ
+Q Cho đường tròn $(O; 5$ cm$)$, đường thẳng $d$ đi qua $O$ và điểm $A$ thuộc đường tròn, cách $d$ một khoảng $3$ cm. Gọi $B$ là điểm đối xứng với $A$ qua $d$, $C$ là điểm đối xứng với $A$ qua $O$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:28,ci:[[0,0,5]],p:{O:[0,0,'s'],A:[4,3,'ne'],B:[4,-3,'se'],C:[-4,-3,'sw'],X:[-6.2,0],Y:[6.4,0],H:[4,0]},sg:['X Y','A B','B C','A C'],an:['A H Y v'],tx:[[6.2,0.5,'d']]}
++ $AB = 6$ cm. || $d$ là đường trung trực của $AB$ nên $AB = 2 · 3 = 6$ (cm).
++ Điểm $C$ thuộc đường tròn $(O)$. || $O$ là tâm đối xứng của $(O)$ nên $C$ thuộc $(O)$.
++ $BC = 8$ cm. || Gọi $H$ là trung điểm $AB$, $OH = \sqrt{5^2 - 3^2} = 4$ (cm). $OH$ là đường trung bình của tam giác $ABC$ nên $BC = 2 · 4 = 8$ (cm).
+- Diện tích tam giác $ABC$ bằng $48$ cm$^2$. || $BC // OH$ nên $BC \perp AB$. Diện tích là $\dfrac{1}{2} · 6 · 8 = 24$ (cm$^2$).
+V [ok(2*3,6),true,ok(2*sq(25-9),8),ok(6*2*sq(16)/2,48)]
+#VD t6 MH,GQ tt
+Q Trên bản đồ có hệ trục toạ độ $Oxy$ (mỗi đơn vị ứng với $1$ km), một trạm phát sóng đặt tại $O$ phủ sóng đến mọi điểm cách trạm không quá $5$ km. Ba ngôi làng ở các vị trí $A(3; 3)$, $B(-4; -3)$, $C(0; -6)$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F oxy(6.8,{u:22,ci:[[0,0,5]],p:{A:[3,3,'sw'],B:[-4,-3,'sw'],C:[0,-6,'e']}})
++ Làng $A$ nằm trong vùng phủ sóng. || $OA = \sqrt{18} ≈ 4,2 < 5$.
+- Làng $B$ nằm ngoài vùng phủ sóng. || $OB = \sqrt{16 + 9} = 5$ nên $B$ nằm trên đường tròn, vẫn được phủ sóng.
++ Để làng $C$ được phủ sóng, bán kính phủ sóng phải tăng thêm ít nhất $1$ km. || $OC = 6$ km nên bán kính phải từ $6$ km trở lên, tức là tăng thêm ít nhất $1$ km.
++ Một người đi thẳng từ $D(3; 4)$ đến $E(3; -4)$ luôn ở trong vùng phủ sóng. || Mọi điểm $M$ trên đoạn $DE$ có hoành độ $3$ và tung độ $y$ từ $-4$ đến $4$ nên $OM = \sqrt{9 + y^2} ≤ 5$.
+V [sq(18)<=5,5>5,ok(6-5,1),day(-40,40).every(k=>9+(k/10)**2<=25+1e-9)]
+#TH t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, đường tròn tâm $O$ đi qua điểm $M(6; 8)$ có bán kính bằng bao nhiêu?
+N Tính khoảng cách từ toạ độ, không cần hình.
+A 10
+V sq(36+64)
+E Bán kính là $OM = \sqrt{6^2 + 8^2} = \sqrt{100} = 10$.
+#VD t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 12$ cm. Biết đường tròn đi qua ba điểm $A$, $B$, $C$ có bán kính $10$ cm. Tính độ dài cạnh $AC$ (đơn vị: cm).
+N Học sinh tự vẽ hình.
+A 16
+V sq(400-144)
+E Đường tròn đi qua ba đỉnh của tam giác vuông có đường kính là cạnh huyền nên $BC = 20$ cm. Do đó $AC = \sqrt{20^2 - 12^2} = \sqrt{256} = 16$ (cm).
+#VD t1 TD,GQ
+Q Điểm $M$ nằm ngoài đường tròn $(O)$. Biết khoảng cách lớn nhất và nhỏ nhất từ $M$ đến một điểm thuộc $(O)$ lần lượt là $14$ cm và $4$ cm (hình vẽ). Tính bán kính của đường tròn (đơn vị: cm).
+F {u:26,ci:[[0,0,5]],p:{O:[0,0,'s'],M:[9,0,'e'],A:[5,0,'ne'],B:[-5,0,'w']},sg:['B M']}
+A 5
+V (14-4)/2
+E Đường thẳng $MO$ cắt đường tròn tại $A$ và $B$ ($A$ nằm giữa $M$ và $O$). Với điểm $N$ bất kì thuộc $(O)$, ta có $MO - ON ≤ MN ≤ MO + ON$ nên $MA$ là khoảng cách nhỏ nhất, $MB$ là khoảng cách lớn nhất.
+E Do đó đường kính $AB = 14 - 4 = 10$ (cm), bán kính là $5$ cm.
+#TH t6 MH,GQ tt
+Q Một vòng quay có tâm ở độ cao $22$ m so với mặt đất. Hai cabin $A$ và $B$ ở hai vị trí đối xứng nhau qua tâm vòng quay. Khi cabin $A$ ở độ cao $30$ m thì cabin $B$ ở độ cao bao nhiêu mét?
+N Học sinh tự hình dung, đủ dữ kiện.
+A 14
+V 2*22-30
+E Tâm vòng quay là trung điểm của $AB$ nên độ cao của tâm bằng trung bình cộng độ cao của $A$ và $B$. Độ cao của $B$ là $2 · 22 - 30 = 14$ (m).
+
+## gioi CBDADACB bài toán ngược về đường tròn, điểm nguyên, khoảng cách lớn nhất và nhỏ nhất, ứng dụng tính đối xứng và mô hình hoá tình huống thực tế.
+#TH t4 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho đường tròn tâm $I(2; -1)$ đi qua $A(5; 3)$. Điểm $B$ thuộc đường tròn sao cho $AB$ là đường kính. Toạ độ của $B$ là
+N Tính theo toạ độ trung điểm, không cần hình.
+* $(-1; -5)$
+- $(3,5; 1)$
+- $(7; 2)$
+- $(-5; -3)$
+V [[-1,-5],[3.5,1],[7,2],[-5,-3]].map(([x,y])=>ok((x+5)/2,2)&&ok((y+3)/2,-1))
+E Điểm $I$ là trung điểm $AB$ nên hoành độ của $B$ là $2 · 2 - 5 = -1$, tung độ của $B$ là $2 · (-1) - 3 = -5$. Phương án @2 là trung điểm của $IA$.
+#VD t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, số điểm thuộc đường tròn $(O; 5)$ có hoành độ và tung độ đều là số nguyên là
+N Bài đếm nghiệm nguyên, không cần hình.
+* $12$
+- $4$
+- $8$
+- $10$
+V dem(day(-5,5),day(-5,5),(x,y)=>x*x+y*y===25)
+E Điểm $M(x; y)$ thuộc $(O; 5)$ khi $x^2 + y^2 = 25$. Với $x$, $y$ nguyên, $25 = 0 + 25 = 9 + 16$. Có $4$ điểm $(±5; 0)$, $(0; ±5)$ và $8$ điểm $(±3; ±4)$, $(±4; ±3)$. Tổng cộng $12$ điểm.
+#VD t3 TD,GQ
+Q Cho đoạn thẳng $AB = 8$ cm. Điểm $M$ thay đổi sao cho $\widehat{AMB} = 90°$ (hình vẽ). Diện tích lớn nhất của tam giác $MAB$ là
+F {u:36,ci:[[0,0,4]],p:{A:[-4,0,'w'],B:[4,0,'e'],M:pc(0,0,4,55,'ne')},sg:['A B','A M','B M'],an:['A M B v'],tx:[[0,-0.45,'8 cm']]}
+* $16$ cm$^2$
+- $32$ cm$^2$
+- $8$ cm$^2$
+- $12$ cm$^2$
+V 8*4/2
+E Gọi $O$ là trung điểm $AB$, ta có $OM = \dfrac{AB}{2} = 4$ cm nên $M$ thuộc đường tròn đường kính $AB$. Kẻ $MH$ vuông góc với $AB$ thì $MH ≤ MO = 4$ (cm), dấu bằng khi $MO$ vuông góc với $AB$. Diện tích lớn nhất là $\dfrac{1}{2} · 8 · 4 = 16$ (cm$^2$).
+#VD t3 TD,GQ
+Q Đường tròn đi qua ba đỉnh của tam giác đều cạnh $6$ cm (hình vẽ) có bán kính bằng
+F {u:34,ci:[[3,1.732,3.4641]],p:{A:[3,5.196,'n'],B:[0,0,'sw'],C:[6,0,'se']},sg:['A B 1','B C 1','C A 1'],tx:[[1.7,0.4,'6 cm']]}
+* $2\sqrt{3}$ cm
+- $3\sqrt{3}$ cm
+- $\sqrt{3}$ cm
+- $3$ cm
+V [2*sq(3),3*sq(3),sq(3),3].map(v=>ok(v,dist(3,sq(3),0,0)))
+E Trong tam giác đều, trọng tâm $O$ cách đều ba đỉnh nên là tâm của đường tròn. Đường cao $AH = \sqrt{6^2 - 3^2} = 3\sqrt{3}$ (cm), do đó $OA = \dfrac{2}{3}AH = 2\sqrt{3}$ (cm). Phương án @2 là độ dài đường cao.
+#VD t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, đường tròn tâm $I$ thuộc trục $Ox$ đi qua hai điểm $A(1; 3)$ và $B(5; 1)$. Bán kính của đường tròn là
+N Bài lập phương trình theo toạ độ, không cần hình.
+* $\sqrt{10}$
+- $2\sqrt{5}$
+- $\sqrt{13}$
+- $\sqrt{5}$
+V [sq(10),2*sq(5),sq(13),sq(5)].map(v=>ok(v,dist(2,0,1,3))&&ok(dist(2,0,1,3),dist(2,0,5,1)))
+E Gọi $I(x; 0)$. Từ $IA = IB$ ta có $(x - 1)^2 + 9 = (x - 5)^2 + 1$, hay $-2x + 10 = -10x + 26$, suy ra $x = 2$. Bán kính là $IA = \sqrt{(2 - 1)^2 + 3^2} = \sqrt{10}$. Phương án @2 là độ dài $AB$.
+#VD t5 TD,GQ
+Q Cho đường tròn $(O; 5$ cm$)$ đường kính $CD$. Hai điểm $A$, $B$ thuộc đường tròn, nằm cùng phía đối với $CD$. Kẻ $AH$, $BK$ vuông góc với $CD$, biết $AH = 3$ cm, $BK = 4$ cm và $O$ nằm giữa $H$ và $K$ (hình vẽ). Điểm $M$ thay đổi trên đoạn $CD$. Giá trị nhỏ nhất của $MA + MB$ là
+F {u:32,ci:[[0,0,5]],p:{O:[0,0,'s'],C:[-5,0,'w'],D:[5,0,'e'],A:[-4,3,'nw'],B:[3,4,'ne'],H:[-4,0,'s'],K:[3,0,'s'],M:[-1,0,'s']},sg:['C D','A H','B K','M A','M B'],an:['A H O v','B K O v']}
+* $7\sqrt{2}$ cm
+- $5\sqrt{2}$ cm
+- $10$ cm
+- $7$ cm
+V [7*sq(2),5*sq(2),10,7].map(v=>ok(v,dist(-4,-3,3,4)))
+E Gọi $E$ là điểm đối xứng với $A$ qua $CD$, $E$ thuộc $(O)$ và $MA = ME$. Do đó $MA + MB = ME + MB ≥ EB$, dấu bằng khi $M$ là giao điểm của $EB$ và $CD$.
+E Ta có $OH = \sqrt{25 - 9} = 4$, $OK = \sqrt{25 - 16} = 3$ nên $HK = 7$ (cm). Khoảng cách theo phương vuông góc với $CD$ giữa $E$ và $B$ là $3 + 4 = 7$ (cm). Vậy $EB = \sqrt{7^2 + 7^2} = 7\sqrt{2}$ (cm). Phương án @2 là độ dài $AB$.
+#VD t6 MH,GQ tt
+Q Ba ngôi nhà ở ba vị trí $A$, $B$, $C$ với $AB = 60$ m, $AC = 80$ m và $AB$ vuông góc với $AC$. Người ta muốn đào một giếng cách đều ba ngôi nhà. Khoảng cách từ giếng đến mỗi ngôi nhà là
+N Học sinh tự vẽ tam giác vuông.
+* $50$ m
+- $70$ m
+- $48$ m
+- $100$ m
+V sq(3600+6400)/2
+E Giếng ở tâm đường tròn đi qua ba điểm $A$, $B$, $C$. Tam giác $ABC$ vuông tại $A$ nên tâm là trung điểm $BC$, bán kính là $\dfrac{BC}{2} = \dfrac{\sqrt{60^2 + 80^2}}{2} = 50$ (m). Phương án @3 là chiều cao ứng với cạnh huyền.
+#VD t6 MH,GQ tt
+Q Người ta tìm thấy một mảnh vỡ của chiếc đĩa cổ hình tròn. Trên viền đĩa lấy hai điểm $A$, $B$ cách nhau $8$ cm. Từ trung điểm $M$ của $AB$ kẻ đường vuông góc với $AB$, cắt viền đĩa của mảnh vỡ tại $C$ với $MC = 2$ cm (hình vẽ). Bán kính của chiếc đĩa là
+F {u:40,arc:[[0,-3,5,20,160]],p:{A:[-4,0,'nw'],B:[4,0,'ne'],M:[0,0,'s'],C:[0,2,'n']},sg:['A B','M C'],an:['C M B v'],tx:[[0.55,0.95,'2 cm']],dm:['A B 8_cm -1']}
+* $5$ cm
+- $4$ cm
+- $6$ cm
+- $8$ cm
+V [5,4,6,8].find(R=>ok(R*R,16+(R-2)**2))
+E Đường trung trực của $AB$ là trục đối xứng của đường tròn nên tâm $O$ của đĩa thuộc đường thẳng $CM$. Gọi $R$ (cm) là bán kính, ta có $OM = R - 2$ và $OA^2 = OM^2 + AM^2$, tức là $R^2 = (R - 2)^2 + 16$. Suy ra $4R = 20$, $R = 5$.
+#VD t3 TD,GQ
+Q Cho hình chữ nhật $ABCD$ có $AB = 8$ cm, $BC = 6$ cm. Đường tròn tâm $O$ đi qua bốn đỉnh của hình chữ nhật (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:30,ci:[[4,3,5]],p:{A:[0,0,'sw'],B:[8,0,'se'],C:[8,6,'ne'],D:[0,6,'nw'],O:[4,3,'n']},sg:['A B','B C','C D','D A'],tx:[[4,0.5,'8 cm'],[7.1,3,'6 cm']]}
++ Bán kính đường tròn bằng $5$ cm. || $AC = \sqrt{8^2 + 6^2} = 10$ (cm), bán kính là $AC : 2 = 5$ (cm).
++ Trung điểm $M$ của $AB$ nằm trong đường tròn. || $OM = \dfrac{BC}{2} = 3$ cm $< 5$ cm.
+- Điểm $E$ đối xứng với $O$ qua đường thẳng $AB$ nằm trong đường tròn. || $OE = 2 · OM = 6$ cm $> 5$ cm nên $E$ nằm ngoài đường tròn.
++ Đường trung trực của $AB$ là trục đối xứng của cả đường tròn và hình chữ nhật. || Đường trung trực của $AB$ đi qua $O$ nên là trục đối xứng của đường tròn; nó cũng là trục đối xứng của hình chữ nhật.
+V [ok(sq(100)/2,5),3<5,6<5,true]
+#VD t6 MH,GQ tt
+Q Một ra-đa đặt trên đảo $O$ phát hiện được các tàu cách đảo không quá $20$ km. Một con tàu chạy thẳng với tốc độ $24$ km/h, vị trí gần đảo nhất trên đường đi của tàu là điểm $H$ cách đảo $12$ km (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:52,ci:[[0,0,2]],p:{O:[0,0,'n'],H:[0,-1.2,'s'],A:[-1.6,-1.2,'sw'],B:[1.6,-1.2,'se'],X:[-2.9,-1.2],Y:[2.9,-1.2]},sg:['X Y'],ds:['O H','O A'],an:['O H B v'],tx:[[0.5,-0.55,'12 km'],[-1.2,-0.35,'20 km'],[2.9,-1.21,'▶']]}
++ Tàu có lúc bị ra-đa phát hiện. || Tại $H$, tàu cách đảo $12$ km $< 20$ km.
+- Đoạn đường tàu đi trong vùng phát hiện dài $16$ km. || $AH = \sqrt{20^2 - 12^2} = 16$ (km), $AB = 2AH = 32$ (km).
++ Thời gian tàu ở trong vùng phát hiện là $80$ phút. || $32 : 24 = \dfrac{4}{3}$ (giờ), tức là $80$ phút.
++ Một tàu khác chạy thẳng, vị trí gần đảo nhất cách đảo $21$ km, sẽ không bị phát hiện. || Mọi vị trí của tàu này cách đảo ít nhất $21$ km $> 20$ km.
+V [12<=20,ok(2*sq(400-144),16),ok(2*sq(400-144)/24*60,80),21>20]
+#VD t2 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, đường tròn tâm $I(m; 0)$ bán kính $5$ đi qua điểm $A(4; 3)$. Tính tổng tất cả các giá trị của $m$.
+N Bài lập phương trình theo toạ độ, không cần hình.
+A 8
+V tong(ints(m=>(m-4)**2+9===25))
+E Ta có $IA^2 = (m - 4)^2 + 3^2 = 25$ nên $(m - 4)^2 = 16$, suy ra $m = 8$ hoặc $m = 0$. Tổng các giá trị của $m$ là $8$.
+#VD t5 TD,GQ
+Q Cho đường tròn $(O; 13$ cm$)$, đường thẳng $d$ đi qua $O$ và điểm $A$ thuộc đường tròn cách $d$ một khoảng $5$ cm. Gọi $B$ là điểm đối xứng với $A$ qua $d$, $C$ là điểm đối xứng với $A$ qua $O$. Tính chu vi tam giác $ABC$ (đơn vị: cm).
+N Học sinh tự vẽ hình theo mô tả.
+A 60
+V 10+26+2*sq(169-25)
+E Ta có $AB = 2 · 5 = 10$ (cm), $AC = 2 · 13 = 26$ (cm). Gọi $H$ là trung điểm $AB$, $H$ thuộc $d$, $OH = \sqrt{13^2 - 5^2} = 12$ (cm). $OH$ là đường trung bình của tam giác $ABC$ nên $BC = 24$ cm. Chu vi là $10 + 26 + 24 = 60$ (cm).
+#VDC t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 12$ cm, $AC = 8$ cm. Điểm $M$ thay đổi nhưng luôn thoả mãn $\widehat{AMB} = 90°$. Tính độ dài lớn nhất của đoạn thẳng $CM$ (đơn vị: cm).
+N Vẽ sẵn sẽ lộ hướng giải.
+A 16
+V sq(64+36)+6
+E Gọi $I$ là trung điểm $AB$. Tam giác $AMB$ vuông tại $M$ nên $IM = \dfrac{AB}{2} = 6$ cm, tức là $M$ thuộc đường tròn $(I; 6$ cm$)$ cố định.
+E Ta có $CI = \sqrt{AC^2 + AI^2} = \sqrt{64 + 36} = 10$ (cm). Vì $CM ≤ CI + IM = 10 + 6 = 16$ (cm), dấu bằng xảy ra khi $I$ nằm giữa $C$ và $M$. Khi đó $M$ khác $A$, $B$ nên thoả mãn đề bài. Vậy độ dài lớn nhất của $CM$ là $16$ cm.
+#VD t6 MH,GQ tt
+Q Một cửa hầm có dạng nửa hình tròn bán kính $2,5$ m. Một xe tải có thùng dạng hình hộp chữ nhật rộng $3$ m đi vào chính giữa hầm (hình vẽ). Xe phải thấp hơn bao nhiêu mét để đi lọt qua cửa hầm?
+F {u:60,arc:[[0,0,2.5,0,180]],p:{P:[-3,0],Q:[3,0],O:[0,0,'s'],A:[-1.5,0],B:[1.5,0],C:[1.5,2],D:[-1.5,2]},fill:['A B C D'],sg:['P Q','B C','C D','D A'],ds:['O C'],tx:[[0,2.18,'3 m'],[0.3,1.25,'2,5 m']]}
+A 2
+V sq(2.5**2-1.5**2)
+E Gọi $O$ là tâm của nửa hình tròn. Khi mép trên của thùng xe vừa chạm vòm hầm tại $C$, khoảng cách theo phương ngang từ $C$ đến trục giữa hầm là $1,5$ m và $OC = 2,5$ m. Chiều cao khi đó là $\sqrt{2,5^2 - 1,5^2} = 2$ (m). Vậy xe phải thấp hơn $2$ m.

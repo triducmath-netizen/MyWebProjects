@@ -1,0 +1,326 @@
+{
+  "grade": 11,
+  "chapter": "Chương I. Hàm số lượng giác và phương trình lượng giác",
+  "topic": "Ôn tập Chương I. Hàm số lượng giác và phương trình lượng giác",
+  "exams": [
+    {
+      "slug": "toan11-on-tap-chuong-1-kha-01",
+      "title": "Ôn tập Chương I. Hàm số lượng giác và phương trình lượng giác — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): rút gọn biểu thức, công thức cộng, tính chẵn lẻ, phương trình tích, tìm tập giá trị, bài toán dòng điện xoay chiều, đồng hồ và vòm cầu.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Góc lượng giác và giá trị lượng giác",
+          "kien_thuc": "Số đo góc, độ dài cung tròn, giá trị lượng giác của góc lượng giác",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với mọi góc $\\alpha$ mà các biểu thức đều xác định, $\\sin(\\pi + \\alpha) + \\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right) + \\tan(\\pi + \\alpha)\\cot \\alpha$ bằng",
+          "options": [
+            "$0$",
+            "$1 + 2\\sin \\alpha$",
+            "$-1$",
+            "$1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Ta có $\\sin(\\pi + \\alpha) = -\\sin \\alpha$, $\\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\sin \\alpha$, $\\tan(\\pi + \\alpha)\\cot \\alpha = \\tan \\alpha \\cot \\alpha = 1$. Tổng bằng $1$. Phương án B lấy nhầm $\\sin(\\pi + \\alpha) = \\sin \\alpha$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Công thức lượng giác",
+          "kien_thuc": "Công thức cộng, nhân đôi, biến đổi tích thành tổng và tổng thành tích",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\tan(a + b) = 3$ và $\\tan(a - b) = 2$. Giá trị của $\\tan 2a$ bằng",
+          "options": [
+            "$-1$",
+            "$5$",
+            "$1$",
+            "$\\dfrac{5}{7}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $2a = (a + b) + (a - b)$ nên $\\tan 2a = \\dfrac{3 + 2}{1 - 3 \\cdot 2} = -1$. Phương án D dùng nhầm mẫu số $1 + 3 \\cdot 2$; phương án B chỉ cộng hai giá trị tang. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Hàm số lượng giác",
+          "kien_thuc": "Tập xác định, tập giá trị, tính chẵn lẻ, tuần hoàn và đồ thị của hàm số lượng giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số nào sau đây là hàm số chẵn?",
+          "options": [
+            "$y = \\sin x \\cos x$",
+            "$y = x + \\cos x$",
+            "$y = |\\sin x| + \\cos x$",
+            "$y = \\tan x - \\sin x$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Với $f(x) = |\\sin x| + \\cos x$, tập xác định là $\\mathbb{R}$ và $f(-x) = |-\\sin x| + \\cos x = f(x)$ nên $f$ là hàm số chẵn. Các hàm số ở phương án A và D là hàm số lẻ; hàm số ở phương án B không chẵn, không lẻ. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phương trình đưa về cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phương trình $\\sin 2x - \\sqrt{2}\\cos x = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?",
+          "options": [
+            "$2$",
+            "$4$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return zs(x=>Math.sin(2*x)-Math.SQRT2*Math.cos(x),0,2*Math.PI).length})()",
+          "explanation": "Phương trình tương đương $\\cos x\\left(2\\sin x - \\sqrt{2}\\right) = 0$. Từ $\\cos x = 0$ được $x = \\dfrac{\\pi}{2}$, $x = \\dfrac{3\\pi}{2}$; từ $\\sin x = \\dfrac{\\sqrt{2}}{2}$ được $x = \\dfrac{\\pi}{4}$, $x = \\dfrac{3\\pi}{4}$. Vậy có $4$ nghiệm. Phương án A chia hai vế cho $\\cos x$ nên mất nghiệm. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Hàm số lượng giác",
+          "kien_thuc": "Tập xác định, tập giá trị, tính chẵn lẻ, tuần hoàn và đồ thị của hàm số lượng giác",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải hạ bậc rồi đánh giá",
+          "prompt": "Tập giá trị của hàm số $y = 3\\sin^2 x - \\cos^2 x$ là",
+          "options": [
+            "$[-1; 3]$",
+            "$[0; 3]$",
+            "$[-4; 4]$",
+            "$[-1; 2]$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $y = 3 \\cdot \\dfrac{1 - \\cos 2x}{2} - \\dfrac{1 + \\cos 2x}{2} = 1 - 2\\cos 2x$. Vì $-1 \\le \\cos 2x \\le 1$ nên $-1 \\le y \\le 3$. Vậy tập giá trị là $[-1; 3]$. Phương án C cộng riêng từng giá trị lớn nhất, nhỏ nhất. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Phương trình lượng giác cơ bản",
+          "kien_thuc": "Điều kiện có nghiệm và công thức nghiệm của phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải viết họ nghiệm tổng quát theo $k$",
+          "prompt": "Phương trình $\\cos\\left(2x - \\dfrac{\\pi}{3}\\right) = -1$ có các nghiệm là",
+          "options": [
+            "$x = \\dfrac{2\\pi}{3} + k2\\pi$ $(k \\in \\mathbb{Z})$",
+            "$x = \\dfrac{\\pi}{3} + k\\pi$ $(k \\in \\mathbb{Z})$",
+            "$x = \\dfrac{5\\pi}{6} + k\\pi$ $(k \\in \\mathbb{Z})$",
+            "$x = \\dfrac{2\\pi}{3} + k\\pi$ $(k \\in \\mathbb{Z})$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Ta có $2x - \\dfrac{\\pi}{3} = \\pi + k2\\pi \\Leftrightarrow 2x = \\dfrac{4\\pi}{3} + k2\\pi \\Leftrightarrow x = \\dfrac{2\\pi}{3} + k\\pi$ $(k \\in \\mathbb{Z})$. Phương án A quên chia $k2\\pi$ cho $2$ nên thiếu nghiệm. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Hàm số lượng giác",
+          "kien_thuc": "Tập xác định, tập giá trị, tính chẵn lẻ, tuần hoàn và đồ thị của hàm số lượng giác",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số nào sau đây nghịch biến trên khoảng $(0; \\pi)$?",
+          "options": [
+            "$y = \\sin x$",
+            "$y = \\cos x$",
+            "$y = \\tan x$",
+            "$y = -\\cos x$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Hàm số $y = \\cos x$ nghịch biến trên mỗi khoảng $(k2\\pi; \\pi + k2\\pi)$, với $k = 0$ được khoảng $(0; \\pi)$. Hàm số $y = -\\cos x$ đồng biến trên khoảng này; hàm số $y = \\sin x$ đồng biến rồi nghịch biến; hàm số $y = \\tan x$ không xác định tại $x = \\dfrac{\\pi}{2}$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hàm số, công thức và phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Cường độ của một dòng điện xoay chiều tại thời điểm $t$ giây là $i(t) = 5\\sin(100\\pi t)$ ($A$). Trong khoảng thời gian $0 \\le t \\le 0{,}1$, có bao nhiêu thời điểm cường độ dòng điện đạt giá trị lớn nhất?",
+          "options": [
+            "$10$",
+            "$4$",
+            "$5$",
+            "$2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(k=>(0.5+2*k)/100>=0&&(0.5+2*k)/100<=0.1)})()",
+          "explanation": "Cường độ lớn nhất khi $\\sin(100\\pi t) = 1 \\Leftrightarrow 100\\pi t = \\dfrac{\\pi}{2} + k2\\pi \\Leftrightarrow t = \\dfrac{1}{200} + \\dfrac{k}{50}$ $(k \\in \\mathbb{Z})$. Từ $0 \\le t \\le 0{,}1$ suy ra $-\\dfrac{1}{4} \\le k \\le \\dfrac{19}{4}$, $k \\in \\{0; 1; 2; 3; 4\\}$. Vậy có $5$ thời điểm. Phương án A đếm cả những lần $\\sin(100\\pi t) = -1$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phương trình đưa về cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải biến đổi biểu thức và lập luận từng ý",
+          "prompt": "Cho hàm số $f(x) = \\sin x - \\cos x$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$f(x) = \\sqrt{2}\\sin\\left(x - \\dfrac{\\pi}{4}\\right)$ với mọi $x$.",
+            "Giá trị lớn nhất của $f(x)$ bằng $2$.",
+            "Phương trình $f(x) = 0$ tương đương với phương trình $\\tan x = 1$.",
+            "Phương trình $f(x) = 1$ có đúng hai nghiệm thuộc nửa khoảng $[0; 2\\pi)$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,same=(f,g)=>[-2.3,-1.1,0.4,1.7,2.9,4.2].every(x=>Math.abs(f(x)-g(x))<1e-9),zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return (f=>[same(f,x=>Math.SQRT2*Math.sin(x-Math.PI/4)),[...Array(361)].some((_,i)=>f(i*Math.PI/180)>1.99),[0,1,2].every(k=>ok(f(Math.PI/4+k*Math.PI),0)),zs(x=>f(x)-1,0,6.28).length===2])(x=>Math.sin(x)-Math.cos(x))})()",
+          "explanation": "a) Đúng. $\\sqrt{2}\\sin\\left(x - \\dfrac{\\pi}{4}\\right) = \\sqrt{2}\\left(\\sin x \\cdot \\dfrac{\\sqrt{2}}{2} - \\cos x \\cdot \\dfrac{\\sqrt{2}}{2}\\right) = \\sin x - \\cos x$.\nb) Sai. Từ ý a, $f(x) \\le \\sqrt{2}$, dấu bằng xảy ra khi $x = \\dfrac{3\\pi}{4}$, nên giá trị lớn nhất là $\\sqrt{2}$.\nc) Đúng. Nếu $\\cos x = 0$ thì $\\sin x = \\pm 1$, không thỏa mãn $f(x) = 0$. Vậy $\\cos x \\ne 0$, chia hai vế cho $\\cos x$ được $\\tan x = 1$; ngược lại cũng đúng.\nd) Đúng. $\\sin\\left(x - \\dfrac{\\pi}{4}\\right) = \\dfrac{\\sqrt{2}}{2} \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi$ hoặc $x = \\pi + k2\\pi$. Trong nửa khoảng $[0; 2\\pi)$ có hai nghiệm $\\dfrac{\\pi}{2}$ và $\\pi$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hàm số, công thức và phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đồng hồ treo tường có trục quay $I$ của kim phút cao $200$ cm so với sàn nhà, kim phút $IM$ dài $10$ cm (hình bên). Tại thời điểm $t = 0$, kim phút chỉ đúng số $12$. Gọi $h$ (cm) là độ cao của đầu kim phút $M$ so với sàn nhà sau $t$ phút. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-1/kha-cau-10.svg",
+          "options": [
+            "Mỗi phút, kim phút quay một góc có số đo $\\dfrac{\\pi}{30}$ rad (không tính dấu).",
+            "$h = 200 + 10\\cos \\dfrac{\\pi t}{30}$.",
+            "Khi $t = 20$ thì $h = 205$.",
+            "Trong $60$ phút đầu tiên, tổng thời gian đầu kim phút cao hơn $205$ cm là $20$ phút."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return (h=>[ok(2*Math.PI/60,Math.PI/30),ok(h(0),210)&&ok(h(30),190)&&ok(h(15),200),ok(h(20),205),ok(cnt(i=>h(i/10+0.05)>205,0,599)/10,20)])(t=>200+10*Math.cos(Math.PI*t/30))})()",
+          "explanation": "a) Đúng. Trong $60$ phút kim phút quay một vòng, tức là góc $2\\pi$ rad, nên mỗi phút quay góc $\\dfrac{2\\pi}{60} = \\dfrac{\\pi}{30}$ rad.\nb) Đúng. Sau $t$ phút, tia $IM$ tạo với tia thẳng đứng hướng lên góc quay $\\dfrac{\\pi t}{30}$ nên $M$ cao hơn $I$ là $10\\cos \\dfrac{\\pi t}{30}$ (âm nếu thấp hơn).\nc) Sai. $h = 200 + 10\\cos \\dfrac{2\\pi}{3} = 200 - 5 = 195$ (cm).\nd) Đúng. $h > 205 \\Leftrightarrow \\cos \\dfrac{\\pi t}{30} > \\dfrac{1}{2}$. Với $0 \\le t \\le 60$, dựa vào đồ thị hàm số côsin, $0 \\le t < 10$ hoặc $50 < t \\le 60$, tổng cộng $20$ phút."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Góc lượng giác và giá trị lượng giác",
+          "kien_thuc": "Số đo góc, độ dài cung tròn, giá trị lượng giác của góc lượng giác",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho góc $\\alpha$ thỏa mãn $\\sin \\alpha + \\cos \\alpha = 1{,}4$. Tính $\\sin \\alpha \\cos \\alpha$.",
+          "answer": [
+            "0,48",
+            "0.48"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd((1.4**2-1)/2,6)})()",
+          "explanation": "Bình phương hai vế: $1 + 2\\sin \\alpha \\cos \\alpha = 1{,}96$, suy ra $\\sin \\alpha \\cos \\alpha = 0{,}48$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Công thức lượng giác",
+          "kien_thuc": "Công thức cộng, nhân đôi, biến đổi tích thành tổng và tổng thành tích",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "tính toán bằng công thức cộng, không cần hình",
+          "prompt": "Tam giác $ABC$ có $\\tan A = 2$ và $\\tan B = 3$. Tính số đo góc $C$ (đơn vị: độ).",
+          "answer": [
+            "45"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(180-(Math.atan(2)+Math.atan(3))*180/Math.PI,6)})()",
+          "explanation": "Vì $C = 180^\\circ - (A + B)$ nên $\\tan C = -\\tan(A + B) = -\\dfrac{2 + 3}{1 - 2 \\cdot 3} = 1$. Vì $0^\\circ < C < 180^\\circ$ nên $C = 45^\\circ$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phương trình lượng giác cơ bản",
+          "kien_thuc": "Điều kiện có nghiệm và công thức nghiệm của phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải đưa về hai giá trị sin bằng nhau, tìm đủ các nghiệm rồi cộng",
+          "prompt": "Tính tổng (theo độ) tất cả các nghiệm thuộc đoạn $[0^\\circ; 360^\\circ]$ của phương trình $\\sin(x + 20^\\circ) = \\cos 40^\\circ$.",
+          "answer": [
+            "140"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(d=>Math.abs(Math.sin((d+20)*Math.PI/180)-Math.cos(40*Math.PI/180))<1e-9,0,360).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Ta có $\\cos 40^\\circ = \\sin 50^\\circ$ nên $x + 20^\\circ = 50^\\circ + k360^\\circ$ hoặc $x + 20^\\circ = 130^\\circ + k360^\\circ$, tức là $x = 30^\\circ + k360^\\circ$ hoặc $x = 110^\\circ + k360^\\circ$ $(k \\in \\mathbb{Z})$. Trên đoạn $[0^\\circ; 360^\\circ]$ có hai nghiệm $30^\\circ$ và $110^\\circ$. Tổng bằng $140^\\circ$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hàm số, công thức và phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mặt cắt của một vòm cầu qua sông có dạng đồ thị hàm số $y = 5\\sin \\dfrac{\\pi x}{24}$ với $0 \\le x \\le 24$ ($x$, $y$ tính bằng mét), trục $Ox$ trùng với mặt nước (hình bên). Một sà lan chở hàng, phần nổi trên mặt nước có mặt cắt là hình chữ nhật cao $2{,}5$ m. Hỏi sà lan có thể rộng tối đa bao nhiêu mét để đi lọt dưới vòm cầu?",
+          "image": "hinh/on-tap-chuong-1/kha-cau-14.svg",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return (z=>rd(z[1]-z[0],5))(zs(x=>5*Math.sin(Math.PI*x/24)-2.5,0,24))})()",
+          "explanation": "Sà lan rộng nhất khi hai đỉnh phía trên của hình chữ nhật nằm trên vòm cầu, tức là $5\\sin \\dfrac{\\pi x}{24} = 2{,}5 \\Leftrightarrow \\sin \\dfrac{\\pi x}{24} = \\dfrac{1}{2}$. Vì $0 \\le \\dfrac{\\pi x}{24} \\le \\pi$ nên $\\dfrac{\\pi x}{24} = \\dfrac{\\pi}{6}$ hoặc $\\dfrac{\\pi x}{24} = \\dfrac{5\\pi}{6}$, tức là $x = 4$ hoặc $x = 20$. Vậy sà lan rộng tối đa $20 - 4 = 16$ (m)."
+        }
+      ]
+    }
+  ]
+}

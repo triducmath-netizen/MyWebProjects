@@ -1,0 +1,332 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 4. Phép cộng và phép trừ số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai4-phep-cong-va-phep-tru-so-tu-nhien-gioi-01",
+      "title": "Bài 4. Phép cộng và phép trừ số tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tổng các số cách đều, bài toán tính ngược, phép cộng có chữ số chưa biết và suy luận trong tình huống thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính tổng nhiều số theo quy luật",
+          "kien_thuc": "Tổng các số cách đều",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của biểu thức $100 - 99 + 98 - 97 + \\ldots + 4 - 3 + 2 - 1$ là",
+          "options": [
+            "$100$",
+            "$50$",
+            "$49$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(1,50).map(k=>2*k-(2*k-1)))})()",
+          "explanation": "Ghép từng cặp: $(100 - 99) + (98 - 97) + \\ldots + (2 - 1)$. Có $100 : 2 = 50$ cặp, mỗi cặp bằng $1$ nên giá trị biểu thức là $50$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Sự thay đổi của tổng và hiệu",
+          "kien_thuc": "Quan hệ giữa tổng, hiệu và các số hạng, số bị trừ, số trừ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho phép trừ có tổng của số bị trừ, số trừ và hiệu bằng $860$. Số bị trừ bằng",
+          "options": [
+            "$860$",
+            "$215$",
+            "$420$",
+            "$430$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,860).find(a=>a+a===860)})()",
+          "explanation": "Số trừ cộng hiệu bằng số bị trừ nên tổng ba số bằng hai lần số bị trừ. Số bị trừ là $860 : 2 = 430$. Phương án B chia nhầm cho $4$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Thực hiện phép cộng, phép trừ",
+          "kien_thuc": "Phép cộng, phép trừ số tự nhiên và các thuật ngữ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho phép cộng $\\overline{ab} + \\overline{ba} = 132$ với $a > b$. Có bao nhiêu số $\\overline{ab}$ thoả mãn?",
+          "options": [
+            "$4$",
+            "$7$",
+            "$3$",
+            "$6$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(10,99).filter(x=>{const [a,b]=dig(x);return b>0&&a>b&&10*a+b+10*b+a===132}).length})()",
+          "explanation": "$\\overline{ab} + \\overline{ba} = 11a + 11b = 11 \\cdot (a + b) = 132$ nên $a + b = 12$. Vì $a > b$ và $a \\le  9$ nên các số là $93; 84; 75$, có $3$ số. Phương án B không xét điều kiện $a > b$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính tổng nhiều số theo quy luật",
+          "kien_thuc": "Tổng các số cách đều",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Người ta viết dãy số $3; 7; 11; 15; \\ldots$ (mỗi số hơn số liền trước $4$ đơn vị). Tổng của $20$ số đầu tiên của dãy là",
+          "options": [
+            "$820$",
+            "$790$",
+            "$860$",
+            "$410$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(0,19).map(i=>3+4*i))})()",
+          "explanation": "Số thứ $20$ là $3 + 19 \\cdot 4 = 79$. Tổng là $(3 + 79) \\cdot 20 : 2 = 820$. Phương án C lấy số cuối là $83$; phương án D chia thừa cho $2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính hợp lí tổng, hiệu",
+          "kien_thuc": "Tính chất giao hoán, kết hợp của phép cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho ba số tự nhiên $a$, $b$, $c$ thoả mãn $a + b = 25$; $b + c = 37$; $a + c = 32$. Tổng $a + b + c$ bằng",
+          "options": [
+            "$47$",
+            "$94$",
+            "$62$",
+            "$57$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(25+37+32)/2",
+          "explanation": "Cộng ba đẳng thức được $2 \\cdot (a + b + c) = 25 + 37 + 32 = 94$ nên $a + b + c = 47$. Phương án B quên chia cho $2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số chưa biết",
+          "kien_thuc": "Quan hệ giữa các thành phần của phép cộng, phép trừ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên $x$ thoả mãn $150 < x + 68 \\le  160$?",
+          "options": [
+            "$9$",
+            "$11$",
+            "$10$",
+            "$92$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,300).filter(x=>150<x+68&&x+68<=160).length})()",
+          "explanation": "$x + 68$ nhận các giá trị $151; 152; \\ldots; 160$, có $10$ giá trị nên có $10$ số $x$ (từ $83$ đến $92$). Phương án B tính cả $150$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cộng, trừ",
+          "kien_thuc": "Vận dụng phép cộng, phép trừ vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đồng hồ công-tơ-mét của xe máy chỉ $4\\,528$ km khi bác Tâm rời nhà. Bác đi đến cơ quan, từ đó đi giao hàng một vòng dài $36$ km và quay lại cơ quan, rồi về nhà theo đúng đường lúc đi. Khi về đến nhà, đồng hồ chỉ $4\\,590$ km. Quãng đường từ nhà đến cơ quan là",
+          "options": [
+            "$26$ km",
+            "$13$ km",
+            "$62$ km",
+            "$31$ km"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Tổng quãng đường đã đi là $4\\,590 - 4\\,528 = 62$ (km). Trừ đoạn giao hàng còn $62 - 36 = 26$ (km), gồm hai lượt đi và về. Quãng đường từ nhà đến cơ quan là $26 : 2 = 13$ (km). Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cộng, trừ",
+          "kien_thuc": "Vận dụng phép cộng, phép trừ vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên ghi số học sinh khối 6 của một trường, trong đó một ô bị mờ. Số học sinh nữ của lớp 6B là",
+          "image": "hinh/bai-04/gioi-cau-08.svg",
+          "options": [
+            "$20$",
+            "$22$",
+            "$42$",
+            "$24$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=[[\"6A\",\"6B\",\"6C\",\"Tổng\"],[20,18,22,60],[21,\"?\",17,62]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D[2][3]-D[2][0]-D[2][2]})()",
+          "explanation": "Số học sinh nữ của lớp 6B là $62 - (21 + 17) = 62 - 38 = 24$. Phương án C là tổng số học sinh cả lớp 6B: $18 + 24$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Sự thay đổi của tổng và hiệu",
+          "kien_thuc": "Quan hệ giữa tổng, hiệu và các số hạng, số bị trừ, số trừ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai số tự nhiên có tổng bằng $180$ và hiệu bằng $36$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Hai lần số lớn bằng $216$.",
+            "Số bé bằng $108$.",
+            "Nếu thêm $10$ vào số lớn và bớt $10$ ở số bé thì hiệu vẫn bằng $36$.",
+            "Phải chuyển $18$ đơn vị từ số lớn sang số bé để hai số bằng nhau."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "((a,b)=>[2*a===216,b===108,a+10-(b-10)===36,a-18===b+18])((180+36)/2,(180-36)/2)",
+          "explanation": "a) Đúng. Tổng cộng hiệu bằng hai lần số lớn: $180 + 36 = 216$.\nb) Sai. Số lớn bằng $216 : 2 = 108$, số bé bằng $180 - 108 = 72$.\nc) Sai. Hiệu mới là $118 - 62 = 56$.\nd) Đúng. $108 - 18 = 90$ và $72 + 18 = 90$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cộng, trừ",
+          "kien_thuc": "Vận dụng phép cộng, phép trừ vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ba bạn Hải, Nga, Quân góp tiền mua quà. Hải và Nga góp $95$ nghìn đồng, Nga và Quân góp $110$ nghìn đồng, Hải và Quân góp $105$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Cả ba bạn góp $310$ nghìn đồng.",
+            "Quân góp $60$ nghìn đồng.",
+            "Hải góp ít tiền nhất.",
+            "Quà có giá $140$ nghìn đồng thì mỗi bạn được trả lại $5$ nghìn đồng nếu chia đều tiền thừa, và khi đó Nga chỉ phải trả $50$ nghìn đồng."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(t=>[t===310,t-95===60,t-110<t-105&&t-110<t-95,(t-140)/3===5&&t-105-5===50])((95+110+105)/2)",
+          "explanation": "a) Sai. $95 + 110 + 105 = 310$ là hai lần số tiền cả ba bạn góp, nên cả ba bạn góp $310 : 2 = 155$ (nghìn đồng).\nb) Đúng. $155 - 95 = 60$ (nghìn đồng).\nc) Đúng. Hải góp $155 - 110 = 45$, Nga góp $155 - 105 = 50$, Quân góp $60$ (nghìn đồng).\nd) Sai. Tiền thừa là $155 - 140 = 15$, mỗi bạn được trả lại $5$ nghìn đồng nên Nga chỉ phải trả $50 - 5 = 45$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm số chưa biết",
+          "kien_thuc": "Quan hệ giữa các thành phần của phép cộng, phép trừ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $x$, biết $(x + 1) + (x + 2) + (x + 3) + \\ldots + (x + 10) = 175$.",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return rg(0,99).find(x=>sum(rg(1,10).map(k=>x+k))===175)})()",
+          "explanation": "Tổng có $10$ số hạng nên bằng $10 \\cdot x + (1 + 2 + \\ldots + 10) = 10 \\cdot x + 55$. Do đó $10 \\cdot x = 175 - 55 = 120$ và $x = 12$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Thực hiện phép cộng, phép trừ",
+          "kien_thuc": "Phép cộng, phép trừ số tự nhiên và các thuật ngữ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho phép cộng $\\overline{abc} + \\overline{ab} + a = 654$ với $a$, $b$, $c$ là các chữ số. Tìm số $\\overline{abc}$.",
+          "answer": [
+            "590"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(100,999).find(x=>x+Math.floor(x/10)+Math.floor(x/100)===654)})()",
+          "explanation": "Ta có $\\overline{abc} + \\overline{ab} + a = 111 \\cdot a + 11 \\cdot b + c = 654$. Vì $11 \\cdot b + c \\le  108$ nên $111 \\cdot a \\ge  546$, suy ra $a = 5$ ($111 \\cdot 5 = 555$; nếu $a = 6$ thì $666 > 654$). Khi đó $11 \\cdot b + c = 99$ nên $b = 9$, $c = 0$ (nếu $b = 8$ thì $c = 11$, loại). Số cần tìm là $590$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính tổng nhiều số theo quy luật",
+          "kien_thuc": "Tổng các số cách đều",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số hạng trong tổng $1 + 2 + 3 + \\ldots + n$ để tổng đó bằng $210$?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,99).find(n=>n*(n+1)/2===210)})()",
+          "explanation": "Tổng bằng $n \\cdot (n + 1) : 2 = 210$ nên $n \\cdot (n + 1) = 420 = 20 \\cdot 21$. Vậy $n = 20$, tổng có $20$ số hạng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cộng, trừ",
+          "kien_thuc": "Vận dụng phép cộng, phép trừ vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một phòng họp xếp ghế thành các hàng: hàng đầu $12$ ghế, mỗi hàng sau nhiều hơn hàng liền trước $2$ ghế. Phòng có $10$ hàng ghế. Hỏi phòng họp có tất cả bao nhiêu ghế?",
+          "answer": [
+            "210"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(0,9).map(i=>12+2*i))})()",
+          "explanation": "Hàng cuối có $12 + 9 \\cdot 2 = 30$ (ghế). Tổng số ghế là $(12 + 30) \\cdot 10 : 2 = 210$ (ghế)."
+        }
+      ]
+    }
+  ]
+}

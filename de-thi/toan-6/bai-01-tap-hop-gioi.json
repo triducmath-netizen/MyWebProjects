@@ -1,0 +1,328 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 1. Tập hợp",
+  "exams": [
+    {
+      "slug": "toan6-bai1-tap-hop-gioi-01",
+      "title": "Bài 1. Tập hợp — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận về phần tử của tập hợp, lập tập hợp theo điều kiện, đếm số phần tử và bài toán hai tập hợp trong thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Viết tập hợp bằng cách nêu dấu hiệu đặc trưng",
+          "kien_thuc": "Nêu dấu hiệu đặc trưng cho các phần tử",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tập hợp $A = \\{2; 6; 12; 20; 30\\}$. Cách viết nào sau đây mô tả đúng tập hợp $A$?",
+          "options": [
+            "$A = \\{x \\mid x = n \\cdot (n + 1),\\; n \\in  \\mathbb{N}^*,\\; n < 6\\}$",
+            "$A = \\{x \\mid x = n \\cdot (n + 1),\\; n \\in  \\mathbb{N},\\; n < 6\\}$",
+            "$A = \\{x \\mid x = n \\cdot (n + 1),\\; n \\in  \\mathbb{N}^*,\\; n < 5\\}$",
+            "$A = \\{x \\mid x = 4 \\cdot n - 2,\\; n \\in  \\mathbb{N}^*,\\; n < 6\\}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $2 = 1 \\cdot 2$; $6 = 2 \\cdot 3$; $12 = 3 \\cdot 4$; $20 = 4 \\cdot 5$; $30 = 5 \\cdot 6$ nên $n$ nhận các giá trị $1; 2; 3; 4; 5$. Phương án B có thêm phần tử $0$; phương án C thiếu số $30$; phương án D cho $10$ là phần tử thứ ba. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số phần tử của tập hợp",
+          "kien_thuc": "Đếm phần tử, phân biệt tập số tự nhiên và tập số tự nhiên khác 0",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $B$ là tập hợp các số tự nhiên có hai chữ số khác nhau được lập từ các chữ số $0; 2; 5; 7$. Số phần tử của $B$ là",
+          "options": [
+            "$12$",
+            "$16$",
+            "$6$",
+            "$9$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(10,99).filter(x=>{const t=dig(x);return t[0]!==t[1]&&t.every(c=>[0,2,5,7].includes(c))}).length})()",
+          "explanation": "Chữ số hàng chục khác $0$ nên là $2$, $5$ hoặc $7$. Với mỗi chữ số hàng chục có $3$ cách chọn chữ số hàng đơn vị: $20; 25; 27; 50; 52; 57; 70; 72; 75$. Vậy $B$ có $9$ phần tử. Phương án A tính cả các số bắt đầu bằng $0$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết phần tử của tập hợp",
+          "kien_thuc": "Dùng kí hiệu thuộc, không thuộc",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai tập hợp $A = \\{4; 9; m\\}$ và $B = \\{4; 9; 15\\}$. Biết $A$ có $3$ phần tử và mỗi phần tử của $A$ đều thuộc $B$. Khi đó $m$ bằng",
+          "options": [
+            "$9$",
+            "$4$",
+            "$15$",
+            "$24$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[4,9,15].filter(m=>new Set([4,9,m]).size===3)[0]",
+          "explanation": "Vì $m \\in  B$ nên $m$ là $4$, $9$ hoặc $15$. Tập hợp $A$ có $3$ phần tử khác nhau nên $m \\ne 4$ và $m \\ne 9$. Vậy $m = 15$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc sơ đồ biểu diễn tập hợp",
+          "kien_thuc": "Biểu diễn tập hợp bằng vòng kín",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai tập hợp $A$ và $B$ như hình vẽ bên. Gọi $T$ là tập hợp các số thuộc đúng một trong hai tập hợp $A$, $B$. Tổng các phần tử của $T$ bằng",
+          "image": "hinh/bai-01/gioi-cau-04.svg",
+          "options": [
+            "$37$",
+            "$28$",
+            "$9$",
+            "$35$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sum=a=>a.reduce((x,y)=>x+y,0);return (()=>{const D={\"n\":[\"A\",\"B\"],\"a\":[\"1\",\"8\"],\"c\":[\"3\",\"6\"],\"b\":[\"4\",\"5\",\"10\"],\"o\":[\"7\"]},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return sum(D.a.concat(D.b).map(Number))})()})()",
+          "explanation": "Các số chỉ thuộc $A$ là $1; 8$; các số chỉ thuộc $B$ là $4; 5; 10$. Vậy $T = \\{1; 4; 5; 8; 10\\}$ và tổng các phần tử là $1 + 4 + 5 + 8 + 10 = 28$. Phương án A cộng cả hai số chung $3$ và $6$; phương án D cộng cả số $7$ nằm ngoài. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết phần tử của tập hợp",
+          "kien_thuc": "Dùng kí hiệu thuộc, không thuộc",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $a \\in  \\{3; 5; 7\\}$ và $a \\notin  \\{1; 3; 9\\}$, đồng thời $a \\notin  \\{x \\in  \\mathbb{N} \\mid x < 6\\}$. Khi đó $a$ bằng",
+          "options": [
+            "$5$",
+            "$7$",
+            "$3$",
+            "$9$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return [3,5,7].filter(a=>![1,3,9].includes(a)&&!rg(0,5).includes(a))[0]})()",
+          "explanation": "Vì $a \\in  \\{3; 5; 7\\}$ và $a \\ne 3$ nên $a = 5$ hoặc $a = 7$. Số $5$ nhỏ hơn $6$ nên bị loại. Vậy $a = 7$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Viết tập hợp bằng cách liệt kê",
+          "kien_thuc": "Liệt kê các phần tử của tập hợp",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$ là tập hợp các số tự nhiên có ba chữ số mà tích ba chữ số bằng $4$. Số phần tử của $M$ là",
+          "options": [
+            "$3$",
+            "$4$",
+            "$6$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).filter(x=>dig(x).reduce((a,b)=>a*b)===4).length})()",
+          "explanation": "$4 = 1 \\cdot 1 \\cdot 4 = 1 \\cdot 2 \\cdot 2$. Các số lập được là $114; 141; 411$ và $122; 212; 221$. Vậy $M$ có $6$ phần tử. Phương án A chỉ xét một trường hợp. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về tập hợp",
+          "kien_thuc": "Vận dụng tập hợp vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lớp có $36$ học sinh, trong đó $20$ bạn biết bơi, $18$ bạn biết đi xe đạp và $6$ bạn không biết cả hai. Tập hợp các bạn vừa biết bơi vừa biết đi xe đạp có bao nhiêu phần tử?",
+          "options": [
+            "$8$",
+            "$2$",
+            "$30$",
+            "$14$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "20+18-(36-6)",
+          "explanation": "Số bạn biết ít nhất một trong hai kĩ năng là $36 - 6 = 30$. Nếu lấy $20 + 18 = 38$ thì các bạn biết cả hai được tính hai lần, nên số bạn biết cả hai là $38 - 30 = 8$. Phương án B lấy $38 - 36$, quên trừ $6$ bạn không biết cả hai. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về tập hợp",
+          "kien_thuc": "Vận dụng tập hợp vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Để mở két sắt, bác Tư nhớ mã số là một số có hai chữ số, thuộc tập hợp các số lớn hơn $40$ và nhỏ hơn $70$, có chữ số hàng đơn vị lớn hơn chữ số hàng chục là $3$. Tập hợp các mã số có thể có là",
+          "options": [
+            "$\\{47; 58\\}$",
+            "$\\{41; 52; 63\\}$",
+            "$\\{36; 47; 58; 69\\}$",
+            "$\\{47; 58; 69\\}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Chữ số hàng chục là $4$, $5$ hoặc $6$. Chữ số hàng đơn vị tương ứng là $7$, $8$, $9$. Ta được $47; 58; 69$. Số $36$ nhỏ hơn $40$; phương án B lấy hàng chục lớn hơn hàng đơn vị $3$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số phần tử của tập hợp",
+          "kien_thuc": "Đếm phần tử, phân biệt tập số tự nhiên và tập số tự nhiên khác 0",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tập hợp $S = \\{x \\mid x = 3 \\cdot k + 2,\\; k \\in  \\mathbb{N},\\; x < 50\\}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$2$ là phần tử nhỏ nhất của $S$.",
+            "$35 \\in  S$.",
+            "$S$ có $17$ phần tử.",
+            "Có đúng $8$ số chẵn thuộc $S$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (s=>[Math.min(...s)===2,s.includes(35),s.length===17,s.filter(x=>x%2===0).length===8])(rg(0,40).map(k=>3*k+2).filter(x=>x<50))})()",
+          "explanation": "a) Đúng. Với $k = 0$ thì $x = 3 \\cdot 0 + 2 = 2$, đây là giá trị nhỏ nhất.\nb) Đúng. $35 = 3 \\cdot 11 + 2$ và $35 < 50$.\nc) Sai. $S = \\{2; 5; 8; \\ldots; 47\\}$ có $(47 - 2) : 3 + 1 = 16$ phần tử.\nd) Đúng. Các số chẵn trong $S$ là $2; 8; 14; 20; 26; 32; 38; 44$, có $8$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về tập hợp",
+          "kien_thuc": "Vận dụng tập hợp vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Lớp 6A có $40$ học sinh, mỗi bạn đều đăng kí ít nhất một trong hai môn Bơi lội và Cầu lông. Có $25$ bạn đăng kí Bơi lội, $22$ bạn đăng kí Cầu lông. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số bạn đăng kí cả hai môn là $3$ bạn.",
+            "Có $18$ bạn chỉ đăng kí Bơi lội.",
+            "Có $22$ bạn chỉ đăng kí Cầu lông.",
+            "Số bạn chỉ đăng kí một môn là $33$ bạn."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(c=>[c===3,25-c===18,22-c===22,40-c===33])(25+22-40)",
+          "explanation": "a) Sai. $25 + 22 = 47$, vượt quá số học sinh cả lớp $47 - 40 = 7$. Vậy có $7$ bạn đăng kí cả hai môn.\nb) Đúng. $25 - 7 = 18$ (bạn).\nc) Sai. $22 - 7 = 15$ (bạn); $22$ là tổng số bạn đăng kí Cầu lông, kể cả các bạn đăng kí cả hai môn.\nd) Đúng. $18 + 15 = 33$ (bạn), hoặc $40 - 7 = 33$ (bạn)."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Viết tập hợp bằng cách liệt kê",
+          "kien_thuc": "Liệt kê các phần tử của tập hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tập hợp $P$ gồm các chữ số của số $20\\,052\\,026$ (mỗi chữ số chỉ viết một lần). Tính tổng các phần tử của $P$.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return sum([...new Set(dig(20052026))])})()",
+          "explanation": "Các chữ số khác nhau là $2; 0; 5; 6$ nên $P = \\{0; 2; 5; 6\\}$. Tổng các phần tử là $0 + 2 + 5 + 6 = 13$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Viết tập hợp bằng cách nêu dấu hiệu đặc trưng",
+          "kien_thuc": "Nêu dấu hiệu đặc trưng cho các phần tử",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết tập hợp $\\{x \\in  \\mathbb{N} \\mid 7 < x < n\\}$ có đúng $25$ phần tử, với $n$ là số tự nhiên. Tìm $n$.",
+          "answer": [
+            "33"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(8,99).find(n=>rg(8,200).filter(x=>x<n).length===25)})()",
+          "explanation": "Phần tử nhỏ nhất là $8$. Tập hợp có $25$ phần tử là các số tự nhiên liên tiếp nên phần tử lớn nhất là $8 + 24 = 32$. Vậy $n = 33$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm số phần tử của tập hợp",
+          "kien_thuc": "Đếm phần tử, phân biệt tập số tự nhiên và tập số tự nhiên khác 0",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số **không** chứa chữ số $3$?",
+          "answer": [
+            "72"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(10,99).filter(x=>!dig(x).includes(3)).length})()",
+          "explanation": "Có $90$ số có hai chữ số. Các số có chữ số hàng chục là $3$: từ $30$ đến $39$, có $10$ số. Các số có chữ số hàng đơn vị là $3$: $13; 23; 33; \\ldots; 93$, có $9$ số. Số $33$ được tính hai lần nên có $10 + 9 - 1 = 18$ số chứa chữ số $3$. Vậy có $90 - 18 = 72$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về tập hợp",
+          "kien_thuc": "Vận dụng tập hợp vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà sách phát phiếu quà tặng đánh số liên tiếp từ $1$ đến $100$. Phiếu có số chia hết cho $5$ được tặng bút, phiếu có số chia hết cho $7$ được tặng vở, phiếu thoả mãn cả hai điều kiện được tặng cả bút và vở. Có bao nhiêu phiếu **không** được tặng gì?",
+          "answer": [
+            "68"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,100).filter(x=>x%5!==0&&x%7!==0).length})()",
+          "explanation": "Số phiếu tặng bút: $5; 10; \\ldots; 100$, có $20$ phiếu. Số phiếu tặng vở: $7; 14; \\ldots; 98$, có $14$ phiếu. Phiếu được tặng cả hai là $35$ và $70$, có $2$ phiếu. Số phiếu có quà là $20 + 14 - 2 = 32$, số phiếu không có quà là $100 - 32 = 68$."
+        }
+      ]
+    }
+  ]
+}

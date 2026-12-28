@@ -1,0 +1,349 @@
+@chapter Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@topic Ôn tập Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@file on-tap-chuong-1
+@slug on-tap-chuong-1
+@hinh on-tap-chuong-1
+@t1 Xét tính đơn điệu, tìm cực trị của hàm số | Tính đơn điệu và cực trị của hàm số
+@t2 Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số | Giá trị lớn nhất và giá trị nhỏ nhất
+@t3 Tìm các đường tiệm cận của đồ thị hàm số | Tiệm cận đứng, tiệm cận ngang, tiệm cận xiên
+@t4 Khảo sát hàm số, nhận dạng đồ thị | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+@t5 Bài toán chứa tham số, sự tương giao của đồ thị | Vận dụng khảo sát hàm số
+@t6 Bài toán thực tế | Ứng dụng đạo hàm trong thực tiễn
+
+## tb DBACADBC tính đơn điệu, cực trị, giá trị lớn nhất, nhỏ nhất, tiệm cận, nhận dạng đồ thị, bài toán pháo hoa, lợi nhuận.
+#NB t1 GT
+Q Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Hàm số đồng biến trên khoảng nào sau đây?
+F {bbt:{x:['−∞','−2','1','+∞'],d:['+','0','−','0','+'],y:[['−∞','l'],['4','h'],['−5','l'],['+∞','h']]}}
+* $(1; +∞)$
+- $(-2; 1)$
+- $(-5; +∞)$
+- $(-∞; 1)$
+E Từ bảng biến thiên, $f'(x) > 0$ trên các khoảng $(-∞; -2)$ và $(1; +∞)$ nên hàm số đồng biến trên $(1; +∞)$. Phương án @3 nhầm giá trị của hàm số với giá trị của $x$.
+#NB t3 TD
+Q Tiệm cận ngang của đồ thị hàm số $y = \dfrac{3 - 2x}{x + 5}$ là đường thẳng
+* $y = -2$
+- $y = 3$
+- $y = 2$
+- $x = -5$
+N Vẽ đồ thị sẽ lộ tiệm cận ngang.
+V [-2,3,2,1e9].map(v=>nr((3-2e7)/(1e7+5),v,1e-3))
+E $\lim\limits_{x → \pm∞} \dfrac{3 - 2x}{x + 5} = -2$ nên tiệm cận ngang là đường thẳng $y = -2$. Phương án @4 là tiệm cận đứng.
+#NB t2 GT
+Q Hàm số $y = f(x)$ liên tục trên đoạn $[-2; 3]$ và có đồ thị là đường gấp khúc như hình bên. Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ là
+F {ax:[-2.9,3.9,-1.9,4],u:46,O:'sw',xt:[],yt:[],tx:[[-2,-0.38,'−2',{size:16}],[2,0.36,'2',{size:16}],[3,-0.38,'3',{size:16}],[0.3,3.25,'3',{size:16}],[0.3,1.25,'1',{size:16}],[-0.35,-1,'−1',{size:16}]],p:{A:[-2,1],B:[0,3],C:[2,-1],D:[3,1],A1:[-2,0],C1:[2,0],C2:[0,-1],D1:[3,0],D2:[0,1]},sg:['A B 0 #1565c0','B C 0 #1565c0','C D 0 #1565c0'],ds:['A A1','A D2','D2 D','C C1','C C2','D D1']}
+* $3$
+- $1$
+- $0$
+- $2$
+V Math.max(1,3,-1,1)
+E Điểm cao nhất của đồ thị trên đoạn $[-2; 3]$ là $(0; 3)$ nên giá trị lớn nhất của hàm số là $3$ (đạt tại $x = 0$). Phương án @3 là điểm mà hàm số đạt giá trị lớn nhất.
+#TH t1 TD
+Q Hàm số $y = \dfrac{x^3}{3} - 2x^2 + 3x - 1$ đạt cực đại tại điểm
+* $x = 1$
+- $x = 3$
+- $x = \dfrac{1}{3}$
+- $x = -1$
+V (e=>[1,3,1/3,-1].map(v=>e.some(p=>p[1]===1&&nr(p[0],v))))(ex(x=>x**3/3-2*x*x+3*x-1,-3,6).map(p=>[p[0],[1,3].includes(p[0])?(p[0]===1?1:-1):0]))
+E $y' = x^2 - 4x + 3 = 0 \Leftrightarrow x = 1$ hoặc $x = 3$. $y'$ đổi dấu từ dương sang âm khi qua $x = 1$ nên hàm số đạt cực đại tại $x = 1$. Phương án @2 là điểm cực tiểu, phương án @3 là giá trị cực đại.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x + 1)(x - 4)$ với mọi $x ∈ ℝ$. Số điểm cực tiểu của hàm số là
+* $1$
+- $2$
+- $3$
+- $0$
+V [-1,0,4].filter(a=>(g=>g(a-.01)<0&&g(a+.01)>0)(x=>x*x*(x+1)*(x-4))).length
+E $f'(x) = 0 \Leftrightarrow x = 0$ (nghiệm kép), $x = -1$, $x = 4$. $f'(x)$ dương trên $(-∞; -1)$, âm trên $(-1; 0)$ và $(0; 4)$, dương trên $(4; +∞)$. Hàm số có một điểm cực tiểu là $x = 4$; $x = -1$ là điểm cực đại; $x = 0$ không là điểm cực trị.
+#TH t4 GT
+Q Đồ thị trong hình bên là đồ thị của hàm số nào sau đây?
+F {ax:[-5.4,4.4,-3.4,6.4],u:32,O:'sw',xt:[],yt:[],tx:[[-1.45,-0.45,'−1',{size:16}],[0.35,2.42,'2',{size:16}],[0.5,-1.15,'−1',{size:16}]],fn:[{f:'2-3/(x+1)',a:-5.4,b:-1.01},{f:'2-3/(x+1)',a:-0.99,b:4.4}],p:{a:[-1,-3.4],b:[-1,6.4],c:[-5.4,2],d:[4.4,2]},ds:['a b','c d']}
+* $y = \dfrac{2x - 1}{x + 1}$
+- $y = \dfrac{2x + 1}{x + 1}$
+- $y = \dfrac{2x - 1}{x - 1}$
+- $y = \dfrac{-2x - 1}{x + 1}$
+V [x=>(2*x-1)/(x+1),x=>(2*x+1)/(x+1),x=>(2*x-1)/(x-1),x=>(-2*x-1)/(x+1)].map(f=>f(0)===-1&&nr(f(1e7),2,1e-3)&&Math.abs(f(-1+1e-7))>1e5)
+E Đồ thị có tiệm cận đứng $x = -1$, tiệm cận ngang $y = 2$ và cắt trục tung tại $(0; -1)$. Hàm số $y = \dfrac{2x - 1}{x + 1}$ thoả mãn cả ba điều kiện. Phương án @2 cắt trục tung tại $(0; 1)$; phương án @3 có tiệm cận đứng $x = 1$; phương án @4 có tiệm cận ngang $y = -2$.
+#TH t2 GQ
+Q Biết giá trị lớn nhất của hàm số $y = -x^3 + 3x^2 + m$ trên đoạn $[1; 4]$ bằng $7$. Giá trị của tham số $m$ là
+* $3$
+- $5$
+- $7$
+- $23$
+V 7-mx(x=>-(x**3)+3*x*x,1,4)
+E $y' = -3x^2 + 6x$; trên $(1; 4)$, $y' = 0 \Leftrightarrow x = 2$. $y(1) = 2 + m$, $y(2) = 4 + m$, $y(4) = -16 + m$. Giá trị lớn nhất là $4 + m = 7 \Leftrightarrow m = 3$. Phương án @2 do nhầm giá trị lớn nhất là $y(1)$.
+#TH t6 TD tt
+Q Giả sử dân số của một quốc gia sau $t$ năm kể từ năm $2023$ được ước tính bởi $N(t) = 100e^{0,012t}$ (triệu người), $t ≥ 0$. Tốc độ tăng dân số (triệu người/năm) tại thời điểm $t$ là
+* $1,2e^{0,012t}$
+- $100e^{0,012t}$
+- $0,012e^{0,012t}$
+- $1,2e^{0,012t - 1}$
+V [t=>1.2*Math.exp(.012*t),t=>100*Math.exp(.012*t),t=>.012*Math.exp(.012*t),t=>1.2*Math.exp(.012*t-1)].map(g=>[0,10].every(t=>nr(g(t),df(u=>100*Math.exp(.012*u),t))))
+E Tốc độ tăng dân số là $N'(t) = 100 · 0,012 · e^{0,012t} = 1,2e^{0,012t}$ (triệu người/năm). Phương án @2 quên nhân đạo hàm của $0,012t$.
+#TH t4 TD,GQ
+Q Cho hàm số $y = x^3 - 3x^2 - 9x + 11$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:
++ Hàm số nghịch biến trên khoảng $(-1; 3)$. || $y' = 3x^2 - 6x - 9 = 3(x + 1)(x - 3) < 0$ khi $-1 < x < 3$.
+- Giá trị cực đại của hàm số bằng $-1$. || $x = -1$ là điểm cực đại; giá trị cực đại là $y(-1) = -1 - 3 + 9 + 11 = 16$.
++ Tâm đối xứng của $(C)$ là điểm $I(1; 0)$. || $y'' = 6x - 6 = 0 \Leftrightarrow x = 1$, $y(1) = 1 - 3 - 9 + 11 = 0$.
+- Giá trị lớn nhất của hàm số trên đoạn $[0; 4]$ bằng $16$. || $y(0) = 11$, $y(3) = -16$, $y(4) = -9$ nên giá trị lớn nhất trên $[0; 4]$ là $11$; điểm $x = -1$ không thuộc đoạn này.
+N Vẽ đồ thị sẽ lộ tính chất cần xét.
+V (f=>[dn(f,-1,3),f(-1)===-1,[1,2,5].every(h=>f(1+h)+f(1-h)===0),mx(f,0,4)===16])(x=>x**3-3*x*x-9*x+11)
+#TH t6 MH,TD tt
+Q Một quả pháo hoa được bắn thẳng đứng lên trên từ độ cao $2$ m với vận tốc ban đầu $39,2$ m/s. Bỏ qua sức cản của không khí, độ cao của quả pháo sau $t$ giây là $h(t) = 2 + 39,2t - 4,9t^2$ (mét). Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của quả pháo sau $t$ giây là $v(t) = 39,2 - 9,8t$ (m/s). || $v(t) = h'(t) = 39,2 - 9,8t$.
++ Quả pháo đạt độ cao lớn nhất sau $4$ giây. || $v(t) = 0 \Leftrightarrow t = 4$; $h'(t)$ đổi dấu từ dương sang âm khi qua $t = 4$.
++ Độ cao lớn nhất của quả pháo là $80,4$ m. || $h(4) = 2 + 156,8 - 78,4 = 80,4$ (m).
+- Tại thời điểm $t = 5$ giây, quả pháo đang bay lên. || $v(5) = 39,2 - 49 = -9,8 < 0$ nên quả pháo đang rơi xuống.
+V (h=>[[1,3].every(t=>nr(df(h,t),39.2-9.8*t)),nr(df(h,4),0)&&h(4)>h(3)&&h(4)>h(5),nr(h(4),80.4),df(h,5)>0])(t=>2+39.2*t-4.9*t*t)
+#TH t3 GQ
+Q Tiệm cận xiên của đồ thị hàm số $y = \dfrac{x^2 + 3x - 2}{x - 1}$ cắt trục hoành tại điểm có hoành độ bằng bao nhiêu?
+N Vẽ đồ thị sẽ lộ tiệm cận xiên.
+A -4
+V -Math.round((1e10+3e5-2)/(1e5-1)-1e5)
+E Chia tử cho mẫu: $y = x + 4 + \dfrac{2}{x - 1}$ nên tiệm cận xiên là $y = x + 4$. Cho $y = 0$ được $x = -4$.
+#TH t5 GT
+Q Cho hàm số $y = f(x)$ xác định trên $ℝ \setminus \{0\}$ và có bảng biến thiên như hình bên. Phương trình $f(x) = 2$ có bao nhiêu nghiệm?
+F {bbt:{x:['−∞','0','2','+∞'],d:['−','||','−','0','+'],y:[['3','h'],['||','−∞','l','+∞','h'],['1','l'],['4','h']],cw:130}}
+A 3
+V [[3,-1/0],[1/0,1],[1,4]].filter(p=>(p[0]-2)*(p[1]-2)<0).length
+E Trên $(-∞; 0)$, $f(x)$ giảm từ $3$ đến $-∞$ nên có một nghiệm. Trên $(0; 2)$, $f(x)$ giảm từ $+∞$ đến $1$ nên có một nghiệm. Trên $(2; +∞)$, $f(x)$ tăng từ $1$ đến $4$ nên có một nghiệm. Phương trình có $3$ nghiệm.
+#VD t6 MH,GQ tt
+Q Một cơ sở chế biến mỗi ngày bán $x$ kg trà với giá $90 - x$ (chục nghìn đồng/kg), $0 < x < 90$. Chi phí để có $x$ kg trà là $x^2 + 10x + 100$ (chục nghìn đồng). Mỗi ngày cơ sở nên bán bao nhiêu kilôgam trà để lợi nhuận lớn nhất?
+A 20
+V ints(()=>true,1,89).reduce((a,b)=>(f=>f(b)>f(a)?b:a)(x=>x*(90-x)-x*x-10*x-100))
+E Lợi nhuận: $P(x) = x(90 - x) - (x^2 + 10x + 100) = -2x^2 + 80x - 100$. $P'(x) = -4x + 80 = 0 \Leftrightarrow x = 20$; $P'(x)$ đổi dấu từ dương sang âm nên $P(x)$ lớn nhất tại $x = 20$.
+#VD t5 GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \dfrac{x^3}{3} - mx^2 + 4x + 1$ đồng biến trên $ℝ$?
+A 5
+V cnt(m=>4*m*m-16<=0)
+E $y' = x^2 - 2mx + 4$. Hàm số đồng biến trên $ℝ$ khi $y' ≥ 0$ với mọi $x$, tức là $\Delta' = m^2 - 4 ≤ 0 \Leftrightarrow -2 ≤ m ≤ 2$. Các giá trị nguyên là $-2$, $-1$, $0$, $1$, $2$: có $5$ giá trị.
+
+## kha BDCADABC cực trị qua đồ thị của đạo hàm, tiệm cận của hàm số chứa căn, tham số, khảo sát hàm số phân thức, bài toán thuỷ triều, nhiệt độ, chiếc cốc.
+#TH t1 GT
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$. Đồ thị của hàm số $y = f'(x)$ như hình bên. Hàm số $y = f(x)$ có bao nhiêu điểm cực trị?
+F {ax:[-3.1,3.5,-2.9,3.4],u:46,O:'ne',xt:[],yt:[],tx:[[-1,0.36,'−1',{size:16}],[2.25,-0.38,'2',{size:16}],[1.5,2.6,"y = f'(x)",{c:'#1565c0'}]],fn:['0.5*(x+1)*(x+1)*(x-2)']}
+* $1$
+- $2$
+- $3$
+- $0$
+V [-1,2].filter(a=>(g=>g(a-.01)*g(a+.01)<0)(x=>(x+1)**2*(x-2))).length
+E Đồ thị của $f'(x)$ tiếp xúc với trục hoành tại $x = -1$ ($f'(x)$ không đổi dấu) và cắt trục hoành tại $x = 2$ ($f'(x)$ đổi dấu từ âm sang dương). Vậy hàm số chỉ có một điểm cực trị là $x = 2$. Phương án @2 đếm nhầm số điểm cực trị của $y = f'(x)$ hoặc số nghiệm của $f'(x) = 0$.
+#VD t3 TD,GQ
+Q Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \dfrac{x + 2}{\sqrt{x^2 - 4}}$ là
+* $3$
+- $4$
+- $2$
+- $1$
+N Vẽ đồ thị sẽ lộ số tiệm cận.
+V (f=>[f(2+1e-9),f(-2-1e-9)].filter(v=>Math.abs(v)>1e3).length+new Set([Math.round(f(1e6)*1e3),Math.round(f(-1e6)*1e3)]).size)(x=>(x+2)/Math.sqrt(x*x-4))
+E Tập xác định: $(-∞; -2) \cup (2; +∞)$. $\lim\limits_{x → 2^+} y = +∞$ nên $x = 2$ là tiệm cận đứng.
+E Khi $x < -2$: $y = -\sqrt{\dfrac{x + 2}{x - 2}}$ nên $\lim\limits_{x → -2^-} y = 0$, $x = -2$ không là tiệm cận đứng.
+E $\lim\limits_{x → +∞} y = 1$, $\lim\limits_{x → -∞} y = -1$ nên có hai tiệm cận ngang $y = 1$, $y = -1$. Tổng số là $3$. Phương án @2 tính cả $x = -2$.
+#TH t2 TD
+Q Giá trị lớn nhất của hàm số $y = (x - 3)^2e^x$ trên đoạn $[0; 3]$ bằng
+* $4e$
+- $9$
+- $e$
+- $4e^2$
+V (m=>[4*Math.E,9,Math.E,4*Math.E**2].map(v=>nr(m,v)))(mx(x=>(x-3)**2*Math.exp(x),0,3))
+E $y' = 2(x - 3)e^x + (x - 3)^2e^x = (x - 3)(x - 1)e^x$; trên $(0; 3)$, $y' = 0 \Leftrightarrow x = 1$. $y(0) = 9$, $y(1) = 4e ≈ 10,87$, $y(3) = 0$. Giá trị lớn nhất là $4e$.
+#TH t4 GT,GQ
+Q Hàm số $y = \dfrac{x^2 + ax + b}{x + c}$ có đồ thị như hình bên, trong đó tiệm cận xiên đi qua hai điểm $(1; 0)$ và $(0; -1)$. Giá trị của $a + b + c$ bằng
+F {ax:[-6,5.4,-8.6,6.4],u:32,O:'sw',xt:[],yt:[],tx:[[-1.55,0.5,'−1',{size:16}],[1.25,0.5,'1',{size:16}],[0.45,3.35,'3',{size:16}],[0.6,-1.45,'−1',{size:16}]],fn:[{f:'x-1+4/(x+1)',a:-6,b:-1.01},{f:'x-1+4/(x+1)',a:-0.99,b:5.4}],p:{a:[-1,-8.6],b:[-1,6.4],c:[-6,-7],d:[5.4,4.4]},ds:['a b','c d']}
+* $4$
+- $2$
+- $3$
+- $5$
+V (c=>(b=>(a=>a+b+c)(-1+c))(3*c))(1)
+E Tiệm cận đứng $x = -c = -1$ nên $c = 1$. Đồ thị cắt trục tung tại $(0; 3)$ nên $\dfrac{b}{c} = 3$, $b = 3$. Chia tử cho mẫu: $\dfrac{x^2 + ax + 3}{x + 1} = x + a - 1 + \dfrac{4 - a}{x + 1}$; tiệm cận xiên $y = x + a - 1$ đi qua $(0; -1)$ nên $a = 0$. Vậy $a + b + c = 4$.
+#VD t5 TD,GQ
+Q Tìm giá trị của tham số $m$ để hàm số $y = x^3 - 3x^2 + mx - 1$ có hai điểm cực trị $x_1$, $x_2$ thoả mãn $x_1^2 + x_2^2 = 3$.
+* $m = \dfrac{3}{2}$
+- $m = -\dfrac{3}{2}$
+- $m = 3$
+- $m = \dfrac{1}{2}$
+V [1.5,-1.5,3,.5].map(m=>(r=>r.length===2&&nr(r[0]**2+r[1]**2,3))(rts(3,-6,m)))
+E $y' = 3x^2 - 6x + m$. Hàm số có hai điểm cực trị khi $\Delta' = 9 - 3m > 0 \Leftrightarrow m < 3$. Khi đó $x_1 + x_2 = 2$, $x_1x_2 = \dfrac{m}{3}$ nên $x_1^2 + x_2^2 = 4 - \dfrac{2m}{3} = 3 \Leftrightarrow m = \dfrac{3}{2}$ (thoả mãn). Phương án @4 do quên chia cho $3$ khi tính $x_1x_2$.
+#VD t5 TD,GQ
+Q Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \dfrac{mx - 4}{x - m}$ nghịch biến trên khoảng $(-∞; 1)$.
+* $m > 2$
+- $m < -2$
+- $m ≥ 1$
+- $m < -2$ hoặc $m > 2$
+V (h=>[m=>m>2,m=>m<-2,m=>m>=1,m=>m<-2||m>2].map(p=>[-5,-3,-2,0,1,1.5,2,2.5,4].every(m=>p(m)===h(m))))(m=>m>=1&&-m*m+4<0)
+E Tập xác định: $ℝ \setminus \{m\}$, $y' = \dfrac{-m^2 + 4}{(x - m)^2}$. Hàm số nghịch biến trên $(-∞; 1)$ khi $-m^2 + 4 < 0$ và $m ∉ (-∞; 1)$, tức là ($m < -2$ hoặc $m > 2$) và $m ≥ 1$. Vậy $m > 2$. Phương án @4 quên điều kiện $m ∉ (-∞; 1)$.
+#TH t6 GT tt
+Q Hình bên là đồ thị biểu diễn mực nước $h$ (mét) tại một cảng biển theo thời gian $t$ (giờ) trong $12$ giờ, $0 ≤ t ≤ 12$. Mực nước tại cảng giảm trong khoảng thời gian nào sau đây?
+F {ax:[-0.8,13.2,-0.7,6],u:34,xn:'t',yn:'h',xt:[3,9,12],yt:[1,3,5],fn:[{f:'3+2*Math.sin(Math.PI*x/6)',a:0,b:12}],p:{A:[3,5],A1:[3,0],A2:[0,5],B:[9,1],B1:[9,0],B2:[0,1],C:[12,3],C1:[12,0]},ds:['A A1','A A2','B B1','B B2','C C1']}
+* Từ $3$ giờ đến $9$ giờ
+- Từ $0$ giờ đến $3$ giờ
+- Từ $1$ giờ đến $5$ giờ
+- Từ $9$ giờ đến $12$ giờ
+E Đồ thị đi xuống từ $t = 3$ (mực nước cao nhất $5$ m) đến $t = 9$ (mực nước thấp nhất $1$ m) nên mực nước giảm trong khoảng thời gian từ $3$ giờ đến $9$ giờ. Trong khoảng từ $1$ giờ đến $3$ giờ mực nước vẫn tăng nên phương án @3 sai.
+#VD t1 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x + 1)(x - 3)$ với mọi $x ∈ ℝ$. Hàm số $g(x) = f(2x - 1)$ nghịch biến trên khoảng nào sau đây?
+* $(0; 2)$
+- $(-1; 3)$
+- $(-3; 5)$
+- $(1; 4)$
+V [[0,2],[-1,3],[-3,5],[1,4]].map(([a,b])=>[...Array(99)].every((_,i)=>(u=>(u+1)*(u-3)<0)(2*(a+(b-a)*(i+1)/100)-1)))
+E $g'(x) = 2f'(2x - 1) < 0 \Leftrightarrow -1 < 2x - 1 < 3 \Leftrightarrow 0 < x < 2$. Phương án @2 là khoảng nghịch biến của $f(x)$; phương án @3 do tính nhầm $2x - 1$ tại hai đầu mút $-1$ và $3$.
+#VD t4 TD,GQ
+Q Cho hàm số $y = \dfrac{x^2 - 3x + 3}{x - 2}$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:
++ Tiệm cận xiên của $(C)$ là đường thẳng $y = x - 1$. || $y = x - 1 + \dfrac{1}{x - 2}$ và $\lim\limits_{x → \pm∞} \dfrac{1}{x - 2} = 0$.
++ Đường thẳng đi qua hai điểm cực trị của $(C)$ có phương trình $y = 2x - 3$. || $y' = 1 - \dfrac{1}{(x - 2)^2} = 0 \Leftrightarrow x = 1$ hoặc $x = 3$; hai điểm cực trị là $(1; -1)$ và $(3; 3)$, cùng thuộc đường thẳng $y = 2x - 3$.
+- Trên khoảng $(2; +∞)$, giá trị nhỏ nhất của hàm số bằng $1$. || Trên $(2; +∞)$, hàm số đạt giá trị nhỏ nhất tại $x = 3$ và $y(3) = 3$.
++ Đường thẳng $y = m$ không có điểm chung với $(C)$ khi và chỉ khi $-1 < m < 3$. || Trên $(-∞; 2)$ hàm số nhận mọi giá trị $y ≤ -1$, trên $(2; +∞)$ nhận mọi giá trị $y ≥ 3$; các giá trị thuộc $(-1; 3)$ không đạt được.
+N Vẽ đồ thị sẽ lộ các tính chất cần xét.
+V (f=>[nr(f(1e5)-1e5,-1,1e-3),f(1)===-1&&f(3)===3&&-1===2-3&&3===6-3,nr(mn(f,2.01,14.01),1),[-2,-1,-.9,0,2.9,3,4].every(m=>(rts(1,-3-m,3+2*m).filter(x=>!ok(x,2)).length===0)===(m>-1&&m<3))])(x=>(x*x-3*x+3)/(x-2))
+#VD t6 MH,TD tt
+Q Trong một ngày, nhiệt độ tại một trạm quan trắc sau $t$ giờ kể từ $3$ giờ sáng được mô tả bởi $T(t) = 20 + \dfrac{t^2(18 - t)}{72}$ (°C), $0 ≤ t ≤ 18$. Xét tính đúng sai của các khẳng định sau:
++ Lúc $3$ giờ sáng, nhiệt độ tại trạm là $20$ °C. || $T(0) = 20$.
+- Nhiệt độ tăng trong suốt $18$ giờ đó. || $T'(t) = \dfrac{36t - 3t^2}{72} = \dfrac{t(12 - t)}{24}$, dương khi $0 < t < 12$ và âm khi $12 < t < 18$ nên nhiệt độ chỉ tăng trong $12$ giờ đầu.
++ Nhiệt độ cao nhất là $32$ °C. || $T(12) = 20 + \dfrac{144 · 6}{72} = 32$ (°C).
++ Nhiệt độ tăng nhanh nhất lúc $9$ giờ sáng. || Tốc độ tăng $T'(t) = \dfrac{12t - t^2}{24}$ có đạo hàm $\dfrac{12 - 2t}{24} = 0 \Leftrightarrow t = 6$, đổi dấu từ dương sang âm; $t = 6$ ứng với $9$ giờ sáng.
+V (T=>[T(0)===20,up(T,0,18),mx(T,0,18)===32,ints(()=>true,0,18).every(t=>t*(12-t)<=6*6)&&3+6===9])(t=>20+t*t*(18-t)/72)
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để đường thẳng $y = mx$ cắt đồ thị hàm số $y = x^3 - 3x^2$ tại ba điểm phân biệt?
+N Vị trí đường thẳng phụ thuộc tham số m.
+A 12
+V cnt(m=>rts(1,-3,-m).filter(x=>!ok(x,0)).length===2,-10,10)
+E Phương trình hoành độ giao điểm: $x^3 - 3x^2 = mx \Leftrightarrow x = 0$ hoặc $x^2 - 3x - m = 0$ (1). Cần (1) có hai nghiệm phân biệt khác $0$: $9 + 4m > 0$ và $m ≠ 0$, tức là $m > -\dfrac{9}{4}$, $m ≠ 0$.
+E Các giá trị nguyên: $-2$, $-1$ và từ $1$ đến $10$: có $12$ giá trị.
+#TH t2 GQ
+Q Cho $m$ là số thực dương. Biết giá trị nhỏ nhất của hàm số $y = x + \dfrac{m}{x - 1}$ trên khoảng $(1; +∞)$ bằng $9$. Tìm $m$.
+A 16
+V ints(m=>nr(1+2*Math.sqrt(m),9)&&nr(mn(x=>x+m/(x-1),1.01,60),9),1,60)[0]
+E $y' = 1 - \dfrac{m}{(x - 1)^2} = 0 \Leftrightarrow x - 1 = \sqrt{m} \Leftrightarrow x = 1 + \sqrt{m}$ (vì $x > 1$). $y'$ đổi dấu từ âm sang dương khi qua $x = 1 + \sqrt{m}$ nên giá trị nhỏ nhất là $y(1 + \sqrt{m}) = 1 + 2\sqrt{m}$.
+E $1 + 2\sqrt{m} = 9 \Leftrightarrow \sqrt{m} = 4 \Leftrightarrow m = 16$.
+#VD t6 MH,GQ tt
+Q Người ta thiết kế một chiếc cốc hình trụ không nắp có thể tích $27\pi$ cm$^3$ (hình bên). Bỏ qua độ dày của thành cốc và đáy cốc. Để diện tích vật liệu làm cốc nhỏ nhất thì bán kính đáy $r$ bằng bao nhiêu xentimét?
+F {u:44,cv:[{x:'1.3*Math.cos(t)',y:'3.8+0.36*Math.sin(t)',a:0,b:6.284},{x:'1.3*Math.cos(t)',y:'0.36*Math.sin(t)',a:3.1416,b:6.284},{x:'1.3*Math.cos(t)',y:'0.36*Math.sin(t)',a:0,b:3.1416,dash:1,w:1.4}],p:{A:[-1.3,0],B:[-1.3,3.8],C:[1.3,0],D:[1.3,3.8],I:[0,0]},sg:['A B 0 #1565c0','C D 0 #1565c0'],ds:['I C'],tx:[[0.55,0.19,'r',{it:true}],[1.6,1.9,'h',{it:true}]]}
+A 3
+V ints(()=>true,1,900).reduce((a,b)=>(f=>f(b)<f(a)?b:a)(k=>(k/100)**2+54/(k/100)))/100
+E Gọi $h$ (cm) là chiều cao của cốc. $\pi r^2h = 27\pi$ nên $h = \dfrac{27}{r^2}$. Diện tích vật liệu gồm đáy và mặt xung quanh: $S(r) = \pi r^2 + 2\pi rh = \pi\left(r^2 + \dfrac{54}{r}\right)$, $r > 0$.
+E $S'(r) = \pi\left(2r - \dfrac{54}{r^2}\right) = 0 \Leftrightarrow r^3 = 27 \Leftrightarrow r = 3$. $S'(r)$ đổi dấu từ âm sang dương nên $S(r)$ nhỏ nhất khi $r = 3$ cm.
+#VDC t1 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4x$ với mọi $x ∈ ℝ$. Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để hàm số $g(x) = f(x^2 + m)$ có đúng $5$ điểm cực trị?
+A 10
+V cnt(m=>{const g=x=>2*x*(x*x+m)*(x*x+m-4),r=[0];for(const v of [-m,4-m])if(v>0)r.push(Math.sqrt(v),-Math.sqrt(v));return r.filter(a=>g(a-1e-4)*g(a+1e-4)<0).length===5},-10,10)
+E $g'(x) = 2x · f'(x^2 + m) = 2x(x^2 + m)(x^2 + m - 4)$. $g'(x) = 0 \Leftrightarrow x = 0$, $x^2 = -m$ hoặc $x^2 = 4 - m$.
+E Hàm số $g(x)$ có $5$ điểm cực trị khi $g'(x)$ đổi dấu tại $5$ điểm, tức là hai phương trình $x^2 = -m$ và $x^2 = 4 - m$ đều có hai nghiệm phân biệt khác $0$ (các nghiệm này không trùng nhau vì $-m ≠ 4 - m$): $-m > 0$ và $4 - m > 0 \Leftrightarrow m < 0$.
+E Các giá trị nguyên thuộc $[-10; 10]$ là $-10$, $-9$, …, $-1$: có $10$ giá trị.
+
+## gioi CABDCDAB cực trị của hàm số hợp, tiệm cận của hàm số chứa căn, tham số, tương giao, bài toán cáp điện ra đảo, mảnh đất hình tam giác.
+#VD t1 GT,TD
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$. Đồ thị của hàm số $y = f'(x)$ là đường cong bậc ba như hình bên. Hàm số $g(x) = f(x) - x$ có bao nhiêu điểm cực tiểu?
+F {ax:[-2.8,3,-2.9,3.2],u:46,O:'sw',xt:[],yt:[],tx:[[-1,-0.38,'−1',{size:16}],[1,0.36,'1',{size:16}],[0.3,2.05,'2',{size:16}],[-0.4,-2,'−2',{size:16}],[2.72,1.75,"y = f'(x)",{c:'#1565c0'}]],fn:['x*x*x-3*x'],p:{A:[-1,2],A1:[-1,0],A2:[0,2],B:[1,-2],B1:[1,0],B2:[0,-2]},ds:['A A1','A A2','B B1','B B2']}
+* $2$
+- $1$
+- $3$
+- $0$
+V (g=>{let n=0;for(let x=-3.0003;x<3;x+=.01)if(g(x)<0&&g(x+.01)>0)n++;return n})(x=>x**3-3*x-1)
+E $g'(x) = f'(x) - 1 = 0 \Leftrightarrow f'(x) = 1$. Đường thẳng $y = 1$ nằm giữa hai mức $-2$ và $2$ nên cắt đồ thị của $f'(x)$ tại ba điểm có hoành độ $x_1 < x_2 < x_3$. $g'(x)$ lần lượt mang dấu $-$, $+$, $-$, $+$ nên $g(x)$ đạt cực tiểu tại $x_1$ và $x_3$. Có $2$ điểm cực tiểu. Phương án @3 là tổng số điểm cực trị.
+#VD t3 TD,GQ
+Q Tổng số tiệm cận (tiệm cận đứng, tiệm cận ngang và tiệm cận xiên) của đồ thị hàm số $y = x + \sqrt{x^2 - 1}$ là
+* $2$
+- $1$
+- $3$
+- $0$
+N Vẽ đồ thị sẽ lộ số tiệm cận.
+V (f=>(nr(f(1e4)-2e4,0,1e-3)?1:0)+(nr(f(-1e4),0,1e-3)?1:0)+[1,-1].filter(a=>Math.abs(f(a*(1+1e-9)))>1e3).length)(x=>x+Math.sqrt(x*x-1))
+E Tập xác định: $(-∞; -1] \cup [1; +∞)$; hàm số liên tục trên mỗi nửa khoảng nên không có tiệm cận đứng.
+E Khi $x → -∞$: $y = \dfrac{x^2 - (x^2 - 1)}{x - \sqrt{x^2 - 1}} = \dfrac{1}{x - \sqrt{x^2 - 1}} → 0$ nên có tiệm cận ngang $y = 0$.
+E Khi $x → +∞$: $y - 2x = \sqrt{x^2 - 1} - x = \dfrac{-1}{\sqrt{x^2 - 1} + x} → 0$ nên có tiệm cận xiên $y = 2x$. Tổng số là $2$.
+#TH t2 TD
+Q Giá trị lớn nhất của hàm số $y = \dfrac{x + 1}{\sqrt{x^2 + 1}}$ trên đoạn $[-1; 2]$ bằng
+* $\sqrt{2}$
+- $\dfrac{3\sqrt{5}}{5}$
+- $1$
+- $2$
+V (m=>[Math.SQRT2,3/Math.sqrt(5),1,2].map(v=>nr(m,v)))(mx(x=>(x+1)/Math.sqrt(x*x+1),-1,2))
+E $y' = \dfrac{\sqrt{x^2 + 1} - (x + 1) · \frac{x}{\sqrt{x^2 + 1}}}{x^2 + 1} = \dfrac{1 - x}{(x^2 + 1)\sqrt{x^2 + 1}} = 0 \Leftrightarrow x = 1$. $y(-1) = 0$, $y(1) = \sqrt{2}$, $y(2) = \dfrac{3\sqrt{5}}{5} ≈ 1,34$. Giá trị lớn nhất là $\sqrt{2}$.
+#VD t5 TD,GQ
+Q Biết đường thẳng đi qua hai điểm cực trị của đồ thị hàm số $y = x^3 - 3x^2 - mx + 2$ song song với đường thẳng $y = -4x + 5$. Giá trị của tham số $m$ bằng
+* $3$
+- $-3$
+- $9$
+- $6$
+N Đồ thị phụ thuộc tham số m.
+V ints(m=>{const r=rts(3,-6,-m);if(r.length<2)return false;const f=x=>x**3-3*x*x-m*x+2,k=(f(r[1])-f(r[0]))/(r[1]-r[0]);return nr(k,-4)&&!nr(f(r[0])+4*r[0],5)})[0]
+E $y' = 3x^2 - 6x - m$; hàm số có hai điểm cực trị khi $\Delta' = 9 + 3m > 0 \Leftrightarrow m > -3$. Chia $y$ cho $y'$: $y = \dfrac{x - 1}{3} · y' - \left(\dfrac{2m}{3} + 2\right)x + 2 - \dfrac{m}{3}$ nên đường thẳng đi qua hai điểm cực trị là $y = -\left(\dfrac{2m}{3} + 2\right)x + 2 - \dfrac{m}{3}$.
+E Đường thẳng này song song với $y = -4x + 5$ khi $\dfrac{2m}{3} + 2 = 4$ và $2 - \dfrac{m}{3} ≠ 5$, tức là $m = 3$ (thoả mãn).
+#VD t4 GT,TD
+Q Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Phương trình $f(x^2 - 2x) = 0$ có bao nhiêu nghiệm?
+F {bbt:{x:['−∞','−1','2','+∞'],d:['+','0','−','0','+'],y:[['−∞','l'],['3','h'],['−2','l'],['+∞','h']]}}
+* $4$
+- $3$
+- $6$
+- $2$
+V [[-1/0,3,-2],[3,-2,.5],[-2,1/0,3]].filter(p=>p[0]*p[1]<0).map(p=>p[2]).reduce((s,u)=>s+rts(1,-2,-u).length,0)
+E Đặt $u = x^2 - 2x = (x - 1)^2 - 1 ≥ -1$. Từ bảng biến thiên, $f(u) = 0$ có ba nghiệm $u_1 < -1$, $-1 < u_2 < 2$, $u_3 > 2$.
+E Với $u_1 < -1$: phương trình $x^2 - 2x = u_1$ vô nghiệm. Với $u_2, u_3 > -1$: mỗi phương trình có hai nghiệm phân biệt và các nghiệm này khác nhau. Vậy có $4$ nghiệm. Phương án @3 quên điều kiện $u ≥ -1$.
+#VD t2 GQ
+Q Tìm giá trị của tham số $m$ để tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \dfrac{2x + m}{x + 1}$ trên đoạn $[0; 2]$ bằng $8$.
+* $m = 5$
+- $m = 4$
+- $m = 8$
+- $m = 7$
+V [5,4,8,7].map(m=>(f=>nr(mx(f,0,2)+mn(f,0,2),8))(x=>(2*x+m)/(x+1)))
+E $y' = \dfrac{2 - m}{(x + 1)^2}$ có dấu không đổi trên $[0; 2]$ (nếu $m = 2$ thì $y = 2$, tổng bằng $4 ≠ 8$). Do đó giá trị lớn nhất và nhỏ nhất đạt tại hai đầu mút: $y(0) + y(2) = m + \dfrac{4 + m}{3} = 8 \Leftrightarrow 4m + 4 = 24 \Leftrightarrow m = 5$.
+#TH t6 TD tt
+Q Một cốc cà phê nóng được đặt trong phòng. Sau $t$ phút, nhiệt độ của cà phê là $T(t) = 25 + 60e^{-0,05t}$ (°C), $t ≥ 0$. Khẳng định nào sau đây đúng?
+* Nhiệt độ cà phê giảm ngày càng chậm và tiến dần tới $25$ °C
+- Nhiệt độ cà phê giảm ngày càng nhanh và tiến dần tới $25$ °C
+- Nhiệt độ cà phê giảm ngày càng chậm và tiến dần tới $0$ °C
+- Nhiệt độ ban đầu của cà phê là $60$ °C và giảm đều mỗi phút $0,05$ °C
+V (T=>(s=>[dn(T,0,99)&&s(1)>s(20)&&nr(T(2e3),25),dn(T,0,99)&&s(1)<s(20),nr(T(2e3),0),T(0)===60])(t=>-df(T,t)))(t=>25+60*Math.exp(-.05*t))
+E $T'(t) = -3e^{-0,05t} < 0$ nên nhiệt độ giảm; tốc độ giảm $3e^{-0,05t}$ ngày càng nhỏ nên nhiệt độ giảm chậm dần. $\lim\limits_{t → +∞} T(t) = 25$. Nhiệt độ ban đầu là $T(0) = 85$ °C.
+#VD t1 TD,GQ
+Q Tìm tất cả các giá trị của tham số $m$ để hàm số $y = mx - \sin x$ đồng biến trên $ℝ$.
+* $m ≥ 1$
+- $m ≥ -1$
+- $m ≤ -1$
+- $-1 ≤ m ≤ 1$
+V (h=>[m=>m>=1,m=>m>=-1,m=>m<=-1,m=>m>=-1&&m<=1].map(p=>[-2,-1,0,.5,1,2].every(m=>p(m)===h(m))))(m=>m-Math.max(...[...Array(629)].map((_,i)=>Math.cos(i/100)))>=0)
+E $y' = m - \cos x$. Hàm số đồng biến trên $ℝ$ khi $y' ≥ 0$ với mọi $x$ (và $y' = 0$ chỉ tại các điểm rời rạc), tức là $m ≥ \cos x$ với mọi $x$. Vì giá trị lớn nhất của $\cos x$ là $1$ nên $m ≥ 1$. Khi $m = 1$, $y' = 1 - \cos x = 0$ chỉ tại $x = k2\pi$ nên hàm số vẫn đồng biến trên $ℝ$.
+#VD t2 TD,GQ
+Q Cho hàm số $f(x) = x^2 - 8\ln x$. Xét tính đúng sai của các khẳng định sau:
++ Hàm số đồng biến trên khoảng $(2; +∞)$. || Tập xác định $(0; +∞)$; $f'(x) = 2x - \dfrac{8}{x} = \dfrac{2(x^2 - 4)}{x} > 0$ khi $x > 2$.
++ Giá trị nhỏ nhất của hàm số trên khoảng $(0; +∞)$ là $4 - 8\ln 2$. || $f'(x)$ âm trên $(0; 2)$, dương trên $(2; +∞)$ nên giá trị nhỏ nhất là $f(2) = 4 - 8\ln 2$.
++ Đồ thị hàm số có tiệm cận đứng $x = 0$. || $\lim\limits_{x → 0^+} (x^2 - 8\ln x) = +∞$ vì $\lim\limits_{x → 0^+} \ln x = -∞$.
+- Phương trình $f(x) = 0$ vô nghiệm. || $f(2) = 4 - 8\ln 2 ≈ -1,55 < 0$, trong khi $\lim\limits_{x → 0^+} f(x) = \lim\limits_{x → +∞} f(x) = +∞$ nên phương trình có hai nghiệm.
+N Vẽ đồ thị sẽ lộ các tính chất cần xét.
+V (f=>[up(f,2,50),nr(mn(f,.5,12.5),4-8*Math.log(2)),f(1e-9)>1e2&&f(1e-99)>1e3,mn(f,.5,12.5)>0])(x=>x*x-8*Math.log(x))
+#VD t6 MH,GQ tt
+Q Người ta cần kéo một đường dây điện từ nhà máy $C$ ở bờ biển ra hòn đảo $A$. Khoảng cách từ $A$ đến bờ biển là $AB = 3$ km, $BC = 9$ km. Đường dây gồm đoạn $CM$ trên bờ với chi phí $30$ triệu đồng/km và đoạn $MA$ dưới biển với chi phí $50$ triệu đồng/km, trong đó $M$ thuộc đoạn $BC$, $BM = x$ (km) như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {u:46,p:{A:[0,3,'n'],B:[0,0,'sw'],C:[9,0,'se'],M:[4.4,0,'s']},sg:['B C'],ds:['A B'],an:['A B C v'],cv:[{x:'4.4*t',y:'3-3*t',a:0,b:1}],dm:['B C 9_km -0.8'],tx:[[-0.55,1.5,'3 km'],[2.2,0.24,'x',{it:true}]]}
++ Tổng chi phí là $f(x) = 50\sqrt{x^2 + 9} + 30(9 - x)$ (triệu đồng). || $MA = \sqrt{x^2 + 9}$ (km), $CM = 9 - x$ (km).
++ Nếu $M$ trùng với $B$ thì chi phí là $420$ triệu đồng. || $f(0) = 50 · 3 + 30 · 9 = 420$ (triệu đồng).
+- Chi phí nhỏ nhất khi $BM = 2,5$ km. || $f'(x) = \dfrac{50x}{\sqrt{x^2 + 9}} - 30 = 0 \Leftrightarrow 5x = 3\sqrt{x^2 + 9} \Leftrightarrow 16x^2 = 81 \Leftrightarrow x = 2,25$ (vì $x > 0$). Chi phí nhỏ nhất khi $BM = 2,25$ km.
++ Chi phí nhỏ nhất là $390$ triệu đồng. || $f(2,25) = 50 · 3,75 + 30 · 6,75 = 187,5 + 202,5 = 390$ (triệu đồng).
+V (f=>[[0,4].every(x=>nr(f(x),50*Math.sqrt(x*x+9)+30*(9-x))),f(0)===420,f(2.5)<=f(2.25),nr(mn(f,0,9),390)])(x=>50*Math.hypot(x,3)+30*(9-x))
+#VDC t5 TD,GQ
+Q Cho hàm số $y = x^3 - 3mx^2 + 3(m^2 - 1)x - m^3 + m$ ($m$ là tham số). Gọi $A$, $B$ lần lượt là điểm cực đại và điểm cực tiểu của đồ thị hàm số, $O$ là gốc toạ độ. Tính tổng tất cả các giá trị của $m$ để $OA = \sqrt{2} · OB$.
+N Đồ thị phụ thuộc tham số m.
+A -6
+V (r=>r.every(m=>{const f=x=>x**3-3*m*x*x+3*(m*m-1)*x-m**3+m;return nr(Math.hypot(m-1,f(m-1)),Math.SQRT2*Math.hypot(m+1,f(m+1)))})?Math.round(r[0]+r[1]):0)(rts(1,6,1))
+E $y' = 3x^2 - 6mx + 3(m^2 - 1) = 3(x - m + 1)(x - m - 1)$. $y' = 0 \Leftrightarrow x = m - 1$ (điểm cực đại) hoặc $x = m + 1$ (điểm cực tiểu).
+E Viết $y = (x - m)^3 - 3(x - m) - 2m$ nên $A(m - 1; 2 - 2m)$, $B(m + 1; -2 - 2m)$. Do đó $OA^2 = (m - 1)^2 + 4(m - 1)^2 = 5(m - 1)^2$, $OB^2 = 5(m + 1)^2$.
+E $OA = \sqrt{2} · OB \Leftrightarrow (m - 1)^2 = 2(m + 1)^2 \Leftrightarrow m^2 + 6m + 1 = 0$. Phương trình có hai nghiệm phân biệt $m = -3 \pm 2\sqrt{2}$, tổng bằng $-6$.
+#VD t3 GQ
+Q Tính tổng các giá trị của tham số $m$ để hai đường tiệm cận của đồ thị hàm số $y = \dfrac{mx + 1}{x - m - 1}$ cùng với hai trục toạ độ tạo thành một hình chữ nhật có diện tích bằng $6$.
+N Đồ thị phụ thuộc tham số m.
+A -1
+V ints(m=>Math.abs(m*(m+1))===6&&m*(m+1)+1!==0).reduce((a,b)=>a+b,0)
+E Vì $m(m + 1) + 1 > 0$ với mọi $m$ nên tử khác $0$ tại $x = m + 1$. Đồ thị có tiệm cận đứng $x = m + 1$ và tiệm cận ngang $y = m$. Diện tích hình chữ nhật: $|m(m + 1)| = 6$.
+E $m^2 + m = 6 \Leftrightarrow m = 2$ hoặc $m = -3$; $m^2 + m = -6$ vô nghiệm. Tổng các giá trị là $2 + (-3) = -1$.
+#VD t6 MH,GQ tt
+Q Một mảnh đất có dạng tam giác vuông với hai cạnh góc vuông dài $30$ m và $40$ m. Người ta xây một nhà kho có nền là hình chữ nhật, hai cạnh nằm trên hai cạnh góc vuông và một đỉnh nằm trên cạnh huyền (hình bên). Diện tích lớn nhất của nền nhà kho là bao nhiêu mét vuông?
+F {u:15,fill:['A M N P'],p:{A:[0,0],B:[40/2.5,0],C:[0,30/2.5],M:[11,0],N:[11,3.75],P:[0,3.75]},sg:['A B','B C','C A','M N','N P'],an:['B A C v'],dm:['A B 40_m -1.6'],tx:[[-1.9,6,'30 m'],[5.4,1.9,'nhà kho']]}
+A 300
+V mx(x=>x*30*(1-x/40),0,40)
+E Gọi $x$ (m) là độ dài cạnh nền nằm trên cạnh góc vuông $40$ m, $0 < x < 40$; $y$ (m) là độ dài cạnh kia. Theo định lí Thalès: $\dfrac{y}{30} = \dfrac{40 - x}{40}$ nên $y = 30 - \dfrac{3x}{4}$. Diện tích: $S(x) = 30x - \dfrac{3x^2}{4}$.
+E $S'(x) = 30 - \dfrac{3x}{2} = 0 \Leftrightarrow x = 20$; $S'(x)$ đổi dấu từ dương sang âm nên diện tích lớn nhất là $S(20) = 20 · 15 = 300$ (m$^2$).
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để hàm số $y = \dfrac{x^2 - 2x + m}{x - 3}$ đồng biến trên từng khoảng xác định?
+A 8
+V cnt(m=>36-4*(6-m)<=0,-10,10)
+E Tập xác định: $ℝ \setminus \{3\}$. $y' = \dfrac{(2x - 2)(x - 3) - (x^2 - 2x + m)}{(x - 3)^2} = \dfrac{x^2 - 6x + 6 - m}{(x - 3)^2}$.
+E Hàm số đồng biến trên từng khoảng xác định khi $x^2 - 6x + 6 - m ≥ 0$ với mọi $x ≠ 3$, tức là $(x - 3)^2 ≥ m + 3$ với mọi $x ≠ 3 \Leftrightarrow m ≤ -3$. Khi $m = -3$ thì $y = x + 1$ với $x ≠ 3$, vẫn đồng biến trên từng khoảng xác định.
+E Các giá trị nguyên từ $-10$ đến $-3$: có $8$ giá trị.

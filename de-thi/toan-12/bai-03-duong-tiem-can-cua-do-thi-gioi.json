@@ -1,0 +1,335 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+  "exams": [
+    {
+      "slug": "toan12-bai3-duong-tiem-can-gioi-01",
+      "title": "Bài 3. Đường tiệm cận của đồ thị hàm số — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): đếm tiệm cận của đồ thị hàm số hợp, tiệm cận của đồ thị hàm số chứa căn, biện luận theo tham số, bài toán thấu kính, nồng độ dung dịch, chi phí trung bình.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết tiệm cận qua đồ thị, bảng biến thiên",
+          "kien_thuc": "Hình ảnh hình học của các đường tiệm cận",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $g(x) = \\dfrac{1}{f(x) + 4}$ là",
+          "image": "hinh/bai-03/gioi-cau-01.svg",
+          "options": [
+            "$2$",
+            "$4$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>[-1,2].filter(a=>nr(f(a),-4)).length+1)(x=>x**3-3*x*x)})()",
+          "explanation": "Mẫu bằng $0$ khi $f(x) = -4$. Đường thẳng $y = -4$ cắt đồ thị tại điểm có hoành độ $-1$ và tiếp xúc với đồ thị tại điểm có hoành độ $2$, nên $f(x) + 4 = 0$ tại $x = -1$ và $x = 2$; tử bằng $1 \\ne  0$ nên có hai tiệm cận đứng. Vì $\\lim\\limits_{x \\to  \\pm\\infty } f(x) = \\pm\\infty $ nên $\\lim\\limits_{x \\to  \\pm\\infty } g(x) = 0$: có một tiệm cận ngang $y = 0$. Tổng số là $3$. Phương án A bỏ quên tiệm cận ngang. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết tiệm cận qua đồ thị, bảng biến thiên",
+          "kien_thuc": "Hình ảnh hình học của các đường tiệm cận",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như hình bên. Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $g(x) = \\dfrac{1}{2f(x) + 3}$ là",
+          "image": "hinh/bai-03/gioi-cau-02.svg",
+          "options": [
+            "$3$",
+            "$4$",
+            "$2$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(L=>[[1/0,-3],[-3,1]].filter(p=>(p[0]+1.5)*(p[1]+1.5)<0).length+new Set(L.map(u=>1/(2*u+3))).size)([1/0,1])",
+          "explanation": "Mẫu bằng $0$ khi $f(x) = -\\dfrac{3}{2}$. Vì $-3 < -\\dfrac{3}{2} < 1$ nên phương trình có một nghiệm trên $(-\\infty ; 0)$ và một nghiệm trên $(0; +\\infty )$: có hai tiệm cận đứng. Khi $x \\to  -\\infty $, $f(x) \\to  +\\infty $ nên $g(x) \\to  0$; khi $x \\to  +\\infty $, $f(x) \\to  1$ nên $g(x) \\to  \\dfrac{1}{5}$: có hai tiệm cận ngang $y = 0$, $y = \\dfrac{1}{5}$. Tổng số là $4$. Phương án A bỏ sót một tiệm cận ngang. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Gọi $I$ là giao điểm của tiệm cận đứng và tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2 - mx + 2}{x - 1}$ ($m$ là tham số, $m \\ne  3$). Tìm $m$ để $I$ thuộc đường thẳng $y = 3x + 1$.",
+          "options": [
+            "$m = -2$",
+            "$m = 2$",
+            "$m = -3$",
+            "$m = 6$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$y = x + 1 - m + \\dfrac{3 - m}{x - 1}$. Với $m \\ne  3$, tiệm cận đứng là $x = 1$, tiệm cận xiên là $y = x + 1 - m$ nên $I(1; 2 - m)$. $I$ thuộc đường thẳng $y = 3x + 1$ khi $2 - m = 4 \\Leftrightarrow m = -2$. Phương án C do lấy nhầm tiệm cận xiên là $y = x - m$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \\dfrac{x + 3}{\\sqrt{mx^2 + 1}}$ có hai tiệm cận ngang.",
+          "options": [
+            "$m \\ge  0$",
+            "$m < 0$",
+            "$m \\ne  0$",
+            "$m > 0$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Nếu $m < 0$: hàm số chỉ xác định trên khoảng hữu hạn $\\left(-\\dfrac{1}{\\sqrt{-m}}; \\dfrac{1}{\\sqrt{-m}}\\right)$ nên không có tiệm cận ngang.\nNếu $m = 0$: $y = x + 3$, đồ thị là đường thẳng, không có tiệm cận ngang.\nNếu $m > 0$: $\\lim\\limits_{x \\to  +\\infty } y = \\dfrac{1}{\\sqrt{m}}$, $\\lim\\limits_{x \\to  -\\infty } y = -\\dfrac{1}{\\sqrt{m}}$ nên có hai tiệm cận ngang. Vậy $m > 0$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận xiên của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận xiên và cách xác định hệ số $a$, $b$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để tiệm cận xiên của đồ thị hàm số $y = \\dfrac{2x^2 + (m - 2)x + 3 - m}{x - 1}$ tạo với hai trục toạ độ một tam giác có diện tích bằng $4$.",
+          "options": [
+            "$m = 4$ hoặc $m = -4$",
+            "$m = 4$",
+            "$m = 2\\sqrt{2}$ hoặc $m = -2\\sqrt{2}$",
+            "$m = 8$ hoặc $m = -8$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$(2x + m)(x - 1) = 2x^2 + (m - 2)x - m$ nên $y = 2x + m + \\dfrac{3}{x - 1}$, tiệm cận xiên là $y = 2x + m$. Đường thẳng này cắt trục tung tại $(0; m)$, cắt trục hoành tại $\\left(-\\dfrac{m}{2}; 0\\right)$. Diện tích tam giác: $\\dfrac{1}{2} \\cdot  |m| \\cdot  \\dfrac{|m|}{2} = \\dfrac{m^2}{4} = 4 \\Leftrightarrow m = \\pm 4$. Phương án C do quên hệ số $\\dfrac{1}{2}$ trong công thức diện tích. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận đứng của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận đứng và giới hạn vô cực tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ số tiệm cận.",
+          "prompt": "Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{\\sqrt{x^2 + 8} - 3}{x^2 - x}$ là",
+          "options": [
+            "$3$",
+            "$1$",
+            "$4$",
+            "$2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(f=>[0,1].filter(a=>Math.abs(f(a+1e-6))>1e4).length+new Set([Math.round(f(1e5)*1e3),Math.round(f(-1e5)*1e3)].map(v=>v+0)).size)(x=>(Math.sqrt(x*x+8)-3)/(x*x-x))",
+          "explanation": "Tập xác định: $\\mathbb{R} \\setminus \\{0; 1\\}$. Tại $x = 0$: tử dần tới $2\\sqrt{2} - 3 \\ne  0$, mẫu dần tới $0$ nên $x = 0$ là tiệm cận đứng.\nTại $x = 1$: $y = \\dfrac{x^2 - 1}{x(x - 1)(\\sqrt{x^2 + 8} + 3)} = \\dfrac{x + 1}{x(\\sqrt{x^2 + 8} + 3)} \\to  \\dfrac{1}{3}$ nên $x = 1$ không là tiệm cận đứng.\nKhi $x \\to  \\pm\\infty $ thì $y \\to  0$ nên có một tiệm cận ngang $y = 0$. Tổng số là $2$. Phương án A tính cả $x = 1$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tiệm cận ngang của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận ngang và giới hạn của hàm số tại vô cực",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận ngang.",
+          "prompt": "Đồ thị hàm số $y = \\sqrt{x^2 + 2x} - x$ có tiệm cận ngang là đường thẳng",
+          "options": [
+            "$y = 0$",
+            "$y = 1$",
+            "$y = 2$",
+            "$y = -1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$\\lim\\limits_{x \\to  +\\infty } \\left(\\sqrt{x^2 + 2x} - x\\right) = \\lim\\limits_{x \\to  +\\infty } \\dfrac{2x}{\\sqrt{x^2 + 2x} + x} = \\lim\\limits_{x \\to  +\\infty } \\dfrac{2}{\\sqrt{1 + \\frac{2}{x}} + 1} = 1$. Khi $x \\to  -\\infty $ thì $y \\to  +\\infty $. Vậy chỉ có một tiệm cận ngang $y = 1$. Phương án A do cho rằng $\\sqrt{x^2 + 2x} - x$ dần tới $0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một thấu kính hội tụ có tiêu cự $10$ cm. Khoảng cách $p$ (cm) từ vật đến thấu kính ($p > 10$) và khoảng cách $q$ (cm) từ ảnh đến thấu kính liên hệ bởi $\\dfrac{1}{p} + \\dfrac{1}{q} = \\dfrac{1}{10}$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Khi vật ở rất xa thấu kính thì ảnh cũng ở rất xa thấu kính",
+            "Khi $p$ dần tới $10$ (và $p > 10$) thì ảnh tiến lại sát thấu kính",
+            "Khi vật ở rất xa thấu kính thì ảnh ở gần vị trí cách thấu kính $10$ cm",
+            "Khi $p$ dần tới $10$ (và $p > 10$) thì ảnh ở gần vị trí cách thấu kính $10$ cm"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Từ hệ thức suy ra $q = \\dfrac{10p}{p - 10}$ với $p > 10$. $\\lim\\limits_{p \\to  +\\infty } q = 10$: tiệm cận ngang $q = 10$ cho biết khi vật ở rất xa, ảnh cách thấu kính gần $10$ cm. $\\lim\\limits_{p \\to  10^+} q = +\\infty $: khi $p$ dần tới $10$, ảnh lùi ra rất xa, nên các phương án B và D đều sai. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận ngang của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận ngang và giới hạn của hàm số tại vô cực",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ các tiệm cận.",
+          "prompt": "Cho hàm số $y = \\dfrac{2x + 1}{x - 1}$ có đồ thị $(C)$. Gọi $M$ là điểm bất kì thuộc $(C)$; $d_1$, $d_2$ lần lượt là khoảng cách từ $M$ đến tiệm cận đứng và tiệm cận ngang của $(C)$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Hai đường tiệm cận của $(C)$ cắt nhau tại điểm $I(2; 1)$.",
+            "Tích $d_1 \\cdot  d_2$ luôn bằng $3$.",
+            "Giá trị nhỏ nhất của $d_1 + d_2$ là $2\\sqrt{3}$.",
+            "Trên $(C)$ có đúng $2$ điểm có cả hoành độ và tung độ là số nguyên."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>[Math.abs(f(2+1e-7))>1e5,[0,3,7].every(x=>nr(Math.abs(x-1)*Math.abs(f(x)-2),3)),nr(mn(u=>u+3/u,.5,12.5),2*Math.sqrt(3)),cnt(x=>x!==1&&(2*x+1)%(x-1)===0)===2])(x=>(2*x+1)/(x-1))})()",
+          "explanation": "a) Sai. Tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$ nên giao điểm là $I(1; 2)$.\nb) Đúng. Với $M(x; y)$: $d_1 = |x - 1|$, $d_2 = |y - 2| = \\left|\\dfrac{3}{x - 1}\\right|$ nên $d_1 \\cdot  d_2 = 3$.\nc) Đúng. Đặt $u = |x - 1| > 0$, $d_1 + d_2 = u + \\dfrac{3}{u}$; đạo hàm $1 - \\dfrac{3}{u^2} = 0$ khi $u = \\sqrt{3}$ và đổi dấu từ âm sang dương nên giá trị nhỏ nhất là $\\sqrt{3} + \\sqrt{3} = 2\\sqrt{3}$.\nd) Sai. $y = 2 + \\dfrac{3}{x - 1}$ nguyên khi $x - 1 \\in  \\{1; -1; 3; -3\\}$, tức là $x \\in  \\{2; 0; 4; -2\\}$. Có $4$ điểm."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận ngang.",
+          "prompt": "Một cốc chứa $40$ ml dung dịch KOH với nồng độ $90$ mg/ml. Người ta rót thêm vào cốc $x$ (ml) dung dịch KOH khác có nồng độ $10$ mg/ml ($x \\ge  0$) và khuấy đều. Gọi $C(x)$ (mg/ml) là nồng độ KOH trong cốc sau khi rót. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$C(x) = \\dfrac{3600 + 10x}{40 + x}$.",
+            "Đồ thị hàm số $y = C(x)$ có tiệm cận ngang $y = 90$.",
+            "Khi rót thêm, nồng độ KOH trong cốc giảm dần nhưng luôn lớn hơn $10$ mg/ml.",
+            "Để nồng độ KOH trong cốc không vượt quá $30$ mg/ml, cần rót thêm ít nhất $120$ ml."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const dn=(f,a,b)=>[...Array(400)].every((_,i)=>f(a+(b-a)*(i+1)/401)<f(a+(b-a)*(i+.5)/401)),nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (C=>[nr(C(10),(40*90+100)/50),nr(C(1e8),90,1e-2),dn(C,0,1000)&&C(1e6)>10,nr(C(120),30)&&C(119)>30])(x=>(40*90+10*x)/(40+x))})()",
+          "explanation": "a) Đúng. Khối lượng KOH là $40 \\cdot  90 + 10x = 3600 + 10x$ (mg), thể tích dung dịch là $40 + x$ (ml).\nb) Sai. $\\lim\\limits_{x \\to  +\\infty } C(x) = 10$ nên tiệm cận ngang là $y = 10$; số $90$ là nồng độ ban đầu $C(0)$.\nc) Đúng. $C(x) = 10 + \\dfrac{3200}{40 + x} > 10$ và $C'(x) = -\\dfrac{3200}{(40 + x)^2} < 0$ với mọi $x \\ge  0$.\nd) Đúng. $10 + \\dfrac{3200}{40 + x} \\le  30 \\Leftrightarrow 40 + x \\ge  160 \\Leftrightarrow x \\ge  120$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để đồ thị hàm số $y = \\dfrac{x + 1}{x^3 - 3x^2 - m}$ có đúng một tiệm cận đứng?",
+          "answer": [
+            "17"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>{const g=x=>x**3-3*x*x-m,r=[];for(let i=-600;i<800;i++){const a=i/100;if(Math.abs(g(a))<1e-9)r.push(a);else if(g(a)*g(a+.01)<0&&Math.abs(g(a+.01))>1e-9)r.push(a+.005)}return r.filter(x=>Math.abs((x+1e-7+1)/g(x+1e-7))>1e3||(g(x)!==0&&Math.abs(x+1)>.02)).length===1},-10,10)})()",
+          "explanation": "Xét $h(x) = x^3 - 3x^2$, $h'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$; giá trị cực đại $h(0) = 0$, giá trị cực tiểu $h(2) = -4$. Mẫu bằng $0$ khi $h(x) = m$; tử bằng $0$ khi $x = -1$, mà $h(-1) = -4$.\n• $m > 0$ hoặc $m < -4$: $h(x) = m$ có đúng một nghiệm, nghiệm này khác $-1$ nên có đúng một tiệm cận đứng (thoả mãn).\n• $m = 0$: mẫu là $x^2(x - 3)$, có hai tiệm cận đứng (loại). • $-4 < m < 0$: ba nghiệm phân biệt khác $-1$, có ba tiệm cận đứng (loại).\n• $m = -4$: mẫu là $(x + 1)(x - 2)^2$ nên $y = \\dfrac{1}{(x - 2)^2}$ với $x \\ne  -1$, có đúng một tiệm cận đứng $x = 2$ (thoả mãn).\nCác giá trị nguyên: từ $-10$ đến $-4$ có $7$ giá trị, từ $1$ đến $10$ có $10$ giá trị. Tổng cộng $17$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận xiên của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận xiên và cách xác định hệ số $a$, $b$",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận xiên.",
+          "prompt": "Khi $x \\to  +\\infty $, đồ thị hàm số $y = x + \\sqrt{4x^2 + 12x}$ có tiệm cận xiên là đường thẳng $y = ax + b$. Tính $a + b$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(f=>(a=>a+Math.round(f(1e5)-a*1e5))(Math.round(f(1e6)/1e6)))(x=>x+Math.sqrt(4*x*x+12*x))",
+          "explanation": "$a = \\lim\\limits_{x \\to  +\\infty } \\dfrac{y}{x} = \\lim\\limits_{x \\to  +\\infty } \\left(1 + \\sqrt{4 + \\dfrac{12}{x}}\\right) = 3$.\n$b = \\lim\\limits_{x \\to  +\\infty } (y - 3x) = \\lim\\limits_{x \\to  +\\infty } \\left(\\sqrt{4x^2 + 12x} - 2x\\right) = \\lim\\limits_{x \\to  +\\infty } \\dfrac{12x}{\\sqrt{4x^2 + 12x} + 2x} = \\dfrac{12}{4} = 3$. Vậy $a + b = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cơ sở in áo đồng phục phải đầu tư ban đầu $80$ triệu đồng cho máy móc; sau đó mỗi chiếc áo tốn thêm $0{,}1$ triệu đồng tiền nguyên liệu và nhân công. Khi số áo in ra rất lớn, chi phí trung bình cho mỗi chiếc áo giảm dần tới gần một mức $L$ (triệu đồng). Cần in ít nhất bao nhiêu chiếc áo để chi phí trung bình mỗi chiếc lớn hơn $L$ không quá $0{,}1$ triệu đồng?",
+          "answer": [
+            "800"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(2000)].map((_,i)=>i+1).find(x=>(80+.1*x)/x-.1<=.1+1e-12)",
+          "explanation": "Chi phí in $x$ chiếc áo là $C(x) = 80 + 0{,}1x$ (triệu đồng). Chi phí trung bình mỗi chiếc: $f(x) = \\dfrac{80 + 0{,}1x}{x} = 0{,}1 + \\dfrac{80}{x}$. Vì $\\lim\\limits_{x \\to  +\\infty } f(x) = 0{,}1$ nên $L = 0{,}1$.\nYêu cầu: $f(x) - L = \\dfrac{80}{x} \\le  0{,}1 \\Leftrightarrow x \\ge  800$. Vậy cần in ít nhất $800$ chiếc áo."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tính tổng các giá trị của tham số $m$ để khoảng cách từ gốc toạ độ $O$ đến tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2 + mx - 1}{x - 1}$ bằng $3\\sqrt{2}$.",
+          "answer": [
+            "-2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dl=(a,b,c,x,y)=>Math.abs(a*x+b*y+c)/Math.hypot(a,b),ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return ints(m=>m!==0&&nr(dl(1,-1,m+1,0,0),3*Math.SQRT2)).reduce((a,b)=>a+b,0)})()",
+          "explanation": "$y = x + m + 1 + \\dfrac{m}{x - 1}$. Với $m \\ne  0$, tiệm cận xiên là $y = x + m + 1$, hay $x - y + m + 1 = 0$. Khoảng cách từ $O$ đến đường thẳng này là $\\dfrac{|m + 1|}{\\sqrt{2}} = 3\\sqrt{2} \\Leftrightarrow |m + 1| = 6 \\Leftrightarrow m = 5$ hoặc $m = -7$ (thoả mãn $m \\ne  0$). Tổng các giá trị là $5 + (-7) = -2$."
+        }
+      ]
+    }
+  ]
+}

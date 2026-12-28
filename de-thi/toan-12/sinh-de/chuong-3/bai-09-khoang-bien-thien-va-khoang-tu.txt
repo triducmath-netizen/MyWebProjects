@@ -1,0 +1,349 @@
+@chapter Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+@topic Bài 9. Khoảng biến thiên và khoảng tứ phân vị
+@file bai-09-khoang-bien-thien-va-khoang-tu
+@slug bai9-khoang-bien-thien-tu-phan-vi
+@hinh bai-09
+@t1 Tính khoảng biến thiên | Khoảng biến thiên của mẫu số liệu ghép nhóm
+@t2 Tính tứ phân vị | Tứ phân vị thứ nhất, thứ ba của mẫu số liệu ghép nhóm
+@t3 Tính khoảng tứ phân vị | Khoảng tứ phân vị của mẫu số liệu ghép nhóm
+@t4 Tìm tần số, nhóm chưa biết | Vận dụng công thức tứ phân vị, khoảng biến thiên
+@t5 Ý nghĩa, tính chất, giá trị bất thường | Ý nghĩa của khoảng biến thiên, khoảng tứ phân vị
+@t6 Bài toán thực tế so sánh độ phân tán | Vận dụng khoảng biến thiên, khoảng tứ phân vị
+
+## tb CADBDBCA khoảng biến thiên, nhóm chứa tứ phân vị, tứ phân vị, khoảng tứ phân vị, so sánh thời gian xe chạy, dùng mạng xã hội, điện tiêu thụ.
+#NB t1 GT
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khoảng biến thiên của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[10; 15)','[15; 20)','[20; 25)','[25; 30)'],['Tần số','4','9','8','3']]}}
+* $20$
+- $15$
+- $5$
+- $6$
+V 30-10
+E Nhóm đầu là $[10; 15)$, nhóm cuối là $[25; 30)$ nên $R = 30 - 10 = 20$. Phương án @3 là độ dài một nhóm; phương án @4 là hiệu tần số lớn nhất và nhỏ nhất.
+#NB t3 TD
+Q Mẫu số liệu ghép nhóm có các tứ phân vị là $Q_1$, $Q_2$, $Q_3$. Khoảng tứ phân vị của mẫu số liệu đó là
+* $Δ_Q = Q_3 - Q_1$
+- $Δ_Q = Q_3 - Q_2$
+- $Δ_Q = Q_2 - Q_1$
+- $Δ_Q = Q_3 + Q_1$
+E Khoảng tứ phân vị của mẫu số liệu ghép nhóm là hiệu giữa tứ phân vị thứ ba và tứ phân vị thứ nhất: $Δ_Q = Q_3 - Q_1$.
+#NB t2 GT,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Nhóm chứa tứ phân vị thứ nhất là
+F {bs:{w0:90,r:[['Nhóm','[0; 2)','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Tần số','6','10','14','7','3']]}}
+* $[2; 4)$
+- $[0; 2)$
+- $[4; 6)$
+- $[6; 8)$
+V (q=>[[2,4],[0,2],[4,6],[6,8]].map(g=>q>=g[0]&&q<g[1]))(qt([0,2,4,6,8,10],[6,10,14,7,3],1))
+E Cỡ mẫu $n = 40$, $\dfrac{n}{4} = 10$. Tần số tích luỹ của nhóm đầu là $6 < 10$, của hai nhóm đầu là $16 \ge 10$ nên nhóm chứa $Q_1$ là $[2; 4)$. Phương án @3 là nhóm chứa trung vị.
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tứ phân vị thứ nhất của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','8','10','16','6']]}}
+* $12$
+- $10$
+- $15$
+- $11,25$
+V rd(qt([0,10,20,30,40],[8,10,16,6],1),6)
+E $n = 40$, $\dfrac{n}{4} = 10$ nên nhóm chứa $Q_1$ là $[10; 20)$. $Q_1 = 10 + \dfrac{10 - 8}{10} · 10 = 12$.
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tứ phân vị thứ ba của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[40; 50)','[50; 60)','[60; 70)','[70; 80)'],['Tần số','5','10','20','5']]}}
+* $67,5$
+- $62,5$
+- $65$
+- $75$
+V rd(qt([40,50,60,70,80],[5,10,20,5],3),6)
+E $n = 40$, $\dfrac{3n}{4} = 30$; tần số tích luỹ của hai nhóm đầu là $15$, của ba nhóm đầu là $35$ nên nhóm chứa $Q_3$ là $[60; 70)$. $Q_3 = 60 + \dfrac{30 - 15}{20} · 10 = 67,5$. Phương án @2 là trung vị.
+#TH t5 TD
+Q Một mẫu số liệu ghép nhóm có $Q_1 = 12$, $Q_3 = 20$. Giá trị $x$ của mẫu được coi là giá trị bất thường nếu $x > Q_3 + 1,5Δ_Q$ hoặc $x < Q_1 - 1,5Δ_Q$. Giá trị nào sau đây là giá trị bất thường?
+* $35$
+- $30$
+- $25$
+- $2$
+V [35,30,25,2].filter(x=>x>20+1.5*8||x<12-1.5*8)[0]
+E $Δ_Q = 8$, $Q_3 + 1,5Δ_Q = 32$, $Q_1 - 1,5Δ_Q = 0$. Chỉ có $35 > 32$ nên $35$ là giá trị bất thường.
+#TH t1 GT,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khoảng biến thiên của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)','[16; 20)'],['Tần số','0','5','9','4','0']]}}
+* $12$
+- $20$
+- $16$
+- $9$
+V (m=>(i=>4*(i[i.length-1]+1)-4*i[0])(m.map((k,j)=>k>0?j:-1).filter(j=>j>=0)))([0,5,9,4,0])
+E Nhóm đầu tiên và nhóm cuối cùng chứa số liệu của mẫu là $[4; 8)$ và $[12; 16)$. Do đó $R = 16 - 4 = 12$. Phương án @2 tính cả các nhóm có tần số bằng $0$.
+#TH t6 MH,TD tt
+Q Người ta ghi lại thời gian chạy hết tuyến của các chuyến xe buýt trên hai tuyến $A$ và $B$ rồi lập mẫu số liệu ghép nhóm. Khoảng tứ phân vị của tuyến $A$ là $4,2$ phút, của tuyến $B$ là $6,8$ phút. Dựa vào khoảng tứ phân vị, kết luận nào sau đây đúng?
+* Thời gian chạy của tuyến $A$ ít phân tán hơn tuyến $B$
+- Thời gian chạy của tuyến $A$ phân tán hơn tuyến $B$
+- Tuyến $A$ luôn chạy nhanh hơn tuyến $B$
+- Tuyến $A$ có ít chuyến xe hơn tuyến $B$
+E Khoảng tứ phân vị càng nhỏ thì số liệu càng tập trung quanh trung vị. Vì $4,2 < 6,8$ nên thời gian chạy của tuyến $A$ ít phân tán hơn. Khoảng tứ phân vị không cho biết tuyến nào chạy nhanh hơn hay có nhiều chuyến hơn.
+#TH t3 GQ,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:90,r:[['Nhóm','[5; 10)','[10; 15)','[15; 20)','[20; 25)'],['Tần số','4','10','20','6']]}}
++ Cỡ mẫu là $n = 40$. || $n = 4 + 10 + 20 + 6 = 40$.
++ Khoảng biến thiên của mẫu số liệu bằng $20$. || $R = 25 - 5 = 20$.
++ Tứ phân vị thứ nhất $Q_1 = 13$. || $\dfrac{n}{4} = 10$, nhóm chứa $Q_1$ là $[10; 15)$, $Q_1 = 10 + \dfrac{10 - 4}{10} · 5 = 13$.
+- Khoảng tứ phân vị của mẫu số liệu bằng $5$. || $Q_3 = 15 + \dfrac{30 - 14}{20} · 5 = 19$ nên $Δ_Q = 19 - 13 = 6$.
+V ((a,m)=>[m.reduce((x,y)=>x+y)===40,a[4]-a[0]===20,nr(qt(a,m,1),13),nr(qt(a,m,3)-qt(a,m,1),5)])([5,10,15,20,25],[4,10,20,6])
+#TH t6 MH,GQ tt
+Q Bảng bên ghi lại thời gian (phút) dùng mạng xã hội trong một ngày của học sinh hai lớp 12A và 12B. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:160,cw:96,r:[['Thời gian (phút)','[0; 30)','[30; 60)','[60; 90)','[90; 120)'],['Số HS lớp 12A','4','12','20','4'],['Số HS lớp 12B','5','20','10','5']]}}
++ Khoảng biến thiên của hai mẫu số liệu bằng nhau. || Cả hai mẫu đều có $R = 120 - 0 = 120$ (phút).
++ Tứ phân vị thứ nhất của mẫu số liệu lớp 12A là $45$ phút. || $n = 40$, $Q_1 = 30 + \dfrac{10 - 4}{12} · 30 = 45$.
+- Khoảng tứ phân vị của mẫu số liệu lớp 12B là $36$ phút. || Lớp 12B: $Q_1 = 30 + \dfrac{10 - 5}{20} · 30 = 37,5$; $Q_3 = 60 + \dfrac{30 - 25}{10} · 30 = 75$; $Δ_Q = 37,5$ (phút).
+- Theo khoảng tứ phân vị, thời gian dùng mạng xã hội của lớp 12A phân tán hơn lớp 12B. || Lớp 12A: $Q_3 = 60 + \dfrac{30 - 16}{20} · 30 = 81$, $Δ_Q = 81 - 45 = 36 < 37,5$ nên lớp 12A ít phân tán hơn.
+V ((a,A,B)=>((x,y)=>[A[0]*B[0]*A[3]*B[3]>0,nr(qt(a,A,1),45),nr(y,36),x>y])(qt(a,A,3)-qt(a,A,1),qt(a,B,3)-qt(a,B,1)))([0,30,60,90,120],[4,12,20,4],[5,20,10,5])
+#TH t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tính khoảng tứ phân vị của mẫu số liệu.
+F {bs:{w0:90,r:[['Nhóm','[0; 2)','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Tần số','4','8','12','12','4']]}}
+A 3,5
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([4,8,12,12,4]))([0,2,4,6,8,10]),6)
+E $n = 40$. $Q_1 = 2 + \dfrac{10 - 4}{8} · 2 = 3,5$; $Q_3 = 6 + \dfrac{30 - 24}{12} · 2 = 7$. Vậy $Δ_Q = 7 - 3,5 = 3,5$.
+#TH t1 TD
+Q Một mẫu số liệu được ghép thành $6$ nhóm liên tiếp có độ dài bằng nhau và bằng $2,5$; các nhóm đều có tần số khác $0$. Tính khoảng biến thiên của mẫu số liệu ghép nhóm đó.
+A 15
+V 6*2.5
+E Khoảng biến thiên là hiệu giữa đầu mút phải của nhóm cuối và đầu mút trái của nhóm đầu, bằng tổng độ dài của $6$ nhóm: $R = 6 · 2,5 = 15$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê lượng điện tiêu thụ trong một tháng của $80$ hộ gia đình ở một khu phố. Tính khoảng tứ phân vị (đơn vị: kWh, làm tròn kết quả đến hàng phần mười) của mẫu số liệu ghép nhóm đó.
+F {bs:{w0:130,cw:104,r:[['Điện (kWh)','[100; 150)','[150; 200)','[200; 250)','[250; 300)','[300; 350)'],['Số hộ','10','16','24','20','10']]}}
+A 93,8
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([10,16,24,20,10]))([100,150,200,250,300,350])+1e-9,1)
+E $n = 80$, $\dfrac{n}{4} = 20$, $\dfrac{3n}{4} = 60$. $Q_1 = 150 + \dfrac{20 - 10}{16} · 50 = 181,25$; $Q_3 = 250 + \dfrac{60 - 50}{20} · 50 = 275$.
+E $Δ_Q = 275 - 181,25 = 93,75 ≈ 93,8$ (kWh).
+#VD t4 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên, trong đó $m$ là số nguyên dương. Biết tứ phân vị thứ nhất của mẫu số liệu là $Q_1 = 5,5$ và thuộc nhóm $[4; 8)$. Tìm $m$.
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','3','m','8','5']]}}
+A 8
+V ints(m=>m>0&&nr(qt([0,4,8,12,16],[3,m,8,5],1),5.5),1,60)[0]
+E $n = 16 + m$. $Q_1 = 4 + \dfrac{\dfrac{16 + m}{4} - 3}{m} · 4 = 4 + \dfrac{4 + m}{m} = 5 + \dfrac{4}{m}$.
+E $5 + \dfrac{4}{m} = 5,5 \Leftrightarrow m = 8$.
+
+## kha BDACACDB so sánh khoảng biến thiên, tính chất của khoảng tứ phân vị, tìm tần số, giá trị bất thường, phòng khám, tuổi thọ pin, nhiệt độ.
+#TH t1 GT,TD
+Q Cho hai mẫu số liệu ghép nhóm $A$, $B$ ở bảng bên, có khoảng biến thiên lần lượt là $R_A$, $R_B$. Khẳng định nào sau đây đúng?
+F {bs:{w0:110,cw:90,r:[['Nhóm','[10; 12)','[12; 14)','[14; 16)','[16; 18)','[18; 20)'],['Tần số (A)','3','8','7','2','0'],['Tần số (B)','0','6','9','4','1']]}}
+* $R_A = R_B = 8$
+- $R_A = R_B = 10$
+- $R_A = 8$, $R_B = 10$
+- $R_A = 10$, $R_B = 8$
+V ((f)=>[[8,8],[10,10],[8,10],[10,8]].map(v=>eq(v,[f([3,8,7,2,0]),f([0,6,9,4,1])])))(m=>2*m.filter(k=>k>0).length)
+E Mẫu $A$ có số liệu từ nhóm $[10; 12)$ đến $[16; 18)$ nên $R_A = 18 - 10 = 8$; mẫu $B$ có số liệu từ nhóm $[12; 14)$ đến $[18; 20)$ nên $R_B = 20 - 12 = 8$. Phương án @2 tính cả nhóm có tần số bằng $0$.
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tứ phân vị thứ ba của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','6','10','16','8']]}}
+* $11,5$
+- $9$
+- $10,5$
+- $14$
+V rd(qt([0,4,8,12,16],[6,10,16,8],3),6)
+E $n = 40$, $\dfrac{3n}{4} = 30$, nhóm chứa $Q_3$ là $[8; 12)$. $Q_3 = 8 + \dfrac{30 - 16}{16} · 4 = 11,5$. Phương án @2 là trung vị.
+#TH t5 TD
+Q Một mẫu số liệu ghép nhóm có khoảng biến thiên $R = 30$ và khoảng tứ phân vị $Δ_Q = 12$. Nếu cộng thêm $5$ vào mỗi đầu mút của tất cả các nhóm và giữ nguyên các tần số thì mẫu số liệu mới có khoảng biến thiên và khoảng tứ phân vị lần lượt là
+* $30$ và $12$
+- $35$ và $17$
+- $30$ và $17$
+- $35$ và $12$
+V ((a,m)=>(b=>[[0,0],[5,5],[0,5],[5,0]].map(v=>nr(b[4]-b[0]-(a[4]-a[0]),v[0])&&nr(qt(b,m,3)-qt(b,m,1)-(qt(a,m,3)-qt(a,m,1)),v[1])))(a.map(x=>x+5)))([0,10,20,30,40],[3,9,12,6])
+E Các đầu mút và các tứ phân vị đều tăng thêm $5$ nên hiệu của chúng không đổi: $R = 30$, $Δ_Q = 12$.
+#TH t5 TD
+Q Một mẫu số liệu ghép nhóm có $Q_1 = 15$ và $Q_3 = 23$. Giá trị $x$ của mẫu được coi là giá trị bất thường nếu $x > Q_3 + 1,5Δ_Q$ hoặc $x < Q_1 - 1,5Δ_Q$. Trong các giá trị $4$; $30$; $34$; $36$, giá trị nào là giá trị bất thường?
+* $36$
+- $34$
+- $4$
+- $30$
+V [36,34,4,30].filter(x=>x>23+12||x<15-12)[0]
+E $Δ_Q = 8$; $Q_3 + 1,5Δ_Q = 35$; $Q_1 - 1,5Δ_Q = 3$. Các giá trị $4$, $30$, $34$ đều nằm trong đoạn $[3; 35]$, chỉ có $36 > 35$ là giá trị bất thường.
+#VD t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[20; 25)','[25; 30)','[30; 35)','[35; 40)'],['Tần số','4','12','20','4']]}}
+* $6$
+- $20$
+- $5$
+- $7,5$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([4,12,20,4]))([20,25,30,35,40]),6)
+E $n = 40$. $Q_1 = 25 + \dfrac{10 - 4}{12} · 5 = 27,5$; $Q_3 = 30 + \dfrac{30 - 16}{20} · 5 = 33,5$. $Δ_Q = 33,5 - 27,5 = 6$. Phương án @2 là khoảng biến thiên.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên ($m$ là số nguyên dương). Biết tứ phân vị thứ nhất $Q_1 = 15$. Giá trị của $m$ là
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','4','m','10','6']]}}
+* $4$
+- $8$
+- $5$
+- $2$
+V ints(m=>nr(qt([0,10,20,30,40],[4,m,10,6],1),15),1,60)[0]
+E $n = 20 + m$, $Q_1 = 15$ thuộc nhóm $[10; 20)$. $Q_1 = 10 + \dfrac{\dfrac{20 + m}{4} - 4}{m} · 10 = 15 \Leftrightarrow \dfrac{4 + m}{4m} = \dfrac{1}{2} \Leftrightarrow m = 4$.
+#VD t6 MH,GQ tt
+Q Bảng bên ghi lại thời gian chờ khám (phút) của $40$ người ở mỗi phòng khám $A$ và $B$. Gọi $Δ_A$, $Δ_B$ lần lượt là khoảng tứ phân vị của hai mẫu số liệu. Khẳng định nào sau đây đúng?
+F {bs:{w0:160,r:[['Thời gian (phút)','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Phòng khám A','8','16','12','4'],['Phòng khám B','4','20','12','4']]}}
+* $Δ_A = 6,875$, $Δ_B = 6$; thời gian chờ ở phòng khám $B$ ít phân tán hơn
+- $Δ_A = 6,875$, $Δ_B = 6$; thời gian chờ ở phòng khám $A$ ít phân tán hơn
+- $Δ_A = 6$, $Δ_B = 6,875$; thời gian chờ ở phòng khám $A$ ít phân tán hơn
+- $Δ_A = Δ_B = 6$; thời gian chờ ở hai phòng khám phân tán như nhau
+V ((a,A,B)=>((x,y)=>[nr(x,6.875)&&nr(y,6)&&y<x,nr(x,6.875)&&nr(y,6)&&x<y,nr(x,6),nr(x,y)])(qt(a,A,3)-qt(a,A,1),qt(a,B,3)-qt(a,B,1)))([0,5,10,15,20],[8,16,12,4],[4,20,12,4])
+E Phòng khám $A$: $Q_1 = 5 + \dfrac{10 - 8}{16} · 5 = 5,625$; $Q_3 = 10 + \dfrac{30 - 24}{12} · 5 = 12,5$; $Δ_A = 6,875$.
+E Phòng khám $B$: $Q_1 = 5 + \dfrac{10 - 4}{20} · 5 = 6,5$; $Q_3 = 10 + \dfrac{30 - 24}{12} · 5 = 12,5$; $Δ_B = 6$. Vì $Δ_B < Δ_A$ nên thời gian chờ ở phòng khám $B$ ít phân tán hơn.
+#VD t4 TD,GQ
+Q Một mẫu số liệu ghép nhóm có $4$ nhóm liên tiếp với độ dài bằng nhau, tần số lần lượt là $6$; $8$; $20$; $6$. Biết khoảng biến thiên của mẫu số liệu bằng $24$. Khoảng tứ phân vị của mẫu số liệu bằng
+* $7,8$
+- $12$
+- $6$
+- $9$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([6,8,20,6]))([0,6,12,18,24]),6)
+E Độ dài mỗi nhóm: $h = 24 : 4 = 6$. Gọi $a$ là đầu mút trái của nhóm đầu, $n = 40$. $Q_1 = a + 6 + \dfrac{10 - 6}{8} · 6 = a + 9$; $Q_3 = a + 12 + \dfrac{30 - 14}{20} · 6 = a + 16,8$. Vậy $Δ_Q = 7,8$. Phương án @4 chỉ là $Q_1 - a$.
+#VD t3 GQ,TD
+Q Cân $50$ quả táo của một lô hàng, người ta được mẫu số liệu ghép nhóm ở bảng bên. Giá trị $x$ được coi là bất thường nếu $x > Q_3 + 1,5Δ_Q$ hoặc $x < Q_1 - 1,5Δ_Q$. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:130,cw:104,r:[['Khối lượng (g)','[150; 160)','[160; 170)','[170; 180)','[180; 190)','[190; 200)'],['Số quả','5','15','20','8','2']]}}
++ Khoảng biến thiên của mẫu số liệu là $50$ g. || $R = 200 - 150 = 50$ (g).
++ Tứ phân vị thứ nhất là $165$ g. || $\dfrac{n}{4} = 12,5$, $Q_1 = 160 + \dfrac{12,5 - 5}{15} · 10 = 165$.
++ Khoảng tứ phân vị là $13,75$ g. || $Q_3 = 170 + \dfrac{37,5 - 20}{20} · 10 = 178,75$ nên $Δ_Q = 13,75$.
+- Một quả táo nặng $195$ g là giá trị bất thường của mẫu. || $Q_3 + 1,5Δ_Q = 178,75 + 20,625 = 199,375 > 195$ nên $195$ không là giá trị bất thường.
+V ((a,m)=>((p,q)=>[a[5]-a[0]===50,nr(p,165),nr(q-p,13.75),195>q+1.5*(q-p)])(qt(a,m,1),qt(a,m,3)))([150,160,170,180,190,200],[5,15,20,8,2])
+#VD t6 MH,GQ tt
+Q Người ta thử nghiệm thời gian sử dụng liên tục (giờ) của $40$ chiếc điện thoại loại $X$ và $40$ chiếc loại $Y$, kết quả ở bảng bên. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:130,r:[['Thời gian (giờ)','[6; 7)','[7; 8)','[8; 9)','[9; 10)','[10; 11)'],['Loại X','2','10','20','6','2'],['Loại Y','0','16','8','16','0']]}}
++ Khoảng biến thiên của mẫu số liệu loại $X$ là $5$ giờ. || $R_X = 11 - 6 = 5$ (giờ).
+- Khoảng biến thiên của mẫu số liệu loại $Y$ là $5$ giờ. || Mẫu loại $Y$ chỉ có số liệu từ nhóm $[7; 8)$ đến nhóm $[9; 10)$ nên $R_Y = 10 - 7 = 3$ (giờ).
++ Khoảng tứ phân vị của mẫu số liệu loại $X$ là $1,1$ giờ. || $Q_1 = 7 + \dfrac{10 - 2}{10} = 7,8$; $Q_3 = 8 + \dfrac{30 - 12}{20} = 8,9$; $Δ_X = 1,1$.
++ Theo khoảng tứ phân vị, thời gian sử dụng của loại $X$ ít phân tán hơn loại $Y$. || Loại $Y$: $Q_1 = 7 + \dfrac{10}{16} = 7,625$; $Q_3 = 9 + \dfrac{30 - 24}{16} = 9,375$; $Δ_Y = 1,75 > 1,1$.
+V ((a,X,Y)=>((x,y)=>[a[5]-a[0]===5,Y.filter(k=>k>0).length===5,nr(x,1.1),x<y])(qt(a,X,3)-qt(a,X,1),qt(a,Y,3)-qt(a,Y,1)))([6,7,8,9,10,11],[2,10,20,6,2],[0,16,8,16,0])
+#TH t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tính khoảng tứ phân vị của mẫu số liệu.
+F {bs:{w0:90,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','9','15','28','8']]}}
+A 6,75
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([9,15,28,8]))([0,5,10,15,20]),6)
+E $n = 60$, $\dfrac{n}{4} = 15$, $\dfrac{3n}{4} = 45$. $Q_1 = 5 + \dfrac{15 - 9}{15} · 5 = 7$; $Q_3 = 10 + \dfrac{45 - 24}{28} · 5 = 13,75$. $Δ_Q = 6,75$.
+#TH t5 MH,TD tt
+Q Nhiệt độ cao nhất mỗi ngày trong một tháng ở một thành phố được ghi theo thang Celsius và lập thành mẫu số liệu ghép nhóm có khoảng tứ phân vị bằng $4,5$ (độ Celsius). Người ta đổi mỗi đầu mút $x$ của các nhóm sang thang Fahrenheit theo công thức $y = 1,8x + 32$ và giữ nguyên tần số. Tính khoảng tứ phân vị (đơn vị: độ Fahrenheit) của mẫu số liệu mới.
+A 8,1
+V rd(4.5*1.8,6)
+E Tứ phân vị của mẫu mới là $Q'_1 = 1,8Q_1 + 32$ và $Q'_3 = 1,8Q_3 + 32$ nên $Δ'_Q = 1,8(Q_3 - Q_1) = 1,8 · 4,5 = 8,1$ (độ Fahrenheit).
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thời lượng (phút) của $40$ cuộc gọi đến tổng đài. Tổng đài cần xem lại các cuộc gọi có thời lượng lớn hơn $Q_3 + 1,5Δ_Q$. Tính giá trị $Q_3 + 1,5Δ_Q$ (đơn vị: phút) của mẫu số liệu ghép nhóm này.
+F {bs:{w0:160,r:[['Thời lượng (phút)','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Số cuộc gọi','8','20','10','2']]}}
+A 38,5
+V rd((a=>(m=>qt(a,m,3)+1.5*(qt(a,m,3)-qt(a,m,1)))([8,20,10,2]))([0,10,20,30,40]),6)
+E $n = 40$. $Q_1 = 10 + \dfrac{10 - 8}{20} · 10 = 11$; $Q_3 = 20 + \dfrac{30 - 28}{10} · 10 = 22$; $Δ_Q = 11$.
+E $Q_3 + 1,5Δ_Q = 22 + 16,5 = 38,5$ (phút).
+#VDC t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương và $x < 24$. Biết $Q_1$ thuộc nhóm $[10; 20)$ và khoảng tứ phân vị của mẫu số liệu bằng $13$. Tìm $x$.
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','6','x','y','4']]}}
+A 10
+V (r=>r.length===1?r[0]:-1)(ints(x=>nr(qt([0,10,20,30,40],[6,x,30-x,4],3)-qt([0,10,20,30,40],[6,x,30-x,4],1),13),4,23))
+E $6 + x + y + 4 = 40$ nên $y = 30 - x$. $Q_1 = 10 + \dfrac{10 - 6}{x} · 10 = 10 + \dfrac{40}{x}$.
+E Vì $x < 24$ nên tần số tích luỹ của hai nhóm đầu nhỏ hơn $30$, nhóm chứa $Q_3$ là $[20; 30)$: $Q_3 = 20 + \dfrac{24 - x}{30 - x} · 10$.
+E $Δ_Q = 13 \Leftrightarrow 10 + \dfrac{10(24 - x)}{30 - x} - \dfrac{40}{x} = 13 \Leftrightarrow 7x^2 - 190x + 1200 = 0 \Leftrightarrow x = 10$ hoặc $x = \dfrac{120}{7}$. Vì $x$ nguyên nên $x = 10$.
+
+## gioi ACBDBDCA biến đổi mẫu số liệu, tần số tương đối, tìm nhóm và tần số chưa biết, đóng gói sản phẩm, thu nhập, giao hàng, thời gian chờ.
+#TH t5 TD
+Q Mẫu số liệu ghép nhóm $M$ có khoảng tứ phân vị $Δ_Q$. Thay mỗi đầu mút $a$ của các nhóm bởi $2a + 3$ và giữ nguyên các tần số, ta được mẫu số liệu ghép nhóm $M'$. Khoảng tứ phân vị của $M'$ bằng
+* $2Δ_Q$
+- $2Δ_Q + 3$
+- $Δ_Q$
+- $4Δ_Q$
+V ((a,m)=>((x,y)=>[2*x,2*x+3,x,4*x].map(v=>nr(v,y)))(qt(a,m,3)-qt(a,m,1),(b=>qt(b,m,3)-qt(b,m,1))(a.map(t=>2*t+3))))([0,10,20,30,40],[4,12,20,4])
+E Độ dài mỗi nhóm được gấp đôi nên $Q'_1 = 2Q_1 + 3$, $Q'_3 = 2Q_3 + 3$. Do đó $Δ'_Q = Q'_3 - Q'_1 = 2(Q_3 - Q_1) = 2Δ_Q$. Phương án @2 quên rằng số $3$ bị triệt tiêu khi lấy hiệu.
+#VD t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm được cho bởi tần số tương đối ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng
+F {bs:{w0:170,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số tương đối','10%','30%','50%','10%']]}}
+* $6$
+- $5$
+- $7,5$
+- $13,5$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([10,30,50,10]))([0,5,10,15,20]),6)
+E Gọi cỡ mẫu là $n$. $Q_1 = 5 + \dfrac{0,25n - 0,1n}{0,3n} · 5 = 7,5$; $Q_3 = 10 + \dfrac{0,75n - 0,4n}{0,5n} · 5 = 13,5$. $Δ_Q = 13,5 - 7,5 = 6$. Phương án @3 và @4 lần lượt là $Q_1$ và $Q_3$.
+#VD t5 GT,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Nếu bốn số liệu của nhóm cuối bị thay bởi bốn số liệu thuộc nhóm $[60; 70)$ (các nhóm khác giữ nguyên, nhóm $[30; 40)$ có tần số bằng $0$) thì
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','8','12','16','4']]}}
+* khoảng biến thiên tăng thêm $30$, khoảng tứ phân vị không đổi
+- khoảng biến thiên và khoảng tứ phân vị cùng tăng thêm $30$
+- khoảng biến thiên không đổi, khoảng tứ phân vị tăng thêm $30$
+- khoảng biến thiên và khoảng tứ phân vị đều không đổi
+V ((a,m)=>((b,k)=>((r,d)=>[[30,0],[30,30],[0,30],[0,0]].map(v=>nr(r,v[0])&&nr(d,v[1])))(70-0-(40-0),qt(b,k,3)-qt(b,k,1)-(qt(a,m,3)-qt(a,m,1))))([0,10,20,30,40,50,60,70],[8,12,16,0,0,0,4]))([0,10,20,30,40],[8,12,16,4])
+E Khoảng biến thiên đổi từ $40 - 0 = 40$ thành $70 - 0 = 70$, tăng $30$. $n = 40$, $Q_1$ thuộc nhóm $[10; 20)$, $Q_3$ thuộc nhóm $[20; 30)$ (tần số tích luỹ $20 < 30 \le 36$) nên không phụ thuộc vào nhóm cuối. Khoảng tứ phân vị không đổi.
+#VD t4 TD,GQ
+Q Một mẫu số liệu ghép nhóm có bốn nhóm $[a; a + 4)$, $[a + 4; a + 8)$, $[a + 8; a + 12)$, $[a + 12; a + 16)$ với tần số lần lượt là $5$; $10$; $20$; $5$. Biết tứ phân vị thứ ba $Q_3 = 29$. Tứ phân vị thứ nhất của mẫu số liệu bằng
+* $24$
+- $18$
+- $22$
+- $25$
+V (a=>rd(qt([a,a+4,a+8,a+12,a+16],[5,10,20,5],1),6))(29-qt([0,4,8,12,16],[5,10,20,5],3))
+E $n = 40$. $Q_3 = a + 8 + \dfrac{30 - 15}{20} · 4 = a + 11 = 29$ nên $a = 18$. $Q_1 = a + 4 + \dfrac{10 - 5}{10} · 4 = a + 6 = 24$. Phương án @2 là giá trị của $a$.
+#VD t6 MH,GQ tt
+Q Bốn máy đóng gói $M_1$, $M_2$, $M_3$, $M_4$ cùng đóng các gói hàng có khối lượng quy định $50$ kg. Kiểm tra $40$ gói của mỗi máy, người ta được bảng bên. Dựa vào khoảng tứ phân vị, máy nào đóng gói có khối lượng đồng đều nhất?
+F {bs:{w0:150,r:[['Khối lượng (kg)','[48; 49)','[49; 50)','[50; 51)','[51; 52)'],['Máy M₁','6','14','14','6'],['Máy M₂','4','18','12','6'],['Máy M₃','8','16','8','8'],['Máy M₄','3','14','20','3']]}}
+* $M_4$
+- $M_1$
+- $M_2$
+- $M_3$
+V (d=>d.map(x=>x===Math.min(...d)))([[3,14,20,3],[6,14,14,6],[4,18,12,6],[8,16,8,8]].map(m=>qt([48,49,50,51,52],m,3)-qt([48,49,50,51,52],m,1)))
+E Máy $M_1$: $Δ_Q = \left(50 + \dfrac{10}{14}\right) - \left(49 + \dfrac{4}{14}\right) ≈ 1,43$. Máy $M_2$: $\left(50 + \dfrac{8}{12}\right) - \left(49 + \dfrac{6}{18}\right) ≈ 1,33$.
+E Máy $M_3$: $\left(50 + \dfrac{6}{8}\right) - \left(49 + \dfrac{2}{16}\right) = 1,625$. Máy $M_4$: $\left(50 + \dfrac{13}{20}\right) - \left(49 + \dfrac{7}{14}\right) = 1,15$. Khoảng tứ phân vị của $M_4$ nhỏ nhất nên máy $M_4$ đóng gói đồng đều nhất.
+#VD t3 TD
+Q Một mẫu số liệu được ghép thành $5$ nhóm liên tiếp có độ dài bằng nhau và tần số bằng nhau. Gọi $R$ là khoảng biến thiên của mẫu số liệu. Khoảng tứ phân vị của mẫu số liệu bằng
+* $\dfrac{R}{2}$
+- $\dfrac{R}{4}$
+- $\dfrac{3R}{4}$
+- $\dfrac{3R}{5}$
+V (d=>[1/2,1/4,3/4,3/5].map(k=>nr(5*k,d)))(qt([0,1,2,3,4,5],[4,4,4,4,4],3)-qt([0,1,2,3,4,5],[4,4,4,4,4],1))
+E Gọi $a$ là đầu mút trái của nhóm đầu, $h$ là độ dài, $m$ là tần số mỗi nhóm; $R = 5h$, $n = 5m$. $Q_1 = a + h + \dfrac{1,25m - m}{m}h = a + 1,25h$; $Q_3 = a + 3h + \dfrac{3,75m - 3m}{m}h = a + 3,75h$. $Δ_Q = 2,5h = \dfrac{R}{2}$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thu nhập một tháng (triệu đồng) của $100$ người lao động ở một khu công nghiệp. Mức thu nhập $x$ được coi là bất thường nếu $x > Q_3 + 1,5Δ_Q$ hoặc $x < Q_1 - 1,5Δ_Q$. Trong các mức thu nhập sau (triệu đồng), mức nào là bất thường?
+F {bs:{w0:230,r:[['Thu nhập (triệu đồng)','[5; 10)','[10; 15)','[15; 20)','[20; 25)'],['Số người','10','25','50','15']]}}
+* $29$
+- $27$
+- $22$
+- $5$
+V ((a,m)=>((p,q)=>[29,27,22,5].filter(x=>x>q+1.5*(q-p)||x<p-1.5*(q-p))[0])(qt(a,m,1),qt(a,m,3)))([5,10,15,20,25],[10,25,50,15])
+E $Q_1 = 10 + \dfrac{25 - 10}{25} · 5 = 13$; $Q_3 = 15 + \dfrac{75 - 35}{50} · 5 = 19$; $Δ_Q = 6$. $Q_3 + 1,5Δ_Q = 28$; $Q_1 - 1,5Δ_Q = 4$. Trong bốn mức chỉ có $29 > 28$ là bất thường.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên ($x$ là số nguyên dương). Biết tứ phân vị thứ nhất $Q_1 = 12,5$. Khoảng tứ phân vị của mẫu số liệu bằng
+F {bs:{w0:90,r:[['Nhóm','[5; 10)','[10; 15)','[15; 20)','[20; 25)'],['Tần số','5','x','25','10']]}}
+* $6,5$
+- $19$
+- $7,5$
+- $5$
+V (a=>(x=>rd(qt(a,[5,x,25,10],3)-12.5,6))(ints(x=>nr(qt(a,[5,x,25,10],1),12.5),1,60)[0]))([5,10,15,20,25])
+E $n = 40 + x$. $Q_1 = 10 + \dfrac{\dfrac{40 + x}{4} - 5}{x} · 5 = 11,25 + \dfrac{25}{x} = 12,5$ nên $x = 20$, $n = 60$. $Q_3 = 15 + \dfrac{45 - 25}{25} · 5 = 19$. $Δ_Q = 19 - 12,5 = 6,5$. Phương án @2 là $Q_3$.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương. Biết tứ phân vị thứ nhất $Q_1 = 28,5$. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:90,r:[['Nhóm','[20; 25)','[25; 30)','[30; 35)','[35; 40)','[40; 45)'],['Tần số','3','x','16','y','1']]}}
++ $x = 10$. || $Q_1 = 25 + \dfrac{10 - 3}{x} · 5 = 28,5 \Leftrightarrow x = 10$.
+- $y = 12$. || $3 + 10 + 16 + y + 1 = 40$ nên $y = 10$.
++ Tứ phân vị thứ ba $Q_3 = 35,5$. || Tần số tích luỹ của ba nhóm đầu là $29$, của bốn nhóm đầu là $39$ nên $Q_3 = 35 + \dfrac{30 - 29}{10} · 5 = 35,5$.
+- Khoảng tứ phân vị lớn hơn một nửa khoảng biến thiên. || $Δ_Q = 7$, $R = 45 - 20 = 25$, $\dfrac{R}{2} = 12,5 > 7$.
+V (a=>(x=>[x===10,20-x===12,nr(qt(a,[3,x,16,20-x,1],3),35.5),qt(a,[3,x,16,20-x,1],3)-28.5>12.5])(ints(x=>nr(qt(a,[3,x,16,20-x,1],1),28.5),1,19)[0]))([20,25,30,35,40,45])
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thời gian giao hàng (phút) của $40$ đơn hàng do mỗi hãng $P$ và $H$ thực hiện. Giá trị $x$ của một mẫu được coi là bất thường nếu $x > Q_3 + 1,5Δ_Q$ hoặc $x < Q_1 - 1,5Δ_Q$. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:160,r:[['Thời gian (phút)','[20; 30)','[30; 40)','[40; 50)','[50; 60)','[60; 70)'],['Hãng P','0','16','20','4','0'],['Hãng H','4','12','16','6','2']]}}
+- Khoảng biến thiên của mẫu số liệu hãng $P$ là $50$ phút. || Mẫu của hãng $P$ chỉ có số liệu từ $[30; 40)$ đến $[50; 60)$ nên $R_P = 60 - 30 = 30$ (phút).
++ Khoảng tứ phân vị của mẫu số liệu hãng $P$ là $10,75$ phút. || $Q_1 = 30 + \dfrac{10}{16} · 10 = 36,25$; $Q_3 = 40 + \dfrac{30 - 16}{20} · 10 = 47$; $Δ_P = 10,75$.
++ Cả khoảng biến thiên và khoảng tứ phân vị đều cho thấy thời gian giao hàng của hãng $P$ ít phân tán hơn hãng $H$. || Hãng $H$: $R_H = 50$; $Q_1 = 30 + \dfrac{10 - 4}{12} · 10 = 35$; $Q_3 = 40 + \dfrac{30 - 16}{16} · 10 = 48,75$; $Δ_H = 13,75$. Cả hai số đều lớn hơn của hãng $P$.
+- Một đơn hàng giao hết $68$ phút là giá trị bất thường của mẫu số liệu hãng $H$. || $Q_3 + 1,5Δ_H = 48,75 + 20,625 = 69,375 > 68$ nên $68$ không là giá trị bất thường.
+V ((a,A,B)=>((x,y)=>[10*A.filter(k=>k>0).length===50,nr(x,10.75),x<y&&30<50,68>qt(a,B,3)+1.5*y])(qt(a,A,3)-qt(a,A,1),qt(a,B,3)-qt(a,B,1)))([20,30,40,50,60,70],[0,16,20,4,0],[4,12,16,6,2])
+#VDC t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương và $x < 10$. Biết khoảng tứ phân vị của mẫu số liệu bằng $\dfrac{17}{3}$. Tìm $x$.
+F {bs:{w0:90,r:[['Nhóm','[10; 14)','[14; 18)','[18; 22)','[22; 26)'],['Tần số','x','12','y','6']]}}
+A 6
+V (r=>r.length===1?r[0]:-1)(ints(x=>nr(qt([10,14,18,22,26],[x,12,22-x,6],3)-qt([10,14,18,22,26],[x,12,22-x,6],1),17/3),1,9))
+E $y = 22 - x$. Vì $x < 10 < x + 12$ nên $Q_1$ thuộc nhóm $[14; 18)$: $Q_1 = 14 + \dfrac{10 - x}{12} · 4 = 14 + \dfrac{10 - x}{3}$.
+E Tần số tích luỹ của hai nhóm đầu là $x + 12 < 30$, của ba nhóm đầu là $34$ nên $Q_3 = 18 + \dfrac{30 - (x + 12)}{22 - x} · 4 = 18 + \dfrac{4(18 - x)}{22 - x}$.
+E Đặt $t = 22 - x$: $Δ_Q = 4 + 4 - \dfrac{16}{t} - \dfrac{t - 12}{3} = \dfrac{17}{3} \Leftrightarrow t^2 - 19t + 48 = 0 \Leftrightarrow t = 16$ hoặc $t = 3$. Vì $x < 10$ nên $t > 12$, $t = 16$ và $x = 6$.
+#VD t5 MH,GQ tt
+Q Tiền lương tháng (triệu đồng) của nhân viên một công ty được lập thành mẫu số liệu ghép nhóm có $Q_1 = 9$ và $Q_3 = 15$. Công ty tăng lương cho mỗi nhân viên thêm $10\%$, sau đó cộng thêm $0,5$ triệu đồng; các nhóm được đổi đầu mút theo đúng cách đó và giữ nguyên tần số. Tính khoảng tứ phân vị (đơn vị: triệu đồng) của mẫu số liệu mới.
+A 6,6
+V rd((15*1.1+.5)-(9*1.1+.5),6)
+E Mỗi đầu mút $a$ được thay bởi $1,1a + 0,5$ nên $Q'_1 = 1,1 · 9 + 0,5 = 10,4$; $Q'_3 = 1,1 · 15 + 0,5 = 17$. Vậy $Δ'_Q = 17 - 10,4 = 6,6$ (triệu đồng).
+#VD t2 MH,GQ tt
+Q Bảng bên thống kê thời gian chờ (phút) của $80$ khách hàng tại một quán cà phê. Quán tặng phiếu giảm giá cho $25\%$ số khách phải chờ lâu nhất. Dựa vào tứ phân vị của mẫu số liệu ghép nhóm, khách phải chờ từ khoảng bao nhiêu phút trở lên thì được tặng phiếu?
+F {bs:{w0:160,r:[['Thời gian (phút)','[0; 3)','[3; 6)','[6; 9)','[9; 12)'],['Số khách','10','22','35','13']]}}
+A 8,4
+V rd(qt([0,3,6,9,12],[10,22,35,13],3),6)
+E $25\%$ số khách chờ lâu nhất ứng với các giá trị từ $Q_3$ trở lên. $\dfrac{3n}{4} = 60$, nhóm chứa $Q_3$ là $[6; 9)$ (tần số tích luỹ $32 < 60 \le 67$).
+E $Q_3 = 6 + \dfrac{60 - 32}{35} · 3 = 8,4$ (phút).
+#VD t3 GT,GQ
+Q Bảng bên là hai mẫu số liệu ghép nhóm $A$ và $B$. Gộp hai mẫu này thành một mẫu số liệu ghép nhóm với các nhóm như cũ. Tính khoảng tứ phân vị của mẫu số liệu gộp.
+F {bs:{w0:110,r:[['Nhóm','[0; 8)','[8; 16)','[16; 24)','[24; 32)'],['Tần số (A)','2','9','6','1'],['Tần số (B)','4','7','10','1']]}}
+A 10
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([6,16,16,2]))([0,8,16,24,32]),6)
+E Tần số của mẫu gộp lần lượt là $6$; $16$; $16$; $2$, $n = 40$. $Q_1 = 8 + \dfrac{10 - 6}{16} · 8 = 10$; $Q_3 = 16 + \dfrac{30 - 22}{16} · 8 = 20$. $Δ_Q = 10$.

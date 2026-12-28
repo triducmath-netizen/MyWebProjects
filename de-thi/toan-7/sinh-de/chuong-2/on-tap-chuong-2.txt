@@ -1,0 +1,315 @@
+@chapter Chương II. Số thực
+@topic Ôn tập Chương II. Số thực
+@file on-tap-chuong-2
+@slug on-tap-chuong-2
+@hinh on-tap-chuong-2
+@t1 Nhận biết số hữu tỉ, số vô tỉ, số thập phân vô hạn tuần hoàn | Số thập phân hữu hạn, vô hạn tuần hoàn, số vô tỉ
+@t2 Làm tròn số và ước lượng | Làm tròn số với độ chính xác cho trước
+@t3 Tính và tìm căn bậc hai số học | Căn bậc hai số học
+@t4 So sánh số thực, trục số thực | Thứ tự trong tập hợp các số thực
+@t5 Giá trị tuyệt đối của số thực | Giá trị tuyệt đối
+@t6 Bài toán thực tế về số thực | Vận dụng số thực vào thực tế
+
+## tb BADCCDBA ôn tập số thập phân vô hạn tuần hoàn, số vô tỉ, căn bậc hai số học, làm tròn số và giá trị tuyệt đối ở mức cơ bản.
+#NB t1 TD
+Q Số nào sau đây là số vô tỉ?
+* $\sqrt{11}$
+- $\sqrt{0,09}$
+- $2,(31)$
+- $-\sqrt{4}$
+V [Math.sqrt(11),0.3,2+31/99,-2].map(x=>{const t=x*990;return Math.abs(t-Math.round(t))>1e-6})
+E Số $11$ không là bình phương của một số tự nhiên nên $\sqrt{11}$ là số vô tỉ. Các số $\sqrt{0,09} = 0,3$; $2,(31)$; $-\sqrt{4} = -2$ là số hữu tỉ.
+#NB t3 TD
+Q Cách viết nào sau đây đúng?
+* $\sqrt{0,64} = 0,8$
+- $\sqrt{0,64} = -0,8$
+- $\sqrt{0,64} = 0,08$
+- $\sqrt{0,64} = 0,32$
+V [0.8,-0.8,0.08,0.32].map(x=>x>=0&&ok(x*x,0.64))
+E Vì $0,8 > 0$ và $0,8^2 = 0,64$ nên $\sqrt{0,64} = 0,8$. Phương án @4 do chia $0,64$ cho $2$.
+#NB t5 TD
+Q Giá trị tuyệt đối của $-\sqrt{2}$ là
+* $\sqrt{2}$
+- $-\sqrt{2}$
+- $2$
+- $-2$
+V [Math.sqrt(2),-Math.sqrt(2),2,-2].map(x=>x===Math.abs(-Math.sqrt(2)))
+E Vì $-\sqrt{2} < 0$ nên $|-\sqrt{2}| = -(-\sqrt{2}) = \sqrt{2}$.
+#TH t1 TD
+Q Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?
+* $[-9|24]$
+- $[7|18]$
+- $[5|21]$
+- $[10|33]$
+V [[9,24],[7,18],[5,21],[10,33]].map(([a,b])=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return a%b===0})
+E Ta có $[-9|24] = [-3|8]$, mẫu $8 = 2^3$ chỉ có ước nguyên tố $2$ nên là số thập phân hữu hạn. Các phân số còn lại tối giản và mẫu có ước nguyên tố $3$.
+#TH t2 TD
+Q Làm tròn số $17,3846$ với độ chính xác $0,005$, ta được
+* $17,38$
+- $17,385$
+- $17,4$
+- $17,39$
+V Math.round(1738.46)/100
+E Độ chính xác $0,005$ là làm tròn đến hàng phần trăm. Chữ số hàng phần nghìn là $4 < 5$ nên $17,3846 ≈ 17,38$.
+#TH t4 TD
+Q Dãy số nào sau đây được viết theo thứ tự từ lớn đến nhỏ?
+* $\sqrt{6}$; $2,4$; $0$; $-\sqrt{2}$
+- $2,4$; $\sqrt{6}$; $0$; $-\sqrt{2}$
+- $\sqrt{6}$; $2,4$; $-\sqrt{2}$; $0$
+- $-\sqrt{2}$; $0$; $2,4$; $\sqrt{6}$
+V (()=>{const s=Math.sqrt(6),t=-Math.sqrt(2);return [[s,2.4,0,t],[2.4,s,0,t],[s,2.4,t,0],[t,0,2.4,s]].map(a=>a.every((x,i)=>!i||a[i-1]>x))})()
+E Ta có $2,4 = \sqrt{5,76} < \sqrt{6}$ và $-\sqrt{2} < 0$. Vậy thứ tự từ lớn đến nhỏ là $\sqrt{6}$; $2,4$; $0$; $-\sqrt{2}$.
+#TH t4 GT,TD
+Q Số đối của số thực được biểu diễn bởi điểm A trong hình vẽ là
+F {so:{a:-3,b:1,n:5,p:{A:-1.6}}}
+* $1,6$
+- $-1,6$
+- $1,3$
+- $2,4$
+V 1.6
+E Mỗi đoạn đơn vị được chia thành $5$ phần, mỗi phần dài $0,2$. Điểm A nằm giữa $-2$ và $-1$, cách điểm $-1$ ba phần nên biểu diễn số $-1,6$. Số đối là $1,6$.
+#TH t2 MH,GQ tt
+Q Bác Phong đổ $4,1$ lít xăng, giá mỗi lít là $23,8$ nghìn đồng. Làm tròn mỗi số đến hàng đơn vị rồi nhân, bác ước lượng số tiền phải trả khoảng
+* $96$ nghìn đồng
+- $92$ nghìn đồng
+- $120$ nghìn đồng
+- $80$ nghìn đồng
+V Math.round(4.1)*Math.round(23.8)
+E Ta có $4,1 ≈ 4$ và $23,8 ≈ 24$ nên số tiền khoảng $4 · 24 = 96$ (nghìn đồng). Phương án @2 làm tròn nhầm $23,8 ≈ 23$.
+#TH t3 TD
+Q Cho $x = \sqrt{1,44}$.
++ $x = 1,2$. || Vì $1,2 > 0$ và $1,2^2 = 1,44$.
+- $x$ là số vô tỉ. || Số $1,2 = [6|5]$ là số hữu tỉ.
++ $x < \sqrt{2}$. || Vì $1,44 < 2$ nên $\sqrt{1,44} < \sqrt{2}$.
+- $|-x| = -1,2$. || Giá trị tuyệt đối không âm: $|-1,2| = 1,2$.
+V [ok(1.2*1.2,1.44),!Number.isInteger(1.2*5),1.2<Math.sqrt(2),Math.abs(-1.2)===-1.2]
+#TH t6 MH,GQ tt
+Q Một mảnh vườn hình vuông có diện tích $36$ m². Người ta trồng cây dọc theo cả bốn cạnh, mỗi góc vườn có một cây và hai cây liên tiếp cách nhau $1,5$ m.
++ Cạnh của mảnh vườn dài $6$ m. || Cạnh dài $\sqrt{36} = 6$ (m).
++ Chu vi của mảnh vườn là $24$ m. || Chu vi bằng $4 · 6 = 24$ (m).
+- Số cây cần trồng là $20$ cây. || Đường viền khép kín dài $24$ m nên số cây bằng số khoảng cách: $24 : 1,5 = 16$ (cây).
++ Mảnh vườn hình vuông có diện tích gấp đôi mảnh vườn này thì có cạnh ngắn hơn $9$ m. || Diện tích mới là $72$ m², cạnh dài $\sqrt{72}$ m. Vì $72 < 81$ nên $\sqrt{72} < 9$.
+V [Math.sqrt(36)===6,4*6===24,24/1.5===20,Math.sqrt(72)<9]
+#TH t1 TD
+Q Biết $[14|27] = 0,(518)$. Tìm chữ số thập phân thứ $21$ của số này.
+A 8
+V Number('518'.repeat(10)[20])
+E Chu kì $518$ gồm $3$ chữ số. Vì $21$ chia hết cho $3$ nên chữ số thứ $21$ là chữ số cuối của chu kì, đó là $8$.
+#TH t5 TD
+Q Cho $a = \sqrt{16}$ và $b = -5$. Tính $3 · a - |b|$.
+A 7
+V 3*Math.sqrt(16)-Math.abs(-5)
+E Ta có $a = 4$ và $|b| = 5$ nên $3 · a - |b| = 12 - 5 = 7$.
+#TH t3 TD
+Q Có bao nhiêu số nguyên dương $x$ thoả mãn $\sqrt{x} < 3$?
+A 8
+V [...Array(30).keys()].slice(1).filter(x=>Math.sqrt(x)<3).length
+E Ta có $3 = \sqrt{9}$ nên $x < 9$. Các số nguyên dương là $1$; $2$; …; $8$. Vậy có $8$ số.
+#VD t6 MH,GQ tt
+Q Một đường chạy ma-ra-tông dài khoảng $26,2$ dặm. Biết $1$ dặm bằng $1,609$ km. Đường chạy đó dài bao nhiêu ki-lô-mét (làm tròn đến hàng đơn vị)?
+A 42
+V Math.round(26.2*1.609)
+E Độ dài đường chạy là $26,2 · 1,609 = 42,1558$ (km). Chữ số hàng phần mười là $1 < 5$ nên làm tròn được $42$ km.
+
+## kha DBCAACDB vận dụng so sánh số thực, tìm số khi biết căn bậc hai số học hoặc giá trị tuyệt đối, khoảng giá trị trước khi làm tròn và bài toán thực tế.
+#NB t1 TD
+Q Khẳng định nào sau đây sai?
+* Số $0,(12)$ là số vô tỉ.
+- Số $\sqrt{3}$ là số thực.
+- Số $-7$ là số thực.
+- Số $\sqrt{25}$ là số hữu tỉ.
+E Số $0,(12)$ là số thập phân vô hạn tuần hoàn nên là số hữu tỉ. Vậy phương án @1 sai. Ta có $\sqrt{25} = 5$ là số hữu tỉ.
+#TH t3 TD
+Q Số $x$ không âm thoả mãn $\sqrt{x} + 1 = 5$ là
+* $16$
+- $24$
+- $2$
+- $36$
+V (5-1)**2
+E Ta có $\sqrt{x} = 5 - 1 = 4$ nên $x = 4^2 = 16$. Phương án @2 do lấy $x + 1 = 25$.
+#TH t4 TD
+Q Số nào sau đây lớn hơn $0,(5)$?
+* $[4|7]$
+- $[1|2]$
+- $0,55$
+- $[5|9]$
+V [4/7,1/2,0.55,5/9].map(x=>x-5/9>1e-9)
+E Ta có $0,(5) = 0,555…$. Vì $[4|7] = 0,571…$ nên $[4|7] > 0,(5)$. Số $0,55 < 0,555…$; $[5|9] = 0,(5)$ nên không lớn hơn.
+#TH t5 TD
+Q Tất cả các số thực $x$ thoả mãn $|x| = \sqrt{49}$ là
+* $x = 7$ hoặc $x = -7$
+- $x = 7$
+- $x = 49$ hoặc $x = -49$
+- $x = -7$
+V [[7,-7],[7],[49,-49],[-7]].map(a=>a.length===2&&a.every(x=>Math.abs(x)===Math.sqrt(49)))
+E Ta có $\sqrt{49} = 7$ nên $|x| = 7$. Suy ra $x = 7$ hoặc $x = -7$.
+#VD t4 GT,TD
+Q Số nào sau đây được biểu diễn bởi một điểm nằm giữa hai điểm M và N trong hình vẽ?
+F {so:{a:2,b:4,n:4,p:{M:3.25,N:3.5},u:170,goc:false}}
+* $\sqrt{11}$
+- $\sqrt{8}$
+- $\sqrt{10}$
+- $\sqrt{13}$
+V [11,8,10,13].map(a=>Math.sqrt(a)>3.25&&Math.sqrt(a)<3.5)
+E Điểm M biểu diễn số $3,25$; điểm N biểu diễn số $3,5$. Ta có $3,25^2 = 10,5625$ và $3,5^2 = 12,25$ nên $3,25 < \sqrt{11} < 3,5$. Hai số $\sqrt{8}$; $\sqrt{10}$ nhỏ hơn $3,25$ còn $\sqrt{13}$ lớn hơn $3,5$.
+#VD t2 TD,GQ
+Q Số lớn nhất có hai chữ số thập phân mà khi làm tròn đến hàng phần mười được $3,6$ là
+* $3,64$
+- $3,65$
+- $3,60$
+- $3,69$
+V [...Array(100).keys()].map(k=>300+k).filter(x=>Math.floor((x+5)/10)===36).pop()/100
+E Chữ số hàng phần trăm phải nhỏ hơn $5$ nếu chữ số hàng phần mười là $6$. Số lớn nhất là $3,64$. Phương án @2 làm tròn thành $3,7$.
+#VD t6 MH,GQ tt
+Q Người ta lát kín nền một phòng học hình vuông có diện tích $49$ m² bằng loại gạch hình vuông cạnh $50$ cm (coi mạch vữa không đáng kể). Số viên gạch cần dùng là
+* $196$ viên
+- $98$ viên
+- $140$ viên
+- $14$ viên
+V (Math.sqrt(49)/0.5)**2
+E Cạnh phòng học dài $\sqrt{49} = 7$ (m). Mỗi hàng có $7 : 0,5 = 14$ (viên). Cần $14 · 14 = 196$ (viên). Phương án @4 mới là số viên của một hàng.
+#VD t5 TD,GQ
+Q Số các số nguyên $x$ thoả mãn $|x| ≤ \sqrt{20}$ là
+* $9$
+- $8$
+- $4$
+- $5$
+V [...Array(41).keys()].map(k=>k-20).filter(x=>x*x<=20).length
+E Vì $16 < 20 < 25$ nên $4 < \sqrt{20} < 5$. Do đó $|x| ∈ \{0; 1; 2; 3; 4\}$. Các số nguyên $x$ là $-4$; $-3$; …; $4$, có $9$ số. Phương án @2 quên số $0$.
+#TH t1 TD
+Q Cho $a = 0,(36)$ và $b = \sqrt{[4|25]}$. Biết $0,(01) = [1|99]$.
++ $a = [4|11]$. || Ta có $a = 36 · 0,(01) = [36|99] = [4|11]$.
+- $a > b$. || Ta có $b = [2|5] = 0,4$ còn $a = 0,3636… < 0,4$.
+- $b$ là số vô tỉ. || Vì $b = [2|5]$ nên $b$ là số hữu tỉ.
++ Làm tròn $a$ đến hàng phần trăm được $0,36$. || Chữ số hàng phần nghìn của $0,3636…$ là $3 < 5$.
+V [ok(36/99,4/11),36/99>0.4,!ok(Math.sqrt(4/25),2/5),Math.round(3600/99)===36]
+#VD t6 MH,GQ tt
+Q Bảng sau ghi mực nước của một hồ so với vạch chuẩn vào bốn ngày trong tuần (số âm nghĩa là thấp hơn vạch chuẩn).
+F {tab:[['Ngày','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],['Mực nước (cm)','−3,5','2,25','−1,75','4']]}
++ Mực nước thấp nhất là vào thứ Hai. || Ta có $-3,5 < -1,75 < 2,25 < 4$.
++ Mực nước gần vạch chuẩn nhất là vào thứ Tư. || Các giá trị tuyệt đối là $3,5$; $2,25$; $1,75$; $4$; nhỏ nhất là $|-1,75| = 1,75$.
+- Mực nước thứ Năm cao hơn thứ Hai $0,5$ cm. || Chênh lệch là $4 - (-3,5) = 7,5$ (cm).
++ Từ thứ Ba đến thứ Tư, mực nước giảm $4$ cm. || Ta có $2,25 - (-1,75) = 4$ (cm).
+V [Math.min(-3.5,2.25,-1.75,4)===-3.5,Math.min(3.5,2.25,1.75,4)===1.75,4+3.5===0.5,2.25+1.75===4]
+#TH t3 TD
+Q Tìm số tự nhiên $n$ biết $\sqrt{n} = 2 · 3^2$.
+A 324
+V (2*9)**2
+E Ta có $\sqrt{n} = 18$ nên $n = 18^2 = 324$.
+#TH t1 TD
+Q Biết $0,4(6) = [a|15]$ với $a$ là số tự nhiên. Tìm $a$.
+A 7
+V Math.round((0.4+6/90)*15*1e9)/1e9
+E Ta có $0,4(6) = 0,4 + 0,(6) : 10 = [4|10] + [6|90] = [36 + 6|90] = [42|90] = [7|15]$. Vậy $a = 7$.
+#VD t6 MH,GQ tt
+Q Một khu đất hình chữ nhật dài $16$ m, rộng $9$ m được đổi lấy một khu đất hình vuông có cùng diện tích. Tính chu vi (mét) của khu đất hình vuông.
+N chỉ cần diện tích, không cần hình vẽ
+A 48
+V 4*Math.sqrt(16*9)
+E Diện tích khu đất là $16 · 9 = 144$ (m²). Cạnh khu đất hình vuông dài $\sqrt{144} = 12$ (m), chu vi là $4 · 12 = 48$ (m).
+#VDC t5 TD,GQ
+Q Có bao nhiêu cặp số nguyên $(x; y)$ với $x ≥ 0$ thoả mãn $\sqrt{x} + |y - 2| = 1$?
+A 3
+V (()=>{let c=0;for(let x=0;x<20;x++)for(let y=-9;y<10;y++)if(Math.abs(Math.sqrt(x)+Math.abs(y-2)-1)<1e-9)c++;return c})()
+E Vì $|y - 2|$ là số tự nhiên và $\sqrt{x} ≥ 0$ nên $|y - 2| = 0$ hoặc $|y - 2| = 1$. Nếu $|y - 2| = 0$ thì $y = 2$; $\sqrt{x} = 1$, $x = 1$: có $1$ cặp. Nếu $|y - 2| = 1$ thì $y = 3$ hoặc $y = 1$; $\sqrt{x} = 0$, $x = 0$: có $2$ cặp. Vậy có $3$ cặp.
+
+## gioi ACBDBADC tổng hợp kiến thức chương: chu kì, làm tròn hai lần, biểu thức chứa căn và giá trị tuyệt đối, bài toán diện tích và chuyển động rơi.
+#TH t1 TD
+Q Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?
+* $[33|2^3 · 3 · 5]$
+- $[14|2^2 · 3 · 7]$
+- $[9|2 · 3^3]$
+- $[21|3^2 · 5^2]$
+V [[33,120],[14,84],[9,54],[21,225]].map(([a,b])=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return a%b===0})
+E Rút gọn: $[33|2^3 · 3 · 5] = [11|2^3 · 5]$, mẫu chỉ còn ước nguyên tố $2$ và $5$ nên là số thập phân hữu hạn. Ba phân số còn lại rút gọn thành $[1|6]$; $[1|6]$; $[7|75]$, mẫu vẫn có ước nguyên tố $3$.
+#VD t5 TD,GQ
+Q Với $x$ là số thực âm, biểu thức $|x| - |-3 · x|$ bằng
+* $2 · x$
+- $-2 · x$
+- $4 · x$
+- $-4 · x$
+V [2,-2,4,-4].map(k=>[-1,-2.5,-6].every(x=>ok(k*x,Math.abs(x)-Math.abs(-3*x))))
+E Vì $x < 0$ nên $|x| = -x$; $-3 · x > 0$ nên $|-3 · x| = -3 · x$. Hiệu bằng $-x - (-3 · x) = -x + 3 · x = 2 · x$.
+#VD t3 TD,GQ
+Q Số $x$ không âm thoả mãn $\sqrt{1 + \sqrt{x}} = 3$ là
+* $64$
+- $8$
+- $4$
+- $16$
+V (3*3-1)**2
+E Ta có $1 + \sqrt{x} = 3^2 = 9$ nên $\sqrt{x} = 8$ và $x = 8^2 = 64$. Phương án @2 mới là $\sqrt{x}$.
+#VD t4 TD,GQ
+Q Số các số nguyên lẻ $x$ thoả mãn $-\sqrt{30} < x < \sqrt{30}$ là
+* $6$
+- $5$
+- $10$
+- $11$
+V [...Array(41).keys()].map(k=>k-20).filter(x=>x%2!==0&&x*x<30).length
+E Vì $25 < 30 < 36$ nên $5 < \sqrt{30} < 6$. Các số nguyên lẻ thoả mãn là $-5$; $-3$; $-1$; $1$; $3$; $5$. Vậy có $6$ số. Phương án @4 đếm tất cả các số nguyên.
+#VD t1 TD,GQ
+Q Số hữu tỉ $x$ thoả mãn $0,(12) · x = 0,(3)$ là
+* $[11|4]$
+- $[4|11]$
+- $[1|4]$
+- $[5|2]$
+V (3/9)/(12/99)
+E Ta có $0,(12) = [12|99] = [4|33]$ và $0,(3) = [1|3]$. Suy ra $x = [1|3] : [4|33] = [1|3] · [33|4] = [11|4]$. Phương án @2 là số nghịch đảo của kết quả.
+#VD t6 MH,GQ tt
+Q Một bức tranh hình vuông có diện tích $1600$ cm² được đóng khung gỗ rộng $5$ cm ở phía ngoài cả bốn cạnh như hình vẽ. Diện tích phần khung gỗ là
+F {u:4.6,p:{A:[0,0],B:[50,0],C:[50,50],D:[0,50],E:[5,5],F:[45,5],G:[45,45],H:[5,45],k:[45,50],l:[50,50]},fill:['A B C D'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],tx:[[25,27,'Tranh'],[25,21,'1600 cm²']],dm:['k l 5_cm 2.5']}
+* $900$ cm²
+- $2500$ cm²
+- $425$ cm²
+- $800$ cm²
+V (Math.sqrt(1600)+10)**2-1600
+E Cạnh bức tranh dài $\sqrt{1600} = 40$ (cm). Cạnh ngoài của khung dài $40 + 2 · 5 = 50$ (cm). Diện tích khung gỗ là $50^2 - 1600 = 900$ (cm²). Phương án @3 chỉ cộng thêm $5$ cm vào cạnh; phương án @4 bỏ sót bốn góc.
+#VD t2 TD,GQ
+Q Số tự nhiên $n$ làm tròn đến hàng chục được $650$, làm tròn đến hàng trăm được $700$. Có bao nhiêu số $n$ như vậy?
+* $5$
+- $10$
+- $4$
+- $50$
+V [...Array(1000).keys()].filter(n=>Math.floor((n+5)/10)===65&&Math.floor((n+50)/100)===7).length
+E Làm tròn đến hàng chục được $650$ nên $n$ là một trong các số từ $645$ đến $654$. Làm tròn đến hàng trăm được $700$ nên $n ≥ 650$. Vậy $n ∈ \{650; 651; 652; 653; 654\}$, có $5$ số.
+#VD t3 TD,GQ
+Q Giá trị nhỏ nhất của biểu thức $B = \sqrt{x} + |y + 1| - 2$ (với $x ≥ 0$ và $y$ là số thực) là
+* $-2$
+- $0$
+- $-1$
+- $-3$
+V (()=>{let m=99;for(let x=0;x<9;x++)for(let y=-5;y<5;y++)m=Math.min(m,Math.sqrt(x)+Math.abs(y+1)-2);return m})()
+E Vì $\sqrt{x} ≥ 0$ và $|y + 1| ≥ 0$ nên $B ≥ -2$. Dấu bằng xảy ra khi $x = 0$ và $y = -1$. Vậy giá trị nhỏ nhất là $-2$.
+#VD t4 TD,GQ
+Q Cho $M = \sqrt{50}$ và $N = 7$.
+- $M$ là số hữu tỉ. || Vì $50$ không là bình phương của một số tự nhiên nên $\sqrt{50}$ là số vô tỉ.
++ $N < M$. || Ta có $7 = \sqrt{49} < \sqrt{50}$.
+- $|N - M| = N - M$. || Vì $N < M$ nên $N - M < 0$, do đó $|N - M| = M - N$.
++ Số nguyên gần $M$ nhất là $7$. || Ta có $7 < M$ và $M < 7,5$ vì $7,5^2 = 56,25 > 50$.
+V (()=>{const M=Math.sqrt(50),N=7;return [Number.isInteger(M),N<M,ok(Math.abs(N-M),N-M),Math.round(M)===7]})()
+#VD t6 MH,GQ tt
+Q Quãng đường $h$ (mét) mà một vật rơi tự do đi được sau $t$ giây được tính gần đúng bởi công thức $h = 5 · t^2$. Dùng công thức này để tính thời gian từ lúc vật bắt đầu rơi đến khi chạm đất.
++ Vật rơi từ độ cao $45$ m chạm đất sau $3$ giây. || Ta có $t^2 = 45 : 5 = 9$, $t = 3$ (vì $t > 0$).
+- Vật rơi từ độ cao $90$ m chạm đất sau $6$ giây. || Ta có $t^2 = 18$ nên $t = \sqrt{18}$, nhỏ hơn $6 = \sqrt{36}$.
++ Vật rơi từ độ cao $180$ m có thời gian rơi gấp đôi thời gian rơi từ độ cao $45$ m. || Ta có $t^2 = 36$ nên $t = 6$, gấp đôi $3$ giây.
++ Thời gian rơi (tính bằng giây) từ độ cao $100$ m là số vô tỉ. || Ta có $t = \sqrt{20}$; $20$ không là bình phương của một số tự nhiên nên $\sqrt{20}$ là số vô tỉ.
+V [Math.sqrt(45/5)===3,Math.sqrt(90/5)===6,Math.sqrt(180/5)===6,!Number.isInteger(Math.sqrt(20))]
+#TH t1 TD
+Q Viết phân số $[3|11]$ dưới dạng số thập phân. Tính tổng của $25$ chữ số thập phân đầu tiên của số đó.
+A 110
+V [...'27'.repeat(20).slice(0,25)].reduce((s,c)=>s+Number(c),0)
+E Ta có $[3|11] = 0,(27)$. Trong $25$ chữ số thập phân đầu tiên có $12$ chu kì đầy đủ và thêm chữ số $2$. Tổng bằng $12 · (2 + 7) + 2 = 110$.
+#VD t3 TD,GQ
+Q Tìm số tự nhiên $n$ nhỏ nhất lớn hơn $5$ để $\sqrt{45 · n}$ là số hữu tỉ.
+A 20
+V [...Array(100).keys()].find(n=>n>5&&Number.isInteger(Math.sqrt(45*n)))
+E Ta có $45 · n = 3^2 · 5 · n$. Để $45 · n$ là bình phương của một số tự nhiên thì $n = 5 · k^2$ với $k$ là số tự nhiên. Với $k = 1$ thì $n = 5$ (loại); với $k = 2$ thì $n = 20$, khi đó $\sqrt{900} = 30$. Vậy $n = 20$.
+#VD t6 MH,GQ tt
+Q Một con tàu chạy với vận tốc $12,5$ hải lí/giờ trong $4$ giờ. Biết $1$ hải lí bằng $1,852$ km. Con tàu đi được bao nhiêu ki-lô-mét (làm tròn với độ chính xác $0,5$)?
+A 93
+V Math.round(12.5*4*1.852)
+E Con tàu đi được $12,5 · 4 = 50$ (hải lí), bằng $50 · 1,852 = 92,6$ (km). Độ chính xác $0,5$ là làm tròn đến hàng đơn vị nên kết quả là $93$ km.
+#VDC t3 TD,GQ
+Q Cho $x$ là bình phương của một số tự nhiên. Tìm $x$ để $Q = [2 · \sqrt{x} + 7|\sqrt{x} + 2]$ là số nguyên.
+A 1
+V (()=>{const r=[...Array(200).keys()].filter(k=>(2*k+7)%(k+2)===0);return r.length===1?r[0]**2:-1})()
+E Ta có $Q = [2 · (\sqrt{x} + 2) + 3|\sqrt{x} + 2] = 2 + [3|\sqrt{x} + 2]$. Vì $\sqrt{x}$ là số tự nhiên nên $\sqrt{x} + 2 ≥ 2$ và là ước của $3$. Do đó $\sqrt{x} + 2 = 3$, $\sqrt{x} = 1$ và $x = 1$.

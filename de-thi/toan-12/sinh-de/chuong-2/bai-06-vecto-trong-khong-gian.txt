@@ -1,0 +1,351 @@
+@chapter Chương II. Vectơ và hệ trục tọa độ trong không gian
+@topic Bài 6. Vectơ trong không gian
+@file bai-06-vecto-trong-khong-gian
+@slug bai6-vecto-trong-khong-gian
+@hinh bai-06
+@t1 Nhận biết vectơ cùng phương, cùng hướng, bằng nhau | Vectơ trong không gian
+@t2 Tính tổng, hiệu của các vectơ | Quy tắc ba điểm, hình bình hành, hình hộp
+@t3 Biểu diễn một vectơ qua các vectơ khác | Tích của một số với một vectơ, trọng tâm
+@t4 Xác định góc giữa hai vectơ | Góc giữa hai vectơ trong không gian
+@t5 Tính tích vô hướng và ứng dụng | Tích vô hướng của hai vectơ trong không gian
+@t6 Bài toán thực tế về vectơ | Biểu diễn độ dịch chuyển, lực, vận tốc bằng vectơ
+
+## tb CABDABDC vectơ bằng nhau, quy tắc hình hộp, trọng tâm, góc và tích vô hướng của hai vectơ, bài toán về lực và công.
+#NB t1 GT
+Q Cho hình hộp $ABCD.A'B'C'D'$ (hình bên). Vectơ nào sau đây bằng vectơ $\v{AB}$?
+F {u:44,hop:[2.6,3.6,2.4]}
+* $\v{D'C'}$
+- $\v{CD}$
+- $\v{B'A'}$
+- $\v{A'D'}$
+V (p=>[vs(p.H,p.G),vs(p.C,p.D),vs(p.F,p.E),vs(p.E,p.H)].map(v=>eq(v,vs(p.A,p.B))))(hp(2,3,4))
+E $ABC'D'$ là hình bình hành (vì $AB // D'C'$, $AB = D'C'$) nên $\v{D'C'}$ cùng hướng và cùng độ dài với $\v{AB}$, tức là $\v{D'C'} = \v{AB}$. Các vectơ ở phương án @2 và @3 ngược hướng với $\v{AB}$.
+#NB t2 GT
+Q Cho hình hộp $ABCD.A'B'C'D'$ (hình bên). Tổng $\v{BA} + \v{BC} + \v{BB'}$ bằng
+F {u:44,hop:[2.4,3.4,2.7],vc:['B A',"B C","B B'"]}
+* $\v{BD'}$
+- $\v{BD}$
+- $\v{B'D}$
+- $\v{AC'}$
+V (p=>[vs(p.B,p.H),vs(p.B,p.D),vs(p.F,p.D),vs(p.A,p.G)].map(v=>eq(v,va(vs(p.B,p.A),vs(p.B,p.C),vs(p.B,p.F)))))(hp(2,3,4))
+E Áp dụng quy tắc hình hộp với đỉnh $B$: tổng ba vectơ có điểm đầu $B$, điểm cuối là ba đỉnh kề với $B$ bằng vectơ đường chéo $\v{BD'}$. Phương án @2 chỉ là $\v{BA} + \v{BC}$.
+#NB t3 TD
+Q Cho $G$ là trọng tâm của tam giác $ABC$ và $O$ là một điểm tuỳ ý trong không gian. Khẳng định nào sau đây đúng?
+* $\v{OA} + \v{OB} + \v{OC} = 3\v{OG}$
+- $\v{OA} + \v{OB} + \v{OC} = \v{OG}$
+- $\v{OA} + \v{OB} + \v{OC} = \v{0}$
+- $\v{GA} + \v{GB} + \v{GC} = 3\v{GO}$
+N Câu lí thuyết về trọng tâm tam giác, không cần hình.
+V (a=>(o=>(g=>(t=>[eq(t,sc(3,vs(o,g))),eq(t,vs(o,g)),eq(t,[0,0,0]),eq(va(...a.map(p=>vs(g,p))),sc(3,vs(g,o)))])(va(...a.map(p=>vs(o,p)))))([1,2,3]))([5,1,-2]))([[0,0,0],[3,3,0],[0,3,9]])
+E Vì $\v{GA} + \v{GB} + \v{GC} = \v{0}$ nên $\v{OA} + \v{OB} + \v{OC} = 3\v{OG} + \v{GA} + \v{GB} + \v{GC} = 3\v{OG}$. Phương án @3 chỉ đúng khi $O$ trùng với $G$.
+#TH t4 GT,TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai vectơ $\v{AC}$ và $\v{D'A'}$ bằng
+F {u:44,hop:[3,3,3],ds:['A C']}
+* $135°$
+- $45°$
+- $90°$
+- $60°$
+V (p=>gv(vs(p.A,p.C),vs(p.H,p.E)))(hp(1,1,1))
+E Ta có $\v{D'A'} = \v{DA}$, là vectơ đối của $\v{AD}$. Vì $\widehat{CAD} = 45°$ nên góc giữa $\v{AC}$ và $\v{AD}$ bằng $45°$, suy ra góc giữa $\v{AC}$ và $\v{D'A'}$ bằng $180° - 45° = 135°$. Phương án @2 quên rằng $\v{D'A'}$ ngược hướng với $\v{AD}$.
+#TH t5 TD
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 4$, $|\v{b}| = 3$ và $\v{a} · \v{b} = -6$. Góc giữa hai vectơ $\v{a}$ và $\v{b}$ bằng
+* $120°$
+- $60°$
+- $150°$
+- $30°$
+V rd(Math.acos(-6/12)*180/Math.PI,6)
+E $\cos(\v{a}, \v{b}) = \dfrac{\v{a} · \v{b}}{|\v{a}| · |\v{b}|} = \dfrac{-6}{4 · 3} = -\dfrac{1}{2}$ nên góc giữa hai vectơ bằng $120°$.
+#TH t2 TD
+Q Cho tứ diện $ABCD$ (hình bên). Vectơ $\v{AB} + \v{CD} - \v{AD}$ bằng
+F {u:44,td:1}
+* $\v{CB}$
+- $\v{BC}$
+- $\v{BD}$
+- $\v{AC}$
+V ((a,b,c,d)=>(t=>[vs(c,b),vs(b,c),vs(b,d),vs(a,c)].map(v=>eq(v,t)))(va(vs(a,b),vs(c,d),vs(d,a))))([0,0,5],[1,0,0],[0,2,0],[3,4,0])
+E $\v{AB} + \v{CD} - \v{AD} = \v{AB} + \v{CD} + \v{DA} = \v{CD} + \v{DA} + \v{AB} = \v{CB}$ (quy tắc ba điểm). Phương án @2 là vectơ đối của kết quả.
+#TH t3 GT,TD
+Q Cho hình lăng trụ $ABC.A'B'C'$ có $\v{AA'} = \v{a}$, $\v{AB} = \v{b}$, $\v{AC} = \v{c}$. Gọi $M$ là trung điểm của $B'C'$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:44,lt:3.2,p:{"B'":[1.4,2.2,'sw!']},mid:{M:"B' C' 0.5 s"},ds:['A M']}
+* $\v{AM} = \v{a} + \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$
+- $\v{AM} = \v{a} + \v{b} + \v{c}$
+- $\v{AM} = \dfrac{1}{2}\v{a} + \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$
+- $\v{AM} = \v{a} - \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$
+V (m=>[[1,.5,.5],[1,1,1],[.5,.5,.5],[1,-.5,.5]].map(v=>eq(v,m)))(sc(.5,va([1,1,0],[1,0,1])))
+E $\v{AM} = \v{AA'} + \v{A'M}$. Vì $M$ là trung điểm của $B'C'$ nên $\v{A'M} = \dfrac{1}{2}(\v{A'B'} + \v{A'C'}) = \dfrac{1}{2}(\v{b} + \v{c})$. Vậy $\v{AM} = \v{a} + \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$.
+#TH t6 MH,TD tt
+Q Một toà nhà có chiều cao các tầng như nhau. Thang máy di chuyển từ tầng $3$ lên tầng $10$, độ dịch chuyển được biểu diễn bởi vectơ $\v{u}$; sau đó thang máy đi từ tầng $18$ xuống tầng $11$, độ dịch chuyển được biểu diễn bởi vectơ $\v{v}$. Khẳng định nào sau đây đúng?
+* $\v{u}$ và $\v{v}$ là hai vectơ đối nhau
+- $\v{u}$ và $\v{v}$ bằng nhau
+- $\v{u}$ và $\v{v}$ cùng hướng nhưng khác độ dài
+- $\v{u}$ và $\v{v}$ ngược hướng nhưng khác độ dài
+V ((u,v)=>[u===-v,u===v,u*v>0&&u!==v,u*v<0&&u!==-v])(10-3,11-18)
+E Hai lần di chuyển đều qua $7$ tầng nên $|\v{u}| = |\v{v}|$; một lần đi lên, một lần đi xuống nên hai vectơ ngược hướng. Vậy $\v{u} = -\v{v}$, tức là hai vectơ đối nhau.
+#TH t5 GT,TD
+Q Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh bằng $2$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:46,chop:[3.2,3.2,[1.6,1.6,2.9]],ds:['A C','B D']}
++ Góc giữa hai vectơ $\v{AS}$ và $\v{AB}$ bằng $60°$. || Tam giác $SAB$ có ba cạnh bằng nhau nên là tam giác đều, $\widehat{SAB} = 60°$.
++ $\v{AS} · \v{AB} = 2$. || $\v{AS} · \v{AB} = 2 · 2 · \cos 60° = 2$.
+- $\v{SA} · \v{AB} = 2$. || $\v{SA} = -\v{AS}$ nên $\v{SA} · \v{AB} = -\v{AS} · \v{AB} = -2$.
++ $\v{AS} · \v{AC} = 4$. || $AC = 2\sqrt{2}$, $SA = SC = 2$ nên tam giác $SAC$ vuông cân tại $S$, $\widehat{SAC} = 45°$. $\v{AS} · \v{AC} = 2 · 2\sqrt{2} · \dfrac{\sqrt{2}}{2} = 4$.
+V ((a,b,c,s)=>[gv(vs(a,s),vs(a,b))===60,nr(dt(vs(a,s),vs(a,b)),2),nr(dt(vs(s,a),vs(a,b)),2),nr(dt(vs(a,s),vs(a,c)),4)])([-1,-1,0],[1,-1,0],[1,1,0],[0,0,Math.SQRT2])
+#TH t6 MH,TD tt
+Q Một chiếc bàn cân đối, mặt bàn hình chữ nhật, được đặt trên sàn nhà nằm ngang, bốn chân bàn vuông góc với mặt sàn. Trọng lực tác dụng lên bàn (biểu diễn bởi vectơ $\v{P}$) có độ lớn $200$ N, phân tán đều qua bốn chân bàn và gây nên các phản lực từ mặt sàn lên bốn chân bàn, biểu diễn bởi các vectơ $\v{a}$, $\v{b}$, $\v{c}$, $\v{d}$. Xét tính đúng sai của các khẳng định sau:
+N Chiếc bàn quen thuộc; vẽ các vectơ lực sẽ lộ quan hệ cần xét.
++ Các vectơ $\v{a}$, $\v{b}$, $\v{c}$, $\v{d}$ đôi một bằng nhau. || Bốn phản lực cùng có phương thẳng đứng, hướng lên trên và có độ lớn bằng nhau.
+- Hai vectơ $\v{P}$ và $\v{a}$ cùng hướng. || Trọng lực hướng thẳng đứng xuống dưới, phản lực hướng lên trên nên hai vectơ ngược hướng.
++ $\v{a} + \v{b} + \v{c} + \v{d} = -\v{P}$. || Bàn đứng yên nên tổng các lực bằng $\v{0}$: $\v{a} + \v{b} + \v{c} + \v{d} + \v{P} = \v{0}$.
++ Độ lớn của mỗi phản lực là $50$ N. || $4|\v{a}| = |\v{P}| = 200$ nên $|\v{a}| = 50$ (N).
+V ((p,a)=>[true,p*a>0,4*a===-p,Math.abs(a)===50])(-200,200/4)
+#TH t2 GQ
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 2$, $AD = 3$, $AA' = 6$ (hình bên). Tính độ dài của vectơ $\v{AB} + \v{AD} + \v{AA'}$.
+F {u:40,hop:[2,3,6],kx:0.55,ky:0.45,tx:[[-0.85,-0.35,'2'],[0.4,-1.2,'3'],[3.3,3,'6']]}
+A 7
+V nm([2,3,6])
+E Theo quy tắc hình hộp, $\v{AB} + \v{AD} + \v{AA'} = \v{AC'}$. Độ dài đường chéo của hình hộp chữ nhật: $AC' = \sqrt{2^2 + 3^2 + 6^2} = 7$.
+#TH t3 GQ
+Q Cho tứ diện $ABCD$ có trọng tâm $I$ (tức là $\v{IA} + \v{IB} + \v{IC} + \v{ID} = \v{0}$). Biết $\v{AB} + \v{AC} + \v{AD} = k\v{AI}$. Tìm số thực $k$.
+N Đề cho đủ hệ thức vectơ, không cần hình.
+A 4
+V (a=>(i=>va(...a.slice(1).map(p=>vs(a[0],p)))[0]/vs(a[0],i)[0])(sc(1/4,va(...a))))([[0,0,0],[4,0,0],[4,8,0],[0,4,4]])
+E $\v{AB} + \v{AC} + \v{AD} = (\v{AI} + \v{IB}) + (\v{AI} + \v{IC}) + (\v{AI} + \v{ID}) = 3\v{AI} + (\v{IB} + \v{IC} + \v{ID})$. Vì $\v{IB} + \v{IC} + \v{ID} = -\v{IA} = \v{AI}$ nên tổng bằng $4\v{AI}$. Vậy $k = 4$.
+#VD t6 MH,GQ tt
+Q Một người kéo một thùng hàng trượt trên mặt sàn nằm ngang bằng một lực $\v{F}$ có độ lớn $50$ N; giá của lực tạo với phương ngang một góc $60°$ (hình bên). Biết công sinh bởi lực $\v{F}$ khi vật dịch chuyển từ $M$ đến $N$ là $A = \v{F} · \v{MN}$ (J). Tính công sinh bởi lực $\v{F}$ khi thùng hàng dịch chuyển được $20$ m.
+F {u:46,fill:[[[-1.4,0],[0,0],[0,1.1],[-1.4,1.1]]],p:{M:[0,0.55],E:[1.15,2.54],H:[2.2,0.55],P:[-2,0],Q:[6,0],R:[-1.4,0],S:[-1.4,1.1],T:[0,1.1],U:[0,0],V:[5.4,0.55]},sg:['P Q','R S','S T','T U'],ds:['M V'],vc:['M E F'],an:['H M E 60°']}
+A 500
+V rd(50*20*Math.cos(Math.PI/3),6)
+E $A = \v{F} · \v{MN} = |\v{F}| · |\v{MN}| · \cos 60° = 50 · 20 · \dfrac{1}{2} = 500$ (J).
+#VD t5 GQ
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 2$, $|\v{b}| = 3$ và góc giữa hai vectơ bằng $60°$. Tính $(\v{a} + \v{b}) · (2\v{a} - \v{b})$.
+A 2
+V 2*4+rd(2*3*.5,6)-9
+E $\v{a} · \v{b} = 2 · 3 · \cos 60° = 3$. $(\v{a} + \v{b}) · (2\v{a} - \v{b}) = 2\v{a}^2 - \v{a} · \v{b} + 2\v{a} · \v{b} - \v{b}^2 = 2 · 4 + 3 - 9 = 2$.
+
+## kha BDCAADBC đếm vectơ, biểu diễn vectơ qua các vectơ khác, góc và tích vô hướng trong tứ diện đều, lăng trụ, hợp lực, công của lực.
+#TH t1 GT,TD
+Q Cho hình lăng trụ tam giác $ABC.A'B'C'$ (hình bên). Có bao nhiêu vectơ khác $\v{AA'}$, có điểm đầu và điểm cuối là các đỉnh của hình lăng trụ và bằng vectơ $\v{AA'}$?
+F {u:42,lt:3}
+* $2$
+- $3$
+- $5$
+- $1$
+V (P=>P.flatMap(p=>P.map(q=>vs(p,q))).filter(v=>eq(v,[0,0,5])).length-1)([[0,0,0],[3,1,0],[1,4,0],[0,0,5],[3,1,5],[1,4,5]])
+E Các vectơ cùng hướng và cùng độ dài với $\v{AA'}$ là $\v{BB'}$ và $\v{CC'}$. Vậy có $2$ vectơ. Phương án @2 đếm cả $\v{AA'}$; phương án @3 đếm cả các vectơ ngược hướng.
+#TH t2 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành (hình bên). Vectơ $\v{SA} - \v{SB} + \v{SC}$ bằng
+F {u:44,chop:[2.6,3.6,[0.8,1.4,3.2]]}
+* $\v{SD}$
+- $\v{DS}$
+- $\v{SB}$
+- $\v{BD}$
+V ((a,b,c,d,s)=>(t=>[vs(s,d),vs(d,s),vs(s,b),vs(b,d)].map(v=>eq(v,t)))(va(vs(s,a),vs(b,s),vs(s,c))))([0,0,0],[2,1,0],[5,2,0],[3,1,0],[1,1,4])
+E $\v{SA} - \v{SB} = \v{BA} = \v{CD}$ (vì $ABCD$ là hình bình hành). Do đó $\v{SA} - \v{SB} + \v{SC} = \v{SC} + \v{CD} = \v{SD}$.
+#TH t3 GT,TD
+Q Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:44,td:1,mid:{M:'A B 0.5 nw',N:'C D 0.5 se'},ds:['M N']}
+* $\v{MN} = \dfrac{1}{2}(\v{AD} + \v{BC})$
+- $\v{MN} = \dfrac{1}{2}(\v{AB} + \v{CD})$
+- $\v{MN} = \v{AD} + \v{BC}$
+- $\v{MN} = \dfrac{1}{2}(\v{AD} - \v{BC})$
+V ((a,b,c,d)=>(t=>[sc(.5,va(vs(a,d),vs(b,c))),sc(.5,va(vs(a,b),vs(c,d))),va(vs(a,d),vs(b,c)),sc(.5,va(vs(a,d),vs(c,b)))].map(v=>eq(v,t)))(vs(sc(.5,va(a,b)),sc(.5,va(c,d)))))([0,0,6],[2,0,0],[0,4,0],[8,2,0])
+E $\v{MN} = \v{MA} + \v{AD} + \v{DN}$ và $\v{MN} = \v{MB} + \v{BC} + \v{CN}$. Cộng hai đẳng thức, vì $\v{MA} + \v{MB} = \v{0}$ và $\v{DN} + \v{CN} = \v{0}$ nên $2\v{MN} = \v{AD} + \v{BC}$.
+#TH t4 GT,TD
+Q Cho tứ diện đều $ABCD$ (hình bên). Góc giữa hai vectơ $\v{AB}$ và $\v{BC}$ bằng
+F {u:42,td:1}
+* $120°$
+- $60°$
+- $90°$
+- $30°$
+V gv(vs([1,1,1],[1,-1,-1]),vs([1,-1,-1],[-1,1,-1]))
+E Lấy điểm $E$ sao cho $\v{BE} = \v{AB}$. Vì tam giác $ABC$ đều nên $\widehat{ABC} = 60°$, suy ra $(\v{AB}, \v{BC}) = \widehat{EBC} = 180° - 60° = 120°$. Phương án @2 là góc giữa $\v{BA}$ và $\v{BC}$.
+#VD t5 GT,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $2$ (hình bên). Tích vô hướng $\v{AB'} · \v{BC'}$ bằng
+F {u:42,kx:0.38,ky:0.5,hop:[3,3,3],ds:["A B'"],sg:["B C'"]}
+* $4$
+- $8$
+- $0$
+- $-4$
+V (p=>dt(vs(p.A,p.F),vs(p.B,p.G)))(hp(2,2,2))
+E $\v{AB'} = \v{AB} + \v{AA'}$, $\v{BC'} = \v{BC} + \v{BB'} = \v{AD} + \v{AA'}$. Vì $\v{AB}$, $\v{AD}$, $\v{AA'}$ đôi một vuông góc nên $\v{AB'} · \v{BC'} = \v{AA'}^2 = 4$. Phương án @2 là tích độ dài hai vectơ $AB' · BC'$.
+#VD t3 GT,TD
+Q Cho hình hộp $ABCD.A'B'C'D'$. Gọi $G$ là trọng tâm của tam giác $A'BD$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:44,hop:[2.8,3.8,2.7],ds:["A' B","A' D",'B D'],p3:{G:[0.933,1.267,0.9,'e']}}
+* $\v{AG} = \dfrac{1}{3}\v{AC'}$
+- $\v{AG} = \dfrac{1}{2}\v{AC'}$
+- $\v{AG} = \dfrac{2}{3}\v{AC'}$
+- $\v{AG} = \dfrac{1}{3}\v{AC}$
+V (p=>(g=>[sc(1/3,p.G),sc(1/2,p.G),sc(2/3,p.G),sc(1/3,p.C)].map(v=>eq(v,g)))(sc(1/3,va(p.E,p.B,p.D))))(hp(3,6,9))
+E Vì $G$ là trọng tâm của tam giác $A'BD$ nên $\v{AB} + \v{AD} + \v{AA'} = 3\v{AG}$. Theo quy tắc hình hộp, $\v{AB} + \v{AD} + \v{AA'} = \v{AC'}$. Vậy $\v{AG} = \dfrac{1}{3}\v{AC'}$.
+#VD t6 MH,GQ tt
+Q Ba lực $\v{F_1}$, $\v{F_2}$, $\v{F_3}$ có độ lớn lần lượt là $4$ N, $4$ N, $7$ N cùng tác động vào một vật tại điểm $O$ và có giá đôi một vuông góc với nhau (hình bên). Độ lớn hợp lực của ba lực đó là
+F {u:44,p3:{O:[0,0,0,'nw'],A:[3,0,0],B:[0,2.4,0],C:[0,0,3.3]},vc:['O A F_1','O B F_2','O C F_3']}
+* $9$ N
+- $15$ N
+- $\sqrt{65}$ N
+- $11$ N
+V nm([4,4,7])
+E Hợp lực $\v{F} = \v{F_1} + \v{F_2} + \v{F_3}$. Vì ba vectơ đôi một vuông góc nên $|\v{F}|^2 = 4^2 + 4^2 + 7^2 = 81$, suy ra $|\v{F}| = 9$ (N). Phương án @2 cộng trực tiếp độ lớn của ba lực.
+#VD t5 GQ
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 3$, $|\v{b}| = 4$ và $|\v{a} + \v{b}| = \sqrt{13}$. Độ dài của vectơ $\v{a} - \v{b}$ bằng
+* $\sqrt{37}$
+- $5$
+- $\sqrt{13}$
+- $1$
+V (x=>[Math.sqrt(37),5,Math.sqrt(13),1].map(v=>nr(v,x)))(Math.sqrt(2*(9+16)-13))
+E $|\v{a} + \v{b}|^2 = 9 + 16 + 2\v{a} · \v{b} = 13$ nên $\v{a} · \v{b} = -6$. $|\v{a} - \v{b}|^2 = 9 + 16 - 2 · (-6) = 37$, suy ra $|\v{a} - \v{b}| = \sqrt{37}$. Phương án @2 do coi hai vectơ vuông góc.
+#VD t5 GT,TD
+Q Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có tất cả các cạnh bằng $2$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:42,lt:3.3,sg:["A B'","B C'"]}
++ $\v{AA'} · \v{BC} = 0$. || $AA' \perp (ABC)$ nên $AA' \perp BC$, tích vô hướng bằng $0$.
+- Góc giữa hai vectơ $\v{AB}$ và $\v{BC}$ bằng $60°$. || $\widehat{ABC} = 60°$ là góc giữa $\v{BA}$ và $\v{BC}$; góc giữa $\v{AB}$ và $\v{BC}$ bằng $120°$.
++ $\v{AB'} · \v{BC'} = 2$. || $\v{AB'} · \v{BC'} = (\v{AB} + \v{AA'}) · (\v{BC} + \v{AA'}) = \v{AB} · \v{BC} + \v{AA'}^2 = 2 · 2 · \cos 120° + 4 = 2$.
++ $|\v{AB} + \v{AC'}| = 4$. || $\v{AB} + \v{AC'} = (\v{AB} + \v{AC}) + \v{AA'}$; $|\v{AB} + \v{AC}|^2 = 4 + 4 + 2 · 2 = 12$ và vectơ này vuông góc với $\v{AA'}$ nên độ dài cần tìm là $\sqrt{12 + 4} = 4$.
+V ((a,b,c,h)=>[dt(h,vs(b,c))===0,gv(vs(a,b),vs(b,c))===60,nr(dt(va(vs(a,b),h),va(vs(b,c),h)),2),nr(nm(va(vs(a,b),vs(a,c),h)),4)])([0,0,0],[2,0,0],[1,Math.sqrt(3),0],[0,0,2])
+#VD t6 MH,GQ tt
+Q Một chiếc đèn có trọng lượng $30$ N được treo cân bằng tại điểm $O$ bởi ba sợi dây $OA$, $OB$, $OC$ đôi một vuông góc với nhau (hình bên). Lực căng của ba sợi dây, biểu diễn bởi các vectơ $\v{F_1}$, $\v{F_2}$, $\v{F_3}$, có độ lớn bằng nhau. Gọi $\v{P}$ là trọng lực của đèn. Xét tính đúng sai của các khẳng định sau:
+F {u:46,p:{O:[0,0,'w'],A:[-2.4,2.3,'nw'],B:[-0.2,1.75,'n'],C:[2.9,2.4,'ne'],P:[0,-1.7],a:[-1.44,1.38],b:[-0.14,1.225],c:[1.89,1.565]},sg:['O A','O B','O C'],ds:['A B','B C','A C'],vc:['O a F_1','O b F_2','O c F_3','O P P']}
++ $\v{F_1} + \v{F_2} + \v{F_3} + \v{P} = \v{0}$. || Đèn ở trạng thái cân bằng nên tổng các lực tác dụng lên đèn bằng $\v{0}$.
++ $|\v{F_1} + \v{F_2} + \v{F_3}| = 30$ (N). || $\v{F_1} + \v{F_2} + \v{F_3} = -\v{P}$ nên có độ lớn bằng $|\v{P}| = 30$ (N).
+- Lực căng của mỗi sợi dây có độ lớn $10$ N. || Gọi độ lớn mỗi lực căng là $T$. Vì ba lực đôi một vuông góc nên $T\sqrt{3} = 30$, suy ra $T = 10\sqrt{3} ≈ 17,3$ (N).
++ Nếu mỗi sợi dây chỉ chịu được lực căng tối đa $20$ N thì không thể treo như vậy một chiếc đèn nặng $35$ N. || Khi đèn nặng $35$ N, lực căng mỗi dây là $\dfrac{35}{\sqrt{3}} ≈ 20,2 > 20$ (N) nên dây bị đứt.
+V (T=>[true,nr(nm([T,T,T]),30),nr(T,10),35/Math.sqrt(3)>20])(30/Math.sqrt(3))
+#VD t3 GT,GQ
+Q Cho tứ diện $ABCD$. Trên cạnh $AB$ lấy điểm $M$ sao cho $AM = 2MB$, trên cạnh $CD$ lấy điểm $N$ sao cho $CN = 2ND$ (hình bên). Biết $\v{MN} = x\v{AC} + y\v{BD}$ ($x$, $y$ là các số thực). Tính $6x + 3y$.
+F {u:44,td:1,mid:{M:'A B 0.6667 nw',N:'C D 0.6667 se'},ds:['M N']}
+A 4
+V ((a,b,c,d)=>(t=>eq(t.map(k=>Math.round(3*k)),va(vs(a,c),sc(2,vs(b,d))))?6/3+3*2/3:0)(vs(va(a,sc(2/3,vs(a,b))),va(c,sc(2/3,vs(c,d))))))([0,0,6],[3,0,0],[0,6,0],[9,3,0])
+E $\v{MN} = \v{MA} + \v{AC} + \v{CN}$ (1) và $\v{MN} = \v{MB} + \v{BD} + \v{DN}$ (2). Vì $\v{MA} = -2\v{MB}$ và $\v{CN} = -2\v{DN}$ nên lấy (1) cộng với hai lần (2) được $3\v{MN} = \v{AC} + 2\v{BD}$.
+E Vậy $x = \dfrac{1}{3}$, $y = \dfrac{2}{3}$ và $6x + 3y = 2 + 2 = 4$.
+#VD t5 GQ
+Q Cho tứ diện đều $ABCD$ có cạnh bằng $3$. Gọi $G$ là trọng tâm của tam giác $BCD$ (hình bên). Tính $\v{AB} · \v{AG}$.
+F {u:44,td:1,p:{G:[1.9,-0.433,'e']},ds:['A G']}
+A 6
+V (k=>rd(k*k*dt([0,-2,-2],sc(1/3,va([0,-2,-2],[-2,0,-2],[-2,-2,0]))),6))(3/Math.sqrt(8))
+E $\v{AG} = \dfrac{1}{3}(\v{AB} + \v{AC} + \v{AD})$. $\v{AB} · \v{AC} = \v{AB} · \v{AD} = 3 · 3 · \cos 60° = \dfrac{9}{2}$. Do đó $\v{AB} · \v{AG} = \dfrac{1}{3}\left(9 + \dfrac{9}{2} + \dfrac{9}{2}\right) = 6$.
+#VD t6 MH,GQ tt
+Q Một người kéo một kiện hàng trên mặt sàn nằm ngang bằng lực $\v{F}$ có độ lớn $120$ N; góc giữa $\v{F}$ và hướng chuyển động là $α$ với $\cos α = 0,8$. Lực ma sát ngược hướng chuyển động và có độ lớn $30$ N. Tính tổng công (đơn vị: J) sinh bởi hai lực này khi kiện hàng dịch chuyển được $15$ m.
+F {u:46,fill:[[[-1.4,0],[0,0],[0,1.1],[-1.4,1.1]]],p:{M:[0,0.55],E:[2.08,2.11],H:[2.2,0.55],K:[-1.4,0.12],L:[-2.6,0.12],P:[-3.2,0],Q:[5,0],R:[-1.4,0],S:[-1.4,1.1],T:[0,1.1],U:[0,0],V:[4.4,0.55]},sg:['P Q','R S','S T','T U'],ds:['M V'],vc:['M E F','K L'],an:['H M E α'],tx:[[-2.4,0.62,'ma sát 30 N']]}
+A 990
+V rd(15*(120*.8-30),6)
+E Gọi $\v{d}$ là vectơ độ dịch chuyển, $|\v{d}| = 15$. Công của lực kéo: $\v{F} · \v{d} = 120 · 15 · 0,8 = 1440$ (J). Lực ma sát ngược hướng với $\v{d}$ nên công của nó là $30 · 15 · \cos 180° = -450$ (J). Tổng công là $1440 - 450 = 990$ (J).
+#VDC t3 TD,GQ
+Q Cho tứ diện đều $ABCD$ có cạnh bằng $4$ và điểm $M$ thay đổi trong không gian. Tìm giá trị nhỏ nhất của $MA^2 + MB^2 + MC^2 + MD^2$.
+N Vẽ hình sẽ gợi ngay vị trí điểm M cần tìm.
+A 24
+V (P=>rd(P.reduce((s,p)=>s+dt(p,p),0),6))([[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(x=>x*Math.SQRT2)))
+E Gọi $I$ là trọng tâm của tứ diện: $\v{IA} + \v{IB} + \v{IC} + \v{ID} = \v{0}$. Ta có $MA^2 = (\v{MI} + \v{IA})^2 = MI^2 + 2\v{MI} · \v{IA} + IA^2$; cộng bốn đẳng thức tương tự: tổng bằng $4MI^2 + IA^2 + IB^2 + IC^2 + ID^2$. Tổng nhỏ nhất khi $M$ trùng $I$.
+E Tính $IA$: $\v{AB} + \v{AC} + \v{AD} = 4\v{AI}$ nên $16AI^2 = 3 · 16 + 2 · 3 · 8 = 96$, $AI^2 = 6$. Tương tự $IB^2 = IC^2 = ID^2 = 6$. Vậy giá trị nhỏ nhất là $4 · 6 = 24$.
+
+## gioi ADBCCABD góc giữa hai vectơ trong tứ diện, hình hộp có các góc 60 độ, biểu diễn vectơ, cực trị, hệ lực cân bằng, lực cản máy bay.
+#VD t4 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB = AC = AD$ và $\widehat{BAC} = \widehat{BAD} = 60°$ (hình bên). Góc giữa hai vectơ $\v{AB}$ và $\v{CD}$ bằng
+F {u:44,td:1}
+* $90°$
+- $60°$
+- $120°$
+- $45°$
+V ((b,c,d)=>gv(b,vs(c,d)))([1,0,0],[.5,Math.sqrt(3)/2,0],[.5,0,Math.sqrt(3)/2])
+E Đặt $AB = AC = AD = a$. $\v{AB} · \v{CD} = \v{AB} · (\v{AD} - \v{AC}) = \v{AB} · \v{AD} - \v{AB} · \v{AC} = a^2\cos 60° - a^2\cos 60° = 0$. Vậy góc giữa hai vectơ bằng $90°$.
+#TH t3 GT,TD
+Q Cho hình hộp $ABCD.A'B'C'D'$ có $\v{AB} = \v{a}$, $\v{AD} = \v{b}$, $\v{AA'} = \v{c}$. Gọi $I$ là tâm của hình bình hành $CDD'C'$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:44,hop:[2.6,3.4,2.7],p3:{I:[1.3,3.4,1.35,'e']},ds:["C D'","D C'",'A I']}
+* $\v{AI} = \dfrac{1}{2}\v{a} + \v{b} + \dfrac{1}{2}\v{c}$
+- $\v{AI} = \v{a} + \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$
+- $\v{AI} = \dfrac{1}{2}\v{a} + \dfrac{1}{2}\v{b} + \v{c}$
+- $\v{AI} = \dfrac{1}{2}\v{a} + \dfrac{1}{2}\v{b} + \dfrac{1}{2}\v{c}$
+V (p=>(i=>[[.5,1,.5],[1,.5,.5],[.5,.5,1],[.5,.5,.5]].map(v=>eq(v,i)))(sc(.5,va(p.D,p.G))))(hp(1,1,1))
+E $I$ là trung điểm của $DC'$ nên $\v{AI} = \dfrac{1}{2}(\v{AD} + \v{AC'}) = \dfrac{1}{2}(\v{b} + \v{a} + \v{b} + \v{c}) = \dfrac{1}{2}\v{a} + \v{b} + \dfrac{1}{2}\v{c}$. Phương án @4 là vectơ từ $A$ đến tâm của hình hộp.
+#VD t5 GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng $1$ và $\widehat{BAD} = \widehat{BAA'} = \widehat{DAA'} = 60°$ (hình bên). Độ dài đường chéo $AC'$ bằng
+F {u:46,hx:[[-1.1,-1.2],[3,0],[0.95,2.6]],ds:["A C'"]}
+* $\sqrt{6}$
+- $\sqrt{3}$
+- $3$
+- $2$
+V (x=>[Math.sqrt(6),Math.sqrt(3),3,2].map(v=>nr(v,x)))(Math.sqrt(3+2*3*.5))
+E $\v{AC'} = \v{AB} + \v{AD} + \v{AA'}$ nên $AC'^2 = 1 + 1 + 1 + 2(\v{AB} · \v{AD} + \v{AB} · \v{AA'} + \v{AD} · \v{AA'}) = 3 + 2 · 3 · \dfrac{1}{2} = 6$. Vậy $AC' = \sqrt{6}$. Phương án @2 là đường chéo của hình lập phương cạnh $1$.
+#VD t4 GT,GQ
+Q Cho hình lập phương $ABCD.A'B'C'D'$ (hình bên). Góc giữa hai vectơ $\v{AB'}$ và $\v{A'D}$ bằng
+F {u:42,kx:0.38,ky:0.5,hop:[3,3,3],ds:["A B'","A' D"]}
+* $120°$
+- $60°$
+- $90°$
+- $45°$
+V (p=>gv(vs(p.A,p.F),vs(p.E,p.D)))(hp(1,1,1))
+E Đặt cạnh hình lập phương bằng $a$. $\v{AB'} · \v{A'D} = (\v{AB} + \v{AA'}) · (\v{AD} - \v{AA'}) = -\v{AA'}^2 = -a^2$. $\cos(\v{AB'}, \v{A'D}) = \dfrac{-a^2}{a\sqrt{2} · a\sqrt{2}} = -\dfrac{1}{2}$ nên góc bằng $120°$. Phương án @2 là góc giữa hai đường thẳng $AB'$ và $A'D$.
+#VD t5 TD,GQ
+Q Trong không gian, cho ba vectơ $\v{a}$, $\v{b}$, $\v{c}$ thoả mãn $\v{a} + \v{b} + \v{c} = \v{0}$ và $|\v{a}| = 3$, $|\v{b}| = 5$, $|\v{c}| = 7$. Góc giữa hai vectơ $\v{a}$ và $\v{b}$ bằng
+* $60°$
+- $120°$
+- $30°$
+- $150°$
+V rd(Math.acos((49-9-25)/30)*180/Math.PI,6)
+E $\v{a} + \v{b} = -\v{c}$ nên $|\v{a} + \v{b}|^2 = |\v{c}|^2$: $9 + 25 + 2\v{a} · \v{b} = 49$, suy ra $\v{a} · \v{b} = \dfrac{15}{2}$. $\cos(\v{a}, \v{b}) = \dfrac{15}{2} : 15 = \dfrac{1}{2}$ nên góc bằng $60°$. Phương án @2 là góc của tam giác có ba cạnh $3$, $5$, $7$.
+#VD t3 GT,TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $I$ là trọng tâm của tam giác $SBD$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:44,chop:[2.6,3.8,[0.9,1.5,3.4]],ds:['B D'],p3:{I:[1.167,1.767,1.133,'e']}}
+* $\v{SI} = \dfrac{1}{3}(\v{SA} + \v{SC})$
+- $\v{SI} = \dfrac{1}{2}(\v{SA} + \v{SC})$
+- $\v{SI} = \dfrac{2}{3}(\v{SA} + \v{SC})$
+- $\v{SI} = \dfrac{1}{4}(\v{SA} + \v{SC})$
+V ((a,b,c,d)=>(i=>[1/3,1/2,2/3,1/4].map(k=>nr(nm(vs(sc(k,va(a,c)),i)),0)))(sc(1/3,va(b,d))))([0,0,-4],[2,1,-4],[5,2,-4],[3,1,-4])
+E Gọi $O$ là tâm của hình bình hành $ABCD$. $\v{SI} = \dfrac{1}{3}(\v{SB} + \v{SD}) = \dfrac{2}{3}\v{SO}$, mà $\v{SA} + \v{SC} = 2\v{SO}$ nên $\v{SI} = \dfrac{1}{3}(\v{SA} + \v{SC})$. Phương án @2 là $\v{SO}$.
+#TH t6 MH,TD tt
+Q Lực cản của không khí tác dụng lên một máy bay ngược hướng với hướng bay và có độ lớn tỉ lệ thuận với bình phương vận tốc của máy bay. Máy bay giữ nguyên hướng bay và tăng vận tốc từ $600$ km/h lên $900$ km/h. Gọi $\v{F_1}$, $\v{F_2}$ lần lượt là vectơ biểu diễn lực cản khi máy bay đạt vận tốc $600$ km/h và $900$ km/h. Biết $\v{F_1} = k\v{F_2}$, giá trị của $k$ là
+* $\dfrac{4}{9}$
+- $\dfrac{2}{3}$
+- $\dfrac{9}{4}$
+- $-\dfrac{4}{9}$
+V [4/9,2/3,9/4,-4/9].map(v=>nr(v,(600/900)**2))
+E Hai lực cản cùng hướng (đều ngược với hướng bay không đổi) nên $k > 0$ và $k = \dfrac{|\v{F_1}|}{|\v{F_2}|} = \left(\dfrac{600}{900}\right)^2 = \dfrac{4}{9}$. Phương án @2 quên bình phương; phương án @3 lấy ngược tỉ số.
+#VD t5 GT,GQ
+Q Cho hình chóp $S.ABC$ có $SA = SB = SC = 2$, $\widehat{ASB} = 60°$, $\widehat{BSC} = 90°$, $\widehat{CSA} = 120°$ (hình bên). Độ dài của vectơ $\v{SA} + \v{SB} + \v{SC}$ bằng
+F {u:44,p:{S:[1.7,3.3,'n!'],A:[0,0,'w!'],B:[1.6,-1.2,'s!'],C:[4.2,0,'e!']},sg:['S A','S B','S C','A B','B C'],ds:['A C']}
+* $2\sqrt{3}$
+- $6$
+- $2\sqrt{5}$
+- $4$
+V (x=>[2*Math.sqrt(3),6,2*Math.sqrt(5),4].map(v=>nr(v,x)))(Math.sqrt(12+2*4*(.5+0-.5)))
+E $\v{SA} · \v{SB} = 4\cos 60° = 2$, $\v{SB} · \v{SC} = 0$, $\v{SC} · \v{SA} = 4\cos 120° = -2$. $|\v{SA} + \v{SB} + \v{SC}|^2 = 4 + 4 + 4 + 2(2 + 0 - 2) = 12$ nên độ dài bằng $2\sqrt{3}$.
+#VD t5 GT,TD
+Q Cho tứ diện đều $ABCD$ có cạnh bằng $4$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:44,td:1,mid:{M:'A B 0.5 nw',N:'C D 0.5 se'},ds:['M N','B N']}
++ $\v{MN} = \dfrac{1}{2}(\v{AC} + \v{BD})$. || $\v{MN} = \v{MA} + \v{AC} + \v{CN}$, $\v{MN} = \v{MB} + \v{BD} + \v{DN}$; cộng lại được $2\v{MN} = \v{AC} + \v{BD}$.
++ $\v{MN} · \v{AB} = 0$. || $\v{AC} · \v{AB} = 8$, $\v{BD} · \v{AB} = -\v{BD} · \v{BA} = -8$ nên $\v{MN} · \v{AB} = \dfrac{1}{2}(8 - 8) = 0$.
+- $|\v{MN}| = 2\sqrt{3}$. || $\v{AC} · \v{BD} = \v{AC} · (\v{AD} - \v{AB}) = 8 - 8 = 0$ nên $4MN^2 = 16 + 16 = 32$, $MN = 2\sqrt{2}$.
++ $\v{AC} · \v{BN} = 4$. || $\v{BN} = \dfrac{1}{2}(\v{BC} + \v{BD})$; $\v{AC} · \v{BC} = \v{CA} · \v{CB} = 8$, $\v{AC} · \v{BD} = 0$ nên $\v{AC} · \v{BN} = 4$.
+V (r=>((a,b,c,d)=>((m,n)=>[nr(nm(vs(vs(m,n),sc(.5,va(vs(a,c),vs(b,d))))),0),nr(dt(vs(m,n),vs(a,b)),0),nr(nm(vs(m,n)),2*Math.sqrt(3)),nr(dt(vs(a,c),vs(b,n)),4)])(sc(.5,va(a,b)),sc(.5,va(c,d))))([r,r,r],[r,-r,-r],[-r,r,-r],[-r,-r,r]))(Math.SQRT2)
+#VD t6 MH,GQ tt
+Q Một cần cẩu nâng một khung hàng hình chữ nhật $ABCD$ nằm ngang bằng bốn sợi cáp $EA$, $EB$, $EC$, $ED$ dài bằng nhau, cùng tạo với mặt phẳng $(ABCD)$ một góc $60°$ (hình bên). Hệ ở trạng thái cân bằng, lực căng của mỗi sợi cáp, biểu diễn bởi các vectơ $\v{F_1}$, $\v{F_2}$, $\v{F_3}$, $\v{F_4}$ (hướng lần lượt từ $A$, $B$, $C$, $D$ đến $E$), đều có độ lớn $1000$ N. Bỏ qua khối lượng dây cáp. Xét tính đúng sai của các khẳng định sau:
+F {u:46,p3:{A:[0,0,0,'nw'],B:[2.6,0,0,'sw'],C:[2.6,3.8,0,'se'],D:[0,3.8,0,'e'],E:[1.3,1.9,3.988,'ne'],K:[1.3,1.9,4.7]},sg:['A B','B C','C D','D A','E A','E B','E C','E D','E K']}
++ $\v{F_1} + \v{F_3} = \v{F_2} + \v{F_4}$. || Bốn vectơ có độ dài bằng nhau, cùng tạo với phương thẳng đứng góc $30°$; $\v{F_1} + \v{F_3}$ và $\v{F_2} + \v{F_4}$ đều hướng thẳng đứng lên trên và có độ dài $2 · 1000 · \cos 30°$.
+- $|\v{F_1} + \v{F_3}| = 2000$ (N). || $|\v{F_1} + \v{F_3}| = 2 · 1000 · \sin 60° = 1000\sqrt{3}$ (N).
++ Trọng lượng của khung hàng là $2000\sqrt{3}$ N. || Tổng bốn lực căng có độ lớn $2 · 1000\sqrt{3} = 2000\sqrt{3}$ (N), cân bằng với trọng lực của khung hàng.
++ Nếu thay bốn sợi cáp bằng bốn sợi cáp dài bằng nhau, tạo với mặt phẳng $(ABCD)$ góc $30°$ thì lực căng của mỗi sợi là $1000\sqrt{3}$ N. || Gọi lực căng mới là $T$: $4T\sin 30° = 2000\sqrt{3}$ nên $T = 1000\sqrt{3}$ (N).
+V (f=>[eq(sc(1,va(f(1,2),f(-1,-2))).map(x=>rd(x,6)),va(f(1,-2),f(-1,2)).map(x=>rd(x,6))),nr(nm(va(f(1,2),f(-1,-2))),2000),nr(nm(va(f(1,2),f(-1,-2),f(1,-2),f(-1,2))),2000*Math.sqrt(3)),nr(4*1000*Math.sqrt(3)*.5,2000*Math.sqrt(3))])((x,y)=>[500*x/Math.sqrt(5),500*y/Math.sqrt(5),500*Math.sqrt(3)])
+#VDC t3 TD,GQ
+Q Cho tứ diện $ABCD$ có $AB$, $AC$, $AD$ đôi một vuông góc và $AB = AC = AD = 5\sqrt{3}$. Điểm $M$ thay đổi trên mặt phẳng $(BCD)$. Tìm giá trị nhỏ nhất của $|\v{MA} + \v{MB} + \v{MC} + \v{MD}|$.
+F {u:44,p3:{A:[0,0,0,'nw!'],B:[3,0,0,'sw!'],C:[0,3.4,0,'e!'],D:[0,0,3.2,'n!']},sg:['D B','D C','B C'],ds:['A B','A C','A D']}
+A 5
+V (a=>rd(4*Math.abs(3*a/4-a)/Math.sqrt(3),6))(5*Math.sqrt(3))
+E Gọi $I$ là trọng tâm của tứ diện: $\v{IA} + \v{IB} + \v{IC} + \v{ID} = \v{0}$. Khi đó $\v{MA} + \v{MB} + \v{MC} + \v{MD} = 4\v{MI}$ nên cần tìm giá trị nhỏ nhất của $4MI$. $MI$ nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(BCD)$.
+E Gọi $G$ là trọng tâm của tam giác $BCD$, $I$ thuộc đoạn $AG$ và $AI = 3IG$ nên $d(I, (BCD)) = \dfrac{1}{4}d(A, (BCD))$. Do đó giá trị nhỏ nhất bằng $d(A, (BCD)) = AH$.
+E Vì $AB$, $AC$, $AD$ đôi một vuông góc nên $\dfrac{1}{AH^2} = \dfrac{1}{AB^2} + \dfrac{1}{AC^2} + \dfrac{1}{AD^2} = \dfrac{3}{75} = \dfrac{1}{25}$, $AH = 5$. Vậy giá trị nhỏ nhất là $5$.
+#VD t3 TD,GQ
+Q Cho hình hộp $ABCD.A'B'C'D'$. Điểm $M$ thuộc đoạn $AC$, điểm $N$ thuộc đoạn $DC'$ sao cho $MN // BD'$ (hình bên). Tính tỉ số $\dfrac{BD'}{MN}$.
+F {u:46,kx:0.42,ky:0.52,p3:{"C'":[2.8,3.8,2.8,'sw!']},hop:[2.8,3.8,2.8],ds:['A C',"D C'","B D'"]}
+A 3
+V (p=>{const u=vs(p.B,p.H);for(let i=1;i<60;i++)for(let j=1;j<60;j++){const v=vs(sc(i/60,p.C),va(p.D,sc(j/60,vs(p.D,p.G)))),k=dt(v,u)/dt(u,u);if(nm(vs(v,sc(k,u)))<1e-9)return rd(1/k,6)}})(hp(3,4,5))
+E Đặt $\v{AB} = \v{a}$, $\v{AD} = \v{b}$, $\v{AA'} = \v{c}$. Giả sử $\v{AM} = x\v{AC} = x\v{a} + x\v{b}$, $\v{DN} = y\v{DC'} = y\v{a} + y\v{c}$. Khi đó $\v{MN} = \v{AD} + \v{DN} - \v{AM} = (y - x)\v{a} + (1 - x)\v{b} + y\v{c}$.
+E $\v{BD'} = -\v{a} + \v{b} + \v{c}$. Vì $MN // BD'$ nên có số $k$ để $\v{MN} = k\v{BD'}$: $y - x = -k$, $1 - x = k$, $y = k$. Suy ra $x = 2k$, $1 - 2k = k$, $k = \dfrac{1}{3}$. Vậy $\dfrac{BD'}{MN} = 3$.
+#VD t6 MH,GQ tt
+Q Ba lực có độ lớn $10$ N, $10$ N và $13$ N cùng tác động vào một vật tại một điểm; góc giữa hai lực bất kì trong ba lực đó đều bằng $60°$. Tính độ lớn (đơn vị: N) hợp lực của ba lực.
+A 27
+V rd(Math.sqrt(100+100+169+2*(50+65+65)),6)
+E Gọi ba lực là $\v{F_1}$, $\v{F_2}$, $\v{F_3}$ với $|\v{F_1}| = |\v{F_2}| = 10$, $|\v{F_3}| = 13$. $\v{F_1} · \v{F_2} = 50$, $\v{F_1} · \v{F_3} = \v{F_2} · \v{F_3} = 65$.
+E $|\v{F_1} + \v{F_2} + \v{F_3}|^2 = 100 + 100 + 169 + 2(50 + 65 + 65) = 729$. Độ lớn hợp lực là $27$ N.
+#VD t5 GQ
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 1$, $|\v{b}| = 2$ và góc giữa hai vectơ bằng $60°$. Tìm số thực $m$ để hai vectơ $\v{a} + m\v{b}$ và $3\v{a} - \v{b}$ vuông góc với nhau.
+A 2
+V ints(m=>3*1-1+m*(3*1-4)===0)[0]
+E $\v{a} · \v{b} = 1 · 2 · \cos 60° = 1$. Hai vectơ vuông góc khi $(\v{a} + m\v{b}) · (3\v{a} - \v{b}) = 0 \Leftrightarrow 3\v{a}^2 - \v{a} · \v{b} + 3m\v{a} · \v{b} - m\v{b}^2 = 0 \Leftrightarrow 3 - 1 + 3m - 4m = 0 \Leftrightarrow m = 2$.

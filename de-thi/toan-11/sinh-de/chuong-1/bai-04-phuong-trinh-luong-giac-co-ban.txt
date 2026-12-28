@@ -1,0 +1,320 @@
+@chapter Chương I. Hàm số lượng giác và phương trình lượng giác
+@topic Bài 4. Phương trình lượng giác cơ bản
+@file bai-04-phuong-trinh-luong-giac-co-ban
+@slug bai4-phuong-trinh-luong-giac-co-ban
+@hinh bai-04
+@t1 Phương trình tương đương, điều kiện có nghiệm | Phương trình tương đương và điều kiện để phương trình lượng giác có nghiệm
+@t2 Phương trình sin x = m | Công thức nghiệm của phương trình sin x = m
+@t3 Phương trình cos x = m | Công thức nghiệm của phương trình cos x = m
+@t4 Phương trình tan x = m, cot x = m | Công thức nghiệm của phương trình tan x = m và cot x = m
+@t5 Đưa về phương trình lượng giác cơ bản | Biến đổi đưa về phương trình lượng giác cơ bản
+@t6 Bài toán thực tế dẫn đến phương trình lượng giác | Vận dụng phương trình lượng giác vào thực tiễn
+
+## tb ADCBBCAD công thức nghiệm của các phương trình lượng giác cơ bản, điều kiện có nghiệm, đếm nghiệm trên một đoạn, bài toán pha của Mặt Trăng, dao động và ném bóng.
+#NB t2 TD bm
+Q Phương trình $\sin x = 1$ có các nghiệm là
+* $x = \dfrac{\pi}{2} + k2\pi$ $(k \in \mathbb{Z})$
+- $x = \dfrac{\pi}{2} + k\pi$ $(k \in \mathbb{Z})$
+- $x = k2\pi$ $(k \in \mathbb{Z})$
+- $x = \pi + k2\pi$ $(k \in \mathbb{Z})$
+V [[1/2,2],[1/2,1],[0,2],[1,2]].map(([a,p])=>[0,1,2,3].every(k=>ok(Math.sin((a+k*p)*Math.PI),1)))
+E Đây là trường hợp đặc biệt: $\sin x = 1 \Leftrightarrow x = \dfrac{\pi}{2} + k2\pi$ $(k \in \mathbb{Z})$. Phương án @2 chứa cả các giá trị $x$ có $\sin x = -1$, chẳng hạn $x = \dfrac{3\pi}{2}$.
+#NB t1 TD
+Q Phương trình nào sau đây vô nghiệm?
+* $\cos x = \dfrac{3}{2}$
+- $\sin x = -\dfrac{2}{3}$
+- $\tan x = 5$
+- $\cot x = -4$
+V [Math.abs(3/2)>1,Math.abs(-2/3)>1,false,false]
+E Phương trình $\cos x = m$ có nghiệm khi và chỉ khi $|m| \le 1$. Vì $\dfrac{3}{2} > 1$ nên phương trình $\cos x = \dfrac{3}{2}$ vô nghiệm. Phương trình $\tan x = m$ và $\cot x = m$ có nghiệm với mọi $m$.
+#NB t4 TD
+Q Với $\alpha$ là góc sao cho $\tan \alpha$ xác định, khẳng định nào sau đây đúng?
+* $\tan x = \tan \alpha \Leftrightarrow x = \alpha + k\pi$ $(k \in \mathbb{Z})$
+- $\tan x = \tan \alpha \Leftrightarrow x = \alpha + k2\pi$ $(k \in \mathbb{Z})$
+- $\tan x = \tan \alpha \Leftrightarrow x = \pm\alpha + k\pi$ $(k \in \mathbb{Z})$
+- $\tan x = \tan \alpha \Leftrightarrow x = \pi - \alpha + k\pi$ $(k \in \mathbb{Z})$
+E Hàm số tang có chu kì $\pi$ và nhận mỗi giá trị đúng một lần trong khoảng $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ nên $\tan x = \tan \alpha \Leftrightarrow x = \alpha + k\pi$ $(k \in \mathbb{Z})$. Phương án @2 dùng nhầm chu kì $2\pi$ của hàm số sin và côsin.
+#NB t3 GT
+Q Hình bên vẽ đồ thị hàm số $y = \cos x$ trên đoạn $[-\pi; 2\pi]$ và đường thẳng $y = \dfrac{1}{2}$. Trên đoạn $[-\pi; 2\pi]$, phương trình $\cos x = \dfrac{1}{2}$ có bao nhiêu nghiệm?
+F {ax:[-3.9,7.2,-1.6,1.9],u:46,xt:[[-3.1416,'−π'],[-1.5708,'−π/2',24],[1.5708,'π/2',-17],[3.1416,'π'],[4.712,'3π/2',22],[6.283,'2π']],yt:[[1,'1','r'],[-1,'−1','r']],fn:[{f:'Math.cos(x)',a:-3.1416,b:6.2832},{f:'0.5',a:-3.6,b:6.8,c:'#c62828'}],tx:[[-3.1,0.78,'y = 1/2',{c:'#c62828'}]]}
+* $3$
+- $2$
+- $4$
+- $1$
+V zs(x=>Math.cos(x)-0.5,-Math.PI,2*Math.PI).length
+E Số nghiệm bằng số giao điểm của đồ thị hàm số $y = \cos x$ trên đoạn $[-\pi; 2\pi]$ với đường thẳng $y = \dfrac{1}{2}$. Từ hình vẽ, có $3$ giao điểm nên phương trình có $3$ nghiệm (là $-\dfrac{\pi}{3}$, $\dfrac{\pi}{3}$, $\dfrac{5\pi}{3}$).
+#TH t1 GQ
+Q Tất cả các giá trị của tham số $m$ để phương trình $\sin x = m - 1$ có nghiệm là
+* $0 \le m \le 2$
+- $-1 \le m \le 1$
+- $m \le 2$
+- $-2 \le m \le 0$
+V [m=>m>=0&&m<=2,m=>m>=-1&&m<=1,m=>m<=2,m=>m>=-2&&m<=0].map(p=>[-3,-2,-1,-0.5,0,1,1.5,2,3].every(m=>p(m)===(Math.abs(m-1)<=1)))
+E Phương trình có nghiệm khi và chỉ khi $-1 \le m - 1 \le 1$, tức là $0 \le m \le 2$. Phương án @2 quên rằng vế phải là $m - 1$; phương án @4 chuyển vế sai dấu.
+#TH t3 GQ
+Q Biết các nghiệm của phương trình $\cos x = -\dfrac{\sqrt{2}}{2}$ được viết dưới dạng $x = \pm\alpha + k2\pi$ $(k \in \mathbb{Z})$ với $0 \le \alpha \le \pi$. Giá trị của $\alpha$ là
+* $\dfrac{3\pi}{4}$
+- $\dfrac{\pi}{4}$
+- $\dfrac{2\pi}{3}$
+- $\dfrac{5\pi}{4}$
+V [3/4,1/4,2/3,5/4].map(a=>ok(Math.cos(a*Math.PI),-Math.SQRT2/2)&&a<=1)
+E Ta có $\cos \dfrac{3\pi}{4} = -\dfrac{\sqrt{2}}{2}$ và $0 \le \dfrac{3\pi}{4} \le \pi$ nên $\alpha = \dfrac{3\pi}{4}$. Phương án @4 cũng có côsin bằng $-\dfrac{\sqrt{2}}{2}$ nhưng không thuộc đoạn $[0; \pi]$.
+#TH t5 GQ
+Q Phương trình $\sin 2x = 0$ có bao nhiêu nghiệm thuộc khoảng $(0; 2\pi)$?
+* $3$
+- $1$
+- $5$
+- $4$
+V cnt(k=>k>0&&k<4)
+E Ta có $\sin 2x = 0 \Leftrightarrow 2x = k\pi \Leftrightarrow x = k\dfrac{\pi}{2}$ $(k \in \mathbb{Z})$. Trong khoảng $(0; 2\pi)$ có $x = \dfrac{\pi}{2}$, $x = \pi$, $x = \dfrac{3\pi}{2}$, tức là $3$ nghiệm. Phương án @3 tính cả hai đầu mút; phương án @2 giải nhầm thành $\sin x = 0$.
+#TH t6 MH tt
+Q Khi góc giữa Mặt Trời, Trái Đất và Mặt Trăng là $\alpha$ $(0° \le \alpha \le 180°)$, tỉ lệ phần Mặt Trăng được chiếu sáng nhìn từ Trái Đất là $F = \dfrac{1}{2}(1 - \cos \alpha)$. Khi $F = 0,75$, góc $\alpha$ bằng
+* $120°$
+- $60°$
+- $135°$
+- $150°$
+V rd(Math.acos(1-2*0.75)*180/Math.PI,6)
+E Từ $\dfrac{1}{2}(1 - \cos \alpha) = 0,75$ suy ra $1 - \cos \alpha = 1,5$, $\cos \alpha = -\dfrac{1}{2}$. Vì $0° \le \alpha \le 180°$ nên $\alpha = 120°$. Phương án @2 ứng với $\cos \alpha = \dfrac{1}{2}$, khi đó $F = 0,25$.
+#TH t2 TD,GQ
+M phải xét phép biến đổi tương đương và viết đủ các họ nghiệm
+Q Cho phương trình $2\sin x - 1 = 0$. Xét tính đúng sai của các khẳng định sau:
++ Phương trình đã cho tương đương với phương trình $\sin x = \dfrac{1}{2}$. || Cộng $1$ rồi chia hai vế cho $2$ là các phép biến đổi tương đương nên hai phương trình có cùng tập nghiệm.
+- Các nghiệm của phương trình là $x = \pm\dfrac{\pi}{6} + k2\pi$ $(k \in \mathbb{Z})$. || $\sin\left(-\dfrac{\pi}{6}\right) = -\dfrac{1}{2} \ne \dfrac{1}{2}$. Các nghiệm là $x = \dfrac{\pi}{6} + k2\pi$ và $x = \dfrac{5\pi}{6} + k2\pi$ $(k \in \mathbb{Z})$.
++ Phương trình có đúng hai nghiệm thuộc đoạn $[0; 2\pi]$. || Hai nghiệm đó là $\dfrac{\pi}{6}$ và $\dfrac{5\pi}{6}$.
++ Tổng các nghiệm thuộc đoạn $[0; 2\pi]$ của phương trình bằng $\pi$. || $\dfrac{\pi}{6} + \dfrac{5\pi}{6} = \pi$.
+V ((f,z)=>[same(f,x=>2*(Math.sin(x)-0.5)),ok(f(-Math.PI/6),0),z.length===2,ok(rd(z[0]+z[1],6),rd(Math.PI,6))])(x=>2*Math.sin(x)-1,zs(x=>2*Math.sin(x)-1,0,2*Math.PI))
+#TH t6 MH,GQ tt
+Q Một vật gắn vào lò xo dao động điều hoà quanh vị trí cân bằng theo phương trình $x(t) = 4\cos \dfrac{\pi t}{2}$ (cm), với $t \ge 0$ tính bằng giây. Vật ở vị trí cân bằng khi $x = 0$. Xét tính đúng sai của các khẳng định sau:
++ Tại thời điểm $t = 0$, vật cách vị trí cân bằng $4$ cm. || $x(0) = 4\cos 0 = 4$ (cm).
++ Vật ở vị trí cân bằng tại các thời điểm $t = 1 + 2k$ (giây) với $k$ là số tự nhiên. || $\cos \dfrac{\pi t}{2} = 0 \Leftrightarrow \dfrac{\pi t}{2} = \dfrac{\pi}{2} + k\pi \Leftrightarrow t = 1 + 2k$; vì $t \ge 0$ nên $k$ là số tự nhiên.
++ Trong $10$ giây đầu tiên, vật đi qua vị trí cân bằng $5$ lần. || Các thời điểm là $t = 1; 3; 5; 7; 9$ giây.
+- Lần đầu tiên vật có $x = -2$ cm là vào thời điểm $t = \dfrac{2}{3}$ giây. || $4\cos \dfrac{\pi t}{2} = -2 \Leftrightarrow \cos \dfrac{\pi t}{2} = -\dfrac{1}{2}$. Giá trị $t > 0$ nhỏ nhất ứng với $\dfrac{\pi t}{2} = \dfrac{2\pi}{3}$, tức là $t = \dfrac{4}{3}$ giây.
+V (x=>[ok(x(0),4),[0,1,2,3].every(k=>ok(x(1+2*k),0)),zs(x,0,10).length===5,ok(rd(zs(t=>x(t)+2,0,4)[0],6),rd(2/3,6))])(t=>4*Math.cos(Math.PI*t/2))
+#TH t4 GQ
+Q Phương trình $\tan x = \sqrt{3}$ có bao nhiêu nghiệm thuộc đoạn $[0; 4\pi]$?
+A 4
+V cnt(k=>1/3+k>=0&&1/3+k<=4)
+E Ta có $\tan x = \sqrt{3} \Leftrightarrow x = \dfrac{\pi}{3} + k\pi$ $(k \in \mathbb{Z})$. Từ $0 \le \dfrac{\pi}{3} + k\pi \le 4\pi$ suy ra $-\dfrac{1}{3} \le k \le \dfrac{11}{3}$, $k \in \{0; 1; 2; 3\}$. Vậy có $4$ nghiệm.
+#TH t1 TD
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $3\cos x = m$ có nghiệm?
+A 7
+V cnt(m=>Math.abs(m/3)<=1)
+E Phương trình tương đương $\cos x = \dfrac{m}{3}$, có nghiệm khi và chỉ khi $-1 \le \dfrac{m}{3} \le 1$, tức là $-3 \le m \le 3$. Các giá trị nguyên là $-3; -2; -1; 0; 1; 2; 3$, có $7$ giá trị.
+#VD t5 GQ
+Q Tìm nghiệm dương nhỏ nhất (tính theo độ) của phương trình $\cos 2x = \cos(x + 60°)$.
+M phải viết hai họ nghiệm rồi chọn nghiệm dương nhỏ nhất
+A 60
+V ints(d=>Math.abs(Math.cos(2*d*Math.PI/180)-Math.cos((d+60)*Math.PI/180))<1e-9,1,360)[0]
+E Ta có $2x = x + 60° + k360°$ hoặc $2x = -(x + 60°) + k360°$, tức là $x = 60° + k360°$ hoặc $x = -20° + k120°$ $(k \in \mathbb{Z})$. Nghiệm dương nhỏ nhất của họ thứ nhất là $60°$, của họ thứ hai là $100°$. Vậy nghiệm cần tìm là $60°$.
+#VD t6 MH,GQ tt
+Q Một quả bóng được ném lên từ mặt đất theo phương tạo với mặt đất góc $\alpha$ $(0° < \alpha < 90°)$ thì chạm đất cách vị trí ném một khoảng $R = 40\sin 2\alpha$ (m). Có hai góc ném để quả bóng chạm đất tại điểm cách vị trí ném $20$ m. Tính số đo (đơn vị: độ) của góc ném lớn hơn.
+F {u:42,p:{O:[0,0,'sw'],K:[7,0,'s!'],P:[1.3,1.3],Q:[7.6,0]},fn:[{f:'x-x*x/7',a:0,b:7}],sg:['O Q'],vc:['O P'],an:['Q O P α 0.8'],dm:['O K R -0.8']}
+A 75
+V Math.max(...ints(d=>Math.abs(40*Math.sin(2*d*Math.PI/180)-20)<1e-9,1,89))
+E Ta có $40\sin 2\alpha = 20 \Leftrightarrow \sin 2\alpha = \dfrac{1}{2}$. Vì $0° < 2\alpha < 180°$ nên $2\alpha = 30°$ hoặc $2\alpha = 150°$, tức là $\alpha = 15°$ hoặc $\alpha = 75°$. Góc ném lớn hơn là $75°$.
+
+## kha BCADDBAC phương trình tương đương, hai cung có cùng giá trị lượng giác, tìm tham số để có nghiệm, đếm và tính tổng nghiệm, bài toán khúc xạ ánh sáng, nhiệt độ trong ngày và dao động.
+#TH t1 TD
+Q Phương trình $\cos x = 0$ tương đương với phương trình nào sau đây?
+* $\sin^2 x = 1$
+- $\sin x = 1$
+- $\sin 2x = 0$
+- $\cos 2x = 1$
+V [x=>Math.sin(x)**2-1,x=>Math.sin(x)-1,x=>Math.sin(2*x),x=>Math.cos(2*x)-1].map(g=>[...Array(25)].every((_,i)=>(Math.abs(g(i*Math.PI/12))<1e-9)===(Math.abs(Math.cos(i*Math.PI/12))<1e-9)))
+E Vì $\sin^2 x + \cos^2 x = 1$ nên $\cos x = 0 \Leftrightarrow \sin^2 x = 1$, hai phương trình có cùng tập nghiệm. Phương trình $\sin x = 1$ thiếu nghiệm $x = -\dfrac{\pi}{2} + k2\pi$; phương trình $\sin 2x = 0$ có thêm nghiệm $x = k\pi$.
+#TH t2 TD
+Q Phương trình $\sin x = \sin \dfrac{\pi}{5}$ có các nghiệm là
+* $x = \dfrac{\pi}{5} + k2\pi$ và $x = \dfrac{4\pi}{5} + k2\pi$ $(k \in \mathbb{Z})$
+- $x = \dfrac{\pi}{5} + k2\pi$ và $x = -\dfrac{\pi}{5} + k2\pi$ $(k \in \mathbb{Z})$
+- $x = \dfrac{\pi}{5} + k\pi$ và $x = \dfrac{4\pi}{5} + k\pi$ $(k \in \mathbb{Z})$
+- $x = \dfrac{\pi}{5} + k2\pi$ $(k \in \mathbb{Z})$
+V [[[1/5,2],[4/5,2]],[[1/5,2],[-1/5,2]],[[1/5,1],[4/5,1]],[[1/5,2]]].map(F=>{const S=new Array(40).fill(0);F.forEach(([a,p])=>{for(let k=-9;k<9;k++){const i=Math.round((a+k*p)*20);if(i>=0&&i<40)S[i]=1}});return S.every((v,i)=>!!v===(Math.abs(Math.sin(i*Math.PI/20)-Math.sin(Math.PI/5))<1e-9))})
+E Ta có $\sin x = \sin \alpha \Leftrightarrow x = \alpha + k2\pi$ hoặc $x = \pi - \alpha + k2\pi$. Với $\alpha = \dfrac{\pi}{5}$ thì $\pi - \alpha = \dfrac{4\pi}{5}$. Phương án @2 dùng nhầm công thức nghiệm của phương trình côsin.
+#VD t5 GQ,TD
+Q Phương trình $\cos 3x = \sin x$ có bao nhiêu nghiệm thuộc đoạn $[0; \pi]$?
+* $3$
+- $2$
+- $4$
+- $1$
+V zs(x=>Math.cos(3*x)-Math.sin(x),0,Math.PI).length
+E Phương trình tương đương $\cos 3x = \cos\left(\dfrac{\pi}{2} - x\right)$, suy ra $3x = \dfrac{\pi}{2} - x + k2\pi$ hoặc $3x = -\dfrac{\pi}{2} + x + k2\pi$, tức là $x = \dfrac{\pi}{8} + k\dfrac{\pi}{2}$ hoặc $x = -\dfrac{\pi}{4} + k\pi$ $(k \in \mathbb{Z})$. Trên đoạn $[0; \pi]$ có các nghiệm $\dfrac{\pi}{8}$, $\dfrac{5\pi}{8}$, $\dfrac{3\pi}{4}$. Vậy có $3$ nghiệm. Phương án @2 bỏ sót họ nghiệm thứ hai.
+#TH t1 GQ
+Q Tất cả các giá trị của tham số $m$ để phương trình $2\cos x = m + 1$ có nghiệm là
+* $-3 \le m \le 1$
+- $-2 \le m \le 0$
+- $-1 \le m \le 3$
+- $-2 \le m \le 2$
+V [[-3,1],[-2,0],[-1,3],[-2,2]].map(([p,q])=>ints(m=>Math.abs((m+1)/2)<=1).join()===ints(m=>m>=p&&m<=q).join())
+E Phương trình tương đương $\cos x = \dfrac{m + 1}{2}$, có nghiệm khi và chỉ khi $-1 \le \dfrac{m + 1}{2} \le 1$, hay $-2 \le m + 1 \le 2$, tức là $-3 \le m \le 1$. Phương án @2 quên hệ số $2$; phương án @3 chuyển vế sai dấu.
+#VD t4 TD,GQ
+Q Phương trình $\tan 2x = \tan x$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\pi]$?
+* $3$
+- $5$
+- $2$
+- $4$
+V ints(d=>d%45!==0||d%180===0?Math.abs(Math.tan(2*d*Math.PI/180)-Math.tan(d*Math.PI/180))<1e-9:false,0,360).length
+E Điều kiện: $\cos 2x \ne 0$ và $\cos x \ne 0$. Khi đó $\tan 2x = \tan x \Leftrightarrow 2x = x + k\pi \Leftrightarrow x = k\pi$ $(k \in \mathbb{Z})$, thỏa mãn điều kiện. Trên đoạn $[0; 2\pi]$ có các nghiệm $0$, $\pi$, $2\pi$. Vậy có $3$ nghiệm. Phương án @2 lấy nhầm $x = k\dfrac{\pi}{2}$.
+#VD t3 GQ
+Q Phương trình $2\cos x + 1 = 0$ có bao nhiêu nghiệm thuộc đoạn $[-\pi; 3\pi]$?
+* $4$
+- $3$
+- $2$
+- $5$
+V zs(x=>2*Math.cos(x)+1,-Math.PI,3*Math.PI).length
+E Ta có $\cos x = -\dfrac{1}{2} \Leftrightarrow x = \pm\dfrac{2\pi}{3} + k2\pi$ $(k \in \mathbb{Z})$. Trên đoạn $[-\pi; 3\pi]$ có các nghiệm $-\dfrac{2\pi}{3}$, $\dfrac{2\pi}{3}$, $\dfrac{4\pi}{3}$, $\dfrac{8\pi}{3}$. Vậy có $4$ nghiệm.
+#NB t4 TD bm
+Q Phương trình $\cot x = -\sqrt{3}$ có các nghiệm là
+* $x = -\dfrac{\pi}{6} + k\pi$ $(k \in \mathbb{Z})$
+- $x = -\dfrac{\pi}{3} + k\pi$ $(k \in \mathbb{Z})$
+- $x = -\dfrac{\pi}{6} + k2\pi$ $(k \in \mathbb{Z})$
+- $x = \dfrac{\pi}{6} + k\pi$ $(k \in \mathbb{Z})$
+V [[-1/6,1],[-1/3,1],[-1/6,2],[1/6,1]].map(([a,p])=>p===1&&ok(1/Math.tan(a*Math.PI),-Math.sqrt(3)))
+E Vì $\cot\left(-\dfrac{\pi}{6}\right) = -\sqrt{3}$ nên $\cot x = -\sqrt{3} \Leftrightarrow x = -\dfrac{\pi}{6} + k\pi$ $(k \in \mathbb{Z})$. Phương án @2 nhầm với phương trình $\tan x = -\sqrt{3}$; phương án @3 thiếu nghiệm vì chu kì của côtang là $\pi$.
+#TH t6 MH,GQ tt
+Q Một tia sáng truyền từ không khí vào một khối thuỷ tinh trong suốt với góc tới $i = 60°$ (hình bên). Góc khúc xạ $r$ liên hệ với góc tới $i$ bởi định luật khúc xạ ánh sáng $\dfrac{\sin i}{\sin r} = n$, trong đó $n = \sqrt{3}$ là tỉ số chiết suất của thuỷ tinh và không khí. Góc khúc xạ $r$ bằng
+F {u:48,fill:[[[-3.6,0],[3.6,0],[3.6,-2.6],[-3.6,-2.6]]],p:{I:[0,0,'ne'],S:[-2.6,1.5,'n'],R:[1.3,-2.25,'e'],N:[0,2.2,'e!'],M:[0,-2.4],X:[-3.6,0],Y:[3.6,0]},sg:['X Y','S I 0 #c62828','I R 0 #c62828'],ds:['N M'],an:['N I S i 0.9','M I R r 1.0'],tx:[[2.6,0.35,'không khí'],[-2.4,-1.2,'thuỷ tinh']]}
+* $30°$
+- $45°$
+- $60°$
+- $20°$
+V rd(Math.asin(Math.sin(Math.PI/3)/Math.sqrt(3))*180/Math.PI,6)
+E Ta có $\sin r = \dfrac{\sin 60°}{\sqrt{3}} = \dfrac{\sqrt{3}}{2} : \sqrt{3} = \dfrac{1}{2}$. Vì $0° < r < 90°$ nên $r = 30°$. Phương án @4 lấy $60° : 3$, coi góc khúc xạ tỉ lệ với góc tới.
+#VD t5 TD,GQ
+M phải xét phép biến đổi tương đương và viết đủ các họ nghiệm
+Q Cho phương trình $\sin 2x + \cos x = 0$. Xét tính đúng sai của các khẳng định sau:
++ Phương trình tương đương với $\cos x(2\sin x + 1) = 0$. || $\sin 2x + \cos x = 2\sin x \cos x + \cos x = \cos x(2\sin x + 1)$.
++ $x = \dfrac{\pi}{2}$ là một nghiệm của phương trình. || $\sin \pi + \cos \dfrac{\pi}{2} = 0 + 0 = 0$.
+- Phương trình có đúng ba nghiệm thuộc nửa khoảng $[0; 2\pi)$. || $\cos x = 0$ cho hai nghiệm $\dfrac{\pi}{2}$, $\dfrac{3\pi}{2}$; $\sin x = -\dfrac{1}{2}$ cho hai nghiệm $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$. Vậy có bốn nghiệm.
++ Nghiệm lớn nhất thuộc nửa khoảng $[0; 2\pi)$ của phương trình là $\dfrac{11\pi}{6}$. || Trong bốn nghiệm $\dfrac{\pi}{2}$, $\dfrac{7\pi}{6}$, $\dfrac{3\pi}{2}$, $\dfrac{11\pi}{6}$, nghiệm lớn nhất là $\dfrac{11\pi}{6}$.
+V ((f,z)=>[same(f,x=>Math.cos(x)*(2*Math.sin(x)+1)),ok(f(Math.PI/2),0),z.length===3,ok(rd(z[z.length-1],6),rd(11*Math.PI/6,6))])(x=>Math.sin(2*x)+Math.cos(x),zs(x=>Math.sin(2*x)+Math.cos(x),0,6.28))
+#VD t6 MH,GQ tt
+Q Nhiệt độ ngoài trời ở một thành phố trong một ngày được mô hình hoá bởi hàm số $T(t) = 26 + 4\sin \dfrac{\pi(t - 9)}{12}$ (°C), trong đó $t$ là thời gian trong ngày tính bằng giờ $(0 \le t \le 24)$. Xét tính đúng sai của các khẳng định sau:
++ Lúc $9$ giờ, nhiệt độ là $26$ °C. || $T(9) = 26 + 4\sin 0 = 26$.
+- Nhiệt độ cao nhất trong ngày là $28$ °C. || $\sin \dfrac{\pi(t - 9)}{12} \le 1$ nên $T \le 30$, dấu bằng xảy ra khi $t = 15$. Nhiệt độ cao nhất là $30$ °C.
++ Nhiệt độ cao nhất vào lúc $15$ giờ. || $\sin \dfrac{\pi(t - 9)}{12} = 1 \Leftrightarrow \dfrac{\pi(t - 9)}{12} = \dfrac{\pi}{2} + k2\pi \Leftrightarrow t = 15 + 24k$. Vì $0 \le t \le 24$ nên $t = 15$.
++ Nhiệt độ bằng $28$ °C vào lúc $11$ giờ và $19$ giờ. || $\sin \dfrac{\pi(t - 9)}{12} = \dfrac{1}{2}$ cho $t = 11 + 24k$ hoặc $t = 19 + 24k$. Trong ngày chỉ có $t = 11$ và $t = 19$.
+V (T=>[ok(T(9),26),ok(T(15),28),ok(T(15),30),zs(t=>T(t)-28,0,24).map(x=>rd(x,5)).join()==='11,19'])(t=>26+4*Math.sin(Math.PI*(t-9)/12))
+#VD t5 GQ
+Q Tính tổng (theo độ) tất cả các nghiệm thuộc đoạn $[0°; 360°]$ của phương trình $\sin(2x - 30°) = \dfrac{1}{2}$.
+M phải tìm đủ các nghiệm trên đoạn rồi cộng
+A 600
+V ints(d=>Math.abs(Math.sin((2*d-30)*Math.PI/180)-0.5)<1e-9,0,360).reduce((a,b)=>a+b,0)
+E Ta có $2x - 30° = 30° + k360°$ hoặc $2x - 30° = 150° + k360°$, tức là $x = 30° + k180°$ hoặc $x = 90° + k180°$ $(k \in \mathbb{Z})$. Trên đoạn $[0°; 360°]$ có các nghiệm $30°$, $210°$, $90°$, $270°$. Tổng bằng $600°$.
+#TH t2 GQ
+Q Phương trình $\sin x = -1$ có bao nhiêu nghiệm thuộc đoạn $[-2\pi; 6\pi]$?
+A 4
+V cnt(k=>-0.5+2*k>=-2&&-0.5+2*k<=6)
+E Ta có $\sin x = -1 \Leftrightarrow x = -\dfrac{\pi}{2} + k2\pi$ $(k \in \mathbb{Z})$. Từ $-2 \le -\dfrac{1}{2} + 2k \le 6$ suy ra $-\dfrac{3}{4} \le k \le \dfrac{13}{4}$, $k \in \{0; 1; 2; 3\}$. Vậy có $4$ nghiệm.
+#VD t1 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $m\sin x = 2m - 3$ có nghiệm?
+A 3
+V cnt(m=>m!==0&&Math.abs((2*m-3)/m)<=1)
+E Với $m = 0$, phương trình trở thành $0 = -3$, vô nghiệm. Với $m \ne 0$, phương trình tương đương $\sin x = \dfrac{2m - 3}{m}$, có nghiệm khi và chỉ khi $|2m - 3| \le |m|$, hay $(2m - 3)^2 \le m^2$, $3m^2 - 12m + 9 \le 0$, tức là $1 \le m \le 3$. Các giá trị nguyên là $1; 2; 3$, có $3$ giá trị.
+#VD t6 MH,GQ tt
+Q Một vật dao động điều hoà quanh vị trí cân bằng theo phương trình $x = 3\cos\left(4\pi t + \dfrac{\pi}{3}\right)$ (cm), trong đó $t$ tính bằng giây. Trong khoảng thời gian từ $0$ đến $2$ giây, vật đi qua vị trí cân bằng (vị trí có $x = 0$) bao nhiêu lần?
+A 8
+V zs(t=>Math.cos(4*Math.PI*t+Math.PI/3),0,2).length
+E Vật ở vị trí cân bằng khi $\cos\left(4\pi t + \dfrac{\pi}{3}\right) = 0 \Leftrightarrow 4\pi t + \dfrac{\pi}{3} = \dfrac{\pi}{2} + k\pi \Leftrightarrow t = \dfrac{1}{24} + \dfrac{k}{4}$ $(k \in \mathbb{Z})$. Từ $0 \le \dfrac{1}{24} + \dfrac{k}{4} \le 2$ suy ra $-\dfrac{1}{6} \le k \le \dfrac{47}{6}$, $k \in \{0; 1; \ldots; 7\}$. Vậy vật đi qua vị trí cân bằng $8$ lần.
+
+## gioi CADBCBDA biến đổi về phương trình cơ bản, điều kiện xác định, tham số để có số nghiệm cho trước trên một đoạn, bài toán vòi tưới, vệ tinh và hai vật dao động.
+#TH t5 GQ
+Q Phương trình $\sin^4 x - \cos^4 x = \dfrac{1}{2}$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\pi]$?
+* $4$
+- $2$
+- $3$
+- $8$
+V zs(x=>Math.sin(x)**4-Math.cos(x)**4-0.5,0,2*Math.PI).length
+E Ta có $\sin^4 x - \cos^4 x = \left(\sin^2 x - \cos^2 x\right)\left(\sin^2 x + \cos^2 x\right) = -\cos 2x$. Phương trình trở thành $\cos 2x = -\dfrac{1}{2} \Leftrightarrow x = \pm\dfrac{\pi}{3} + k\pi$ $(k \in \mathbb{Z})$. Trên đoạn $[0; 2\pi]$ có các nghiệm $\dfrac{\pi}{3}$, $\dfrac{2\pi}{3}$, $\dfrac{4\pi}{3}$, $\dfrac{5\pi}{3}$. Vậy có $4$ nghiệm.
+#VD t5 GQ,TD
+Q Tổng tất cả các nghiệm thuộc khoảng $(0; \pi)$ của phương trình $\sin 3x = \cos 2x$ bằng
+M phải tìm đủ các nghiệm, loại nghiệm trùng rồi cộng
+* $\dfrac{3\pi}{2}$
+- $2\pi$
+- $\pi$
+- $\dfrac{\pi}{2}$
+V (s=>[3/2,2,1,1/2].map(k=>ok(rd(s,5),rd(k*Math.PI,5))))(zs(x=>Math.sin(3*x)-Math.cos(2*x),0.001,3.14).reduce((a,b)=>a+b,0))
+E Phương trình tương đương $\sin 3x = \sin\left(\dfrac{\pi}{2} - 2x\right)$, suy ra $3x = \dfrac{\pi}{2} - 2x + k2\pi$ hoặc $3x = \dfrac{\pi}{2} + 2x + k2\pi$, tức là $x = \dfrac{\pi}{10} + k\dfrac{2\pi}{5}$ hoặc $x = \dfrac{\pi}{2} + k2\pi$ $(k \in \mathbb{Z})$. Trong khoảng $(0; \pi)$ có các nghiệm $\dfrac{\pi}{10}$, $\dfrac{\pi}{2}$, $\dfrac{9\pi}{10}$ (nghiệm $\dfrac{\pi}{2}$ thuộc cả hai họ). Tổng bằng $\dfrac{3\pi}{2}$. Phương án @2 cộng nghiệm $\dfrac{\pi}{2}$ hai lần.
+#VD t3 TD,GQ
+Q Tất cả các giá trị của tham số $m$ để phương trình $\cos 2x = m$ có nghiệm thuộc đoạn $\left[0; \dfrac{\pi}{3}\right]$ là
+* $-\dfrac{1}{2} \le m \le 1$
+- $-1 \le m \le 1$
+- $\dfrac{1}{2} \le m \le 1$
+- $-\dfrac{1}{2} \le m \le \dfrac{1}{2}$
+V (a=>[[-0.5,1],[-1,1],[0.5,1],[-0.5,0.5]].map(([p,q])=>ok(rd(Math.min(...a),8),p)&&ok(rd(Math.max(...a),8),q)))([...Array(61)].map((_,i)=>Math.cos(2*i*Math.PI/180)))
+E Khi $0 \le x \le \dfrac{\pi}{3}$ thì $0 \le 2x \le \dfrac{2\pi}{3}$. Hàm số côsin nghịch biến trên khoảng $(0; \pi)$ nên $\cos 2x$ nhận mọi giá trị từ $\cos \dfrac{2\pi}{3} = -\dfrac{1}{2}$ đến $\cos 0 = 1$. Vậy $-\dfrac{1}{2} \le m \le 1$. Phương án @3 quên nhân đôi góc.
+#VD t2 TD,GT
+Q Tất cả các giá trị của tham số $m$ để phương trình $\sin x = m$ có đúng hai nghiệm thuộc đoạn $[0; \pi]$ là
+* $0 \le m < 1$
+- $0 < m < 1$
+- $0 \le m \le 1$
+- $-1 < m < 1$
+V [m=>m>=0&&m<1,m=>m>0&&m<1,m=>m>=0&&m<=1,m=>m>-1&&m<1].map(p=>[-1,-0.5,0,0.3,0.8,1].every(m=>p(m)===(zs(x=>Math.sin(x)-m,0,Math.PI).length===2)))
+E Trên đoạn $[0; \pi]$, đồ thị hàm số $y = \sin x$ đi lên từ điểm $(0; 0)$ đến điểm $\left(\dfrac{\pi}{2}; 1\right)$ rồi đi xuống đến điểm $(\pi; 0)$. Đường thẳng $y = m$ cắt phần đồ thị này tại đúng hai điểm khi $0 \le m < 1$. Với $m = 0$ có hai nghiệm $x = 0$, $x = \pi$; với $m = 1$ chỉ có một nghiệm. Phương án @2 bỏ sót $m = 0$.
+#VD t4 GQ,TD
+Q Phương trình $\tan 3x = \cot x$ có bao nhiêu nghiệm thuộc đoạn $[0; \pi]$?
+* $4$
+- $3$
+- $5$
+- $8$
+V cnt(k=>{const x=1/8+k/4;return x>=0&&x<=1&&Math.abs(Math.cos(3*x*Math.PI))>1e-9&&Math.abs(Math.sin(x*Math.PI))>1e-9})
+E Điều kiện: $\cos 3x \ne 0$, $\sin x \ne 0$. Phương trình tương đương $\tan 3x = \tan\left(\dfrac{\pi}{2} - x\right) \Leftrightarrow 3x = \dfrac{\pi}{2} - x + k\pi \Leftrightarrow x = \dfrac{\pi}{8} + k\dfrac{\pi}{4}$ $(k \in \mathbb{Z})$. Trên đoạn $[0; \pi]$ có $\dfrac{\pi}{8}$, $\dfrac{3\pi}{8}$, $\dfrac{5\pi}{8}$, $\dfrac{7\pi}{8}$, đều thỏa mãn điều kiện. Vậy có $4$ nghiệm.
+#VD t5 TD,GQ
+Q Phương trình $\dfrac{\sin 2x}{1 - \cos x} = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\pi]$?
+* $3$
+- $5$
+- $4$
+- $2$
+V cnt(k=>k>=0&&k<=4&&Math.abs(1-Math.cos(k*Math.PI/2))>1e-9)
+E Điều kiện: $\cos x \ne 1$, tức là $x \ne k2\pi$. Ta có $\sin 2x = 0 \Leftrightarrow x = k\dfrac{\pi}{2}$ $(k \in \mathbb{Z})$. Trên đoạn $[0; 2\pi]$ có các giá trị $0$, $\dfrac{\pi}{2}$, $\pi$, $\dfrac{3\pi}{2}$, $2\pi$; loại $x = 0$ và $x = 2\pi$ vì không thỏa mãn điều kiện. Vậy có $3$ nghiệm. Phương án @2 quên điều kiện xác định.
+#VD t6 MH,GQ tt
+Q Một vòi tưới cây đặt sát mặt đất phun nước theo phương tạo với mặt đất góc $\alpha$ $(0° < \alpha < 90°)$, tia nước chạm đất cách vòi một khoảng $R = 12\sin 2\alpha$ (m). Để tia nước chạm đất tại gốc cây cách vòi $6\sqrt{3}$ m, góc $\alpha$ có thể nhận tất cả các giá trị nào sau đây?
+* $30°$ và $60°$
+- $60°$ và $120°$
+- $15°$ và $75°$
+- Chỉ $30°$
+V (S=>[[30,60],[60,120],[15,75],[30]].map(p=>eq(p,S)))(ints(d=>Math.abs(12*Math.sin(2*d*Math.PI/180)-6*Math.sqrt(3))<1e-9,1,89))
+E Ta có $12\sin 2\alpha = 6\sqrt{3} \Leftrightarrow \sin 2\alpha = \dfrac{\sqrt{3}}{2}$. Vì $0° < 2\alpha < 180°$ nên $2\alpha = 60°$ hoặc $2\alpha = 120°$, tức là $\alpha = 30°$ hoặc $\alpha = 60°$. Phương án @2 là các giá trị của $2\alpha$; phương án @4 bỏ sót góc bù.
+#TH t3 GQ
+Q Nghiệm âm lớn nhất của phương trình $\cos\left(2x + \dfrac{\pi}{3}\right) = 1$ là
+M phải viết họ nghiệm rồi chọn nghiệm âm lớn nhất
+* $-\dfrac{\pi}{6}$
+- $-\dfrac{\pi}{3}$
+- $-\dfrac{7\pi}{6}$
+- $-\dfrac{5\pi}{6}$
+V (z=>[-1/6,-1/3,-7/6,-5/6].map(k=>ok(k,z)))(Math.max(...ints(k=>-1/6+k<0,-9,9).map(k=>-1/6+k)))
+E Ta có $2x + \dfrac{\pi}{3} = k2\pi \Leftrightarrow x = -\dfrac{\pi}{6} + k\pi$ $(k \in \mathbb{Z})$. Với $k = 0$ ta được nghiệm âm lớn nhất $x = -\dfrac{\pi}{6}$ (với $k = 1$ thì $x = \dfrac{5\pi}{6} > 0$). Phương án @2 quên chia cho $2$; phương án @3 ứng với $k = -1$.
+#VD t5 TD,GQ
+Q Cho phương trình $(2\sin x - 1)(\cos x - m) = 0$ với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Với $m = 2$, phương trình tương đương với $\sin x = \dfrac{1}{2}$. || Với $m = 2$, $\cos x - 2 < 0$ với mọi $x$ nên phương trình tương đương $2\sin x - 1 = 0$.
++ $x = \dfrac{13\pi}{6}$ là nghiệm của phương trình với mọi giá trị của $m$. || $\sin \dfrac{13\pi}{6} = \sin\left(\dfrac{\pi}{6} + 2\pi\right) = \dfrac{1}{2}$ nên thừa số $2\sin x - 1$ bằng $0$.
+- Với $m = 1$, phương trình có đúng ba nghiệm thuộc đoạn $[0; 2\pi]$. || $\sin x = \dfrac{1}{2}$ cho $\dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$; $\cos x = 1$ cho $0$, $2\pi$. Vậy có bốn nghiệm.
++ Có đúng ba giá trị của $m$ để phương trình có đúng ba nghiệm thuộc đoạn $[0; 2\pi]$. || Cần $\cos x = m$ cho đúng một nghiệm mới, khác $\dfrac{\pi}{6}$ và $\dfrac{5\pi}{6}$. Nếu $m = -1$, nghiệm mới là $\pi$. Nếu $-1 < m < 1$, phương trình $\cos x = m$ có hai nghiệm $x_0$ và $2\pi - x_0$ với $0 < x_0 < \pi$, trong đó $x_0$ phải trùng $\dfrac{\pi}{6}$ hoặc $\dfrac{5\pi}{6}$, tức là $m = \pm\dfrac{\sqrt{3}}{2}$. Nếu $m = 1$ có hai nghiệm mới, nếu $|m| > 1$ không có nghiệm mới. Vậy có ba giá trị $m = -1$, $m = \pm\dfrac{\sqrt{3}}{2}$.
+V ((N)=>[[...Array(99)].every((_,i)=>Math.cos(i)-2<0),ok(Math.sin(13*Math.PI/6),0.5),N(1)===3,[-1,-Math.sqrt(3)/2,-0.5,-0.2,0,0.3,0.7,Math.sqrt(3)/2,0.95,1,1.5].filter(m=>N(m)===3).length===3])(m=>{const s=[1/6*Math.PI,5/6*Math.PI];if(Math.abs(m)<=1){const a=Math.acos(m);[a,2*Math.PI-a].forEach(x=>{if(!s.some(t=>Math.abs(t-x)<1e-7))s.push(x)})}return s.length})
+#VD t6 MH,GQ tt
+Q Độ cao $h$ (km) của một vệ tinh so với bề mặt Trái Đất tại thời điểm $t$ phút kể từ lúc vệ tinh bắt đầu bay vào quỹ đạo được cho bởi công thức $h = 550 + 450\cos \dfrac{\pi t}{50}$. Xét tính đúng sai của các khẳng định sau:
++ Lúc bắt đầu bay vào quỹ đạo, vệ tinh ở độ cao $1000$ km. || Với $t = 0$, $h = 550 + 450 = 1000$ (km).
++ Trong quá trình bay, vệ tinh có lúc ở độ cao $100$ km. || $h = 100 \Leftrightarrow \cos \dfrac{\pi t}{50} = -1 \Leftrightarrow t = 50 + 100k$ với $k$ là số tự nhiên.
+- Tại thời điểm $t = 25$ phút, vệ tinh ở độ cao $775$ km. || $h = 550 + 450\cos \dfrac{\pi}{2} = 550$ (km).
+- Trong $100$ phút đầu tiên, chỉ có một thời điểm vệ tinh ở độ cao $325$ km. || $h = 325 \Leftrightarrow \cos \dfrac{\pi t}{50} = -\dfrac{1}{2} \Leftrightarrow t = \pm\dfrac{100}{3} + 100k$. Trong $100$ phút đầu có hai thời điểm $t = \dfrac{100}{3}$ và $t = \dfrac{200}{3}$ phút.
+V (h=>[ok(h(0),1000),ok(h(50),100),ok(h(25),775),zs(t=>(h(t)-325)/450,0,100).length===1])(t=>550+450*Math.cos(Math.PI*t/50))
+#VD t5 GQ
+Q Phương trình $\sin x + \sin 2x + \sin 3x = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\pi]$?
+A 7
+V zs(x=>Math.sin(x)+Math.sin(2*x)+Math.sin(3*x),0,2*Math.PI).length
+E Ta có $\sin x + \sin 3x = 2\sin 2x \cos x$ nên phương trình tương đương $\sin 2x(2\cos x + 1) = 0$. Từ $\sin 2x = 0$ được $x = k\dfrac{\pi}{2}$; trên đoạn $[0; 2\pi]$ có $0$, $\dfrac{\pi}{2}$, $\pi$, $\dfrac{3\pi}{2}$, $2\pi$. Từ $\cos x = -\dfrac{1}{2}$ được $x = \pm\dfrac{2\pi}{3} + k2\pi$; trên đoạn $[0; 2\pi]$ có $\dfrac{2\pi}{3}$, $\dfrac{4\pi}{3}$. Vậy có $7$ nghiệm.
+#VDC t1 TD,GQ
+Q Có bao nhiêu số nguyên $a$ để phương trình $\cos 2x + \left(\dfrac{a}{5} + 1\right)\sin x - \dfrac{a}{10} - 1 = 0$ có đúng bốn nghiệm thuộc đoạn $[0; 2\pi]$?
+A 17
+V cnt(a=>zs(x=>Math.cos(2*x)+(a/5+1)*Math.sin(x)-a/10-1,0,2*Math.PI,2003).length===4,-14,14)
+E Đặt $m = \dfrac{a}{10}$. Phương trình trở thành $1 - 2\sin^2 x + (2m + 1)\sin x - m - 1 = 0 \Leftrightarrow (2\sin x - 1)(\sin x - m) = 0$. Phương trình $\sin x = \dfrac{1}{2}$ có đúng hai nghiệm $\dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$ thuộc đoạn $[0; 2\pi]$. Do đó $\sin x = m$ phải có đúng hai nghiệm thuộc đoạn này và khác hai nghiệm trên. Dựa vào đồ thị hàm số $y = \sin x$, điều đó xảy ra khi $-1 < m < 1$, $m \ne 0$ (vì $m = 0$ cho ba nghiệm $0$, $\pi$, $2\pi$) và $m \ne \dfrac{1}{2}$. Suy ra $-10 < a < 10$, $a \ne 0$, $a \ne 5$. Vậy có $19 - 2 = 17$ số nguyên $a$.
+#VD t2 GQ,TD
+Q Tính tổng (theo độ) tất cả các nghiệm thuộc đoạn $[0°; 360°]$ của phương trình $\sin x + \sqrt{3}\cos x = 1$.
+M phải dùng công thức cộng đưa về phương trình cơ bản, tìm đủ nghiệm rồi cộng
+A 420
+V ints(d=>Math.abs(Math.sin(d*Math.PI/180)+Math.sqrt(3)*Math.cos(d*Math.PI/180)-1)<1e-9,0,360).reduce((a,b)=>a+b,0)
+E Chia hai vế cho $2$: $\sin x \cos 60° + \cos x \sin 60° = \dfrac{1}{2}$, hay $\sin(x + 60°) = \sin 30°$. Suy ra $x + 60° = 30° + k360°$ hoặc $x + 60° = 150° + k360°$, tức là $x = -30° + k360°$ hoặc $x = 90° + k360°$ $(k \in \mathbb{Z})$. Trên đoạn $[0°; 360°]$ có hai nghiệm $330°$ và $90°$. Tổng bằng $420°$.
+#VD t6 MH,GQ tt
+Q Hai chất điểm cùng dao động trên một trục $Ox$ quanh gốc $O$, có toạ độ (cm) tại thời điểm $t$ giây lần lượt là $x_1 = 2\cos \pi t$ và $x_2 = 2\cos \dfrac{\pi t}{2}$. Trong khoảng thời gian $0 < t \le 8$, hai chất điểm ở cùng một vị trí bao nhiêu lần?
+A 6
+V zs(t=>Math.cos(Math.PI*t)-Math.cos(Math.PI*t/2),0.01,8).length
+E Hai chất điểm ở cùng một vị trí khi $\cos \pi t = \cos \dfrac{\pi t}{2} \Leftrightarrow \pi t = \pm\dfrac{\pi t}{2} + k2\pi$, tức là $t = 4k$ hoặc $t = \dfrac{4k}{3}$ $(k \in \mathbb{Z})$. Các giá trị $t = 4k$ đều có dạng $\dfrac{4k'}{3}$ nên chỉ cần xét $t = \dfrac{4k}{3}$. Từ $0 < \dfrac{4k}{3} \le 8$ suy ra $k \in \{1; 2; \ldots; 6\}$. Vậy có $6$ lần.

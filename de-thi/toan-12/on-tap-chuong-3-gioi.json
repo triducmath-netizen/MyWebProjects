@@ -1,0 +1,340 @@
+{
+  "grade": 12,
+  "chapter": "Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+  "topic": "Ôn tập Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-chuong-3-gioi-01",
+      "title": "Ôn tập Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tần số tương đối, gộp mẫu, tìm tần số và độ dài nhóm, giống lúa, tuyển chọn vận động viên, bóng đèn, cước taxi, hai ca sản xuất.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Ý nghĩa, tính chất các số đặc trưng",
+          "kien_thuc": "Ý nghĩa, tính chất của các số đo mức độ phân tán",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu ghép nhóm có khoảng tứ phân vị bằng $5$ và độ lệch chuẩn bằng $3$. Thay mỗi số liệu $x$ của mẫu bởi $50 - 2x$ (các nhóm được đổi tương ứng) thì mẫu số liệu mới có khoảng tứ phân vị và độ lệch chuẩn lần lượt là",
+          "options": [
+            "$40$ và $44$",
+            "$10$ và $6$",
+            "$-10$ và $-6$",
+            "$10$ và $12$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Độ dài mỗi nhóm được gấp đôi, thứ tự các nhóm đảo ngược. $Q'_1 = 50 - 2Q_3$, $Q'_3 = 50 - 2Q_1$ nên $Δ'_Q = 2Δ_Q = 10$; các độ lệch so với số trung bình được nhân với $-2$ nên $s' = 2s = 6$. Các số đo mức độ phân tán không thể âm nên phương án C sai. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính tứ phân vị, khoảng tứ phân vị",
+          "kien_thuc": "Tứ phân vị, khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu ghép nhóm được cho bởi tần số tương đối ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-02.svg",
+          "options": [
+            "$14{,}75$",
+            "$14$",
+            "$28{,}75$",
+            "$20$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,qt=(a,m,r)=>{const n=m.reduce((x,y)=>x+y,0),t=r*n/4;let s=0;for(let i=0;i<m.length;i++){if(m[i]>0&&s+m[i]>=t-1e-9)return a[i]+(t-s)/m[i]*(a[i+1]-a[i]);s+=m[i]}};return rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([15,25,40,20]))([0,10,20,30,40]),6)})()",
+          "explanation": "$Q_1 = 10 + \\dfrac{25 - 15}{25} \\cdot  10 = 14$; $Q_3 = 20 + \\dfrac{75 - 40}{40} \\cdot  10 = 28{,}75$ (tính theo phần trăm của cỡ mẫu). $Δ_Q = 14{,}75$. Phương án B, C lần lượt là $Q_1$, $Q_3$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tần số, nhóm chưa biết",
+          "kien_thuc": "Vận dụng công thức các số đặc trưng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu ghép nhóm ở bảng bên ($m$ là số nguyên dương). Biết độ lệch chuẩn của mẫu số liệu bằng $2$. Giá trị của $m$ là",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-03.svg",
+          "options": [
+            "$42$",
+            "$24$",
+            "$12$",
+            "$18$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e,ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return ints(m=>nr(ps([0,4,8,12],[3,m,3]),4),1,90)[0]})()",
+          "explanation": "Giá trị đại diện: $2$; $6$; $10$; $\\overline{x} = 6$. $s^2 = \\dfrac{3 \\cdot  16 + 3 \\cdot  16}{6 + m} = 4 \\Leftrightarrow 6 + m = 24 \\Leftrightarrow m = 18$. Phương án A lấy nhầm $s^2 = 2$; phương án B là cỡ mẫu. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính số trung bình, phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai mẫu số liệu ghép nhóm có các nhóm như nhau: mẫu thứ nhất có cỡ mẫu $15$, số trung bình $4$, phương sai $2$; mẫu thứ hai có cỡ mẫu $5$, số trung bình $8$, phương sai $6$. Phương sai của mẫu số liệu gộp từ hai mẫu trên bằng",
+          "options": [
+            "$3$",
+            "$4$",
+            "$6$",
+            "$31$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(15*(2+16)+5*(6+64))/20-((15*4+5*8)/20)**2",
+          "explanation": "Mẫu gộp có $\\overline{x} = \\dfrac{15 \\cdot  4 + 5 \\cdot  8}{20} = 5$; trung bình của các bình phương: $\\dfrac{15(2 + 16) + 5(6 + 64)}{20} = \\dfrac{620}{20} = 31$. $s^2 = 31 - 25 = 6$. Phương án A chỉ lấy trung bình của hai phương sai theo cỡ mẫu. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về mức độ phân tán",
+          "kien_thuc": "Vận dụng các số đặc trưng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta trồng thử bốn giống lúa $G_1$, $G_2$, $G_3$, $G_4$, mỗi giống trên $20$ thửa ruộng, năng suất (tấn/ha) ở bảng bên. Cần chọn giống có năng suất trung bình không dưới $6{,}5$ tấn/ha và trong số đó có độ lệch chuẩn nhỏ nhất. Giống được chọn là",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-05.svg",
+          "options": [
+            "$G_1$",
+            "$G_3$",
+            "$G_4$",
+            "$G_2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Giá trị đại diện: $5{,}5$; $6{,}5$; $7{,}5$. Số trung bình của $G_1$, $G_2$, $G_3$, $G_4$ lần lượt là $6{,}5$; $6{,}5$; $5{,}65$; $6{,}6$ nên loại $G_3$.\nPhương sai: $s_1^2 = \\dfrac{10}{20} = 0{,}5$; $s_2^2 = \\dfrac{4}{20} = 0{,}2$; $s_4^2 = \\dfrac{3 \\cdot  1{,}1^2 + 12 \\cdot  0{,}1^2 + 5 \\cdot  0{,}9^2}{20} = 0{,}39$. Giống $G_2$ có độ lệch chuẩn nhỏ nhất. ($G_3$ có phương sai $0{,}1275$ nhưng năng suất trung bình không đạt.) Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tần số, nhóm chưa biết",
+          "kien_thuc": "Vận dụng công thức các số đặc trưng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu được ghép thành $3$ nhóm liên tiếp có độ dài bằng nhau và tần số bằng nhau. Biết độ lệch chuẩn của mẫu số liệu bằng $2\\sqrt{6}$. Khoảng biến thiên của mẫu số liệu bằng",
+          "options": [
+            "$6$",
+            "$12$",
+            "$18$",
+            "$36$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return rd(3*2*Math.sqrt(6)/Math.sqrt(ps([0,1,2,3],[1,1,1])),6)})()",
+          "explanation": "Gọi $h$ là độ dài mỗi nhóm; ba giá trị đại diện lệch so với số trung bình là $-h$; $0$; $h$ nên $s^2 = \\dfrac{2h^2}{3} = 24$, $h = 6$. Vậy $R = 3h = 18$. Phương án A là độ dài một nhóm. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính số trung bình, phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu ghép nhóm gồm $k$ nhóm có độ lệch chuẩn $s = 1{,}5$ và $m_1(x_1 - \\overline{x})^2 + … + m_k(x_k - \\overline{x})^2 = 180$, trong đó $x_i$, $m_i$ là giá trị đại diện và tần số của nhóm thứ $i$. Cỡ mẫu của mẫu số liệu là",
+          "options": [
+            "$120$",
+            "$80$",
+            "$60$",
+            "$270$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "180/1.5**2",
+          "explanation": "$s^2 = \\dfrac{180}{n} = 1{,}5^2 = 2{,}25$ nên $n = \\dfrac{180}{2{,}25} = 80$. Phương án A chia cho $s$ thay vì $s^2$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về mức độ phân tán",
+          "kien_thuc": "Vận dụng các số đặc trưng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên thống kê thành tích nhảy cao (cm) của $40$ học sinh dự tuyển. Nhà trường chọn khoảng $25\\%$ số học sinh có thành tích cao nhất vào đội tuyển. Dựa vào tứ phân vị của mẫu số liệu ghép nhóm, học sinh cần đạt ít nhất khoảng bao nhiêu xentimét để được chọn?",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-08.svg",
+          "options": [
+            "$163{,}75$",
+            "$157{,}5$",
+            "$161{,}25$",
+            "$165$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,qt=(a,m,r)=>{const n=m.reduce((x,y)=>x+y,0),t=r*n/4;let s=0;for(let i=0;i<m.length;i++){if(m[i]>0&&s+m[i]>=t-1e-9)return a[i]+(t-s)/m[i]*(a[i+1]-a[i]);s+=m[i]}};return rd(qt([150,155,160,165,170],[5,10,20,5],3),6)})()",
+          "explanation": "$25\\%$ số học sinh có thành tích cao nhất ứng với các giá trị từ $Q_3$ trở lên. $Q_3 = 160 + \\dfrac{30 - 15}{20} \\cdot  5 = 163{,}75$ (cm). Phương án B là $Q_1$, phương án C là trung vị. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm tần số, nhóm chưa biết",
+          "kien_thuc": "Vận dụng công thức các số đặc trưng",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương. Biết số trung bình của mẫu số liệu bằng $7{,}6$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-09.svg",
+          "options": [
+            "$x = 8$.",
+            "$y = 10$.",
+            "Phương sai của mẫu số liệu bằng $15{,}04$.",
+            "Nhóm chứa tứ phân vị thứ ba là $[8; 12)$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e,qt=(a,m,r)=>{const n=m.reduce((x,y)=>x+y,0),t=r*n/4;let s=0;for(let i=0;i<m.length;i++){if(m[i]>0&&s+m[i]>=t-1e-9)return a[i]+(t-s)/m[i]*(a[i+1]-a[i]);s+=m[i]}},me=(a,m)=>m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/m.reduce((x,y)=>x+y,0),ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return (a=>(x=>[x===8,20-x===10,nr(ps(a,[x,14,20-x,6]),15.04),(q=>q>=8&&q<12)(qt(a,[x,14,20-x,6],3))])(ints(x=>nr(me(a,[x,14,20-x,6]),7.6),1,19)[0]))([0,4,8,12,16])})()",
+          "explanation": "a) Đúng. $x + y = 20$ và $2x + 84 + 10y + 84 = 304$, tức là $2x + 10y = 136$. Giải hệ được $x = 8$, $y = 12$.\nb) Sai. $y = 20 - 8 = 12$.\nc) Đúng. $s^2 = \\dfrac{8 \\cdot  2^2 + 14 \\cdot  6^2 + 12 \\cdot  10^2 + 6 \\cdot  14^2}{40} - 7{,}6^2 = 72{,}8 - 57{,}76 = 15{,}04$.\nd) Đúng. $\\dfrac{3n}{4} = 30$; tần số tích luỹ của hai nhóm đầu là $22$, của ba nhóm đầu là $34$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về mức độ phân tán",
+          "kien_thuc": "Vận dụng các số đặc trưng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên thống kê tuổi thọ (nghìn giờ) của $40$ bóng đèn được sản xuất trước và $40$ bóng đèn được sản xuất sau khi cải tiến công nghệ. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-10.svg",
+          "options": [
+            "Sau cải tiến, tuổi thọ trung bình của bóng đèn tăng thêm $1$ nghìn giờ.",
+            "Phương sai của mẫu số liệu trước cải tiến là $3{,}4$.",
+            "Theo độ lệch chuẩn, tuổi thọ của bóng đèn sau cải tiến phân tán hơn.",
+            "Tứ phân vị thứ ba của mẫu số liệu sau cải tiến là $9{,}8$ nghìn giờ."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const nr=(a,b,e=1e-4)=>Math.abs(a-b)<e,qt=(a,m,r)=>{const n=m.reduce((x,y)=>x+y,0),t=r*n/4;let s=0;for(let i=0;i<m.length;i++){if(m[i]>0&&s+m[i]>=t-1e-9)return a[i]+(t-s)/m[i]*(a[i+1]-a[i]);s+=m[i]}},me=(a,m)=>m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/m.reduce((x,y)=>x+y,0),ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return ((a,A,B)=>[nr(me(a,B)-me(a,A),1),nr(ps(a,A),3.4),ps(a,B)>ps(a,A),nr(qt(a,B,3),9.8)])([4,6,8,10,12],[6,14,14,6],[2,10,20,8])})()",
+          "explanation": "a) Sai. Giá trị đại diện: $5$; $7$; $9$; $11$. Trước: $\\overline{x} = 8$; sau: $\\overline{x} = \\dfrac{10 + 70 + 180 + 88}{40} = 8{,}7$. Chỉ tăng $0{,}7$ nghìn giờ.\nb) Đúng. $s^2 = \\dfrac{6 \\cdot  9 + 14 \\cdot  1 + 14 \\cdot  1 + 6 \\cdot  9}{40} = \\dfrac{136}{40} = 3{,}4$.\nc) Sai. Sau cải tiến: $s^2 = \\dfrac{2 \\cdot  25 + 10 \\cdot  49 + 20 \\cdot  81 + 8 \\cdot  121}{40} - 8{,}7^2 = 78{,}2 - 75{,}69 = 2{,}51 < 3{,}4$ nên ít phân tán hơn.\nd) Đúng. $Q_3 = 8 + \\dfrac{30 - 12}{20} \\cdot  2 = 9{,}8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính số trung bình, phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên; $x_1$, $x_2$, $x_3$, $x_4$ là các giá trị đại diện và $m_1$, $m_2$, $m_3$, $m_4$ là các tần số tương ứng. Tìm giá trị nhỏ nhất của biểu thức $f(a) = \\dfrac{1}{n}\\left[m_1(x_1 - a)^2 + m_2(x_2 - a)^2 + m_3(x_3 - a)^2 + m_4(x_4 - a)^2\\right]$ khi $a$ thay đổi trên $\\mathbb{R}$.",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-11.svg",
+          "answer": [
+            "81"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return rd(ps([0,10,20,30,40],[4,12,16,8]),6)})()",
+          "explanation": "Khai triển: $f(a) = a^2 - 2a\\overline{x} + \\dfrac{1}{n}\\left(m_1x_1^2 + … + m_4x_4^2\\right) = (a - \\overline{x})^2 + s^2$. Do đó $f(a) \\ge s^2$, dấu bằng xảy ra khi $a = \\overline{x}$.\nGiá trị đại diện: $5$; $15$; $25$; $35$. $\\overline{x} = \\dfrac{4 \\cdot  5 + 12 \\cdot  15 + 16 \\cdot  25 + 8 \\cdot  35}{40} = 22$.\n$s^2 = \\dfrac{4 \\cdot  17^2 + 12 \\cdot  7^2 + 16 \\cdot  3^2 + 8 \\cdot  13^2}{40} = \\dfrac{3240}{40} = 81$. Giá trị nhỏ nhất của $f(a)$ bằng $81$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tần số, nhóm chưa biết",
+          "kien_thuc": "Vận dụng công thức các số đặc trưng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu ghép nhóm ở bảng bên, $m$ là số nguyên dương. Biết tứ phân vị thứ ba $Q_3 = 37{,}5$. Tìm $m$.",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-12.svg",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e,qt=(a,m,r)=>{const n=m.reduce((x,y)=>x+y,0),t=r*n/4;let s=0;for(let i=0;i<m.length;i++){if(m[i]>0&&s+m[i]>=t-1e-9)return a[i]+(t-s)/m[i]*(a[i+1]-a[i]);s+=m[i]}};return ints(m=>nr(qt([10,20,30,40,50],[5,m,14,6],3),37.5),1,90)[0]})()",
+          "explanation": "$n = 25 + m$, $Q_3 = 37{,}5$ thuộc nhóm $[30; 40)$: $Q_3 = 30 + \\dfrac{\\dfrac{3(25 + m)}{4} - (5 + m)}{14} \\cdot  10 = 30 + \\dfrac{13{,}75 - 0{,}25m}{14} \\cdot  10$.\n$Q_3 = 37{,}5 \\Leftrightarrow 13{,}75 - 0{,}25m = 10{,}5 \\Leftrightarrow m = 13$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về mức độ phân tán",
+          "kien_thuc": "Vận dụng các số đặc trưng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên thống kê quãng đường (km) của $25$ chuyến taxi. Cước của mỗi chuyến gồm $10$ nghìn đồng phí mở cửa và $12$ nghìn đồng cho mỗi kilômét. Đổi các đầu mút của mỗi nhóm từ quãng đường sang tiền cước và giữ nguyên tần số, tính độ lệch chuẩn (đơn vị: nghìn đồng) của mẫu số liệu tiền cước.",
+          "image": "hinh/on-tap-chuong-3/gioi-cau-13.svg",
+          "answer": [
+            "38,4",
+            "38.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,ps=(a,m)=>{const n=m.reduce((x,y)=>x+y,0),t=m.reduce((s,k,i)=>s+k*(a[i]+a[i+1])/2,0)/n;return m.reduce((s,k,i)=>s+k*((a[i]+a[i+1])/2-t)**2,0)/n};return rd(Math.sqrt(ps([10,58,106,154],[8,9,8])),6)})()",
+          "explanation": "Mẫu số liệu quãng đường: giá trị đại diện $2$; $6$; $10$; $\\overline{x} = 6$; $s^2 = \\dfrac{8 \\cdot  16 + 8 \\cdot  16}{25} = 10{,}24$ nên $s = 3{,}2$ (km).\nCước $y = 12x + 10$ nên độ lệch chuẩn của tiền cước là $12 \\cdot  3{,}2 = 38{,}4$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về mức độ phân tán",
+          "kien_thuc": "Vận dụng các số đặc trưng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một xưởng có hai ca sản xuất. Khối lượng (g) các sản phẩm của mỗi ca được ghép nhóm theo cùng một cách chia nhóm. Mẫu số liệu của ca $1$ gồm $60$ sản phẩm có số trung bình $50$ và độ lệch chuẩn $2$; của ca $2$ gồm $40$ sản phẩm có số trung bình $50$ và độ lệch chuẩn $3$. Tính độ lệch chuẩn của mẫu số liệu ghép nhóm gồm cả $100$ sản phẩm (đơn vị: g, làm tròn kết quả đến hàng phần mười).",
+          "answer": [
+            "2,4",
+            "2.4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(Math.sqrt((60*4+40*9)/100),1)})()",
+          "explanation": "Hai mẫu có cùng số trung bình $50$ nên mẫu gộp cũng có số trung bình $50$. Tổng các bình phương độ lệch của mẫu gộp là $60 \\cdot  2^2 + 40 \\cdot  3^2 = 600$.\n$s^2 = \\dfrac{600}{100} = 6$ nên $s = \\sqrt{6} ≈ 2{,}4$ (g)."
+        }
+      ]
+    }
+  ]
+}

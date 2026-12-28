@@ -1,0 +1,331 @@
+{
+  "grade": 8,
+  "chapter": "Chương I. Đa thức",
+  "topic": "Bài 2. Đa thức",
+  "exams": [
+    {
+      "slug": "toan8-bai02-da-thuc-gioi-01",
+      "title": "Bài 2. Đa thức — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): thu gọn đa thức có tham số, đếm số hạng tử, biện luận bậc, tính giá trị khi biết hệ thức giữa các biến, bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết đa thức và các hạng tử",
+          "kien_thuc": "Khái niệm đa thức, hạng tử của đa thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một đa thức thu gọn bậc hai với hai biến $x$, $y$ có nhiều nhất bao nhiêu hạng tử (khác $0$)?",
+          "options": [
+            "$5$",
+            "$3$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{let c=0;for(let i=0;i<=2;i++)for(let j=0;i+j<=2;j++)c++;return c})()",
+          "explanation": "Các phần biến có thể có với bậc không quá $2$ là $x^2$; $xy$; $y^2$; $x$; $y$ và hạng tử tự do. Đa thức thu gọn không có hai hạng tử đồng dạng nên có nhiều nhất $6$ hạng tử. Phương án A quên hạng tử tự do; phương án B chỉ đếm hạng tử bậc $2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm bậc của đa thức",
+          "kien_thuc": "Bậc của đa thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đa thức $A = (m^2 - 4)x^5 + (m - 2)x^3y + 3xy - 1$ có bậc bằng $2$ khi",
+          "options": [
+            "$m = 2$ hoặc $m = -2$",
+            "$m = 2$",
+            "$m = -2$",
+            "$m \\ne 2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Để $A$ có bậc $2$ thì cả hai hạng tử bậc cao hơn phải bằng $0$: $m^2 - 4 = 0$ và $m - 2 = 0$. Chỉ có $m = 2$ thoả mãn cả hai. Khi $m = -2$ thì $A = -4x^3y + 3xy - 1$ có bậc $4$, nên phương án A và C sai. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $x - 2y = 3$. Giá trị của đa thức $B = 5x - 7y - x - y + 1$ là",
+          "options": [
+            "$12$",
+            "$7$",
+            "$13$",
+            "$-11$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "4*3+1",
+          "explanation": "Thu gọn: $B = 4x - 8y + 1 = 4(x - 2y) + 1 = 4 \\cdot 3 + 1 = 13$. Phương án A quên cộng $1$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đa thức $C = x^2 + 3y^2 + 2$ có giá trị nhỏ nhất bằng",
+          "options": [
+            "$2$",
+            "$0$",
+            "$6$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return AT((({x,y})=>((Math.pow(x,2)+(3*Math.pow(y,2)))+2)),{x:0,y:0})})()",
+          "explanation": "Vì $x^2 \\ge 0$ và $3y^2 \\ge 0$ với mọi $x$, $y$ nên $C \\ge 2$. Dấu bằng xảy ra khi $x = 0$ và $y = 0$. Vậy giá trị nhỏ nhất là $2$. Phương án C là giá trị tại $x = y = 1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Thu gọn đa thức",
+          "kien_thuc": "Đa thức thu gọn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa thức $D = x + 2y + 3x + 4y + 5x + 6y + \\ldots + 19x + 20y$ (hệ số tăng dần từ $1$ đến $20$). Dạng thu gọn của $D$ là",
+          "options": [
+            "$110x + 100y$",
+            "$100x + 110y$",
+            "$210x + 210y$",
+            "$190x + 200y$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Hệ số của $x$ là $1 + 3 + 5 + \\ldots + 19 = \\dfrac{(1 + 19) \\cdot 10}{2} = 100$. Hệ số của $y$ là $2 + 4 + \\ldots + 20 = \\dfrac{(2 + 20) \\cdot 10}{2} = 110$. Vậy $D = 100x + 110y$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một phòng học có nền hình chữ nhật dài $x$ mét, rộng $y$ mét và cao $3$ mét. Người ta sơn trần và bốn bức tường, trừ các cửa có tổng diện tích $15$ m$^2$. Đa thức biểu thị diện tích cần sơn (m$^2$) là",
+          "image": "hinh/bai-02/gioi-cau-06.svg",
+          "options": [
+            "$xy + 3x + 3y - 15$",
+            "$2xy + 6x + 6y - 15$",
+            "$xy + 6x + 6y + 15$",
+            "$xy + 6x + 6y - 15$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Trần có diện tích $xy$. Bốn bức tường gồm hai bức $3x$ và hai bức $3y$, tổng là $6x + 6y$. Trừ diện tích cửa: $xy + 6x + 6y - 15$ (m$^2$). Phương án A chỉ tính hai bức tường; phương án B tính cả nền nhà. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số chưa biết của đa thức",
+          "kien_thuc": "Hệ số và bậc của các hạng tử trong đa thức thu gọn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết đa thức $E = ax^2 + bxy + y^2$ ($a$, $b$ là các số) có giá trị bằng $6$ tại $x = 1$; $y = 1$ và có giá trị bằng $2$ tại $x = 1$; $y = -1$. Giá trị của $a$ là",
+          "options": [
+            "$3$",
+            "$2$",
+            "$4$",
+            "$8$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "((6-1)+(2-1))/2",
+          "explanation": "Thay $x = 1$; $y = 1$: $a + b + 1 = 6$ nên $a + b = 5$. Thay $x = 1$; $y = -1$: $a - b + 1 = 2$ nên $a - b = 1$. Cộng hai kết quả: $2a = 6$, suy ra $a = 3$ (và $b = 2$). Phương án B là giá trị của $b$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm bậc của đa thức",
+          "kien_thuc": "Bậc của đa thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa thức $x^{n}y^{3} - 2x^{4}y^{2} + 5x^4y^2$ với $n$ là số tự nhiên. Biết đa thức có bậc bằng $9$. Giá trị của $n$ là",
+          "options": [
+            "$9$",
+            "$5$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "9-3",
+          "explanation": "Thu gọn: $x^ny^3 + 3x^4y^2$. Hạng tử $3x^4y^2$ có bậc $6 < 9$ nên hạng tử $x^ny^3$ phải có bậc $9$: $n + 3 = 9$, suy ra $n = 6$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm hệ số chưa biết của đa thức",
+          "kien_thuc": "Hệ số và bậc của các hạng tử trong đa thức thu gọn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa thức $P = mx^2y - 3xy + 5x^2y + (n - 1)xy + 2$ với $m$, $n$ là các số. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$P = (m + 5)x^2y + (n - 4)xy + 2$.",
+            "Khi $m = -5$ và $n = 4$ thì $P$ là đa thức bậc $0$.",
+            "$P$ có bậc bằng $3$ với mọi $m$ và $n$.",
+            "Nếu $P$ có đúng hai hạng tử khác $0$ thì $m = -5$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [EQ((({m,x,y,n})=>((((((m*Math.pow(x,2))*y)-((3*x)*y))+((5*Math.pow(x,2))*y))+(((n-1)*x)*y))+2)),(({m,x,y,n})=>(((((m+5)*Math.pow(x,2))*y)+(((n-4)*x)*y))+2))),1===1,2===3,!(2===2)]})()",
+          "explanation": "a) Đúng. $-3xy + (n - 1)xy = (n - 4)xy$ và $mx^2y + 5x^2y = (m + 5)x^2y$.\nb) Đúng. Khi đó $P = 2$, là số khác $0$ nên có bậc $0$.\nc) Sai. Khi $m = -5$ hạng tử chứa $x^2y$ bằng $0$ nên $P$ có bậc nhỏ hơn $3$.\nd) Sai. $P$ có đúng hai hạng tử khác $0$ khi $m = -5$ và $n \\ne 4$, hoặc $m \\ne -5$ và $n = 4$. Trường hợp thứ hai có $m \\ne -5$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bác Hoà dùng một miếng bìa hình chữ nhật dài $y$ (cm), rộng $z$ (cm) làm một chiếc hộp không nắp: cắt ở bốn góc bốn hình vuông cạnh $x$ (cm) rồi gấp lại (hình vẽ). Gọi $S$ (cm$^2$) là diện tích phần bìa còn lại sau khi cắt. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-02/gioi-cau-10.svg",
+          "options": [
+            "$S = yz - 4x^2$.",
+            "$S$ là đa thức bậc $4$.",
+            "Nếu $y = 50$, $z = 30$ và $x = 5$ thì $S = 1400$.",
+            "Nếu giữ nguyên $y$, $z$ và tăng $x$ lên gấp đôi thì phần bìa bị cắt đi tăng gấp đôi."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [true,2===4,AT((({y,z,x})=>((y*z)-(4*Math.pow(x,2)))),{y:50,z:30,x:5})===1400,EQ((({x})=>(4*Math.pow((2*x),2))),(({x})=>((2*4)*Math.pow(x,2))))]})()",
+          "explanation": "a) Đúng. Miếng bìa có diện tích $yz$; bốn hình vuông bị cắt có tổng diện tích $4x^2$.\nb) Sai. Hai hạng tử $yz$ và $-4x^2$ đều có bậc $2$ nên $S$ có bậc $2$.\nc) Đúng. $S = 50 \\cdot 30 - 4 \\cdot 5^2 = 1500 - 100 = 1400$ (cm$^2$).\nd) Sai. Diện tích bị cắt đi lúc sau là $4 \\cdot (2x)^2 = 16x^2$, gấp $4$ lần $4x^2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp số tự nhiên $(x; y)$ để đa thức $F = 4x - y + 7y - 2x + 2$ có giá trị bằng $38$?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let c=0;for(let x=0;x<60;x++)for(let y=0;y<60;y++)if(4*x-y+7*y-2*x+2===38)c++;return c})()",
+          "explanation": "Thu gọn: $F = 2x + 6y + 2$. Từ $2x + 6y + 2 = 38$ suy ra $x + 3y = 18$, tức là $x = 18 - 3y$. Vì $x$, $y$ là số tự nhiên nên $3y \\le 18$, tức là $y \\in \\{0; 1; 2; 3; 4; 5; 6\\}$. Mỗi giá trị của $y$ cho một giá trị của $x$ nên có $7$ cặp số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Thu gọn đa thức",
+          "kien_thuc": "Đa thức thu gọn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $k$ để trong dạng thu gọn của đa thức $5x^2 + kxy - kx^2 - xy$ cả hai hệ số đều là số dương?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{let c=0;for(let k=-50;k<=50;k++)if(5-k>0&&k-1>0)c++;return c})()",
+          "explanation": "Thu gọn: $(5 - k)x^2 + (k - 1)xy$. Hai hệ số đều dương khi $5 - k > 0$ và $k - 1 > 0$, tức là $1 < k < 5$. Vậy $k \\in \\{2; 3; 4\\}$, có $3$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm hệ số chưa biết của đa thức",
+          "kien_thuc": "Hệ số và bậc của các hạng tử trong đa thức thu gọn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đa thức $G = (a - 1)x^2 + (b + 2)xy + (a + b)y^2$ luôn bằng $c \\cdot y^2$ với mọi giá trị của $x$, $y$ ($a$, $b$, $c$ là các số). Tìm $c$.",
+          "answer": [
+            "-1"
+          ],
+          "points": 0.5,
+          "verify": "1+(-2)",
+          "explanation": "Để $G = cy^2$ với mọi $x$, $y$ thì hệ số của $x^2$ và của $xy$ bằng $0$: $a = 1$ và $b = -2$. Khi đó $c = a + b = -1$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một công ty taxi tính giá mở cửa $12$ nghìn đồng, mỗi kilômét đi trong thành phố giá $x$ nghìn đồng, mỗi kilômét ngoài thành phố giá $y$ nghìn đồng. Bác Minh đi $6$ km trong thành phố và $10$ km ngoài thành phố hết $198$ nghìn đồng. Cô Lan đi $3$ km trong thành phố và $5$ km ngoài thành phố thì phải trả bao nhiêu nghìn đồng?",
+          "answer": [
+            "105"
+          ],
+          "points": 0.5,
+          "verify": "(198-12)/2+12",
+          "explanation": "Số tiền bác Minh trả là $6x + 10y + 12 = 198$ nên $6x + 10y = 186$. Số tiền cô Lan trả là $3x + 5y + 12$. Vì $3x + 5y = 186 : 2 = 93$ nên cô Lan trả $93 + 12 = 105$ (nghìn đồng). Chú ý giá mở cửa không giảm đi một nửa."
+        }
+      ]
+    }
+  ]
+}

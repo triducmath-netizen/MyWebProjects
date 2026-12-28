@@ -1,0 +1,315 @@
+@chapter Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@topic Bài 9. Dấu hiệu chia hết
+@file bai-09-dau-hieu-chia-het
+@slug bai9-dau-hieu-chia-het
+@hinh bai-09
+@t1 Nhận biết số chia hết cho 2, cho 5 | Dấu hiệu chia hết cho 2, cho 5
+@t2 Nhận biết số chia hết cho 3, cho 9 | Dấu hiệu chia hết cho 9, cho 3
+@t3 Tìm chữ số chưa biết | Thay chữ số để được số chia hết cho 2, 3, 5, 9
+@t4 Lập số thoả mãn điều kiện chia hết | Lập số từ các chữ số cho trước, đếm số
+@t5 Xét tính chia hết của tổng, hiệu và số dư | Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng
+@t6 Bài toán thực tế về dấu hiệu chia hết | Vận dụng dấu hiệu chia hết vào thực tế
+
+## tb DBCAACBD nhận biết các dấu hiệu chia hết cho 2, 5, 3, 9, tìm chữ số chưa biết và bài toán chia đều trong thực tế.
+#NB t1 TD
+Q Số nào sau đây chia hết cho $5$?
+* $2 035$
+- $5 552$
+- $3 054$
+- $5 001$
+V [2035,5552,3054,5001].map(x=>x%5===0)
+E Số $2 035$ có chữ số tận cùng là $5$ nên chia hết cho $5$. Các số còn lại có chữ số tận cùng là $2$; $4$; $1$ nên không chia hết cho $5$.
+#NB t1 TD
+Q Các số có chữ số tận cùng là chữ số nào sau đây thì chia hết cho cả $2$ và $5$?
+* $0$
+- $5$
+- $2$
+- $8$
+V [0,5,2,8].map(c=>(120+c)%2===0&&(120+c)%5===0)
+E Số chia hết cho $2$ có tận cùng là $0; 2; 4; 6; 8$; số chia hết cho $5$ có tận cùng là $0; 5$. Vậy số chia hết cho cả $2$ và $5$ có tận cùng là $0$.
+#NB t2 TD
+Q Số nào sau đây chia hết cho $9$?
+* $1 278$
+- $2 019$
+- $1 009$
+- $3 457$
+V [1278,2019,1009,3457].map(x=>x%9===0)
+E Số $1 278$ có tổng các chữ số $1 + 2 + 7 + 8 = 18 ⋮ 9$ nên chia hết cho $9$. Tổng các chữ số của ba số còn lại là $12$; $10$; $19$, đều không chia hết cho $9$.
+#NB t2 TD
+Q Muốn biết một số có chia hết cho $3$ hay không, ta xét
+* tổng các chữ số của số đó
+- chữ số tận cùng của số đó
+- chữ số đầu tiên của số đó
+- số các chữ số của số đó
+E Các số có tổng các chữ số chia hết cho $3$ thì chia hết cho $3$ và chỉ những số đó mới chia hết cho $3$. Chữ số tận cùng dùng để xét tính chia hết cho $2$ và cho $5$.
+#TH t2 TD
+Q Số nào sau đây chia hết cho $3$ nhưng không chia hết cho $9$?
+* $5 241$
+- $4 536$
+- $2 153$
+- $9 081$
+V [5241,4536,2153,9081].map(x=>x%3===0&&x%9!==0)
+E Tổng các chữ số của $5 241$ là $12$, chia hết cho $3$ nhưng không chia hết cho $9$. Các số $4 536$ và $9 081$ có tổng các chữ số là $18$ nên chia hết cho $9$; $2 153$ có tổng là $11$ nên không chia hết cho $3$.
+#TH t5 TD
+Q Không thực hiện phép tính, hãy cho biết tổng nào sau đây chia hết cho $2$.
+* $1 954 + 2 020$
+- $1 945 + 2 020$
+- $1 968 + 1 975$
+- $2 021 + 1 930$
+V [1954+2020,1945+2020,1968+1975,2021+1930].map(x=>x%2===0)
+E $1 954$ và $2 020$ có chữ số tận cùng là $4$ và $0$ nên đều chia hết cho $2$, do đó tổng chia hết cho $2$. Mỗi tổng còn lại có đúng một số hạng không chia hết cho $2$ nên tổng không chia hết cho $2$.
+#TH t3 TD
+Q Chữ số nào sau đây thay cho dấu $*$ để số $\overline{47*}$ chia hết cho $3$?
+* $1$
+- $3$
+- $5$
+- $0$
+V [1,3,5,0].map(c=>(470+c)%3===0)
+E Tổng các chữ số là $4 + 7 + * = 11 + *$. Thay $* = 1$ được tổng $12 ⋮ 3$. Các chữ số $3$; $5$; $0$ cho tổng $14$; $16$; $11$, không chia hết cho $3$.
+#TH t6 MH tt
+Q Có $145$ quyển vở được chia đều cho các tổ, không thừa quyển nào. Số tổ có thể là
+* $5$
+- $2$
+- $3$
+- $9$
+V [5,2,3,9].map(n=>145%n===0)
+E $145$ có chữ số tận cùng là $5$ nên chia hết cho $5$, không chia hết cho $2$. Tổng các chữ số là $10$, không chia hết cho $3$ và không chia hết cho $9$. Vậy chỉ có thể chia cho $5$ tổ.
+#TH t2 TD
+Q Cho số $6 840$. Xét tính đúng sai của các khẳng định sau:
++ Số đã cho chia hết cho $2$. || Chữ số tận cùng là $0$ nên chia hết cho $2$.
+- Số đã cho không chia hết cho $5$. || Chữ số tận cùng là $0$ nên chia hết cho $5$.
++ Số đã cho chia hết cho $9$. || Tổng các chữ số là $6 + 8 + 4 + 0 = 18 ⋮ 9$.
++ Số đã cho chia hết cho $3$. || Tổng các chữ số là $18 ⋮ 3$.
+V [6840%2===0,6840%5!==0,6840%9===0,6840%3===0]
+#TH t6 MH,GT tt
+Q Bảng bên ghi số học sinh bốn khối của một trường đi tham quan. Mỗi khối chia đều học sinh của khối mình vào các xe (không thừa bạn nào). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Khối','6','7','8','9'],['Số học sinh','216','205','234','190']]}
+- Khối 7 có thể chia đều vào $2$ xe. || $205$ có chữ số tận cùng là $5$ nên không chia hết cho $2$.
++ Khối 9 có thể chia đều vào $5$ xe. || $190$ có chữ số tận cùng là $0$ nên chia hết cho $5$.
+- Khối 6 không thể chia đều vào $9$ xe. || $2 + 1 + 6 = 9 ⋮ 9$ nên $216 ⋮ 9$, chia đều được.
+- Có đúng một khối chia đều được vào $3$ xe. || $216$ và $234$ có tổng các chữ số đều bằng $9$ nên chia hết cho $3$: có hai khối là khối 6 và khối 8. ($205$ và $190$ có tổng các chữ số là $7$ và $10$.)
+V (t=>[t[1]%2===0,t[3]%5===0,t[0]%9!==0,t.filter(x=>x%3===0).length===1])(D[1].map(Number))
+#TH t1 TD
+Q Trong các số $324$; $248$; $2 020$; $2 025$; $1 735$; $907$, có bao nhiêu số chia hết cho $5$?
+A 3
+V [324,248,2020,2025,1735,907].filter(x=>x%5===0).length
+E Các số có chữ số tận cùng là $0$ hoặc $5$ là $2 020$; $2 025$; $1 735$. Vậy có $3$ số.
+#TH t3 TD
+Q Tìm chữ số thay cho dấu $*$ để số $\overline{38*}$ chia hết cho $9$.
+A 7
+V rg(0,9).filter(c=>(380+c)%9===0)[0]
+E Tổng các chữ số là $3 + 8 + * = 11 + *$. Vì $*$ là chữ số nên tổng từ $11$ đến $20$, chỉ có $18$ chia hết cho $9$. Vậy $* = 18 - 11 = 7$.
+#VD t4 TD,GQ
+Q Từ ba chữ số $3; 0; 4$, viết được bao nhiêu số có ba chữ số khác nhau chia hết cho $5$?
+A 2
+V rg(100,999).filter(x=>eqs(dig(x),[3,0,4])&&x%5===0).length
+E Số chia hết cho $5$ phải có tận cùng là $0$ (không có chữ số $5$). Hai chữ số còn lại là $3$ và $4$: được $340$ và $430$. Vậy có $2$ số.
+#VD t6 MH,GQ tt
+Q Bác nông dân trồng dừa thành một hàng trên bờ đất dài $117$ m, hai cây liền nhau cách nhau $9$ m, hai đầu bờ đất đều có cây. Bác cần bao nhiêu cây dừa?
+A 14
+V 117/9+1
+N Vẽ hàng cây sẽ làm lộ số cây cần tìm
+E $1 + 1 + 7 = 9 ⋮ 9$ nên $117 ⋮ 9$, trồng được như vậy. Số khoảng cách là $117 : 9 = 13$. Vì trồng cả hai đầu nên số cây là $13 + 1 = 14$.
+
+## kha ACDBBDAC kết hợp nhiều dấu hiệu chia hết, tìm chữ số chưa biết, lập số theo điều kiện và bài toán thực tế.
+#TH t2 TD
+Q Trong các số sau, số nào chia hết cho cả $2$, $3$ và $5$?
+* $1 740$
+- $1 725$
+- $1 730$
+- $1 734$
+V [1740,1725,1730,1734].map(x=>x%2===0&&x%3===0&&x%5===0)
+E Số chia hết cho cả $2$ và $5$ có tận cùng là $0$: chỉ có $1 740$ và $1 730$. Tổng các chữ số của $1 740$ là $12 ⋮ 3$, của $1 730$ là $11 ⋮̸ 3$. Vậy chọn $1 740$.
+#TH t5 TD
+Q Không thực hiện phép tính, hãy cho biết hiệu nào sau đây **không** chia hết cho $5$.
+* $2 025 - 1 954$
+- $1 995 - 1 930$
+- $2 020 - 945$
+- $3 000 - 1 235$
+V [2025-1954,1995-1930,2020-945,3000-1235].map(x=>x%5!==0)
+E $2 025 ⋮ 5$ nhưng $1 954 ⋮̸ 5$ nên $(2 025 - 1 954) ⋮̸ 5$. Trong các hiệu còn lại, cả số bị trừ và số trừ đều có tận cùng là $0$ hoặc $5$ nên hiệu chia hết cho $5$.
+#VD t3 TD,GQ
+Q Có bao nhiêu chữ số thay được cho dấu $*$ để số $\overline{5*2}$ chia hết cho $3$?
+* $3$
+- $4$
+- $2$
+- $10$
+V rg(0,9).filter(c=>(502+10*c)%3===0).length
+E Tổng các chữ số là $5 + * + 2 = 7 + *$. Tổng này chia hết cho $3$ khi $* ∈ \{2; 5; 8\}$: $9$; $12$; $15$. Vậy có $3$ chữ số.
+#VD t5 TD,GQ
+Q Số $3 527$ chia cho $9$ có số dư là
+* $8$
+- $1$
+- $7$
+- $5$
+M Yêu cầu vận dụng: số dư khi chia cho 9 bằng số dư của tổng các chữ số
+V 3527%9
+E Một số bằng tổng các chữ số của nó cộng với một số chia hết cho $9$. Tổng các chữ số của $3 527$ là $3 + 5 + 2 + 7 = 17$, chia cho $9$ dư $8$ nên $3 527$ chia cho $9$ dư $8$.
+#VD t4 TD,GQ
+Q Dùng cả ba chữ số $2; 5; 8$ viết các số có ba chữ số khác nhau. Có bao nhiêu số chia hết cho $2$?
+* $4$
+- $2$
+- $6$
+- $3$
+V rg(100,999).filter(x=>eqs(dig(x),[2,5,8])&&x%2===0).length
+E Chữ số tận cùng là $2$ hoặc $8$. Các số đó là $582; 852; 258; 528$, có $4$ số. Phương án @3 đếm tất cả các số lập được.
+#TH t2 TD
+Q Khẳng định nào sau đây đúng?
+* Mọi số chia hết cho $9$ đều chia hết cho $3$
+- Mọi số chia hết cho $3$ đều chia hết cho $9$
+- Mọi số có chữ số tận cùng là $3$ đều chia hết cho $3$
+- Mọi số có chữ số tận cùng là $9$ đều chia hết cho $9$
+V (L=>[L.every(x=>x%9||x%3===0),L.every(x=>x%3||x%9===0),L.every(x=>x%10!==3||x%3===0),L.every(x=>x%10!==9||x%9===0)])(rg(1,200))
+E $x = 9k = 3 \cdot (3k)$ nên $x ⋮ 3$. Các khẳng định khác sai: $12 ⋮ 3$ nhưng $12 ⋮̸ 9$; số $13$ không chia hết cho $3$; số $19$ không chia hết cho $9$.
+#TH t6 MH tt
+Q Một cửa hàng xếp $1 314$ quả trứng vào các hộp giống nhau, vừa hết không thừa quả nào. Loại hộp nào sau đây **không** thể dùng?
+* Hộp $5$ quả
+- Hộp $2$ quả
+- Hộp $3$ quả
+- Hộp $9$ quả
+V [5,2,3,9].map(n=>1314%n!==0)
+E $1 314$ có tận cùng là $4$ nên chia hết cho $2$, không chia hết cho $5$. Tổng các chữ số là $9$ nên $1 314$ chia hết cho $9$ và cho $3$. Vậy không thể dùng hộp $5$ quả.
+#VD t6 MH,GQ tt
+Q Biển số xe của bác Hùng có bốn chữ số $\overline{72a5}$. Biết số đó chia hết cho $9$, chữ số $a$ là
+* $4$
+- $5$
+- $2$
+- $0$
+V rg(0,9).filter(a=>(7205+10*a)%9===0)[0]
+E Tổng các chữ số là $7 + 2 + a + 5 = 14 + a$. Vì $14 ≤ 14 + a ≤ 23$ và tổng chia hết cho $9$ nên $14 + a = 18$, suy ra $a = 4$.
+#VD t3 TD,GQ
+Q Cho số $n = \overline{63x}$ với $x$ là chữ số. Xét tính đúng sai của các khẳng định sau:
+- Có đúng $4$ chữ số $x$ để $n ⋮ 2$. || $x ∈ \{0; 2; 4; 6; 8\}$, có $5$ chữ số.
++ Nếu $n ⋮ 9$ thì $x = 0$ hoặc $x = 9$. || Tổng các chữ số là $9 + x$, chia hết cho $9$ khi $x = 0$ hoặc $x = 9$.
++ Có đúng một chữ số $x$ để $n$ chia hết cho cả $2$ và $5$. || $n$ phải có tận cùng là $0$ nên $x = 0$.
+- Nếu $n ⋮ 5$ thì $n ⋮ 3$. || Với $x = 5$ thì $635 ⋮ 5$ nhưng tổng các chữ số là $14 ⋮̸ 3$.
+V (L=>[L.filter(x=>(630+x)%2===0).length===4,eqs(L.filter(x=>(630+x)%9===0),[0,9]),L.filter(x=>(630+x)%10===0).length===1,L.every(x=>(630+x)%5||(630+x)%3===0)])(rg(0,9))
+#VD t6 MH,GQ,GT tt
+Q Kho hàng có bốn lô bút với số lượng ghi ở bảng bên. Bút được đóng thành các hộp như nhau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Lô','A','B','C','D'],['Số bút (cái)','1 350','2 412','1 235','3 105']]}
++ Lô A đóng vừa hết vào các hộp $9$ cái. || $1 + 3 + 5 + 0 = 9 ⋮ 9$ nên $1 350 ⋮ 9$.
++ Gộp lô A và lô B thì đóng vừa hết vào các hộp $9$ cái. || $2 + 4 + 1 + 2 = 9$ nên $2 412 ⋮ 9$; cả hai số hạng chia hết cho $9$ thì tổng chia hết cho $9$.
+- Gộp lô B và lô C thì đóng vừa hết vào các hộp $3$ cái. || $2 412 ⋮ 3$ nhưng $1 + 2 + 3 + 5 = 11 ⋮̸ 3$ nên $1 235 ⋮̸ 3$, tổng không chia hết cho $3$.
++ Có đúng ba lô đóng vừa hết vào các hộp $5$ cái. || Các số $1 350$; $1 235$; $3 105$ có tận cùng là $0$ hoặc $5$; số $2 412$ thì không.
+V (t=>[t[0]%9===0,(t[0]+t[1])%9===0,(t[1]+t[2])%3===0,t.filter(x=>x%5===0).length===3])(D[1].map(s=>Number(String(s).replace(/\D/g,''))))
+#TH t1 TD
+Q Có bao nhiêu số tự nhiên có hai chữ số chia hết cho cả $2$ và $5$?
+A 9
+V rg(10,99).filter(x=>x%10===0).length
+E Các số đó có tận cùng là $0$: $10; 20; 30; \ldots; 90$. Có $9$ số.
+#VD t3 TD,GQ
+Q Biết số $\overline{4a7b}$ chia hết cho cả $2$, $5$ và $9$. Tính $a + b$.
+A 7
+V (L=>L.length===1?L[0]:L)(rg(0,9).flatMap(a=>rg(0,9).filter(b=>(4070+100*a+b)%90===0).map(b=>a+b)))
+E Số chia hết cho cả $2$ và $5$ nên $b = 0$. Tổng các chữ số là $4 + a + 7 + 0 = 11 + a$, chia hết cho $9$ nên $11 + a = 18$, $a = 7$. Vậy $a + b = 7$.
+#TH t4 TD
+Q Tìm số lớn nhất có ba chữ số khác nhau chia hết cho $5$.
+A 985
+V Math.max(...rg(100,999).filter(x=>new Set(dig(x)).size===3&&x%5===0))
+E Để số lớn nhất, chọn chữ số hàng trăm là $9$, hàng chục là $8$. Chữ số tận cùng là $0$ hoặc $5$, chọn $5$. Số cần tìm là $985$.
+#VD t6 MH,GQ tt
+Q Khối 6 có $290$ học sinh đi dã ngoại. Cô phụ trách muốn chia đều học sinh thành $9$ nhóm nhưng không được. Cần thêm ít nhất bao nhiêu học sinh để chia đều được?
+A 7
+V rg(0,9).find(k=>(290+k)%9===0)
+E $2 + 9 + 0 = 11$, chia cho $9$ dư $2$ nên $290$ chia cho $9$ dư $2$. Cần thêm ít nhất $9 - 2 = 7$ học sinh ($297$ có tổng các chữ số là $18 ⋮ 9$).
+
+## gioi CBDADACB lập và đếm số theo nhiều điều kiện chia hết, tìm chữ số, suy luận về số dư và bài toán thực tế.
+#VD t3 TD,GQ
+Q Có bao nhiêu cặp chữ số $(a; b)$ để số $\overline{2a5b}$ chia hết cho cả $5$ và $9$?
+* $2$
+- $1$
+- $3$
+- $4$
+V rg(0,9).flatMap(a=>rg(0,9).filter(b=>(2050+100*a+b)%45===0)).length
+E $b = 0$ hoặc $b = 5$. Với $b = 0$: tổng các chữ số là $7 + a$ chia hết cho $9$ nên $a = 2$. Với $b = 5$: tổng là $12 + a$ chia hết cho $9$ nên $a = 6$. Có $2$ cặp: $(2; 0)$ và $(6; 5)$.
+#VD t4 TD,GQ
+Q Từ các chữ số $5; 0; 4; 2$, viết được bao nhiêu số có ba chữ số khác nhau chia hết cho $3$?
+* $8$
+- $4$
+- $6$
+- $10$
+V rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[5,0,4,2].includes(c))&&x%3===0).length
+E Các bộ ba chữ số khác nhau là $5; 0; 4$ (tổng $9$), $0; 4; 2$ (tổng $6$), $5; 0; 2$ (tổng $7$), $5; 4; 2$ (tổng $11$). Chỉ hai bộ đầu có tổng chia hết cho $3$, mỗi bộ lập được $4$ số: $450; 405; 540; 504$ và $420; 402; 240; 204$. Vậy có $8$ số. Phương án @2 chỉ xét một bộ.
+#VD t5 TD,GQ
+Q Số $11\ldots1$ (gồm $20$ chữ số $1$) chia cho $9$ có số dư là
+* $2$
+- $1$
+- $0$
+- $8$
+V 20%9
+E Tổng các chữ số của số đó là $20$. Số đó bằng tổng các chữ số cộng với một số chia hết cho $9$ nên chia cho $9$ có cùng số dư với $20$, tức là dư $2$.
+#VD t1 TD,GQ
+Q Có bao nhiêu số tự nhiên từ $1$ đến $100$ chia hết cho $2$ hoặc chia hết cho $5$?
+* $60$
+- $70$
+- $50$
+- $10$
+V rg(1,100).filter(x=>x%2===0||x%5===0).length
+E Có $50$ số chia hết cho $2$, $20$ số chia hết cho $5$, $10$ số chia hết cho cả $2$ và $5$ (tận cùng là $0$) được tính hai lần. Vậy có $50 + 20 - 10 = 60$ số. Phương án @2 quên trừ $10$ số tính hai lần.
+#TH t2 TD
+Q Khẳng định nào sau đây đúng với mọi số có ba chữ số $\overline{abc}$ chia hết cho $9$?
+* Số $\overline{cba}$ cũng chia hết cho $9$ (với $c \ne 0$)
+- Số $\overline{abc}$ có chữ số tận cùng là $9$
+- Tổng $a + b + c$ luôn bằng $9$
+- Số $\overline{abc}$ chia hết cho $2$
+V (L=>[L.every(x=>x%10===0||Number([...String(x)].reverse().join(''))%9===0),L.every(x=>x%10===9),L.every(x=>sum(dig(x))===9),L.every(x=>x%2===0)])(rg(100,999).filter(x=>x%9===0))
+E Đổi thứ tự các chữ số thì tổng các chữ số không đổi nên số $\overline{cba}$ vẫn chia hết cho $9$. Ví dụ $495 ⋮ 9$ có tổng các chữ số là $18$, tận cùng là $5$ và là số lẻ nên các phương án còn lại sai.
+#VD t3 TD,GQ
+Q Biết số $\overline{7a4}$ chia hết cho $3$ nhưng không chia hết cho $9$. Có bao nhiêu chữ số $a$ thoả mãn?
+* $2$
+- $3$
+- $4$
+- $1$
+V rg(0,9).filter(a=>(704+10*a)%3===0&&(704+10*a)%9!==0).length
+E Tổng các chữ số là $11 + a$. $11 + a ⋮ 3$ khi $a ∈ \{1; 4; 7\}$, tổng là $12; 15; 18$. Loại $a = 7$ vì $18 ⋮ 9$. Còn $2$ chữ số là $1$ và $4$. Phương án @2 quên loại $a = 7$.
+#VD t6 MH,GQ tt
+Q Mã mở khoá tủ là số có bốn chữ số $\overline{x35y}$, chia hết cho cả $2$, $5$ và $3$. Số mã khác nhau có thể có là
+* $3$
+- $4$
+- $6$
+- $1$
+V rg(1,9).flatMap(x=>rg(0,9).filter(y=>(1000*x+350+y)%30===0)).length
+E $y = 0$ vì số chia hết cho cả $2$ và $5$. Tổng các chữ số là $x + 8$ chia hết cho $3$, với $x$ từ $1$ đến $9$ thì $x ∈ \{1; 4; 7\}$. Vậy có $3$ mã: $1 350; 4 350; 7 350$.
+#VD t6 MH,GQ,GT tt
+Q Trên một bàn cờ số (hình vẽ bên), quân cờ bắt đầu ở ô số $24$, mỗi bước đi sang một ô chung cạnh có số chia hết cho $3$ và không quay lại ô cũ. Quân cờ có thể đi đến ô nào sau đây?
+F {bd:[['24','51','70'],['35','132','88'],['207','405','91'],['46','53','222']]}
+* Ô số $207$
+- Ô số $222$
+- Ô số $88$
+- Ô số $46$
+V ((g)=>{const s=new Set(['0,0']),q=[[0,0]];while(q.length){const [r,c]=q.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const x=r+a,y=c+b;if(g[x]&&g[x][y]&&g[x][y]%3===0&&!s.has(x+','+y)){s.add(x+','+y);q.push([x,y])}})}const L=[...s].map(k=>{const [a,b]=k.split(',');return g[a][b]});return [207,222,88,46].map(x=>L.includes(x))})(D)
+E Các số chia hết cho $3$ là $24; 51; 132; 207; 405; 222$. Đường đi là $24 → 51 → 132 → 405 → 207$. Ô $222$ chỉ kề với các ô $53$ và $91$, đều không chia hết cho $3$ nên không đến được.
+#VD t5 TD,GQ
+Q Cho $A = 10^{15} + 8$ và $B = 10^{15} + 5$. Xét tính đúng sai của các khẳng định sau:
++ $A ⋮ 9$. || $A$ có tổng các chữ số là $1 + 8 = 9 ⋮ 9$.
++ $B ⋮ 5$. || $B$ có chữ số tận cùng là $5$.
+- $B ⋮ 9$. || Tổng các chữ số của $B$ là $1 + 5 = 6 ⋮̸ 9$.
++ $(A + B) ⋮ 3$. || $A ⋮ 9$ nên $A ⋮ 3$; $B$ có tổng các chữ số là $6 ⋮ 3$ nên $B ⋮ 3$. Vậy $(A + B) ⋮ 3$.
+V (()=>{const A=10n**15n+8n,B=10n**15n+5n;return [A%9n===0n,B%5n===0n,B%9n===0n,(A+B)%3n===0n]})()
+#VD t6 MH,GQ tt
+Q Sân vận động có $\overline{4a8b}$ ghế ($a, b$ là các chữ số). Người ta chia đều số ghế vào $5$ khu; số ghế cũng chia đều được vào $9$ khu. Xét tính đúng sai của các khẳng định sau:
+- $b$ chỉ có thể là $0$. || $\overline{4a8b} ⋮ 5$ nên $b = 0$ hoặc $b = 5$.
++ Nếu $b = 0$ thì $a = 6$. || $4 + a + 8 + 0 = 12 + a$ chia hết cho $9$ nên $a = 6$.
+- Chỉ có một số ghế thoả mãn các điều kiện trên. || Nếu $b = 0$ thì số ghế là $4 680$; nếu $b = 5$ thì $17 + a$ chia hết cho $9$ nên $a = 1$, số ghế là $4 185$. Vậy có hai số.
+- Nếu số ghế là số chẵn thì sân có $4 860$ ghế. || Số ghế chẵn thì $b = 0$, $a = 6$, số ghế là $4 680$ chứ không phải $4 860$.
+V (L=>[L.every(x=>x%10===0),L.filter(x=>x%10===0).every(x=>x===4680),L.length===1,L.filter(x=>x%2===0)[0]===4860])(rg(0,9).flatMap(a=>rg(0,9).map(b=>4080+100*a+b)).filter(x=>x%45===0))
+#VD t4 TD,GQ
+Q Tìm số tự nhiên nhỏ nhất có ba chữ số khác nhau chia hết cho cả $2$ và $9$.
+A 108
+V rg(100,999).find(x=>new Set(dig(x)).size===3&&x%18===0)
+E Chọn chữ số hàng trăm là $1$, hàng chục là $0$: số $\overline{10c}$ có tổng các chữ số $1 + c ⋮ 9$ nên $c = 8$. Số $108$ có tận cùng là $8$ nên chia hết cho $2$. Vậy số cần tìm là $108$.
+#VDC t4 TD,GQ
+Q Có bao nhiêu số có ba chữ số chia hết cho cả $2$ và $5$ nhưng **không** chia hết cho $3$?
+A 60
+V rg(100,999).filter(x=>x%10===0&&x%3!==0).length
+E Các số có ba chữ số chia hết cho cả $2$ và $5$ là $100; 110; \ldots; 990$, có $90$ số, dạng $\overline{ab0}$. Số $\overline{ab0} ⋮ 3$ khi $\overline{ab} ⋮ 3$: các số có hai chữ số chia hết cho $3$ là $12; 15; \ldots; 99$, có $30$ số. Vậy còn $90 - 30 = 60$ số.
+#VDC t5 TD,GQ
+Q Viết liên tiếp các số từ $1$ đến $30$ ta được số $M = 123\ldots 2930$. Tìm số dư khi chia $M$ cho $9$.
+A 6
+V sum(rg(1,30).flatMap(x=>dig(x)))%9
+E Tính tổng các chữ số của $M$. Các số từ $1$ đến $9$ có tổng chữ số $45$. Các số từ $10$ đến $19$: $10 \cdot 1 + 45 = 55$. Các số từ $20$ đến $29$: $10 \cdot 2 + 45 = 65$. Số $30$ có tổng $3$. Tổng cộng $45 + 55 + 65 + 3 = 168$, và $168 = 9 \cdot 18 + 6$ nên $M$ chia cho $9$ dư $6$.
+#VD t6 MH,GQ tt
+Q Số học sinh một trường là số có ba chữ số, chữ số hàng trăm là $7$. Nếu xếp hàng $2$, hàng $5$, hàng $9$ thì đều vừa đủ hàng. Trường có bao nhiêu học sinh?
+A 720
+V rg(700,799).filter(x=>x%2===0&&x%5===0&&x%9===0)[0]
+E Số học sinh chia hết cho cả $2$ và $5$ nên tận cùng là $0$, có dạng $\overline{7a0}$. Tổng các chữ số $7 + a$ chia hết cho $9$ nên $a = 2$. Trường có $720$ học sinh.

@@ -1,0 +1,340 @@
+@chapter Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+@topic Ôn tập Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+@file on-tap-chuong-2
+@slug on-tap-chuong2-bat-phuong-trinh-bac-nhat-hai-an
+@hinh on-tap-chuong-2
+@t1 Nhận biết bất phương trình, hệ bất phương trình bậc nhất hai ẩn | Khái niệm bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+@t2 Kiểm tra và tìm nghiệm | Nghiệm của bất phương trình, hệ bất phương trình
+@t3 Xác định miền nghiệm | Biểu diễn miền nghiệm trên mặt phẳng toạ độ
+@t4 Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác | Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác
+@t5 Đếm nghiệm nguyên, tìm tham số | Điều kiện để cặp số là nghiệm
+@t6 Lập mô hình và chọn phương án tối ưu trong thực tế | Vận dụng bất phương trình, hệ bất phương trình bậc nhất hai ẩn
+
+## tb CDABDBAC ôn khái niệm, nghiệm, miền nghiệm của bất phương trình và hệ bất phương trình bậc nhất hai ẩn.
+#NB t1 TD
+Q Bất phương trình nào sau đây không phải là bất phương trình bậc nhất hai ẩn $x$, $y$?
+* $x + \dfrac{2}{y} < 1$
+- $x - 3y > 0$
+- $0x + 2y ≤ 1$
+- $2x ≥ 5y$
+E Bất phương trình ở phương án @1 có ẩn $y$ ở mẫu nên không có dạng $ax + by < c$. Phương án @3 có $a = 0$, $b = 2 ≠ 0$ nên vẫn là bất phương trình bậc nhất hai ẩn; phương án @4 viết lại được thành $2x - 5y ≥ 0$.
+#NB t2 TD bm
+Q Cặp số nào sau đây là một nghiệm của bất phương trình $3x - 2y < -1$?
+* $(0; 1)$
+- $(1; 1)$
+- $(1; 2)$
+- $(0; 0)$
+V [[0,1],[1,1],[1,2],[0,0]].map(([x,y])=>3*x-2*y<-1)
+E Với $(0; 1)$: $3 · 0 - 2 · 1 = -2 < -1$ (đúng). Với $(1; 2)$: $3 - 4 = -1$, không nhỏ hơn $-1$. Hai cặp số còn lại cho giá trị $1$ và $0$.
+#NB t1 TD
+Q Hệ nào sau đây không phải là hệ bất phương trình bậc nhất hai ẩn?
+* ${{x + y ≤ 1 | x^2 - y > 0}}$
+- ${{x > 0 | y ≥ 1}}$
+- ${{x - y ≤ 0 | 2x + y > 3 | y ≤ 5}}$
+- ${{x ≤ 2y | x + y > 1}}$
+E Hệ ở phương án @1 có bất phương trình $x^2 - y > 0$ chứa $x^2$ nên không phải là hệ bất phương trình bậc nhất hai ẩn. Ba hệ còn lại đều gồm các bất phương trình bậc nhất hai ẩn.
+#TH t3 GT
+Q Phần được tô màu (không kể đường thẳng bờ vẽ nét đứt) ở hình bên biểu diễn miền nghiệm của bất phương trình nào sau đây?
+F mien([-2.5,5,-3,3],[[-1,2,-2]],{nd:[0],u:42,them:{xt:[2],yt:[[-1,'−1','r']]}})
+* $x - 2y > 2$
+- $x - 2y < 2$
+- $x - 2y ≥ 2$
+- $2x - y > 2$
+V [[1,-2,1,0],[1,-2,-1,0],[1,-2,1,1],[2,-1,1,0]].map(([a,b,s,e])=>2*a===2&&-b===2&&s>0&&!e)
+E Đường thẳng bờ đi qua $(2; 0)$ và $(0; -1)$ nên có phương trình $x - 2y = 2$. Gốc toạ độ không thuộc phần tô màu, mà $0 < 2$, nên bất phương trình là $x - 2y > 2$ (không kể bờ nên không có dấu bằng).
+#TH t3 GT
+Q Miền tam giác được tô màu (kể cả các cạnh) ở hình bên là miền nghiệm của hệ bất phương trình nào sau đây?
+F mien([-2,5,-1.5,5],[[-1,0,0],[1,-1,0],[1,1,4]],{an:[0,1],u:42,them:{cv:[{x:'t',y:'t',a:0,b:4.8,c:'#000',w:1.8}],xt:[2,4],yt:[[2,'2'],4],ds:['D H','D K'],p:{D:[2,2,'e'],H:[2,0],K:[0,2]}}})
+* ${{x ≥ 0 | x - y ≤ 0 | x + y ≤ 4}}$
+- ${{x ≥ 0 | x - y ≥ 0 | x + y ≤ 4}}$
+- ${{x ≥ 0 | x - y ≤ 0 | x + y ≥ 4}}$
+- ${{y ≥ 0 | x - y ≤ 0 | x + y ≤ 4}}$
+V [(x,y)=>x>=0&&x-y<=0&&x+y<=4,(x,y)=>x>=0&&x-y>=0&&x+y<=4,(x,y)=>x>=0&&x-y<=0&&x+y>=4,(x,y)=>y>=0&&x-y<=0&&x+y<=4].map(f=>f(0,0)&&f(2,2)&&f(0,4)&&f(1,2)&&!f(-1,1)&&!f(3,1))
+E Miền tô màu nằm bên phải trục $Oy$ nên $x ≥ 0$. Hai đường thẳng là $x - y = 0$ (đi qua gốc toạ độ và $(2; 2)$) và $x + y = 4$. Điểm $(1; 2)$ thuộc phần tô màu, có $1 - 2 < 0$ và $1 + 2 < 4$, nên $x - y ≤ 0$ và $x + y ≤ 4$.
+#TH t4 TD
+N đề đã cho toạ độ các đỉnh, chỉ cần thay số
+Q Miền nghiệm của một hệ bất phương trình là miền tam giác có ba đỉnh $M(0; 3)$, $N(4; 1)$, $P(2; -1)$. Giá trị lớn nhất của biểu thức $F(x; y) = x - 2y$ trên miền tam giác đó bằng
+* $4$
+- $2$
+- $-6$
+- $6$
+V Math.max(...[[0,3],[4,1],[2,-1]].map(([x,y])=>x-2*y))
+E Tại M: $F = 0 - 6 = -6$; tại N: $F = 4 - 2 = 2$; tại P: $F = 2 + 2 = 4$. Giá trị lớn nhất đạt được tại một đỉnh nên bằng $4$. Phương án @3 là giá trị nhỏ nhất.
+#TH t6 MH tt
+Q Một công ty dành $16$ triệu đồng để quảng cáo. Mỗi phút quảng cáo trên sóng phát thanh có giá $80$ nghìn đồng, trên sóng truyền hình có giá $400$ nghìn đồng. Gọi $x$, $y$ lần lượt là số phút quảng cáo trên sóng phát thanh, truyền hình. Điều kiện về chi phí mà $x$, $y$ phải thoả mãn là
+* $x + 5y ≤ 200$
+- $x + 5y ≥ 200$
+- $5x + y ≤ 200$
+- $x + 5y ≤ 2000$
+V [(x,y)=>x+5*y<=200,(x,y)=>x+5*y>=200,(x,y)=>5*x+y<=200,(x,y)=>x+5*y<=2000].map(f=>[0,20,50,100,150,200,250].every(x=>[0,10,20,30,40,50].every(y=>f(x,y)===(80*x+400*y<=16000))))
+E Đổi $16$ triệu đồng $= 16 \, 000$ nghìn đồng. Chi phí là $80x + 400y ≤ 16 \, 000$, chia hai vế cho $80$ được $x + 5y ≤ 200$.
+#NB t2 TD bm
+Q Điểm nào sau đây thuộc miền nghiệm của hệ bất phương trình ${{2x - y < 3 | x + 3y ≥ 4}}$?
+* $A(1; 1)$
+- $B(0; 1)$
+- $C(3; 2)$
+- $D(2; 0)$
+V [[1,1],[0,1],[3,2],[2,0]].map(([x,y])=>2*x-y<3&&x+3*y>=4)
+E Với điểm A: $2 - 1 = 1 < 3$ và $1 + 3 = 4 ≥ 4$ (đều đúng). Điểm B có $x + 3y = 3 < 4$; điểm C và điểm D đều có $2x - y = 4 > 3$.
+#TH t3 GT,TD
+Q Cho bất phương trình $x + 2y ≥ 4$ và đường thẳng $d: x + 2y = 4$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F mien([-1.5,5.5,-1,3.5],[[1,2,4]],{u:46,nhan:['d'],them:{xt:[4],yt:[[2,'2']],fill:[]}})
+- Gốc toạ độ thuộc miền nghiệm của bất phương trình. || $0 + 2 · 0 = 0 ≥ 4$ là sai.
++ Cặp số $(0; 2)$ là một nghiệm của bất phương trình. || $0 + 2 · 2 = 4 ≥ 4$ đúng; điểm $(0; 2)$ nằm trên bờ và miền nghiệm kể cả bờ.
++ Đường thẳng $d$ và hai trục toạ độ tạo thành một tam giác có diện tích bằng $4$. || $d$ cắt hai trục tại $(4; 0)$ và $(0; 2)$ nên diện tích là $\dfrac{1}{2} · 4 · 2 = 4$.
+- Cặp số $(2; m)$ là nghiệm của bất phương trình khi và chỉ khi $m ≥ 2$. || $2 + 2m ≥ 4$ khi và chỉ khi $m ≥ 1$.
+V [0>=4,0+2*2>=4,4*2/2===4,[0,1,1.5,2,3].every(m=>(2+2*m>=4)===(m>=2))]
+#VD t6 MH,GQ tt
+Q Để gây quỹ từ thiện, một nhóm học sinh làm vòng tay và móc khoá. Mỗi chiếc vòng tay làm trong $20$ phút, lãi $15$ nghìn đồng; mỗi chiếc móc khoá làm trong $30$ phút, lãi $20$ nghìn đồng. Nhóm có tổng cộng $10$ giờ và chỉ đủ nguyên liệu cho $25$ sản phẩm. Gọi $x$, $y$ lần lượt là số vòng tay, số móc khoá làm được. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện về thời gian là $2x + 3y ≤ 60$. || $10$ giờ $= 600$ phút nên $20x + 30y ≤ 600$ hay $2x + 3y ≤ 60$.
+- Nhóm có thể làm $10$ chiếc vòng tay và $15$ chiếc móc khoá. || Tổng số sản phẩm là $25$ nhưng $2 · 10 + 3 · 15 = 65 > 60$ nên không đủ thời gian.
++ Khi làm $15$ chiếc vòng tay và $10$ chiếc móc khoá, nhóm dùng hết cả thời gian và nguyên liệu. || $2 · 15 + 3 · 10 = 60$ và $15 + 10 = 25$.
+- Số tiền lãi nhiều nhất nhóm có thể thu được là $400$ nghìn đồng. || Miền nghiệm có các đỉnh $(0; 0)$, $(25; 0)$, $(15; 10)$, $(0; 20)$. Tiền lãi $F = 15x + 20y$ tại các đỉnh là $0; 375; 425; 400$, lớn nhất là $425$ nghìn đồng.
+V [20/10===2&&30/10===3&&600/10===60,20*10+30*15<=600,20*15+30*10===600&&15+10===25,lp([[-1,0,0],[0,-1,0],[20,30,600],[1,1,25]],(x,y)=>15*x+20*y)[1]===400]
+#TH t5 TD
+M Bất phương trình hai ẩn, học sinh phải thay giá trị rồi tự đếm số tự nhiên
+Q Có bao nhiêu số tự nhiên $x$ để cặp số $(x; 1)$ là nghiệm của bất phương trình $3x + 2y < 17$?
+A 5
+V cnt(x=>3*x+2<17,0,60)
+E Thay $y = 1$ ta được $3x + 2 < 17$, tức là $x < 5$. Các số tự nhiên thoả mãn là $0; 1; 2; 3; 4$. Vậy có $5$ số.
+#TH t2 TD
+Q Tìm số nguyên $m$ lớn nhất để cặp số $(m; 2)$ là nghiệm của hệ bất phương trình ${{x + y ≤ 9 | 2x - y ≤ 10}}$.
+A 6
+V Math.max(...ints(m=>m+2<=9&&2*m-2<=10))
+E Thay $x = m$, $y = 2$ ta được $m ≤ 7$ và $2m ≤ 12$, tức là $m ≤ 6$. Số nguyên $m$ lớn nhất thoả mãn cả hai điều kiện là $6$.
+#TH t3 GQ
+N yêu cầu học sinh tự biểu diễn miền nghiệm rồi tính diện tích
+Q Tính diện tích của miền nghiệm của hệ bất phương trình ${{x ≥ 0 | y ≥ 0 | 2x + 3y ≤ 12}}$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là $1$).
+A 12
+V dt(dn([[-1,0,0],[0,-1,0],[2,3,12]]))
+E Miền nghiệm là miền tam giác vuông có các đỉnh $(0; 0)$, $(6; 0)$, $(0; 4)$. Diện tích là $\dfrac{1}{2} · 6 · 4 = 12$.
+#VD t6 MH,GQ tt
+Q Bạn Thảo có $100$ nghìn đồng để mua vở giá $8$ nghìn đồng một quyển và bút giá $5$ nghìn đồng một chiếc. Nếu mua $5$ chiếc bút thì Thảo mua được nhiều nhất bao nhiêu quyển vở?
+A 9
+V Math.max(...ints(x=>8*x+5*5<=100,0,60))
+E Gọi $x$, $y$ là số quyển vở, số chiếc bút. Ta có $8x + 5y ≤ 100$. Với $y = 5$: $8x ≤ 75$, tức là $x ≤ 9,375$. Vì $x$ là số tự nhiên nên Thảo mua được nhiều nhất $9$ quyển vở.
+
+## kha ABDCDCBA tham số, đọc miền nghiệm, giá trị lớn nhất, nhỏ nhất và các bài toán thực tế của Chương II.
+#TH t1 TD
+Q Tất cả các giá trị của tham số $m$ để $(m - 1)x + (m^2 - 1)y < 2$ là bất phương trình bậc nhất hai ẩn $x$, $y$ là
+* $m ≠ 1$
+- $m = 1$
+- $m ≠ -1$
+- $m ≠ 1$ và $m ≠ -1$
+V [m=>m!==1,m=>m===1,m=>m!==-1,m=>m!==1&&m!==-1].map(f=>[-2,-1,0,1,2].every(m=>f(m)===!(m-1===0&&m*m-1===0)))
+E Cần hai hệ số không đồng thời bằng $0$. Cả hai hệ số cùng bằng $0$ khi $m - 1 = 0$ và $m^2 - 1 = 0$, tức là $m = 1$. Vậy $m ≠ 1$. Khi $m = -1$, bất phương trình là $-2x + 0y < 2$, vẫn là bất phương trình bậc nhất hai ẩn nên phương án @4 sai.
+#TH t3 GT
+Q Phần được tô màu (kể cả tia biên nét liền, không kể tia biên nét đứt) ở hình bên biểu diễn miền nghiệm của hệ bất phương trình nào sau đây?
+F mien([-3,3,-2.6,2.6],[[2,-1,2],[-1,-1,1]],{nd:[1],u:72,them:{xt:[-1,1],yt:[-1,[-2,'−2','r']]}})
+* ${{2x - y ≤ 2 | x + y > -1}}$
+- ${{2x - y ≤ 2 | x + y < -1}}$
+- ${{2x - y ≥ 2 | x + y > -1}}$
+- ${{2x - y < 2 | x + y ≥ -1}}$
+V [[1,1,1,0],[1,-1,1,0],[-1,1,1,0],[1,1,0,1]].map(([a,b,e1,e2])=>a*0<=a*2&&b*0>b*(-1)&&!!e1&&!e2)
+E Đường nét liền đi qua $(1; 0)$, $(0; -2)$ là $2x - y = 2$; đường nét đứt đi qua $(-1; 0)$, $(0; -1)$ là $x + y = -1$. Gốc toạ độ thuộc phần tô màu, mà $0 ≤ 2$ và $0 > -1$. Đường nét liền ứng với dấu “$≤$”, đường nét đứt ứng với dấu “$>$”.
+#VD t4 GQ
+M Bài toán hai ẩn trên miền đa giác, học sinh phải tự tìm miền nghiệm và các đỉnh
+Q Giá trị nhỏ nhất của biểu thức $F(x; y) = 3x - 2y$ trên miền nghiệm của hệ bất phương trình ${{0 ≤ x ≤ 4 | 0 ≤ y ≤ 3 | x + y ≥ 2}}$ bằng
+* $-6$
+- $-4$
+- $6$
+- $0$
+V lp([[-1,0,0],[1,0,4],[0,-1,0],[0,1,3],[-1,-1,-2]],(x,y)=>3*x-2*y)[0]
+E Miền nghiệm là miền ngũ giác có các đỉnh $(2; 0)$, $(4; 0)$, $(4; 3)$, $(0; 3)$, $(0; 2)$. Giá trị của $F$ tại các đỉnh lần lượt là $6; 12; 6; -6; -4$. Vậy giá trị nhỏ nhất là $-6$. Phương án @4 là giá trị tại $(0; 0)$, điểm này không thuộc miền nghiệm.
+#TH t2 TD
+Q Số các số nguyên $m$ để cặp số $(m; m + 1)$ là nghiệm của hệ bất phương trình ${{2x + y ≤ 10 | x + 3y ≥ -5}}$ là
+* $6$
+- $5$
+- $4$
+- $3$
+V cnt(m=>3*m+1<=10&&4*m+3>=-5)
+E Thay vào hệ: $2m + m + 1 ≤ 10$ và $m + 3(m + 1) ≥ -5$, tức là $m ≤ 3$ và $m ≥ -2$. Các số nguyên thoả mãn là $-2; -1; 0; 1; 2; 3$, có $6$ số.
+#VD t5 GQ,TD
+N hình phụ thuộc tham số
+Q Tất cả các giá trị của tham số $m$ để hai điểm $A(1; 2)$ và $B(4; 1)$ nằm về hai phía khác nhau của đường thẳng $x + y = m$ (không điểm nào nằm trên đường thẳng) là
+* $3 < m < 5$
+- $3 ≤ m ≤ 5$
+- $m > 3$
+- $m < 5$
+V sol(m=>(3-m)*(5-m)<0,[m=>m>3&&m<5,m=>m>=3&&m<=5,m=>m>3,m=>m<5])
+E Giá trị của $x + y$ tại A là $3$, tại B là $5$. Hai điểm nằm về hai phía của đường thẳng khi $m$ nằm giữa hai giá trị này, tức là $3 < m < 5$. Khi $m = 3$ hoặc $m = 5$ thì có một điểm nằm trên đường thẳng nên phương án @2 sai.
+#VD t6 MH,GQ tt
+Q Chú Ba dùng không quá $500$ triệu đồng để mua trái phiếu chính phủ (lãi suất $6\%$ một năm) và trái phiếu doanh nghiệp (lãi suất $10\%$ một năm). Để giảm rủi ro, chú mua không quá $200$ triệu đồng trái phiếu doanh nghiệp và số tiền mua trái phiếu doanh nghiệp không vượt quá số tiền mua trái phiếu chính phủ. Số tiền lãi nhiều nhất chú Ba có thể nhận được sau một năm là
+* $38$ triệu đồng
+- $30$ triệu đồng
+- $32$ triệu đồng
+- $50$ triệu đồng
+V lp([[-1,0,0],[0,-1,0],[1,1,500],[0,1,200],[-1,1,0]],(x,y)=>(6*x+10*y)/100)[1]
+E Gọi $x$, $y$ (triệu đồng) là số tiền mua trái phiếu chính phủ, trái phiếu doanh nghiệp. Ta có $x ≥ 0$, $0 ≤ y ≤ 200$, $x + y ≤ 500$, $y ≤ x$. Miền nghiệm có các đỉnh $(0; 0)$, $(500; 0)$, $(300; 200)$, $(200; 200)$.
+E Tiền lãi $F = 0,06x + 0,1y$ tại các đỉnh lần lượt là $0; 30; 38; 32$ (triệu đồng). Vậy số tiền lãi nhiều nhất là $38$ triệu đồng. Phương án @4 ứng với việc mua toàn bộ trái phiếu doanh nghiệp, không thoả mãn điều kiện.
+#VD t5 GQ
+M Hệ bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự liệt kê
+Q Số cặp số nguyên $(x; y)$ là nghiệm của hệ bất phương trình ${{x ≥ 1 | y ≥ 0 | 2x + y ≤ 6}}$ là
+* $9$
+- $16$
+- $6$
+- $4$
+V dc((x,y)=>x>=1&&y>=0&&2*x+y<=6)
+E Với $x = 1$: $0 ≤ y ≤ 4$ có $5$ cặp. Với $x = 2$: $0 ≤ y ≤ 2$ có $3$ cặp. Với $x = 3$: $y = 0$ có $1$ cặp. Với $x ≥ 4$: không có. Vậy có $5 + 3 + 1 = 9$ cặp số. Phương án @2 tính cả trường hợp $x = 0$; phương án @3 bỏ sót các cặp có $y = 0$.
+#TH t3 TD
+M Câu hỏi về vị trí của hai miền nghiệm, không có phép tính bấm máy
+Q Miền nghiệm của hệ bất phương trình ${{x + y ≤ 2 | x + y ≥ 5}}$ là
+* tập hợp rỗng (không có điểm nào).
+- nửa mặt phẳng bờ $x + y = 2$ chứa gốc toạ độ.
+- phần mặt phẳng nằm giữa hai đường thẳng $x + y = 2$ và $x + y = 5$.
+- nửa mặt phẳng bờ $x + y = 5$ không chứa gốc toạ độ.
+E Không có cặp số nào mà tổng $x + y$ vừa không lớn hơn $2$ vừa không nhỏ hơn $5$, nên hệ vô nghiệm và miền nghiệm là tập rỗng. Phần nằm giữa hai đường thẳng ở phương án @3 là miền nghiệm của hệ ${{x + y ≥ 2 | x + y ≤ 5}}$.
+#VD t4 GT,GQ
+Q Cho miền tam giác ABC (kể cả các cạnh) với $A(0; -1)$, $B(4; 3)$, $C(0; 5)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F mien([-1.5,6,-2,6.2],[[-1,0,0],[1,-1,1],[1,2,10]],{an:[0,1,2],u:38,them:{p:{A:[0,-1,'w'],B:[4,3,'e'],C:[0,5,'w']},sg:['A B','B C','C A'],xt:[4],yt:[3],ds:[]}})
++ Miền tam giác ABC là miền nghiệm của hệ bất phương trình ${{x ≥ 0 | x - y ≤ 1 | x + 2y ≤ 10}}$. || Đường thẳng AB là $x - y = 1$, đường thẳng BC là $x + 2y = 10$, đường thẳng AC là $x = 0$. Điểm $(1; 1)$ thuộc miền tam giác và thoả mãn cả ba bất phương trình.
+- Diện tích của tam giác ABC bằng $24$. || Đáy $AC = 6$, chiều cao hạ từ B bằng $4$ nên diện tích là $\dfrac{1}{2} · 6 · 4 = 12$.
++ Giá trị lớn nhất của $F(x; y) = 2x - y$ trên miền tam giác bằng $5$. || Giá trị của $F$ tại A, B, C lần lượt là $1; 5; -5$.
++ Trên cạnh AC có đúng $7$ điểm có cả hai toạ độ là số nguyên. || Các điểm đó là $(0; y)$ với $y ∈ \{-1; 0; 1; 2; 3; 4; 5\}$, có $7$ điểm.
+V (K=>[dn(K).length===3&&[[0,-1],[4,3],[0,5]].every(p=>dn(K).some(v=>bn(v,p))),dt(dn(K))===24,lp(K,(x,y)=>2*x-y)[1]===5,cnt(y=>y>=-1&&y<=5)===7])([[-1,0,0],[1,-1,1],[1,2,10]])
+#VD t6 MH,GQ tt
+Q Cô Lan nhận đan khăn len và áo len. Mỗi chiếc khăn cần $4$ giờ và $2$ cuộn len, tiền công $60$ nghìn đồng; mỗi chiếc áo cần $6$ giờ và $5$ cuộn len, tiền công $120$ nghìn đồng. Trong tháng, cô có $48$ giờ để đan và $32$ cuộn len. Gọi $x$, $y$ lần lượt là số khăn, số áo cô đan trong tháng. Xét tính đúng sai của các khẳng định sau:
+- Điều kiện về số cuộn len là $5x + 2y ≤ 32$. || Mỗi khăn cần $2$ cuộn, mỗi áo cần $5$ cuộn nên điều kiện là $2x + 5y ≤ 32$.
++ Cô Lan có thể đan $5$ chiếc khăn và $4$ chiếc áo. || Số giờ: $4 · 5 + 6 · 4 = 44 ≤ 48$. Số cuộn len: $2 · 5 + 5 · 4 = 30 ≤ 32$.
++ Khi đan $6$ chiếc khăn và $4$ chiếc áo, cô dùng hết cả số giờ và số cuộn len. || $4 · 6 + 6 · 4 = 48$ và $2 · 6 + 5 · 4 = 32$.
++ Tiền công nhiều nhất cô nhận được trong tháng là $840$ nghìn đồng. || Miền nghiệm của hệ gồm $x ≥ 0$, $y ≥ 0$, $2x + 3y ≤ 24$, $2x + 5y ≤ 32$ có các đỉnh $(0; 0)$, $(12; 0)$, $(6; 4)$, $(0; 6,4)$. Tiền công $F = 60x + 120y$ tại các đỉnh là $0; 720; 840; 768$.
+V [[[1,0],[0,1]].every(([x,y])=>5*x+2*y===2*x+5*y),4*5+6*4<=48&&2*5+5*4<=32,4*6+6*4===48&&2*6+5*4===32,lp([[-1,0,0],[0,-1,0],[4,6,48],[2,5,32]],(x,y)=>60*x+120*y)[1]===840]
+#TH t5 TD
+Q Tìm số nguyên $m$ nhỏ nhất để điểm $A(m; -1)$ thuộc miền nghiệm của bất phương trình $2x - 5y ≥ 12$.
+A 4
+V Math.min(...ints(m=>2*m+5>=12))
+E Thay toạ độ của A: $2m + 5 ≥ 12$, tức là $m ≥ 3,5$. Số nguyên $m$ nhỏ nhất là $4$.
+#TH t4 TD
+N đề đã cho toạ độ các đỉnh, chỉ cần thay số
+Q Miền nghiệm của một hệ bất phương trình là miền tứ giác có bốn đỉnh $(-1; 0)$, $(2; -3)$, $(4; 1)$, $(1; 3)$. Tìm giá trị lớn nhất của biểu thức $F(x; y) = 5x - 2y$ trên miền tứ giác đó.
+A 18
+V Math.max(...[[-1,0],[2,-3],[4,1],[1,3]].map(([x,y])=>5*x-2*y))
+E Giá trị của $F$ tại bốn đỉnh lần lượt là $-5; 16; 18; -1$. Vậy giá trị lớn nhất là $18$.
+#VD t3 GQ
+N yêu cầu học sinh tự biểu diễn miền nghiệm rồi tính diện tích
+Q Tính diện tích của miền nghiệm của hệ bất phương trình ${{x ≤ 3 | y ≤ 4 | x + y ≥ 2}}$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là $1$).
+A 12,5
+V dt(dn([[1,0,3],[0,1,4],[-1,-1,-2]]))
+E Miền nghiệm là miền tam giác có ba đỉnh $(3; 4)$, $(3; -1)$, $(-2; 4)$. Tam giác này vuông tại $(3; 4)$, hai cạnh góc vuông cùng bằng $5$ nên diện tích là $\dfrac{1}{2} · 5 · 5 = 12,5$.
+#VD t6 MH,GQ tt
+Q Một xe tải có thể chở tối đa $20$ m³ và $1000$ kg hàng. Mỗi chiếc tủ lạnh chiếm $2$ m³, nặng $60$ kg, tiền công chở $200$ nghìn đồng; mỗi chiếc máy giặt chiếm $1$ m³, nặng $80$ kg, tiền công chở $150$ nghìn đồng. Trong một chuyến, xe nhận được tiền công nhiều nhất bao nhiêu nghìn đồng?
+A 2400
+V lp([[-1,0,0],[0,-1,0],[2,1,20],[60,80,1000]],(x,y)=>200*x+150*y)[1]
+E Gọi $x$, $y$ là số tủ lạnh, số máy giặt. Ta có $x ≥ 0$, $y ≥ 0$, $2x + y ≤ 20$ và $60x + 80y ≤ 1000$ hay $3x + 4y ≤ 50$.
+E Miền nghiệm có các đỉnh $(0; 0)$, $(10; 0)$, $(6; 8)$, $(0; 12,5)$. Tiền công $F = 200x + 150y$ tại các đỉnh lần lượt là $0; 2000; 2400; 1875$ (nghìn đồng).
+E Giá trị lớn nhất đạt tại $(6; 8)$, là cặp số nguyên. Vậy tiền công nhiều nhất là $2400$ nghìn đồng.
+
+## gioi DBCABDAC tham số, đếm nghiệm nguyên, diện tích miền nghiệm và bài toán tối ưu mức nâng cao của Chương II.
+#VD t5 GQ
+Q Tất cả các giá trị của tham số $m$ để điểm $M(m; m - 1)$ thuộc miền nghiệm của hệ bất phương trình ${{2x - y ≤ 5 | x + 3y ≥ 1}}$ là
+* $1 ≤ m ≤ 4$
+- $m ≤ 4$
+- $m ≥ 1$
+- $1 ≤ m ≤ 6$
+V sol(m=>2*m-(m-1)<=5&&m+3*(m-1)>=1,[m=>m>=1&&m<=4,m=>m<=4,m=>m>=1,m=>m>=1&&m<=6])
+E Thay toạ độ của M: $2m - (m - 1) ≤ 5$ hay $m ≤ 4$; $m + 3(m - 1) ≥ 1$ hay $4m ≥ 4$, tức là $m ≥ 1$. Vậy $1 ≤ m ≤ 4$. Phương án @4 bỏ dấu ngoặc sai: $2m - m - 1 ≤ 5$.
+#TH t3 GT
+Q Miền tam giác được tô màu (kể cả các cạnh) ở hình bên là miền nghiệm của hệ bất phương trình nào sau đây?
+F mien([-2,5.5,-3,5.2],[[-1,0,0],[1,-1,2],[1,1,4]],{an:[0],u:38,them:{xt:[2,4],yt:[-2,4]}})
+* ${{x ≥ 0 | x - y ≤ 2 | x + y ≤ 4}}$
+- ${{x ≥ 0 | x - y ≥ 2 | x + y ≤ 4}}$
+- ${{y ≥ 0 | x - y ≤ 2 | x + y ≤ 4}}$
+- ${{x ≥ 0 | x - y ≤ 4 | x + y ≤ 2}}$
+V [(x,y)=>x>=0&&x-y<=2&&x+y<=4,(x,y)=>x>=0&&x-y>=2&&x+y<=4,(x,y)=>y>=0&&x-y<=2&&x+y<=4,(x,y)=>x>=0&&x-y<=4&&x+y<=2].map(f=>f(0,-2)&&f(0,4)&&f(3,1)&&!f(-1,1))
+E Phần tô màu nằm bên phải trục $Oy$ nên $x ≥ 0$. Đường thẳng qua $(2; 0)$, $(0; -2)$ là $x - y = 2$; đường thẳng qua $(4; 0)$, $(0; 4)$ là $x + y = 4$. Điểm $(1; 0)$ thuộc phần tô màu, có $1 ≤ 2$ và $1 ≤ 4$, nên $x - y ≤ 2$ và $x + y ≤ 4$.
+#VD t4 GQ
+M Bài toán hai ẩn trên miền đa giác, học sinh phải tự tìm miền nghiệm và các đỉnh
+Q Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $F(x; y) = x - 2y$ trên miền nghiệm của hệ bất phương trình ${{y ≤ 4 | x - y ≤ 2 | 0 ≤ x + y ≤ 6}}$. Giá trị của $M - m$ bằng
+* $15$
+- $-9$
+- $9$
+- $12$
+V (r=>r[1]-r[0])(lp([[0,1,4],[1,-1,2],[1,1,6],[-1,-1,0]],(x,y)=>x-2*y))
+E Miền nghiệm là miền tứ giác có các đỉnh $(1; -1)$, $(4; 2)$, $(2; 4)$, $(-4; 4)$. Giá trị của $F$ tại các đỉnh lần lượt là $3; 0; -6; -12$. Do đó $M = 3$, $m = -12$ và $M - m = 15$. Phương án @2 là tổng $M + m$; phương án @3 lấy nhầm $m = -6$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của tham số $m$ để hệ bất phương trình ${{x - y > m | 3x - 3y < 6}}$ vô nghiệm là
+* $m ≥ 2$
+- $m > 2$
+- $m ≤ 2$
+- $m ≥ 6$
+V sol(m=>!(m<2),[m=>m>=2,m=>m>2,m=>m<=2,m=>m>=6])
+E Hệ tương đương với $m < x - y < 2$. Vì $x - y$ có thể nhận mọi giá trị thực nên hệ có nghiệm khi và chỉ khi $m < 2$. Vậy hệ vô nghiệm khi $m ≥ 2$. Khi $m = 2$ thì $2 < x - y < 2$ không xảy ra nên giá trị $m = 2$ thoả mãn, phương án @2 sai.
+#VD t5 GQ,TD
+N hình phụ thuộc tham số
+Q Cho hai điểm $A(1; 1)$ và $B(4; 3)$. Số các số nguyên $m$ để đường thẳng $x + 2y = m$ có điểm chung với đoạn thẳng AB (kể cả hai đầu mút) là
+* $8$
+- $7$
+- $6$
+- $10$
+V cnt(m=>(3-m)*(10-m)<=0)
+E Giá trị của $x + 2y$ tại A là $3$, tại B là $10$. Đường thẳng có điểm chung với đoạn thẳng AB khi A và B không nằm cùng một phía của đường thẳng, tức là $3 ≤ m ≤ 10$. Có $10 - 3 + 1 = 8$ số nguyên. Phương án @3 bỏ sót trường hợp đường thẳng đi qua A hoặc B.
+#VD t6 MH,GQ tt
+Q Một vườn cây cần bón ít nhất $8$ kg đạm và $9$ kg kali. Mỗi túi phân loại I chứa $2$ kg đạm, $1$ kg kali và có giá $40$ nghìn đồng; mỗi túi phân loại II chứa $1$ kg đạm, $3$ kg kali và có giá $50$ nghìn đồng. Cửa hàng chỉ còn $10$ túi mỗi loại. Số tiền ít nhất để mua đủ phân bón là
+* $220$ nghìn đồng
+- $360$ nghìn đồng
+- $400$ nghìn đồng
+- $250$ nghìn đồng
+V lp([[-1,0,0],[0,-1,0],[1,0,10],[0,1,10],[-2,-1,-8],[-1,-3,-9]],(x,y)=>40*x+50*y)[0]
+E Gọi $x$, $y$ là số túi loại I, loại II. Ta có $0 ≤ x ≤ 10$, $0 ≤ y ≤ 10$, $2x + y ≥ 8$, $x + 3y ≥ 9$. Miền nghiệm có các đỉnh $(0; 8)$, $(3; 2)$, $(9; 0)$, $(10; 0)$, $(10; 10)$, $(0; 10)$.
+E Số tiền $F = 40x + 50y$ (nghìn đồng) tại các đỉnh lần lượt là $400; 220; 360; 400; 900; 500$. Vậy số tiền ít nhất là $220$ nghìn đồng, khi mua $3$ túi loại I và $2$ túi loại II.
+#TH t1 TD
+Q Bất phương trình $2(x - y) ≥ 3(x + y) - 5$ tương đương với bất phương trình nào sau đây?
+* $x + 5y ≤ 5$
+- $x + 5y ≥ 5$
+- $x - y ≤ 5$
+- $x + 5y ≤ -5$
+V [(x,y)=>x+5*y<=5,(x,y)=>x+5*y>=5,(x,y)=>x-y<=5,(x,y)=>x+5*y<=-5].map(f=>gr(f,(x,y)=>2*(x-y)>=3*(x+y)-5))
+E $2x - 2y ≥ 3x + 3y - 5$, chuyển vế được $5 ≥ x + 5y$, tức là $x + 5y ≤ 5$. Phương án @2 quên đổi chiều khi nhân hai vế với $-1$; phương án @4 không đổi dấu $-5$.
+#VD t5 GQ
+M Hệ bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự liệt kê
+Q Số cặp số nguyên $(x; y)$ là nghiệm của hệ bất phương trình ${{x ≥ 0 | y ≥ x | x + y ≤ 7}}$ là
+* $20$
+- $36$
+- $16$
+- $12$
+V dc((x,y)=>x>=0&&y>=x&&x+y<=7)
+E Với mỗi $x$, ta có $x ≤ y ≤ 7 - x$. Với $x = 0$: $y$ từ $0$ đến $7$, có $8$ cặp; $x = 1$: $y$ từ $1$ đến $6$, có $6$ cặp; $x = 2$: $4$ cặp; $x = 3$: $2$ cặp; $x ≥ 4$: $7 - x < x$ nên không có. Vậy có $8 + 6 + 4 + 2 = 20$ cặp số. Phương án @2 thay điều kiện $y ≥ x$ bằng $y ≥ 0$; phương án @3 bỏ sót các cặp có $y = x$.
+#VD t5 GQ,TD
+N miền nghiệm phụ thuộc tham số, học sinh tự vẽ
+Q Cho hệ bất phương trình ${{x ≥ 0 | y ≥ 0 | x + y ≤ m}}$ với $m$ là tham số dương. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 3$, hệ có đúng $10$ nghiệm $(x; y)$ mà $x$, $y$ là các số nguyên. || Với $y = 0; 1; 2; 3$, số giá trị nguyên của $x$ lần lượt là $4; 3; 2; 1$, tổng là $10$.
++ Cặp số $(2; 3)$ là nghiệm của hệ khi và chỉ khi $m ≥ 5$. || Hai bất phương trình đầu đúng; bất phương trình thứ ba trở thành $5 ≤ m$.
+- Miền nghiệm của hệ có diện tích bằng $m^2$. || Miền nghiệm là miền tam giác vuông có hai cạnh góc vuông cùng bằng $m$ nên diện tích là $\dfrac{m^2}{2}$.
++ Giá trị lớn nhất của biểu thức $F(x; y) = 2x + y$ trên miền nghiệm của hệ bằng $2m$. || Giá trị của $F$ tại ba đỉnh $(0; 0)$, $(m; 0)$, $(0; m)$ lần lượt là $0; 2m; m$. Vì $m > 0$ nên lớn nhất là $2m$.
+V (K=>[dc((x,y)=>x>=0&&y>=0&&x+y<=3)===10,[1,4,5,6].every(m=>(2+3<=m)===(m>=5)),[1,2,5].every(m=>dt(dn(K(m)))===m*m),[1,2,5].every(m=>lp(K(m),(x,y)=>2*x+y)[1]===2*m)])(m=>[[-1,0,0],[0,-1,0],[1,1,m]])
+#VD t6 MH,GQ tt
+Q Một cơ sở làm gốm sản xuất bình hoa và đĩa trang trí. Mỗi chiếc bình cần $2$ giờ tạo hình, $1$ giờ vẽ hoa văn và cho lãi $100$ nghìn đồng; mỗi chiếc đĩa cần $1$ giờ tạo hình, $2$ giờ vẽ hoa văn và cho lãi $80$ nghìn đồng. Mỗi tuần cơ sở có không quá $40$ giờ tạo hình và $50$ giờ vẽ hoa văn. Gọi $x$, $y$ lần lượt là số bình, số đĩa làm trong tuần. Xét tính đúng sai của các khẳng định sau:
++ $x$, $y$ thoả mãn đồng thời $2x + y ≤ 40$ và $x + 2y ≤ 50$. || Bất phương trình thứ nhất là điều kiện về giờ tạo hình, bất phương trình thứ hai là điều kiện về giờ vẽ hoa văn.
+- Cơ sở có thể làm $15$ chiếc bình và $12$ chiếc đĩa trong tuần. || Số giờ tạo hình cần dùng là $2 · 15 + 12 = 42 > 40$.
++ Nếu làm số bình bằng số đĩa thì cơ sở làm được nhiều nhất $13$ chiếc mỗi loại. || Với $y = x$: $3x ≤ 40$ và $3x ≤ 50$, suy ra $x ≤ 13,33…$ nên nhiều nhất $13$ chiếc.
+- Số tiền lãi nhiều nhất trong tuần là $2500$ nghìn đồng. || Miền nghiệm có các đỉnh $(0; 0)$, $(20; 0)$, $(10; 20)$, $(0; 25)$. Tiền lãi $F = 100x + 80y$ tại các đỉnh là $0; 2000; 2600; 2000$, lớn nhất là $2600$ nghìn đồng.
+V (f=>[f(20,0)&&f(0,25)&&f(10,20)&&!f(21,0)&&!f(0,26),f(15,12),Math.max(...ints(x=>f(x,x),0,60))===13,lp([[-1,0,0],[0,-1,0],[2,1,40],[1,2,50]],(x,y)=>100*x+80*y)[1]===2500])((x,y)=>2*x+y<=40&&x+2*y<=50)
+#VD t5 GQ
+Q Có bao nhiêu số nguyên $m$ để cả hai điểm $A(m; 2)$ và $B(1; m)$ đều thuộc miền nghiệm của hệ bất phương trình ${{3x - y ≤ 13 | x + 2y > 0}}$?
+A 6
+V (f=>cnt(m=>f(m,2)&&f(1,m)))((x,y)=>3*x-y<=13&&x+2*y>0)
+E Điểm A thuộc miền nghiệm khi $3m - 2 ≤ 13$ và $m + 4 > 0$, tức là $-4 < m ≤ 5$.
+E Điểm B thuộc miền nghiệm khi $3 - m ≤ 13$ và $1 + 2m > 0$, tức là $m ≥ -10$ và $m > -0,5$.
+E Vậy $-0,5 < m ≤ 5$, các số nguyên thoả mãn là $0; 1; 2; 3; 4; 5$, có $6$ số.
+#VD t4 GQ,TD
+N đề đã cho toạ độ các đỉnh, chỉ cần thay số
+Q Miền nghiệm của một hệ bất phương trình là miền tam giác có ba đỉnh $A(0; 2)$, $B(3; 0)$, $C(5; 4)$. Biết giá trị lớn nhất của biểu thức $F(x; y) = mx - y$ (với $m > 0$) trên miền tam giác đó bằng $11$. Tìm $m$.
+A 3
+V ints(k=>Math.abs(Math.max(-2,3*k/30,5*k/30-4)-11)<1e-9,1,3000)[0]/30
+E Giá trị của $F$ tại A, B, C lần lượt là $-2$, $3m$, $5m - 4$. Vì $m > 0$ nên giá trị lớn nhất đạt tại B hoặc C.
+E Nếu đạt tại B thì $3m = 11$, tức là $m = \dfrac{11}{3}$; khi đó $5m - 4 = \dfrac{43}{3} > 11$, không thoả mãn.
+E Nếu đạt tại C thì $5m - 4 = 11$, tức là $m = 3$; khi đó $3m = 9 < 11$, thoả mãn. Vậy $m = 3$.
+#VD t3 GQ
+N yêu cầu học sinh tự biểu diễn miền nghiệm rồi tính diện tích
+Q Tính diện tích của miền nghiệm của hệ bất phương trình ${{x ≥ 0 | y ≥ 0 | x + y ≥ 2 | x + 2y ≤ 8}}$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là $1$).
+A 14
+V dt(dn([[-1,0,0],[0,-1,0],[-1,-1,-2],[1,2,8]]))
+E Hệ gồm $x ≥ 0$, $y ≥ 0$, $x + 2y ≤ 8$ có miền nghiệm là miền tam giác với các đỉnh $(0; 0)$, $(8; 0)$, $(0; 4)$, diện tích $\dfrac{1}{2} · 8 · 4 = 16$.
+E Điều kiện $x + y ≥ 2$ loại đi miền tam giác với các đỉnh $(0; 0)$, $(2; 0)$, $(0; 2)$, diện tích $\dfrac{1}{2} · 2 · 2 = 2$. Vậy diện tích cần tìm là $16 - 2 = 14$.
+#VDC t6 MH,GQ tt
+Q Một thanh nhôm dài $130$ cm được cắt thành các đoạn dài $18$ cm và các đoạn dài $25$ cm, mỗi loại có ít nhất một đoạn (bỏ qua hao hụt ở vết cắt). Hỏi phần nhôm thừa ngắn nhất dài bao nhiêu xăng-ti-mét?
+A 1
+V Math.min(...[1,2,3,4,5].flatMap(y=>[1,2,3,4,5,6,7].map(x=>130-18*x-25*y)).filter(t=>t>=0))
+E Gọi $x$, $y$ là số đoạn $18$ cm, số đoạn $25$ cm $(x, y ∈ ℕ, x ≥ 1, y ≥ 1)$. Ta có $18x + 25y ≤ 130$ và cần $18x + 25y$ lớn nhất. Từ $25y ≤ 130 - 18$ suy ra $y ≤ 4$.
+E Với mỗi $y$, chọn $x$ lớn nhất: $y = 1$: $x = 5$, dùng $115$ cm; $y = 2$: $x = 4$, dùng $122$ cm; $y = 3$: $x = 3$, dùng $129$ cm; $y = 4$: $x = 1$, dùng $118$ cm.
+E Dùng được nhiều nhất $129$ cm nên phần thừa ngắn nhất dài $130 - 129 = 1$ cm, khi cắt $3$ đoạn mỗi loại.

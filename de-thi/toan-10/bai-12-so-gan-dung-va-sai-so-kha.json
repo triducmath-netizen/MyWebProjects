@@ -1,0 +1,325 @@
+{
+  "grade": 10,
+  "chapter": "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+  "topic": "Bài 12. Số gần đúng và sai số",
+  "exams": [
+    {
+      "slug": "toan10-bai12-so-gan-dung-va-sai-so-kha-01",
+      "title": "Bài 12. Số gần đúng và sai số — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): đánh giá sai số, so sánh chất lượng của các phép đo, quy tròn số gần đúng và vận dụng vào thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính, đánh giá sai số tuyệt đối",
+          "kien_thuc": "Sai số tuyệt đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Lấy $\\dfrac{22}{7}$ làm số gần đúng của $π$. Sai số tuyệt đối của số gần đúng này không vượt quá số nào sau đây?",
+          "options": [
+            "$0{,}002$",
+            "$0{,}001$",
+            "$0{,}0005$",
+            "$0{,}0001$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "Math.min(...[0.002,0.001,0.0005,0.0001].filter(d=>Math.abs(22/7-Math.PI)<=d))",
+          "explanation": "$\\dfrac{22}{7} = 3{,}14285…$ và $π = 3{,}14159…$ nên $Δ ≈ 0{,}00126$. Do đó $0{,}001 < Δ < 0{,}002$. Chỉ có $0{,}002$ thoả mãn. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính, đánh giá sai số tương đối",
+          "kien_thuc": "Sai số tương đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bốn phép đo độ dài cho các kết quả (đơn vị mét) như sau. Căn cứ vào sai số tương đối, phép đo nào có chất lượng cao nhất?",
+          "options": [
+            "$15 ± 0{,}3$",
+            "$120 ± 1{,}2$",
+            "$8 ± 0{,}2$",
+            "$30 ± 0{,}45$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "So sánh tỉ số $\\dfrac{d}{|a|}$: $\\dfrac{1{,}2}{120} = 1\\%$; $\\dfrac{0{,}3}{15} = 2\\%$; $\\dfrac{0{,}2}{8} = 2{,}5\\%$; $\\dfrac{0{,}45}{30} = 1{,}5\\%$. Tỉ số càng nhỏ thì chất lượng phép đo càng cao nên phương án B đúng, dù phép đo này có $d$ lớn nhất. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số, viết số quy tròn",
+          "kien_thuc": "Quy tròn số gần đúng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho số gần đúng $a = 4{,}1467$ với độ chính xác $d = 0{,}005$. Số quy tròn của số $a$ là",
+          "options": [
+            "$4{,}147$",
+            "$4{,}1$",
+            "$4{,}14$",
+            "$4{,}15$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(4.1467,2)})()",
+          "explanation": "$0{,}001 < d = 0{,}005 < 0{,}01$ nên ta làm tròn $a$ đến hàng phần trăm. Chữ số ngay sau hàng phần trăm là $6 \\ge  5$ nên số quy tròn là $4{,}15$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xác định độ chính xác, đoạn chứa số đúng",
+          "kien_thuc": "Độ chính xác của số gần đúng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết số đúng $\\overline{a}$ thuộc đoạn $[12{,}4; 13]$ và người ta viết $\\overline{a} = a ± d$ ứng với đoạn đó. Khi đó",
+          "options": [
+            "$a = 12{,}4$ và $d = 0{,}6$.",
+            "$a = 12{,}7$ và $d = 0{,}6$.",
+            "$a = 12{,}7$ và $d = 0{,}3$.",
+            "$a = 12{,}5$ và $d = 0{,}5$."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Ta có $a - d = 12{,}4$ và $a + d = 13$. Cộng hai đẳng thức: $2a = 25{,}4$, $a = 12{,}7$. Suy ra $d = 13 - 12{,}7 = 0{,}3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính, đánh giá sai số tương đối",
+          "kien_thuc": "Sai số tương đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số gần đúng $a = 240$ có độ chính xác $d$. Để chắc chắn sai số tương đối của $a$ không vượt quá $0{,}5\\%$ thì giá trị lớn nhất của $d$ là",
+          "options": [
+            "$12$",
+            "$0{,}12$",
+            "$1{,}2$",
+            "$2{,}4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(240*0.005,6)})()",
+          "explanation": "Sai số tương đối của $a$ không vượt quá $\\dfrac{d}{240}$. Cần $\\dfrac{d}{240} \\le  0{,}005$, tức là $d \\le  1{,}2$. Phương án D ứng với $1\\%$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đánh giá kết quả đo đạc",
+          "kien_thuc": "Vận dụng số gần đúng và sai số trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ cần dùng công thức diện tích",
+          "prompt": "Một viên gạch lát nền hình vuông có cạnh được ghi là $10 ± 0{,}1$ (cm). Diện tích thực (tính theo cm²) của mặt viên gạch thuộc đoạn nào sau đây?",
+          "options": [
+            "$[99{,}9; 100{,}1]$",
+            "$[99; 101]$",
+            "$[99{,}99; 100{,}01]$",
+            "$[98{,}01; 102{,}01]$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Cạnh thực thuộc đoạn $[9{,}9; 10{,}1]$ nên diện tích thực thuộc đoạn $[9{,}9^2; 10{,}1^2] = [98{,}01; 102{,}01]$. Phương án C lấy $100 ± 0{,}1^2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đánh giá kết quả đo đạc",
+          "kien_thuc": "Vận dụng số gần đúng và sai số trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta kiểm tra bốn chiếc đồng hồ và ghi lại độ lệch so với giờ chuẩn: đồng hồ $I$ lệch $3$ giây sau $1$ ngày; đồng hồ $II$ lệch $60$ giây sau $30$ ngày; đồng hồ $III$ lệch $10$ giây sau $4$ ngày; đồng hồ $IV$ lệch $36$ giây sau $10$ ngày. Giả sử mỗi đồng hồ lệch đều, đồng hồ nào chạy chính xác nhất?",
+          "options": [
+            "Đồng hồ $I$.",
+            "Đồng hồ $II$.",
+            "Đồng hồ $III$.",
+            "Đồng hồ $IV$."
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Độ lệch trung bình mỗi ngày của các đồng hồ $I$, $II$, $III$, $IV$ lần lượt là $3$; $2$; $2{,}5$; $3{,}6$ giây. Đồng hồ $II$ lệch ít nhất nên chạy chính xác nhất. Đồng hồ $I$ có tổng độ lệch nhỏ nhất nhưng chỉ tính trong $1$ ngày. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Làm tròn số, viết số quy tròn",
+          "kien_thuc": "Quy tròn số gần đúng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Làm tròn số đúng $\\overline{a}$ đến hàng phần chục ta được số $6{,}5$. Tập hợp tất cả các giá trị có thể của số dương $\\overline{a}$ là",
+          "options": [
+            "$[6{,}45; 6{,}55)$",
+            "$[6{,}45; 6{,}55]$",
+            "$[6{,}4; 6{,}6)$",
+            "$[6{,}5; 6{,}6)$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Số $\\overline{a}$ được làm tròn thành $6{,}5$ khi $6{,}45 \\le  \\overline{a} < 6{,}55$. Số $6{,}55$ được làm tròn thành $6{,}6$ nên không thuộc tập hợp này. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính, đánh giá sai số tuyệt đối",
+          "kien_thuc": "Sai số tuyệt đối",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "chỉ dùng công thức diện tích hình tròn",
+          "prompt": "Để tính diện tích $S$ của hình tròn bán kính $10$ cm, bạn An lấy $π ≈ 3{,}14$ và được $S_1 = 314$ cm², bạn Bình lấy $π ≈ 3{,}1$ và được $S_2 = 310$ cm². Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$S_1$, $S_2$ đều là số gần đúng của $S$.",
+            "Kết quả của An chính xác hơn kết quả của Bình.",
+            "Sai số tuyệt đối của $S_1$ nhỏ hơn $0{,}2$ cm².",
+            "Sai số tuyệt đối của $S_2$ lớn hơn $5$ cm²."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (S=>[!ok(S,314)&&!ok(S,310),Math.abs(S-314)<Math.abs(S-310),Math.abs(S-314)<0.2,Math.abs(S-310)>5])(100*Math.PI)})()",
+          "explanation": "a) Đúng. $S = 100π$ (cm²) là số vô tỉ, còn $S_1$, $S_2$ là số hữu tỉ xấp xỉ $S$.\nb) Đúng. $310 < 314 < 100π = 314{,}159…$ nên $S_1$ gần $S$ hơn $S_2$.\nc) Đúng. $|S - S_1| = 100π - 314 ≈ 0{,}159$.\nd) Sai. $|S - S_2| = 100π - 310 ≈ 4{,}159$, nhỏ hơn $5$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Đánh giá kết quả đo đạc",
+          "kien_thuc": "Vận dụng số gần đúng và sai số trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai nhóm học sinh dùng hai phương pháp khác nhau để đo chiều cao $h$ (mét) của cùng một cột cờ. Nhóm 1 được kết quả $12{,}5 ± 0{,}2$; nhóm 2 được kết quả $12{,}4 ± 0{,}1$. Giả sử cả hai kết quả đều đúng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Theo kết quả của nhóm 1, $h \\in  [12{,}3; 12{,}7]$.",
+            "Sai số tương đối trong phép đo của nhóm 2 nhỏ hơn $1\\%$.",
+            "Phép đo của nhóm 1 có chất lượng cao hơn phép đo của nhóm 2.",
+            "Kết hợp hai kết quả thì $h \\in  [12{,}3; 12{,}5]$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [ok(12.5-.2,12.3)&&ok(12.5+.2,12.7),.1/12.4<.01,.2/12.5<.1/12.4,ok(Math.max(12.3,12.4-.1),12.3)&&ok(Math.min(12.7,12.4+.1),12.5)]})()",
+          "explanation": "a) Đúng. $12{,}5 - 0{,}2 = 12{,}3$ và $12{,}5 + 0{,}2 = 12{,}7$.\nb) Đúng. $δ \\le  \\dfrac{0{,}1}{12{,}4} ≈ 0{,}81\\%$.\nc) Sai. $\\dfrac{0{,}2}{12{,}5} = 1{,}6\\%$ lớn hơn $\\dfrac{0{,}1}{12{,}4} ≈ 0{,}81\\%$ nên phép đo của nhóm 2 có chất lượng cao hơn.\nd) Đúng. $[12{,}3; 12{,}7] \\cap  [12{,}3; 12{,}5] = [12{,}3; 12{,}5]$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính, đánh giá sai số tương đối",
+          "kien_thuc": "Sai số tương đối",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $\\overline{a} = 80 ± 2$. Sai số tương đối của số gần đúng $80$ không vượt quá $p\\%$. Tìm giá trị nhỏ nhất của $p$.",
+          "answer": [
+            "2,5",
+            "2.5"
+          ],
+          "points": 0.5,
+          "verify": "2/80*100",
+          "explanation": "$δ_a \\le  \\dfrac{2}{80} = 0{,}025 = 2{,}5\\%$. Vậy giá trị nhỏ nhất của $p$ là $2{,}5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Làm tròn số, viết số quy tròn",
+          "kien_thuc": "Quy tròn số gần đúng",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên mà khi làm tròn đến hàng chục thì được số $120$?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(n=>Math.floor(n/10+0.5)*10===120,0,300)})()",
+          "explanation": "Các số đó là $115; 116; …; 124$. Số các số là $124 - 115 + 1 = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Xác định độ chính xác, đoạn chứa số đúng",
+          "kien_thuc": "Độ chính xác của số gần đúng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số đúng $\\overline{a}$ được viết dưới dạng $\\overline{a} = 35{,}7 ± d$. Biết giá trị lớn nhất có thể của $\\overline{a}$ là $36{,}2$. Tính $d$.",
+          "answer": [
+            "0,5",
+            "0.5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(36.2-35.7,6)})()",
+          "explanation": "Giá trị lớn nhất có thể của $\\overline{a}$ là $35{,}7 + d = 36{,}2$ nên $d = 0{,}5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đánh giá kết quả đo đạc",
+          "kien_thuc": "Vận dụng số gần đúng và sai số trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Thư viện nhận về $12$ cuốn sách giống nhau, mỗi cuốn dày $1{,}5 ± 0{,}05$ (cm). Để chắc chắn xếp thẳng đứng, sát nhau hết $12$ cuốn sách vào một ngăn thì ngăn đó phải rộng ít nhất bao nhiêu xăng-ti-mét?",
+          "answer": [
+            "18,6",
+            "18.6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(12*1.55,6)})()",
+          "explanation": "Mỗi cuốn sách dày nhiều nhất $1{,}5 + 0{,}05 = 1{,}55$ (cm). Để chắc chắn xếp được, ngăn phải rộng ít nhất $12 \\cdot  1{,}55 = 18{,}6$ (cm)."
+        }
+      ]
+    }
+  ]
+}

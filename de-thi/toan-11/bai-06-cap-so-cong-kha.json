@@ -1,0 +1,323 @@
+{
+  "grade": 11,
+  "chapter": "Chương II. Dãy số. Cấp số cộng và cấp số nhân",
+  "topic": "Bài 6. Cấp số cộng",
+  "exams": [
+    {
+      "slug": "toan11-bai6-cap-so-cong-kha-01",
+      "title": "Bài 6. Cấp số cộng — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tính chất các số hạng cách đều, tìm số số hạng khi biết tổng, số hạng âm đầu tiên, tổng nhỏ nhất, bài toán khoan giếng, bỏ ống tiết kiệm và chạy bộ.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết cấp số cộng",
+          "kien_thuc": "Định nghĩa cấp số cộng, hệ thức truy hồi của cấp số cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$, $u_n = u_{n-1} - 3$ với $n \\ge 2$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$(u_n)$ là cấp số cộng và $u_n = 2 - 3n$",
+            "$(u_n)$ là cấp số cộng và $u_n = 5 - 3n$",
+            "$(u_n)$ là cấp số cộng và $u_n = 3n - 1$",
+            "$(u_n)$ không phải là cấp số cộng"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Vì $u_n - u_{n-1} = -3$ không đổi nên $(u_n)$ là cấp số cộng có $u_1 = 2$, $d = -3$. Do đó $u_n = 2 + (n - 1)(-3) = 5 - 3n$. Phương án A lấy nhầm $u_n = u_1 + nd$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính chất của cấp số cộng",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_2 + u_8 = 20$. Số hạng $u_5$ bằng",
+          "options": [
+            "$20$",
+            "$5$",
+            "$4$",
+            "$10$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (([a,d])=>rd(a+4*d,6))([6,1])})()",
+          "explanation": "Ta có $u_2 + u_8 = (u_1 + d) + (u_1 + 7d) = 2(u_1 + 4d) = 2u_5$. Do đó $u_5 = 20 : 2 = 10$. Phương án C lấy $20 : 5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tính chất của cấp số cộng",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong một cấp số cộng $(u_n)$ với công sai $d \\ne 0$, khẳng định nào sau đây đúng với mọi $k \\ge 2$?",
+          "options": [
+            "$u_k = \\dfrac{u_{k-1} + u_{k+1}}{2}$",
+            "$u_k = u_{k-1} + u_{k+1}$",
+            "$u_k = \\dfrac{u_{k+1} - u_{k-1}}{2}$",
+            "$u_k^2 = u_{k-1} \\cdot u_{k+1}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $u_{k-1} = u_k - d$ và $u_{k+1} = u_k + d$ nên $u_{k-1} + u_{k+1} = 2u_k$, tức là $u_k = \\dfrac{u_{k-1} + u_{k+1}}{2}$. Biểu thức ở phương án C bằng công sai $d$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cần lấy tổng của bao nhiêu số hạng đầu của cấp số cộng $3; 7; 11; \\ldots$ để được kết quả bằng $253$?",
+          "options": [
+            "$12$",
+            "$22$",
+            "$11$",
+            "$10$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&n/2*(6+4*(n-1))===253)[0]})()",
+          "explanation": "Cấp số cộng có $u_1 = 3$, $d = 4$ nên $S_n = \\dfrac{n}{2}[2 \\cdot 3 + 4(n - 1)] = 2n^2 + n$. Ta có $2n^2 + n = 253 \\Leftrightarrow 2n^2 + n - 253 = 0$, suy ra $n = 11$ hoặc $n = -\\dfrac{23}{2}$ (loại). Vậy cần lấy tổng $11$ số hạng đầu. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính chất của cấp số cộng",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Ba số lập thành một cấp số cộng có tổng bằng $15$ và tích bằng $80$. Số lớn nhất trong ba số đó là",
+          "options": [
+            "$5$",
+            "$10$",
+            "$8$",
+            "$16$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(d=>d>0&&(5-d)*5*(5+d)===80).map(d=>5+d)[0]})()",
+          "explanation": "Gọi ba số là $a - d$, $a$, $a + d$. Từ tổng bằng $15$ suy ra $a = 5$. Khi đó $(5 - d) \\cdot 5 \\cdot (5 + d) = 80 \\Leftrightarrow 25 - d^2 = 16 \\Leftrightarrow d = \\pm 3$. Ba số là $2; 5; 8$ (hoặc theo thứ tự ngược lại), số lớn nhất là $8$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho cấp số cộng $50; 47; 44; \\ldots$ Số hạng âm đầu tiên của cấp số cộng là số hạng thứ mấy?",
+          "options": [
+            "Thứ $17$",
+            "Thứ $18$",
+            "Thứ $16$",
+            "Thứ $19$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Ta có $u_n = 50 - 3(n - 1) = 53 - 3n$. Khi đó $u_n < 0 \\Leftrightarrow n > \\dfrac{53}{3} \\approx 17{,}7$. Vậy số hạng âm đầu tiên là $u_{18} = -1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_1 = -20$ và công sai $d = 3$. Tổng $S_n$ của $n$ số hạng đầu nhỏ nhất khi $n$ bằng",
+          "options": [
+            "$7$",
+            "$8$",
+            "$6$",
+            "$20$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(a=>a.indexOf(Math.min(...a))+1)([...Array(40)].map((_,i)=>{const n=i+1;return n/2*(-40+3*(n-1))}))",
+          "explanation": "Ta có $u_n = -20 + 3(n - 1) = 3n - 23$. Vì $u_n < 0$ khi $n \\le 7$ và $u_n > 0$ khi $n \\ge 8$ nên $S_n$ giảm dần đến $n = 7$ rồi tăng dần. Vậy $S_n$ nhỏ nhất khi $n = 7$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cơ sở khoan giếng tính giá như sau: mét đầu tiên giá $80$ nghìn đồng, từ mét thứ hai trở đi, giá mỗi mét tăng thêm $5$ nghìn đồng so với mét ngay trước đó. Số tiền phải trả khi khoan một giếng sâu $50$ m là",
+          "options": [
+            "$10{,}25$ triệu đồng",
+            "$16{,}25$ triệu đồng",
+            "$20{,}25$ triệu đồng",
+            "$10{,}125$ triệu đồng"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Giá các mét khoan (nghìn đồng) lập thành cấp số cộng có $u_1 = 80$, $d = 5$. Số tiền phải trả là $S_{50} = \\dfrac{50}{2}(2 \\cdot 80 + 49 \\cdot 5) = 25 \\cdot 405 = 10\\,125$ (nghìn đồng), tức là $10{,}125$ triệu đồng. Phương án C quên chia cho $2$; phương án A lấy $50 \\cdot 5$ thay cho $49 \\cdot 5$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số hạng đầu, công sai",
+          "kien_thuc": "Xác định số hạng đầu và công sai của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_3 = 8$ và $u_7 = -4$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Công sai của cấp số cộng là $d = -3$.",
+            "Số hạng đầu của cấp số cộng là $u_1 = 17$.",
+            "Cấp số cộng có đúng $5$ số hạng dương.",
+            "Giá trị lớn nhất của tổng $n$ số hạng đầu là $40$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return (u=>[u(3)===8&&u(7)===-4,u(1)===17,cnt(n=>n>0&&u(n)>0)===5,Math.max(...[...Array(30)].map((_,i)=>(i+1)*(u(1)+u(i+1))/2))===40])(n=>14-3*(n-1))})()",
+          "explanation": "a) Đúng. $u_7 - u_3 = 4d = -12$ nên $d = -3$.\nb) Sai. $u_1 = u_3 - 2d = 8 + 6 = 14$.\nc) Đúng. $u_n = 14 - 3(n - 1) = 17 - 3n > 0 \\Leftrightarrow n < \\dfrac{17}{3}$, tức là $n \\in \\{1; 2; 3; 4; 5\\}$.\nd) Đúng. Các số hạng dương là $14; 11; 8; 5; 2$, các số hạng sau đều âm nên $S_n$ lớn nhất khi $n = 5$: $S_5 = 14 + 11 + 8 + 5 + 2 = 40$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn Lan bỏ ống tiết kiệm: tuần thứ nhất $10$ nghìn đồng, mỗi tuần sau bỏ nhiều hơn tuần liền trước $5$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tuần thứ tư, Lan bỏ ống $25$ nghìn đồng.",
+            "Tuần thứ $n$, Lan bỏ ống $5n + 5$ (nghìn đồng).",
+            "Sau $10$ tuần, Lan tiết kiệm được $325$ nghìn đồng.",
+            "Lan cần ít nhất $20$ tuần để tiết kiệm được từ $1$ triệu đồng trở lên."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return (S=>[10+15===25,[1,2,7].every(n=>S(n)-S(n-1)===5*n+5),S(10)===325,ints(n=>n>0&&S(n)>=1000)[0]===20])(n=>n/2*(20+5*(n-1)))})()",
+          "explanation": "a) Đúng. Số tiền các tuần là $10; 15; 20; 25; \\ldots$ (nghìn đồng).\nb) Đúng. Cấp số cộng có $u_1 = 10$, $d = 5$ nên $u_n = 10 + 5(n - 1) = 5n + 5$.\nc) Đúng. $S_{10} = \\dfrac{10(10 + 55)}{2} = 325$ (nghìn đồng).\nd) Sai. $S_n = \\dfrac{n(5n + 15)}{2}$. Ta có $S_{18} = 945 < 1000$ và $S_{19} = 1045 \\ge 1000$ nên chỉ cần $19$ tuần."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm số hạng đầu, công sai",
+          "kien_thuc": "Xác định số hạng đầu và công sai của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết thêm $8$ số vào giữa hai số $4$ và $40$ để được một cấp số cộng có $10$ số hạng. Tìm công sai của cấp số cộng đó.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(40-4)/9",
+          "explanation": "Cấp số cộng có $u_1 = 4$, $u_{10} = 40$. Từ $40 = 4 + 9d$ suy ra $d = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_5 + u_{16} = 30$. Tính tổng của $20$ số hạng đầu.",
+          "answer": [
+            "300"
+          ],
+          "points": 0.5,
+          "verify": "20*30/2",
+          "explanation": "Ta có $u_1 + u_{20} = 2u_1 + 19d = (u_1 + 4d) + (u_1 + 15d) = u_5 + u_{16} = 30$. Vậy $S_{20} = \\dfrac{20(u_1 + u_{20})}{2} = 10 \\cdot 30 = 300$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính chất của cấp số cộng",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "đề chỉ cho quan hệ độ dài các cạnh, học sinh tự lập phương trình",
+          "prompt": "Một tam giác vuông có chu vi bằng $36$ cm và độ dài ba cạnh lập thành một cấp số cộng. Tính diện tích của tam giác đó (đơn vị: cm²).",
+          "answer": [
+            "54"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(d=>d>0&&(12-d)**2+144===(12+d)**2).map(d=>(12-d)*12/2)[0]})()",
+          "explanation": "Gọi độ dài ba cạnh là $a - d$, $a$, $a + d$ $(d > 0)$. Từ chu vi bằng $36$ suy ra $a = 12$. Theo định lí Pythagore, $(12 - d)^2 + 12^2 = (12 + d)^2 \\Leftrightarrow 48d = 144 \\Leftrightarrow d = 3$. Ba cạnh là $9; 12; 15$ (cm). Diện tích là $\\dfrac{9 \\cdot 12}{2} = 54$ (cm²)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Anh Hải tập chạy để chuẩn bị cho một giải đấu. Ngày đầu anh chạy $2$ km, mỗi ngày sau chạy nhiều hơn ngày liền trước $0{,}5$ km. Hỏi sau ít nhất bao nhiêu ngày thì tổng quãng đường anh đã chạy đạt từ $50$ km trở lên?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&n/2*(4+0.5*(n-1))>=50)[0]})()",
+          "explanation": "Quãng đường mỗi ngày lập thành cấp số cộng có $u_1 = 2$, $d = 0{,}5$. Tổng quãng đường sau $n$ ngày là $S_n = \\dfrac{n}{2}[4 + 0{,}5(n - 1)] = \\dfrac{n(n + 7)}{4}$. Ta có $S_n \\ge 50 \\Leftrightarrow n(n + 7) \\ge 200$. Vì $11 \\cdot 18 = 198 < 200$ và $12 \\cdot 19 = 228 \\ge 200$ nên cần ít nhất $12$ ngày."
+        }
+      ]
+    }
+  ]
+}

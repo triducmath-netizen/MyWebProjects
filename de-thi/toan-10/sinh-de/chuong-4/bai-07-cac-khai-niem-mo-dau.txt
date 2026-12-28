@@ -1,0 +1,339 @@
+@chapter Chương IV. Vectơ
+@topic Bài 7. Các khái niệm mở đầu
+@file bai-07-cac-khai-niem-mo-dau
+@slug bai07-vecto-cac-khai-niem-mo-dau
+@hinh bai-07
+@t1 Nhận biết vectơ, điểm đầu, điểm cuối | Khái niệm vectơ
+@t2 Xét hai vectơ cùng phương, cùng hướng, ngược hướng | Hai vectơ cùng phương, cùng hướng
+@t3 Nhận biết, sử dụng hai vectơ bằng nhau | Hai vectơ bằng nhau
+@t4 Đếm số vectơ thoả mãn điều kiện | Vectơ, vectơ-không, vectơ cùng phương và vectơ bằng nhau
+@t5 Tính độ dài vectơ | Độ dài của vectơ
+@t6 Biểu thị lực, vận tốc, độ dịch chuyển bằng vectơ | Vận dụng vectơ trong thực tế
+
+## tb BDACADCB nhận biết vectơ, độ dài, hai vectơ cùng phương, cùng hướng, bằng nhau và biểu thị vận tốc bằng vectơ.
+#NB t1 TD
+Q Vectơ có điểm đầu là M và điểm cuối là N được kí hiệu là
+* $«MN»$
+- $«NM»$
+- $MN$
+- $|«MN»|$
+E Trong kí hiệu vectơ, điểm đầu viết trước, điểm cuối viết sau nên vectơ cần tìm là $«MN»$. $MN$ là đoạn thẳng (hoặc độ dài đoạn thẳng), $|«MN»|$ là độ dài của vectơ.
+#NB t3 TD
+Q Hai vectơ được gọi là bằng nhau nếu chúng
+* cùng hướng và cùng độ dài.
+- cùng phương và cùng độ dài.
+- có cùng độ dài.
+- ngược hướng và cùng độ dài.
+E Theo định nghĩa, hai vectơ bằng nhau nếu chúng cùng hướng và có cùng độ dài. Hai vectơ cùng phương, cùng độ dài có thể ngược hướng nên phương án @2 sai.
+#NB t2 GT
+Q Vectơ nào trong hình bên cùng hướng với vectơ $«a»$?
+F {g:[0,0,9,5],p:{a1:[0,3],a2:[2,4],b1:[1,0],b2:[5,2],c1:[5,5],c2:[3,4],d1:[6,1],d2:[7,3],e1:[7,5],e2:[9,4]},vc:['a1 a2 >a','b1 b2 >b','c1 c2 >c -1','d1 d2 >d','e1 e2 >e -1'],u:42}
+* $«b»$
+- $«c»$
+- $«d»$
+- $«e»$
+V [[4,2],[-2,-1],[1,2],[2,-1]].map(v=>cp(v,[2,1])&&tvh(v,[2,1])>0)
+E Vectơ $«b»$ có giá song song với giá của $«a»$ và cùng chỉ lên trên, sang phải nên cùng hướng với $«a»$. Vectơ $«c»$ cùng phương nhưng ngược hướng với $«a»$; hai vectơ $«d»$, $«e»$ không cùng phương với $«a»$.
+#TH t4 TD
+N chỉ cần liệt kê các cặp đỉnh
+Q Cho tam giác ABC. Số vectơ khác vectơ-không có điểm đầu và điểm cuối đều là đỉnh của tam giác ABC là
+* $6$
+- $3$
+- $9$
+- $4$
+V 3*2
+E Các vectơ là $«AB», «BA», «AC», «CA», «BC», «CB»$, có $6$ vectơ. Phương án @2 đếm số đoạn thẳng, quên rằng mỗi đoạn thẳng cho hai vectơ; phương án @3 tính cả ba vectơ-không.
+#TH t3 TD,GT
+Q Cho hình bình hành ABCD như hình bên. Vectơ $«AB»$ bằng vectơ nào sau đây?
+F {p:{A:[0,0,'sw'],B:[1.1,2,'nw'],C:[4.6,2,'ne'],D:[3.5,0,'se']},sg:['A D','B C','C D'],vc:['A B'],u:52}
+* $«DC»$
+- $«CD»$
+- $«BC»$
+- $«BA»$
+V ((A,B,C,D)=>[vv(D,C),vv(C,D),vv(B,C),vv(B,A)].map(v=>bn(v,vv(A,B))))([0,0],[1,2],[5,2],[4,0])
+E ABCD là hình bình hành nên $AB = DC$ và $AB$ song song với $DC$; hai vectơ $«AB»$, $«DC»$ cùng hướng. Vậy $«AB» = «DC»$. Các vectơ $«CD»$, $«BA»$ ngược hướng với $«AB»$.
+#TH t5 GQ
+Q Cho hình vuông ABCD có cạnh bằng $2$ như hình bên. Độ dài của vectơ $«AC»$ bằng
+F {p:{A:[0,2.6,'nw'],B:[2.6,2.6,'ne'],C:[2.6,0,'se'],D:[0,0,'sw']},sg:['A B','B C','C D','D A'],vc:['A C'],tx:[[1.3,2.88,'2']],u:52}
+* $2√{2}$
+- $2$
+- $4$
+- $√{2}$
+V [2*Math.sqrt(2),2,4,Math.sqrt(2)].map(x=>ok(x,dd(vv([0,2],[2,0]))))
+E $|«AC»| = AC$. Tam giác ABC vuông tại B nên $AC = √{2^2 + 2^2} = 2√{2}$.
+#TH t6 MH tt
+Q Trên một đoạn đường thẳng, ô tô A chạy về hướng bắc, ô tô B chạy về hướng nam, cả hai đều có tốc độ $50$ km/h. Gọi $\vec{v_1}$, $\vec{v_2}$ lần lượt là vectơ vận tốc của ô tô A, ô tô B. Khẳng định nào sau đây đúng?
+* $\vec{v_1}$, $\vec{v_2}$ ngược hướng và cùng độ dài.
+- $\vec{v_1}$, $\vec{v_2}$ cùng hướng và cùng độ dài.
+- $\vec{v_1} = \vec{v_2}$.
+- $\vec{v_1}$, $\vec{v_2}$ không cùng phương.
+V ((a,b)=>[cp(a,b)&&tvh(a,b)<0&&ok(dd(a),dd(b)),cp(a,b)&&tvh(a,b)>0,bn(a,b),!cp(a,b)])([0,50],[0,-50])
+E Hai xe chạy trên cùng một đường thẳng theo hai hướng ngược nhau nên $\vec{v_1}$, $\vec{v_2}$ ngược hướng (do đó cùng phương). Tốc độ bằng nhau nên độ dài hai vectơ bằng nhau. Hai vectơ này không bằng nhau vì không cùng hướng.
+#TH t2 TD
+Q Cho ba điểm A, B, C thẳng hàng, trong đó B nằm giữa A và C. Cặp vectơ nào sau đây cùng hướng?
+* $«AB»$ và $«AC»$
+- $«BA»$ và $«BC»$
+- $«CB»$ và $«AC»$
+- $«AB»$ và $«CB»$
+V ((A,B,C)=>[[B-A,C-A],[A-B,C-B],[B-C,C-A],[B-A,B-C]].map(([p,q])=>p*q>0))(0,2,5)
+E B nằm giữa A và C nên từ A, hai điểm B và C nằm về cùng một phía, do đó $«AB»$ và $«AC»$ cùng hướng. Ở ba phương án còn lại, hai vectơ đều ngược hướng.
+#TH t3 TD,GQ
+Q Cho hình chữ nhật ABCD có tâm O, $AB = 4$, $AD = 3$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,2.55,'nw'],B:[3.4,2.55,'ne'],C:[3.4,0,'se'],D:[0,0,'sw'],O:[1.7,1.275,'n']},sg:['A B','B C','C D','D A','A C','B D'],tx:[[1.7,2.82,'4'],[-0.22,1.27,'3']],u:55}
++ $«AD» = «BC»$. || Hai vectơ cùng hướng và cùng độ dài bằng $3$.
+- $«AC» = «BD»$. || Hai đường chéo có cùng độ dài nhưng hai vectơ $«AC»$, $«BD»$ không cùng phương nên không bằng nhau.
++ $|«AC»| = 5$. || $|«AC»| = AC = √{4^2 + 3^2} = 5$.
+- $«OA» = «OC»$. || O là trung điểm của AC nên $«OA»$ và $«OC»$ cùng độ dài nhưng ngược hướng.
+V ((A,B,C,D,O)=>[bn(vv(A,D),vv(B,C)),bn(vv(A,C),vv(B,D)),ok(dd(vv(A,C)),5),bn(vv(O,A),vv(O,C))])([0,3],[4,3],[4,0],[0,0],[2,1.5])
+#TH t6 MH,GQ tt
+Q Một con tàu khởi hành từ đảo A, đi thẳng về hướng đông $3$ km đến vị trí C rồi đi thẳng về hướng nam $4$ km thì tới đảo B như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,3.2,'nw'],C:[2.4,3.2,'ne'],B:[2.4,0,'se']},vc:['A C','C B'],ds:['A B'],tx:[[1.2,3.45,'3 km'],[2.85,1.6,'4 km']],u:55}
++ $|«AB»| = 5$ (km). || Tam giác ABC vuông tại C nên $AB = √{3^2 + 4^2} = 5$ (km).
+- Hai vectơ $«AC»$ và $«CB»$ cùng phương. || Hai vectơ có giá là hai đường thẳng vuông góc với nhau nên không cùng phương.
++ Hai vectơ $«AB»$ và $«BA»$ có độ dài bằng nhau. || $|«AB»| = |«BA»| = AB$; hai vectơ này chỉ khác nhau về hướng.
++ Nếu đi thẳng từ A đến B thì quãng đường ngắn hơn $2$ km so với đường tàu đã đi. || Quãng đường đã đi là $3 + 4 = 7$ (km), đi thẳng là $5$ km, ngắn hơn $7 - 5 = 2$ (km).
+V ((A,C,B)=>[ok(dd(vv(A,B)),5),cp(vv(A,C),vv(C,B)),ok(dd(vv(A,B)),dd(vv(B,A))),ok(dd(vv(A,C))+dd(vv(C,B))-dd(vv(A,B)),2)])([0,4],[3,4],[3,0])
+#TH t4 TD
+Q Cho bốn điểm phân biệt A, B, C, D. Có bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là hai trong bốn điểm đó?
+A 12
+V 4*3
+E Có $4$ cách chọn điểm đầu, với mỗi điểm đầu có $3$ cách chọn điểm cuối khác điểm đầu. Vậy có $4 · 3 = 12$ vectơ.
+#TH t5 GT
+Q Trong hình bên, mỗi ô vuông của lưới có cạnh bằng $1$. Tính độ dài của vectơ $«a»$.
+F {g:[0,0,6,5],p:{a1:[1,1],a2:[5,4]},vc:['a1 a2 >a'],u:45}
+A 5
+V dd(vv([1,1],[5,4]))
+E Từ điểm đầu đến điểm cuối của $«a»$ đi sang phải $4$ ô và lên trên $3$ ô. Vậy $|«a»| = √{4^2 + 3^2} = 5$.
+#TH t5 GQ
+Q Cho tam giác ABC vuông tại A có $AB = 5$, $AC = 12$ và M là trung điểm của BC như hình bên. Tính độ dài của vectơ $«AM»$.
+F {p:{A:[0,0,'sw'],B:[0,1.9,'nw'],C:[4.56,0,'se'],M:[2.28,0.95,'ne']},sg:['A B','B C','C A'],vc:['A M'],an:['B A C v'],tx:[[-0.25,0.95,'5'],[2.28,-0.25,'12']],u:55}
+A 6,5
+V dd(vv([0,0],[6,2.5]))
+E $BC = √{5^2 + 12^2} = 13$. Tam giác ABC vuông tại A nên trung tuyến $AM = \dfrac{BC}{2} = 6,5$. Vậy $|«AM»| = 6,5$.
+#VD t6 MH,GQ tt
+Q Một ca nô có vận tốc riêng (so với dòng nước) là $20$ km/h chạy xuôi dòng trên một con sông có vận tốc dòng nước là $4$ km/h. Người ta biểu diễn các vận tốc bằng vectơ theo tỉ lệ: mỗi xăng-ti-mét ứng với $4$ km/h. Hỏi vectơ biểu diễn vận tốc thực tế của ca nô (so với bờ) dài bao nhiêu xăng-ti-mét?
+A 6
+V (20+4)/4
+E Khi xuôi dòng, vectơ vận tốc riêng và vectơ vận tốc dòng nước cùng hướng nên vận tốc thực tế có độ lớn $20 + 4 = 24$ (km/h). Độ dài của vectơ biểu diễn là $24 : 4 = 6$ (cm).
+
+## kha CABDDBAC xét quan hệ giữa các vectơ trong đa giác, đếm vectơ, tính độ dài và biểu thị lực bằng vectơ.
+#TH t2 TD
+Q Cho ba vectơ $«a», «b», «c»$ đều khác vectơ-không. Khẳng định nào sau đây đúng?
+* Nếu $«a»$ và $«b»$ đều cùng hướng với $«c»$ thì $«a»$ và $«b»$ cùng hướng.
+- Nếu $«b»$ không cùng hướng với $«a»$ thì $«b»$ ngược hướng với $«a»$.
+- Nếu $«a»$ và $«b»$ cùng phương thì $«a»$ và $«b»$ cùng hướng.
+- Nếu $|«a»| = |«b»|$ thì $«a» = «b»$.
+E Hai vectơ cùng hướng với một vectơ khác $«0»$ thì cùng hướng với nhau nên phương án @1 đúng. Phương án @2 sai vì hai vectơ có thể không cùng phương; phương án @3 sai vì chúng có thể ngược hướng; phương án @4 sai vì chúng có thể khác hướng.
+#TH t3 GT,TD
+Q Cho lục giác đều ABCDEF có tâm O như hình bên. Vectơ nào sau đây bằng vectơ $«AB»$?
+F ((f)=>({p:{A:[...f(120),'nw'],B:[...f(60),'ne'],C:[...f(0),'e'],D:[...f(300),'se'],E:[...f(240),'sw'],F:[...f(180),'w'],O:[0,0,'ss']},sg:['B C','C D','D E','E F','F A','A D','B E','C F'],vc:['A B'],u:52}))(d=>[2*Math.cos(d*Math.PI/180),2*Math.sin(d*Math.PI/180)])
+* $«ED»$
+- $«DE»$
+- $«CD»$
+- $«FC»$
+V ((f)=>[[240,300],[300,240],[0,300],[180,0]].map(([p,q])=>bn(vv(f(p),f(q)),vv(f(120),f(60)))))(d=>[cd(d),sd(d)])
+E Trong lục giác đều, cạnh ED song song và bằng cạnh AB; hai vectơ $«AB»$ và $«ED»$ cùng hướng nên bằng nhau. $«DE»$ ngược hướng với $«AB»$; $«FC»$ cùng hướng nhưng dài gấp đôi.
+#VD t4 GT,TD
+Q Cho lục giác đều ABCDEF có tâm O như hình bên. Số vectơ khác $«OA»$, có điểm đầu và điểm cuối thuộc tập hợp $\{A; B; C; D; E; F; O\}$ và bằng vectơ $«OA»$ là
+F ((f)=>({p:{A:[...f(120),'nw'],B:[...f(60),'ne'],C:[...f(0),'e'],D:[...f(300),'se'],E:[...f(240),'sw'],F:[...f(180),'w'],O:[0,0,'ss']},sg:['A B','B C','C D','D E','E F','F A','O D','B E','C F'],vc:['O A'],u:52}))(d=>[2*Math.cos(d*Math.PI/180),2*Math.sin(d*Math.PI/180)])
+* $3$
+- $2$
+- $4$
+- $6$
+V ((P)=>P.flatMap(p=>P.map(q=>bn(vv(p,q),P[1]))).filter(x=>x).length-1)([[0,0],...[120,60,0,300,240,180].map(d=>[cd(d),sd(d)])])
+E Các vectơ bằng $«OA»$ và khác $«OA»$ là $«DO»$, $«CB»$, $«EF»$. Vậy có $3$ vectơ. Phương án @2 bỏ sót $«DO»$; phương án @3 đếm cả $«OA»$.
+#TH t5 GQ
+Q Cho hình thoi ABCD có cạnh bằng $2$ và $<BAD> = 60°$ như hình bên. Độ dài của vectơ $«AC»$ bằng
+F {p:{A:[0,0,'w'],B:[2.252,1.3,'n'],C:[4.503,0,'e'],D:[2.252,-1.3,'s']},sg:['A B','B C','C D','D A'],ds:['B D'],vc:['A C'],an:['B A D - 0.5'],tx:[[1,0.28,'60°',{c:'#1565c0'}],[1,0.95,'2']],u:55}
+* $2√{3}$
+- $2$
+- $√{3}$
+- $4$
+V [2*Math.sqrt(3),2,Math.sqrt(3),4].map(x=>ok(x,2*2*cd(30)))
+E Tam giác ABD cân tại A có một góc $60°$ nên là tam giác đều cạnh $2$. Đường cao của tam giác đều này bằng $√{3}$, là một nửa đường chéo AC. Vậy $|«AC»| = 2√{3}$. Phương án @2 là độ dài BD.
+#TH t2 TD
+Q Cho hai điểm phân biệt A, B và điểm M không trùng với A, B. Điều kiện cần và đủ để M nằm giữa A và B là
+* $«MA»$ và $«MB»$ ngược hướng.
+- $«MA»$ và $«MB»$ cùng phương.
+- $«AB»$ và $«AM»$ cùng hướng.
+- $«AB»$ và $«AM»$ ngược hướng.
+V [m=>(0-m)*(4-m)<0,m=>true,m=>4*m>0,m=>4*m<0].map(f=>[-3,-1,1,2,3,5,9].every(m=>f(m)===(m>0&&m<4)))
+E M nằm giữa A và B khi và chỉ khi hai tia MA và MB đối nhau, tức là $«MA»$ và $«MB»$ ngược hướng. Với phương án @3, M có thể nằm ngoài đoạn thẳng AB, về phía B.
+#VD t6 MH,GT tt
+Q Một vật chìm hoàn toàn trong nước chịu tác dụng của trọng lực $\vec{P}$ và lực đẩy Archimedes $\vec{F}$, được biểu diễn trên lưới ô vuông như hình bên. Độ lớn của trọng lực bằng $d' · V$, của lực đẩy bằng $d · V$, trong đó $V$ là thể tích của vật, $d'$ và $d$ lần lượt là trọng lượng riêng của vật và của nước. Biết $d = 10$ kN/m³, trọng lượng riêng của vật là
+F {g:[0,0,6,8],p:{a:[3,5],b:[3,7],c:[3,0]},ci:[[3,5,0.55,'#666']],vc:['a b >F -1 #1565c0','a c >P -1'],u:32}
+* $25$ kN/m³
+- $4$ kN/m³
+- $50$ kN/m³
+- $15$ kN/m³
+V 10*5/2
+E Trên hình, vectơ biểu diễn $\vec{P}$ dài $5$ ô, vectơ biểu diễn $\vec{F}$ dài $2$ ô nên $\dfrac{|\vec{P}|}{|\vec{F}|} = \dfrac{5}{2}$. Mặt khác $\dfrac{|\vec{P}|}{|\vec{F}|} = \dfrac{d' · V}{d · V} = \dfrac{d'}{d}$. Vậy $d' = 2,5d = 25$ (kN/m³). Phương án @2 lấy ngược tỉ số.
+#VD t3 TD
+N vẽ hình sẽ lộ dạng của tứ giác
+Q Tứ giác ABCD có $«AB» = «DC»$ và $|«AC»| = |«BD»|$. Tứ giác ABCD là
+* hình chữ nhật.
+- hình thoi.
+- hình thang cân có hai đáy không bằng nhau.
+- hình thang vuông có hai đáy không bằng nhau.
+V [[[0,0],[4,0],[4,3],[0,3]],[[0,0],[5,0],[8,4],[3,4]],[[0,0],[6,0],[4,2],[2,2]],[[0,0],[6,0],[4,2],[0,2]]].map(([A,B,C,D])=>bn(vv(A,B),vv(D,C))&&ok(dd(vv(A,C)),dd(vv(B,D))))
+E $«AB» = «DC»$ nên $AB$ và $DC$ song song và bằng nhau, tứ giác ABCD là hình bình hành. $|«AC»| = |«BD»|$ nên hai đường chéo bằng nhau. Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.
+#VD t3 GT,GQ
+Q Trên lưới ô vuông ở hình bên, điểm nào trong các điểm M, N, P, Q là điểm D thoả mãn $«CD» = «AB»$?
+F {g:[0,0,9,6],p:{A:[1,1,'sw'],B:[4,2,'se'],C:[4,4,'nw'],M:[7,5,'ne'],N:[1,3,'w'],P:[7,3,'e'],Q:[5,6,'n']},vc:['A B'],u:42}
+* M
+- N
+- P
+- Q
+V [[7,5],[1,3],[7,3],[5,6]].map(D=>bn(vv([4,4],D),vv([1,1],[4,2])))
+E Từ A đến B đi sang phải $3$ ô và lên trên $1$ ô. Từ C đi sang phải $3$ ô và lên trên $1$ ô ta đến điểm M. Nếu chọn N thì $«CN»$ ngược hướng với $«AB»$.
+#VD t3 GT,TD
+Q Cho tam giác ABC. Gọi M, N, P lần lượt là trung điểm của BC, CA, AB như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[1.4,2.8,'n'],B:[0,0,'sw'],C:[4.6,0,'se'],M:[2.3,0,'s'],N:[3,1.4,'ne'],P:[0.7,1.4,'nw']},sg:['A B','B C','C A','M N','N P','P M'],u:55}
++ Hai vectơ $«MN»$ và $«AB»$ cùng phương. || MN là đường trung bình của tam giác ABC nên MN song song với AB.
+- $«MN» = «AP»$. || $MN = AP = \dfrac{1}{2}AB$ nhưng $«MN»$ cùng hướng với $«BA»$, ngược hướng với $«AP»$. Thật ra $«MN» = «PA»$.
++ $«PN» = «BM»$. || PN là đường trung bình nên PN song song với BC và $PN = \dfrac{1}{2}BC = BM$; hai vectơ cùng hướng.
++ Trong các vectơ có điểm đầu và điểm cuối thuộc $\{A; B; C; M; N; P\}$, có đúng $2$ vectơ khác $«BM»$ và bằng $«BM»$. || Đó là $«MC»$ và $«PN»$.
+V (P=>[cp(vv(P[3],P[4]),vv(P[0],P[1])),bn(vv(P[3],P[4]),vv(P[0],P[5])),bn(vv(P[5],P[4]),vv(P[1],P[3])),P.flatMap(p=>P.map(q=>bn(vv(p,q),vv(P[1],P[3])))).filter(x=>x).length-1===2])([[1,4],[0,0],[6,0],[3,0],[3.5,2],[0.5,2]])
+#TH t6 MH,TD tt
+Q Một bóng đèn có trọng lượng $20$ N được treo đứng yên bằng một sợi dây thẳng đứng. Bóng đèn chịu tác dụng của trọng lực $\vec{P}$ hướng thẳng đứng xuống dưới và lực căng dây $\vec{T}$, hai lực này cân bằng nhau (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{t1:[-1.4,3.4],t2:[1.4,3.4],t0:[0,3.4],a:[0,0],b:[0,2],c:[0,-2]},ci:[[0,0,0.42,'#f0a000']],sg:['t1 t2'],ds:['t0 a'],vc:['a b >T 1 #1565c0','a c >P'],u:42}
++ $\vec{P}$ và $\vec{T}$ ngược hướng. || Hai lực cân bằng có cùng phương và ngược hướng: $\vec{P}$ hướng xuống dưới, $\vec{T}$ hướng lên trên.
++ $|\vec{P}| = |\vec{T}|$. || Hai lực cân bằng có độ lớn bằng nhau, cùng bằng $20$ N.
+- $\vec{P} = \vec{T}$. || Hai vectơ có cùng độ dài nhưng ngược hướng nên không bằng nhau.
++ Nếu trên hình vẽ mỗi xăng-ti-mét ứng với $5$ N thì vectơ biểu diễn $\vec{P}$ dài $4$ cm. || $20 : 5 = 4$ (cm).
+V ((P,T)=>[cp(P,T)&&tvh(P,T)<0,ok(dd(P),dd(T)),bn(P,T),20/5===4])([0,-20],[0,20])
+#TH t4 TD
+Q Cho năm điểm phân biệt. Có bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là hai trong năm điểm đó?
+A 20
+V 5*4
+E Có $5$ cách chọn điểm đầu; với mỗi điểm đầu có $4$ cách chọn điểm cuối khác điểm đầu. Vậy có $5 · 4 = 20$ vectơ.
+#TH t5 GQ
+N chỉ cần dùng công thức đường cao của tam giác đều
+Q Cho tam giác đều ABC có cạnh bằng $2√{3}$ và đường cao AH. Tính độ dài của vectơ $«AH»$.
+A 3
+V rd(2*Math.sqrt(3)*sd(60),9)
+E H là trung điểm của BC nên $BH = √{3}$. Tam giác ABH vuông tại H: $AH = √{12 - 3} = 3$. Vậy $|«AH»| = 3$.
+#VD t4 TD
+Q Trên một đường thẳng lấy bốn điểm A, B, C, D theo thứ tự đó. Có bao nhiêu vectơ khác vectơ-không, có điểm đầu và điểm cuối thuộc $\{A; B; C; D\}$ và cùng hướng với vectơ $«AB»$ (kể cả vectơ $«AB»$)?
+A 6
+V (P=>P.flatMap(p=>P.map(q=>q-p>0)).filter(x=>x).length)([0,1,3,4])
+E Các vectơ cùng hướng với $«AB»$ là các vectơ có điểm đầu đứng trước điểm cuối theo thứ tự A, B, C, D: $«AB», «AC», «AD», «BC», «BD», «CD»$. Vậy có $6$ vectơ.
+#VD t6 MH,GQ tt
+Q Từ một sân bay O, máy bay thứ nhất bay thẳng về hướng bắc với tốc độ $600$ km/h, máy bay thứ hai bay thẳng về hướng đông với tốc độ $800$ km/h. Sau $1,5$ giờ kể từ lúc cùng xuất phát, hai máy bay lần lượt ở vị trí A và B. Tính độ dài của vectơ $«AB»$ theo kilômét.
+A 1500
+V dd([600*1.5,800*1.5])
+E Sau $1,5$ giờ: $OA = 600 · 1,5 = 900$ (km), $OB = 800 · 1,5 = 1200$ (km). Hướng bắc và hướng đông vuông góc với nhau nên $AB = √{900^2 + 1200^2} = 1500$ (km). Vậy $|«AB»| = 1500$ km.
+
+## gioi BCADCADB đếm vectơ, vectơ bằng nhau trong bài toán hình học, độ dài vectơ và bài toán thực tế mức nâng cao.
+#VD t4 GT,TD
+Q Cho lục giác đều ABCDEF có tâm O như hình bên. Số vectơ khác vectơ-không, có điểm đầu và điểm cuối thuộc tập hợp $\{A; B; C; D; E; F; O\}$ và cùng phương với vectơ $«OA»$ (kể cả $«OA»$) là
+F ((f)=>({p:{A:[...f(120),'nw'],B:[...f(60),'ne'],C:[...f(0),'e'],D:[...f(300),'se'],E:[...f(240),'sw'],F:[...f(180),'w'],O:[0,0,'ss']},sg:['A B','B C','C D','D E','E F','F A','O D','B E','C F'],vc:['O A'],u:52}))(d=>[2*Math.cos(d*Math.PI/180),2*Math.sin(d*Math.PI/180)])
+* $10$
+- $9$
+- $6$
+- $4$
+V ((P)=>P.flatMap((p,i)=>P.map((q,j)=>i!==j&&cp(vv(p,q),P[1]))).filter(x=>x).length)([[0,0],...[120,60,0,300,240,180].map(d=>[cd(d),sd(d)])])
+E Các vectơ cùng phương với $«OA»$ có giá là đường thẳng AD, BC hoặc EF. Trên đường thẳng AD có ba điểm A, O, D cho $3 · 2 = 6$ vectơ. Mỗi đường thẳng BC, EF cho $2$ vectơ. Vậy có $6 + 2 + 2 = 10$ vectơ. Phương án @3 bỏ sót các vectơ có giá song song với AD.
+#VD t2 TD,GQ
+Q Cho ba điểm phân biệt A, B, C sao cho $«AB»$ và $«AC»$ ngược hướng, $AB = 2$, $AC = 3$. Độ dài của vectơ $«BC»$ bằng
+* $5$
+- $1$
+- $6$
+- $√{13}$
+V Math.abs(-3-2)
+E Hai vectơ $«AB»$, $«AC»$ ngược hướng nên A nằm giữa B và C. Do đó $BC = AB + AC = 5$. Phương án @2 là trường hợp $«AB»$ và $«AC»$ cùng hướng.
+#TH t3 TD
+N vẽ hình sẽ lộ thứ tự các đỉnh
+Q Cho bốn điểm A, B, C, D trong đó không có ba điểm nào thẳng hàng và $«AB» = «CD»$. Khẳng định nào sau đây đúng?
+* Tứ giác ABDC là hình bình hành.
+- Tứ giác ABCD là hình bình hành.
+- Tứ giác ACBD là hình bình hành.
+- Tứ giác ADBC là hình bình hành.
+V ((A,B,C,D)=>[[A,B,D,C],[A,B,C,D],[A,C,B,D],[A,D,B,C]].map(([p,q,r,s])=>bn(vv(p,q),vv(s,r))))([0,0],[4,1],[1,3],[5,4])
+E $«AB» = «CD»$ nên AB và CD song song, bằng nhau, đồng thời B và D nằm về cùng một phía của đường thẳng AC. Vì vậy tứ giác ABDC là hình bình hành. ABCD là hình bình hành khi $«AB» = «DC»$.
+#TH t5 TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Cho hai điểm phân biệt A và B. Tập hợp các điểm M thoả mãn $|«MA»| = |«MB»|$ là
+* đường trung trực của đoạn thẳng AB.
+- trung điểm của đoạn thẳng AB.
+- đường tròn đường kính AB.
+- đường thẳng AB.
+V [[[0,0],[0,3],[0,-5]],[[0,0]],[[2,0],[0,2]],[[0,0],[3,0]]].map((T,i)=>i===1?false:T.every(M=>ok(dist(M[0],M[1],-2,0),dist(M[0],M[1],2,0))))
+E $|«MA»| = |«MB»|$ khi và chỉ khi $MA = MB$, tức là M cách đều hai điểm A và B. Tập hợp các điểm M là đường trung trực của đoạn thẳng AB. Trung điểm của AB chỉ là một trong các điểm đó.
+#VD t4 GT
+Q Hình bên là lưới gồm $9$ điểm, hai điểm liền nhau trên cùng một hàng hoặc một cột cách nhau $1$ đơn vị. Số vectơ có điểm đầu và điểm cuối là các điểm của lưới và có độ dài bằng $√{2}$ là
+F {g:[0,0,2,2],p:Object.fromEntries([0,1,2].flatMap(i=>[0,1,2].map(j=>['p'+i+j,[i,j]]))),ci:[0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j,0.045])),u:75}
+* $16$
+- $8$
+- $4$
+- $12$
+V (P=>P.flatMap(p=>P.map(q=>ok(dd(vv(p,q)),Math.sqrt(2)))).filter(x=>x).length)([0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j])))
+E Vectơ có độ dài $√{2}$ có giá là đường chéo của một ô vuông cạnh $1$. Lưới có $4$ ô vuông, mỗi ô có $2$ đường chéo, mỗi đường chéo cho $2$ vectơ. Vậy có $4 · 2 · 2 = 16$ vectơ. Phương án @2 chỉ đếm số đường chéo.
+#VD t6 MH,GQ tt
+Q Một tàu khởi hành từ cảng A, đi thẳng về hướng đông $4$ hải lí đến vị trí B rồi đi thẳng về hướng bắc $4√{3}$ hải lí đến vị trí C. Vectơ $«AC»$ có
+* độ dài $8$ hải lí và hướng $N30°E$.
+- độ dài $8$ hải lí và hướng $N60°E$.
+- độ dài $4 + 4√{3}$ hải lí và hướng $N30°E$.
+- độ dài $4√{2}$ hải lí và hướng $N60°E$.
+V (([L,g])=>[[8,30],[8,60],[4+4*Math.sqrt(3),30],[4*Math.sqrt(2),60]].map(([l,h])=>ok(l,L)&&Math.abs(h-g)<1e-6))([Math.hypot(4,4*Math.sqrt(3)),Math.atan(4/(4*Math.sqrt(3)))*180/Math.PI])
+E Tam giác ABC vuông tại B nên $AC = √{4^2 + (4√{3})^2} = 8$ (hải lí). $tan <BAC> = \dfrac{4√{3}}{4} = √{3}$ nên $<BAC> = 60°$. Đây là góc giữa AC và hướng đông, do đó góc giữa AC và hướng bắc là $90° - 60° = 30°$. Vậy hướng của $«AC»$ là $N30°E$.
+#VD t5 GQ
+Q Cho tam giác ABC vuông tại A có $AB = 9$, $AC = 12$ và trọng tâm G như hình bên. Độ dài của vectơ $«AG»$ bằng
+F {p:{A:[0,0,'sw'],B:[0,2.7,'nw'],C:[3.6,0,'se'],M:[1.8,1.35,'ne'],G:[1.2,0.9,'n']},sg:['A B','B C','C A'],ds:['G M'],vc:['A G'],an:['B A C v'],tx:[[-0.25,1.35,'9'],[1.8,-0.25,'12']],u:58}
+* $5$
+- $7,5$
+- $2,5$
+- $10$
+V dd([12/3,9/3])
+E $BC = √{9^2 + 12^2} = 15$. Gọi M là trung điểm của BC thì $AM = \dfrac{BC}{2} = 7,5$ và $AG = \dfrac{2}{3}AM = 5$. Phương án @2 là độ dài AM, phương án @3 là độ dài GM.
+#VD t3 TD
+Q Cho tam giác nhọn ABC nội tiếp đường tròn tâm O, H là trực tâm của tam giác và D là điểm đối xứng với B qua O như hình bên. Khẳng định nào sau đây đúng?
+F (()=>{const R=2,f=d=>[R*Math.cos(d*Math.PI/180),R*Math.sin(d*Math.PI/180)],A=f(110),B=f(205),C=f(335),D=[-B[0],-B[1]],H=[A[0]+B[0]+C[0],A[1]+B[1]+C[1]];return {ci:[[0,0,R]],p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],D:[...D,'ne'],O:[0,0,'n'],H:[...H,'w']},sg:['A B','B C','C A'],ds:['B D','D A','D C','A H','C H'],u:58}})()
+* $«AH» = «DC»$
+- $«AH» = «CD»$
+- $«AH» = «DA»$
+- $«CH» = «AD»$
+V (()=>{const f=d=>[cd(d),sd(d)],A=f(110),B=f(205),C=f(335),D=nh(-1,B),H=cg(A,B,C);return [bn(vv(A,H),vv(D,C)),bn(vv(A,H),vv(C,D)),bn(vv(A,H),vv(D,A)),bn(vv(C,H),vv(A,D))]})()
+E BD là đường kính nên $DC ⊥ BC$ và $DA ⊥ AB$. Vì H là trực tâm nên $AH ⊥ BC$, $CH ⊥ AB$. Do đó AH song song với DC, CH song song với DA, tứ giác AHCD là hình bình hành. Vậy $«AH» = «DC»$. Tương tự $«CH» = «DA»$ nên phương án @4 sai.
+#VD t3 GT,TD
+Q Cho hình bình hành ABCD. Gọi M, N lần lượt là trung điểm của AB, CD; AN và CM lần lượt cắt BD tại E và F như hình bên. Xét tính đúng sai của các khẳng định sau:
+F ((A,B,C,D)=>({p:{A:[...A,'nw'],B:[...B,'ne'],C:[...C,'se'],D:[...D,'sw'],M:[(A[0]+B[0])/2,A[1],'n'],N:[(C[0]+D[0])/2,C[1],'s'],E:[D[0]+(B[0]-D[0])/3,D[1]+(B[1]-D[1])/3,'n'],F:[D[0]+2*(B[0]-D[0])/3,D[1]+2*(B[1]-D[1])/3,'n']},sg:['A B','B C','C D','D A','A N','C M','B D'],u:55}))([0.9,2.4],[5.1,2.4],[4.2,0],[0,0])
++ $«AM» = «NC»$. || AM và NC song song, cùng bằng nửa cạnh của hình bình hành và cùng hướng.
+- $«AN» = «CM»$. || Tứ giác AMCN là hình bình hành nên $«AN» = «MC»$; vectơ $«CM»$ ngược hướng với $«AN»$.
++ $«DE» = «EF»$. || Trong tam giác DCF, N là trung điểm của CD và NE song song với CF nên E là trung điểm của DF.
+- $|«EF»| = \dfrac{1}{2}|«BD»|$. || Tương tự ý c, F là trung điểm của BE nên $DE = EF = FB$, do đó $|«EF»| = \dfrac{1}{3}|«BD»|$.
+V ((A,B,C,D)=>{const M=[(A[0]+B[0])/2,(A[1]+B[1])/2],N=[(C[0]+D[0])/2,(C[1]+D[1])/2],X=(p,q,r,s)=>{const u=vv(p,q),v=vv(r,s),t=((r[0]-p[0])*v[1]-(r[1]-p[1])*v[0])/(u[0]*v[1]-u[1]*v[0]);return cg(p,nh(t,u))},E=X(A,N,B,D),F=X(C,M,B,D);return [bn(vv(A,M),vv(N,C)),bn(vv(A,N),vv(C,M)),bn(vv(D,E),vv(E,F)),ok(dd(vv(E,F)),dd(vv(B,D))/2)]})([1,3],[7,3],[6,0],[0,0])
+#VD t6 MH,GT tt
+Q Trên lưới ô vuông ở hình bên, mỗi cạnh ô vuông ứng với $1$ km. Một ca nô xuất phát từ vị trí M và chuyển động thẳng đều với vận tốc (tính theo giờ) được biểu diễn bởi vectơ $«v»$. Xét tính đúng sai của các khẳng định sau:
+F {g:[0,0,9,6],p:{M:[1,1,'sw'],N:[7,4,'e'],K:[5,4,'n'],v1:[1,4],v2:[3,5]},vc:['v1 v2 >v'],ds:['M N'],u:42}
++ $«MN»$ và $«v»$ cùng hướng. || $«v»$ ứng với sang phải $2$ ô, lên trên $1$ ô; $«MN»$ ứng với sang phải $6$ ô, lên trên $3$ ô, nên hai vectơ cùng hướng.
++ Ca nô đến N sau $3$ giờ. || $MN = √{6^2 + 3^2} = 3√{5}$ (km), $|«v»| = √{5}$ (km/h) nên thời gian là $3√{5} : √{5} = 3$ (giờ).
+- Tốc độ của ca nô là $3$ km/h. || $|«v»| = √{2^2 + 1^2} = √{5}$ (km/h).
+- Ca nô có đi qua vị trí K. || $«MK»$ ứng với sang phải $4$ ô, lên trên $3$ ô nên không cùng phương với $«v»$, K không nằm trên đường đi của ca nô.
+V ((v,a,k)=>[cp(v,a)&&tvh(v,a)>0,ok(dd(a)/dd(v),3),ok(dd(v),3),cp(v,k)])([2,1],[6,3],[4,3])
+#VD t4 GQ
+Q Cho $n$ điểm phân biệt $(n ≥ 2)$. Biết có tất cả $90$ vectơ khác vectơ-không có điểm đầu và điểm cuối là hai trong $n$ điểm đó. Tìm $n$.
+A 10
+V ints(n=>n*(n-1)===90,2,60)[0]
+E Có $n$ cách chọn điểm đầu và $n - 1$ cách chọn điểm cuối khác điểm đầu nên số vectơ là $n(n - 1) = 90 = 10 · 9$. Vì $n ≥ 2$ nên $n = 10$.
+#VD t5 GQ,TD
+Q Cho hình chữ nhật ABCD có $AB = 4$, $AD = 3$ và M là điểm thay đổi trên đường thẳng BD như hình bên. Tìm giá trị nhỏ nhất của độ dài vectơ $«CM»$.
+F {p:{A:[0,2.55,'nw'],B:[3.4,2.55,'ne'],C:[3.4,0,'se'],D:[0,0,'sw'],M:[2.6,1.95,'nw']},sg:['A B','B C','C D','D A','B D'],vc:['C M'],tx:[[1.7,2.82,'4'],[-0.22,1.27,'3']],u:55}
+A 2,4
+V dl(3,-4,0,4,0)
+E $|«CM»| = CM$ nhỏ nhất khi M là hình chiếu của C trên đường thẳng BD. Khi đó CM là đường cao của tam giác BCD vuông tại C, $BD = √{4^2 + 3^2} = 5$ nên $CM = \dfrac{CB · CD}{BD} = \dfrac{3 · 4}{5} = 2,4$.
+#VD t3 GQ
+N hình vẽ sẽ lộ vị trí của điểm D
+Q Cho tam giác ABC vuông tại A có $AB = 3$, $AC = 8$. Gọi D là điểm thoả mãn $«AD» = «BC»$. Tính độ dài của vectơ $«BD»$.
+A 10
+V ((A,B,C)=>dd(vv(B,cg(A,vv(B,C)))))([0,0],[3,0],[0,8])
+E $«AD» = «BC»$ nên tứ giác ADCB là hình bình hành, hai đường chéo AC và BD cắt nhau tại trung điểm I của mỗi đường. Ta có $AI = \dfrac{AC}{2} = 4$.
+E Tam giác ABI vuông tại A nên $BI = √{3^2 + 4^2} = 5$. Vậy $|«BD»| = 2BI = 10$.
+#VDC t6 MH,GQ tt
+Q Hai địa điểm A và B nằm ở hai bên một con sông có hai bờ là hai đường thẳng song song, rộng $1$ km. A cách bờ gần nhất $2$ km, B cách bờ gần nhất $3$ km, khoảng cách giữa hình chiếu của A và hình chiếu của B trên một bờ sông là $12$ km (hình bên). Người ta xây một cây cầu MN vuông góc với hai bờ và làm hai đoạn đường thẳng AM, NB. Độ dài ngắn nhất của tuyến đường AMNB là bao nhiêu kilômét?
+F {p:{A:[0,2.4,'n'],B:[5.4,-1.9,'s'],a1:[-0.6,1],a2:[6,1],b1:[-0.6,0.3],b2:[6,0.3],M:[2,1,'ne'],N:[2,0.3,'sw'],H:[0,1],K:[5.4,0.3]},fill:['a1 a2 b2 b1'],sg:['a1 a2','b1 b2','A M','M N','N B'],ds:['A H','B K'],an:['A H M v','B K N v'],tx:[[-0.4,1.7,'2 km'],[5.85,-0.8,'3 km'],[4.4,0.65,'sông',{c:'#1565c0'}],[2.42,0.65,'1 km']],u:55}
+A 14
+V rd(Math.min(...[...Array(1201).keys()].map(i=>1+Math.hypot(i/100,2)+Math.hypot(12-i/100,3)))*100,0)/100
+E Dựng điểm $A'$ sao cho $\overrightarrow{AA'} = «MN»$. Vì cầu luôn vuông góc với bờ và dài $1$ km nên $A'$ cố định. Tứ giác $AA'NM$ là hình bình hành nên $AM = A'N$.
+E Độ dài tuyến đường là $AM + MN + NB = 1 + A'N + NB ≥ 1 + A'B$. Dấu bằng xảy ra khi N là giao điểm của $A'B$ với bờ sông phía B.
+E Khoảng cách từ $A'$ đến bờ phía B là $2$ km nên theo phương vuông góc với bờ, $A'$ và B cách nhau $2 + 3 = 5$ (km); theo phương song song với bờ, chúng cách nhau $12$ km. Do đó $A'B = √{12^2 + 5^2} = 13$ (km). Vậy tuyến đường ngắn nhất dài $1 + 13 = 14$ (km).

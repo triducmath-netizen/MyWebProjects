@@ -1,0 +1,343 @@
+@chapter Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@topic Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+@file bai-05-ung-dung-dao-ham-de-giai
+@slug bai5-ung-dung-dao-ham
+@hinh bai-05
+@t1 Bài toán về vận tốc, gia tốc | Ý nghĩa cơ học của đạo hàm
+@t2 Bài toán về tốc độ thay đổi của một đại lượng | Tốc độ thay đổi tức thời
+@t3 Bài toán về chi phí biên, doanh thu, lợi nhuận | Đạo hàm trong kinh tế
+@t4 Bài toán tối ưu hoá có yếu tố hình học | Lập hàm số và tìm giá trị lớn nhất, nhỏ nhất
+@t5 Bài toán tối ưu hoá trong kinh doanh, sản xuất | Lập hàm số và tìm giá trị lớn nhất, nhỏ nhất
+@t6 Đọc đồ thị, bảng biến thiên và các bài toán tối ưu khác | Khai thác tính biến thiên của hàm số trong thực tiễn
+
+## tb BDACACDB vận tốc, gia tốc, chi phí biên, doanh thu biên, tốc độ thay đổi, các bài toán tối ưu đơn giản.
+#NB t1 TD
+Q Một vật chuyển động thẳng có toạ độ (vị trí) tại thời điểm $t$ là $s = s(t)$. Gia tốc tức thời của vật tại thời điểm $t$ là
+* $a(t) = s''(t)$
+- $a(t) = s'(t)$
+- $a(t) = \dfrac{s(t)}{t}$
+- $a(t) = \dfrac{s'(t)}{t}$
+N Câu lí thuyết, không cần hình.
+E Vận tốc tức thời là $v(t) = s'(t)$; gia tốc tức thời là đạo hàm của vận tốc: $a(t) = v'(t) = s''(t)$. Phương án @2 là vận tốc tức thời.
+#NB t3 TD
+Q Gọi $C(x)$ là chi phí để sản xuất $x$ đơn vị của một loại hàng hoá. Chi phí biên khi sản xuất $x$ đơn vị hàng hoá là
+* $C'(x)$
+- $\dfrac{C(x)}{x}$
+- $x · C(x)$
+- $C(x + 1)$
+E Chi phí biên là tốc độ thay đổi tức thời của chi phí theo số đơn vị hàng hoá, tức là $C'(x)$. Phương án @2 là chi phí trung bình cho mỗi đơn vị hàng hoá.
+#NB t6 GT tt
+Q Hình bên là đồ thị biểu diễn nhiệt độ $T$ (°C) của một phòng thí nghiệm theo thời gian $t$ (giờ), $0 ≤ t ≤ 4$. Tại thời điểm nào thì tốc độ thay đổi của nhiệt độ bằng $0$?
+F {ax:[-0.5,4.9,-0.5,4.6],u:46,xn:'t',yn:'T',xt:[1,2,3,4],yt:[],fn:[{f:'3.8-0.55*(x-2)*(x-2)',a:0,b:4}],p:{A:[2,3.8],A1:[2,0],B:[4,1.6],B1:[4,0]},ds:['A A1','B B1']}
+* $t = 2$
+- $t = 0$
+- $t = 1$
+- $t = 4$
+E Tốc độ thay đổi của nhiệt độ là $T'(t)$. Từ đồ thị, hàm số $T(t)$ đạt cực đại tại $t = 2$ nên $T'(2) = 0$. Tại các thời điểm còn lại, đồ thị đang đi lên hoặc đang đi xuống.
+#TH t1 MH,TD tt
+Q Một tàu điện chạy thử trên một đoạn đường thẳng, quãng đường đi được sau $t$ giây là $s(t) = t^3 - 6t^2 + 20t$ (mét), $0 ≤ t ≤ 5$. Vận tốc nhỏ nhất của tàu trong khoảng thời gian này là
+* $8$ m/s
+- $20$ m/s
+- $24$ m/s
+- $2$ m/s
+V mn(t=>3*t*t-12*t+20,0,5)
+E $v(t) = s'(t) = 3t^2 - 12t + 20$, $v'(t) = 6t - 12 = 0 \Leftrightarrow t = 2$. $v(0) = 20$, $v(2) = 8$, $v(5) = 35$. Vận tốc nhỏ nhất là $8$ m/s. Phương án @4 nhầm với thời điểm đạt vận tốc nhỏ nhất.
+#TH t3 GQ tt
+Q Một cửa hàng bán $x$ chiếc mũ mỗi tháng thì phải đặt giá mỗi chiếc là $p(x) = 50 - 0,1x$ (nghìn đồng). Doanh thu biên khi bán $100$ chiếc mũ là
+* $30$ nghìn đồng/chiếc
+- $40$ nghìn đồng/chiếc
+- $20$ nghìn đồng/chiếc
+- $50$ nghìn đồng/chiếc
+V rd(df(x=>x*(50-.1*x),100),3)
+E Doanh thu là $R(x) = x · p(x) = 50x - 0,1x^2$, doanh thu biên là $R'(x) = 50 - 0,2x$. $R'(100) = 50 - 20 = 30$ (nghìn đồng/chiếc). Phương án @2 là giá bán $p(100)$.
+#TH t2 GQ tt
+Q Người ta bơm nước vào một bể. Sau $t$ phút, lượng nước đã bơm được là $V(t) = 30t^2 - t^3$ (lít), $0 ≤ t ≤ 20$. Tốc độ bơm nước tại thời điểm $t = 5$ phút là
+* $225$ lít/phút
+- $125$ lít/phút
+- $625$ lít/phút
+- $300$ lít/phút
+V rd(df(t=>30*t*t-t**3,5),3)
+E Tốc độ bơm nước là $V'(t) = 60t - 3t^2$. $V'(5) = 300 - 75 = 225$ (lít/phút). Phương án @2 là tốc độ bơm trung bình trong $5$ phút đầu $\dfrac{V(5)}{5}$; phương án @3 là lượng nước $V(5)$.
+#TH t4 MH tt
+Q Một hộp quà có nắp dạng hình hộp chữ nhật, đáy là hình vuông cạnh $x$ (dm), thể tích $8$ dm$^3$ (hình bên). Diện tích toàn phần của hộp (dm$^2$) là
+F {u:50,p3:{A:[0,0,0],B:[2.6,0,0],C:[2.6,2.6,0],D:[0,2.6,0],E:[0,0,3.3],F:[2.6,0,3.3],G:[2.6,2.6,3.3],H:[0,2.6,3.3]},sg:['B C','C D','B F','C G','D H','F G','G H','H E','E F'],ds:['A B','A D','A E'],tx:[[0,-1.5,'x',{it:true}],[2.25,-0.75,'x',{it:true}],[2.9,1.65,'h',{it:true}]]}
+* $S(x) = 2x^2 + \dfrac{32}{x}$
+- $S(x) = x^2 + \dfrac{32}{x}$
+- $S(x) = 2x^2 + \dfrac{8}{x}$
+- $S(x) = 2x^2 + \dfrac{16}{x}$
+V [x=>2*x*x+32/x,x=>x*x+32/x,x=>2*x*x+8/x,x=>2*x*x+16/x].map(f=>[1,3,5].every(x=>nr(f(x),2*x*x+4*x*8/(x*x))))
+E Gọi $h$ (dm) là chiều cao của hộp. $x^2h = 8$ nên $h = \dfrac{8}{x^2}$. Diện tích toàn phần gồm hai đáy và bốn mặt bên: $S = 2x^2 + 4xh = 2x^2 + \dfrac{32}{x}$. Phương án @2 chỉ tính một đáy.
+#TH t5 MH,GQ tt
+Q Một rạp chiếu phim ước tính: nếu tăng giá vé thêm $x$ (nghìn đồng) so với mức $40$ nghìn đồng thì số vé bán được mỗi ngày là $300 - 5x$ ($0 ≤ x ≤ 60$). Để doanh thu bán vé lớn nhất, rạp nên bán mỗi vé với giá
+* $50$ nghìn đồng
+- $10$ nghìn đồng
+- $45$ nghìn đồng
+- $60$ nghìn đồng
+V 40+ints(()=>true,0,60).reduce((a,b)=>(40+b)*(300-5*b)>(40+a)*(300-5*a)?b:a)
+E Doanh thu: $R(x) = (40 + x)(300 - 5x) = -5x^2 + 100x + 12000$ (nghìn đồng). $R'(x) = -10x + 100 = 0 \Leftrightarrow x = 10$; $R'(x)$ đổi dấu từ dương sang âm nên $R(x)$ lớn nhất tại $x = 10$. Giá vé là $40 + 10 = 50$ (nghìn đồng). Phương án @2 là số tiền tăng thêm.
+#TH t1 MH,TD tt
+Q Một ô tô đang chạy thì người lái đạp phanh. Kể từ lúc đạp phanh, quãng đường ô tô đi được sau $t$ giây là $s(t) = 20t - 2,5t^2$ (mét) cho đến khi dừng hẳn. Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của ô tô sau khi đạp phanh $t$ giây là $v(t) = 20 - 5t$ (m/s). || $v(t) = s'(t) = 20 - 2,5 · 2t = 20 - 5t$.
+- Ô tô dừng hẳn sau $5$ giây kể từ lúc đạp phanh. || $v(t) = 0 \Leftrightarrow 20 - 5t = 0 \Leftrightarrow t = 4$. Ô tô dừng hẳn sau $4$ giây.
++ Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi được $40$ m. || $s(4) = 20 · 4 - 2,5 · 16 = 40$ (m).
+- Gia tốc của ô tô sau khi đạp phanh là $5$ m/s$^2$. || $a(t) = v'(t) = -5$ (m/s$^2$); dấu âm cho biết ô tô chuyển động chậm dần.
+V (s=>[[1,3].every(t=>nr(df(s,t),20-5*t)),nr(df(s,5),0),s(4)===40&&nr(df(s,4),0),nr(df(s,3)-df(s,2),5)])(t=>20*t-2.5*t*t)
+#TH t3 MH,TD tt
+Q Chi phí để một xưởng làm $x$ sản phẩm là $C(x) = 0,1x^2 + 40x + 1000$ (nghìn đồng), $x ≥ 0$. Mỗi sản phẩm được bán với giá $100$ nghìn đồng và xưởng bán hết số sản phẩm làm ra. Xét tính đúng sai của các khẳng định sau:
++ Chi phí biên là $C'(x) = 0,2x + 40$ (nghìn đồng/sản phẩm). || $C'(x) = 0,1 · 2x + 40 = 0,2x + 40$.
++ Chi phí để làm thêm sản phẩm thứ $51$ xấp xỉ $50$ nghìn đồng. || Chi phí làm sản phẩm thứ $51$ xấp xỉ $C'(50) = 0,2 · 50 + 40 = 50$ (nghìn đồng).
+- Lợi nhuận khi bán $x$ sản phẩm là $P(x) = -0,1x^2 + 60x + 1000$ (nghìn đồng). || $P(x) = 100x - C(x) = -0,1x^2 + 60x - 1000$ (nghìn đồng).
++ Lợi nhuận lớn nhất khi xưởng làm $300$ sản phẩm. || $P'(x) = -0,2x + 60 = 0 \Leftrightarrow x = 300$; $P'(x)$ đổi dấu từ dương sang âm khi qua $x = 300$ nên $P(x)$ lớn nhất tại $x = 300$.
+V (C=>(P=>[nr(df(C,7),41.4),nr(C(51)-C(50),50,.2),nr(P(10),-10+600+1000),ints(()=>true,0,600).every(x=>P(x)<=P(300))])(x=>100*x-C(x)))(x=>.1*x*x+40*x+1000)
+#TH t2 GQ tt
+Q Số dân của một thị trấn sau $t$ năm kể từ năm $2015$ được ước tính bởi $N(t) = \dfrac{22t + 10}{t + 5}$ (nghìn người), $t ≥ 0$. Theo ước tính này, tốc độ tăng dân số vào năm $2020$ là bao nhiêu nghìn người/năm?
+A 1
+V rd(df(t=>(22*t+10)/(t+5),5),4)
+E $N'(t) = \dfrac{22(t + 5) - (22t + 10)}{(t + 5)^2} = \dfrac{100}{(t + 5)^2}$. Năm $2020$ ứng với $t = 5$: $N'(5) = \dfrac{100}{10^2} = 1$ (nghìn người/năm).
+#VD t2 MH,GQ tt
+Q Một khối nước đá hình lập phương tan chảy và luôn giữ dạng hình lập phương. Sau $t$ phút, cạnh của khối nước đá là $10 - 0,5t$ (cm). Tại thời điểm $t = 4$ phút, thể tích khối nước đá giảm với tốc độ bao nhiêu cm$^3$/phút?
+N Hình lập phương quen thuộc, đề đủ dữ kiện.
+A 96
+V rd(-df(t=>(10-.5*t)**3,4),3)
+E Thể tích: $V(t) = (10 - 0,5t)^3$ (cm$^3$). $V'(t) = 3(10 - 0,5t)^2 · (-0,5) = -1,5(10 - 0,5t)^2$. $V'(4) = -1,5 · 8^2 = -96$. Vậy thể tích giảm với tốc độ $96$ cm$^3$/phút.
+#VD t4 MH,GQ tt
+Q Bác An dùng $240$ m lưới thép để rào một khu đất hình chữ nhật và ngăn khu đất thành hai phần bằng một hàng lưới song song với cạnh có độ dài $x$ (m) như hình bên. Diện tích lớn nhất của khu đất rào được là bao nhiêu mét vuông?
+F {u:44,p:{A:[0,0],B:[7,0],C:[7,2.4],D:[0,2.4],E:[3,0],F:[3,2.4]},sg:['A B','B C','C D','D A','E F'],tx:[[-0.3,1.2,'x',{it:true}],[7.3,1.2,'x',{it:true}],[3.3,1.2,'x',{it:true}]]}
+A 2400
+V mx(x=>x*(240-3*x)/2,0,80)
+E Gọi cạnh còn lại của khu đất là $y$ (m). Tổng độ dài lưới: $3x + 2y = 240$ nên $y = 120 - 1,5x$, $0 < x < 80$. Diện tích: $S(x) = x(120 - 1,5x) = 120x - 1,5x^2$.
+E $S'(x) = 120 - 3x = 0 \Leftrightarrow x = 40$; $S'(x)$ đổi dấu từ dương sang âm nên $S(x)$ lớn nhất tại $x = 40$: $S(40) = 40 · 60 = 2400$ (m$^2$).
+#VD t5 MH,GQ tt
+Q Một xưởng cần làm $7200$ sản phẩm bằng các máy tự động, mỗi máy làm được $30$ sản phẩm mỗi giờ. Chi phí cài đặt mỗi máy là $200$ nghìn đồng; chi phí giám sát chung cho tất cả các máy đang chạy là $120$ nghìn đồng mỗi giờ. Xưởng nên dùng bao nhiêu máy để tổng chi phí nhỏ nhất?
+A 12
+V ints(()=>true,1,200).reduce((a,b)=>200*b+120*7200/(30*b)<200*a+120*7200/(30*a)?b:a)
+E Nếu dùng $x$ máy thì thời gian làm là $\dfrac{7200}{30x} = \dfrac{240}{x}$ (giờ). Tổng chi phí: $f(x) = 200x + \dfrac{28800}{x}$ (nghìn đồng), $x > 0$.
+E $f'(x) = 200 - \dfrac{28800}{x^2} = 0 \Leftrightarrow x^2 = 144 \Leftrightarrow x = 12$. $f'(x)$ đổi dấu từ âm sang dương khi qua $x = 12$ nên $f(x)$ nhỏ nhất tại $x = 12$. Xưởng nên dùng $12$ máy.
+
+## kha CADBBDAC đọc đồ thị vận tốc, lợi nhuận biên, thang trượt, khoảng cách giữa hai xe, giá bán tối ưu, máng dẫn nước.
+#TH t1 GT,TD tt
+Q Hình bên là đồ thị vận tốc $v$ (m/s) của một xe đạp điện theo thời gian $t$ (giây), $0 ≤ t ≤ 6$. Gia tốc của xe âm trên khoảng thời gian nào sau đây?
+F {ax:[-0.5,6.9,-0.5,4.4],u:42,xn:'t',yn:'v',xt:[3,6],yt:[],fn:[{f:'0.4*x*(6-x)',a:0,b:6}],p:{A:[3,3.6],A1:[3,0]},ds:['A A1']}
+* $(3; 6)$
+- $(0; 3)$
+- $(0; 6)$
+- $(2; 5)$
+E Gia tốc $a(t) = v'(t)$ âm khi vận tốc giảm. Từ đồ thị, $v(t)$ tăng trên $(0; 3)$ và giảm trên $(3; 6)$ nên gia tốc âm trên $(3; 6)$. Trên khoảng $(2; 5)$ có lúc vận tốc còn tăng ($2 < t < 3$) nên phương án @4 sai.
+#TH t3 GQ,TD tt
+Q Khi bán $x$ sản phẩm, một công ty đặt giá mỗi sản phẩm là $p(x) = 80 - 0,2x$ (nghìn đồng); chi phí sản xuất là $C(x) = 0,1x^2 + 10x + 500$ (nghìn đồng). Lợi nhuận biên khi bán $50$ sản phẩm là
+* $40$ nghìn đồng/sản phẩm
+- $60$ nghìn đồng/sản phẩm
+- $20$ nghìn đồng/sản phẩm
+- $45$ nghìn đồng/sản phẩm
+V rd(df(x=>x*(80-.2*x)-.1*x*x-10*x-500,50),3)
+E Lợi nhuận: $P(x) = x(80 - 0,2x) - (0,1x^2 + 10x + 500) = -0,3x^2 + 70x - 500$. Lợi nhuận biên: $P'(x) = -0,6x + 70$, $P'(50) = 40$ (nghìn đồng/sản phẩm). Phương án @2 là doanh thu biên, phương án @3 là chi phí biên.
+#VD t4 MH,GQ tt
+Q Một tấm gỗ phẳng được giới hạn bởi trục hoành và phần phía trên trục hoành của parabol $y = 12 - x^2$ (đơn vị trên mỗi trục là dm). Người ta cắt từ tấm gỗ một hình chữ nhật có một cạnh nằm trên trục hoành (hình bên). Diện tích lớn nhất của hình chữ nhật đó là
+F {ax:[-4.3,4.5,-1.4,13.6],u:22,O:'sw',xt:[],yt:[],fn:[{f:'12-x*x',a:-3.464,b:3.464}],fill:['M N P Q'],p:{M:[-2.8,0],N:[2.8,0],P:[2.8,4.16],Q:[-2.8,4.16]},sg:['M Q','N P','Q P'],tx:[[0.7,12.6,'12',{size:16}]]}
+* $32$ dm$^2$
+- $16$ dm$^2$
+- $24$ dm$^2$
+- $48$ dm$^2$
+V mx(x=>2*x*(12-x*x),0,3.4)
+E Gọi hai đỉnh trên trục hoành là $(-x; 0)$ và $(x; 0)$ với $0 < x < 2\sqrt{3}$. Hình chữ nhật có hai cạnh $2x$ và $12 - x^2$ nên $S(x) = 2x(12 - x^2) = 24x - 2x^3$.
+E $S'(x) = 24 - 6x^2 = 0 \Leftrightarrow x = 2$ (vì $x > 0$). $S'(x)$ đổi dấu từ dương sang âm khi qua $x = 2$ nên diện tích lớn nhất là $S(2) = 32$ (dm$^2$). Phương án @2 chỉ tính một nửa hình chữ nhật.
+#VD t2 MH,GQ tt
+Q Một chiếc thang dài $5$ m dựa vào bức tường thẳng đứng (hình bên). Chân thang trượt ra xa tường với tốc độ không đổi $0,5$ m/s. Khi chân thang cách tường $3$ m, đầu trên của thang trượt xuống với tốc độ bằng bao nhiêu?
+F {u:46,fill:[[[-0.4,0],[0,0],[0,5],[-0.4,5]]],p:{O:[0,0],T:[0,5],G:[3.9,0],A:[0,4.58],B:[2,0]},sg:['O T','O G','A B 0 #1565c0'],tx:[[1.45,2.55,'5 m']]}
+* $0,375$ m/s
+- $0,5$ m/s
+- $0,75$ m/s
+- $0,667$ m/s
+V rd(-df(t=>Math.sqrt(25-(.5*t)**2),6),4)
+E Chọn $t = 0$ (giây) là lúc chân thang ở sát tường thì sau $t$ giây chân thang cách tường $0,5t$ (m). Đầu trên của thang ở độ cao $h(t) = \sqrt{25 - 0,25t^2}$ (m), $h'(t) = \dfrac{-0,25t}{\sqrt{25 - 0,25t^2}}$.
+E Khi chân thang cách tường $3$ m thì $t = 6$: $h'(6) = \dfrac{-1,5}{4} = -0,375$. Vậy đầu trên của thang trượt xuống với tốc độ $0,375$ m/s.
+#TH t6 GT tt
+Q Lợi nhuận $P(x)$ (triệu đồng) của một xưởng khi sản xuất $x$ tấn sản phẩm trong một tháng ($0 ≤ x ≤ 60$) có bảng biến thiên như hình bên. Khẳng định nào sau đây đúng?
+F {bbt:{x:['0','40','60'],d:['+','0','−'],y:[['−20','l'],['90','h'],['50','m']],f:'P(x)',fd:"P'(x)",cw:150}}
+* Lợi nhuận lớn nhất là $90$ triệu đồng, đạt được khi sản xuất $40$ tấn
+- Lợi nhuận lớn nhất là $40$ triệu đồng, đạt được khi sản xuất $90$ tấn
+- Sản xuất càng nhiều thì lợi nhuận càng lớn
+- Khi không sản xuất, xưởng hoà vốn
+E Từ bảng biến thiên, $P(x)$ tăng trên $(0; 40)$, giảm trên $(40; 60)$ nên lợi nhuận lớn nhất là $P(40) = 90$ (triệu đồng). Vì $P(0) = -20$ nên khi không sản xuất, xưởng lỗ $20$ triệu đồng: phương án @4 sai.
+#VD t5 MH,GQ tt
+Q Một vườn cam có $60$ cây, trung bình mỗi cây cho $400$ quả. Nếu trồng thêm thì cứ thêm một cây, trung bình mỗi cây trong vườn cho ít hơn $5$ quả. Để tổng số quả thu được lớn nhất, vườn cam nên có tất cả bao nhiêu cây?
+* $70$ cây
+- $10$ cây
+- $80$ cây
+- $65$ cây
+V 60+ints(()=>true,0,80).reduce((a,b)=>(60+b)*(400-5*b)>(60+a)*(400-5*a)?b:a)
+E Trồng thêm $x$ cây ($0 ≤ x ≤ 80$) thì tổng số quả là $f(x) = (60 + x)(400 - 5x) = -5x^2 + 100x + 24000$. $f'(x) = -10x + 100 = 0 \Leftrightarrow x = 10$; $f(x)$ lớn nhất tại $x = 10$. Vườn nên có $60 + 10 = 70$ cây. Phương án @2 là số cây trồng thêm.
+#TH t2 TD tt
+Q Người ta đun một ấm nước. Sau $t$ phút, nhiệt độ của nước là $T(t) = 100 - 75e^{-0,1t}$ (°C), $0 ≤ t ≤ 20$. Khẳng định nào sau đây đúng?
+* Nhiệt độ của nước tăng và tốc độ tăng nhiệt độ giảm dần
+- Nhiệt độ của nước tăng và tốc độ tăng nhiệt độ cũng tăng dần
+- Nhiệt độ của nước tăng với tốc độ không đổi $7,5$ °C/phút
+- Nhiệt độ của nước giảm dần từ $100$ °C
+V (T=>(d=>[up(T,0,20)&&dn(d,0,20),up(T,0,20)&&up(d,0,20),nr(d(0),d(10)),dn(T,0,20)])(t=>7.5*Math.exp(-.1*t)))(t=>100-75*Math.exp(-.1*t))
+E $T'(t) = 7,5e^{-0,1t} > 0$ nên nhiệt độ tăng. Tốc độ tăng nhiệt độ là $T'(t)$; vì $T''(t) = -0,75e^{-0,1t} < 0$ nên tốc độ này giảm dần, từ $7,5$ °C/phút tại $t = 0$. Phương án @3 chỉ đúng tại thời điểm $t = 0$.
+#VD t4 MH,GQ tt
+Q Người ta xây một bể nước không nắp dạng hình hộp chữ nhật, đáy có chiều dài gấp đôi chiều rộng, thể tích $36$ m$^3$ (hình bên). Tổng diện tích đáy và bốn mặt bên của bể nhỏ nhất bằng
+F {u:44,p3:{A:[0,0,0],B:[2.4,0,0],C:[2.4,4.8,0],D:[0,4.8,0],E:[0,0,2.9],F:[2.4,0,2.9],G:[2.4,4.8,2.9],H:[0,4.8,2.9]},sg:['B C','C D','B F','C G','D H','F G','G H','H E','E F'],ds:['A B','A D','A E'],tx:[[1.1,-1.35,'2x',{it:true}],[4.6,-0.85,'x',{it:true}],[5.05,1.45,'h',{it:true}]]}
+* $54$ m$^2$
+- $72$ m$^2$
+- $45$ m$^2$
+- $36$ m$^2$
+V mn(x=>2*x*x+108/x,.5,12.5)
+E Gọi chiều rộng đáy là $x$ (m), chiều cao là $h$ (m). $2x^2h = 36$ nên $h = \dfrac{18}{x^2}$. Tổng diện tích: $S = 2x^2 + 2xh + 4xh = 2x^2 + 6xh = 2x^2 + \dfrac{108}{x}$, $x > 0$.
+E $S'(x) = 4x - \dfrac{108}{x^2} = 0 \Leftrightarrow x^3 = 27 \Leftrightarrow x = 3$. $S'(x)$ đổi dấu từ âm sang dương nên $S$ nhỏ nhất bằng $S(3) = 18 + 36 = 54$ (m$^2$). Phương án @2 tính thêm cả nắp bể.
+#VD t1 MH,GQ tt
+Q Hai con đường thẳng vuông góc với nhau tại $O$. Lúc $t = 0$ (giờ), ô tô $A$ ở trên một con đường, cách $O$ $100$ km và chạy về phía $O$ với vận tốc $40$ km/h; cùng lúc đó ô tô $B$ xuất phát từ $O$, chạy trên con đường kia với vận tốc $30$ km/h (hình bên). Khi qua $O$, ô tô $A$ vẫn chạy thẳng. Gọi $d(t)$ (km) là khoảng cách giữa hai xe sau $t$ giờ. Xét tính đúng sai của các khẳng định sau:
+F {u:44,p:{A:[-4.2,0,'n'],O:[0,0,'ne'],B:[0,-1.7,'e'],P:[-6,0],Q:[1.6,0],R:[0,-3.2],S:[0,1]},sg:['P Q','S R'],ds:['A B'],tx:[[-2.1,0.35,'→ 40 km/h'],[1.15,-2.5,'↓ 30 km/h']]}
++ $d(t) = 10\sqrt{25t^2 - 80t + 100}$. || Sau $t$ giờ, $OA = |100 - 40t|$, $OB = 30t$ nên $d^2 = (100 - 40t)^2 + (30t)^2 = 100(25t^2 - 80t + 100)$.
+- Khoảng cách giữa hai xe giảm trong suốt $2$ giờ đầu. || Biểu thức dưới căn có đạo hàm $50t - 80$, âm khi $t < 1,6$ và dương khi $t > 1,6$ nên khoảng cách chỉ giảm trong $1,6$ giờ đầu, sau đó tăng.
++ Khoảng cách ngắn nhất giữa hai xe là $60$ km. || Khoảng cách nhỏ nhất tại $t = 1,6$: $d(1,6) = \sqrt{36^2 + 48^2} = 60$ (km).
++ Sau $3,2$ giờ, khoảng cách giữa hai xe lại bằng $100$ km. || $d(3,2) = \sqrt{(-28)^2 + 96^2} = \sqrt{10000} = 100$ (km).
+V (d=>[[0,1,3].every(t=>nr(d(t),10*Math.sqrt(25*t*t-80*t+100))),dn(d,0,2),nr(mn(d,0,4.8),60),nr(d(3.2),100)])(t=>Math.hypot(100-40*t,30*t))
+#VD t3 MH,GQ tt
+Q Một quán bán nước ép với giá $30$ nghìn đồng một cốc thì mỗi tuần bán được $200$ cốc. Cứ tăng (hoặc giảm) giá mỗi cốc $1$ nghìn đồng thì số cốc bán được giảm (hoặc tăng) $10$ cốc. Tiền vốn mỗi cốc là $14$ nghìn đồng. Gọi $p$ (nghìn đồng) là giá bán mỗi cốc, $14 ≤ p ≤ 50$. Xét tính đúng sai của các khẳng định sau:
++ Số cốc bán được mỗi tuần là $500 - 10p$. || Giá $p$ hơn giá ban đầu $p - 30$ (nghìn đồng) nên số cốc bán được là $200 - 10(p - 30) = 500 - 10p$.
++ Lợi nhuận mỗi tuần là $L(p) = (p - 14)(500 - 10p)$ (nghìn đồng). || Mỗi cốc lãi $p - 14$ (nghìn đồng), bán $500 - 10p$ cốc.
+- Doanh thu mỗi tuần lớn nhất khi giá mỗi cốc là $32$ nghìn đồng. || Doanh thu $R(p) = p(500 - 10p)$, $R'(p) = 500 - 20p = 0 \Leftrightarrow p = 25$. Doanh thu lớn nhất khi $p = 25$.
++ Lợi nhuận lớn nhất mỗi tuần là $3240$ nghìn đồng. || $L'(p) = 640 - 20p = 0 \Leftrightarrow p = 32$, $L(32) = 18 · 180 = 3240$ (nghìn đồng).
+V (n=>[n(30)===200&&n(31)===190&&n(p=30)===500-10*30,[20,40].every(q=>(q-14)*n(q)===(q-14)*(500-10*q)),ints(()=>true,14,50).every(q=>q*n(q)<=32*n(32)),mx(q=>(q-14)*n(q),14,50)===3240])((p)=>200-10*(p-30))
+#VD t2 MH,GQ tt
+Q Người ta bơm khí vào một quả bóng có dạng hình cầu sao cho bán kính tăng đều $0,5$ cm mỗi giây. Khi bán kính quả bóng bằng $10$ cm, thể tích của nó tăng với tốc độ $k\pi$ cm$^3$/s. Tìm $k$.
+N Hình cầu quen thuộc, đề đủ dữ kiện.
+A 200
+V Math.round(df(t=>4/3*(.5*t)**3,20)*100)/100
+E Chọn mốc thời gian sao cho bán kính sau $t$ giây là $r(t) = 0,5t$ (cm). $V(t) = \dfrac{4}{3}\pi r^3(t)$ nên $V'(t) = 4\pi r^2(t) · r'(t)$. Khi $r = 10$: $V' = 4\pi · 100 · 0,5 = 200\pi$ (cm$^3$/s). Vậy $k = 200$.
+#TH t1 GQ tt
+Q Một mô hình tên lửa chuyển động thẳng, quãng đường đi được sau $t$ giây là $s(t) = -\dfrac{t^3}{3} + 6t^2$ (mét), $0 ≤ t ≤ 10$. Vận tốc lớn nhất của tên lửa trong $10$ giây đó là bao nhiêu mét trên giây?
+A 36
+V mx(t=>-t*t+12*t,0,10)
+E $v(t) = s'(t) = -t^2 + 12t$, $v'(t) = -2t + 12 = 0 \Leftrightarrow t = 6$. $v(0) = 0$, $v(6) = 36$, $v(10) = 20$. Vận tốc lớn nhất là $36$ m/s.
+#VD t5 MH,GQ tt
+Q Một xe khách chở được tối đa $60$ hành khách. Nếu một chuyến chở $x$ hành khách thì giá vé cho mỗi người là $20\left(3 - \dfrac{x}{40}\right)^2$ (nghìn đồng). Chuyến xe chở bao nhiêu hành khách thì tổng số tiền vé thu được lớn nhất?
+A 40
+V ints(()=>true,1,60).reduce((a,b)=>b*(3-b/40)**2>a*(3-a/40)**2?b:a)
+E Số tiền vé thu được: $f(x) = 20x\left(3 - \dfrac{x}{40}\right)^2$, $0 < x ≤ 60$.
+E $f'(x) = 20\left(3 - \dfrac{x}{40}\right)\left(3 - \dfrac{x}{40} - \dfrac{x}{20}\right) = 20\left(3 - \dfrac{x}{40}\right)\left(3 - \dfrac{3x}{40}\right)$. Trên $(0; 60)$, $f'(x) = 0 \Leftrightarrow x = 40$; $f'(x)$ đổi dấu từ dương sang âm nên $f(x)$ lớn nhất tại $x = 40$ (thu được $3200$ nghìn đồng).
+#VDC t4 MH,GQ tt
+Q Từ một tấm tôn hình chữ nhật có chiều rộng $60$ cm, người ta gập thành một máng dẫn nước có mặt cắt ngang là hình thang cân $ABCD$ với $AB = BC = CD = 20$ cm (hình bên). Gọi $α$ là góc nhọn tạo bởi cạnh bên và phương nằm ngang. Diện tích mặt cắt ngang lớn nhất khi $α$ bằng bao nhiêu độ?
+F {u:52,p:{A:[-1.93,2.3,'nw'],B:[0,0,'sw'],C:[3,0,'se'],D:[4.93,2.3,'ne'],E:[-1.9,0],F:[4.9,0]},sg:['A B 0 #1565c0','B C 0 #1565c0','C D 0 #1565c0'],ds:['A D','B E','C F'],tx:[[1.5,-0.32,'20 cm'],[-1.55,1.05,'20 cm'],[4.55,1.05,'20 cm'],[-0.55,0.24,'α',{it:true}],[3.55,0.24,'α',{it:true}]]}
+A 60
+V ints(()=>true,1,89).reduce((a,b)=>(f=>f(b)>f(a)?b:a)(d=>(1+Math.cos(d*Math.PI/180))*Math.sin(d*Math.PI/180)))
+E Chiều cao hình thang là $20\sin α$, đáy lớn $AD = 20 + 40\cos α$ (cm). Diện tích: $S = \dfrac{1}{2}(20 + 20 + 40\cos α) · 20\sin α = 400(1 + \cos α)\sin α$, $0° < α < 90°$.
+E $S' = 400\left[-\sin^2 α + (1 + \cos α)\cos α\right] = 400(2\cos^2 α + \cos α - 1) = 0 \Leftrightarrow \cos α = \dfrac{1}{2}$ (loại $\cos α = -1$) $\Leftrightarrow α = 60°$.
+E $S'$ dương khi $α < 60°$ và âm khi $α > 60°$ nên $S$ lớn nhất khi $α = 60°$.
+
+## gioi ACDBDBCA tối ưu hoá khối trụ trong khối nón, mực nước trong bể hình nón, vận tốc tiết kiệm nhiên liệu, góc nhìn, thuế, hành lang vuông góc.
+#VD t4 MH,GQ tt
+Q Từ một khối gỗ dạng hình nón có bán kính đáy $6$ cm và chiều cao $9$ cm, người ta tiện một khối trụ có một đáy nằm trên đáy của hình nón, đường tròn đáy còn lại nằm trên mặt xung quanh của hình nón (hình bên). Thể tích lớn nhất của khối trụ là
+F {u:26,cv:[{x:'6*Math.cos(t)',y:'1.3*Math.sin(t)',a:3.1416,b:6.284},{x:'6*Math.cos(t)',y:'1.3*Math.sin(t)',a:0,b:3.1416,dash:1,w:1.4},{x:'2.6*Math.cos(t)',y:'0.56*Math.sin(t)',a:0,b:6.284,dash:1,w:1.4},{x:'2.6*Math.cos(t)',y:'5.1+0.56*Math.sin(t)',a:0,b:6.284,dash:1,w:1.4}],p:{S:[0,9],A:[-6,0],B:[6,0],M:[-2.6,0],N:[2.6,0],P:[-2.6,5.1],Q:[2.6,5.1],O:[0,0]},sg:['S A','S B'],ds:['M P','N Q','S O','O B'],tx:[[4.3,0.5,'6 cm'],[-0.95,3,'9 cm']]}
+* $48\pi$ cm$^3$
+- $54\pi$ cm$^3$
+- $36\pi$ cm$^3$
+- $108\pi$ cm$^3$
+V (m=>[48,54,36,108].map(v=>nr(m,v)))(mx(r=>r*r*(9-1.5*r),0,6))
+E Gọi $r$ (cm) là bán kính đáy, $h$ (cm) là chiều cao khối trụ, $0 < r < 6$. Theo định lí Thalès: $\dfrac{r}{6} = \dfrac{9 - h}{9}$ nên $h = 9 - 1,5r$. Thể tích: $V(r) = \pi r^2(9 - 1,5r) = \pi(9r^2 - 1,5r^3)$.
+E $V'(r) = \pi(18r - 4,5r^2) = 0 \Leftrightarrow r = 4$ (vì $r > 0$). $V'(r)$ đổi dấu từ dương sang âm nên thể tích lớn nhất là $V(4) = \pi · 16 · 3 = 48\pi$ (cm$^3$). Phương án @4 là thể tích khối nón.
+#VD t1 TD,GQ tt
+Q Hai xe đồ chơi $A$ và $B$ xuất phát cùng lúc, tại cùng một điểm và chạy cùng chiều trên một đường thẳng. Sau $t$ giây, quãng đường hai xe đi được lần lượt là $s_A(t) = t^3 + 9t$ và $s_B(t) = 6t^2$ (dm). Trong $3$ giây đầu tiên, khoảng cách lớn nhất giữa hai xe là
+* $4$ dm
+- $1$ dm
+- $6$ dm
+- $10$ dm
+V mx(t=>Math.abs(t**3+9*t-6*t*t),0,3)
+E Khoảng cách: $d(t) = |s_A(t) - s_B(t)| = |t^3 - 6t^2 + 9t| = t(t - 3)^2$ với $0 ≤ t ≤ 3$. $d'(t) = 3t^2 - 12t + 9 = 0 \Leftrightarrow t = 1$ hoặc $t = 3$. $d(0) = 0$, $d(1) = 4$, $d(3) = 0$. Khoảng cách lớn nhất là $4$ dm. Phương án @2 nhầm với thời điểm $t = 1$; phương án @4 là $s_A(1)$.
+#VD t2 MH,GQ tt
+Q Một bể nước dạng hình nón có đỉnh ở phía dưới, bán kính đáy $2$ m, chiều cao $4$ m (hình bên). Người ta bơm nước vào bể với tốc độ không đổi $2$ m$^3$/phút. Khi mực nước trong bể cao $2$ m, mực nước dâng lên với tốc độ bằng
+F {u:52,fill:[[[0,0],[-1.45,2.9],[1.45,2.9]]],cv:[{x:'2*Math.cos(t)',y:'4+0.42*Math.sin(t)',a:0,b:6.284},{x:'1.45*Math.cos(t)',y:'2.9+0.3*Math.sin(t)',a:3.1416,b:6.284},{x:'1.45*Math.cos(t)',y:'2.9+0.3*Math.sin(t)',a:0,b:3.1416,dash:1,w:1.4}],p:{S:[0,0],A:[-2,4],B:[2,4],O:[0,4],H1:[2.7,0],H2:[2.7,4]},sg:['S A','S B','O B'],ds:['S H1','B H2','H1 H2'],tx:[[1,4.19,'2 m'],[3.1,2,'4 m']]}
+* $\dfrac{2}{\pi}$ m/phút
+- $\dfrac{1}{2\pi}$ m/phút
+- $\dfrac{8}{\pi}$ m/phút
+- $\dfrac{1}{\pi}$ m/phút
+V (g=>[2,.5,8,1].map(k=>nr(g,k/Math.PI)))(df(t=>Math.cbrt(24*t/Math.PI),Math.PI/3))
+E Gọi $h(t)$ (m) là chiều cao mực nước sau $t$ phút. Bán kính mặt nước là $r = \dfrac{h}{2}$ nên thể tích nước là $V = \dfrac{1}{3}\pi r^2h = \dfrac{\pi h^3}{12}$.
+E Lấy đạo hàm theo $t$: $V'(t) = \dfrac{\pi h^2(t)}{4} · h'(t)$. Khi $h = 2$, $V' = 2$: $2 = \pi · h'$ nên $h' = \dfrac{2}{\pi}$ (m/phút).
+#VD t5 MH,GQ tt
+Q Chi phí nhiên liệu mỗi giờ của một con tàu gồm hai phần: phần cố định $480$ nghìn đồng và phần tỉ lệ thuận với lập phương của vận tốc; khi tàu chạy với vận tốc $10$ km/h thì phần thứ hai là $30$ nghìn đồng mỗi giờ. Để tổng chi phí nhiên liệu trên mỗi kilômét nhỏ nhất, tàu nên chạy với vận tốc
+* $20$ km/h
+- $10$ km/h
+- $16$ km/h
+- $25$ km/h
+V ints(()=>true,1,99).reduce((a,b)=>480/b+.03*b*b<480/a+.03*a*a?b:a)
+E Phần thứ hai là $kv^3$; $k · 10^3 = 30$ nên $k = 0,03$. Để đi $1$ km cần $\dfrac{1}{v}$ giờ nên chi phí trên mỗi kilômét là $f(v) = \dfrac{480 + 0,03v^3}{v} = \dfrac{480}{v} + 0,03v^2$ (nghìn đồng), $v > 0$.
+E $f'(v) = -\dfrac{480}{v^2} + 0,06v = 0 \Leftrightarrow v^3 = 8000 \Leftrightarrow v = 20$. $f'(v)$ đổi dấu từ âm sang dương nên $f(v)$ nhỏ nhất khi $v = 20$ km/h.
+#VD t4 MH,GQ tt
+Q Một bức tranh cao $1,4$ m được treo trên tường, mép dưới của tranh cao hơn tầm mắt người xem $1,8$ m (hình bên). Để góc nhìn bức tranh $\widehat{BOC}$ lớn nhất, người xem cần đứng cách tường
+F {u:46,p:{O:[0,0,'w'],A:[5,0,'e'],B:[5,2.6,'e'],C:[5,4.6,'e'],T:[5,5.3]},sg:['A T','O B','O C','B C 0 #1565c0'],ds:['O A'],tx:[[5.75,3.6,'1,4 m'],[5.75,1.3,'1,8 m'],[2.5,-0.32,'x',{it:true}]]}
+* $2,4$ m
+- $1,8$ m
+- $3,2$ m
+- $2,5$ m
+V ints(()=>true,1,900).reduce((a,b)=>(f=>f(b)>f(a)?b:a)(k=>1.4*(k/100)/((k/100)**2+5.76)))/100
+E Gọi khoảng cách từ người xem đến tường là $x$ (m), $x > 0$. $\tan\widehat{AOC} = \dfrac{3,2}{x}$, $\tan\widehat{AOB} = \dfrac{1,8}{x}$ nên $\tan\widehat{BOC} = \dfrac{\frac{3,2}{x} - \frac{1,8}{x}}{1 + \frac{3,2 · 1,8}{x^2}} = \dfrac{1,4x}{x^2 + 5,76}$.
+E Góc nhọn $\widehat{BOC}$ lớn nhất khi $f(x) = \dfrac{1,4x}{x^2 + 5,76}$ lớn nhất. $f'(x) = \dfrac{1,4(5,76 - x^2)}{(x^2 + 5,76)^2} = 0 \Leftrightarrow x = 2,4$; $f'(x)$ đổi dấu từ dương sang âm. Vậy người xem cần đứng cách tường $2,4$ m.
+#TH t3 GT,TD tt
+Q Hình bên là đồ thị của lợi nhuận biên $P'(x)$ khi một xưởng sản xuất $x$ tấn sản phẩm, $0 ≤ x ≤ 50$. Khi tăng dần sản lượng, lợi nhuận của xưởng tăng trên khoảng nào sau đây?
+F {ax:[-0.6,6,-2.3,3.2],u:46,O:'sw',xt:[],yt:[],yn:"",tx:[[1.32,-0.38,'10',{size:16}],[3.62,-0.38,'40',{size:16}],[5,0.36,'50',{size:16}],[2.6,1.75,"P'(x)",{c:'#1565c0'}]],fn:[{f:'-0.5*(x-1)*(x-4)',a:0,b:5}],p:{A:[5,0],A1:[5,-2]},ds:['A A1']}
+* $(10; 40)$
+- $(0; 25)$
+- $(0; 10)$
+- $(40; 50)$
+E Lợi nhuận tăng khi $P'(x) > 0$, tức là phần đồ thị của $P'(x)$ nằm phía trên trục hoành: $10 < x < 40$. Phương án @2 nhầm với khoảng mà $P'(x)$ tăng.
+#VD t6 MH,GQ tt
+Q Hai cột cao $2$ m và $4$ m được dựng thẳng đứng trên mặt đất, chân hai cột cách nhau $8$ m. Người ta căng một sợi dây từ đỉnh cột thứ nhất xuống một điểm trên mặt đất nằm giữa hai chân cột rồi lên đỉnh cột thứ hai (hình bên). Độ dài ngắn nhất của sợi dây là
+F {u:44,p:{A:[0,0],B:[8,0],C:[0,2],D:[8,4],M:[4.6,0,'s'],P:[-0.6,0],Q:[8.6,0]},sg:['P Q','A C','B D','C M 0 #1565c0','M D 0 #1565c0'],dm:['A B 8_m -0.75'],tx:[[-0.5,1,'2 m'],[8.5,2,'4 m']]}
+* $10$ m
+- $8$ m
+- $12$ m
+- $11$ m
+V mn(x=>Math.hypot(x,2)+Math.hypot(8-x,4),0,8)
+E Gọi khoảng cách từ điểm chạm đất đến chân cột thấp là $x$ (m), $0 < x < 8$. Độ dài dây: $f(x) = \sqrt{x^2 + 4} + \sqrt{(8 - x)^2 + 16}$.
+E $f'(x) = \dfrac{x}{\sqrt{x^2 + 4}} - \dfrac{8 - x}{\sqrt{(8 - x)^2 + 16}} = 0 \Leftrightarrow 16x^2 = 4(8 - x)^2 \Leftrightarrow 2x = 8 - x \Leftrightarrow x = \dfrac{8}{3}$. $f'(x)$ đổi dấu từ âm sang dương nên $f(x)$ nhỏ nhất tại $x = \dfrac{8}{3}$: $f\left(\dfrac{8}{3}\right) = \dfrac{10}{3} + \dfrac{20}{3} = 10$ (m).
+#VD t2 MH,TD tt
+Q Khi tiêm cho bệnh nhân $x$ (mg) một loại thuốc, độ giảm huyết áp của bệnh nhân được ước tính bởi $G(x) = 0,025x^2(30 - x)$, $0 ≤ x ≤ 30$. Tốc độ thay đổi của độ giảm huyết áp theo liều lượng thuốc đạt giá trị lớn nhất tại liều lượng
+* $10$ mg
+- $20$ mg
+- $15$ mg
+- $30$ mg
+V ints(()=>true,0,30).reduce((a,b)=>(f=>f(b)>f(a)?b:a)(x=>.025*(60*x-3*x*x)))
+E $G(x) = 0,75x^2 - 0,025x^3$, tốc độ thay đổi là $G'(x) = 1,5x - 0,075x^2$. $G''(x) = 1,5 - 0,15x = 0 \Leftrightarrow x = 10$; $G''(x)$ đổi dấu từ dương sang âm nên $G'(x)$ lớn nhất tại $x = 10$ mg. Phương án @2 là liều lượng để độ giảm huyết áp $G(x)$ lớn nhất.
+#VD t4 MH,GQ tt
+Q Người ta dùng vừa hết $48$ dm$^2$ kính để làm một bể cá không nắp dạng hình hộp chữ nhật, đáy là hình vuông cạnh $x$ (dm), chiều cao $h$ (dm). Bỏ qua độ dày của kính và các mép ghép. Xét tính đúng sai của các khẳng định sau:
+N Hình hộp chữ nhật đáy vuông quen thuộc, đề đủ dữ kiện.
++ Điều kiện của $x$ là $0 < x < 4\sqrt{3}$. || $x^2 + 4xh = 48$ và $h > 0$ nên $x^2 < 48$, tức là $0 < x < 4\sqrt{3}$.
++ Thể tích của bể là $V(x) = 12x - \dfrac{x^3}{4}$ (dm$^3$). || $h = \dfrac{48 - x^2}{4x}$ nên $V = x^2h = \dfrac{x(48 - x^2)}{4} = 12x - \dfrac{x^3}{4}$.
+- Thể tích của bể lớn nhất khi $x = 6$. || $V'(x) = 12 - \dfrac{3x^2}{4} = 0 \Leftrightarrow x = 4$ (vì $x > 0$); thể tích lớn nhất khi $x = 4$.
++ Khi thể tích lớn nhất, chiều cao của bể bằng nửa cạnh đáy. || Với $x = 4$: $h = \dfrac{48 - 16}{16} = 2 = \dfrac{x}{2}$.
+V (h=>(W=>[h(6.92)>0&&h(6.93)<0,[1,3,5].every(x=>nr(W(x),12*x-x**3/4)),nr(mx(W,.01,6.91),W(6)),h(4)===2&&ints(()=>true,1,6).every(x=>W(x)<=W(4))])(x=>x*x*h(x)))(x=>(48-x*x)/(4*x))
+#VD t3 MH,GQ tt
+Q Khi bán $x$ tấn hàng, một công ty đặt giá mỗi tấn là $120 - 2x$ (triệu đồng); tổng chi phí là $C(x) = x^2 + 30x + 50$ (triệu đồng), $0 < x < 60$. Xét tính đúng sai của các khẳng định sau:
++ Khi không phải nộp thuế, công ty có lợi nhuận lớn nhất nếu bán $15$ tấn hàng. || $P(x) = x(120 - 2x) - C(x) = -3x^2 + 90x - 50$, $P'(x) = -6x + 90 = 0 \Leftrightarrow x = 15$.
+- Lợi nhuận lớn nhất khi không phải nộp thuế là $675$ triệu đồng. || $P(15) = -675 + 1350 - 50 = 625$ (triệu đồng).
++ Nếu phải nộp thuế $m$ (triệu đồng) cho mỗi tấn hàng bán được ($0 < m < 90$) thì lợi nhuận lớn nhất khi bán $\dfrac{90 - m}{6}$ tấn. || Lợi nhuận sau thuế là $-3x^2 + (90 - m)x - 50$, có đạo hàm $-6x + 90 - m = 0 \Leftrightarrow x = \dfrac{90 - m}{6}$.
++ Nếu công ty luôn chọn lượng hàng để có lợi nhuận sau thuế lớn nhất thì tổng tiền thuế thu được lớn nhất khi $m = 45$. || Tiền thuế: $T(m) = \dfrac{m(90 - m)}{6}$, $T'(m) = \dfrac{90 - 2m}{6} = 0 \Leftrightarrow m = 45$; $T'(m)$ đổi dấu từ dương sang âm nên $T(m)$ lớn nhất tại $m = 45$.
+V (P=>[ints(()=>true,1,59).every(x=>P(x)<=P(15)),P(15)===675,[12,30].every(m=>(k=>P(k)-m*k>P(k+.1)-m*(k+.1)&&P(k)-m*k>P(k-.1)-m*(k-.1))((90-m)/6)),ints(()=>true,1,89).every(m=>m*(90-m)<=45*45)])(x=>x*(120-2*x)-x*x-30*x-50)
+#VDC t4 MH,GQ tt
+Q Hai hành lang vuông góc với nhau có chiều rộng lần lượt là $2,7$ m và $6,4$ m (hình bên nhìn từ trên xuống). Người ta muốn chuyển một thanh thép thẳng qua góc của hai hành lang, thanh thép luôn nằm ngang. Bỏ qua bề dày của thanh thép, độ dài lớn nhất của thanh thép có thể chuyển qua là bao nhiêu mét?
+F {u:30,p:{O:[0,0],A:[0,10.5],B:[12.5,0],P:[6.4,2.7,'ne'],C:[6.4,10.5],D:[12.5,2.7],M:[0,6.27],N:[11.24,0]},sg:['O A','O B','P C','P D','M N 0 #1565c0'],dt:['P'],tx:[[3.2,9.6,'6,4 m'],[11.6,1.5,'2,7 m'],[9.5,0.32,'α',{it:true}]]}
+A 12,5
+V rd(mn(a=>2.7/Math.sin(a)+6.4/Math.cos(a),.05,1.5),3)
+E Xét đoạn thẳng $MN$ đi qua góc trong $P$, hai đầu chạm hai tường ngoài, tạo với tường ngoài nằm ngang góc $α$ ($0 < α < \dfrac{\pi}{2}$). Khi đó $PN = \dfrac{2,7}{\sin α}$, $PM = \dfrac{6,4}{\cos α}$ nên $MN = f(α) = \dfrac{2,7}{\sin α} + \dfrac{6,4}{\cos α}$. Thanh thép qua được góc khi độ dài của nó không vượt quá giá trị nhỏ nhất của $f(α)$.
+E $f'(α) = -\dfrac{2,7\cos α}{\sin^2 α} + \dfrac{6,4\sin α}{\cos^2 α} = 0 \Leftrightarrow \tan^3 α = \dfrac{2,7}{6,4} = \dfrac{27}{64} \Leftrightarrow \tan α = \dfrac{3}{4}$. $f'(α)$ đổi dấu từ âm sang dương tại đó.
+E Khi $\tan α = \dfrac{3}{4}$: $\sin α = \dfrac{3}{5}$, $\cos α = \dfrac{4}{5}$ nên giá trị nhỏ nhất là $\dfrac{2,7}{0,6} + \dfrac{6,4}{0,8} = 4,5 + 8 = 12,5$ (m).
+#VD t5 MH,GQ tt
+Q Một công ty ước tính: nếu chi thêm $x$ triệu đồng cho quảng cáo thì tiền lãi từ bán hàng (chưa trừ tiền quảng cáo) tăng thêm $40\sqrt{x}$ triệu đồng. Công ty nên chi thêm bao nhiêu triệu đồng cho quảng cáo để phần lãi tăng thêm sau khi trừ tiền quảng cáo là lớn nhất?
+A 400
+M Học sinh phải lập hàm lợi nhuận từ tình huống rồi mới tìm giá trị lớn nhất.
+V ints(()=>true,0,1600).reduce((a,b)=>40*Math.sqrt(b)-b>40*Math.sqrt(a)-a?b:a)
+E Phần lãi tăng thêm sau khi trừ tiền quảng cáo: $L(x) = 40\sqrt{x} - x$ (triệu đồng), $x ≥ 0$. $L'(x) = \dfrac{20}{\sqrt{x}} - 1 = 0 \Leftrightarrow \sqrt{x} = 20 \Leftrightarrow x = 400$. $L'(x)$ đổi dấu từ dương sang âm nên $L(x)$ lớn nhất khi $x = 400$ (triệu đồng).
+#VD t1 GQ tt
+Q Một xe thử nghiệm chạy trên đường thẳng, quãng đường đi được sau $t$ giây là $s(t) = 2t^3 - \dfrac{t^4}{4}$ (mét), $0 ≤ t ≤ 6$. Gia tốc lớn nhất của xe trong khoảng thời gian này là bao nhiêu m/s$^2$?
+A 12
+V mx(t=>12*t-3*t*t,0,6)
+E $v(t) = s'(t) = 6t^2 - t^3$, $a(t) = v'(t) = 12t - 3t^2$. $a'(t) = 12 - 6t = 0 \Leftrightarrow t = 2$; $a(0) = 0$, $a(2) = 12$, $a(6) = -36$. Gia tốc lớn nhất là $12$ m/s$^2$.
+#VD t6 MH,GQ tt
+Q Từ một khúc gỗ tròn, người ta xẻ một thanh xà có mặt cắt ngang là hình chữ nhật nội tiếp đường tròn, chiều rộng $b$, chiều cao $h$ (hình bên). Độ bền của thanh xà tỉ lệ thuận với $b$ và với $h^2$. Khi độ bền của thanh xà lớn nhất, giá trị của $\left(\dfrac{h}{b}\right)^2$ bằng bao nhiêu?
+F {u:60,cv:[{x:'2*Math.cos(t)',y:'2*Math.sin(t)',a:0,b:6.284}],fill:['A B C D'],p:{A:[-1.6,-1.2],B:[1.6,-1.2],C:[1.6,1.2],D:[-1.6,1.2]},sg:['A B','B C','C D','D A'],tx:[[0,-1.02,'b',{it:true}],[1.42,0,'h',{it:true}]]}
+A 2
+V Math.round((1-1/3)/(1/3)*(ints(()=>true,1,999).reduce((a,b)=>(f=>f(b)>f(a)?b:a)(k=>k/1000*(1-(k/1000)**2)))===577?1:0))
+E Gọi đường kính khúc gỗ là $d$ (không đổi). $b^2 + h^2 = d^2$ nên độ bền là $kbh^2 = kb(d^2 - b^2)$ với $k > 0$, $0 < b < d$. Xét $f(b) = d^2b - b^3$: $f'(b) = d^2 - 3b^2 = 0 \Leftrightarrow b^2 = \dfrac{d^2}{3}$, $f'(b)$ đổi dấu từ dương sang âm nên độ bền lớn nhất.
+E Khi đó $h^2 = d^2 - \dfrac{d^2}{3} = \dfrac{2d^2}{3}$, suy ra $\left(\dfrac{h}{b}\right)^2 = \dfrac{h^2}{b^2} = 2$.

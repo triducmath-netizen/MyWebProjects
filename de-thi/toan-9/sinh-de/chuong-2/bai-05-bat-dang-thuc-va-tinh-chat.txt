@@ -1,0 +1,314 @@
+@chapter Chương II. Phương trình và bất phương trình bậc nhất một ẩn
+@topic Bài 5. Bất đẳng thức và tính chất
+@file bai-05-bat-dang-thuc-va-tinh-chat
+@slug bai05-bat-dang-thuc-va-tinh-chat
+@hinh bai-05
+@t1 Thứ tự trên tập số thực | So sánh hai số, biểu diễn trên trục số
+@t2 Khái niệm bất đẳng thức | Vế trái, vế phải, cùng chiều, ngược chiều, tính chất bắc cầu
+@t3 Thứ tự và phép cộng | Cộng cùng một số vào hai vế của bất đẳng thức
+@t4 Thứ tự và phép nhân | Nhân hai vế với số dương, số âm
+@t5 Chứng minh bất đẳng thức | Phối hợp các tính chất, xét hiệu hai vế
+@t6 Bài toán thực tế | Diễn đạt và so sánh các đại lượng thực tế bằng bất đẳng thức
+
+## tb DBACCADB nhận biết bất đẳng thức, thứ tự trên trục số, liên hệ thứ tự với phép cộng, phép nhân và các tình huống thực tế.
+#NB t2 TD
+Q Bất đẳng thức nào sau đây cùng chiều với bất đẳng thức $a > 5$?
+* $b > -2$
+- $b < 7$
+- $b < -3$
+- $b ≤ 5$
+E Hai bất đẳng thức cùng chiều khi có cùng dấu lớn hơn (hoặc cùng dấu nhỏ hơn). Trong các phương án chỉ có $b > -2$ cùng dấu lớn hơn với $a > 5$. Hai bất đẳng thức $b < 7$ và $b < -3$ ngược chiều với $a > 5$; bất đẳng thức $b ≤ 5$ cũng không cùng chiều.
+#NB t1 TD
+Q Trên trục số nằm ngang trong hình vẽ, điểm $M$ biểu diễn số $a$, điểm $N$ biểu diễn số $b$. Khẳng định nào sau đây đúng?
+F {u:40,p:{O:[0,0,'.'],M:[-2.5,0,'n'],N:[3.2,0,'n'],K:[-5,0],L:[5,0]},sg:['K L'],tx:[[0,-0.5,'0'],[-2.5,-0.5,'a',{it:true}],[3.2,-0.5,'b',{it:true}],[5.25,0,'▶',{size:12}]]}
+* $a < 0 < b$
+- $b < 0 < a$
+- $0 < a < b$
+- $a < b < 0$
+E Trên trục số nằm ngang, số nhỏ hơn được biểu diễn bởi điểm nằm bên trái. Điểm $M$ nằm bên trái điểm $0$, điểm $N$ nằm bên phải điểm $0$ nên $a < 0 < b$.
+#NB t3 TD
+Q Cho $a < b$. Khẳng định nào sau đây đúng?
+* $a + 3 < b + 3$
+- $a - 3 > b - 3$
+- $a + 3 > b + 3$
+- $a + 5 < b - 5$
+V [(a,b)=>a+3<b+3,(a,b)=>a-3>b-3,(a,b)=>a+3>b+3,(a,b)=>a+5<b-5].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a<b&&!f(a,b))===0)
+E Cộng cùng số $3$ vào hai vế của bất đẳng thức $a < b$ ta được bất đẳng thức cùng chiều $a + 3 < b + 3$. Phương án @4 cộng hai số khác nhau vào hai vế nên không suy ra được.
+#NB t4 TD
+Q Cho $x > y$. Khẳng định nào sau đây đúng?
+* $-2x < -2y$
+- $-2x > -2y$
+- $2x < 2y$
+- $\dfrac{x}{3} < \dfrac{y}{3}$
+V [(a,b)=>-2*a<-2*b,(a,b)=>-2*a>-2*b,(a,b)=>2*a<2*b,(a,b)=>a/3<b/3].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b))===0)
+E Nhân hai vế của $x > y$ với số âm $-2$ thì bất đẳng thức đổi chiều: $-2x < -2y$. Nhân với số dương thì giữ nguyên chiều nên các phương án @3 và @4 sai.
+#TH t2 TD,GQ
+Q Cho ba số $a, b, c$ thoả mãn $a < b$ và $b < c$. Khẳng định nào sau đây không thể xảy ra?
+* $a ≥ c$
+- $a < c$
+- $c > 0$
+- $b = 0$
+E Theo tính chất bắc cầu, từ $a < b$ và $b < c$ suy ra $a < c$. Vì vậy $a ≥ c$ không thể xảy ra. Chẳng hạn $a = -1$, $b = 0$, $c = 1$ thoả mãn cả ba phương án còn lại.
+#TH t6 MH tt
+Q Một biển báo giao thông cho biết tốc độ tối đa cho phép trên đoạn đường là $60$ km/h. Gọi $v$ (km/h) là tốc độ của một ô tô đi đúng quy định trên đoạn đường đó. Bất đẳng thức nào sau đây mô tả đúng nhất quy định của biển báo?
+* $v ≤ 60$
+- $v < 60$
+- $v ≥ 60$
+- $v > 60$
+E Tốc độ tối đa là $60$ km/h nghĩa là ô tô được đi với tốc độ không vượt quá $60$ km/h, tức là $v ≤ 60$. Phương án @2 sai vì ô tô vẫn được đi đúng $60$ km/h.
+#TH t4 TD,GQ
+Q Biết $-5a + 1 < -5b + 1$. Khẳng định nào sau đây đúng?
+* $a > b$
+- $a < b$
+- $a = b$
+- $a ≤ b$
+V [(a,b)=>a>b,(a,b)=>a<b,(a,b)=>a===b,(a,b)=>a<=b].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>-5*a+1<-5*b+1&&!f(a,b))===0)
+E Cộng $-1$ vào hai vế: $-5a < -5b$. Nhân hai vế với số âm $-\dfrac{1}{5}$ và đổi chiều: $a > b$. Phương án @2 quên đổi chiều.
+#TH t3 TD,GQ
+Q Cho $m > n$. Sắp xếp ba số $m + 2$; $n + 2$; $n - 1$ theo thứ tự từ bé đến lớn, ta được
+* $n - 1$; $n + 2$; $m + 2$
+- $n + 2$; $n - 1$; $m + 2$
+- $m + 2$; $n + 2$; $n - 1$
+- $n - 1$; $m + 2$; $n + 2$
+E Vì $-1 < 2$ nên $n - 1 < n + 2$. Vì $n < m$ nên $n + 2 < m + 2$. Vậy $n - 1 < n + 2 < m + 2$.
+#TH t4 TD,GQ
+Q Cho hai số thực $a$ và $b$ thoả mãn $a < b$. Xét tính đúng sai của các khẳng định sau:
++ $a - 7 < b - 7$. || Cộng $-7$ vào hai vế của $a < b$, chiều không đổi.
++ $4a + 1 < 4b + 1$. || Nhân hai vế với $4 > 0$ được $4a < 4b$, rồi cộng $1$ vào hai vế.
+- $-3a < -3b$. || Nhân hai vế với số âm $-3$ thì phải đổi chiều: $-3a > -3b$.
++ $2a - 5 < 2b - 3$. || Ta có $2a - 5 < 2b - 5$ và $2b - 5 < 2b - 3$ nên theo tính chất bắc cầu $2a - 5 < 2b - 3$.
+V [(a,b)=>a-7<b-7,(a,b)=>4*a+1<4*b+1,(a,b)=>-3*a<-3*b,(a,b)=>2*a-5<2*b-3].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a<b&&!f(a,b))===0)
+#TH t6 MH,GQ tt
+Q Bạn Bình cao hơn bạn An, bạn An cao hơn bạn Cường. Gọi $a, b, c$ (cm) lần lượt là chiều cao của An, Bình, Cường. Xét tính đúng sai của các khẳng định sau:
++ $b > a$. || Bình cao hơn An nên $b > a$.
+- $c > b$. || Từ $b > a$ và $a > c$ suy ra $b > c$, tức là Bình cao hơn Cường.
+- Nếu mỗi bạn cao thêm $3$ cm thì An cao hơn Bình. || Từ $a < b$ suy ra $a + 3 < b + 3$ nên An vẫn thấp hơn Bình.
++ Trung bình cộng chiều cao của An và Bình lớn hơn chiều cao của An. || Từ $b > a$ suy ra $a + b > 2a$, nhân hai vế với $\dfrac{1}{2}$ được $\dfrac{a + b}{2} > a$.
+V ((a,b,c)=>[b>a,c>b,a+3>b+3,(a+b)/2>a])(160,165,155)
+#TH t1 TD,GQ
+Q Có bao nhiêu số nguyên $n$ thoả mãn đồng thời $n > -4$ và $n ≤ 3$?
+A 7
+V cnt(n=>n>-4&&n<=3)
+E Các số nguyên lớn hơn $-4$ và không vượt quá $3$ là $-3; -2; -1; 0; 1; 2; 3$. Có $7$ số.
+#TH t6 MH,GQ tt
+Q Một xe buýt được chở tối đa $45$ người, tính cả tài xế và một phụ xe. Trên xe đang có tài xế, phụ xe và $28$ hành khách. Xe có thể đón thêm nhiều nhất bao nhiêu hành khách?
+A 15
+V 45-2-28
+E Gọi $x$ là số hành khách đón thêm. Theo quy định, $28 + 2 + x ≤ 45$, tức là $30 + x ≤ 45$. Cộng $-30$ vào hai vế được $x ≤ 15$. Vậy xe đón thêm được nhiều nhất $15$ hành khách.
+#VD t3 TD,GQ
+Q Cho hai số nguyên $a$ và $b$ thoả mãn $a > b + 2$. Tìm giá trị nhỏ nhất có thể của $a - b$.
+A 3
+V 2+1
+E Cộng $-b$ vào hai vế của $a > b + 2$ được $a - b > 2$. Vì $a - b$ là số nguyên nên $a - b ≥ 3$; dấu bằng xảy ra chẳng hạn khi $a = 3$, $b = 0$. Vậy giá trị nhỏ nhất là $3$.
+#VD t4 TD,GQ
+Q Cho số thực $x$ thoả mãn $x ≥ 2$. Tìm giá trị lớn nhất của biểu thức $P = 10 - 3x$.
+A 4
+V 10-3*2
+E Nhân hai vế của $x ≥ 2$ với $-3$ và đổi chiều: $-3x ≤ -6$. Cộng $10$ vào hai vế: $10 - 3x ≤ 4$. Dấu bằng xảy ra khi $x = 2$. Vậy giá trị lớn nhất của $P$ là $4$.
+
+## kha ACDBDBCA so sánh hai biểu thức bằng cách phối hợp nhiều tính chất, bắc cầu, tìm giá trị lớn nhất hoặc nhỏ nhất của biểu thức bậc nhất, các tình huống so sánh chi phí, nhiệt độ.
+#NB t4 TD
+Q Cho $a > b$ và số $c < 0$. Khẳng định nào sau đây luôn đúng?
+* $ac < bc$
+- $ac > bc$
+- $a + c < b + c$
+- $a - c < b - c$
+V [(a,b,c)=>a*c<b*c,(a,b,c)=>a*c>b*c,(a,b,c)=>a+c<b+c,(a,b,c)=>a-c<b-c].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b,-2))===0)
+E Nhân hai vế của $a > b$ với số âm $c$ thì bất đẳng thức đổi chiều: $ac < bc$. Cộng hay trừ cùng một số thì không đổi chiều nên các phương án @3 và @4 sai.
+#TH t1 TD,GQ
+Q Trên trục số trong hình vẽ, hai điểm $A$ và $B$ lần lượt biểu diễn các số $a$ và $b$. Khẳng định nào sau đây đúng?
+F {u:40,p:{O:[0,0,'.'],A:[-3.6,0,'n'],B:[-1.3,0,'n'],K:[-5,0],L:[3,0]},sg:['K L'],tx:[[0,-0.5,'0'],[-3.6,-0.5,'a',{it:true}],[-1.3,-0.5,'b',{it:true}],[3.25,0,'▶',{size:12}]]}
+* $-a > -b$
+- $-a < -b$
+- $a + b > 0$
+- $a > 2b - a$
+V ((a,b)=>[-a>-b,-a<-b,a+b>0,a>2*b-a])(-3.6,-1.3)
+E Điểm $A$ nằm bên trái điểm $B$ nên $a < b < 0$. Nhân hai vế của $a < b$ với $-1$ được $-a > -b$. Hai số $a, b$ cùng âm nên $a + b < 0$. Phương án @4 tương đương với $2a > 2b$, tức là $a > b$, sai.
+#TH t3 TD,GQ
+Q Cho $x > y$. Khẳng định nào sau đây luôn đúng?
+* $x + 4 > y + 1$
+- $x + 1 > y + 4$
+- $x - 4 > y - 1$
+- $x - 4 > y + 1$
+V [(a,b)=>a+4>b+1,(a,b)=>a+1>b+4,(a,b)=>a-4>b-1,(a,b)=>a-4>b+1].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b))===0)
+E Từ $x > y$ suy ra $x + 4 > y + 4$. Mà $y + 4 > y + 1$ nên theo tính chất bắc cầu $x + 4 > y + 1$. Với $x = 1$, $y = 0$, cả ba phương án còn lại đều sai.
+#TH t4 TD,GQ
+Q Biết $2 - 3m > 2 - 3n$. So sánh nào sau đây đúng?
+* $m < n$
+- $m > n$
+- $m - 1 > n - 1$
+- $-m < -n$
+V [(a,b)=>a<b,(a,b)=>a>b,(a,b)=>a-1>b-1,(a,b)=>-a<-b].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>2-3*a>2-3*b&&!f(a,b))===0)
+E Cộng $-2$ vào hai vế: $-3m > -3n$. Nhân hai vế với $-\dfrac{1}{3} < 0$ và đổi chiều: $m < n$. Các phương án còn lại đều tương đương với $m > n$.
+#VD t5 TD,GQ
+Q Cho $a > b > 0$. Khẳng định nào sau đây sai?
+* $\dfrac{1}{a} > \dfrac{1}{b}$
+- $a^2 > ab$
+- $a^2 > b^2$
+- $ab > b^2$
+V [(a,b)=>1/a>1/b,(a,b)=>a*a>a*b,(a,b)=>a*a>b*b,(a,b)=>a*b>b*b].map(f=>dem(day(1,9),day(1,9),(a,b)=>a>b&&!f(a,b))>0)
+E Nhân hai vế của $a > b$ với $a > 0$ được $a^2 > ab$, với $b > 0$ được $ab > b^2$; theo tính chất bắc cầu $a^2 > b^2$. Nhân hai vế của $a > b$ với $\dfrac{1}{ab} > 0$ được $\dfrac{1}{b} > \dfrac{1}{a}$ nên phương án @1 sai.
+#VD t5 TD,GQ
+Q Với mọi số thực $x$, khẳng định nào sau đây đúng khi so sánh $A = (x + 1)(x + 5)$ và $B = (x + 3)^2$?
+* $A < B$
+- $A > B$
+- $A = B$
+- $A ≥ B$
+V [x=>(x+1)*(x+5)<(x+3)**2,x=>(x+1)*(x+5)>(x+3)**2,x=>(x+1)*(x+5)===(x+3)**2,x=>(x+1)*(x+5)>=(x+3)**2].map(f=>day(-20,20).every(f))
+E Ta có $A = x^2 + 6x + 5$ và $B = x^2 + 6x + 9$. Vì $5 < 9$ nên cộng $x^2 + 6x$ vào hai vế được $x^2 + 6x + 5 < x^2 + 6x + 9$, tức là $A < B$ với mọi $x$.
+#TH t6 MH,GQ tt
+Q Nhiệt độ $t$ ($°\mathrm{C}$) trong một kho lạnh bảo quản vắc-xin luôn thoả mãn $2 ≤ t ≤ 8$. Nhiệt độ theo thang Fahrenheit được tính bởi công thức $F = 1,8t + 32$. Khi đó
+* $35,6 ≤ F ≤ 46,4$
+- $33,8 ≤ F ≤ 39,8$
+- $3,6 ≤ F ≤ 14,4$
+- $61,2 ≤ F ≤ 72$
+V [[35.6,46.4],[33.8,39.8],[3.6,14.4],[61.2,72]].map(p=>ok(p[0],1.8*2+32)&&ok(p[1],1.8*8+32))
+E Nhân các vế của $2 ≤ t ≤ 8$ với $1,8 > 0$: $3,6 ≤ 1,8t ≤ 14,4$. Cộng $32$ vào các vế: $35,6 ≤ F ≤ 46,4$. Phương án @3 quên cộng $32$.
+#VD t6 MH,GQ tt
+Q Giá một chiếc áo và một chiếc quần ở cửa hàng lần lượt là $a$ và $b$ (nghìn đồng) với $a < b$. Hoa mua $3$ áo và $2$ quần, Lan mua $2$ áo và $3$ quần. Khẳng định nào sau đây đúng?
+* Hoa trả ít tiền hơn Lan
+- Hoa trả nhiều tiền hơn Lan
+- Hai bạn trả số tiền bằng nhau
+- Không đủ dữ kiện để so sánh
+V ((a,b)=>[dem(a,b,(x,y)=>x<y&&!(3*x+2*y<2*x+3*y))===0,false,false,false])(day(1,20),day(1,20))
+E Hoa trả $3a + 2b$, Lan trả $2a + 3b$ (nghìn đồng). Cộng $2a + 2b$ vào hai vế của $a < b$ được $3a + 2b < 2a + 3b$. Vậy Hoa trả ít tiền hơn Lan.
+#VD t5 TD,GQ
+Q Cho hai số thực $a$ và $b$ thoả mãn $a > b$. Xét tính đúng sai của các khẳng định sau:
++ $5a - 2 > 5b - 2$. || Nhân hai vế với $5 > 0$ rồi cộng $-2$ vào hai vế.
+- $3 - 2a > 3 - 2b$. || Nhân với $-2 < 0$ được $-2a < -2b$, suy ra $3 - 2a < 3 - 2b$.
+- $a^2 > b^2$ với mọi $a, b$ như trên. || Chẳng hạn $a = 1$, $b = -2$ thì $a > b$ nhưng $a^2 = 1 < 4 = b^2$.
++ $3a + b > a + 3b$. || Từ $a > b$ suy ra $2a > 2b$; cộng $a + b$ vào hai vế được $3a + b > a + 3b$.
+V [(a,b)=>5*a-2>5*b-2,(a,b)=>3-2*a>3-2*b,(a,b)=>a*a>b*b,(a,b)=>3*a+b>a+3*b].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b))===0)
+#TH t6 MH,GQ tt
+Q Một lớp có $n$ học sinh ($n ≤ 40$) góp tiền đi dã ngoại, mỗi bạn góp $150$ nghìn đồng. Nhà trường hỗ trợ thêm $2$ triệu đồng. Gọi $T$ (triệu đồng) là tổng số tiền lớp có. Xét tính đúng sai của các khẳng định sau:
++ $T = 0,15n + 2$. || $150$ nghìn đồng bằng $0,15$ triệu đồng nên các bạn góp $0,15n$ triệu đồng, cộng hỗ trợ $2$ triệu đồng.
++ Số tiền các bạn góp không vượt quá $6$ triệu đồng. || Nhân hai vế của $n ≤ 40$ với $0,15 > 0$ được $0,15n ≤ 6$.
+- Lớp có thể có tổng cộng $9$ triệu đồng. || Từ $0,15n ≤ 6$ suy ra $T = 0,15n + 2 ≤ 8 < 9$.
++ Nếu $n ≥ 30$ thì $T ≥ 6,5$. || $n ≥ 30$ suy ra $0,15n ≥ 4,5$, do đó $T ≥ 6,5$.
+V (T=>[ok(T(20),(20*150+2000)/1000),day(1,40).every(n=>0.15*n<=6+1e-9),day(1,40).some(n=>ok(T(n),9)),day(30,40).every(n=>T(n)>=6.5-1e-9)])(n=>0.15*n+2)
+#TH t4 TD,GQ
+Q Cho số thực $x$ thoả mãn $x ≤ 3$. Tìm giá trị nhỏ nhất của biểu thức $P = 7 - 4x$.
+A -5
+V 7-4*3
+E Nhân hai vế của $x ≤ 3$ với $-4$ và đổi chiều: $-4x ≥ -12$. Cộng $7$: $7 - 4x ≥ -5$. Dấu bằng xảy ra khi $x = 3$. Vậy giá trị nhỏ nhất của $P$ là $-5$.
+#VD t2 TD,GQ
+Q Cho các số nguyên $a, b, c$ thoả mãn $a > b$, $b > c$ và $c > 4$. Tìm giá trị nhỏ nhất có thể của tổng $a + b + c$.
+A 18
+V 5+6+7
+E Vì các số là số nguyên nên $c > 4$ suy ra $c ≥ 5$; $b > c$ suy ra $b ≥ c + 1 ≥ 6$; $a > b$ suy ra $a ≥ b + 1 ≥ 7$. Vậy $a + b + c ≥ 7 + 6 + 5 = 18$; dấu bằng xảy ra khi $a = 7$, $b = 6$, $c = 5$.
+#VD t5 TD,GQ
+Q Tìm giá trị nhỏ nhất của biểu thức $M = x^2 - 6x + 15$ với $x$ là số thực.
+A 6
+V Math.min(...day(-50,50).map(x=>x*x-6*x+15))
+M Yêu cầu dùng bất đẳng thức $(x - 3)^2 ≥ 0$ để lập luận.
+E Ta có $M = (x - 3)^2 + 6$. Vì $(x - 3)^2 ≥ 0$ với mọi $x$ nên cộng $6$ vào hai vế được $M ≥ 6$. Dấu bằng xảy ra khi $x = 3$. Vậy giá trị nhỏ nhất của $M$ là $6$.
+#VD t6 MH,GQ tt
+Q Một thùng hàng có khối lượng $m$ (kg) thoả mãn $12 ≤ m ≤ 15$. Vỏ xe đẩy nặng $8$ kg. Người ta xếp $6$ thùng hàng như vậy lên xe đẩy. Hỏi tổng khối lượng của xe và hàng lớn nhất là bao nhiêu kilôgam?
+A 98
+V 6*15+8
+E Mỗi thùng có khối lượng không quá $15$ kg nên $6$ thùng có khối lượng không quá $6 · 15 = 90$ (kg). Cộng $8$ vào hai vế, tổng khối lượng của xe và hàng không quá $98$ kg. Dấu bằng xảy ra khi mỗi thùng nặng đúng $15$ kg.
+
+## gioi CDBADACB chứng minh bất đẳng thức bằng cách xét hiệu, tìm giá trị lớn nhất và nhỏ nhất, đánh giá biểu thức hai biến, so sánh phương án chi phí.
+#TH t4 TD,GQ
+Q Cho $a < b < 0$. Khẳng định nào sau đây đúng?
+* $a^2 > ab$
+- $a^2 < ab$
+- $ab < b^2$
+- $a^2 < b^2$
+V [(a,b)=>a*a>a*b,(a,b)=>a*a<a*b,(a,b)=>a*b<b*b,(a,b)=>a*a<b*b].map(f=>dem(day(-9,-1),day(-9,-1),(a,b)=>a<b&&!f(a,b))===0)
+E Nhân hai vế của $a < b$ với số âm $a$ và đổi chiều được $a^2 > ab$. Tương tự nhân với số âm $b$ được $ab > b^2$, do đó $a^2 > b^2$.
+#TH t3 TD,GQ
+Q Biết $a - 3 > b + 2$. Khẳng định nào sau đây luôn đúng?
+* $a > b + 4$
+- $a > b + 6$
+- $a < b + 5$
+- $b > a - 5$
+V [(a,b)=>a>b+4,(a,b)=>a>b+6,(a,b)=>a<b+5,(a,b)=>b>a-5].map(f=>dem(day(-12,12),day(-12,12),(a,b)=>a-3>b+2&&!f(a,b))===0)
+E Cộng $3$ vào hai vế: $a > b + 5$. Mà $b + 5 > b + 4$ nên $a > b + 4$. Với $a = 5,5$ và $b = 0$ thì $a > b + 5$ nhưng $a < b + 6$ nên phương án @2 không luôn đúng.
+#VD t5 TD,GQ
+Q Cho hai số thực $a, b$ tuỳ ý. Khẳng định nào sau đây luôn đúng?
+* $a^2 + b^2 + 2 ≥ 2(a + b)$
+- $a^2 + b^2 ≥ 2(a + b)$
+- $a^2 + b^2 + 2 > 2(a + b)$
+- $a^2 + b^2 + 2 ≤ 2(a + b)$
+V [(a,b)=>a*a+b*b+2>=2*(a+b),(a,b)=>a*a+b*b>=2*(a+b),(a,b)=>a*a+b*b+2>2*(a+b),(a,b)=>a*a+b*b+2<=2*(a+b)].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>!f(a,b))===0)
+E Xét hiệu $a^2 + b^2 + 2 - 2(a + b) = (a - 1)^2 + (b - 1)^2 ≥ 0$ với mọi $a, b$. Vậy $a^2 + b^2 + 2 ≥ 2(a + b)$. Với $a = b = 1$ thì hai vế bằng nhau nên phương án @3 sai, và phương án @2 cũng sai ($2 ≥ 4$ là sai).
+#VD t5 TD,GQ
+Q Cho $a > b > 0$. So sánh $P = \dfrac{a}{b}$ và $Q = \dfrac{a + 2}{b + 2}$, ta được
+* $P > Q$
+- $P < Q$
+- $P = Q$
+- $P ≤ Q$
+V [(a,b)=>a/b>(a+2)/(b+2),(a,b)=>a/b<(a+2)/(b+2),(a,b)=>a/b===(a+2)/(b+2),(a,b)=>a/b<=(a+2)/(b+2)].map(f=>dem(day(1,9),day(1,9),(a,b)=>a>b&&!f(a,b))===0)
+E Ta có $P - Q = \dfrac{a(b + 2) - b(a + 2)}{b(b + 2)} = \dfrac{2(a - b)}{b(b + 2)}$. Vì $a - b > 0$ và $b(b + 2) > 0$ nên $P - Q > 0$, tức là $P > Q$.
+#VD t4 TD,GQ
+Q Cho $-1 ≤ x ≤ 4$. Giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $A = 5 - 2x$ lần lượt là
+* $7$ và $-3$
+- $-3$ và $7$
+- $7$ và $3$
+- $13$ và $3$
+V [[7,-3],[-3,7],[7,3],[13,3]].map(p=>p[0]===5+2&&p[1]===5-8)
+E Nhân các vế với $-2$ và đổi chiều: $2 ≥ -2x ≥ -8$. Cộng $5$: $7 ≥ 5 - 2x ≥ -3$. Giá trị lớn nhất là $7$ (khi $x = -1$), giá trị nhỏ nhất là $-3$ (khi $x = 4$).
+#VD t2 TD,GQ
+Q Bốn số $a, b, c, d$ được biểu diễn trên trục số như hình vẽ. Khẳng định nào sau đây đúng?
+F {u:40,p:{O:[0,0,'.'],A:[-3.5,0,'.'],B:[-1.5,0,'.'],C:[1.2,0,'.'],D:[4,0,'.'],K:[-5,0],L:[5.2,0]},sg:['K L'],tx:[[0,-0.5,'0'],[-3.5,-0.5,'a',{it:true}],[-1.5,-0.5,'b',{it:true}],[1.2,-0.5,'c',{it:true}],[4,-0.5,'d',{it:true}],[5.45,0,'▶',{size:12}]]}
+* $ac < bc$
+- $ab < 0$
+- $ad > bd$
+- $a - c > b - c$
+V ((a,b,c,d)=>[a*c<b*c,a*b<0,a*d>b*d,a-c>b-c])(-3.5,-1.5,1.2,4)
+E Từ hình vẽ, $a < b < 0 < c < d$. Nhân hai vế của $a < b$ với $c > 0$ được $ac < bc$; với $d > 0$ được $ad < bd$ nên phương án @3 sai. Tích hai số âm $ab > 0$ nên phương án @2 sai. Cộng $-c$ vào hai vế không đổi chiều nên phương án @4 sai.
+#VD t6 MH,GQ tt
+Q Một người đi bộ từ $A$ đến $B$ rồi quay về $A$. Lúc đi người đó đi với tốc độ $x$ (km/h), lúc về đi với tốc độ $y$ (km/h), $x ≠ y$. Một người khác đi cả hai lượt với cùng tốc độ $\dfrac{x + y}{2}$ (km/h). Khẳng định nào sau đây đúng?
+* Người thứ hai đi hết ít thời gian hơn
+- Người thứ nhất đi hết ít thời gian hơn
+- Hai người đi hết thời gian như nhau
+- Người nào đi nhanh hơn phụ thuộc vào độ dài quãng đường
+V [dem(day(1,9),day(1,9),(x,y)=>x!==y&&!(4/(x+y)<1/x+1/y))===0,false,false,false]
+E Gọi độ dài quãng đường $AB$ là $s$ (km). Thời gian của người thứ nhất là $T_1 = \dfrac{s}{x} + \dfrac{s}{y} = \dfrac{s(x + y)}{xy}$, của người thứ hai là $T_2 = \dfrac{4s}{x + y}$.
+E Ta có $T_1 - T_2 = \dfrac{s[(x + y)^2 - 4xy]}{xy(x + y)} = \dfrac{s(x - y)^2}{xy(x + y)} > 0$ vì $x ≠ y$. Vậy $T_2 < T_1$ với mọi độ dài quãng đường.
+#VD t6 MH,GQ tt
+Q Một cửa hàng có hai cách giảm giá cho chiếc tivi giá $a$ triệu đồng: cách 1 giảm $10\%$ rồi giảm tiếp $20\%$ trên giá đã giảm; cách 2 giảm một lần $28\%$. Với mọi $a > 0$, khẳng định nào sau đây đúng?
+* Hai cách có giá phải trả bằng nhau
+- Cách 1 có giá phải trả thấp hơn
+- Cách 2 có giá phải trả thấp hơn
+- So sánh phụ thuộc vào giá trị của $a$
+V [ok(0.9*0.8,0.72),0.9*0.8<0.72-1e-9,0.72<0.9*0.8-1e-9,false]
+E Cách 1: giá phải trả là $a · 0,9 · 0,8 = 0,72a$. Cách 2: giá phải trả là $a · (1 - 0,28) = 0,72a$. Hai giá bằng nhau. Phương án @2 sai do cho rằng giảm $10\%$ rồi $20\%$ là giảm $30\%$.
+#VD t5 TD,GQ
+Q Cho hai số dương $a$ và $b$. Xét tính đúng sai của các khẳng định sau:
++ $(a + b)^2 ≥ 4ab$. || $(a + b)^2 - 4ab = (a - b)^2 ≥ 0$.
++ $\dfrac{a}{b} + \dfrac{b}{a} ≥ 2$. || $\dfrac{a}{b} + \dfrac{b}{a} - 2 = \dfrac{(a - b)^2}{ab} ≥ 0$ vì $ab > 0$.
+- $a + \dfrac{1}{a} > 2$ với mọi $a > 0$. || Khi $a = 1$ thì $a + \dfrac{1}{a} = 2$, không lớn hơn $2$.
+- Nếu $a + b = 6$ thì $ab$ có thể bằng $10$. || Từ $(a + b)^2 ≥ 4ab$ suy ra $36 ≥ 4ab$, tức là $ab ≤ 9 < 10$.
+V [dem(day(1,9),day(1,9),(a,b)=>(a+b)**2<4*a*b)===0,dem(day(1,9),day(1,9),(a,b)=>a/b+b/a<2-1e-9)===0,day(1,9).every(a=>a+1/a>2),day(1,599).some(t=>(t/100)*(6-t/100)>=10)]
+#VD t6 MH,GQ tt
+Q Một cửa hàng cho thuê xe đạp có hai cách tính tiền cho $t$ giờ thuê ($t$ là số nguyên dương). Cách A: trả $20$ nghìn đồng rồi thêm $10$ nghìn đồng mỗi giờ. Cách B: trả $15$ nghìn đồng mỗi giờ, không có khoản ban đầu. Xét tính đúng sai của các khẳng định sau:
++ Số tiền theo cách A là $20 + 10t$ (nghìn đồng). || Khoản ban đầu $20$ nghìn đồng cộng $10t$ nghìn đồng cho $t$ giờ.
+- Nếu $t < 4$ thì cách A rẻ hơn. || Hiệu hai số tiền A trừ B là $20 - 5t$. Khi $t < 4$ thì $5t < 20$ nên hiệu dương, cách A đắt hơn.
++ Nếu $t > 4$ thì cách A rẻ hơn. || Khi $t > 4$ thì $5t > 20$ nên $20 - 5t < 0$, cách A rẻ hơn.
++ Nếu $t ≥ 10$ thì cách A tiết kiệm được ít nhất $30$ nghìn đồng so với cách B. || Số tiền tiết kiệm là $5t - 20 ≥ 5 · 10 - 20 = 30$.
+V ((A,B)=>[A(3)===50,[1,2,3].every(t=>A(t)<B(t)),day(5,60).every(t=>A(t)<B(t)),day(10,60).every(t=>B(t)-A(t)>=30)])(t=>20+10*t,t=>15*t)
+#VD t5 TD,GQ
+Q Tìm giá trị nhỏ nhất của biểu thức $S = x^2 + y^2 - 4x + 2y + 12$ với $x, y$ là các số thực.
+A 7
+V 12-4-1
+E Ta có $S = (x^2 - 4x + 4) + (y^2 + 2y + 1) + 7 = (x - 2)^2 + (y + 1)^2 + 7 ≥ 7$. Dấu bằng xảy ra khi $x = 2$ và $y = -1$. Vậy giá trị nhỏ nhất của $S$ là $7$.
+#VD t4 TD,GQ
+Q Cho các số thực $x, y$ thoả mãn $x ≥ 2$ và $x + y = 5$. Tìm giá trị nhỏ nhất của biểu thức $T = 3x + y$.
+A 9
+V Math.min(...day(20,200).map(k=>3*k/10+5-k/10))
+E Ta có $y = 5 - x$ nên $T = 3x + 5 - x = 2x + 5$. Từ $x ≥ 2$ suy ra $2x ≥ 4$, do đó $T ≥ 9$. Dấu bằng xảy ra khi $x = 2$, $y = 3$. Vậy giá trị nhỏ nhất của $T$ là $9$.
+#VDC t5 TD,GQ
+Q Cho hai số thực $x, y$ thoả mãn $0 ≤ x ≤ 3$ và $0 ≤ y ≤ 4$. Tìm giá trị lớn nhất của biểu thức $K = 2x + 3y - xy$.
+A 12
+V Math.max(...day(0,30).flatMap(i=>day(0,40).map(j=>2*i/10+3*j/10-i*j/100)))
+E Ta có $K = 2x + y(3 - x)$. Vì $3 - x ≥ 0$ và $y ≤ 4$ nên $y(3 - x) ≤ 4(3 - x)$.
+E Do đó $K ≤ 2x + 12 - 4x = 12 - 2x$. Vì $x ≥ 0$ nên $12 - 2x ≤ 12$, suy ra $K ≤ 12$.
+E Dấu bằng xảy ra khi $x = 0$ và $y = 4$. Vậy giá trị lớn nhất của $K$ là $12$.
+#VD t6 MH,GQ tt
+Q Bác Tư dùng $40$ m lưới thép rào một mảnh vườn hình chữ nhật (rào cả bốn phía). Diện tích lớn nhất của mảnh vườn là bao nhiêu mét vuông?
+F {u:26,p:{A:[0,0],B:[9,0],C:[9,5],D:[0,5]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['D C x_(m) 0.8','B C y_(m) -0.8']}
+A 100
+V Math.max(...day(1,19).map(x=>x*(20-x)))
+E Gọi hai kích thước là $x$ và $y$ (m), $x + y = 20$. Ta có $(x + y)^2 - 4xy = (x - y)^2 ≥ 0$ nên $4xy ≤ (x + y)^2 = 400$, suy ra $xy ≤ 100$. Dấu bằng xảy ra khi $x = y = 10$. Vậy diện tích lớn nhất là $100$ m$^2$.

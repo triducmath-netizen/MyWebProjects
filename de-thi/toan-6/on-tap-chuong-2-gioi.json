@@ -1,0 +1,330 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Ôn tập Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-chuong-2-gioi-01",
+      "title": "Ôn tập Chương II. Tính chia hết trong tập hợp các số tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tổng hợp suy luận về chia hết, số nguyên tố, ƯCLN, BCNN và bài toán thực tế nhiều điều kiện.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Quan hệ chia hết, tính chất chia hết của tổng",
+          "kien_thuc": "Quan hệ chia hết, ước và bội, tính chất chia hết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên $a$ chia cho $18$ dư $12$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$a \\ \\vdots\\  9$ và $a \\not\\vdots\\  6$",
+            "$a \\ \\vdots\\  6$ và $a \\ \\vdots\\  9$",
+            "$a \\not\\vdots\\  2$",
+            "$a \\ \\vdots\\  6$ và $a \\not\\vdots\\  9$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$a = 18q + 12$. $18q \\ \\vdots\\  6$ và $12 \\ \\vdots\\  6$ nên $a \\ \\vdots\\  6$ (do đó $a \\ \\vdots\\  2$). $18q \\ \\vdots\\  9$ nhưng $12 \\not\\vdots\\  9$ nên $a \\not\\vdots\\  9$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dấu hiệu chia hết cho 2, 5, 3, 9",
+          "kien_thuc": "Dấu hiệu chia hết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ bốn chữ số $0; 1; 3; 5$, viết được bao nhiêu số có ba chữ số khác nhau chia hết cho cả $3$ và $5$?",
+          "options": [
+            "$4$",
+            "$5$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[0,1,3,5].includes(c))&&x%15===0).length})()",
+          "explanation": "Bộ ba chữ số có tổng chia hết cho $3$: $0; 1; 5$ (tổng $6$) và $1; 3; 5$ (tổng $9$). Bộ $0; 1; 5$, tận cùng là $0$ hoặc $5$: $150; 510; 105$. Bộ $1; 3; 5$, tận cùng là $5$: $135; 315$. Vậy có $5$ số. Phương án D chỉ xét bộ $0; 1; 5$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Số nguyên tố, phân tích ra thừa số nguyên tố",
+          "kien_thuc": "Số nguyên tố, hợp số, phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $p$ và $q$ là hai số nguyên tố thoả mãn $p \\cdot q = 2 \\cdot 53$ và $p < q$. Giá trị của $q - p^2$ là",
+          "options": [
+            "$51$",
+            "$55$",
+            "$49$",
+            "$2\\,805$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "53-4",
+          "explanation": "Vì cách phân tích $106 = 2 \\cdot 53$ ra thừa số nguyên tố là duy nhất và $p < q$ nên $p = 2$, $q = 53$. Vậy $q - p^2 = 53 - 4 = 49$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Ước chung, ước chung lớn nhất",
+          "kien_thuc": "ƯC, ƯCLN và phân số tối giản",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $a$ lớn nhất, biết $150$ chia cho $a$ dư $6$ và $230$ chia cho $a$ dư $14$.",
+          "options": [
+            "$72$",
+            "$36$",
+            "$144$",
+            "$24$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(15,150).filter(a=>150%a===6&&230%a===14))})()",
+          "explanation": "$150 - 6 = 144$ và $230 - 14 = 216$ chia hết cho $a$, $a > 14$. ƯCLN$(144, 216) = 72$ nên $a = 72$. Phương án C: $216 \\not\\vdots\\  144$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bội chung, bội chung nhỏ nhất",
+          "kien_thuc": "BC, BCNN và quy đồng mẫu phân số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $a \\ \\vdots\\  8$, $a \\ \\vdots\\  12$ và $a$ là số tự nhiên khác $0$. Khẳng định nào sau đây luôn đúng?",
+          "options": [
+            "$a \\ \\vdots\\  96$",
+            "$a \\ \\vdots\\  24$",
+            "$a \\ \\vdots\\  16$",
+            "$a = 24$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$a$ là bội chung khác $0$ của $8$ và $12$ nên $a$ là bội của BCNN$(8, 12) = 24$. Với $a = 24$ thì $a$ không chia hết cho $96$, $16$; với $a = 48$ thì phương án D sai. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bội chung, bội chung nhỏ nhất",
+          "kien_thuc": "BC, BCNN và quy đồng mẫu phân số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai số tự nhiên có tích bằng $540$ và BCNN bằng $90$. ƯCLN của hai số đó là",
+          "options": [
+            "$90$",
+            "$450$",
+            "$9$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "540/90",
+          "explanation": "Tích của hai số bằng tích ƯCLN và BCNN của chúng nên ƯCLN là $540 : 90 = 6$. Ví dụ hai số $18$ và $30$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về chia hết, ước chung, bội chung",
+          "kien_thuc": "Vận dụng tính chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đội y tế có $24$ bác sĩ và $108$ y tá, được chia thành các tổ sao cho số bác sĩ và số y tá được chia đều vào các tổ. Khi chia được nhiều tổ nhất, mỗi tổ có",
+          "options": [
+            "$11$ người",
+            "$12$ người",
+            "$9$ người",
+            "$132$ người"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Số tổ nhiều nhất là ƯCLN$(24, 108) = 2^2 \\cdot 3 = 12$. Mỗi tổ có $24 : 12 = 2$ bác sĩ và $108 : 12 = 9$ y tá, tức là $11$ người. Phương án B là số tổ; phương án C là số y tá mỗi tổ. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về chia hết, ước chung, bội chung",
+          "kien_thuc": "Vận dụng tính chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bác Tư mua một số cây giống. Nếu trồng mỗi hàng $8$ cây hoặc mỗi hàng $10$ cây thì đều thừa $3$ cây. Biết số cây nhiều hơn $100$ và ít hơn $150$, số cây bác Tư mua là",
+          "options": [
+            "$120$",
+            "$117$",
+            "$123$",
+            "$143$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(101,149).filter(x=>x%8===3&&x%10===3)[0]})()",
+          "explanation": "Bớt $3$ cây thì số cây là bội chung của $8$ và $10$. BCNN$(8, 10) = 40$, các bội chung là $\\ldots; 80; 120; 160; \\ldots$ Số cây là $120 + 3 = 123$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Số nguyên tố, phân tích ra thừa số nguyên tố",
+          "kien_thuc": "Số nguyên tố, hợp số, phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $n = 2^2 \\cdot 3^2 \\cdot 7$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$n$ có đúng hai ước nguyên tố.",
+            "$n$ chia hết cho $36$.",
+            "Số nhỏ nhất khác $0$ cần nhân với $n$ để được số chính phương là $7$.",
+            "ƯCLN$(n, 40) = 2$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return [dv(252).filter(isP).length===2,252%36===0,rg(1,99).find(k=>Number.isInteger(Math.sqrt(252*k)))===7,gcd(252,40)===2]})()",
+          "explanation": "a) Sai. Các ước nguyên tố của $n$ là $2; 3; 7$.\nb) Đúng. $n = (2^2 \\cdot 3^2) \\cdot 7 = 36 \\cdot 7$.\nc) Đúng. $n \\cdot 7 = 2^2 \\cdot 3^2 \\cdot 7^2 = (2 \\cdot 3 \\cdot 7)^2 = 42^2$; trong $n$ chỉ có thừa số $7$ xuất hiện một lần nên phải nhân thêm $7$.\nd) Sai. $40 = 2^3 \\cdot 5$ nên ƯCLN là $2^2 = 4$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về chia hết, ước chung, bội chung",
+          "kien_thuc": "Vận dụng tính chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ba bạn cùng trực nhật vào hôm nay. Bảng bên cho biết sau bao nhiêu ngày thì mỗi bạn lại trực nhật một lần. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-2/gioi-cau-10.svg",
+          "options": [
+            "Sau ít nhất $60$ ngày, cả ba bạn lại trực nhật cùng ngày.",
+            "Hà và Tú lại trực nhật cùng ngày sau ít nhất $60$ ngày.",
+            "Đến lần đầu cả ba lại trực cùng ngày, Lan đã trực thêm $5$ lần (kể cả lần đó).",
+            "Trong $60$ ngày tiếp theo, có đúng một ngày Hà và Lan trực cùng ngày."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return (()=>{const D=[[\"Hà\",\"Lan\",\"Tú\"],[10,12,15]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (([a,b,c])=>[lcm(lcm(a,b),c)===60,lcm(a,c)===60,60/b===5,rg(1,60).filter(x=>x%a===0&&x%b===0).length===1])(D[1].map(Number))})()})()",
+          "explanation": "a) Đúng. BCNN$(10, 12, 15) = 2^2 \\cdot 3 \\cdot 5 = 60$.\nb) Sai. BCNN$(10, 15) = 30$.\nc) Đúng. $60 : 12 = 5$ (lần).\nd) Đúng. BCNN$(10, 12) = 60$ nên chỉ có ngày thứ $60$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Ước chung, ước chung lớn nhất",
+          "kien_thuc": "ƯC, ƯCLN và phân số tối giản",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phân số $\\dfrac{a}{b}$ tối giản và bằng phân số $\\dfrac{84}{126}$. Tính $a \\cdot b$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return 84*126/gcd(84,126)**2})()",
+          "explanation": "ƯCLN$(84, 126) = 42$ nên $\\dfrac{84}{126} = \\dfrac{2}{3}$. Vậy $a = 2$, $b = 3$ và $a \\cdot b = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Quan hệ chia hết, tính chất chia hết của tổng",
+          "kien_thuc": "Quan hệ chia hết, ước và bội, tính chất chia hết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$ lớn nhất để $3n + 14$ chia hết cho $n + 2$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(0,99).filter(n=>(3*n+14)%(n+2)===0))})()",
+          "explanation": "$3n + 14 = 3 \\cdot (n + 2) + 8$. Vì $3 \\cdot (n + 2)$ chia hết cho $n + 2$ nên cần $8 \\ \\vdots\\  (n + 2)$. $n$ lớn nhất khi $n + 2 = 8$, tức là $n = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Dấu hiệu chia hết cho 2, 5, 3, 9",
+          "kien_thuc": "Dấu hiệu chia hết",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên từ $1$ đến $90$ chia hết cho $3$ nhưng **không** chia hết cho $5$?",
+          "answer": [
+            "24"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,90).filter(x=>x%3===0&&x%5!==0).length})()",
+          "explanation": "Có $90 : 3 = 30$ số chia hết cho $3$. Các số chia hết cho cả $3$ và $5$ là bội của $15$: $15; 30; 45; 60; 75; 90$, có $6$ số. Vậy có $30 - 6 = 24$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về chia hết, ước chung, bội chung",
+          "kien_thuc": "Vận dụng tính chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một bến phà có ba tàu cùng rời bến lúc $5$ giờ. Tàu thứ nhất cứ $40$ phút, tàu thứ hai cứ $50$ phút, tàu thứ ba cứ $60$ phút lại rời bến một lần. Lần tiếp theo cả ba tàu cùng rời bến là lúc mấy giờ trong ngày?",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return 5+lcm(lcm(40,50),60)/60})()",
+          "explanation": "BCNN$(40, 50, 60) = 2^3 \\cdot 3 \\cdot 5^2 = 600$ (phút). $600$ phút $= 10$ giờ. Vậy lần tiếp theo là lúc $5 + 10 = 15$ (giờ)."
+        }
+      ]
+    }
+  ]
+}

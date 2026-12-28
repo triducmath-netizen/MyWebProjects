@@ -1,0 +1,329 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 3. Thứ tự trong tập hợp các số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai3-thu-tu-trong-tap-hop-cac-so-tu-nhien-gioi-01",
+      "title": "Bài 3. Thứ tự trong tập hợp các số tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm số thoả mãn nhiều điều kiện so sánh, suy luận thứ tự, đọc tia số chia khoảng và bài toán xếp thứ tự trong thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp các số tự nhiên",
+          "kien_thuc": "Thứ tự trong tập hợp các số tự nhiên",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp chữ số $(a; b)$ để $\\overline{3a7} > \\overline{38b}$?",
+          "options": [
+            "$10$",
+            "$7$",
+            "$17$",
+            "$20$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).flatMap(a=>rg(0,9).filter(b=>300+10*a+7>380+b)).length})()",
+          "explanation": "Hàng trăm giống nhau nên xét chữ số hàng chục. Nếu $a = 9$ thì $397 > \\overline{38b}$ với mọi $b$: có $10$ cặp. Nếu $a = 8$ thì cần $7 > b$ nên $b \\in  \\{0; 1; \\ldots; 6\\}$: có $7$ cặp. Nếu $a < 8$ thì không thoả mãn. Vậy có $10 + 7 = 17$ cặp. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng",
+          "kien_thuc": "Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết tập hợp $\\{x \\in  \\mathbb{N} \\mid a \\le  x \\le  45\\}$ có đúng $20$ phần tử, với $a$ là số tự nhiên. Giá trị của $a$ là",
+          "options": [
+            "$25$",
+            "$26$",
+            "$27$",
+            "$24$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,45).find(a=>rg(a,45).length===20)})()",
+          "explanation": "Các số tự nhiên từ $a$ đến $45$ có $45 - a + 1 = 20$ số, suy ra $46 - a = 20$ và $a = 26$. Phương án A lấy $45 - 20$, quên cộng $1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biểu diễn số tự nhiên trên tia số",
+          "kien_thuc": "Tia số và thứ tự của các điểm",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên tia số ở hình vẽ bên, các vạch chia cách đều nhau. Số mà điểm $C$ biểu diễn lớn hơn số mà điểm $A$ biểu diễn là",
+          "image": "hinh/bai-03/gioi-cau-03.svg",
+          "options": [
+            "$8$",
+            "$200$",
+            "$80$",
+            "$240$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D={\"A\":160,\"C\":400},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D.C-D.A})()",
+          "explanation": "Từ $100$ đến $220$ có $4$ khoảng nên mỗi khoảng ứng với $(220 - 100) : 4 = 30$ đơn vị. Từ $A$ đến $C$ có $8$ khoảng nên hiệu hai số là $8 \\cdot 30 = 240$. Phương án A chỉ đếm số khoảng; phương án C coi mỗi khoảng là $10$ đơn vị. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận dụng tính chất bắc cầu",
+          "kien_thuc": "Tính chất bắc cầu của quan hệ thứ tự",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho các số tự nhiên $a$, $b$, $c$ thoả mãn $a < b < c$, $a \\ge  10$ và $c \\le  13$. Có bao nhiêu cách chọn bộ ba số $a$, $b$, $c$?",
+          "options": [
+            "$4$",
+            "$3$",
+            "$6$",
+            "$2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(10,13).flatMap(a=>rg(a+1,13).flatMap(b=>rg(b+1,13))).length})()",
+          "explanation": "Ba số thuộc tập hợp $\\{10; 11; 12; 13\\}$. Mỗi cách chọn bỏ đi một số: $(10; 11; 12)$, $(10; 11; 13)$, $(10; 12; 13)$, $(11; 12; 13)$, có $4$ cách. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Số liền trước, số liền sau, số liên tiếp",
+          "kien_thuc": "Hai số tự nhiên liên tiếp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tổng của số liền trước và số liền sau của số tự nhiên $n$ ($n \\ne 0$) bằng $86$. Số $n$ là",
+          "options": [
+            "$42$",
+            "$44$",
+            "$86$",
+            "$43$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,99).find(n=>n-1+n+1===86)})()",
+          "explanation": "Tổng đó là $(n - 1) + (n + 1) = n + n = 86$ nên $n = 43$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp các số tự nhiên",
+          "kien_thuc": "Thứ tự trong tập hợp các số tự nhiên",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết thêm một chữ số $5$ vào số $4\\,163$ (có thể viết vào đầu, cuối hoặc giữa hai chữ số bất kì, giữ nguyên thứ tự các chữ số đã có). Số lớn nhất nhận được là",
+          "options": [
+            "$54\\,163$",
+            "$41\\,635$",
+            "$45\\,163$",
+            "$41\\,653$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(0,4).map(i=>Number('4163'.slice(0,i)+'5'+'4163'.slice(i))))})()",
+          "explanation": "Các số nhận được là $54\\,163; 45\\,163; 41\\,563; 41\\,653; 41\\,635$. Đều là số có năm chữ số nên so sánh hàng chục nghìn trước: $5 > 4$. Số lớn nhất là $54\\,163$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Năm vận động viên $A$, $B$, $C$, $D$, $E$ thi chạy, không có ai về đích cùng lúc. Biết $B$ về trước $D$; $A$ về sau $C$ nhưng trước $B$; $E$ về sau $D$. Người về đích thứ ba là",
+          "options": [
+            "$A$",
+            "$B$",
+            "$C$",
+            "$D$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Từ các dữ kiện: $C$ về trước $A$, $A$ về trước $B$, $B$ về trước $D$, $D$ về trước $E$. Thứ tự về đích là $C, A, B, D, E$ nên người về thứ ba là $B$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Để đi tàu lượn, trẻ em phải cao ít nhất $120$ cm và nặng không quá $75$ kg. Bạn nào sau đây được đi tàu lượn?",
+          "options": [
+            "Bạn Vy cao $119$ cm, nặng $30$ kg",
+            "Bạn Kiên cao $165$ cm, nặng $76$ kg",
+            "Bạn Sơn cao $120$ cm, nặng $75$ kg",
+            "Bạn Bảo cao $118$ cm, nặng $75$ kg"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Điều kiện là chiều cao $h \\ge  120$ và cân nặng $m \\le  75$. Sơn có $h = 120$, $m = 75$ nên thoả mãn cả hai. Vy và Bảo chưa đủ chiều cao, Kiên vượt quá cân nặng. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng",
+          "kien_thuc": "Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho tập hợp $T = \\{x \\in  \\mathbb{N} \\mid x$ là số lẻ và $n \\le  x \\le  30\\}$ với $n$ là số tự nhiên, $n \\le  30$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Phần tử lớn nhất của $T$ là $30$ khi $n = 20$.",
+            "Với $n = 20$ thì $T$ có $5$ phần tử.",
+            "Hai số $n = 10$ và $n = 11$ cho cùng một tập hợp $T$.",
+            "$T$ có đúng $1$ phần tử khi và chỉ khi $n = 28$ hoặc $n = 29$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),eqs=(a,b)=>JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort());return (t=>[Math.max(...t(20))===30,t(20).length===5,eqs(t(10),t(11)),eqs(rg(0,30).filter(n=>t(n).length===1),[28,29])])(n=>rg(n,30).filter(x=>x%2===1))})()",
+          "explanation": "a) Sai. $30$ là số chẵn nên $30 \\notin  T$; phần tử lớn nhất là $29$.\nb) Đúng. $T = \\{21; 23; 25; 27; 29\\}$.\nc) Đúng. $10$ là số chẵn nên phần tử nhỏ nhất của $T$ trong cả hai trường hợp là $11$.\nd) Đúng. $T = \\{29\\}$ khi số lẻ $27$ bị loại, còn $29$ vẫn thuộc $T$, tức là $27 < n \\le  29$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một toà nhà có các tầng đánh số liên tiếp từ $1$ đến $36$, bỏ qua số $13$ (không có tầng ghi số $13$). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Toà nhà có $36$ tầng.",
+            "Tầng ngay trên tầng ghi số $12$ là tầng ghi số $14$.",
+            "Tầng ghi số $20$ thực tế là tầng thứ $20$ tính từ dưới lên.",
+            "Đi từ tầng ghi số $9$ lên tầng ghi số $17$ phải lên $7$ tầng."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (L=>[L.length===36,L[L.indexOf(12)+1]===14,L.indexOf(20)+1===20,L.indexOf(17)-L.indexOf(9)===7])(rg(1,36).filter(x=>x!==13))})()",
+          "explanation": "a) Sai. Các số từ $1$ đến $36$ có $36$ số, bỏ đi số $13$ còn $35$ tầng.\nb) Đúng. Không có tầng ghi số $13$ nên ngay sau $12$ là $14$.\nc) Sai. Từ $1$ đến $20$ có $20$ số nhưng thiếu số $13$ nên đó là tầng thứ $19$.\nd) Đúng. $17 - 9 = 8$ nhưng bỏ qua số $13$ nên chỉ lên $7$ tầng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Số liền trước, số liền sau, số liên tiếp",
+          "kien_thuc": "Hai số tự nhiên liên tiếp",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tổng của ba số tự nhiên liên tiếp là $156$. Tìm số lớn nhất trong ba số đó.",
+          "answer": [
+            "53"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,156).find(n=>n-2+n-1+n===156)})()",
+          "explanation": "Gọi số ở giữa là $n$, tổng ba số là $(n - 1) + n + (n + 1) = 3 \\cdot n = 156$ nên $n = 52$. Số lớn nhất là $53$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "So sánh, sắp xếp các số tự nhiên",
+          "kien_thuc": "Thứ tự trong tập hợp các số tự nhiên",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số $\\overline{abc}$ thoả mãn $a < b < c$ và $c \\le  5$?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).filter(x=>{const [a,b,c]=dig(x);return a<b&&b<c&&c<=5}).length})()",
+          "explanation": "Vì $a \\ge  1$ nên ba chữ số được chọn trong $\\{1; 2; 3; 4; 5\\}$. Với $a = 1$: $123; 124; 125; 134; 135; 145$ ($6$ số). Với $a = 2$: $234; 235; 245$ ($3$ số). Với $a = 3$: $345$ ($1$ số). Có tất cả $10$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Vận dụng tính chất bắc cầu",
+          "kien_thuc": "Tính chất bắc cầu của quan hệ thứ tự",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Năm số tự nhiên khác nhau được sắp xếp theo thứ tự từ bé đến lớn. Số bé nhất là $12$, số lớn nhất là $30$. Biết số đứng giữa là số lớn nhất có thể. Tính tổng của số đứng giữa và hai số lớn hơn nó.",
+          "answer": [
+            "87"
+          ],
+          "points": 0.5,
+          "verify": "28+29+30",
+          "explanation": "Gọi năm số là $12 < a < b < c < 30$. Vì $b < c < 30$ nên $c \\le  29$ và $b \\le  28$. Số đứng giữa $b$ lớn nhất là $28$, khi đó $c = 29$. Tổng cần tìm là $28 + 29 + 30 = 87$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lớp có $35$ học sinh xếp thành một hàng dọc. Bạn Huy đứng thứ $12$ từ đầu hàng, bạn Thư đứng thứ $9$ từ cuối hàng. Hỏi có bao nhiêu bạn đứng giữa Huy và Thư?",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(13,35-9).length})()",
+          "explanation": "Bạn Thư đứng thứ $35 - 9 + 1 = 27$ tính từ đầu hàng. Giữa vị trí thứ $12$ và thứ $27$ có $27 - 12 - 1 = 14$ bạn."
+        }
+      ]
+    }
+  ]
+}

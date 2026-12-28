@@ -1,0 +1,329 @@
+@chapter Chương III. Căn bậc hai và căn bậc ba
+@topic Bài 10. Căn bậc ba và căn thức bậc ba
+@file bai-10-can-bac-ba-va-can-thuc
+@slug bai10-can-bac-ba-va-can-thuc-bac-ba
+@hinh bai-10
+@t1 Căn bậc ba của một số | Định nghĩa, mỗi số thực có duy nhất một căn bậc ba
+@t2 So sánh và tính toán với căn bậc ba | Lập phương của căn bậc ba, so sánh qua lập phương
+@t3 Giá trị của căn thức bậc ba | Thay giá trị của biến vào căn thức
+@t4 Rút gọn căn thức bậc ba | Hằng đẳng thức lập phương của một tổng, một hiệu
+@t5 Tìm giá trị của biến | Đẳng thức chứa căn thức bậc ba
+@t6 Bài toán thực tế | Tính cạnh của khối lập phương khi biết thể tích
+
+## tb CBADDACB định nghĩa căn bậc ba, giá trị của căn thức bậc ba, rút gọn nhờ hằng đẳng thức và bài toán về khối lập phương.
+#NB t1 TD
+Q Căn bậc ba của số thực $a$ là số thực $x$ thoả mãn
+* $x^3 = a$
+- $x = a^3$
+- $3x = a$
+- $x^2 = a$
+E Theo định nghĩa, căn bậc ba của số thực $a$ là số thực $x$ thoả mãn $x^3 = a$. Phương án @2 đảo vai trò của $x$ và $a$.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng?
+* Mỗi số thực đều có duy nhất một căn bậc ba
+- Số âm không có căn bậc ba
+- Số dương có hai căn bậc ba đối nhau
+- Chỉ số $0$ có duy nhất một căn bậc ba
+E Mỗi số thực $a$ đều có duy nhất một căn bậc ba. Chẳng hạn $\sqrt[3]{-27} = -3$ và $\sqrt[3]{8} = 2$. Các phương án còn lại nhầm với tính chất của căn bậc hai.
+#NB t1 TD bm
+Q Giá trị của $\sqrt[3]{-125}$ là
+* $-5$
+- $5$
+- $-25$
+- $-\dfrac{125}{3}$
+V rd(cb(-125),6)
+E Vì $(-5)^3 = -125$ nên $\sqrt[3]{-125} = -5$. Phương án @4 lấy $-125$ chia cho $3$ là sai.
+#NB t4 TD
+Q Với mọi biểu thức $A$, khẳng định nào sau đây đúng?
+* $\sqrt[3]{A^3} = A$
+- $\sqrt[3]{A^3} = |A|$
+- $\sqrt[3]{A^3} = -A$
+- $\sqrt[3]{A^3} = 3A$
+V rg(x=>cb(x**3),[x=>x,x=>Math.abs(x),x=>-x,x=>3*x],[-2,1,3])
+E Ta có $\sqrt[3]{A^3} = A$ với mọi biểu thức $A$, không cần dấu giá trị tuyệt đối. Với $A = -2$ thì $\sqrt[3]{(-2)^3} = -2 ≠ |-2|$.
+#TH t3 TD,GQ
+Q Tại giá trị nào của $x$ dưới đây căn thức $\sqrt[3]{2x - 6}$ có giá trị bằng $-2$?
+* $x = -1$
+- $x = 1$
+- $x = 2$
+- $x = 7$
+V [-1,1,2,7].map(x=>ok(2*x-6,-8))
+E Thay $x = -1$: $\sqrt[3]{2 · (-1) - 6} = \sqrt[3]{-8} = -2$. Với $x = 7$ căn thức bằng $\sqrt[3]{8} = 2$ nên phương án @4 sai dấu.
+#TH t4 TD,GQ
+Q Biểu thức $\sqrt[3]{x^3 + 3x^2 + 3x + 1} - x$ được rút gọn thành
+* $1$
+- $-1$
+- $2x + 1$
+- $x + 1$
+V rg(x=>cb(x**3+3*x*x+3*x+1)-x,[x=>1,x=>-1,x=>2*x+1,x=>x+1],[-3,2,5])
+E Ta có $x^3 + 3x^2 + 3x + 1 = (x + 1)^3$ nên biểu thức bằng $\sqrt[3]{(x + 1)^3} - x = x + 1 - x = 1$.
+#TH t2 TD,GQ
+Q Sắp xếp ba số $3$; $\sqrt[3]{25}$; $\sqrt[3]{29}$ theo thứ tự từ bé đến lớn, ta được
+* $\sqrt[3]{25}$; $3$; $\sqrt[3]{29}$
+- $3$; $\sqrt[3]{25}$; $\sqrt[3]{29}$
+- $\sqrt[3]{29}$; $3$; $\sqrt[3]{25}$
+- $\sqrt[3]{25}$; $\sqrt[3]{29}$; $3$
+V [cb(25)<3&&3<cb(29),3<cb(25),cb(29)<3,cb(29)<3]
+M Chỉ cần so sánh lập phương của các số.
+E Lập phương của ba số lần lượt là $27$; $25$; $29$. Số nào có lập phương lớn hơn thì lớn hơn, nên $\sqrt[3]{25} < 3 < \sqrt[3]{29}$.
+#TH t6 MH,GQ tt
+Q Một bể nước hình lập phương chứa đầy được $8$ m$^3$ nước (hình vẽ). Diện tích đáy bể là
+F {u:44,p:{A:[0,0],B:[3,0],C:[4.2,1],D:[1.2,1],E:[0,3],F:[3,3],G:[4.2,4],H:[1.2,4]},sg:['A B','B C','A E','B F','C G','E F','F G','G H','H E'],ds:['A D','D C','D H'],tx:[[2.1,2.1,'8 m³']]}
+* $4$ m$^2$
+- $2$ m$^2$
+- $8$ m$^2$
+- $16$ m$^2$
+V rd(cb(8),9)**2
+E Cạnh của bể là $\sqrt[3]{8} = 2$ (m). Đáy bể là hình vuông cạnh $2$ m nên có diện tích $2^2 = 4$ (m$^2$). Phương án @2 là số đo cạnh.
+#TH t1 TD,GQ
+Q Xét tính đúng sai của các khẳng định sau:
++ $\left(\sqrt[3]{7}\right)^3 = 7$. || Theo định nghĩa căn bậc ba, $(\sqrt[3]{a})^3 = a$.
++ $\sqrt[3]{0,001} = 0,1$. || $0,1^3 = 0,001$.
+- $\sqrt[3]{-64}$ không tồn tại. || $(-4)^3 = -64$ nên $\sqrt[3]{-64} = -4$.
+- $\sqrt[3]{10} > \sqrt{9}$. || $\sqrt{9} = 3 = \sqrt[3]{27}$, mà $10 < 27$ nên $\sqrt[3]{10} < \sqrt{9}$.
+V [ok(cb(7)**3,7),ok(cb(0.001),0.1),!ok(cb(-64),-4),cb(10)>3]
+M Các ý hỏi về định nghĩa và so sánh.
+#TH t6 MH,GQ tt
+Q Bạn Khôi có $64$ khối gỗ lập phương nhỏ cạnh $1$ cm và xếp chúng thành một khối lập phương lớn. Xét tính đúng sai của các khẳng định sau:
++ Khối lập phương lớn có thể tích $64$ cm$^3$. || Mỗi khối nhỏ có thể tích $1$ cm$^3$, có $64$ khối.
+- Cạnh khối lập phương lớn dài $8$ cm. || Cạnh là $\sqrt[3]{64} = 4$ (cm); $8$ là căn bậc hai số học của $64$.
++ Diện tích một mặt của khối lập phương lớn là $16$ cm$^2$. || $4^2 = 16$ (cm$^2$).
+- Nếu có $100$ khối nhỏ thì Khôi cũng xếp vừa hết được thành một khối lập phương. || $4^3 = 64 < 100 < 125 = 5^3$ nên $\sqrt[3]{100}$ không là số nguyên.
+V [64*1===64,ok(cb(64),8),ok(cb(64)**2,16),Number.isInteger(rd(cb(100),6))]
+#TH t3 TD,GQ
+Q Cho căn thức $C = \sqrt[3]{5x + 7}$. Tính tổng các giá trị của $C$ tại $x = 4$ và tại $x = -3$.
+A 1
+V rd(cb(27)+cb(-8),9)
+M Phải thay hai giá trị của biến rồi tính tổng.
+E Tại $x = 4$: $C = \sqrt[3]{27} = 3$. Tại $x = -3$: $C = \sqrt[3]{-8} = -2$. Tổng là $3 + (-2) = 1$.
+#TH t2 TD,GQ
+Q Có bao nhiêu số nguyên $n$ thoả mãn $1 < \sqrt[3]{n} < 2$?
+A 6
+V cnt(n=>n>1&&n<8)
+E Ta có $1 = \sqrt[3]{1}$, $2 = \sqrt[3]{8}$ nên $1 < n < 8$. Các số nguyên $n$ là $2; 3; 4; 5; 6; 7$. Có $6$ số.
+#VD t5 TD,GQ
+Q Tìm $x$ biết $\sqrt[3]{x - 4} = 3$.
+A 31
+V 27+4
+E Lập phương hai vế: $x - 4 = 3^3 = 27$, suy ra $x = 31$.
+#VD t6 MH,GQ tt
+Q Người ta nấu chảy một thanh kim loại hình hộp chữ nhật có kích thước $3$ cm, $8$ cm, $9$ cm để đúc thành một khối lập phương (không hao hụt). Cạnh khối lập phương dài bao nhiêu xentimét?
+N Hình hộp cho đủ ba kích thước, không cần hình.
+A 6
+V rd(cb(3*8*9),9)
+E Thể tích kim loại là $3 · 8 · 9 = 216$ (cm$^3$). Cạnh khối lập phương là $\sqrt[3]{216} = 6$ (cm).
+
+## kha DCBAABDC rút gọn căn thức bậc ba, so sánh, tìm giá trị của biến, phối hợp căn bậc hai với căn bậc ba và bài toán thể tích, diện tích.
+#NB t1 TD
+Q Số nào sau đây có căn bậc ba bằng căn bậc hai số học của nó?
+* $1$
+- $-1$
+- $8$
+- $64$
+V [1,-1,8,64].find(x=>x>=0&&ok(cb(x),sq(Math.abs(x))))
+E Ta có $\sqrt[3]{1} = 1 = \sqrt{1}$. Số $-1$ không có căn bậc hai; $\sqrt[3]{8} = 2 ≠ \sqrt{8}$; $\sqrt[3]{64} = 4 ≠ 8 = \sqrt{64}$.
+#TH t4 TD,GQ
+Q Với $x < 2$, biểu thức $\sqrt[3]{(x - 2)^3} + \sqrt{(x - 2)^2}$ được rút gọn thành
+* $0$
+- $2x - 4$
+- $4 - 2x$
+- $x - 2$
+V rg(x=>cb((x-2)**3)+sq((x-2)**2),[x=>0,x=>2*x-4,x=>4-2*x,x=>x-2],[1,0,-3])
+E Ta có $\sqrt[3]{(x - 2)^3} = x - 2$ và $\sqrt{(x - 2)^2} = |x - 2| = 2 - x$ vì $x < 2$. Tổng bằng $0$. Phương án @2 quên xét dấu khi khai căn bậc hai.
+#TH t4 TD,GQ
+Q Biểu thức $\sqrt[3]{8x^3 - 12x^2 + 6x - 1} - 2(x - 1)$ có giá trị bằng
+* $1$
+- $-3$
+- $-1$
+- $3$
+V rd(cb(8*125-12*25+30-1)-8,9)
+M Có biến $x$, phải nhận ra hằng đẳng thức.
+E Ta có $8x^3 - 12x^2 + 6x - 1 = (2x - 1)^3$. Biểu thức bằng $2x - 1 - 2x + 2 = 1$. Phương án @2 bỏ ngoặc sai dấu.
+#TH t2 TD,GQ
+Q Khẳng định nào sau đây sai?
+* Nếu $a < b < 0$ thì $\sqrt[3]{a} > \sqrt[3]{b}$
+- Nếu $a > 0$ thì $\sqrt[3]{a} > 0$
+- $\sqrt[3]{-a} = -\sqrt[3]{a}$ với mọi số thực $a$
+- $\left(\sqrt[3]{a}\right)^3 = a$ với mọi số thực $a$
+V [!(cb(-8)>cb(-1)),!(cb(5)>0),!ok(cb(-5),-cb(5)),!ok(cb(-5)**3,-5)]
+E Số nhỏ hơn có căn bậc ba nhỏ hơn. Chẳng hạn $-8 < -1$ và $\sqrt[3]{-8} = -2 < -1 = \sqrt[3]{-1}$. Vậy phương án @1 sai. Phương án @3 đúng vì $(-\sqrt[3]{a})^3 = -a$.
+#VD t5 TD,GQ
+Q Tổng các giá trị của $x$ thoả mãn $\sqrt[3]{x^3 + 6x^2} = x + 2$ là
+* $-\dfrac{2}{3}$
+- $\dfrac{2}{3}$
+- $-2$
+- $0$
+V [-2/3,2/3,-2,0].map(x=>ok(x**3+6*x*x,(x+2)**3))
+M Phải lập phương hai vế để tìm $x$.
+E Lập phương hai vế: $x^3 + 6x^2 = x^3 + 6x^2 + 12x + 8$, suy ra $12x + 8 = 0$, $x = -\dfrac{2}{3}$. Chỉ có một giá trị nên tổng bằng $-\dfrac{2}{3}$.
+#VD t3 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-10 ≤ x ≤ 70$ để $\sqrt[3]{x + 1}$ là số nguyên?
+* $7$
+- $6$
+- $5$
+- $4$
+V cnt(x=>Number.isInteger(rd(cb(x+1),7)),-10,70)
+E Ta có $-9 ≤ x + 1 ≤ 71$. Các lập phương của số nguyên trong đoạn này là $-8; -1; 0; 1; 8; 27; 64$, có $7$ số. Phương án @2 bỏ sót số $0$.
+#TH t6 MH,GQ tt
+Q Một thùng hình lập phương không nắp có thể tích $343$ dm$^3$ được làm bằng tôn (hình vẽ). Diện tích tôn cần dùng (không kể mép nối) là
+F {u:44,p:{A:[0,0],B:[3,0],C:[4.2,1],D:[1.2,1],E:[0,3],F:[3,3],G:[4.2,4],H:[1.2,4]},sg:['A B','B C','A E','B F','C G','E F','F G','G H','H E'],ds:['A D','D C','D H'],tx:[[2.1,2.1,'343 dm³']]}
+* $245$ dm$^2$
+- $294$ dm$^2$
+- $196$ dm$^2$
+- $49$ dm$^2$
+V 5*rd(cb(343),9)**2
+E Cạnh thùng là $\sqrt[3]{343} = 7$ (dm). Thùng không nắp gồm $5$ mặt, mỗi mặt có diện tích $49$ dm$^2$. Diện tích tôn là $5 · 49 = 245$ (dm$^2$). Phương án @2 tính cả nắp.
+#VD t6 MH,GQ tt
+Q Một công ty sản xuất hộp quà hình lập phương. Muốn thể tích hộp tăng thêm $72,8\%$ thì cạnh hộp phải tăng thêm
+N Chỉ cần tỉ số thể tích, không cần hình.
+* $20\%$
+- $24,3\%$
+- $72,8\%$
+- $12\%$
+V rd(100*(cb(1.728)-1),6)
+E Gọi cạnh ban đầu là $a$, thể tích ban đầu là $a^3$. Thể tích mới là $1,728a^3 = (1,2a)^3$ nên cạnh mới là $1,2a$, tăng thêm $20\%$. Phương án @2 lấy $72,8$ chia cho $3$ là sai.
+#VD t4 TD,GQ
+Q Cho biểu thức $D = \sqrt[3]{x^3 - 9x^2 + 27x - 27}$. Xét tính đúng sai của các khẳng định sau:
++ $D = x - 3$ với mọi số thực $x$. || $x^3 - 9x^2 + 27x - 27 = (x - 3)^3$ nên $D = x - 3$.
+- $D$ chỉ xác định khi $x ≥ 3$. || Căn thức bậc ba xác định với mọi $x$.
+- Khi $x = -2$ thì $D = 5$. || $D = -2 - 3 = -5$.
++ $D < 1$ khi $x < 4$. || $x - 3 < 1$ khi $x < 4$.
+V (D=>[[-3,0,2,7].every(x=>ok(D(x),x-3)),false,ok(D(-2),5),day(-30,30).every(x=>(D(x)<1-1e-9)===(x<4))])(x=>rd(cb(x**3-9*x*x+27*x-27),6))
+#VD t6 MH,GQ tt
+Q Khi một quả bóng bay hình cầu được bơm hơi, bán kính $r$ (dm) và thể tích $V$ (dm$^3$) liên hệ gần đúng theo công thức $V = 4r^3$. Xét tính đúng sai của các khẳng định sau:
++ Công thức tính bán kính theo thể tích là $r = \sqrt[3]{\dfrac{V}{4}}$. || Từ $V = 4r^3$ được $r^3 = \dfrac{V}{4}$, suy ra $r = \sqrt[3]{\dfrac{V}{4}}$.
++ Khi $V = 32$ thì $r = 2$. || $r = \sqrt[3]{8} = 2$.
+- Khi $V$ tăng từ $32$ lên $64$ thì $r$ tăng gấp đôi. || Khi $V = 64$ thì $r = \sqrt[3]{16} < \sqrt[3]{64} = 4$.
++ Để $r$ tăng từ $1$ dm lên $3$ dm phải bơm thêm $104$ dm$^3$ hơi. || $4 · 3^3 - 4 · 1^3 = 108 - 4 = 104$ (dm$^3$).
+V (r=>[ok(r(4*125),5),ok(r(32),2),ok(r(64),2*r(32)),ok(4*27-4,104)])(V=>cb(V/4))
+#TH t3 TD,GQ
+Q Cho căn thức $\sqrt[3]{ax - 3}$ (với $a$ là hằng số) có giá trị bằng $-3$ tại $x = -4$. Tìm giá trị của căn thức đó tại $x = 5$.
+A 3
+V rd(cb(5*6-3),9)
+E Tại $x = -4$: $-4a - 3 = (-3)^3 = -27$, suy ra $a = 6$. Tại $x = 5$ căn thức bằng $\sqrt[3]{6 · 5 - 3} = \sqrt[3]{27} = 3$.
+#VD t5 TD,GQ
+Q Tìm số nguyên $x$ lớn nhất thoả mãn $\sqrt[3]{3x - 1} < 4$.
+A 21
+V Math.max(...ints(x=>3*x-1<64))
+E Vì $4 = \sqrt[3]{64}$ nên $3x - 1 < 64$, hay $3x < 65$, suy ra $x < 21,67$ (làm tròn). Số nguyên lớn nhất là $21$.
+#VD t2 TD,GQ
+Q Cho $a = \sqrt[3]{5}$. Tính giá trị của biểu thức $(a - 1)(a^2 + a + 1) + a^3$.
+A 9
+V rd((cb(5)-1)*(cb(25)+cb(5)+1)+5,9)
+E Ta có $(a - 1)(a^2 + a + 1) = a^3 - 1$. Vì $a^3 = 5$ nên biểu thức bằng $5 - 1 + 5 = 9$.
+#VD t6 MH,GQ tt
+Q Một khối rubik lập phương được ghép từ các khối nhỏ hình lập phương bằng nhau, mỗi khối nhỏ có thể tích $6,859$ cm$^3$. Mỗi cạnh của khối rubik gồm $3$ khối nhỏ. Cạnh của khối rubik dài bao nhiêu xentimét?
+N Hình lập phương quen thuộc, đủ dữ kiện bằng lời.
+A 5,7
+V rd(3*cb(6.859),6)
+E Cạnh mỗi khối nhỏ là $\sqrt[3]{6,859} = 1,9$ (cm). Cạnh khối rubik là $3 · 1,9 = 5,7$ (cm).
+
+## gioi ADCBBCDA rút gọn và chứng minh với căn bậc ba, tìm giá trị của biến, phối hợp căn thức bậc hai và bậc ba, giá trị nhỏ nhất và bài toán thể tích.
+#TH t4 TD,GQ
+Q Biểu thức $\sqrt[3]{(1 - x)^3} + \sqrt[3]{x^3 + 6x^2 + 12x + 8}$ được rút gọn thành
+* $3$
+- $2x + 1$
+- $2x + 3$
+- $-1$
+V rg(x=>cb((1-x)**3)+cb((x+2)**3),[x=>3,x=>2*x+1,x=>2*x+3,x=>-1],[-4,0,3])
+E Ta có $\sqrt[3]{(1 - x)^3} = 1 - x$ và $x^3 + 6x^2 + 12x + 8 = (x + 2)^3$. Tổng bằng $1 - x + x + 2 = 3$. Phương án @2 viết nhầm $\sqrt[3]{(1 - x)^3} = x - 1$.
+#TH t2 TD,GQ
+Q Cho $a = \sqrt[3]{30}$, $b = 3$, $c = \sqrt{10}$. Khẳng định nào sau đây đúng?
+* $b < a < c$
+- $a < b < c$
+- $b < c < a$
+- $c < a < b$
+V ((a,b,c)=>[b<a&&a<c,a<b&&b<c,b<c&&c<a,c<a&&a<b])(cb(30),3,sq(10))
+M Phải so sánh qua lập phương và bình phương.
+E Vì $30 > 27$ nên $a > \sqrt[3]{27} = 3 = b$. Vì $3,15^3 > 31$ nên $a < 3,15$; vì $3,15^2 = 9,9225 < 10$ nên $c > 3,15$. Vậy $b < a < c$.
+#VD t5 TD,GQ
+Q Tổng các giá trị của $x$ thoả mãn $\sqrt[3]{x^3 - x^2 + 4} = x$ là
+* $0$
+- $2$
+- $-2$
+- $4$
+V tong(ints(x=>x**3-x*x+4===x**3))
+M Phải tìm đủ các giá trị rồi tính tổng.
+E Lập phương hai vế: $x^3 - x^2 + 4 = x^3$, suy ra $x^2 = 4$, $x = 2$ hoặc $x = -2$ (đều thoả mãn vì căn bậc ba xác định với mọi số). Tổng bằng $0$. Phương án @2 bỏ sót $x = -2$.
+#VD t4 TD,GQ
+Q Với $x ≥ 0$, biểu thức $\sqrt[3]{x\sqrt{x} + 3x + 3\sqrt{x} + 1}$ bằng
+* $\sqrt{x} + 1$
+- $x + 1$
+- $\sqrt{x + 1}$
+- $\sqrt[3]{x} + 1$
+V rg(x=>cb(x*sq(x)+3*x+3*sq(x)+1),[x=>sq(x)+1,x=>x+1,x=>sq(x+1),x=>cb(x)+1],[2,4,9])
+E Đặt $t = \sqrt{x} ≥ 0$ thì $x = t^2$, $x\sqrt{x} = t^3$. Biểu thức dưới dấu căn là $t^3 + 3t^2 + 3t + 1 = (t + 1)^3$. Vậy kết quả là $t + 1 = \sqrt{x} + 1$.
+#VD t5 TD,GQ
+Q Các giá trị của $x$ thoả mãn $\sqrt[3]{x - 1} + 1 = x$ là
+* $0; 1; 2$
+- $1; 2$
+- $0; 1$
+- $-1; 0; 1$
+V [[0,1,2],[1,2],[0,1],[-1,0,1]].map(s=>eq(s,ints(x=>(x-1)**3===x-1)))
+M Phải lập phương hai vế và tìm đủ các giá trị.
+E Ta có $\sqrt[3]{x - 1} = x - 1$. Lập phương hai vế: $x - 1 = (x - 1)^3$, hay $(x - 1)[(x - 1)^2 - 1] = 0$, tức là $(x - 1)(x - 2)x = 0$. Vậy $x ∈ \{0; 1; 2\}$. Phương án @2 bỏ sót $x = 0$.
+#VD t3 TD,GQ
+Q Giá trị nhỏ nhất của biểu thức $\sqrt[3]{x^2 - 6x + 17}$ là
+* $2$
+- $8$
+- $\sqrt[3]{17}$
+- $3$
+V rd(Math.min(...day(-20,20).map(x=>cb(x*x-6*x+17))),9)
+E Ta có $x^2 - 6x + 17 = (x - 3)^2 + 8 ≥ 8$ nên căn thức không nhỏ hơn $\sqrt[3]{8} = 2$. Dấu bằng xảy ra khi $x = 3$. Phương án @2 quên khai căn bậc ba.
+#VD t6 MH,GQ tt
+Q Ba khối sáp hình lập phương có cạnh $3$ cm, $4$ cm, $5$ cm được nấu chảy và đúc lại thành một khối lập phương duy nhất (không hao hụt). Tổng diện tích các mặt của khối mới so với tổng diện tích các mặt của ba khối ban đầu
+N Khối lập phương quen thuộc, đủ dữ kiện bằng lời.
+* giảm $84$ cm$^2$
+- tăng $84$ cm$^2$
+- giảm $216$ cm$^2$
+- không đổi
+V [84,-84,216,0].map(v=>ok(v,6*(9+16+25)-6*rd(cb(27+64+125),9)**2))
+E Thể tích khối mới là $27 + 64 + 125 = 216$ (cm$^3$), cạnh là $\sqrt[3]{216} = 6$ (cm). Tổng diện tích các mặt của khối mới là $6 · 36 = 216$ (cm$^2$), của ba khối ban đầu là $6(9 + 16 + 25) = 300$ (cm$^2$). Vậy giảm $84$ cm$^2$.
+#VD t6 MH,GQ tt
+Q Theo định luật Kepler, thời gian $T$ (năm) một hành tinh quay quanh Mặt Trời và khoảng cách trung bình $d$ từ hành tinh đến Mặt Trời (đơn vị: khoảng cách từ Trái Đất đến Mặt Trời) liên hệ theo công thức $d = \sqrt[3]{T^2}$. Một hành tinh có $T = 27$ năm thì khoảng cách $d$ bằng
+* $9$
+- $81$
+- $18$
+- $3$
+V rd(cb(27*27),9)
+E Ta có $d = \sqrt[3]{27^2} = \sqrt[3]{729} = 9$ vì $9^3 = 729$. Phương án @4 quên bình phương $T$.
+#VD t4 TD,GQ
+Q Cho biểu thức $E = \sqrt[3]{x^3 + 3x^2 + 3x + 1} + \sqrt{x^2 - 2x + 1}$. Xét tính đúng sai của các khẳng định sau:
++ $E$ xác định với mọi số thực $x$. || Căn bậc ba luôn xác định và $x^2 - 2x + 1 = (x - 1)^2 ≥ 0$.
+- $E = 2x$ với mọi số thực $x$. || $E = x + 1 + |x - 1|$; chỉ bằng $2x$ khi $x ≥ 1$.
++ Khi $x < 1$ thì $E = 2$. || $E = x + 1 + 1 - x = 2$.
++ Có đúng một giá trị của $x$ để $E = 6$. || Khi $x < 1$ thì $E = 2 ≠ 6$; khi $x ≥ 1$ thì $2x = 6$, $x = 3$.
+V (E=>[true,day(-9,9).every(x=>ok(E(x),2*x)),day(-9,0).every(x=>ok(E(x),2)),cnt(x=>ok(E(x),6))===1])(x=>rd(cb((x+1)**3),6)+sq((x-1)**2))
+#VD t6 MH,GQ tt
+Q Một bể cá hình hộp chữ nhật có đáy là hình vuông cạnh $x$ dm, chiều cao gấp đôi cạnh đáy (hình vẽ), chứa được tối đa $V$ lít nước ($1$ lít $= 1$ dm$^3$). Xét tính đúng sai của các khẳng định sau:
+F {u:40,p:{A:[0,0,'sw'],B:[2,0,'se'],C:[2.8,0.8],D:[0.8,0.8],E:[0,4],F:[2,4],G:[2.8,4.8],H:[0.8,4.8]},sg:['A B','B C','A E','B F','C G','E F','F G','G H','H E'],ds:['A D','D C','D H'],tx:[[1,-0.35,'x'],[-0.4,2,'2x']]}
++ $V = 2x^3$. || $V = x · x · 2x = 2x^3$ (dm$^3$).
++ Muốn bể chứa được $128$ lít nước thì $x = 4$. || $x = \sqrt[3]{\dfrac{128}{2}} = \sqrt[3]{64} = 4$.
+- Nếu $V$ tăng gấp $8$ lần thì cạnh đáy tăng gấp $8$ lần. || $x = \sqrt[3]{\dfrac{V}{2}}$ nên cạnh đáy chỉ tăng gấp $\sqrt[3]{8} = 2$ lần.
+- Bể chứa $250$ lít có diện tích kính làm bốn mặt bên và đáy là $200$ dm$^2$. || $x = \sqrt[3]{125} = 5$; diện tích là $4 · 5 · 10 + 25 = 225$ (dm$^2$).
+V (x=>[ok(2*x(54)**3,54),ok(x(128),4),ok(x(8*16),8*x(16)),ok(4*x(250)*2*x(250)+x(250)**2,200)])(V=>cb(V/2))
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ có hai chữ số để $\sqrt[3]{2n}$ là một số tự nhiên?
+A 1
+V cnt(n=>Number.isInteger(rd(cb(2*n),7)),10,99)
+E Ta có $20 ≤ 2n ≤ 198$ và $2n$ phải là lập phương của một số tự nhiên chẵn. Các lập phương trong khoảng này là $27; 64; 125$, chỉ có $64$ là số chẵn, khi đó $n = 32$. Có $1$ số.
+#VD t2 TD,GQ
+Q Cho $x = \sqrt[3]{2} + 1$. Biết $x^3 - 3x^2 + 3x = k$ với $k$ là số nguyên. Tìm $k$.
+A 3
+V (x=>rd(x**3-3*x*x+3*x,8))(cb(2)+1)
+E Ta có $x - 1 = \sqrt[3]{2}$. Lập phương hai vế: $x^3 - 3x^2 + 3x - 1 = 2$, suy ra $x^3 - 3x^2 + 3x = 3$. Vậy $k = 3$.
+#VDC t2 TD,GQ
+Q Cho $x = \sqrt[3]{9 + 4\sqrt{5}} + \sqrt[3]{9 - 4\sqrt{5}}$. Biết $x$ là một số nguyên, tìm $x$.
+A 3
+V rd(cb(9+4*sq(5))+cb(9-4*sq(5)),8)
+M Phải lập phương hai vế để đưa về phương trình; kết quả cần lập luận.
+E Đặt $a = \sqrt[3]{9 + 4\sqrt{5}}$, $b = \sqrt[3]{9 - 4\sqrt{5}}$. Ta có $a^3 + b^3 = 18$ và $(ab)^3 = a^3b^3 = 81 - 80 = 1$ nên $ab = 1$.
+E Từ $x = a + b$ suy ra $x^3 = a^3 + b^3 + 3ab(a + b) = 18 + 3x$, hay $x^3 - 3x - 18 = 0$.
+E Phân tích: $x^3 - 3x - 18 = (x - 3)(x^2 + 3x + 6)$, mà $x^2 + 3x + 6 = \left(x + \dfrac{3}{2}\right)^2 + \dfrac{15}{4} > 0$. Vậy $x = 3$.
+#VD t6 MH,GQ tt
+Q Một hộp hình lập phương chứa vừa khít $n$ khối lập phương nhỏ cạnh $2$ cm. Người ta thay bằng hộp lập phương khác có cạnh dài hơn $4$ cm thì số khối nhỏ chứa vừa khít tăng thêm $152$ khối. Cạnh của hộp ban đầu dài bao nhiêu xentimét?
+N Khối lập phương quen thuộc, đủ dữ kiện bằng lời.
+A 8
+V 2*day(1,30).find(k=>(k+2)**3-k**3===152)
+E Gọi số khối nhỏ dọc theo một cạnh hộp ban đầu là $k$ ($k$ nguyên dương), $n = k^3$. Cạnh hộp mới dài hơn $4$ cm nên chứa thêm $2$ khối trên mỗi cạnh: $(k + 2)^3 - k^3 = 152$.
+E Khai triển: $6k^2 + 12k + 8 = 152$, hay $k^2 + 2k - 24 = 0$, tức là $(k - 4)(k + 6) = 0$. Vì $k > 0$ nên $k = 4$. Cạnh hộp ban đầu là $4 · 2 = 8$ (cm).

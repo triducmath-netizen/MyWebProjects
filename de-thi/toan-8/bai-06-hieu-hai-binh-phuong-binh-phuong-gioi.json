@@ -1,0 +1,332 @@
+{
+  "grade": 8,
+  "chapter": "Chương II. Hằng đẳng thức đáng nhớ và ứng dụng",
+  "topic": "Bài 6. Hiệu hai bình phương. Bình phương của một tổng hay một hiệu",
+  "exams": [
+    {
+      "slug": "toan8-bai06-hieu-hai-binh-phuong-gioi-01",
+      "title": "Bài 6. Hiệu hai bình phương. Bình phương của một tổng hay một hiệu — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): vận dụng hằng đẳng thức vào tổng dài, tìm giá trị nhỏ nhất, tìm số chưa biết, chứng minh chia hết, đếm và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dùng hằng đẳng thức hiệu hai bình phương",
+          "kien_thuc": "Hiệu hai bình phương",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của biểu thức $20^2 - 19^2 + 18^2 - 17^2 + \\ldots + 2^2 - 1^2$ là",
+          "options": [
+            "$210$",
+            "$200$",
+            "$190$",
+            "$420$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{let s=0;for(let i=1;i<=20;i++)s+=(i%2?-1:1)*i*i;return s})()",
+          "explanation": "Mỗi cặp: $20^2 - 19^2 = 20 + 19$; $18^2 - 17^2 = 18 + 17$; …; $2^2 - 1^2 = 2 + 1$. Tổng bằng $20 + 19 + 18 + \\ldots + 1 = \\dfrac{20 \\cdot 21}{2} = 210$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Rút gọn, tính giá trị, chứng minh, tìm giá trị nhỏ nhất",
+          "kien_thuc": "Vận dụng ba hằng đẳng thức để biến đổi biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị nhỏ nhất của biểu thức $M = x^2 + 4y^2 - 2x + 12y + 13$ là",
+          "options": [
+            "$13$",
+            "$3$",
+            "$0$",
+            "$4$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return AT((({x,y})=>((((Math.pow(x,2)+(4*Math.pow(y,2)))-(2*x))+(12*y))+13)),{x:1,y:-1.5})})()",
+          "explanation": "$M = (x^2 - 2x + 1) + (4y^2 + 12y + 9) + 3 = (x - 1)^2 + (2y + 3)^2 + 3 \\ge 3$. Dấu bằng xảy ra khi $x = 1$; $y = -1{,}5$. Giá trị nhỏ nhất là $3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Rút gọn, tính giá trị, chứng minh, tìm giá trị nhỏ nhất",
+          "kien_thuc": "Vận dụng ba hằng đẳng thức để biến đổi biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $a - b = 3$ và $ab = 4$. Giá trị của $(a + b)^2$ là",
+          "options": [
+            "$17$",
+            "$1$",
+            "$13$",
+            "$25$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "9+4*4",
+          "explanation": "$(a + b)^2 = (a - b)^2 + 4ab = 9 + 16 = 25$. Phương án A là $a^2 + b^2 = (a - b)^2 + 2ab$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dùng hằng đẳng thức bình phương của một tổng",
+          "kien_thuc": "Bình phương của một tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $k$ để $x^2 + kx + 36$ là bình phương của một tổng hoặc một hiệu?",
+          "options": [
+            "$1$",
+            "$4$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{let c=0;for(let k=-50;k<=50;k++)if(k*k===144)c++;return c})()",
+          "explanation": "$36 = 6^2$ nên cần $kx = 2 \\cdot x \\cdot 6$ hoặc $kx = -2 \\cdot x \\cdot 6$, tức là $k = 12$ hoặc $k = -12$. Có $2$ giá trị. Phương án A quên trường hợp bình phương của một hiệu. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Dùng hằng đẳng thức hiệu hai bình phương",
+          "kien_thuc": "Hiệu hai bình phương",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Rút gọn biểu thức $(x + y + z)^2 - (x + y - z)^2$ ta được",
+          "options": [
+            "$2z(x + y)$",
+            "$2z^2$",
+            "$4z(x + y)$",
+            "$4xz + 2yz$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Áp dụng hiệu hai bình phương: $\\left[(x + y + z) - (x + y - z)\\right]\\left[(x + y + z) + (x + y - z)\\right] = 2z(2x + 2y) = 4z(x + y)$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Rút gọn, tính giá trị, chứng minh, tìm giá trị nhỏ nhất",
+          "kien_thuc": "Vận dụng ba hằng đẳng thức để biến đổi biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $x$, $y$ thoả mãn $x^2 + y^2 - 4x + 6y + 13 = 0$. Giá trị của $x + y$ là",
+          "options": [
+            "$-1$",
+            "$5$",
+            "$1$",
+            "$-5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "2+(-3)",
+          "explanation": "$x^2 - 4x + 4 + y^2 + 6y + 9 = 0$, tức là $(x - 2)^2 + (y + 3)^2 = 0$. Tổng hai số không âm bằng $0$ khi cả hai bằng $0$: $x = 2$; $y = -3$. Vậy $x + y = -1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hằng đẳng thức vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một bồn hoa hình vuông được bao quanh bởi lối đi rộng $1{,}5$ m, cả bồn hoa và lối đi tạo thành hình vuông lớn (hình vẽ). Biết diện tích lối đi là $69$ m$^2$. Độ dài cạnh bồn hoa là",
+          "image": "hinh/bai-06/gioi-cau-07.svg",
+          "options": [
+            "$11{,}5$ m",
+            "$13$ m",
+            "$8{,}5$ m",
+            "$10$ m"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi cạnh bồn hoa là $x$ (m), cạnh hình vuông lớn là $x + 3$ (m). Ta có $(x + 3)^2 - x^2 = 3(2x + 3) = 6x + 9 = 69$, suy ra $x = 10$. Phương án B là cạnh hình vuông lớn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dùng hằng đẳng thức hiệu hai bình phương",
+          "kien_thuc": "Hiệu hai bình phương",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp số tự nhiên $(x; y)$ thoả mãn $x^2 - y^2 = 15$?",
+          "options": [
+            "$1$",
+            "$2$",
+            "$4$",
+            "$3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{let c=0;for(let x=0;x<40;x++)for(let y=0;y<40;y++)if(x*x-y*y===15)c++;return c})()",
+          "explanation": "$(x - y)(x + y) = 15$ với $x + y \\ge x - y > 0$. Có $15 = 1 \\cdot 15 = 3 \\cdot 5$. Trường hợp $x - y = 1$; $x + y = 15$ cho $x = 8$; $y = 7$. Trường hợp $x - y = 3$; $x + y = 5$ cho $x = 4$; $y = 1$. Vậy có $2$ cặp số. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Rút gọn, tính giá trị, chứng minh, tìm giá trị nhỏ nhất",
+          "kien_thuc": "Vận dụng ba hằng đẳng thức để biến đổi biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho biểu thức $Q = (n + 3)^2 - (n - 1)^2$ với $n$ là số nguyên. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$Q = 8n + 8$.",
+            "$Q$ chia hết cho $8$ với mọi số nguyên $n$.",
+            "$Q$ chia hết cho $16$ với mọi số nguyên $n$.",
+            "Có đúng một giá trị nguyên của $n$ để $Q$ là bình phương của một số tự nhiên."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [EQ((({n})=>(Math.pow((n+3),2)-Math.pow((n-1),2))),(({n})=>((8*n)+8))),[-3,0,1,4].every(n=>((n+3)**2-(n-1)**2)%8===0),[-3,0,1,4].every(n=>((n+3)**2-(n-1)**2)%16===0),[-1,0,1,7].filter(n=>Number.isInteger(Math.sqrt(8*n+8))).length===1]})()",
+          "explanation": "a) Đúng. $Q = \\left[(n + 3) - (n - 1)\\right]\\left[(n + 3) + (n - 1)\\right] = 4(2n + 2) = 8n + 8$.\nb) Đúng. $Q = 8(n + 1)$ với $n + 1$ là số nguyên.\nc) Sai. Với $n = 0$ thì $Q = 8$ không chia hết cho $16$.\nd) Sai. Có nhiều giá trị, chẳng hạn $n = -1$ cho $Q = 0^2$; $n = 1$ cho $Q = 16 = 4^2$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hằng đẳng thức vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng dự định bán $50$ sản phẩm mỗi ngày với giá $50$ nghìn đồng mỗi sản phẩm. Cứ giảm giá $1$ nghìn đồng mỗi sản phẩm thì bán thêm được $1$ sản phẩm mỗi ngày. Gọi $x$ (nghìn đồng) là số tiền giảm giá mỗi sản phẩm, $0 \\le x < 50$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Mỗi ngày cửa hàng bán được $50 + x$ sản phẩm.",
+            "Số tiền bán hàng mỗi ngày là $2500 - x^2$ (nghìn đồng).",
+            "Giảm giá càng nhiều thì số tiền bán hàng mỗi ngày càng lớn.",
+            "Nếu giảm giá $10$ nghìn đồng mỗi sản phẩm thì số tiền bán hàng mỗi ngày giảm $100$ nghìn đồng."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [true,EQ((({x})=>((50-x)*(50+x))),(({x})=>(2500-Math.pow(x,2)))),AT((({x})=>(2500-Math.pow(x,2))),{x:20})>AT((({x})=>(2500-Math.pow(x,2))),{x:10}),2500-AT((({x})=>((50-x)*(50+x))),{x:10})===100]})()",
+          "explanation": "a) Đúng. Giảm $x$ nghìn đồng thì bán thêm $x$ sản phẩm.\nb) Đúng. $(50 - x)(50 + x) = 50^2 - x^2 = 2500 - x^2$.\nc) Sai. $2500 - x^2$ giảm khi $x$ tăng nên giảm giá nhiều hơn thì số tiền thu được ít hơn.\nd) Đúng. $x^2 = 10^2 = 100$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Rút gọn, tính giá trị, chứng minh, tìm giá trị nhỏ nhất",
+          "kien_thuc": "Vận dụng ba hằng đẳng thức để biến đổi biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $x > y > 0$ thoả mãn $x^2 + y^2 = 34$ và $xy = 15$. Tính giá trị của $x^2 - y^2$.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "5*5-3*3",
+          "explanation": "$(x + y)^2 = 34 + 30 = 64$ nên $x + y = 8$ (vì $x + y > 0$). $(x - y)^2 = 34 - 30 = 4$ nên $x - y = 2$ (vì $x > y$). Vậy $x^2 - y^2 = 2 \\cdot 8 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Dùng hằng đẳng thức bình phương của một hiệu",
+          "kien_thuc": "Bình phương của một hiệu",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số $a$ sao cho $(2x - a)^2 - (2x + 1)(2x - 1) = -12x + 10$ với mọi $x$.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "[0,1,2,3,4,5].find(a=>-4*a===-12&&a*a+1===10)",
+          "explanation": "Vế trái: $4x^2 - 4ax + a^2 - 4x^2 + 1 = -4ax + a^2 + 1$. So sánh với vế phải: $-4a = -12$ và $a^2 + 1 = 10$, suy ra $a = 3$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Dùng hằng đẳng thức bình phương của một tổng",
+          "kien_thuc": "Bình phương của một tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bình phương của một số tự nhiên có tận cùng là $5$ được tính nhẩm theo công thức $(10a + 5)^2 = 100a(a + k) + 25$ với mọi $a$. Tìm số $k$.",
+          "answer": [
+            "1"
+          ],
+          "points": 0.5,
+          "verify": "(100)/100",
+          "explanation": "$(10a + 5)^2 = 100a^2 + 100a + 25 = 100a(a + 1) + 25$. Vậy $k = 1$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Vận dụng hằng đẳng thức vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đội diễu hành xếp thành khối hình vuông (số người mỗi hàng bằng số hàng) thì thừa $9$ người. Nếu tăng mỗi hàng thêm $1$ người và tăng thêm $1$ hàng thì thiếu $20$ người. Hỏi đội có bao nhiêu người?",
+          "answer": [
+            "205"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{for(let x=1;x<99;x++)if(x*x+9===(x+1)**2-20)return x*x+9})()",
+          "explanation": "Gọi số hàng ban đầu là $x$. Ta có $x^2 + 9 = (x + 1)^2 - 20$, tức là $(x + 1)^2 - x^2 = 29$ hay $2x + 1 = 29$, suy ra $x = 14$. Số người: $14^2 + 9 = 205$."
+        }
+      ]
+    }
+  ]
+}

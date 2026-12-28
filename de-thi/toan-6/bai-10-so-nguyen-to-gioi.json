@@ -1,0 +1,331 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 10. Số nguyên tố",
+  "exams": [
+    {
+      "slug": "toan6-bai10-so-nguyen-to-gioi-01",
+      "title": "Bài 10. Số nguyên tố — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận về số nguyên tố và ước, tìm số theo kết quả phân tích, sơ đồ khuyết nhiều vị trí và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về số nguyên tố",
+          "kien_thuc": "Dùng dấu hiệu chia hết để tìm số nguyên tố, hợp số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tổng của hai số nguyên tố bằng $39$. Tích của hai số đó là",
+          "options": [
+            "$37$",
+            "$380$",
+            "$74$",
+            "$108$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return rg(2,37).filter(p=>isP(p)&&isP(39-p)).map(p=>p*(39-p))[0]})()",
+          "explanation": "$39$ là số lẻ nên trong hai số có một số chẵn. Số nguyên tố chẵn duy nhất là $2$, số còn lại là $37$ (là số nguyên tố). Tích là $2 \\cdot 37 = 74$. Phương án D lấy $3 \\cdot 36$ nhưng $36$ là hợp số. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Suy luận với số nguyên tố và ước",
+          "kien_thuc": "Ước nguyên tố, tìm ước từ kết quả phân tích",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số có đúng $3$ ước?",
+          "options": [
+            "$2$",
+            "$3$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0);return rg(10,99).filter(x=>dv(x).length===3).length})()",
+          "explanation": "Số có đúng $3$ ước là bình phương của một số nguyên tố $p$ (các ước là $1$; $p$; $p^2$). Các bình phương có hai chữ số của số nguyên tố là $5^2 = 25$ và $7^2 = 49$. Vậy có $2$ số. Phương án D đếm mọi số chính phương có hai chữ số. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phân tích một số ra thừa số nguyên tố",
+          "kien_thuc": "Viết kết quả phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phân tích số $B = 6^3 \\cdot 10^2$ ra thừa số nguyên tố, ta được",
+          "options": [
+            "$2^3 \\cdot 3^3 \\cdot 5^2$",
+            "$2^6 \\cdot 3^3 \\cdot 5^2$",
+            "$2^5 \\cdot 3^2 \\cdot 5^3$",
+            "$2^5 \\cdot 3^3 \\cdot 5^2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$6^3 = 6 \\cdot 6 \\cdot 6 = 2^3 \\cdot 3^3$; $10^2 = 10 \\cdot 10 = 2^2 \\cdot 5^2$. Vậy $B = 2^3 \\cdot 3^3 \\cdot 2^2 \\cdot 5^2 = 2^5 \\cdot 3^3 \\cdot 5^2$. Phương án A bỏ sót $2^2$ trong $10^2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc sơ đồ cây, sơ đồ cột",
+          "kien_thuc": "Phân tích theo sơ đồ cây và sơ đồ cột",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Sơ đồ cột bên phân tích số $a$ ra thừa số nguyên tố. Giá trị của $a$ là",
+          "image": "hinh/bai-10/gioi-cau-04.svg",
+          "options": [
+            "$495$",
+            "$990$",
+            "$330$",
+            "$165$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const D=[[\"a\",\"2\"],[\"b\",\"3\"],[\"c\",\"3\"],[\"55\",\"5\"],[\"11\",\"11\"],[\"1\",\"\"]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return Number(D[3][0])*Number(D[2][1])*Number(D[1][1])*Number(D[0][1])})()",
+          "explanation": "Đi từ dưới lên: $c = 55 \\cdot 3 = 165$; $b = 165 \\cdot 3 = 495$; $a = 495 \\cdot 2 = 990$. Phương án A là $b$, phương án D là $c$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết số nguyên tố, hợp số",
+          "kien_thuc": "Khái niệm số nguyên tố, hợp số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số nào sau đây là hợp số?",
+          "options": [
+            "$7 \\cdot 11 \\cdot 13 + 26$",
+            "$2 \\cdot 3 \\cdot 5 + 1$",
+            "$2 \\cdot 3 \\cdot 5 \\cdot 7 + 1$",
+            "$2 \\cdot 3 + 5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$(7 \\cdot 11 \\cdot 13) \\ \\vdots\\  13$ và $26 \\ \\vdots\\  13$ nên tổng chia hết cho $13$ và lớn hơn $13$, là hợp số. Các số còn lại là $31$; $211$; $11$ đều là số nguyên tố (tra bảng số nguyên tố). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Suy luận với số nguyên tố và ước",
+          "kien_thuc": "Ước nguyên tố, tìm ước từ kết quả phân tích",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $m = 2 \\cdot 3^2 \\cdot 7$. Số nào sau đây **không** là ước của $m$?",
+          "options": [
+            "$18$",
+            "$21$",
+            "$12$",
+            "$42$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[12,18,21,42][([12,18,21,42].map(x=>126%x!==0)).indexOf(true)]",
+          "explanation": "$12 = 2^2 \\cdot 3$ cần hai thừa số $2$ nhưng $m$ chỉ có một thừa số $2$ nên $m \\not\\vdots\\  12$. Còn $m = 18 \\cdot 7 = 21 \\cdot 6 = 42 \\cdot 3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về số nguyên tố, ước",
+          "kien_thuc": "Vận dụng số nguyên tố, phân tích ra thừa số nguyên tố vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một công ty in $1\\,001$ tờ lịch, đóng thành các tập có số tờ như nhau, mỗi tập nhiều hơn $10$ tờ và ít hơn $50$ tờ. Có bao nhiêu cách đóng?",
+          "options": [
+            "$3$",
+            "$2$",
+            "$4$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0);return dv(1001).filter(x=>x>10&&x<50).length})()",
+          "explanation": "$1\\,001 = 7 \\cdot 11 \\cdot 13$. Các ước của $1\\,001$ là $1; 7; 11; 13; 77; 91; 143; 1\\,001$. Từ $10$ đến $50$ có $11$ và $13$, nên có $2$ cách đóng. Phương án A tính cả tập $7$ tờ. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về số nguyên tố, ước",
+          "kien_thuc": "Vận dụng số nguyên tố, phân tích ra thừa số nguyên tố vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bốn bạn có số tuổi là bốn số tự nhiên liên tiếp, tích số tuổi của bốn bạn là $17\\,160$. Bạn nhiều tuổi nhất có số tuổi là",
+          "options": [
+            "$11$",
+            "$10$",
+            "$15$",
+            "$13$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,30).find(n=>n*(n+1)*(n+2)*(n+3)===17160)+3})()",
+          "explanation": "$17\\,160 = 2^3 \\cdot 3 \\cdot 5 \\cdot 11 \\cdot 13$. Có các thừa số $11$ và $13$; ghép các thừa số còn lại: $2 \\cdot 5 = 10$ và $2^2 \\cdot 3 = 12$. Vậy $17\\,160 = 10 \\cdot 11 \\cdot 12 \\cdot 13$, bạn nhiều tuổi nhất $13$ tuổi. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Suy luận với số nguyên tố và ước",
+          "kien_thuc": "Ước nguyên tố, tìm ước từ kết quả phân tích",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $p$ là số nguyên tố lớn hơn $3$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$p$ là số lẻ.",
+            "$p$ chia cho $3$ dư $1$ hoặc dư $2$.",
+            "$p + 1$ luôn là số nguyên tố.",
+            "$(p + 1) + (p + 2) + (p + 3)$ luôn chia hết cho $3$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return (P=>[P.every(p=>p%2===1),P.every(p=>p%3>0),P.every(p=>isP(p+1)),P.every(p=>(3*p+6)%3===0)])(rg(4,200).filter(isP))})()",
+          "explanation": "a) Đúng. Số chẵn lớn hơn $2$ luôn có ước $2$ nên là hợp số; vậy $p$ lẻ.\nb) Đúng. Nếu $p \\ \\vdots\\  3$ và $p > 3$ thì $p$ là hợp số.\nc) Sai. $p$ lẻ nên $p + 1$ là số chẵn lớn hơn $2$, luôn là hợp số.\nd) Đúng. Tổng bằng $3p + 6$, có $3p \\ \\vdots\\  3$ và $6 \\ \\vdots\\  3$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về số nguyên tố, ước",
+          "kien_thuc": "Vận dụng số nguyên tố, phân tích ra thừa số nguyên tố vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ban tổ chức xếp $180$ ghế thành các hàng có số ghế bằng nhau, cả số hàng và số ghế mỗi hàng đều lớn hơn $9$. Biết $180 = 2^2 \\cdot 3^2 \\cdot 5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có thể xếp mỗi hàng $20$ ghế.",
+            "Có thể xếp mỗi hàng $15$ ghế.",
+            "Có đúng $5$ cách xếp.",
+            "Số hàng có thể là một số nguyên tố."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return (L=>[L.includes(20),L.includes(15),L.length===5,L.some(isP)])(dv(180).filter(x=>x>9&&180/x>9))})()",
+          "explanation": "a) Sai. $180 : 20 = 9$ (hàng), không thoả mãn điều kiện số hàng lớn hơn $9$.\nb) Đúng. $15 = 3 \\cdot 5$ là ước của $180$; có $180 : 15 = 12$ hàng.\nc) Sai. Số ghế mỗi hàng là ước của $180$, lớn hơn $9$ và số hàng lớn hơn $9$: $10; 12; 15; 18$. Có $4$ cách.\nd) Sai. Số hàng chỉ có thể là $18; 15; 12; 10$, đều là hợp số."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Phân tích một số ra thừa số nguyên tố",
+          "kien_thuc": "Viết kết quả phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $n$, biết $2^n \\cdot 3 \\cdot 5 = 240$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,20).find(n=>2**n*15===240)})()",
+          "explanation": "$240 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 5 = 2^4 \\cdot 3 \\cdot 5$ nên $n = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm số thoả mãn điều kiện về số nguyên tố",
+          "kien_thuc": "Dùng dấu hiệu chia hết để tìm số nguyên tố, hợp số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số nguyên tố $p$ sao cho $p + 2$ và $p + 4$ cũng là các số nguyên tố.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return (L=>L.length===1?L[0]:L)(rg(2,500).filter(p=>isP(p)&&isP(p+2)&&isP(p+4)))})()",
+          "explanation": "Với $p = 2$: $p + 2 = 4$ là hợp số. Với $p = 3$: $5$ và $7$ đều là số nguyên tố, thoả mãn. Với $p > 3$: $p$ chia cho $3$ dư $1$ thì $(p + 2) \\ \\vdots\\  3$; $p$ chia cho $3$ dư $2$ thì $(p + 4) \\ \\vdots\\  3$, khi đó có một số là hợp số. Vậy $p = 3$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Suy luận với số nguyên tố và ước",
+          "kien_thuc": "Ước nguyên tố, tìm ước từ kết quả phân tích",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên nhỏ nhất khác $0$ chia hết cho cả ba số nguyên tố $2$, $3$, $7$ và có đúng bốn thừa số nguyên tố (kể cả các thừa số giống nhau) là số nào?",
+          "answer": [
+            "84"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,500).find(x=>{if(x%42)return false;let n=x,k=0;for(let p=2;n>1;p++)while(n%p===0){n/=p;k++}return k===4})})()",
+          "explanation": "Số cần tìm có dạng $2 \\cdot 3 \\cdot 7 \\cdot q$ với $q$ là số nguyên tố. Để số nhỏ nhất, chọn $q = 2$: $2 \\cdot 3 \\cdot 7 \\cdot 2 = 84$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về số nguyên tố, ước",
+          "kien_thuc": "Vận dụng số nguyên tố, phân tích ra thừa số nguyên tố vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hộp có chia ô sẽ làm lộ ba kích thước",
+          "prompt": "Một hộp quà hình hộp chữ nhật được xếp kín bởi $385$ khối gỗ lập phương cạnh $1$ cm. Biết ba kích thước của hộp là các số tự nhiên lớn hơn $1$ (đơn vị: cm). Chiều dài (kích thước lớn nhất) của hộp là bao nhiêu xăng-ti-mét?",
+          "answer": [
+            "11"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0),isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};return Math.max(...dv(385).filter(isP))})()",
+          "explanation": "Tích ba kích thước bằng $385 = 5 \\cdot 7 \\cdot 11$. Vì $385$ là tích của đúng ba thừa số nguyên tố và mỗi kích thước lớn hơn $1$ nên ba kích thước là $5$ cm, $7$ cm, $11$ cm. Chiều dài là $11$ cm."
+        }
+      ]
+    }
+  ]
+}

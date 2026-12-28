@@ -1,0 +1,334 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+  "exams": [
+    {
+      "slug": "toan12-bai2-gia-tri-lon-nhat-nho-nhat-gioi-01",
+      "title": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): biện luận theo tham số, hàm số hợp, giá trị lớn nhất của hàm số chứa dấu giá trị tuyệt đối, bất phương trình nghiệm đúng với mọi x, bài toán tối ưu nhiều bước.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để giá trị lớn nhất của hàm số $y = x^3 + (m^2 + 1)x + m + 1$ trên đoạn $[0; 1]$ bằng $5$.",
+          "options": [
+            "$m = 1$ hoặc $m = -2$",
+            "$m = 4$",
+            "$m = -1$ hoặc $m = 2$",
+            "$m = 1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$y' = 3x^2 + m^2 + 1 > 0$ với mọi $x$ nên hàm số đồng biến trên $[0; 1]$. Giá trị lớn nhất là $y(1) = 1 + m^2 + 1 + m + 1 = m^2 + m + 3$. Ta có $m^2 + m + 3 = 5 \\Leftrightarrow m^2 + m - 2 = 0 \\Leftrightarrow m = 1$ hoặc $m = -2$. Phương án B do lấy nhầm giá trị tại $x = 0$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết giá trị lớn nhất, nhỏ nhất qua định nghĩa, đồ thị, bảng biến thiên",
+          "kien_thuc": "Định nghĩa giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp",
+          "nang_luc": [
+            "GT",
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Giá trị nhỏ nhất của hàm số $g(x) = f(4x - x^2)$ trên đoạn $[0; 3]$ bằng",
+          "image": "hinh/bai-02/gioi-cau-02.svg",
+          "options": [
+            "$5$",
+            "$3$",
+            "$-1$",
+            "$-2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return mn(x=>(t=>7*(t**3-3*t*t-9*t-5)/32+5)(4*x-x*x),0,3)})()",
+          "explanation": "Đặt $t = 4x - x^2$. Với $x \\in  [0; 3]$: $t' = 4 - 2x = 0 \\Leftrightarrow x = 2$; $t(0) = 0$, $t(2) = 4$, $t(3) = 3$ nên $t$ nhận mọi giá trị trong đoạn $[0; 4]$. Từ bảng biến thiên, trên $[0; 4]$ hàm số $f(t)$ nghịch biến trên $[0; 3]$ và đồng biến trên $[3; 4]$ nên giá trị nhỏ nhất là $f(3) = -2$. Phương án B và C nhầm giá trị của biến với giá trị của hàm số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Giá trị lớn nhất, nhỏ nhất của hàm số mũ, lôgarit, lượng giác",
+          "kien_thuc": "Đạo hàm của hàm số mũ, lôgarit, lượng giác và giá trị lớn nhất, nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = 2\\cos^3 x + 3\\sin^2 x - 2$ trên $\\mathbb{R}$. Giá trị của $M + m$ bằng",
+          "options": [
+            "$1$",
+            "$-4$",
+            "$-3$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (f=>mx(f,0,2*Math.PI)+mn(f,0,2*Math.PI))(x=>2*Math.cos(x)**3+3*Math.sin(x)**2-2)})()",
+          "explanation": "Đặt $t = \\cos x$, $t \\in  [-1; 1]$. Ta có $y = 2t^3 + 3(1 - t^2) - 2 = 2t^3 - 3t^2 + 1$. Xét $h(t) = 2t^3 - 3t^2 + 1$ trên $[-1; 1]$: $h'(t) = 6t^2 - 6t$; trên $(-1; 1)$, $h'(t) = 0 \\Leftrightarrow t = 0$. $h(-1) = -4$, $h(0) = 1$, $h(1) = 0$. Vậy $M = 1$, $m = -4$ và $M + m = -3$. Phương án A do bỏ sót đầu mút $t = -1$, lấy $m = 0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ để giá trị lớn nhất của hàm số $y = |x^3 - 3x + m|$ trên đoạn $[0; 2]$ không vượt quá $3$?",
+          "options": [
+            "$5$",
+            "$3$",
+            "$2$",
+            "$7$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return cnt(m=>mx(x=>Math.abs(x**3-3*x+m),0,2)<=3,-20,20)})()",
+          "explanation": "Xét $u = x^3 - 3x + m$ trên $[0; 2]$: $u' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1$; $u(0) = m$, $u(1) = m - 2$, $u(2) = m + 2$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 2; m + 2]$. Giá trị lớn nhất của $|u|$ không vượt quá $3$ khi $m - 2 \\ge  -3$ và $m + 2 \\le  3$, tức là $-1 \\le  m \\le  1$. Các giá trị nguyên là $-1$, $0$, $1$: có $3$ giá trị. Phương án D do chỉ xét $|m| \\le  3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định",
+          "kien_thuc": "Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai số dương $x$, $y$ thay đổi thoả mãn $x + y = 6$. Giá trị lớn nhất của biểu thức $P = x^2y$ bằng",
+          "options": [
+            "$27$",
+            "$32$",
+            "$36$",
+            "$25$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return mx(x=>x*x*(6-x),0,6)})()",
+          "explanation": "Từ $x + y = 6$ suy ra $y = 6 - x$ với $0 < x < 6$. Khi đó $P = x^2(6 - x) = 6x^2 - x^3$. $P' = 12x - 3x^2 = 3x(4 - x)$; trên $(0; 6)$, $P' = 0 \\Leftrightarrow x = 4$ và $P'$ đổi dấu từ dương sang âm. Giá trị lớn nhất là $P(4) = 16 \\cdot  2 = 32$. Phương án A do cho rằng $P$ lớn nhất khi $x = y = 3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà máy sản xuất hộp sữa hình trụ có nắp, thể tích $54\\pi$ cm$^3$ (hình bên). Bỏ qua độ dày của vỏ hộp. Để diện tích vật liệu làm vỏ hộp nhỏ nhất thì chiều cao của hộp bằng",
+          "image": "hinh/bai-02/gioi-cau-06.svg",
+          "options": [
+            "$3$ cm",
+            "$9$ cm",
+            "$6$ cm",
+            "$12$ cm"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Gọi $r$, $h$ (cm) là bán kính đáy và chiều cao của hộp. Từ $\\pi r^2h = 54\\pi$ suy ra $h = \\dfrac{54}{r^2}$. Diện tích toàn phần: $S(r) = 2\\pi r^2 + 2\\pi rh = 2\\pi\\left(r^2 + \\dfrac{54}{r}\\right)$, $r > 0$. $S'(r) = 2\\pi\\left(2r - \\dfrac{54}{r^2}\\right) = 0 \\Leftrightarrow r^3 = 27 \\Leftrightarrow r = 3$; $S'(r)$ đổi dấu từ âm sang dương khi qua $r = 3$. Khi đó $h = \\dfrac{54}{9} = 6$ (cm). Phương án A là bán kính đáy. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Giá trị lớn nhất, nhỏ nhất của hàm số mũ, lôgarit, lượng giác",
+          "kien_thuc": "Đạo hàm của hàm số mũ, lôgarit, lượng giác và giá trị lớn nhất, nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = (x^2 - 3)e^x$ trên đoạn $[-2; 2]$. Tích $M \\cdot  m$ bằng",
+          "options": [
+            "$-2e^{-1}$",
+            "$-3e^2$",
+            "$-2e$",
+            "$-2e^3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$y' = (x^2 + 2x - 3)e^x$; trên $(-2; 2)$, $y' = 0 \\Leftrightarrow x = 1$ ($x = -3$ bị loại). $y(-2) = e^{-2}$, $y(1) = -2e$, $y(2) = e^2$. Vậy $M = e^2$, $m = -2e$ và $M \\cdot  m = -2e^3$. Phương án A do lấy nhầm $M = y(-2) = e^{-2}$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "GT",
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$. Đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Tìm tất cả các giá trị của tham số $m$ để bất phương trình $f(x) < x + m$ nghiệm đúng với mọi $x \\in  (0; 2)$.",
+          "image": "hinh/bai-02/gioi-cau-08.svg",
+          "options": [
+            "$m \\ge  f(0)$",
+            "$m > f(0)$",
+            "$m \\ge  f(2) - 2$",
+            "$m > f(2) - 2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Bất phương trình tương đương $m > h(x)$ với $h(x) = f(x) - x$. Ta có $h'(x) = f'(x) - 1$. Từ đồ thị, trên khoảng $(0; 2)$ ta có $f'(x) < 1$ nên $h'(x) < 0$, $h(x)$ nghịch biến trên $[0; 2]$. Do đó $h(x) < h(0) = f(0)$ với mọi $x \\in  (0; 2)$ và $h(x)$ gần $f(0)$ tuỳ ý khi $x \\to  0^+$. Vậy $m \\ge  f(0)$. Phương án B loại nhầm $m = f(0)$: khi đó vẫn có $h(x) < f(0) = m$ với mọi $x \\in  (0; 2)$. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x) = x^3 - 3x^2 + m$ ($m$ là tham số) xét trên đoạn $[-1; 3]$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Phương trình $f'(x) = 0$ có đúng một nghiệm thuộc khoảng $(-1; 3)$.",
+            "Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $m$.",
+            "Hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ không phụ thuộc vào $m$.",
+            "Có đúng $4$ giá trị nguyên của $m$ để giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ trái dấu nhau."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},ex=(f,a,b)=>{const r=[],h=1e-3;for(let i=1;i*h<b-a-1e-3;i++){const x=a+i*h,y=f(x),l=f(x-h),k=f(x+h);if(y>l+1e-13&&y>k+1e-13)r.push([Math.round(x*100)/100+0,1]);if(y<l-1e-13&&y<k-1e-13)r.push([Math.round(x*100)/100+0,-1])}return r},mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (F=>[ex(F(0),-1,3).length===1,[-3,0,5].every(m=>mx(F(m),-1,3)===m),[-3,0,5].every(m=>mx(F(m),-1,3)-mn(F(m),-1,3)===4),cnt(m=>mx(F(m),-1,3)*mn(F(m),-1,3)<0,-9,9)===4])(m=>x=>x**3-3*x*x+m)})()",
+          "explanation": "a) Sai. $f'(x) = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$; cả hai nghiệm đều thuộc $(-1; 3)$.\nb) Đúng. $f(-1) = m - 4$, $f(0) = m$, $f(2) = m - 4$, $f(3) = m$. Số lớn nhất là $m$.\nc) Đúng. Giá trị lớn nhất là $m$, giá trị nhỏ nhất là $m - 4$; hiệu của chúng luôn bằng $4$.\nd) Sai. Hai giá trị trái dấu khi $m(m - 4) < 0 \\Leftrightarrow 0 < m < 4$. Các giá trị nguyên là $1$, $2$, $3$: có $3$ giá trị."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một người đang ở trên thuyền tại điểm $A$ cách bờ biển thẳng một khoảng $AB = 4$ km. Người đó cần đến trạm y tế $C$ trên bờ, $BC = 10$ km. Người đó chèo thuyền thẳng đến điểm $D$ nằm giữa $B$ và $C$ với $BD = x$ (km) rồi đi bộ dọc bờ biển đến $C$ (hình bên). Vận tốc chèo thuyền là $3$ km/h, vận tốc đi bộ là $5$ km/h. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-02/gioi-cau-10.svg",
+          "options": [
+            "Quãng đường chèo thuyền là $AD = \\sqrt{x^2 + 16}$ (km).",
+            "Thời gian đi từ $A$ đến $C$ là $T(x) = \\dfrac{\\sqrt{x^2 + 16}}{3} + \\dfrac{10 - x}{5}$ (giờ).",
+            "Người đó đến trạm y tế sớm nhất khi chèo thuyền thẳng đến $B$ rồi đi bộ.",
+            "Thời gian ngắn nhất để đi từ $A$ đến $C$ là $184$ phút."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (T=>[Math.hypot(4,3)===Math.sqrt(9+16),nr(T(6),Math.hypot(4,6)/3+4/5),nr(T(0),mn(T,0,10)),nr(mn(T,0,10)*60,184,1e-3)])(x=>Math.sqrt(x*x+16)/3+(10-x)/5)})()",
+          "explanation": "a) Đúng. Tam giác $ABD$ vuông tại $B$ nên $AD = \\sqrt{AB^2 + BD^2} = \\sqrt{16 + x^2}$.\nb) Đúng. Thời gian chèo thuyền là $\\dfrac{AD}{3}$, thời gian đi bộ quãng đường $DC = 10 - x$ là $\\dfrac{10 - x}{5}$.\nc) Sai. $T'(x) = \\dfrac{x}{3\\sqrt{x^2 + 16}} - \\dfrac{1}{5} = 0 \\Leftrightarrow 5x = 3\\sqrt{x^2 + 16} \\Leftrightarrow x = 3$ (với $x \\ge  0$); $T'(x)$ đổi dấu từ âm sang dương nên $T(x)$ nhỏ nhất khi $x = 3$, không phải $x = 0$.\nd) Đúng. $T(3) = \\dfrac{5}{3} + \\dfrac{7}{5} = \\dfrac{46}{15}$ (giờ), tức là $\\dfrac{46}{15} \\cdot  60 = 184$ (phút)."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với mỗi giá trị của tham số $m$, gọi $M(m)$ là giá trị lớn nhất của hàm số $y = |x^3 - 3x^2 + m|$ trên đoạn $[1; 3]$. Tìm $m$ để $M(m)$ đạt giá trị nhỏ nhất.",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "(L=>[...Array(201)].map((_,i)=>i/10-10).reduce((a,b)=>(g=>g(b)<g(a)-1e-9?b:a)(m=>Math.max(...L.map(u=>Math.abs(u+m))))))([...Array(41)].map((_,i)=>1+i/20).map(x=>x**3-3*x*x))",
+          "explanation": "Xét $u = x^3 - 3x^2 + m$ trên $[1; 3]$: $u' = 3x^2 - 6x = 0 \\Leftrightarrow x = 2$ (vì $x \\in  (1; 3)$); $u(1) = m - 2$, $u(2) = m - 4$, $u(3) = m$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 4; m]$ và $M(m)$ là số lớn hơn trong hai số $|m|$, $|m - 4|$.\nTa có $2M(m) \\ge  |m| + |4 - m| \\ge  |m + 4 - m| = 4$ nên $M(m) \\ge  2$. Dấu bằng xảy ra khi $|m| = |m - 4| = 2$, tức là $m = 2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định",
+          "kien_thuc": "Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $a$ là số thực dương. Biết giá trị nhỏ nhất của hàm số $y = x^2 + \\dfrac{2a}{x}$ trên khoảng $(0; +\\infty )$ bằng $12$. Tìm $a$.",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return ints(a=>a>0&&nr(mn(x=>x*x+2*a/x,.5,12.5),12),1,30)[0]})()",
+          "explanation": "$y' = 2x - \\dfrac{2a}{x^2} = \\dfrac{2(x^3 - a)}{x^2}$; $y' = 0 \\Leftrightarrow x = \\sqrt[3]{a}$. $y'$ đổi dấu từ âm sang dương nên giá trị nhỏ nhất đạt tại $x_0 = \\sqrt[3]{a}$. Vì $a = x_0^3$ nên $y(x_0) = x_0^2 + 2x_0^2 = 3x_0^2$. Từ $3x_0^2 = 12$ và $x_0 > 0$ suy ra $x_0 = 2$, do đó $a = 8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một khu đất có dạng nửa hình tròn bán kính $10$ m. Người ta muốn làm trên đó một sân chơi hình chữ nhật có một cạnh nằm trên đường kính và hai đỉnh còn lại nằm trên nửa đường tròn (hình bên). Diện tích lớn nhất của sân chơi là bao nhiêu mét vuông?",
+          "image": "hinh/bai-02/gioi-cau-13.svg",
+          "answer": [
+            "100"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return Math.round(mx(x=>2*x*Math.sqrt(100-x*x),0,10)*100)/100})()",
+          "explanation": "Gọi $x$ (m) là khoảng cách từ tâm nửa hình tròn đến mỗi đỉnh nằm trên đường kính, $0 < x < 10$. Hai cạnh của hình chữ nhật là $2x$ và $\\sqrt{100 - x^2}$. Diện tích: $S(x) = 2x\\sqrt{100 - x^2}$.\n$S'(x) = 2\\sqrt{100 - x^2} - \\dfrac{2x^2}{\\sqrt{100 - x^2}} = \\dfrac{200 - 4x^2}{\\sqrt{100 - x^2}}$; $S'(x) = 0 \\Leftrightarrow x = 5\\sqrt{2}$, và $S'(x)$ đổi dấu từ dương sang âm. Diện tích lớn nhất: $S(5\\sqrt{2}) = 2 \\cdot  5\\sqrt{2} \\cdot  5\\sqrt{2} = 100$ (m$^2$)."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà xuất bản thiết kế trang sách hình chữ nhật. Phần in chữ có diện tích $384$ cm$^2$; lề trên và lề dưới đều rộng $3$ cm, lề trái và lề phải đều rộng $2$ cm (hình bên). Diện tích nhỏ nhất của trang sách là bao nhiêu xentimét vuông?",
+          "image": "hinh/bai-02/gioi-cau-14.svg",
+          "answer": [
+            "600"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return mn(x=>(x+4)*(384/x+6),4,28)})()",
+          "explanation": "Gọi $x$ (cm) là chiều rộng phần in chữ, $x > 0$; chiều cao phần in chữ là $\\dfrac{384}{x}$ (cm). Trang sách có chiều rộng $x + 4$ và chiều cao $\\dfrac{384}{x} + 6$ nên diện tích là\n$S(x) = (x + 4)\\left(\\dfrac{384}{x} + 6\\right) = 408 + 6x + \\dfrac{1536}{x}$ (cm$^2$).\n$S'(x) = 6 - \\dfrac{1536}{x^2} = 0 \\Leftrightarrow x^2 = 256 \\Leftrightarrow x = 16$; $S'(x)$ đổi dấu từ âm sang dương khi qua $x = 16$. Diện tích nhỏ nhất: $S(16) = 20 \\cdot  30 = 600$ (cm$^2$)."
+        }
+      ]
+    }
+  ]
+}

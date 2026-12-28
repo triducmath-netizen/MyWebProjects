@@ -1,0 +1,353 @@
+@chapter Chương IV. Vectơ
+@topic Bài 8. Tổng và hiệu của hai vectơ
+@file bai-08-tong-va-hieu-cua-hai-vecto
+@slug bai08-tong-va-hieu-cua-hai-vecto
+@hinh bai-08
+@t1 Tìm tổng của các vectơ | Quy tắc ba điểm, quy tắc hình bình hành
+@t2 Nhận biết vectơ đối, tìm hiệu của hai vectơ | Vectơ đối, quy tắc hiệu
+@t3 Sử dụng tính chất trung điểm, trọng tâm | Trung điểm của đoạn thẳng, trọng tâm của tam giác
+@t4 Xác định điểm, tập hợp điểm thoả mãn đẳng thức vectơ | Tổng, hiệu của hai vectơ và vectơ bằng nhau
+@t5 Tính độ dài của vectơ tổng, vectơ hiệu | Độ dài của vectơ tổng, vectơ hiệu
+@t6 Tổng hợp lực, tổng hợp vận tốc | Vận dụng phép cộng vectơ trong thực tế
+
+## tb CADBBDAC quy tắc ba điểm, quy tắc hình bình hành, quy tắc hiệu và tổng hợp lực, tổng hợp vận tốc đơn giản.
+#NB t1 TD
+Q Với ba điểm bất kì A, B, C, khẳng định nào sau đây đúng?
+* $«AB» + «BC» = «AC»$
+- $«AB» + «BC» = «CA»$
+- $«AB» + «AC» = «BC»$
+- $«AB» + «CB» = «AC»$
+V ((A,B,C)=>[bn(cg(vv(A,B),vv(B,C)),vv(A,C)),bn(cg(vv(A,B),vv(B,C)),vv(C,A)),bn(cg(vv(A,B),vv(A,C)),vv(B,C)),bn(cg(vv(A,B),vv(C,B)),vv(A,C))])([0,1],[3,5],[7,-2])
+E Theo quy tắc ba điểm: $«AB» + «BC» = «AC»$ (điểm cuối của vectơ thứ nhất trùng với điểm đầu của vectơ thứ hai).
+#NB t2 TD
+Q Với ba điểm bất kì O, M, N, hiệu $«ON» - «OM»$ bằng
+* $«MN»$
+- $«NM»$
+- $«NO»$
+- $«MO»$
+V ((O,M,N)=>[vv(M,N),vv(N,M),vv(N,O),vv(M,O)].map(v=>bn(v,vv(M,N))&&bn(v,cg(vv(O,N),nh(-1,vv(O,M))))))([0,1],[3,5],[7,-2])
+E Theo quy tắc hiệu: $«ON» - «OM» = «MN»$. Phương án @2 đổi nhầm thứ tự điểm đầu và điểm cuối.
+#NB t3 TD
+Q Điểm I là trung điểm của đoạn thẳng AB. Khẳng định nào sau đây đúng?
+* $«IA» + «IB» = «0»$
+- $«IA» = «IB»$
+- $«AI» + «IB» = «0»$
+- $«IA» - «IB» = «0»$
+V ((A,B,I)=>[cg(vv(I,A),vv(I,B)),cg(vv(I,A),nh(-1,vv(I,B))),cg(vv(A,I),vv(I,B)),cg(vv(I,A),nh(-1,vv(I,B)))].map(v=>bn(v,[0,0])))([0,0],[4,2],[2,1])
+E I là trung điểm của AB nên $«IA»$ và $«IB»$ có cùng độ dài và ngược hướng, tức là hai vectơ đối nhau. Do đó $«IA» + «IB» = «0»$.
+#TH t1 TD
+Q Cho hình bình hành ABCD như hình bên. Tổng $«BA» + «BC»$ bằng
+F {p:{A:[0,0,'sw'],B:[1.1,2,'nw'],C:[4.6,2,'ne'],D:[3.5,0,'se']},sg:['A D','D C'],vc:['B A','B C'],u:52}
+* $«BD»$
+- $«DB»$
+- $«AC»$
+- $«CA»$
+V ((A,B,C,D)=>[vv(B,D),vv(D,B),vv(A,C),vv(C,A)].map(v=>bn(v,cg(vv(B,A),vv(B,C)))))([0,0],[1,2],[5,2],[4,0])
+E Hai vectơ $«BA»$, $«BC»$ có chung điểm đầu B và là hai cạnh của hình bình hành ABCD. Theo quy tắc hình bình hành: $«BA» + «BC» = «BD»$.
+#TH t2 TD
+Q Cho hình bình hành ABCD có tâm O như hình bên. Vectơ đối của vectơ $«OA»$ là
+F {p:{A:[0,0,'sw'],B:[1.1,2,'nw'],C:[4.6,2,'ne'],D:[3.5,0,'se'],O:[2.3,1,'s']},sg:['A B','B C','C D','D A','O C','B D'],vc:['O A'],u:52}
+* $«OC»$
+- $«CO»$
+- $«OB»$
+- $«AC»$
+V ((A,B,C,D,O)=>[vv(O,C),vv(C,O),vv(O,B),vv(A,C)].map(v=>bn(cg(v,vv(O,A)),[0,0])))([0,0],[1,2],[5,2],[4,0],[2.5,1])
+E O là trung điểm của AC nên $«OC»$ có cùng độ dài và ngược hướng với $«OA»$, do đó $«OC» = -«OA»$. Vectơ $«CO»$ bằng $«OA»$; vectơ $«AC»$ ngược hướng nhưng dài gấp đôi.
+#TH t5 GQ
+Q Cho hình vuông ABCD có cạnh bằng $3$ như hình bên. Độ dài của vectơ $«AB» + «AD»$ bằng
+F {p:{A:[0,0,'sw'],B:[0,2.6,'nw'],C:[2.6,2.6,'ne'],D:[2.6,0,'se']},sg:['B C','C D'],vc:['A B','A D'],tx:[[1.3,-0.27,'3']],u:52}
+* $3√{2}$
+- $6$
+- $3$
+- $√{3}$
+V [3*Math.sqrt(2),6,3,Math.sqrt(3)].map(x=>ok(x,dd(cg([0,3],[3,0]))))
+E Theo quy tắc hình bình hành: $«AB» + «AD» = «AC»$. Do đó $|«AB» + «AD»| = AC = √{3^2 + 3^2} = 3√{2}$. Phương án @2 lấy tổng hai độ dài $AB + AD$.
+#TH t1 TD
+Q Với bốn điểm bất kì M, N, P, Q, tổng $«MN» + «PQ» + «NP»$ bằng
+* $«MQ»$
+- $«QM»$
+- $«MP»$
+- $«0»$
+V ((M,N,P,Q)=>[vv(M,Q),vv(Q,M),vv(M,P),[0,0]].map(v=>bn(v,cg(vv(M,N),vv(P,Q),vv(N,P)))))([0,1],[3,5],[7,-2],[4,4])
+E Đổi thứ tự các vectơ: $«MN» + «PQ» + «NP» = («MN» + «NP») + «PQ» = «MP» + «PQ» = «MQ»$.
+#TH t6 MH,GQ tt
+Q Hai bạn cùng kéo một chiếc xe bằng hai lực $\vec{F_1}$, $\vec{F_2}$ vuông góc với nhau, có độ lớn lần lượt là $60$ N và $80$ N như hình bên. Độ lớn của hợp lực tác dụng lên xe là
+F {p:{O:[0,0,'sw'],a:[0,1.8],b:[2.4,0]},vc:['O a >F_1 -1.6 #1565c0','O b >F_2 -1'],an:['a O b v'],tx:[[-0.55,1.5,'60 N'],[1.95,-0.3,'80 N']],u:62}
+* $100$ N
+- $140$ N
+- $20$ N
+- $70$ N
+V dd(cg([0,60],[80,0]))
+E Hợp lực là $\vec{F_1} + \vec{F_2}$, biểu diễn bởi đường chéo của hình chữ nhật có hai cạnh ứng với $60$ N và $80$ N. Độ lớn của hợp lực là $√{60^2 + 80^2} = 100$ (N).
+#TH t3 TD
+Q Cho tam giác ABC có trọng tâm G, M là trung điểm của BC như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[1.4,2.7,'n'],B:[0,0,'sw'],C:[4.6,0,'se'],M:[2.3,0,'s'],G:[2,0.9,'ne']},sg:['A B','B C','C A','A M','G B','G C'],u:55}
++ $«GA» + «GB» + «GC» = «0»$. || Đây là tính chất trọng tâm của tam giác.
++ $«MB» + «MC» = «0»$. || M là trung điểm của BC nên $«MB»$, $«MC»$ là hai vectơ đối nhau.
+- $«GB» + «GC» = «GA»$. || Từ $«GA» + «GB» + «GC» = «0»$ suy ra $«GB» + «GC» = -«GA» = «AG»$.
+- $«AB» - «AC» = «BC»$. || Theo quy tắc hiệu: $«AB» - «AC» = «CB»$.
+V ((A,B,C,M,G)=>[bn(cg(vv(G,A),vv(G,B),vv(G,C)),[0,0]),bn(cg(vv(M,B),vv(M,C)),[0,0]),bn(cg(vv(G,B),vv(G,C)),vv(G,A)),bn(cg(vv(A,B),nh(-1,vv(A,C))),vv(B,C))])([1,6],[0,0],[5,0],[2.5,0],[2,2])
+#TH t6 MH,GQ tt
+Q Ở sân bay có một băng chuyền nằm ngang dài $60$ m, chuyển động với vận tốc $\vec{v_1}$ (so với mặt đất) có độ lớn $0,8$ m/s. Một hành khách đi trên băng chuyền với vận tốc $\vec{v_2}$ (so với băng chuyền) có độ lớn $1,2$ m/s. Vận tốc của hành khách so với mặt đất là $\vec{v} = \vec{v_1} + \vec{v_2}$. Xét tính đúng sai của các khẳng định sau:
++ Nếu $\vec{v_1}$ và $\vec{v_2}$ cùng hướng thì $|\vec{v}| = 2$ m/s. || Hai vectơ cùng hướng nên $|\vec{v}| = 0,8 + 1,2 = 2$ (m/s).
++ Nếu $\vec{v_1}$ và $\vec{v_2}$ ngược hướng thì $|\vec{v}| = 0,4$ m/s. || Hai vectơ ngược hướng nên $|\vec{v}| = 1,2 - 0,8 = 0,4$ (m/s).
+- Nếu $\vec{v_1}$ và $\vec{v_2}$ ngược hướng thì $\vec{v_1}$, $\vec{v_2}$ là hai vectơ đối nhau. || Hai vectơ đối nhau phải có cùng độ dài, ở đây $0,8 ≠ 1,2$.
++ Nếu đi cùng hướng với băng chuyền thì hành khách đi hết băng chuyền trong $30$ giây. || Thời gian là $60 : 2 = 30$ (giây).
+V [ok(dd(cg([0.8,0],[1.2,0])),2),ok(dd(cg([0.8,0],[-1.2,0])),0.4),bn(cg([0.8,0],[-1.2,0]),[0,0]),ok(60/dd(cg([0.8,0],[1.2,0])),30)]
+#TH t5 GQ
+N chỉ cần dùng quy tắc hiệu
+Q Cho tam giác đều ABC có cạnh bằng $6$. Tính độ dài của vectơ $«AB» - «AC»$.
+A 6
+V rd(dd(cg([6,0],nh(-1,[3,6*sd(60)]))),9)
+E Theo quy tắc hiệu: $«AB» - «AC» = «CB»$. Vậy $|«AB» - «AC»| = CB = 6$.
+#TH t5 GQ
+Q Cho hình chữ nhật ABCD có $AB = 5$, $AD = 12$ như hình bên. Tính độ dài của vectơ $«AD» - «AB»$.
+F {p:{A:[0,0,'sw'],B:[0,1.7,'nw'],C:[4.08,1.7,'ne'],D:[4.08,0,'se']},sg:['B C','C D'],vc:['A B','A D'],tx:[[-0.27,0.85,'5'],[2.04,-0.27,'12']],u:55}
+A 13
+V dd(cg([12,0],nh(-1,[0,5])))
+E Theo quy tắc hiệu: $«AD» - «AB» = «BD»$. Tam giác ABD vuông tại A nên $BD = √{5^2 + 12^2} = 13$.
+#TH t5 GQ,TD
+Q Cho ba điểm A, B, C thẳng hàng theo thứ tự đó, $AB = 2$, $BC = 5$. Tính độ dài của vectơ $«BA» + «BC»$.
+A 3
+V Math.abs(-2+5)
+E B nằm giữa A và C nên $«BA»$ và $«BC»$ ngược hướng. Do đó $|«BA» + «BC»| = |BC - BA| = 5 - 2 = 3$.
+#VD t6 MH,GQ tt
+Q Một máy bay có vận tốc riêng (so với không khí) hướng về phía đông với độ lớn $240$ km/h. Gió thổi về phía nam với tốc độ $70$ km/h. Hỏi tốc độ của máy bay so với mặt đất là bao nhiêu kilômét trên giờ?
+A 250
+V dd(cg([240,0],[0,-70]))
+E Vận tốc của máy bay so với mặt đất bằng tổng của vận tốc riêng và vận tốc gió. Hai vectơ này vuông góc với nhau nên độ lớn của vectơ tổng là $√{240^2 + 70^2} = 250$ (km/h).
+
+## kha DBACADCB biến đổi biểu thức vectơ, xác định điểm, tính độ dài vectơ tổng, vectơ hiệu và tổng hợp lực, vận tốc.
+#TH t1 TD
+Q Với bốn điểm bất kì A, B, C, D, biểu thức $«AB» - «CB» + «CD»$ bằng
+* $«AD»$
+- $«DA»$
+- $«BD»$
+- $«0»$
+V ((A,B,C,D)=>[vv(A,D),vv(D,A),vv(B,D),[0,0]].map(v=>bn(v,cg(vv(A,B),nh(-1,vv(C,B)),vv(C,D)))))([0,1],[3,5],[7,-2],[4,4])
+E Vì $-«CB» = «BC»$ nên $«AB» - «CB» + «CD» = «AB» + «BC» + «CD» = «AD»$.
+#TH t2 TD
+Q Khẳng định nào sau đây sai?
+* Hai vectơ ngược hướng là hai vectơ đối nhau.
+- Tổng của hai vectơ đối nhau là vectơ-không.
+- Vectơ đối của $«a» - «b»$ là $«b» - «a»$.
+- Vectơ đối của $«0»$ là $«0»$.
+E Hai vectơ đối nhau phải ngược hướng và có cùng độ dài nên phương án @1 sai. Phương án @3 đúng vì $(«a» - «b») + («b» - «a») = «0»$.
+#TH t5 GQ
+Q Cho hình thoi ABCD có cạnh bằng $2$ và $<BAD> = 120°$ như hình bên. Độ dài của vectơ $«CB» + «CD»$ bằng
+F {p:{A:[0,1.3,'n'],B:[-2.252,0,'w'],C:[0,-1.3,'s'],D:[2.252,0,'e']},sg:['A B','A D'],vc:['C B','C D'],an:['B A D 120° 0.35'],tx:[[-1.3,0.95,'2']],u:55}
+* $2$
+- $2√{3}$
+- $4$
+- $√{3}$
+V [2,2*Math.sqrt(3),4,Math.sqrt(3)].map(x=>ok(x,dd(cg([-2*sd(60),2*cd(60)],[2*sd(60),2*cd(60)]))))
+E Theo quy tắc hình bình hành: $«CB» + «CD» = «CA»$. Tam giác ABC cân tại B có $<ABC> = 180° - 120° = 60°$ nên là tam giác đều, $CA = 2$. Phương án @2 là độ dài BD.
+#VD t3 TD
+Q Cho tam giác ABC có trọng tâm G. Tổng $«GB» + «GC»$ bằng
+N vẽ hình sẽ lộ hướng của vectơ tổng
+* $«AG»$
+- $«GA»$
+- $«BC»$
+- $«CB»$
+V ((A,B,C,G)=>[vv(A,G),vv(G,A),vv(B,C),vv(C,B)].map(v=>bn(v,cg(vv(G,B),vv(G,C)))))([1,6],[0,0],[5,0],[2,2])
+E Vì G là trọng tâm của tam giác ABC nên $«GA» + «GB» + «GC» = «0»$. Suy ra $«GB» + «GC» = -«GA» = «AG»$.
+#VD t4 GQ,TD
+N vẽ hình sẽ lộ vị trí điểm M
+Q Cho tam giác ABC. Điểm M thoả mãn $«MA» - «MB» + «MC» = «0»$ là điểm sao cho
+* tứ giác ABCM là hình bình hành.
+- tứ giác ABMC là hình bình hành.
+- tứ giác AMBC là hình bình hành.
+- M là trọng tâm của tam giác ABC.
+V ((A,B,C)=>[cg(A,C,nh(-1,B)),cg(B,C,nh(-1,A)),cg(A,B,nh(-1,C)),nh(1/3,cg(A,B,C))].map(M=>bn(cg(vv(M,A),nh(-1,vv(M,B)),vv(M,C)),[0,0])))([1,6],[0,0],[5,1])
+E $«MA» - «MB» = «BA»$ nên đẳng thức đã cho trở thành $«BA» + «MC» = «0»$, tức là $«BA» = «CM»$. Vậy tứ giác ABCM là hình bình hành.
+#VD t6 MH,GQ tt
+Q Hai lực $\vec{F_1}$, $\vec{F_2}$ cùng tác động lên một vật, có độ lớn đều bằng $100$ N và tạo với nhau góc $120°$ như hình bên. Độ lớn của hợp lực $\vec{F_1} + \vec{F_2}$ là
+F {p:{O:[0,0,'s'],a:[2.2,0],b:[-1.1,1.9053]},vc:['O a >F_1 -1','O b >F_2 1 #1565c0'],an:['a O b 120° 0.4'],u:60}
+* $100$ N
+- $200$ N
+- $173$ N
+- $141$ N
+V rd(dd(cg([100,0],[100*cd(120),100*sd(120)])),6)
+E Dựng hình bình hành có hai cạnh biểu diễn $\vec{F_1}$, $\vec{F_2}$; đó là hình thoi có một góc $120°$, góc còn lại bằng $60°$. Đường chéo xuất phát từ điểm đặt của hai lực chia hình thoi thành hai tam giác đều nên hợp lực có độ lớn $100$ N. Phương án @2 lấy tổng hai độ lớn.
+#VD t5 GQ
+Q Cho tam giác ABC vuông tại A có $AB = 6$, $AC = 8$ như hình bên. Độ dài của vectơ $«BA» + «BC»$ bằng
+F {p:{A:[0,0,'sw'],B:[0,2.1,'nw'],C:[2.8,0,'se']},sg:['A C'],vc:['B A','B C'],an:['B A C v'],tx:[[-0.25,1.05,'6'],[1.4,-0.27,'8']],u:62}
+* $4√{13}$
+- $2√{13}$
+- $16$
+- $8$
+V (x=>[4*Math.sqrt(13),2*Math.sqrt(13),16,8].map(y=>ok(x,y)))(dd(cg([0,-6],[8,-6])))
+E Dựng hình bình hành ABCD thì $«BA» + «BC» = «BD»$. Gọi I là trung điểm của AC thì I cũng là trung điểm của BD và $AI = 4$.
+E Tam giác ABI vuông tại A: $BI = √{6^2 + 4^2} = 2√{13}$. Vậy $BD = 2BI = 4√{13}$. Phương án @3 lấy $BA + BC$.
+#TH t1 TD
+Q Với năm điểm bất kì A, B, C, D, E, tổng $«AB» + «CD» + «EA» + «BC»$ bằng
+* $«ED»$
+- $«DE»$
+- $«0»$
+- $«AD»$
+V ((A,B,C,D,E)=>[vv(E,D),vv(D,E),[0,0],vv(A,D)].map(v=>bn(v,cg(vv(A,B),vv(C,D),vv(E,A),vv(B,C)))))([0,1],[3,5],[7,-2],[4,4],[-3,2])
+E Sắp xếp lại: $«EA» + «AB» + «BC» + «CD» = «EB» + «BC» + «CD» = «EC» + «CD» = «ED»$.
+#TH t5 GQ,TD
+Q Cho lục giác đều ABCDEF có tâm O và cạnh bằng $1$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F ((f)=>({p:{A:[...f(120),'nw'],B:[...f(60),'ne'],C:[...f(0),'e'],D:[...f(300),'se'],E:[...f(240),'sw'],F:[...f(180),'w'],O:[0,0,'ss']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F'],u:52}))(d=>[2*Math.cos(d*Math.PI/180),2*Math.sin(d*Math.PI/180)])
++ $«OA» + «OC» = «OB»$. || Tứ giác OABC là hình thoi (bốn cạnh bằng $1$) nên theo quy tắc hình bình hành, $«OA» + «OC» = «OB»$.
++ $|«AB» + «AF»| = 1$. || Tứ giác ABOF là hình thoi nên $«AB» + «AF» = «AO»$, độ dài bằng $1$.
++ $«OA» + «OB» + «OC» + «OD» + «OE» + «OF» = «0»$. || O là trung điểm của AD, BE, CF nên các cặp $«OA»$ và $«OD»$, $«OB»$ và $«OE»$, $«OC»$ và $«OF»$ đối nhau.
+- $|«AB» - «AF»| = 1$. || $«AB» - «AF» = «FB»$ và $FB = √{3}$.
+V ((f)=>{const O=[0,0],[A,B,C,D,E,F]=[120,60,0,300,240,180].map(f);return [bn(cg(A,C),B),ok(dd(cg(vv(A,B),vv(A,F))),1),bn(cg(A,B,C,D,E,F),O),ok(dd(vv(F,B)),1)]})(d=>[cd(d),sd(d)])
+#VD t6 MH,GQ tt
+Q Một chiếc thuyền sang một con sông rộng $120$ m. Thuyền luôn được giữ lái vuông góc với bờ, vận tốc riêng có độ lớn $4$ m/s, vận tốc dòng nước $\vec{n}$ có độ lớn $3$ m/s. Thuyền xuất phát từ A và sang tới bờ bên kia tại C, B là hình chiếu của A trên bờ bên kia (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{a1:[-0.8,0],a2:[3.6,0],b1:[-0.8,2.6],b2:[3.6,2.6],A:[0,0,'s'],B:[0,2.6,'n'],C:[1.95,2.6,'n'],n1:[2.5,0.7],n2:[3.4,0.7]},fill:['a1 a2 b2 b1'],sg:['a1 a2','b1 b2'],ds:['A B'],vc:['A C','n1 n2 >n 1 #1565c0'],an:['A B C v'],tx:[[-0.5,1.3,'120 m']],u:58}
++ Tốc độ của thuyền so với bờ là $5$ m/s. || Hai vận tốc thành phần vuông góc với nhau nên độ lớn của vận tốc thực tế là $√{4^2 + 3^2} = 5$ (m/s).
+- Thuyền sang sông hết $24$ giây. || Theo phương vuông góc với bờ, thuyền đi $120$ m với tốc độ $4$ m/s nên hết $30$ giây.
++ $BC = 90$ m. || Trong $30$ giây, dòng nước đẩy thuyền đi $3 · 30 = 90$ (m).
++ Quãng đường AC thuyền đã đi dài $150$ m. || $AC = 5 · 30 = 150$ (m).
+V ((v,t)=>[ok(dd(v),5),ok(t,24),ok(v[0]*t,90),ok(dd(v)*t,150)])(cg([0,4],[3,0]),120/4)
+#TH t5 GQ
+N chỉ cần dùng quy tắc hình bình hành
+Q Cho tam giác đều ABC có cạnh bằng $2√{3}$. Tính độ dài của vectơ $«AB» + «AC»$.
+A 6
+V rd(dd(cg([2*Math.sqrt(3),0],[Math.sqrt(3),3])),9)
+E Dựng hình bình hành ABDC thì $«AB» + «AC» = «AD»$. Gọi M là trung điểm của BC, M cũng là trung điểm của AD.
+E AM là đường cao của tam giác đều nên $AM = 2√{3} · \dfrac{√{3}}{2} = 3$. Vậy $AD = 2AM = 6$.
+#VD t5 GQ
+Q Cho hình chữ nhật ABCD có $AB = 3$, $AD = 4$ như hình bên. Tính độ dài của vectơ $«AB» + «AC» + «AD»$.
+F {p:{A:[0,0,'sw'],B:[0,2.1,'nw'],C:[2.8,2.1,'ne'],D:[2.8,0,'se']},sg:['B C','C D'],vc:['A B','A C','A D'],tx:[[-0.25,1.05,'3'],[1.4,-0.27,'4']],u:58}
+A 10
+V dd(cg([0,3],[4,3],[4,0]))
+E Theo quy tắc hình bình hành: $«AB» + «AD» = «AC»$ nên tổng đã cho bằng $«AC» + «AC»$. Hai vectơ này cùng hướng nên độ dài của tổng là $AC + AC$.
+E $AC = √{3^2 + 4^2} = 5$. Vậy độ dài cần tìm là $5 + 5 = 10$.
+#VD t4 GQ,TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Cho đoạn thẳng AB dài $10$. Tập hợp các điểm M thoả mãn $|«MA» + «MB»| = |«MA» - «MB»|$ là một đường tròn. Tính bán kính của đường tròn đó.
+A 5
+V (f=>ints(r=>[20,75,140,200].every(d=>f(r*cd(d),r*sd(d))),1,12)[0])((x,y)=>ok(dd(cg([-5-x,-y],[5-x,-y])),10))
+E $|«MA» - «MB»| = |«BA»| = 10$. Gọi I là trung điểm của AB và dựng hình bình hành MANB thì $«MA» + «MB» = «MN»$, $MN = 2MI$.
+E Do đó $2MI = 10$, tức là $MI = 5$. Vậy M thuộc đường tròn tâm I, bán kính $5$.
+#VD t6 MH,GQ tt
+Q Một chiếc đèn trọng lượng $50$ N được treo đứng yên tại điểm O bởi hai sợi dây, mỗi dây tạo với phương thẳng đứng góc $60°$ như hình bên. Hai lực căng dây $\vec{T_1}$, $\vec{T_2}$ có độ lớn bằng nhau và $\vec{T_1} + \vec{T_2} + \vec{P} = «0»$, trong đó $\vec{P}$ là trọng lực. Tính độ lớn của lực $\vec{T_1}$ theo niutơn.
+F {p:{t1:[-2.9,1.674],t2:[2.9,1.674],O:[0,0,'se'],a:[-1.5588,0.9],b:[1.5588,0.9],c:[0,-1.8],h:[0,1.674]},sg:['t1 t2'],ds:['O t1','O t2','O h'],vc:['O a >T_1 -1.3 #1565c0','O b >T_2 1.3 #1565c0','O c >P'],an:['h O t1 60° 0.35','t2 O h 60° 0.42'],u:50}
+A 50
+V rd(50/(2*cd(60)),9)
+E Từ giả thiết: $\vec{T_1} + \vec{T_2} = -\vec{P}$, vectơ này hướng thẳng đứng lên trên và có độ lớn $50$ N.
+E Dựng hình bình hành có hai cạnh biểu diễn $\vec{T_1}$, $\vec{T_2}$, đó là hình thoi có đường chéo thẳng đứng tạo với mỗi cạnh góc $60°$. Đường chéo này chia hình thoi thành hai tam giác đều nên cạnh hình thoi bằng đường chéo. Vậy $\vec{T_1}$ có độ lớn $50$ N.
+
+## gioi BDCAACBD bài toán tổng hợp về tổng, hiệu của hai vectơ, tập hợp điểm và tổng hợp lực, vận tốc mức nâng cao.
+#TH t1 TD
+Q Với bốn điểm bất kì A, B, C, D, khẳng định nào sau đây đúng?
+* $«AC» + «BD» = «AD» + «BC»$
+- $«AC» + «BD» = «AB» + «CD»$
+- $«AC» + «BD» = «AD» + «CB»$
+- $«AC» + «BD» = «DA» + «BC»$
+V ((A,B,C,D)=>[[A,D,B,C],[A,B,C,D],[A,D,C,B],[D,A,B,C]].map(([p,q,r,s])=>bn(cg(vv(p,q),vv(r,s)),cg(vv(A,C),vv(B,D)))))([0,1],[3,5],[7,-2],[4,9])
+E Theo quy tắc ba điểm: $«AC» + «BD» = («AD» + «DC») + («BC» + «CD») = «AD» + «BC» + («DC» + «CD») = «AD» + «BC»$.
+#VD t5 TD,GQ
+N vẽ hình sẽ lộ dạng của tam giác
+Q Tam giác ABC thoả mãn $|«AB» + «AC»| = |«AB» - «AC»|$. Tam giác ABC là tam giác
+* vuông tại A.
+- vuông tại B.
+- cân tại A.
+- đều.
+V [[[3,0],[0,4]],[[3,0],[3,4]],[[3,0],[3*cd(50),3*sd(50)]],[[2,0],[1,Math.sqrt(3)]]].map(([b,c])=>ok(dd(cg(b,c)),dd(cg(b,nh(-1,c)))))
+E Dựng hình bình hành ABDC thì $«AB» + «AC» = «AD»$, còn $«AB» - «AC» = «CB»$. Giả thiết trở thành $AD = CB$: hình bình hành ABDC có hai đường chéo bằng nhau nên là hình chữ nhật. Vậy $<BAC> = 90°$.
+#VD t4 GQ,TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Cho tam giác ABC. Tập hợp các điểm M thoả mãn $|«MB» - «MC»| = |«BM» - «BA»|$ là
+* đường tròn tâm A, bán kính BC.
+- đường tròn tâm B, bán kính AC.
+- đường tròn đường kính BC.
+- đường trung trực của đoạn thẳng BC.
+V ((A,B,C)=>{const a=dd(vv(B,C)),b=dd(vv(A,C)),I=nh(0.5,cg(B,C)),c=(P,r)=>[15,100,230].map(d=>[P[0]+r*cd(d),P[1]+r*sd(d)]);return [c(A,a),c(B,b),c(I,a/2),[0,3,-4].map(t=>[I[0]-t*(C[1]-B[1]),I[1]+t*(C[0]-B[0])])].map(T=>T.every(M=>ok(dd(cg(vv(M,B),nh(-1,vv(M,C)))),dd(cg(vv(B,M),nh(-1,vv(B,A)))))))})([1,6],[0,0],[5,1])
+E Theo quy tắc hiệu: $«MB» - «MC» = «CB»$ và $«BM» - «BA» = «AM»$. Giả thiết trở thành $AM = CB$ (không đổi). Vậy M thuộc đường tròn tâm A, bán kính BC.
+#VD t3 GQ,TD
+N vẽ hình sẽ lộ góc cần tìm
+Q Cho tam giác ABC có trọng tâm G thoả mãn $GA = 5$, $GB = 3$, $GC = 4$. Số đo góc BGC bằng
+* $90°$
+- $60°$
+- $120°$
+- $45°$
+V rd(180-gc(5,3,4),6)
+E Dựng hình bình hành GBDC thì $«GB» + «GC» = «GD»$. Vì G là trọng tâm nên $«GB» + «GC» = -«GA»$, suy ra $GD = GA = 5$.
+E Tam giác GBD có $GB = 3$, $BD = GC = 4$, $GD = 5$ và $3^2 + 4^2 = 5^2$ nên vuông tại B. Do đó hình bình hành GBDC là hình chữ nhật và $<BGC> = 90°$.
+#VD t6 MH,GQ tt
+Q Người ta kéo một thùng hàng có trọng lượng $1200$ N lên một con dốc nghiêng $30°$ so với phương nằm ngang như hình bên. Biết phản lực của mặt dốc vuông góc với mặt dốc, lực kéo song song với mặt dốc và bỏ qua ma sát. Lực kéo nhỏ nhất để giữ thùng hàng trên dốc có độ lớn bằng
+F ((r)=>({p:{A:[0,0],B:[4.4,0],C:[4.4,2.5403],O:r(2.6,0.35),f:r(4,0.35),w:r(2.6,1.95),q:[r(2.6,0.35)[0],r(2.6,0.35)[1]-1.75],k1:r(2.25,0),k2:r(2.95,0),k3:r(2.95,0.7),k4:r(2.25,0.7)},fill:['k1 k2 k3 k4'],sg:['A B','B C','C A','k1 k2','k2 k3','k3 k4','k4 k1'],vc:['O f >F -1','O w >w 1 #1565c0','O q >P 1'],an:['B A C 30° 0.6'],u:56}))((a,b)=>[a*Math.cos(Math.PI/6)-b*Math.sin(Math.PI/6),a*Math.sin(Math.PI/6)+b*Math.cos(Math.PI/6)])
+* $600$ N
+- $1039$ N
+- $1200$ N
+- $693$ N
+V rd(1200*sd(30),6)
+E Khi thùng hàng đứng yên: $\vec{F} + \vec{w} + \vec{P} = «0»$, tức là $\vec{F} + \vec{w} = -\vec{P}$. Vì $\vec{F}$ và $\vec{w}$ vuông góc với nhau nên chúng biểu diễn hai cạnh của một hình chữ nhật có đường chéo ứng với $1200$ N.
+E Góc giữa $\vec{w}$ và phương thẳng đứng bằng góc nghiêng $30°$ nên $|\vec{F}| = 1200 · sin 30° = 600$ (N). Phương án @2 là độ lớn của phản lực $\vec{w}$.
+#TH t2 TD
+Q Cho hai vectơ $«a»$, $«b»$ đều khác $«0»$. Đẳng thức $|«a» - «b»| = |«a»| + |«b»|$ xảy ra khi và chỉ khi
+* $«a»$ và $«b»$ ngược hướng.
+- $«a»$ và $«b»$ cùng hướng.
+- $«a»$ và $«b»$ là hai vectơ đối nhau.
+- $«a» = «b»$.
+V ((T)=>[([a,b])=>cp(a,b)&&tvh(a,b)<0,([a,b])=>cp(a,b)&&tvh(a,b)>0,([a,b])=>bn(cg(a,b),[0,0]),([a,b])=>bn(a,b)].map(f=>T.every(t=>f(t)===ok(dd(cg(t[0],nh(-1,t[1]))),dd(t[0])+dd(t[1])))))([[[1,2],[-2,-4]],[[1,2],[-1,-2]],[[1,2],[2,4]],[[1,2],[1,2]],[[1,2],[2,-1]],[[3,0],[-1,2]]])
+E Vẽ $«OA» = «a»$, $«OB» = «b»$ thì $«a» - «b» = «BA»$. Đẳng thức trở thành $BA = OA + OB$, xảy ra khi và chỉ khi O nằm giữa A và B, tức là $«a»$ và $«b»$ ngược hướng. Hai vectơ không cần có cùng độ dài nên phương án @3 chưa đủ.
+#TH t3 TD
+N đẳng thức đúng với mọi điểm M, hình không giúp thêm
+Q Cho hình bình hành ABCD và điểm M tuỳ ý. Khẳng định nào sau đây đúng?
+* $«MA» + «MC» = «MB» + «MD»$
+- $«MA» + «MB» = «MC» + «MD»$
+- $«MA» + «MD» = «MB» + «MC»$
+- $«MA» + «MB» + «MC» + «MD» = «0»$
+V ((A,B,C,D,M)=>{const s=(p,q)=>cg(vv(M,p),vv(M,q));return [bn(s(A,C),s(B,D)),bn(s(A,B),s(C,D)),bn(s(A,D),s(B,C)),bn(cg(s(A,B),s(C,D)),[0,0])]})([0,0],[1,2],[5,2],[4,0],[7,-3])
+E $«MA» - «MB» = «BA»$ và $«MD» - «MC» = «CD»$. ABCD là hình bình hành nên $«BA» = «CD»$, suy ra $«MA» - «MB» = «MD» - «MC»$ hay $«MA» + «MC» = «MB» + «MD»$. Phương án @4 chỉ đúng khi M là tâm của hình bình hành.
+#VD t5 GQ
+Q Cho hình vuông ABCD có cạnh bằng $2$, M là trung điểm của BC như hình bên. Độ dài của vectơ $«MA» + «MD»$ bằng
+F {p:{A:[0,2.6,'nw'],B:[2.6,2.6,'ne'],C:[2.6,0,'se'],D:[0,0,'sw'],M:[2.6,1.3,'e']},sg:['A B','B C','C D','D A'],vc:['M A','M D'],tx:[[1.3,-0.27,'2']],u:52}
+* $4$
+- $2$
+- $2√{5}$
+- $√{5}$
+V (x=>[4,2,2*Math.sqrt(5),Math.sqrt(5)].map(y=>ok(x,y)))(dd(cg(vv([2,1],[0,2]),vv([2,1],[0,0]))))
+E Gọi N là trung điểm của AD. Dựng hình bình hành MAED thì $«MA» + «MD» = «ME»$ và N là trung điểm của ME.
+E ABMN là hình chữ nhật nên $MN = AB = 2$. Vậy $ME = 2MN = 4$. Phương án @3 lấy $MA + MD$.
+#VD t3 TD
+Q Cho tam giác nhọn ABC (không cân) nội tiếp đường tròn tâm O, H là trực tâm của tam giác, D là điểm đối xứng với B qua O. Biết tứ giác AHCD là hình bình hành (hình bên). Xét tính đúng sai của các khẳng định sau:
+F (()=>{const R=2,f=d=>[R*Math.cos(d*Math.PI/180),R*Math.sin(d*Math.PI/180)],A=f(110),B=f(205),C=f(335),D=[-B[0],-B[1]],H=[A[0]+B[0]+C[0],A[1]+B[1]+C[1]];return {ci:[[0,0,R]],p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],D:[...D,'ne'],O:[0,0,'n'],H:[...H,'w']},sg:['A B','B C','C A'],ds:['B D','D A','D C','A H','C H'],u:58}})()
++ $«OB» + «OD» = «0»$. || O là trung điểm của BD.
++ $«DA» + «DC» = «DH»$. || Áp dụng quy tắc hình bình hành cho hình bình hành AHCD.
++ $«OA» + «OB» + «OC» = «OH»$. || $«OA» + «OC» = («OD» + «DA») + («OD» + «DC») = «OD» + («OD» + «DH») = «OD» + «OH»$. Cộng thêm $«OB»$ và dùng $«OB» + «OD» = «0»$ được $«OH»$.
+- $«HA» + «HC» = «DH»$. || Theo quy tắc hình bình hành: $«HA» + «HC» = «HD»$, là vectơ đối của $«DH»$.
+V (()=>{const f=d=>[cd(d),sd(d)],A=f(110),B=f(205),C=f(335),D=nh(-1,B),H=cg(A,B,C);return [bn(cg(B,D),[0,0]),bn(cg(vv(D,A),vv(D,C)),vv(D,H)),bn(cg(A,B,C),H),bn(cg(vv(H,A),vv(H,C)),vv(D,H))]})()
+#VD t6 MH,GQ tt
+Q Hai tàu kéo cùng kéo một sà lan đặt tại O bằng hai lực $\vec{F_1}$, $\vec{F_2}$ có độ lớn đều bằng $10$ kN và tạo với nhau góc $60°$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0,'w'],a:[2.4249,1.4],b:[2.4249,-1.4]},vc:['O a >F_1 -1.5','O b >F_2 1.5'],an:['b O a 60° 0.55'],u:58}
++ Hợp lực $\vec{F_1} + \vec{F_2}$ có giá là đường phân giác của góc tạo bởi hai lực. || Hình bình hành dựng trên hai lực bằng nhau là hình thoi, đường chéo là đường phân giác của góc.
+- Hợp lực có độ lớn $20$ kN. || Độ lớn của hợp lực là $2 · 10 · cos 30° = 10√{3} ≈ 17,3$ (kN).
++ Nếu giữ nguyên độ lớn hai lực và tăng góc giữa chúng lên $90°$ thì độ lớn của hợp lực giảm. || Khi góc bằng $90°$, hợp lực có độ lớn $10√{2} ≈ 14,1$ (kN), nhỏ hơn $17,3$ kN.
++ Muốn sà lan đứng yên thì cần thêm một lực có độ lớn $10√{3}$ kN tác dụng vào sà lan. || Lực đó phải là vectơ đối của hợp lực nên có độ lớn $10√{3}$ kN.
+V ((h)=>[ok(h(60)[1]/h(60)[0],td(30)),ok(dd(h(60)),20),dd(h(90))<dd(h(60)),ok(dd(h(60)),10*Math.sqrt(3))])(g=>cg([10,0],[10*cd(g),10*sd(g)]))
+#VD t5 GQ
+N hình vẽ không cho thêm dữ kiện
+Q Cho hai vectơ $«a»$, $«b»$ thoả mãn $|«a»| = 7$, $|«b»| = 9$, $|«a» - «b»| = 8$. Tính $|«a» + «b»|$.
+A 14
+V rd(dd(cg([7,0],[9*cd(gc(8,7,9)),9*sd(gc(8,7,9))])),6)
+E Vẽ hình bình hành OACB với $«OA» = «a»$, $«OB» = «b»$ thì $|«a» - «b»| = AB = 8$, $|«a» + «b»| = OC$. Định lí côsin trong tam giác OAB: $cos <AOB> = \dfrac{49 + 81 - 64}{2 · 7 · 9} = \dfrac{66}{126}$.
+E Tam giác OAC có $AC = 9$ và $<OAC> = 180° - <AOB>$ nên $OC^2 = 49 + 81 + 2 · 7 · 9 · \dfrac{66}{126} = 130 + 66 = 196$. Vậy $|«a» + «b»| = 14$.
+#VD t4 GQ,TD
+Q Cho hai điểm A, B nằm cùng phía đối với đường thẳng $d$, khoảng cách từ A và B đến $d$ lần lượt là $3$ và $5$ (hình bên). Điểm M thay đổi trên $d$. Tìm giá trị nhỏ nhất của $|«MA» + «MB»|$.
+F {p:{A:[0.8,1.35,'n'],B:[4,2.25,'n'],H:[0.8,0],K:[4,0],M:[2.9,0,'s'],d1:[0,0],d2:[5,0]},sg:['d1 d2'],ds:['A H','B K'],vc:['M A','M B'],an:['A H d1 v','B K d2 v'],tx:[[0.55,0.7,'3'],[4.25,1.1,'5'],[4.85,-0.25,'d']],u:58}
+A 8
+V rd(Math.min(...[...Array(400).keys()].map(i=>dd(cg(vv([i/20-5,0],[0,3]),vv([i/20-5,0],[7,5]))))),6)
+E Gọi I là trung điểm của AB và dựng hình bình hành MANB thì $«MA» + «MB» = «MN»$, $MN = 2MI$. Do đó $|«MA» + «MB»| = 2MI$.
+E $MI$ nhỏ nhất khi M là hình chiếu của I trên $d$. Khoảng cách từ I đến $d$ là đường trung bình của hình thang vuông có hai đáy $3$ và $5$, bằng $\dfrac{3 + 5}{2} = 4$. Vậy giá trị nhỏ nhất là $2 · 4 = 8$.
+#VD t5 GQ
+Q Cho tứ giác ABCD có hai đường chéo vuông góc với nhau, $AC = 6$, $BD = 8$ như hình bên. Tính độ dài của vectơ $«AB» + «DC»$.
+F {p:{A:[0,0,'w'],C:[3,0,'e'],B:[1,1.7,'n'],D:[1,-2.3,'s'],I:[1,0]},sg:['B C','D A','A C','B D'],vc:['A B','D C'],an:['B I C v'],u:50}
+A 10
+V dd(cg(vv([0,0],[2,3]),vv([2,-5],[6,0])))
+E $«AB» + «DC» = («AC» + «CB») + («DB» + «BC») = «AC» + «DB» + («CB» + «BC») = «AC» + «DB»$.
+E Vì $AC ⊥ DB$ nên $«AC» + «DB»$ có độ dài bằng đường chéo của hình chữ nhật có hai cạnh $6$ và $8$, tức là $√{6^2 + 8^2} = 10$.
+#VDC t6 MH,GQ tt
+Q Một ca nô có vận tốc riêng với độ lớn không đổi, chạy từ bến A sang bờ bên kia của một con sông có hai bờ song song. Nếu luôn giữ lái vuông góc với bờ thì ca nô sang tới bờ bên kia sau $40$ giây, tại điểm C cách điểm B đối diện với A là $120$ m (hình bên, $\vec{n}$ là vận tốc dòng nước). Nếu giữ lái chếch về phía thượng nguồn để đi thẳng từ A đến B thì ca nô sang sông hết $50$ giây. Hỏi sông rộng bao nhiêu mét?
+F {p:{a1:[-0.8,0],a2:[3.6,0],b1:[-0.8,2.6],b2:[3.6,2.6],A:[0,0,'s'],B:[0,2.6,'nw'],C:[1.56,2.6,'ne'],n1:[2.5,0.7],n2:[3.4,0.7]},fill:['a1 a2 b2 b1'],sg:['a1 a2','b1 b2'],ds:['A B'],vc:['A C','n1 n2 >n 1 #1565c0'],an:['A B C v'],tx:[[0.78,2.86,'120 m']],u:58}
+A 200
+V ((n)=>rd(40*rts(2500-1600,0,-2500*n*n).filter(v=>v>0)[0],6))(120/40)
+E Gọi $v$, $n$ (m/s) lần lượt là độ lớn vận tốc riêng của ca nô và vận tốc dòng nước. Khi giữ lái vuông góc với bờ, trong $40$ giây ca nô bị dòng nước đẩy đi $120$ m nên $n = 120 : 40 = 3$ (m/s), và sông rộng $40v$ (m).
+E Khi đi thẳng từ A đến B, vận tốc thực tế vuông góc với bờ. Vectơ vận tốc riêng là tổng của vận tốc thực tế và vectơ đối của vận tốc dòng nước, hai vectơ này vuông góc với nhau nên độ lớn của vận tốc thực tế là $√{v^2 - 9}$. Do đó sông rộng $50√{v^2 - 9}$ (m).
+E Ta có $40v = 50√{v^2 - 9}$, suy ra $16v^2 = 25(v^2 - 9)$, $v^2 = 25$, $v = 5$. Vậy sông rộng $40 · 5 = 200$ (m).

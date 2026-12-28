@@ -1,0 +1,358 @@
+@chapter Chương V. Đường tròn
+@topic Bài 16. Vị trí tương đối của đường thẳng và đường tròn
+@file bai-16-vi-tri-tuong-doi-cua-duong
+@slug bai16-vi-tri-tuong-doi-cua-duong-thang-va-duong-tron
+@hinh bai-16
+@t1 Vị trí tương đối của đường thẳng và đường tròn | So sánh khoảng cách từ tâm đến đường thẳng với bán kính
+@t2 Tính chất của tiếp tuyến | Tiếp tuyến vuông góc với bán kính tại tiếp điểm
+@t3 Dấu hiệu nhận biết tiếp tuyến | Đường thẳng qua một điểm của đường tròn và vuông góc với bán kính tại điểm đó
+@t4 Hai tiếp tuyến cắt nhau | Cách đều hai tiếp điểm, hai tia phân giác
+@t5 Bài toán hình học tổng hợp | Kết hợp nhiều tiếp tuyến của một đường tròn
+@t6 Bài toán thực tế | Đồng xu, tầm nhìn, vật tròn chạm mặt phẳng
+
+## tb DBCACBDA ba vị trí tương đối của đường thẳng và đường tròn, tính chất và dấu hiệu nhận biết tiếp tuyến, hai tiếp tuyến cắt nhau và bài toán thực tế.
+#NB t1 TD
+Q Gọi $d$ là khoảng cách từ tâm $O$ của đường tròn $(O; R)$ đến đường thẳng $a$. Đường thẳng $a$ tiếp xúc với đường tròn khi
+N Câu hỏi khái niệm, không cần hình.
+* $d = R$
+- $d < R$
+- $d > R$
+- $d = 2R$
+E Đường thẳng và đường tròn cắt nhau khi $d < R$, tiếp xúc nhau khi $d = R$, không giao nhau khi $d > R$.
+#NB t2 TD
+Q Cho đường thẳng $a$ là tiếp tuyến của đường tròn $(O)$ tại điểm $H$ (hình vẽ). Khẳng định nào sau đây đúng?
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'n'],H:[0,-2,'s'],X:[-3.2,-2],Y:[3.2,-2]},sg:['X Y','O H'],tx:[[3,-1.65,'a',{it:true}]]}
+* $OH \perp a$
+- $OH // a$
+- $OH$ tạo với $a$ một góc $60°$
+- $a$ đi qua tâm $O$
+E Tiếp tuyến của đường tròn vuông góc với bán kính đi qua tiếp điểm nên $OH \perp a$.
+#NB t4 TD
+Q Từ điểm $M$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $MA$, $MB$ với $A$, $B$ là các tiếp điểm (hình vẽ). Khẳng định nào sau đây luôn đúng?
+F {u:40,ci:[[0,0,2]],p:{O:[0,0,'w'],M:[5,0,'e'],A:[0.8,1.8330,'n'],B:[0.8,-1.8330,'s']},sg:['M A','M B','O A','O B','O M']}
+* $MA = MB$
+- $MA = OA$
+- $OM = AB$
+- $\widehat{AMB} = \widehat{AOB}$
+V [ok(dist(5,0,0.8,1.833),dist(5,0,0.8,-1.833)),ok(dist(5,0,0.8,1.833),2),ok(5,3.666),false]
+E Theo tính chất của hai tiếp tuyến cắt nhau, điểm $M$ cách đều hai tiếp điểm nên $MA = MB$.
+#TH t1 TD
+Q Cho đường tròn $(O; 6$ cm$)$ và đường thẳng $a$ cách $O$ một khoảng $4$ cm. Khẳng định nào sau đây đúng?
+N Bài so sánh hai số đo, không cần hình.
+* $a$ và $(O)$ cắt nhau, có hai điểm chung
+- $a$ và $(O)$ tiếp xúc nhau, có một điểm chung
+- $a$ và $(O)$ không giao nhau
+- $a$ và $(O)$ cắt nhau, chỉ có một điểm chung
+V [4<6,4===6,4>6,false]
+E Vì $d = 4$ cm nhỏ hơn $R = 6$ cm nên đường thẳng và đường tròn cắt nhau, có đúng hai điểm chung.
+#TH t2 TD,GQ
+Q Cho $MA$ là tiếp tuyến của đường tròn $(O)$ tại $A$, biết $OA = 5$ cm, $OM = 13$ cm (hình vẽ). Độ dài $MA$ là
+F {u:20,ci:[[0,0,5]],p:{O:[0,0,'sw'],A:[0,5,'n'],M:[12,5,'ne']},sg:['O A','A M','O M'],an:['O A M v'],tx:[[-1.3,2.5,'5 cm'],[6.8,1.7,'13 cm']]}
+* $12$ cm
+- $8$ cm
+- $18$ cm
+- $\sqrt{194}$ cm
+V [12,8,18,sq(194)].map(v=>ok(v,sq(169-25)))
+E Vì $MA$ là tiếp tuyến tại $A$ nên $OA \perp MA$. Theo định lí Pythagore, $MA = \sqrt{13^2 - 5^2} = 12$ (cm). Phương án @4 cộng hai bình phương thay vì trừ.
+#TH t4 TD,GQ
+Q Hai tiếp tuyến của đường tròn $(O)$ tại $A$ và $B$ cắt nhau tại $M$, biết $\widehat{AMB} = 50°$ (hình vẽ). Số đo góc $AOB$ là
+F {u:40,ci:[[0,0,2]],p:{O:[0,0,'w'],M:[4.732,0,'e'],A:pc(0,0,2,65,'n'),B:pc(0,0,2,-65,'s')},sg:['M A','M B','O A','O B'],an:['O A M v','O B M v','A M B 50° 0.9']}
+* $130°$
+- $50°$
+- $100°$
+- $65°$
+V [130,50,100,65].map(v=>v===360-180-50)
+E Ta có $\widehat{OAM} = \widehat{OBM} = 90°$. Tổng các góc của tứ giác $OAMB$ bằng $360°$ nên $\widehat{AOB} = 360° - 90° - 90° - 50° = 130°$. Phương án @4 là số đo góc $AOM$.
+#TH t6 MH,GQ tt
+Q Một đồng xu hình tròn bán kính $1,2$ cm nằm trên tờ giấy có một đường kẻ thẳng. Đồng xu che khuất một phần của đường kẻ khi tâm đồng xu cách đường kẻ
+N Bài so sánh khoảng cách với bán kính, không cần hình.
+* $1$ cm
+- $1,2$ cm
+- $1,5$ cm
+- $2,4$ cm
+V [1,1.2,1.5,2.4].map(d=>d<1.2)
+E Đồng xu che khuất một phần đường kẻ khi đường tròn viền ngoài cắt đường kẻ, tức là khoảng cách từ tâm đến đường kẻ nhỏ hơn $1,2$ cm. Khoảng cách đúng $1,2$ cm thì chỉ tiếp xúc.
+#TH t3 TD
+Q Cho tam giác $ABC$ vuông tại $A$ và đường cao $AH$. Vẽ đường tròn tâm $B$ bán kính $BA$ (hình vẽ). Đường thẳng nào sau đây là tiếp tuyến của đường tròn đó?
+F {u:36,ci:[[0,0,2.5]],p:{B:[0,0,'w'],A:pc(0,0,2.5,53.13,'n'),C:[4.1667,0,'e'],H:[1.5,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v']}
+* $AC$
+- $AH$
+- $BC$
+- $AB$
+E Đường thẳng $AC$ đi qua điểm $A$ của đường tròn $(B; BA)$ và vuông góc với bán kính $BA$ nên là tiếp tuyến của đường tròn. Đường thẳng $AH$ cũng đi qua $A$ nhưng không vuông góc với $BA$.
+#TH t1 TD,GQ
+Q Cho đường tròn $(O; 4$ cm$)$ và ba đường thẳng $a$, $b$, $c$ lần lượt cách $O$ các khoảng $3$ cm, $4$ cm, $5$ cm. Xét tính đúng sai của các khẳng định sau:
+N Bài so sánh khoảng cách với bán kính, học sinh tự vẽ.
++ Đường thẳng $a$ cắt đường tròn $(O)$. || $3 < 4$ nên $a$ và $(O)$ cắt nhau.
++ Đường thẳng $b$ là tiếp tuyến của $(O)$. || Khoảng cách từ $O$ đến $b$ bằng bán kính nên $b$ tiếp xúc với $(O)$.
+- Đường thẳng $c$ và $(O)$ có đúng một điểm chung. || $5 > 4$ nên $c$ và $(O)$ không có điểm chung.
++ Đường thẳng $a$ cắt $(O)$ theo một dây dài $2\sqrt{7}$ cm. || Nửa dây dài $\sqrt{4^2 - 3^2} = \sqrt{7}$ (cm) nên dây dài $2\sqrt{7}$ cm.
+V [3<4,4===4,5===4,ok(2*sq(16-9),2*sq(7))]
+#VD t6 MH,GQ tt
+Q Một hồ nước hình tròn tâm $O$ bán kính $15$ m. Một người đứng tại $M$ cách tâm hồ $25$ m, nhìn theo hai tia $MA$, $MB$ vừa chạm bờ hồ tại $A$ và $B$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:44,ci:[[0,0,2.1]],p:{O:[0,0,'w'],M:[3.5,0,'e'],A:[1.26,1.68,'n'],B:[1.26,-1.68,'s']},sg:['M A','M B','O A','O M'],an:['O A M v'],tx:[[0.2,1.05,'15 m'],[1.35,-0.3,'25 m']]}
++ $\widehat{MAO} = 90°$. || Đường thẳng $MA$ tiếp xúc với đường tròn $(O)$ tại $A$ nên $OA \perp MA$.
+- $MA = 15$ m. || $MA = \sqrt{25^2 - 15^2} = 20$ (m).
++ $MB = 20$ m. || Theo tính chất hai tiếp tuyến cắt nhau, $MB = MA = 20$ m.
++ Điểm gần $M$ nhất trên bờ hồ cách $M$ là $10$ m. || Điểm đó là giao điểm của đoạn $OM$ với đường tròn, cách $M$ một khoảng $25 - 15 = 10$ (m).
+V [true,ok(sq(625-225),15),ok(sq(625-225),20),ok(25-15,10)]
+#TH t2 TD,GQ
+Q Hai đường thẳng song song $a$ và $b$ cùng tiếp xúc với đường tròn $(O; 3,5$ cm$)$ (hình vẽ). Tính khoảng cách giữa $a$ và $b$ (đơn vị: cm).
+F {u:40,ci:[[0,0,2]],p:{O:[0,0,'e'],A:[0,2,'n'],B:[0,-2,'s'],X:[-3.2,2],Y:[3.2,2],Z:[-3.2,-2],T:[3.2,-2]},sg:['X Y','Z T'],ds:['A B'],tx:[[3,2.35,'a',{it:true}],[3,-1.65,'b',{it:true}]]}
+A 7
+V 2*3.5
+E Gọi $A$, $B$ là hai tiếp điểm. Ta có $OA \perp a$, $OB \perp b$ và $a // b$ nên $A$, $O$, $B$ thẳng hàng. Khoảng cách giữa hai đường thẳng là $AB = 2 · 3,5 = 7$ (cm).
+#TH t4 TD,GQ
+Q Từ điểm $M$ kẻ hai tiếp tuyến $MA$, $MB$ đến đường tròn $(O; 6$ cm$)$ ($A$, $B$ là các tiếp điểm), biết $MA = 8$ cm. Tính chu vi tứ giác $MAOB$ (đơn vị: cm).
+N Học sinh tự vẽ hình.
+A 28
+V 2*(6+8)
+E Ta có $MB = MA = 8$ cm (hai tiếp tuyến cắt nhau), $OA = OB = 6$ cm. Chu vi là $8 + 6 + 6 + 8 = 28$ (cm).
+#VD t4 TD,GQ
+Q Hai tiếp tuyến của đường tròn $(O; 3$ cm$)$ tại $A$ và $B$ cắt nhau tại $M$, biết $\widehat{AMB} = 60°$ (hình vẽ). Tính độ dài $OM$ (đơn vị: cm).
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'w'],M:[4,0,'e'],A:pc(0,0,2,60,'n'),B:pc(0,0,2,-60,'s')},sg:['M A','M B','O A','O B','O M'],an:['O A M v','O B M v'],tx:[[0.05,1,'3 cm']]}
+A 6
+V rd(3/sn(30),8)
+E Theo tính chất hai tiếp tuyến cắt nhau, $MO$ là tia phân giác của góc $AMB$ nên $\widehat{AMO} = 30°$. Tam giác $OAM$ vuông tại $A$ nên $OM = \dfrac{OA}{\sin 30°} = 6$ (cm).
+#VD t6 MH,GQ tt
+Q Một thùng phuy nằm ngang được đặt sát chân tường. Mặt cắt của thùng là đường tròn bán kính $11$ dm, tiếp xúc với cả mặt sàn và mặt tường thẳng đứng (hình vẽ). Tính khoảng cách từ tâm $O$ của đường tròn đến góc $P$ giữa tường và sàn (đơn vị: dm, làm tròn đến hàng phần mười).
+F {u:44,ci:[[2,2,2]],p:{P:[0,0,'sw'],O:[2,2,'ne'],A:[2,0,'s'],B:[0,2,'w'],X:[4.8,0],Y:[0,4.6]},sg:['P X','P Y','O A','O B'],ds:['O P'],an:['O A X v','O B P v'],tx:[[2.55,1,'11 dm']]}
+A 15,6
+V rd(11*sq(2),1)
+E Gọi $A$, $B$ là tiếp điểm với sàn và tường. Tứ giác $OAPB$ có ba góc vuông và $OA = OB = 11$ dm nên là hình vuông. Vậy $OP = 11\sqrt{2} ≈ 15,6$ (dm).
+
+## kha CDBADACB điều kiện để đường thẳng cắt, tiếp xúc đường tròn, tính độ dài và góc với tiếp tuyến, nhiều tiếp tuyến của một đường tròn và bài toán thực tế.
+#TH t1 TD,GQ
+Q Khoảng cách từ tâm $O$ của đường tròn $(O; 5)$ đến đường thẳng $a$ là $d = 2m - 1$ với $m ≥ \dfrac{1}{2}$. Đường thẳng $a$ cắt đường tròn khi
+N Bài lập bất đẳng thức, không cần hình.
+* $\dfrac{1}{2} ≤ m < 3$
+- $m > 3$
+- $m = 3$
+- $\dfrac{1}{2} ≤ m ≤ 3$
+V sol(m=>m>=0.5&&2*m-1<5,[m=>m>=0.5&&m<3,m=>m>3,m=>ok(m,3),m=>m>=0.5&&m<=3])
+E Đường thẳng cắt đường tròn khi $d < 5$, tức là $2m - 1 < 5$, hay $m < 3$. Kết hợp điều kiện ta có $\dfrac{1}{2} ≤ m < 3$. Khi $m = 3$ thì $a$ tiếp xúc với đường tròn.
+#TH t4 TD,GQ
+Q Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là các tiếp điểm), biết $MA = 6$ cm và $\widehat{AMB} = 60°$ (hình vẽ). Độ dài $AB$ là
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'w'],M:[4,0,'e'],A:pc(0,0,2,60,'n'),B:pc(0,0,2,-60,'s')},sg:['M A','M B','A B'],an:['A M B 60°'],tx:[[2.95,1.25,'6 cm']]}
+* $6$ cm
+- $3$ cm
+- $6\sqrt{3}$ cm
+- $12$ cm
+V [6,3,6*sq(3),12].map(v=>ok(v,2*6*sn(30)))
+E Ta có $MA = MB$ và $\widehat{AMB} = 60°$ nên tam giác $MAB$ đều. Vậy $AB = MA = 6$ cm.
+#VD t2 TD,GQ
+Q Cho đường tròn $(O; 4$ cm$)$ và hai điểm $A$, $B$ thuộc đường tròn sao cho $\widehat{AOB} = 60°$. Tiếp tuyến tại $A$ cắt tia $OB$ tại $C$ (hình vẽ). Diện tích tam giác $OAC$ là
+F {u:46,ci:[[0,0,2]],p:{O:[0,0,'w'],A:[2,0,'se'],B:pc(0,0,2,60,'nw'),C:[2,3.464,'ne']},sg:['O A','O C','A C'],an:['O A C v','A O C 60°'],tx:[[1,-0.35,'4 cm']]}
+* $8\sqrt{3}$ cm$^2$
+- $4\sqrt{3}$ cm$^2$
+- $16\sqrt{3}$ cm$^2$
+- $16$ cm$^2$
+V [8*sq(3),4*sq(3),16*sq(3),16].map(v=>ok(v,4*4*tn(60)/2))
+E Vì $AC$ là tiếp tuyến tại $A$ nên tam giác $OAC$ vuông tại $A$. Ta có $AC = OA · \tan 60° = 4\sqrt{3}$ (cm). Diện tích là $\dfrac{1}{2} · 4 · 4\sqrt{3} = 8\sqrt{3}$ (cm$^2$). Phương án @3 quên chia đôi.
+#VD t4 TD,GQ
+Q Cho đường tròn $(O; 6$ cm$)$ và điểm $M$ có $OM = 12$ cm. Kẻ hai tiếp tuyến $MA$, $MB$ với $A$, $B$ là các tiếp điểm; $AB$ cắt $OM$ tại $H$ (hình vẽ). Độ dài $AB$ là
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'w'],M:[4,0,'e'],A:pc(0,0,2,60,'n'),B:pc(0,0,2,-60,'s'),H:[1,0,'sw']},sg:['M A','M B','O A','O B','O M','A B'],an:['O A M v'],tx:[[0.05,1,'6 cm']]}
+* $6\sqrt{3}$ cm
+- $6$ cm
+- $12\sqrt{3}$ cm
+- $3\sqrt{3}$ cm
+V [6*sq(3),6,12*sq(3),3*sq(3)].map(v=>ok(v,2*6*sn(ac(6/12))))
+E Tam giác $OAM$ vuông tại $A$ có $\cos \widehat{AOM} = \dfrac{6}{12} = \dfrac{1}{2}$ nên $\widehat{AOM} = 60°$. Tam giác $OAB$ cân tại $O$ có $OM$ là phân giác nên $OM \perp AB$ và $H$ là trung điểm $AB$. Ta có $AH = 6 · \sin 60° = 3\sqrt{3}$ (cm), $AB = 6\sqrt{3}$ (cm).
+#VD t3 TD,GQ
+Q Cho đường tròn $(O; 5$ cm$)$ và dây $AB = 8$ cm. Đường thẳng qua $O$ vuông góc với $AB$ tại $H$ cắt tiếp tuyến tại $A$ của đường tròn ở $C$ (hình vẽ). Khẳng định nào sau đây đúng?
+F {u:22,ci:[[0,0,5]],p:{O:[0,0,'w'],H:[3,0,'sw'],A:[3,4,'n'],B:[3,-4,'s'],C:[8.333,0,'e']},sg:['A B','O C','O A','O B','A C','B C'],an:['A H C v','O A C v']}
+* $CB$ là tiếp tuyến của $(O)$ và $OC = \dfrac{25}{3}$ cm
+- $CB$ là tiếp tuyến của $(O)$ và $OC = \dfrac{25}{4}$ cm
+- $CB$ là tiếp tuyến của $(O)$ và $OC = \dfrac{20}{3}$ cm
+- $CB$ cắt $(O)$ tại hai điểm và $OC = \dfrac{25}{3}$ cm
+V [25/3,25/4,20/3,0].map(v=>ok(v,5/cs(as(4/5))))
+E Tam giác $OAB$ cân tại $O$, $OH$ là đường cao nên là tia phân giác. Do đó $\triangle OAC = \triangle OBC$ (c.g.c), $\widehat{OBC} = \widehat{OAC} = 90°$, $CB$ là tiếp tuyến của $(O)$.
+E Ta có $AH = 4$ cm, $OH = \sqrt{5^2 - 4^2} = 3$ (cm), $\cos \widehat{AOC} = \dfrac{OH}{OA} = \dfrac{OA}{OC}$ nên $OC = \dfrac{5^2}{3} = \dfrac{25}{3}$ (cm).
+#TH t1 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho đường tròn $(I; 2)$ với $I(3; 2)$ (hình vẽ). Khẳng định nào sau đây đúng?
+F oxy(5.6,{u:30,ci:[[3,2,2]],p:{I:[3,2,'ne'],X1:[-1.2,0],Y1:[0,-1.2],Y2:[0,5],}})
+* Đường tròn tiếp xúc với trục $Ox$ và không giao với trục $Oy$
+- Đường tròn tiếp xúc với cả hai trục toạ độ
+- Đường tròn cắt trục $Ox$ và tiếp xúc với trục $Oy$
+- Đường tròn không giao với cả hai trục toạ độ
+V [2===2&&3>2,3===2,2>2,2>2&&3>2]
+E Khoảng cách từ $I(3; 2)$ đến trục $Ox$ là $2$, bằng bán kính, nên đường tròn tiếp xúc với $Ox$. Khoảng cách từ $I$ đến trục $Oy$ là $3 > 2$ nên đường tròn không giao với $Oy$.
+#VD t6 MH,GQ tt
+Q Một trạm đo tiếng ồn đặt tại $O$ ghi nhận được âm thanh từ các vị trí cách trạm không quá $500$ m. Một đường sắt thẳng cách trạm $400$ m (hình vẽ). Đoạn đường sắt mà từ đó trạm ghi nhận được tiếng tàu dài
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'n'],H:[0,-1.6,'nw'],A:[-1.2,-1.6,'sw'],B:[1.2,-1.6,'se'],X:[-3,-1.6],Y:[3,-1.6]},sg:['X Y'],ds:['O H','O A'],an:['O H B v'],tx:[[0.58,-0.75,'400 m'],[-1.25,-0.65,'500 m']]}
+* $600$ m
+- $300$ m
+- $800$ m
+- $1000$ m
+V 2*sq(500*500-400*400)
+E Đường sắt cắt đường tròn $(O; 500$ m$)$ tại $A$ và $B$. Kẻ $OH \perp AB$, $H$ là trung điểm $AB$, $AH = \sqrt{500^2 - 400^2} = 300$ (m). Vậy đoạn cần tìm dài $AB = 600$ m.
+#VD t6 MH,GQ tt
+Q Coi Trái Đất là hình cầu bán kính $6400$ km. Từ đỉnh $M$ của một ngọn núi cao $2$ km, điểm xa nhất trên mặt biển có thể nhìn thấy là tiếp điểm của tiếp tuyến kẻ từ $M$ đến đường tròn tâm $O$ biểu diễn mặt biển (hình vẽ, không đúng tỉ lệ). Khoảng cách từ $M$ đến điểm đó (làm tròn đến hàng đơn vị) là
+F {u:44,ci:[[0,0,2]],p:{O:[0,0,'s'],M:[0,2.8,'n'],A:[1.4286,1.3997,'ne'],N:[0,2,'nw']},sg:['O M','M A','O A'],an:['O A M v'],tx:[[1.15,0.25,'6400 km']]}
+* $160$ km
+- $113$ km
+- $80$ km
+- $320$ km
+V rd(sq(6402**2-6400**2))
+E Gọi $A$ là tiếp điểm, $OA \perp MA$. Ta có $OM = 6402$ km nên $MA = \sqrt{6402^2 - 6400^2} = \sqrt{2 · (6402 + 6400)} ≈ 160$ (km).
+#VD t4 TD,GQ
+Q Cho $SA$, $SB$ là hai tiếp tuyến của đường tròn $(O)$ ($A$, $B$ là các tiếp điểm), $SA = 10$ cm, $\widehat{ASB} = 60°$. Gọi $M$ là một điểm thuộc cung nhỏ $AB$ ($M$ khác $A$, $B$). Tiếp tuyến của $(O)$ tại $M$ cắt $SA$ tại $E$, cắt $SB$ tại $F$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F (()=>{const S=[4,0],A=pc(0,0,2,60),B=pc(0,0,2,-60),M=pc(0,0,2,18),T=[M[0]-M[1],M[1]+M[0]];return{u:50,ci:[[0,0,2]],p:{O:[0,0,'w'],S:[4,0,'e'],A:[...A,'n'],B:[...B,'s'],M:[...M,'w'],E:xl(M,T,S,A,'ne'),F:xl(M,T,S,B,'se')},sg:['S A','S B','E F','O A','O B'],ds:['O E','O F']}})()
++ $EM = EA$. || $EM$, $EA$ là hai tiếp tuyến cắt nhau tại $E$ nên $EM = EA$.
++ Chu vi tam giác $SEF$ bằng $20$ cm. || $EF = EM + MF = EA + FB$ nên chu vi là $SE + EA + FB + SF = SA + SB = 20$ (cm).
++ $\widehat{EOF} = 60°$. || $OE$, $OF$ là các tia phân giác của góc $AOM$, $MOB$ nên $\widehat{EOF} = \dfrac{1}{2}\widehat{AOB} = \dfrac{1}{2} · 120° = 60°$.
+- Độ dài $EF$ có thể bằng $10$ cm. || $EF < SE + SF$ nên $EF$ nhỏ hơn nửa chu vi tam giác $SEF$, tức là $EF < 10$ cm.
+V [true,ok(10+10,20),ok((180-60)/2,60),day(1,119).some(t=>10*tn(30)*(tn(t/2)+tn((120-t)/2))>=10)]
+#VD t6 MH,GQ tt
+Q Một ống nước lớn có mặt cắt là đường tròn tâm $O$ bán kính $20$ cm, đặt tiếp xúc với mặt sàn tại $A$ và với mặt tường thẳng đứng tại $B$; $P$ là góc giữa tường và sàn (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:44,ci:[[2,2,2]],p:{P:[0,0,'sw'],O:[2,2,'ne'],A:[2,0,'s'],B:[0,2,'w'],X:[4.8,0],Y:[0,4.6]},sg:['P X','P Y','O A','O B'],an:['O A X v','O B P v'],tx:[[2.6,1,'20 cm']]}
++ Tứ giác $OAPB$ là hình vuông. || $\widehat{A} = \widehat{B} = \widehat{P} = 90°$ và $OA = OB$.
++ Hai tiếp điểm $A$ và $B$ cách nhau khoảng $28,3$ cm. || $AB = 20\sqrt{2} ≈ 28,3$ (cm).
+- Điểm gần $P$ nhất trên ống cách $P$ hơn $10$ cm. || Khoảng cách đó là $OP - 20 = 20\sqrt{2} - 20 ≈ 8,3$ (cm).
++ Đặt một thanh gỗ sát tường, ống phải dịch ra để vẫn chạm sàn và chạm thanh gỗ. Nếu thanh dày $5$ cm và cao hơn ống thì tâm $O$ cách tường $25$ cm. || Mặt thanh gỗ cách tường $5$ cm, tâm cách mặt thanh gỗ $20$ cm nên cách tường $25$ cm.
+V [true,rd(20*sq(2),1)===28.3,20*sq(2)-20>10,5+20===25]
+#TH t2 TD,GQ
+Q Đường tròn $(I; r)$ tiếp xúc với cả bốn cạnh của một hình vuông cạnh $9$ cm (hình vẽ). Tính $r$ (đơn vị: cm).
+F {u:46,ci:[[2,2,2]],p:{A:[0,0,'sw'],B:[4,0,'se'],C:[4,4,'ne'],D:[0,4,'nw'],I:[2,2,'n']},sg:['A B','B C','C D','D A'],tx:[[2,-0.4,'9 cm']]}
+A 4,5
+V 9/2
+E Tâm $I$ cách đều hai cạnh đối diện, khoảng cách giữa hai cạnh này là $9$ cm. Bán kính bằng khoảng cách từ $I$ đến mỗi cạnh nên $r = 9 : 2 = 4,5$ (cm).
+#VD t5 TD,GQ
+Q Cho đường tròn $(O)$ đường kính $AB$. Tiếp tuyến tại một điểm $P$ của đường tròn cắt tiếp tuyến tại $A$ ở $M$, cắt tiếp tuyến tại $B$ ở $N$ (hình vẽ). Biết $MA = 4$ cm, $NB = 9$ cm. Tính bán kính của đường tròn (đơn vị: cm).
+F {u:24,ci:[[0,0,6]],p:{O:[0,0,'s'],A:[-6,0,'w'],B:[6,0,'e'],M:[-6,4,'nw'],N:[6,9,'ne'],P:[-2.3077,5.5385,'n']},sg:['A B','A M','B N','M N'],an:['M A O v','N B O v'],tx:[[-7.4,2,'4 cm'],[7.4,4.5,'9 cm']]}
+A 6
+V sq(13*13-25)/2
+E Theo tính chất hai tiếp tuyến cắt nhau, $MP = MA = 4$ cm, $NP = NB = 9$ cm nên $MN = 13$ cm.
+E Kẻ $MK \perp BN$ tại $K$. Tứ giác $AMKB$ là hình chữ nhật nên $MK = AB$, $NK = 9 - 4 = 5$ (cm). Do đó $AB = \sqrt{13^2 - 5^2} = 12$ (cm), bán kính là $6$ cm.
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm, $AC = 8$ cm. Đường tròn $(I; r)$ nằm trong tam giác và tiếp xúc với cả ba cạnh (hình vẽ). Tính $r$ (đơn vị: cm).
+F {u:36,ci:[[2,2,2]],p:{A:[0,0,'sw'],B:[0,6,'n'],C:[8,0,'se'],I:[2,2,'ne']},sg:['A B','B C','C A'],an:['B A C v'],tx:[[-0.75,3,'6 cm'],[4.3,-0.5,'8 cm']]}
+A 2
+V 6*8/(6+8+10)
+E Ta có $BC = \sqrt{6^2 + 8^2} = 10$ (cm). Khoảng cách từ $I$ đến mỗi cạnh bằng $r$ nên diện tích tam giác $ABC$ bằng tổng diện tích ba tam giác $IAB$, $IBC$, $ICA$: $\dfrac{1}{2} · 6 · 8 = \dfrac{1}{2}r(6 + 10 + 8)$.
+E Suy ra $24 = 12r$, $r = 2$ (cm).
+#VD t6 MH,GQ tt
+Q Một ống tròn được đặt vào rãnh chữ V có góc ở đáy bằng $60°$. Mặt cắt của ống là đường tròn bán kính $3$ cm tiếp xúc với hai cạnh của rãnh (hình vẽ). Tính khoảng cách từ đỉnh $V$ của rãnh đến điểm cao nhất của ống (đơn vị: cm), biết hai cạnh rãnh nghiêng đều hai bên phương thẳng đứng.
+F {u:44,ci:[[0,3,1.5]],p:{V:[0,0,'s'],O:[0,3,'w'],T:[0,4.5,'n'],A:[1.299,2.25],X:[-2.2,3.81],Y:[2.2,3.81]},sg:['V X','V Y','O A'],ds:['V T'],an:['Y V X - 0.7','O A V v'],tx:[[0.85,3,'3 cm'],[0.3,1.05,'60°']]}
+A 9
+V rd(3/sn(30)+3,8)
+E Gọi $O$ là tâm đường tròn, $A$ là một tiếp điểm. $VO$ là tia phân giác của góc $60°$ nên $\widehat{OVA} = 30°$. Tam giác $OAV$ vuông tại $A$ nên $VO = \dfrac{3}{\sin 30°} = 6$ (cm).
+E Điểm cao nhất của ống cách $O$ một khoảng $3$ cm về phía trên nên cách $V$ là $6 + 3 = 9$ (cm).
+
+## gioi ABCDDCBA bài toán ngược và bài toán nhỏ nhất với tiếp tuyến, đường tròn tiếp xúc với các cạnh của đa giác và mô hình hoá tình huống thực tế về góc nhìn, dây quấn, gieo đồng xu.
+#TH t1 TD,GQ
+Q Cho hai đường thẳng song song $a$, $b$ cách nhau $10$ cm và điểm $O$ nằm giữa hai đường thẳng, cách $a$ một khoảng $4$ cm. Đường tròn $(O; R)$ cắt $a$ và không giao với $b$ khi
+N Học sinh tự vẽ hai đường thẳng song song.
+* $4$ cm $< R < 6$ cm
+- $4$ cm $≤ R ≤ 6$ cm
+- $R > 6$ cm
+- $0 < R < 4$ cm
+V sol(R=>R>4&&R<6,[R=>R>4&&R<6,R=>R>=4&&R<=6,R=>R>6,R=>R>0&&R<4])
+E Khoảng cách từ $O$ đến $b$ là $10 - 4 = 6$ (cm). Đường tròn cắt $a$ khi $R > 4$ cm, không giao với $b$ khi $R < 6$ cm. Vậy $4$ cm $< R < 6$ cm.
+#VD t4 TD,GQ
+Q Hai tiếp tuyến của đường tròn $(O)$ tại $A$ và $B$ cắt nhau tại $M$; $OM$ cắt $AB$ tại $H$. Biết $OH = 2$ cm, $HM = 6$ cm (hình vẽ). Bán kính của đường tròn là
+F {u:32,ci:[[0,0,4]],p:{O:[0,0,'w'],M:[8,0,'e'],A:[2,3.4641,'n'],B:[2,-3.4641,'s'],H:[2,0,'sw']},sg:['M A','M B','O A','O B','O M','A B'],an:['O A M v'],tx:[[1.25,0.35,'2 cm'],[5,-0.6,'6 cm']]}
+* $4$ cm
+- $2\sqrt{3}$ cm
+- $4\sqrt{3}$ cm
+- $8$ cm
+V [4,2*sq(3),4*sq(3),8].map(v=>ok(v,sq(2*8)))
+E Tam giác $OAB$ cân tại $O$, $OM$ là tia phân giác nên $OM \perp AB$ tại $H$. Trong tam giác $OAM$ vuông tại $A$: $\cos \widehat{AOM} = \dfrac{OH}{OA} = \dfrac{OA}{OM}$, suy ra $OA^2 = OH · OM = 2 · 8 = 16$. Vậy bán kính là $4$ cm. Phương án @2 là độ dài $AH$.
+#VD t5 TD,GQ
+Q Cho hình thoi $ABCD$ có hai đường chéo $AC = 16$ cm, $BD = 12$ cm cắt nhau tại $O$. Đường tròn tâm $O$ tiếp xúc với cả bốn cạnh của hình thoi (hình vẽ) có bán kính bằng
+F {u:22,ci:[[0,0,4.8]],p:{A:[-8,0,'w'],B:[0,6,'n'],C:[8,0,'e'],D:[0,-6,'s'],O:[0,0,'ne']},sg:['A B','B C','C D','D A','A C','B D']}
+* $4,8$ cm
+- $5$ cm
+- $9,6$ cm
+- $6$ cm
+V 6*8/sq(100)
+E Ta có $OA = 8$ cm, $OB = 6$ cm và tam giác $OAB$ vuông tại $O$ nên $AB = 10$ cm. Kẻ $OH \perp AB$ thì bán kính bằng $OH$. Từ $\dfrac{1}{2}OH · AB = \dfrac{1}{2}OA · OB$ suy ra $OH = \dfrac{8 · 6}{10} = 4,8$ (cm). Phương án @3 là đường kính.
+#VD t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 15$ cm, $AC = 20$ cm, đường cao $AH$. Từ $B$ và $C$ kẻ các tiếp tuyến $BD$, $CE$ (khác $BC$) đến đường tròn $(A; AH)$, với $D$, $E$ là các tiếp điểm (hình vẽ). Tổng $BD + CE$ bằng
+F (()=>{const B=[0,0],C=[25,0],A=[9,12],H=[9,0],rf=(P,U,V)=>{const t=((P[0]-U[0])*(V[0]-U[0])+(P[1]-U[1])*(V[1]-U[1]))/((V[0]-U[0])**2+(V[1]-U[1])**2);return[2*(U[0]+t*(V[0]-U[0]))-P[0],2*(U[1]+t*(V[1]-U[1]))-P[1]]};return{u:12,ci:[[9,12,12]],p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],H:[...H,'s'],D:[...rf(H,A,B),'w'],E:[...rf(H,A,C),'ne']},sg:['A B','B C','C A','A H','B D','C E'],an:['B A C v','A H C v']}})()
+* $25$ cm
+- $24$ cm
+- $35$ cm
+- $12$ cm
+V sq(225+400)
+E Vì $BC \perp AH$ tại $H$ nên $BC$ là tiếp tuyến của $(A; AH)$. Theo tính chất hai tiếp tuyến cắt nhau, $BD = BH$, $CE = CH$. Do đó $BD + CE = BH + CH = BC = \sqrt{15^2 + 20^2} = 25$ (cm). Phương án @4 là bán kính $AH$.
+#VD t1 TD,GQ
+Q Trong mặt phẳng toạ độ $Oxy$, đường thẳng $d$ đi qua $A(6; 0)$ và $B(0; 8)$ tiếp xúc với đường tròn $(O; r)$ (hình vẽ). Giá trị của $r$ là
+F oxy(9.4,{u:20,ci:[[0,0,4.8]],p:{A:[6,0,'ne'],B:[0,8,'e'],X1:[-6,0],Y1:[0,-6],P:[-0.7,8.933],Q:[7.6,-2.133]},sg:['P Q'],tx:[[7.9,-1.5,'d',{it:true}]]})
+* $4,8$
+- $5$
+- $10$
+- $2,4$
+V dl(8,6,-48,0,0)
+E Tam giác $OAB$ vuông tại $O$ có $OA = 6$, $OB = 8$, $AB = 10$. Kẻ $OH \perp AB$ thì $r = OH = \dfrac{OA · OB}{AB} = \dfrac{6 · 8}{10} = 4,8$.
+#VD t4 TD,GQ
+Q Một đường tròn nằm trong tam giác $ABC$, tiếp xúc với các cạnh $BC$, $CA$, $AB$ lần lượt tại $D$, $E$, $F$. Biết $AB = 7$ cm, $BC = 9$ cm, $CA = 8$ cm (hình vẽ). Độ dài $BD$ là
+F (()=>{const x=(49+81-64)/18,y=Math.sqrt(49-x*x),r=9*y/24,D=[4,0],I=[4,r],A=[x,y],un=(P,Q,k)=>{const L=Math.hypot(Q[0]-P[0],Q[1]-P[1]);return[P[0]+(Q[0]-P[0])*k/L,P[1]+(Q[1]-P[1])*k/L]};return{u:40,ci:[[4,r,r]],p:{A:[...A,'n'],B:[0,0,'sw'],C:[9,0,'se'],D:[4,0,'s'],E:[...un([9,0],A,5),'ne'],F:[...un([0,0],A,4),'nw']},sg:['A B','B C','C A']}})()
+* $4$ cm
+- $5$ cm
+- $3$ cm
+- $4,5$ cm
+V (7+9-8)/2
+E Theo tính chất hai tiếp tuyến cắt nhau: $AE = AF$, $BF = BD$, $CD = CE$. Đặt $BD = x$ thì $AF = 7 - x$, $CD = 9 - x$, do đó $CA = AE + CE = (7 - x) + (9 - x) = 8$. Suy ra $x = 4$ (cm). Phương án @2 là $CD$, phương án @3 là $AE$.
+#VD t6 MH,GQ tt
+Q Một bể phun nước hình tròn có bán kính $6$ m. Một máy ảnh đặt tại $M$ cách tâm bể $10$ m. Để chụp được toàn bộ mặt bể, góc quan sát của máy ảnh (góc giữa hai tiếp tuyến kẻ từ $M$ đến đường tròn viền bể) ít nhất phải khoảng (làm tròn đến độ)
+F {u:44,ci:[[0,0,2.1]],p:{O:[0,0,'w'],M:[3.5,0,'e'],A:[1.26,1.68,'n'],B:[1.26,-1.68,'s']},sg:['M A','M B','O A','O M'],an:['O A M v'],tx:[[0.25,1.05,'6 m'],[1.35,-0.3,'10 m']]}
+* $74°$
+- $37°$
+- $53°$
+- $62°$
+V [74,37,53,62].map(v=>v===rd(2*as(0.6)))
+E Gọi $MA$, $MB$ là hai tiếp tuyến. Ta có $\sin \widehat{AMO} = \dfrac{OA}{OM} = \dfrac{6}{10} = 0,6$ nên $\widehat{AMO} ≈ 36,87°$. Vì $MO$ là tia phân giác nên $\widehat{AMB} ≈ 74°$. Phương án @4 dùng nhầm tang.
+#VD t6 MH,GQ tt
+Q Một sợi dây được căng từ điểm $M$, vòng qua phía sau một cột tròn bán kính $10$ cm rồi trở về $M$. Điểm $M$ cách tâm cột $20$ cm (hình vẽ, phần dây in đậm màu xanh). Độ dài sợi dây (làm tròn đến hàng phần mười) là
+F {u:44,arc:[[0,0,2,-60,60],[0,0,2,60,300,'#1565c0',4]],p:{O:[0,0,'w'],M:[4,0,'e'],A:pc(0,0,2,60,'n'),B:pc(0,0,2,-60,'s')},sg:['M A 0 #1565c0','M B 0 #1565c0'],ds:['O A','O B','O M'],an:['O A M v'],tx:[[1.2,0.25,'20 cm'],[-0.05,1,'10 cm']]}
+* $76,5$ cm
+- $55,6$ cm
+- $97,5$ cm
+- $83,8$ cm
+V rd(2*sq(300)+240/180*Math.PI*10,1)
+E Gọi $A$, $B$ là hai tiếp điểm. $MA = MB = \sqrt{20^2 - 10^2} = 10\sqrt{3}$ (cm). $\cos \widehat{AOM} = \dfrac{1}{2}$ nên $\widehat{AOM} = 60°$, $\widehat{AOB} = 120°$.
+E Phần dây quấn quanh cột là cung lớn $AB$ có số đo $240°$, dài $\dfrac{240}{180} · π · 10 = \dfrac{40π}{3}$ (cm). Độ dài dây là $20\sqrt{3} + \dfrac{40π}{3} ≈ 76,5$ (cm). Phương án @2 dùng nhầm cung nhỏ.
+#VD t5 TD,GQ
+Q Cho nửa đường tròn $(O; 6$ cm$)$ đường kính $AB$ và hai tiếp tuyến tại $A$, $B$ nằm cùng phía với nửa đường tròn đối với $AB$. Tiếp tuyến tại một điểm $M$ của nửa đường tròn cắt hai tiếp tuyến đó lần lượt tại $C$ và $D$, biết $AC = 3$ cm (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:24,arc:[[0,0,6,0,180]],p:{O:[0,0,'s'],A:[-6,0,'sw'],B:[6,0,'se'],C:[-6,3,'nw'],D:[6,12,'ne'],M:[-3.6,4.8,'n']},sg:['A B','A C','B D','C D','O C','O D'],an:['C A O v','D B O v'],tx:[[-7.3,1.5,'3 cm']]}
++ $\widehat{COD} = 90°$. || $OC$, $OD$ là các tia phân giác của hai góc kề bù $AOM$ và $MOB$ nên $\widehat{COD} = 90°$.
++ $CD = 15$ cm. || Đặt $BD = x$, $CD = CM + MD = 3 + x$. Kẻ $CK \perp BD$: $(3 + x)^2 = 12^2 + (x - 3)^2$ nên $12x = 144$, $x = 12$. Vậy $CD = 15$ cm.
++ Diện tích tứ giác $ACDB$ bằng $90$ cm$^2$. || $ACDB$ là hình thang vuông có diện tích $\dfrac{(3 + 12) · 12}{2} = 90$ (cm$^2$).
+- Đường thẳng $AB$ cắt đường tròn đường kính $CD$ tại hai điểm. || Gọi $I$ là trung điểm $CD$, $OI$ là đường trung bình của hình thang nên $OI = 7,5$ cm và $OI \perp AB$. Bán kính cũng bằng $7,5$ cm nên $AB$ tiếp xúc với đường tròn tại $O$.
+V ((x)=>[ok(36+9+36+x*x,(3+x)**2),ok(3+x,15),ok((3+x)*12/2,90),(3+x)/2<(3+x)/2])(36/3)
+#VD t6 MH,GQ tt
+Q Một hồ nước hình tròn tâm $O$ bán kính $50$ m. Bạn Minh đứng tại $M$ cách tâm hồ $130$ m; $P$ là điểm trên bờ hồ xa $M$ nhất. Bạn đi thẳng từ $M$ đến tiếp điểm $A$ của một tiếp tuyến kẻ từ $M$ rồi đi dọc bờ hồ theo cung nhỏ $AP$ đến $P$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:46,arc:[[0,0,1.5,180,427.38],[0,0,1.5,67.38,180,'#1565c0',4]],p:{O:[0,0,'s'],M:[3.9,0,'e'],A:pc(0,0,1.5,67.38,'n'),P:[-1.5,0,'w']},sg:['M A 0 #1565c0','P M','O A'],an:['O A M v'],tx:[[2.5,-0.3,'130 m'],[-0.1,0.75,'50 m']]}
++ Đoạn $MA$ dài $120$ m. || $MA = \sqrt{130^2 - 50^2} = 120$ (m).
++ Điểm trên bờ hồ gần $M$ nhất cách $M$ là $80$ m. || $130 - 50 = 80$ (m).
+- Quãng đường Minh đi từ $M$ đến $P$ dài hơn $230$ m. || $\cos \widehat{AOM} = \dfrac{5}{13}$ nên $\widehat{AOM} ≈ 67,4°$, cung nhỏ $AP$ có số đo khoảng $112,6°$, dài khoảng $98,3$ m. Quãng đường khoảng $218,3$ m.
++ Từ $M$, Minh nhìn toàn bộ hồ dưới một góc khoảng $45°$. || $\sin \widehat{AMO} = \dfrac{5}{13}$ nên $\widehat{AMO} ≈ 22,6°$, góc nhìn là $2 · 22,6° ≈ 45°$.
+V [ok(sq(16900-2500),120),ok(130-50,80),120+(180-ac(5/13))/180*Math.PI*50>230,rd(2*as(5/13))===45]
+#VD t2 TD,GQ
+Q Từ điểm $M$ kẻ tiếp tuyến $MA$ đến đường tròn $(O; 8$ cm$)$ với $A$ là tiếp điểm, $MA = 15$ cm. Tính khoảng cách lớn nhất từ $M$ đến một điểm thuộc đường tròn (đơn vị: cm).
+N Học sinh tự vẽ hình.
+A 25
+V sq(64+225)+8
+E Tam giác $OAM$ vuông tại $A$ nên $OM = \sqrt{8^2 + 15^2} = 17$ (cm). Với $N$ thuộc đường tròn, $MN ≤ MO + ON = 17 + 8 = 25$ (cm), dấu bằng khi $O$ nằm giữa $M$ và $N$. Vậy khoảng cách lớn nhất là $25$ cm.
+#VD t4 TD,GQ
+Q Hai tiếp tuyến của đường tròn $(O; R)$ tại $A$ và $B$ cắt nhau tại $M$, biết $\widehat{AMB} = 60°$ và chu vi tam giác $MAB$ bằng $18$ cm. Tính $R^2$ (đơn vị: cm$^2$).
+N Học sinh tự vẽ hình.
+A 12
+V rd((6*tn(30))**2,8)
+E Tam giác $MAB$ có $MA = MB$ và $\widehat{AMB} = 60°$ nên đều, $MA = 18 : 3 = 6$ (cm). Tia $MO$ là phân giác nên $\widehat{AMO} = 30°$. Tam giác $OAM$ vuông tại $A$: $R = OA = 6 · \tan 30° = 2\sqrt{3}$ (cm). Vậy $R^2 = 12$.
+#VDC t5 TD,GQ
+Q Cho đường tròn $(O; 5$ cm$)$ và đường thẳng $d$ cách $O$ một khoảng $13$ cm. Từ điểm $M$ thay đổi trên $d$ kẻ hai tiếp tuyến $MA$, $MB$ đến đường tròn ($A$, $B$ là các tiếp điểm). Tính diện tích nhỏ nhất của tứ giác $MAOB$ (đơn vị: cm$^2$).
+N Điểm $M$ thay đổi, học sinh tự vẽ hình.
+A 60
+V 5*Math.min(...day(-50,50).map(k=>sq(169+(k/5)**2-25)))
+E Hai tam giác vuông $OAM$ và $OBM$ bằng nhau nên diện tích tứ giác $MAOB$ là $2 · \dfrac{1}{2} · OA · MA = 5 · MA$.
+E Ta có $MA = \sqrt{OM^2 - 25}$ nên diện tích nhỏ nhất khi $OM$ nhỏ nhất. Gọi $H$ là chân đường vuông góc kẻ từ $O$ đến $d$, $OM ≥ OH = 13$ cm, dấu bằng khi $M$ trùng $H$.
+E Khi đó $MA = \sqrt{169 - 25} = 12$ (cm), diện tích nhỏ nhất là $5 · 12 = 60$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Người ta gieo ngẫu nhiên một đồng xu hình tròn bán kính $1$ cm lên tờ giấy rộng có vẽ các đường thẳng song song cách đều nhau $5$ cm. Coi tâm đồng xu rơi vào mỗi vị trí giữa hai đường kẻ cạnh nhau là đồng khả năng. Tính xác suất để đồng xu không che khuất phần nào của các đường kẻ.
+N Vẽ sẵn dải thuận lợi sẽ lộ lời giải.
+A 0,6
+V (5-2*1)/5
+E Xét dải giữa hai đường kẻ cạnh nhau chứa tâm đồng xu, rộng $5$ cm. Đồng xu không che khuất đường kẻ nào khi khoảng cách từ tâm đến mỗi đường kẻ không nhỏ hơn $1$ cm.
+E Khi đó tâm nằm trong dải ở giữa có bề rộng $5 - 1 - 1 = 3$ (cm). Xác suất cần tìm là $\dfrac{3}{5} = 0,6$.

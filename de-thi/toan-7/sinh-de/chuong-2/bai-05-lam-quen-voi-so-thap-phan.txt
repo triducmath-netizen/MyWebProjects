@@ -1,0 +1,310 @@
+@chapter Chương II. Số thực
+@topic Bài 5. Làm quen với số thập phân vô hạn tuần hoàn
+@file bai-05-lam-quen-voi-so-thap-phan
+@slug bai05-lam-quen-voi-so-thap-phan
+@hinh bai-05
+@t1 Nhận biết số thập phân hữu hạn, vô hạn tuần hoàn | Số thập phân hữu hạn và vô hạn tuần hoàn
+@t2 Tìm chu kì, viết gọn, xác định chữ số | Chu kì của số thập phân vô hạn tuần hoàn
+@t3 Đổi giữa phân số và số thập phân | Dạng thập phân của số hữu tỉ
+@t4 Làm tròn số với độ chính xác cho trước | Làm tròn số thập phân
+@t5 Ước lượng kết quả phép tính | Làm tròn số để ước lượng
+@t6 Bài toán thực tế về số thập phân | Vận dụng số thập phân và làm tròn số
+
+## tb CABDBADC nhận biết số thập phân hữu hạn, vô hạn tuần hoàn, chu kì; làm tròn số và ước lượng ở mức cơ bản.
+#NB t1 TD
+Q Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?
+* $[7|20]$
+- $[5|6]$
+- $[4|9]$
+- $[8|15]$
+V [20,6,9,15].map(b=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return b===1})
+E Các phân số đã tối giản. Mẫu $20 = 2^2 · 5$ chỉ có ước nguyên tố $2$ và $5$ nên $[7|20] = 0,35$ là số thập phân hữu hạn. Các mẫu $6$; $9$; $15$ đều có ước nguyên tố $3$.
+#NB t2 TD
+Q Số thập phân vô hạn tuần hoàn $1,2666…$ được viết gọn là
+* $1,2(6)$
+- $1,(26)$
+- $1,(6)$
+- $1,(266)$
+V ['1.2'+'6'.repeat(9),'1.'+'26'.repeat(9),'1.'+'6'.repeat(9),'1.'+'266'.repeat(9)].map(s=>/^1\.26+$/.test(s))
+E Sau chữ số $2$ ở hàng phần mười, chữ số $6$ lặp lại mãi nên chu kì là $6$. Vậy số đã cho viết gọn là $1,2(6)$. Phương án @2 là số $1,2626…$.
+#NB t4 TD
+Q Làm tròn số $8,1467$ với độ chính xác $0,05$, ta được
+* $8,1$
+- $8,15$
+- $8,2$
+- $8,147$
+V Math.round(81.467)/10
+E Độ chính xác $0,05$ nghĩa là làm tròn đến hàng phần mười. Chữ số hàng phần trăm là $4 < 5$ nên $8,1467 ≈ 8,1$. Phương án @2 làm tròn đến hàng phần trăm.
+#TH t3 TD
+Q Số thập phân $0,45$ viết dưới dạng phân số tối giản là
+* $[9|20]$
+- $[45|10]$
+- $[4|5]$
+- $[9|2]$
+V 0.45
+E Ta có $0,45 = [45|100] = [9|20]$.
+#TH t1 TD
+Q Khẳng định nào sau đây đúng?
+* Mọi số hữu tỉ đều viết được dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn.
+- Mọi phân số có mẫu khác $1$ đều viết được dưới dạng số thập phân hữu hạn.
+- Số thập phân vô hạn tuần hoàn không phải là số hữu tỉ.
+- Số thập phân hữu hạn không phải là số hữu tỉ.
+E Phương án @1 là tính chất đã học. Phương án @2 sai, chẳng hạn $[1|3] = 0,(3)$. Phương án @3 sai vì $0,(3) = [1|3]$ là số hữu tỉ. Phương án @4 sai, chẳng hạn $0,5 = [1|2]$.
+#TH t2 TD
+Q Chữ số thập phân thứ $15$ của số $0,(27)$ là
+* $2$
+- $7$
+- $0$
+- $5$
+V Number('27'.repeat(20)[14])
+E Chu kì $27$ gồm hai chữ số: các chữ số ở vị trí lẻ là $2$, ở vị trí chẵn là $7$. Vì $15$ là số lẻ nên chữ số cần tìm là $2$.
+#TH t5 MH,GQ tt
+Q Cô Hà mua $4,9$ m vải, giá mỗi mét là $119,8$ nghìn đồng. Làm tròn mỗi số đến hàng đơn vị rồi nhân, cô ước lượng số tiền phải trả khoảng
+* $600$ nghìn đồng
+- $480$ nghìn đồng
+- $500$ nghìn đồng
+- $595$ nghìn đồng
+V Math.round(4.9)*Math.round(119.8)
+E Ta có $4,9 ≈ 5$ và $119,8 ≈ 120$ nên số tiền khoảng $5 · 120 = 600$ (nghìn đồng). Phương án @4 lấy $119$ thay cho $120$.
+#TH t4 TD,MH tt
+Q Một trường học có $1847$ học sinh. Khi viết bài giới thiệu, ban biên tập làm tròn số học sinh với độ chính xác $50$. Số được viết trong bài là
+* $1800$
+- $1850$
+- $1900$
+- $1840$
+V Math.round(18.47)*100
+E Làm tròn với độ chính xác $50$ là làm tròn đến hàng trăm. Chữ số hàng chục là $4 < 5$ nên $1847 ≈ 1800$. Phương án @2 làm tròn đến hàng chục.
+#TH t3 TD
+Q Cho số hữu tỉ $a = [5|12]$.
++ Số $a$ viết được dưới dạng số thập phân vô hạn tuần hoàn. || Phân số $[5|12]$ tối giản, mẫu $12 = 2^2 · 3$ có ước nguyên tố $3$ khác $2$ và $5$.
+- $a = 0,4(16)$. || Đặt phép chia: $5 : 12 = 0,41666… = 0,41(6)$.
++ Chu kì của $a$ là $6$. || Vì $a = 0,41(6)$ nên chu kì là $6$.
++ Làm tròn $a$ đến hàng phần trăm được $0,42$. || Chữ số hàng phần nghìn là $6 > 5$ nên $a ≈ 0,42$.
+V (()=>{const s=(5/12).toFixed(12);return [12%3===0,s.startsWith('0.41616'),/^0\.41(6+)/.test(s),Math.round(500/12)===42]})()
+#TH t6 MH,GQ tt
+Q Bạn Mai có một dải ruy băng dài $8$ m và muốn cắt thành $6$ đoạn bằng nhau.
++ Độ dài (mét) mỗi đoạn được biểu diễn bởi số thập phân vô hạn tuần hoàn. || Mỗi đoạn dài $8 : 6 = [4|3] = 1,(3)$ (m).
+- Làm tròn đến hàng phần trăm thì mỗi đoạn dài $1,34$ m. || Vì $1,(3) = 1,333…$ nên làm tròn đến hàng phần trăm được $1,33$ m.
++ Nếu mỗi đoạn cắt đúng $1,33$ m thì dải ruy băng còn thừa $2$ cm. || Còn thừa $8 - 6 · 1,33 = 8 - 7,98 = 0,02$ (m), tức là $2$ cm.
+- Nếu cắt thành $5$ đoạn bằng nhau thì độ dài (mét) mỗi đoạn được biểu diễn bởi số thập phân vô hạn tuần hoàn. || Khi đó mỗi đoạn dài $8 : 5 = 1,6$ (m), là số thập phân hữu hạn.
+V [6/2%5!==0&&8%3!==0,Math.round(800/6)===134,Math.round((8-6*1.33)*100)===2,!Number.isInteger(8/5*10)]
+#TH t3 TD
+Q Biết $[7|11] = 0,(\overline{ab})$ với $a$, $b$ là các chữ số. Tính $a + b$.
+A 9
+V [...(7/11).toFixed(12).slice(2,4)].reduce((s,c)=>s+Number(c),0)
+E Đặt phép chia: $7 : 11 = 0,636363… = 0,(63)$. Vậy $a = 6$; $b = 3$ và $a + b = 9$.
+#TH t4 TD
+Q Làm tròn số $5,(27)$ đến hàng phần trăm.
+A 5,27
+V Math.round((5+27/99)*100)/100
+E Ta có $5,(27) = 5,2727…$. Chữ số hàng phần nghìn là $2 < 5$ nên $5,(27) ≈ 5,27$.
+#TH t1 TD
+Q Trong các phân số $[3|8]$; $[7|12]$; $[6|15]$; $[-11|25]$; $[5|14]$; $[21|28]$, có bao nhiêu phân số viết được dưới dạng số thập phân hữu hạn?
+A 4
+V [[3,8],[7,12],[6,15],[11,25],[5,14],[21,28]].filter(([a,b])=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return a%b===0}).length
+E Rút gọn: $[6|15] = [2|5]$; $[21|28] = [3|4]$. Các phân số có mẫu (sau khi rút gọn) chỉ chứa ước nguyên tố $2$, $5$ là $[3|8]$; $[6|15]$; $[-11|25]$; $[21|28]$. Vậy có $4$ phân số.
+#VD t6 MH,GQ tt
+Q Độ dài đường chéo của một màn hình máy tính là $32$ in-sơ. Biết $1$ in-sơ bằng $2,54$ cm. Độ dài đường chéo đó là bao nhiêu xăng-ti-mét (làm tròn đến hàng đơn vị)?
+A 81
+V Math.round(32*2.54)
+E Độ dài đường chéo là $32 · 2,54 = 81,28$ (cm). Chữ số hàng phần mười là $2 < 5$ nên làm tròn được $81$ cm.
+
+## kha BDACCBAD so sánh số thập phân vô hạn tuần hoàn, đổi về phân số, xác định chữ số theo chu kì; làm tròn và ước lượng trong thực tế.
+#NB t1 TD
+Q Phân số nào sau đây viết được dưới dạng số thập phân vô hạn tuần hoàn?
+* $[7|30]$
+- $[9|40]$
+- $[21|35]$
+- $[13|50]$
+V [[7,30],[9,40],[21,35],[13,50]].map(([a,b])=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return a%b!==0})
+E Phân số $[7|30]$ tối giản, mẫu $30 = 2 · 3 · 5$ có ước nguyên tố $3$. Phương án @3: $[21|35] = [3|5] = 0,6$ là số thập phân hữu hạn; mẫu $40$ và $50$ chỉ có ước nguyên tố $2$ và $5$.
+#TH t2 TD
+Q Trong các số $0,3$; $0,33$; $0,(3)$; $0,(32)$, số lớn nhất là
+* $0,(3)$
+- $0,33$
+- $0,(32)$
+- $0,3$
+V [1/3,0.33,32/99,0.3].map((x,i,a)=>x===Math.max(...a))
+E Viết các số đến hàng phần nghìn: $0,300$; $0,330$; $0,333…$; $0,323…$. Số lớn nhất là $0,(3)$.
+#TH t4 TD
+Q Số nào sau đây làm tròn với độ chính xác $0,005$ được kết quả là $4,27$?
+* $4,2657$
+- $4,2752$
+- $4,2648$
+- $4,2607$
+V [4.2657,4.2752,4.2648,4.2607].find(x=>Math.round(x*100)===427)
+E Độ chính xác $0,005$ là làm tròn đến hàng phần trăm. Ta có $4,2657 ≈ 4,27$; $4,2752 ≈ 4,28$; $4,2648 ≈ 4,26$; $4,2607 ≈ 4,26$.
+#TH t3 TD
+Q Biết $0,(01) = [1|99]$. Số $0,(27)$ viết dưới dạng phân số tối giản là
+* $[3|11]$
+- $[27|100]$
+- $[3|10]$
+- $[2|7]$
+V 27/99
+E Ta có $0,(27) = 27 · 0,(01) = [27|99] = [3|11]$. Phương án @2 là số thập phân hữu hạn $0,27$.
+#VD t3 TD,GQ
+Q Biết $0,(1) = [1|9]$. Số $1,(6)$ bằng phân số nào sau đây?
+* $[5|3]$
+- $[8|5]$
+- $[16|9]$
+- $[2|3]$
+V 1+6/9
+E Ta có $1,(6) = 1 + 6 · 0,(1) = 1 + [6|9] = 1 + [2|3] = [5|3]$. Phương án @2 là số $1,6$.
+#VD t1 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ từ $1$ đến $20$ để phân số $[n|15]$ viết được dưới dạng số thập phân hữu hạn?
+* $6$
+- $4$
+- $5$
+- $14$
+V [...Array(20).keys()].map(k=>k+1).filter(n=>n%3===0).length
+E Mẫu $15 = 3 · 5$ có ước nguyên tố $3$. Phân số viết được dưới dạng số thập phân hữu hạn khi rút gọn được thừa số $3$, tức là $n$ chia hết cho $3$: $n ∈ \{3; 6; 9; 12; 15; 18\}$. Vậy có $6$ số.
+#VD t5 MH,GQ tt
+Q Một thửa ruộng hình chữ nhật có hai cạnh dài $49,7$ m và $30,2$ m. Mỗi mét vuông thu được khoảng $0,6$ kg thóc. Làm tròn độ dài mỗi cạnh đến hàng chục, bác nông dân ước lượng cả thửa thu được khoảng
+N hình chữ nhật chỉ cho hai kích thước, không cần hình vẽ
+* $900$ kg thóc
+- $720$ kg thóc
+- $1500$ kg thóc
+- $1200$ kg thóc
+V Math.round(4.97)*10*Math.round(3.02)*10*0.6
+E Ta có $49,7 ≈ 50$ và $30,2 ≈ 30$. Diện tích khoảng $50 · 30 = 1500$ (m²). Sản lượng khoảng $1500 · 0,6 = 900$ (kg). Phương án @3 mới là diện tích.
+#VD t2 TD,GQ
+Q Biết $[5|37] = 0,(135)$. Chữ số thập phân thứ $100$ của số này là
+* $1$
+- $3$
+- $5$
+- $0$
+V Number('135'.repeat(40)[99])
+E Chu kì gồm $3$ chữ số. Vì $100 = 3 · 33 + 1$ nên chữ số thứ $100$ là chữ số đầu tiên của chu kì $135$, đó là $1$.
+#TH t3 TD
+Q Cho hai số $x = 0,(45)$ và $y = 0,(54)$. Biết $0,(01) = [1|99]$.
++ $x = [5|11]$. || Ta có $x = 45 · 0,(01) = [45|99] = [5|11]$.
+- Làm tròn $x$ với độ chính xác $0,05$ được $0,4$. || Làm tròn đến hàng phần mười: $x = 0,4545…$ có chữ số hàng phần trăm là $5$ nên $x ≈ 0,5$.
++ $x + y = 1$. || Ta có $x + y = [45|99] + [54|99] = [99|99] = 1$.
+- $y - x = 0,(9)$. || Ta có $y - x = [54|99] - [45|99] = [9|99] = 9 · 0,(01) = 0,(09)$.
+V [ok(45/99,5/11),Math.round(450/99)===4,ok(45/99+54/99,1),ok(54/99-45/99,1)]
+#VD t6 MH,GQ tt
+Q Cô Lan chia đều $20$ kg gạo vào $9$ túi để tặng các gia đình khó khăn.
+- Số ki-lô-gam gạo trong mỗi túi viết được dưới dạng số thập phân hữu hạn. || Phân số $[20|9]$ tối giản, mẫu $9 = 3^2$ có ước nguyên tố $3$ nên là số thập phân vô hạn tuần hoàn.
++ Mỗi túi có $2,(2)$ kg gạo. || Ta có $20 : 9 = 2,222… = 2,(2)$ (kg).
+- Nếu cho $2,3$ kg vào mỗi túi thì đủ gạo cho cả $9$ túi. || Khi đó cần $9 · 2,3 = 20,7$ (kg), nhiều hơn $20$ kg.
++ Nếu cho $2,2$ kg vào mỗi túi thì còn thừa $0,2$ kg gạo. || Còn thừa $20 - 9 · 2,2 = 20 - 19,8 = 0,2$ (kg).
+V [20%9===0,ok(20/9,2+2/9),9*2.3<=20,ok(20-9*2.2,0.2)]
+#TH t4 TD
+Q Có bao nhiêu số tự nhiên làm tròn đến hàng chục được kết quả là $130$?
+A 10
+V [...Array(200).keys()].filter(n=>Math.floor((n+5)/10)*10===130).length
+E Các số tự nhiên làm tròn đến hàng chục được $130$ là $125$; $126$; …; $134$. Có $134 - 125 + 1 = 10$ số.
+#TH t3 TD
+Q Biết $0,(1) = [1|9]$. Tính tổng $0,(3) + 6 · 0,(1)$.
+A 1
+V Math.round((3/9+6/9)*1e9)/1e9
+E Ta có $0,(3) = 3 · 0,(1) = [3|9]$ và $6 · 0,(1) = [6|9]$. Tổng bằng $[3|9] + [6|9] = 1$.
+#VD t6 MH,GQ tt
+Q Một cuộn vải dài $25$ m. May mỗi bộ quần áo hết $2,8$ m vải. Từ cuộn vải này may được nhiều nhất bao nhiêu bộ quần áo?
+A 8
+V Math.floor(25/2.8)
+E Ta có $25 : 2,8 = 8,92…$. Số bộ quần áo là số tự nhiên và không đủ vải cho bộ thứ $9$ (cần $9 · 2,8 = 25,2$ m) nên may được nhiều nhất $8$ bộ. Ở đây không làm tròn thành $9$.
+#VDC t3 TD,GQ
+Q Biết $0,(1) = [1|9]$. Viết số $0,2(7)$ dưới dạng phân số tối giản $[a|b]$ với $a$, $b$ là các số nguyên dương. Tính $a + b$.
+A 23
+V (()=>{for(let b=1;b<200;b++)for(let a=1;a<b;a++)if(Math.abs(a/b-(0.2+7/90))<1e-9)return a+b})()
+E Ta có $0,2(7) = 0,2 + 0,0(7) = [2|10] + 0,(7) : 10 = [2|10] + [7|90] = [25|90] = [5|18]$. Vậy $a = 5$; $b = 18$ và $a + b = 23$.
+
+## gioi ADCBCBDA suy luận về mẫu số và chu kì, khoảng giá trị của số trước khi làm tròn, phép tính với số thập phân vô hạn tuần hoàn.
+#TH t1 TD
+Q Cho phân số tối giản $[n|30]$ với $n$ là số nguyên dương. Khẳng định nào sau đây đúng?
+* Phân số luôn viết được dưới dạng số thập phân vô hạn tuần hoàn.
+- Phân số luôn viết được dưới dạng số thập phân hữu hạn.
+- Phân số chỉ viết được dưới dạng số thập phân hữu hạn khi $n = 7$.
+- Phân số viết được dưới dạng số thập phân hữu hạn khi $n > 30$.
+E Vì phân số đã tối giản và mẫu $30 = 2 · 3 · 5$ có ước nguyên tố $3$ khác $2$ và $5$ nên phân số luôn viết được dưới dạng số thập phân vô hạn tuần hoàn, với mọi $n$ thoả mãn đề bài. Chẳng hạn $[7|30] = 0,2(3)$; $[31|30] = 1,0(3)$.
+#VD t4 TD,GQ
+Q Làm tròn số $x$ đến hàng phần mười được kết quả là $2,5$. Số $x$ không thể là số nào sau đây?
+* $2,5501$
+- $2,4501$
+- $2,5(4)$
+- $2,4(6)$
+V [2.5501,2.4501,2.5+4/90,2.4+6/90].map(x=>Math.round(x*10)!==25)
+E Ta có $2,5501 ≈ 2,6$ vì chữ số hàng phần trăm là $5$. Các số còn lại: $2,4501 ≈ 2,5$; $2,5(4) = 2,544… ≈ 2,5$; $2,4(6) = 2,466… ≈ 2,5$.
+#VD t3 TD,GQ
+Q Số hữu tỉ $x$ thoả mãn $x · 0,(3) = 0,(12)$ là
+* $[4|11]$
+- $[4|33]$
+- $[4|99]$
+- $[12|11]$
+V (12/99)/(3/9)
+E Ta có $0,(3) = [1|3]$ và $0,(12) = [12|99] = [4|33]$. Suy ra $x = [4|33] : [1|3] = [4|33] · 3 = [4|11]$. Phương án @2 mới là $0,(12)$.
+#VD t2 TD,GQ
+Q Chữ số thập phân thứ $50$ của số $0,1(36)$ là
+* $3$
+- $6$
+- $1$
+- $0$
+V Number(('1'+'36'.repeat(40))[49])
+E Chữ số thập phân đầu tiên là $1$, không thuộc chu kì. Từ chữ số thứ $2$ đến chữ số thứ $50$ có $49$ chữ số lặp theo chu kì $36$. Vì $49$ là số lẻ nên chữ số cuối là $3$. Phương án @2 do quên chữ số $1$ đứng trước chu kì.
+#VD t1 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn $2 ≤ x ≤ 20$ để phân số $[1|x]$ viết được dưới dạng số thập phân hữu hạn?
+* $7$
+- $8$
+- $6$
+- $10$
+V [...Array(19).keys()].map(k=>k+2).filter(b=>{while(b%2===0)b/=2;while(b%5===0)b/=5;return b===1}).length
+E Phân số $[1|x]$ tối giản nên $x$ chỉ được có ước nguyên tố $2$ hoặc $5$. Các số đó là $2$; $4$; $5$; $8$; $10$; $16$; $20$. Vậy có $7$ số.
+#VD t5 MH,GQ tt
+Q Quãng đường từ nhà bác Hoà đến chợ dài $1187$ m, mỗi bước chân của bác dài $0,58$ m. Bác làm tròn quãng đường đến hàng trăm, làm tròn độ dài bước chân đến hàng phần mười để ước lượng số bước chân. Kết quả ước lượng là
+* $2000$ bước
+- $2400$ bước
+- $720$ bước
+- $1800$ bước
+V Math.round(11.87)*100/(Math.round(5.8)/10)
+E Ta có $1187 ≈ 1200$ và $0,58 ≈ 0,6$. Số bước khoảng $1200 : 0,6 = 2000$. Phương án @2 làm tròn nhầm $0,58 ≈ 0,5$; phương án @3 do nhân thay vì chia.
+#VD t3 TD,GQ
+Q Hiệu $0,(7) - 0,7$ bằng
+* $[7|90]$
+- $0$
+- $[7|100]$
+- $[1|90]$
+V 7/90
+E Ta có $0,(7) = [7|9]$ và $0,7 = [7|10]$. Hiệu bằng $[70|90] - [63|90] = [7|90]$. Phương án @3 là $0,07$, do bỏ các chữ số lặp phía sau.
+#VDC t3 TD,GQ
+Q Cho $a$, $b$ là các chữ số khác $0$ thoả mãn $0,(\overline{ab}) + 0,(\overline{ba}) = 1,(3)$. Giá trị của $a + b$ là
+* $12$
+- $3$
+- $13$
+- $4$
+V (()=>{const s=new Set();for(let a=1;a<10;a++)for(let b=1;b<10;b++)if(Math.abs(11*(a+b)/99-4/3)<1e-9)s.add(a+b);return [...s][0]})()
+E Ta có $0,(\overline{ab}) = [\overline{ab}|99]$ và $0,(\overline{ba}) = [\overline{ba}|99]$. Tổng hai tử là $(10a + b) + (10b + a) = 11 · (a + b)$ nên tổng bằng $[11 · (a + b)|99] = [a + b|9]$. Mặt khác $1,(3) = [4|3] = [12|9]$. Vậy $a + b = 12$.
+#VD t3 TD,GQ
+Q Cho $x = 0,(8)$.
++ $x = [8|9]$. || Vì $0,(1) = [1|9]$ nên $0,(8) = 8 · [1|9] = [8|9]$.
+- Làm tròn $x$ với độ chính xác $0,005$ được $0,88$. || Làm tròn đến hàng phần trăm: chữ số hàng phần nghìn là $8$ nên $x ≈ 0,89$.
++ $1 - x = 0,(1)$. || Ta có $1 - [8|9] = [1|9] = 0,(1)$.
+- $x^2$ viết được dưới dạng số thập phân hữu hạn. || Ta có $x^2 = [64|81]$ là phân số tối giản, mẫu $81 = 3^4$ có ước nguyên tố $3$.
+V [ok(8/9,0.888888888889),Math.round(800/9)===88,ok(1-8/9,1/9),81%3!==0]
+#VD t6 MH,GQ tt
+Q Một chiếc cân điện tử chỉ hiển thị khối lượng (kg) đã được làm tròn đến hàng phần mười.
++ Túi cam có khối lượng $2,43$ kg thì cân hiển thị $2,4$. || Chữ số hàng phần trăm là $3 < 5$ nên $2,43 ≈ 2,4$.
+- Túi cam có khối lượng $2,34$ kg thì cân hiển thị $2,4$. || Chữ số hàng phần trăm là $4 < 5$ nên $2,34 ≈ 2,3$.
+- Nếu hai túi cam, mỗi túi đều được cân hiển thị $2,4$, thì khi cân chung cả hai túi, cân chắc chắn hiển thị $4,8$. || Chẳng hạn mỗi túi nặng $2,44$ kg đều hiển thị $2,4$, nhưng cả hai túi nặng $4,88$ kg nên cân hiển thị $4,9$.
++ Nếu $10$ túi cam đều được cân hiển thị $2,4$ thì tổng khối lượng của chúng không nhỏ hơn $23,5$ kg. || Mỗi túi hiển thị $2,4$ phải nặng ít nhất $2,35$ kg nên $10$ túi nặng ít nhất $10 · 2,35 = 23,5$ (kg).
+V [Math.round(24.3)===24,Math.round(23.4)===24,Math.round(48.8)===48,ok(10*2.35,23.5)]
+#VD t1 TD,GQ
+Q Tìm số nguyên dương $n$ nhỏ nhất để phân số $[n|84]$ viết được dưới dạng số thập phân hữu hạn.
+A 21
+V [...Array(200).keys()].slice(1).find(n=>n%21===0)
+E Ta có $84 = 2^2 · 3 · 7$. Để mẫu sau khi rút gọn chỉ còn ước nguyên tố $2$ thì $n$ phải chia hết cho cả $3$ và $7$. Số nguyên dương nhỏ nhất như vậy là $n = 21$; khi đó $[21|84] = 0,25$.
+#TH t4 TD
+Q Một số tự nhiên làm tròn đến hàng trăm được kết quả là $2500$. Số đó nhỏ nhất là bao nhiêu?
+A 2450
+V [...Array(3000).keys()].find(n=>Math.floor((n+50)/100)*100===2500)
+E Số cần tìm phải làm tròn lên thành $2500$ nên có chữ số hàng trăm là $4$ và chữ số hàng chục không nhỏ hơn $5$. Số nhỏ nhất là $2450$.
+#VD t6 MH,GQ tt
+Q Một kho có $47,3$ tấn hàng. Một xe tải mỗi chuyến chở được nhiều nhất $3,5$ tấn và mỗi ngày chạy nhiều nhất $4$ chuyến. Cần ít nhất bao nhiêu ngày để xe chở hết hàng trong kho?
+A 4
+V Math.ceil(Math.ceil(47.3/3.5)/4)
+E Ta có $47,3 : 3,5 = 13,51…$ nên cần ít nhất $14$ chuyến (chuyến cuối không đầy). Vì $14 : 4 = 3,5$ nên cần ít nhất $4$ ngày.
+#VDC t2 TD,GQ
+Q Biết $[4|27] = 0,(148)$. Tính tổng của $50$ chữ số thập phân đầu tiên của số này.
+A 213
+V [...'148'.repeat(20).slice(0,50)].reduce((s,c)=>s+Number(c),0)
+E Tổng các chữ số của một chu kì là $1 + 4 + 8 = 13$. Vì $50 = 3 · 16 + 2$ nên có $16$ chu kì đầy đủ và thêm hai chữ số $1$; $4$. Tổng bằng $16 · 13 + 1 + 4 = 213$.

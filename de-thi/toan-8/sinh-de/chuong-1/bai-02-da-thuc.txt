@@ -1,0 +1,313 @@
+@chapter Chương I. Đa thức
+@topic Bài 2. Đa thức
+@file bai-02-da-thuc
+@slug bai02-da-thuc
+@hinh bai-02
+@t1 Nhận biết đa thức và các hạng tử | Khái niệm đa thức, hạng tử của đa thức
+@t2 Thu gọn đa thức | Đa thức thu gọn
+@t3 Tìm bậc của đa thức | Bậc của đa thức
+@t4 Tính giá trị của đa thức | Giá trị của đa thức khi biết giá trị của các biến
+@t5 Tìm hệ số chưa biết của đa thức | Hệ số và bậc của các hạng tử trong đa thức thu gọn
+@t6 Bài toán thực tế | Lập đa thức biểu thị đại lượng trong thực tế
+
+## tb ACBDDBCA nhận biết đa thức, hạng tử của đa thức, thu gọn đa thức, tìm bậc và tính giá trị của đa thức.
+#NB t1 TD
+Q Biểu thức nào sau đây không phải là đa thức?
+* $x + [3|y]$
+- $x^2 - 3y + 1$
+- $[xy|5] - 2$
+- $2024$
+E Đa thức là tổng của những đơn thức. Trong $x + [3|y]$, hạng tử $[3|y]$ có biến ở mẫu nên không là đơn thức. Các biểu thức còn lại là đa thức; số $2024$ là một đơn thức nên cũng là một đa thức.
+#NB t1 TD
+Q Các hạng tử của đa thức $2x^2y - 5xy + 3$ là
+* $2x^2y$; $-5xy$; $3$
+- $2x^2y$; $5xy$; $3$
+- $2$; $-5$; $3$
+- $2x^2y$; $-5xy$
+E Viết đa thức dưới dạng tổng: $2x^2y + (-5xy) + 3$. Các hạng tử là $2x^2y$; $-5xy$ và $3$. Phương án @2 quên dấu trừ; phương án @4 thiếu hạng tử tự do.
+#NB t3 TD
+Q Bậc của đa thức $x^3y^2 - 4x^4 + 7y - 1$ là
+* $5$
+- $4$
+- $10$
+- $3$
+V deg('x^3y^2-4x^4+7y-1')
+E Các hạng tử có bậc lần lượt là $5$; $4$; $1$; $0$. Bậc của đa thức là bậc cao nhất, bằng $5$. Phương án @3 cộng bậc của các hạng tử.
+#NB t2 TD
+Q Đa thức nào sau đây là đa thức thu gọn?
+* $x^2y + xy^2 - 3$
+- $x^2 + 3xy - 2x^2$
+- $5xy - y + 2xy$
+- $4 + x^2y - 7$
+V [nt('x^2y+xy^2-3')===3,nt('x^2+3xy-2x^2')===3,nt('5xy-y+2xy')===3,nt('4+x^2y-7')===3]
+E Đa thức thu gọn không có hai hạng tử nào đồng dạng. Ở phương án @2 có $x^2$ và $-2x^2$, ở phương án @3 có $5xy$ và $2xy$, ở phương án @4 có $4$ và $-7$ là các hạng tử đồng dạng.
+#TH t2 TD
+Q Thu gọn đa thức $3x^2 - 2xy + x^2 + 5xy$ ta được
+* $4x^2 + 3xy$
+- $4x^2 - 7xy$
+- $3x^2 + 3xy$
+- $4x^4 + 3xy$
+V ~ 3x^2-2xy+x^2+5xy
+E Nhóm các hạng tử đồng dạng: $(3x^2 + x^2) + (-2xy + 5xy) = 4x^2 + 3xy$. Phương án @4 cộng cả số mũ của $x$.
+#TH t4 TD
+Q Giá trị của đa thức $x^2y - 2xy + 1$ tại $x = -1$; $y = 3$ là
+* $10$
+- $-2$
+- $4$
+- $-8$
+V at('x^2y-2xy+1',{x:-1,y:3})
+E Thay $x = -1$; $y = 3$: $(-1)^2 \cdot 3 - 2 \cdot (-1) \cdot 3 + 1 = 3 + 6 + 1 = 10$. Phương án @2 tính $-2xy = -6$.
+#TH t3 TD
+Q Bậc của đa thức $4x^5 - x^2y^2 + 3xy - 4x^5$ là
+* $4$
+- $5$
+- $2$
+- $3$
+V deg('4x^5-x^2y^2+3xy-4x^5')
+E Trước hết thu gọn: $4x^5 - 4x^5 = 0$ nên đa thức bằng $-x^2y^2 + 3xy$, có bậc $4$. Phương án @2 không thu gọn trước khi tìm bậc.
+#TH t6 MH tt
+Q Mỗi quyển vở giá $x$ đồng, mỗi chiếc bút giá $y$ đồng. Đa thức biểu thị số tiền (đồng) phải trả khi mua $3$ xấp vở và $2$ hộp bút, biết mỗi xấp vở có $10$ quyển và mỗi hộp bút có $12$ chiếc là
+* $30x + 24y$
+- $3x + 2y$
+- $24x + 30y$
+- $54xy$
+V ~ 3*10x+2*12y
+E Số vở là $3 \cdot 10 = 30$ quyển, số bút là $2 \cdot 12 = 24$ chiếc. Số tiền phải trả là $30x + 24y$ (đồng).
+#TH t2 TD
+Q Cho đa thức $M = x^2y - 5xy + 7xy^2 + 3x^2y - 4xy^2 + 2$. Xét tính đúng sai của các khẳng định sau:
++ Đa thức $M$ đã cho chưa phải là đa thức thu gọn. || $M$ có các cặp hạng tử đồng dạng $x^2y$ và $3x^2y$; $7xy^2$ và $-4xy^2$.
+- Dạng thu gọn của $M$ là $4x^2y + 11xy^2 - 5xy + 2$. || $7xy^2 - 4xy^2 = 3xy^2$ nên $M = 4x^2y + 3xy^2 - 5xy + 2$.
++ Bậc của đa thức $M$ là $3$. || Hai hạng tử $4x^2y$ và $3xy^2$ có bậc cao nhất, bằng $3$.
++ Tại $x = 1$; $y = 1$ đa thức $M$ có giá trị bằng $4$. || $M = 4 + 3 - 5 + 2 = 4$.
+V [nt('x^2y-5xy+7xy^2+3x^2y-4xy^2+2')<6,eq('x^2y-5xy+7xy^2+3x^2y-4xy^2+2','4x^2y+11xy^2-5xy+2'),deg('x^2y-5xy+7xy^2+3x^2y-4xy^2+2')===3,at('x^2y-5xy+7xy^2+3x^2y-4xy^2+2',{x:1,y:1})===4]
+#TH t6 MH,GT tt
+Q Một mảnh vườn gồm một phần đất dạng tam giác vuông có hai cạnh góc vuông dài $x$ mét, $y$ mét và hai phần đất dạng hình vuông dựng trên hai cạnh góc vuông đó (hình vẽ). Gọi $S$ (m$^2$) là diện tích mảnh vườn. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0],A:[0,1.8],B:[2.6,0],C:[-1.8,1.8],D:[-1.8,0],E:[2.6,-2.6],F:[0,-2.6]},fl:[['O A B','#fff3cd'],['O A C D','#cfe3ff'],['O B E F','#dff0d8']],sg:['O A','A B','O B','A C','C D','D O','B E','E F','F O'],an:['A O B v'],tx:[[-0.25,0.9,'x'],[1.3,-0.27,'y']]}
++ Diện tích phần đất hình tam giác là $[1|2]xy$ (m$^2$). || Diện tích tam giác vuông bằng nửa tích hai cạnh góc vuông.
++ $S = x^2 + y^2 + [1|2]xy$. || Hai hình vuông có diện tích $x^2$ và $y^2$ (m$^2$).
+- $S$ là đa thức có bậc là $4$. || Mỗi hạng tử $x^2$; $y^2$; $[1|2]xy$ đều có bậc $2$ nên đa thức có bậc $2$.
+- Nếu $x = 6$ và $y = 10$ thì mảnh vườn có diện tích $196$ m$^2$. || $6^2 + 10^2 + [1|2] \cdot 6 \cdot 10 = 36 + 100 + 30 = 166$ (m$^2$).
+V [eq('x*y:2','[1|2]xy'),eq('x^2+y^2+xy:2','x^2+y^2+[1|2]xy'),deg('x^2+y^2+[1|2]xy')===4,at('x^2+y^2+[1|2]xy',{x:6,y:10})===196]
+#TH t2 TD
+Q Đa thức $5x^2y + 2xy - 3x^2y - 2xy + x - 7$ sau khi thu gọn có bao nhiêu hạng tử?
+A 3
+V nt('5x^2y+2xy-3x^2y-2xy+x-7')
+E Thu gọn: $(5x^2y - 3x^2y) + (2xy - 2xy) + x - 7 = 2x^2y + x - 7$. Đa thức thu gọn có $3$ hạng tử.
+#TH t5 TD
+Q Trong dạng thu gọn của đa thức $4x^2y^2 - 7xy + x^2y^2 + 9xy - 6$, tổng các hệ số của hai hạng tử chứa biến bằng bao nhiêu?
+A 7
+V coef('4x^2y^2-7xy+x^2y^2+9xy-6','x^2y^2')+coef('4x^2y^2-7xy+x^2y^2+9xy-6','xy')
+E Thu gọn: $5x^2y^2 + 2xy - 6$. Hai hạng tử chứa biến có hệ số $5$ và $2$, tổng bằng $7$.
+#VD t4 TD,GQ
+Q Biết đa thức $A = ax^2 - 3xy + 5$ ($a$ là một số) có giá trị bằng $3$ tại $x = 2$; $y = 1$. Tìm $a$.
+A 1
+V (3-5+3*2*1)/4
+E Thay $x = 2$; $y = 1$: $4a - 6 + 5 = 4a - 1$. Từ $4a - 1 = 3$ suy ra $a = 1$.
+#VD t6 MH tt
+Q Một cửa hàng bán $x$ kg cam với giá $30$ nghìn đồng một kilôgam và $y$ kg táo với giá $45$ nghìn đồng một kilôgam. Chi phí vận chuyển là $50$ nghìn đồng. Số tiền thu được sau khi trừ chi phí vận chuyển là bao nhiêu nghìn đồng, nếu $x = 20$ và $y = 10$?
+A 1000
+V at('30x+45y-50',{x:20,y:10})
+E Số tiền đó được biểu thị bởi đa thức $30x + 45y - 50$ (nghìn đồng). Tại $x = 20$; $y = 10$: $600 + 450 - 50 = 1000$ (nghìn đồng).
+
+## kha CBADACDB thu gọn đa thức, tìm bậc khi có hạng tử triệt tiêu hoặc có tham số, tính giá trị và lập đa thức từ hình vẽ, tình huống thực tế.
+#TH t1 TD
+Q Trong các biểu thức $x^2 - [1|2]xy$; $\sqrt{2}x + \sqrt{3}y$; $x + \sqrt{xy}$; $-5$; $[x + y|x]$ có bao nhiêu đa thức?
+* $3$
+- $2$
+- $4$
+- $5$
+V [1,1,0,1,0].reduce((a,b)=>a+b)
+E Các đa thức là $x^2 - [1|2]xy$; $\sqrt{2}x + \sqrt{3}y$ (hệ số là $\sqrt{2}$, $\sqrt{3}$) và $-5$. Biểu thức $x + \sqrt{xy}$ chứa căn bậc hai của biến, $[x + y|x]$ có biến ở mẫu nên không là đa thức.
+#TH t2 TD
+Q Thu gọn đa thức $N = 5y^2z - 2xyz + [1|3]x^4 - 2y^2z + [2|3]x^4 - xyz$ ta được
+* $x^4 + 3y^2z - 3xyz$
+- $x^4 + 3y^2z - xyz$
+- $x^4 + 7y^2z - 3xyz$
+- $[2|9]x^4 + 3y^2z - 3xyz$
+V ~ 5y^2z-2xyz+[1|3]x^4-2y^2z+[2|3]x^4-xyz
+E $N = \left([1|3] + [2|3]\right)x^4 + (5 - 2)y^2z + (-2 - 1)xyz = x^4 + 3y^2z - 3xyz$. Phương án @2 tính nhầm $-2 - 1 = -1$; phương án @4 nhân hai hệ số.
+#TH t3 TD
+Q Đa thức nào sau đây có bậc bằng $3$?
+* $2x^4 + xy^2 - 2x^4 + 5$
+- $x^3 + x^2y^2$
+- $x^2y - 3xy - x^2y + 1$
+- $3x + 3y + 3$
+V [deg('2x^4+xy^2-2x^4+5'),deg('x^3+x^2y^2'),deg('x^2y-3xy-x^2y+1'),deg('3x+3y+3')].map(d=>d===3)
+E $2x^4 + xy^2 - 2x^4 + 5 = xy^2 + 5$ có bậc $3$. Các đa thức còn lại: phương án @2 có bậc $4$; phương án @3 thu gọn được $-3xy + 1$ có bậc $2$; phương án @4 có bậc $1$.
+#VD t4 TD,GQ
+Q Giá trị của đa thức $P = 3x^4 + 2x^2y - xy - 3x^4 + 4xy$ tại $x = -2$; $y = 0,5$ là
+* $1$
+- $7$
+- $-7$
+- $-1$
+V at('3x^4+2x^2y-xy-3x^4+4xy',{x:-2,y:0.5})
+E Thu gọn: $P = 2x^2y + 3xy$. Tại $x = -2$; $y = 0{,}5$: $P = 2 \cdot 4 \cdot 0{,}5 + 3 \cdot (-2) \cdot 0{,}5 = 4 - 3 = 1$. Phương án @2 tính $4 + 3$.
+#VD t5 TD,GQ
+Q Đa thức $Q = (m - 3)x^4y + 2x^2y - xy + 1$ (với $m$ là một số) có bậc $3$ khi
+* $m = 3$
+- $m \ne 3$
+- $m = 0$
+- $m = -3$
+E Hạng tử $(m - 3)x^4y$ có bậc $5$ nếu $m \ne 3$. Khi $m = 3$, hạng tử này bằng $0$ và $Q = 2x^2y - xy + 1$ có bậc $3$. Phương án @2 cho đa thức bậc $5$.
+#VD t6 MH,GT tt
+Q Từ một miếng bìa hình vuông cạnh $2x$ (cm), người ta cắt đi hai hình vuông cạnh $y$ (cm) ở hai góc (hình vẽ). Diện tích phần bìa còn lại (cm$^2$) là
+F {p:{A:[0,0],B:[4,0],C:[4,4],D:[0,4],E:[1.1,4],F:[1.1,2.9],G:[0,2.9],H:[2.9,0],I:[2.9,1.1],J:[4,1.1]},fl:[['A H I J C E F G','#cfe3ff']],sg:['A H','H I','I J','J C','C E','E F','F G','G A'],ds:['G D','D E','H B','B J'],dm:['A B 2x -0.45','D E y 0.35','D C 2x 1.1','B J y -0.35']}
+* $4x^2 - 2y^2$
+- $2x^2 - 2y^2$
+- $4x^2 - y^2$
+- $4x^2 - 4y^2$
+V ~ (2x)^2-2*y^2
+E Diện tích hình vuông ban đầu là $(2x)^2 = 4x^2$; hai hình vuông cắt đi có tổng diện tích $2y^2$. Phần còn lại là $4x^2 - 2y^2$ (cm$^2$). Phương án @2 tính $(2x)^2 = 2x^2$.
+#TH t2 TD
+Q Trong dạng thu gọn của đa thức $5x^4 - 2x^3y + 20xy^3 + 6x^3y - 3x^2y^2 - xy^3 - y^4$, hệ số của $xy^3$ là
+* $19$
+- $20$
+- $21$
+- $4$
+V coef('5x^4-2x^3y+20xy^3+6x^3y-3x^2y^2-xy^3-y^4','xy^3')
+E Các hạng tử đồng dạng với $xy^3$ là $20xy^3$ và $-xy^3$. Tổng của chúng là $19xy^3$. Phương án @4 là hệ số của $x^3y$.
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên $n \ge 1$ để đa thức $x^ny^2 - 3x^3y^3 + xy$ có bậc bằng $6$?
+* $4$
+- $5$
+- $3$
+- $1$
+V [1,2,3,4,5,6,7,8].filter(n=>Math.max(n+2,6)===6).length
+E Hạng tử $-3x^3y^3$ có bậc $6$. Hạng tử $x^ny^2$ có bậc $n + 2$ và không đồng dạng với $-3x^3y^3$. Đa thức có bậc $6$ khi $n + 2 \le 6$, tức là $n \le 4$. Vậy $n \in \{1; 2; 3; 4\}$, có $4$ giá trị.
+#VD t4 TD,GQ
+Q Cho đa thức $A = 8x^2y^2z - 2xyz + 5y^2z - 5x^2y^2z + x^2y^2 - 3x^2y^2z$. Xét tính đúng sai của các khẳng định sau:
++ Dạng thu gọn của $A$ có ba hạng tử. || $8 - 5 - 3 = 0$ nên $A = x^2y^2 - 2xyz + 5y^2z$.
+- Đa thức $A$ có bậc là $5$. || Sau khi thu gọn, hạng tử có bậc cao nhất là $x^2y^2$, bậc $4$.
++ Tại $x = -4$; $y = 2$; $z = 1$ đa thức $A$ có giá trị $100$. || $A = 16 \cdot 4 - 2 \cdot (-4) \cdot 2 \cdot 1 + 5 \cdot 4 \cdot 1 = 64 + 16 + 20 = 100$.
+- Tại $y = 0$ giá trị của $A$ phụ thuộc vào $x$ và $z$. || Mọi hạng tử của $A$ đều chứa biến $y$ nên tại $y = 0$ thì $A = 0$ với mọi $x$, $z$.
+V [nt('8x^2y^2z-2xyz+5y^2z-5x^2y^2z+x^2y^2-3x^2y^2z')===3,deg('8x^2y^2z-2xyz+5y^2z-5x^2y^2z+x^2y^2-3x^2y^2z')===5,at('8x^2y^2z-2xyz+5y^2z-5x^2y^2z+x^2y^2-3x^2y^2z',{x:-4,y:2,z:1})===100,at('x^2y^2-2xyz+5y^2z',{x:3,y:0,z:2})!==0]
+#VD t6 MH,GQ tt
+Q Một nhà xe tính giá vé $x$ nghìn đồng cho mỗi người lớn và $y$ nghìn đồng cho mỗi trẻ em. Chuyến sáng chở $20$ người lớn và $8$ trẻ em, chuyến chiều chở $15$ người lớn và $12$ trẻ em. Chi phí cho cả hai chuyến là $1500$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
++ Tiền vé thu được ở chuyến sáng là $20x + 8y$ (nghìn đồng). || $20$ người lớn trả $20x$, $8$ trẻ em trả $8y$ (nghìn đồng).
+- Tổng tiền vé của cả hai chuyến là $55xy$ (nghìn đồng). || Tổng là $20x + 8y + 15x + 12y = 35x + 20y$ (nghìn đồng); $35x$ và $20y$ không đồng dạng nên không cộng thành một đơn thức.
++ Số tiền lãi được biểu thị bởi đa thức bậc nhất. || Tiền lãi là $35x + 20y - 1500$ (nghìn đồng), đa thức này có bậc $1$.
++ Nếu $x = 100$ và $y = 50$ thì nhà xe lãi $3000$ nghìn đồng. || $35 \cdot 100 + 20 \cdot 50 - 1500 = 3500 + 1000 - 1500 = 3000$ (nghìn đồng).
+V [true,eq('20x+8y+15x+12y','55xy'),deg('35x+20y-1500')===1,at('20x+8y+15x+12y-1500',{x:100,y:50})===3000]
+#TH t5 TD
+Q Biết dạng thu gọn của đa thức $ax^2y + 3xy - 4x^2y + bxy$ là $2x^2y - 5xy$ ($a$, $b$ là các số). Tính $a + b$.
+A -2
+V (2+4)+(-5-3)
+E Thu gọn: $(a - 4)x^2y + (3 + b)xy$. Do đó $a - 4 = 2$ và $3 + b = -5$, suy ra $a = 6$; $b = -8$. Vậy $a + b = -2$.
+#VD t4 TD,GQ
+Q Cho $x + y = 6$. Tính giá trị của đa thức $B = 5x - 2y + 7y - 11$.
+A 19
+V 5*6-11
+E Thu gọn: $B = 5x + 5y - 11 = 5(x + y) - 11 = 5 \cdot 6 - 11 = 19$.
+#VD t3 TD,GQ
+Q Tìm số $a$ để đa thức $C = 2x^3y^2 + ax^3y^2 - 7x^2y + 4$ có bậc bằng $3$.
+A -2
+V [-5,-4,-3,-2,-1,0,1,2].find(a=>2+a===0)
+E $C = (2 + a)x^3y^2 - 7x^2y + 4$. Hạng tử chứa $x^3y^2$ có bậc $5$, nên để $C$ có bậc $3$ thì $2 + a = 0$, tức là $a = -2$. Khi đó $C = -7x^2y + 4$ có bậc $3$.
+#TH t6 MH,GT tt
+Q Một khung cửa sổ gồm phần dưới hình vuông cạnh $x$ (dm) và phần trên là hình chữ nhật có một cạnh $x$ (dm), cạnh kia $y$ (dm) như hình vẽ. Diện tích khung cửa bằng bao nhiêu đềximét vuông nếu $x = 8$ và $y = 2,5$?
+F {p:{A:[0,0],B:[2.6,0],C:[2.6,2.6],D:[0,2.6],E:[2.6,3.4],F:[0,3.4]},fl:[['A B C D','#e8f4ff'],['D C E F','#fff3cd']],sg:['A B','B C','C D','D A','C E','E F','F D'],dm:['A B x -0.4','A D x 0.4','D F y 0.4']}
+A 84
+V at('x^2+xy',{x:8,y:2.5})
+E Diện tích khung cửa được biểu thị bởi đa thức $x^2 + xy$ (dm$^2$). Tại $x = 8$; $y = 2{,}5$: $64 + 20 = 84$ (dm$^2$).
+
+## gioi DBCABDAC thu gọn đa thức có tham số, đếm số hạng tử, biện luận bậc, tính giá trị khi biết hệ thức giữa các biến, bài toán thực tế.
+#VD t1 TD,GQ
+Q Một đa thức thu gọn bậc hai với hai biến $x$, $y$ có nhiều nhất bao nhiêu hạng tử (khác $0$)?
+* $6$
+- $5$
+- $3$
+- $4$
+V (()=>{let c=0;for(let i=0;i<=2;i++)for(let j=0;i+j<=2;j++)c++;return c})()
+E Các phần biến có thể có với bậc không quá $2$ là $x^2$; $xy$; $y^2$; $x$; $y$ và hạng tử tự do. Đa thức thu gọn không có hai hạng tử đồng dạng nên có nhiều nhất $6$ hạng tử. Phương án @2 quên hạng tử tự do; phương án @3 chỉ đếm hạng tử bậc $2$.
+#VD t3 TD,GQ
+Q Đa thức $A = (m^2 - 4)x^5 + (m - 2)x^3y + 3xy - 1$ có bậc bằng $2$ khi
+* $m = 2$
+- $m = 2$ hoặc $m = -2$
+- $m = -2$
+- $m \ne 2$
+V [2,-2].map(m=>m*m-4===0&&m-2===0).concat([false]).reduce((r,b,i)=>i===0?[b,false,false,false]:r,[])
+E Để $A$ có bậc $2$ thì cả hai hạng tử bậc cao hơn phải bằng $0$: $m^2 - 4 = 0$ và $m - 2 = 0$. Chỉ có $m = 2$ thoả mãn cả hai. Khi $m = -2$ thì $A = -4x^3y + 3xy - 1$ có bậc $4$, nên phương án @2 và @3 sai.
+#VD t4 TD,GQ
+Q Cho $x - 2y = 3$. Giá trị của đa thức $B = 5x - 7y - x - y + 1$ là
+* $13$
+- $12$
+- $7$
+- $-11$
+V 4*3+1
+E Thu gọn: $B = 4x - 8y + 1 = 4(x - 2y) + 1 = 4 \cdot 3 + 1 = 13$. Phương án @2 quên cộng $1$.
+#VD t4 TD,GQ
+Q Đa thức $C = x^2 + 3y^2 + 2$ có giá trị nhỏ nhất bằng
+* $2$
+- $0$
+- $6$
+- $5$
+V at('x^2+3y^2+2',{x:0,y:0})
+E Vì $x^2 \ge 0$ và $3y^2 \ge 0$ với mọi $x$, $y$ nên $C \ge 2$. Dấu bằng xảy ra khi $x = 0$ và $y = 0$. Vậy giá trị nhỏ nhất là $2$. Phương án @3 là giá trị tại $x = y = 1$.
+#TH t2 TD
+Q Cho đa thức $D = x + 2y + 3x + 4y + 5x + 6y + \ldots + 19x + 20y$ (hệ số tăng dần từ $1$ đến $20$). Dạng thu gọn của $D$ là
+* $100x + 110y$
+- $110x + 100y$
+- $210x + 210y$
+- $190x + 200y$
+V (()=>{let a=0,b=0;for(let i=1;i<=20;i++)i%2?a+=i:b+=i;return [a===100&&b===110,a===110,a===210,a===190]})()
+E Hệ số của $x$ là $1 + 3 + 5 + \ldots + 19 = [(1 + 19) \cdot 10|2] = 100$. Hệ số của $y$ là $2 + 4 + \ldots + 20 = [(2 + 20) \cdot 10|2] = 110$. Vậy $D = 100x + 110y$.
+#VD t6 MH,GQ tt
+Q Một phòng học có nền hình chữ nhật dài $x$ mét, rộng $y$ mét và cao $3$ mét. Người ta sơn trần và bốn bức tường, trừ các cửa có tổng diện tích $15$ m$^2$. Đa thức biểu thị diện tích cần sơn (m$^2$) là
+F H3(0,0,3.4,1.5,1.5,1.1,'x','3 m','y')
+* $xy + 6x + 6y - 15$
+- $xy + 3x + 3y - 15$
+- $2xy + 6x + 6y - 15$
+- $xy + 6x + 6y + 15$
+V ~ xy+2*3x+2*3y-15
+E Trần có diện tích $xy$. Bốn bức tường gồm hai bức $3x$ và hai bức $3y$, tổng là $6x + 6y$. Trừ diện tích cửa: $xy + 6x + 6y - 15$ (m$^2$). Phương án @2 chỉ tính hai bức tường; phương án @3 tính cả nền nhà.
+#VD t5 TD,GQ
+Q Biết đa thức $E = ax^2 + bxy + y^2$ ($a$, $b$ là các số) có giá trị bằng $6$ tại $x = 1$; $y = 1$ và có giá trị bằng $2$ tại $x = 1$; $y = -1$. Giá trị của $a$ là
+* $3$
+- $2$
+- $4$
+- $8$
+V ((6-1)+(2-1))/2
+E Thay $x = 1$; $y = 1$: $a + b + 1 = 6$ nên $a + b = 5$. Thay $x = 1$; $y = -1$: $a - b + 1 = 2$ nên $a - b = 1$. Cộng hai kết quả: $2a = 6$, suy ra $a = 3$ (và $b = 2$). Phương án @2 là giá trị của $b$.
+#VD t3 TD,GQ
+Q Cho đa thức $x^{n}y^{3} - 2x^{4}y^{2} + 5x^4y^2$ với $n$ là số tự nhiên. Biết đa thức có bậc bằng $9$. Giá trị của $n$ là
+* $6$
+- $9$
+- $5$
+- $3$
+V 9-3
+E Thu gọn: $x^ny^3 + 3x^4y^2$. Hạng tử $3x^4y^2$ có bậc $6 < 9$ nên hạng tử $x^ny^3$ phải có bậc $9$: $n + 3 = 9$, suy ra $n = 6$.
+#VD t5 TD,GQ
+Q Cho đa thức $P = mx^2y - 3xy + 5x^2y + (n - 1)xy + 2$ với $m$, $n$ là các số. Xét tính đúng sai của các khẳng định sau:
++ $P = (m + 5)x^2y + (n - 4)xy + 2$. || $-3xy + (n - 1)xy = (n - 4)xy$ và $mx^2y + 5x^2y = (m + 5)x^2y$.
++ Khi $m = -5$ và $n = 4$ thì $P$ là đa thức bậc $0$. || Khi đó $P = 2$, là số khác $0$ nên có bậc $0$.
+- $P$ có bậc bằng $3$ với mọi $m$ và $n$. || Khi $m = -5$ hạng tử chứa $x^2y$ bằng $0$ nên $P$ có bậc nhỏ hơn $3$.
+- Nếu $P$ có đúng hai hạng tử khác $0$ thì $m = -5$. || $P$ có đúng hai hạng tử khác $0$ khi $m = -5$ và $n \ne 4$, hoặc $m \ne -5$ và $n = 4$. Trường hợp thứ hai có $m \ne -5$.
+V [eq('mx^2y-3xy+5x^2y+(n-1)xy+2','(m+5)x^2y+(n-4)xy+2'),nt('-5x^2y-3xy+5x^2y+3xy+2')===1,deg('-5x^2y-3xy+5x^2y+xy+2')===3,!(nt('1x^2y-3xy+5x^2y+3xy+2')===2)]
+#VD t6 MH,GQ tt
+Q Bác Hoà dùng một miếng bìa hình chữ nhật dài $y$ (cm), rộng $z$ (cm) làm một chiếc hộp không nắp: cắt ở bốn góc bốn hình vuông cạnh $x$ (cm) rồi gấp lại (hình vẽ). Gọi $S$ (cm$^2$) là diện tích phần bìa còn lại sau khi cắt. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0],B:[5,0],C:[5,3.4],D:[0,3.4],a:[0.8,0],b:[4.2,0],c:[5,0.8],d:[5,2.6],e:[4.2,3.4],f:[0.8,3.4],g:[0,2.6],h:[0,0.8],P:[0.8,0.8],Q:[4.2,0.8],R:[4.2,2.6],S:[0.8,2.6]},fl:[['a b Q c d R e f S g h P','#d9ecff']],sg:['A B','B C','C D','D A','a P','P h','b Q','Q c','d R','R e','f S','S g'],ds:['P Q','Q R','R S','S P'],dm:['A B y -0.45','A D z 0.45'],tx:[[0.4,3.02,'x'],[4.6,3.02,'x'],[0.4,0.38,'x'],[4.6,0.38,'x']]}
++ $S = yz - 4x^2$. || Miếng bìa có diện tích $yz$; bốn hình vuông bị cắt có tổng diện tích $4x^2$.
+- $S$ là đa thức bậc $4$. || Hai hạng tử $yz$ và $-4x^2$ đều có bậc $2$ nên $S$ có bậc $2$.
++ Nếu $y = 50$, $z = 30$ và $x = 5$ thì $S = 1400$. || $S = 50 \cdot 30 - 4 \cdot 5^2 = 1500 - 100 = 1400$ (cm$^2$).
+- Nếu giữ nguyên $y$, $z$ và tăng $x$ lên gấp đôi thì phần bìa bị cắt đi tăng gấp đôi. || Diện tích bị cắt đi lúc sau là $4 \cdot (2x)^2 = 16x^2$, gấp $4$ lần $4x^2$.
+V [true,deg('yz-4x^2')===4,at('yz-4x^2',{y:50,z:30,x:5})===1400,eq('4(2x)^2','2*4x^2')]
+#VDC t4 TD,GQ
+Q Có bao nhiêu cặp số tự nhiên $(x; y)$ để đa thức $F = 4x - y + 7y - 2x + 2$ có giá trị bằng $38$?
+A 7
+V (()=>{let c=0;for(let x=0;x<60;x++)for(let y=0;y<60;y++)if(4*x-y+7*y-2*x+2===38)c++;return c})()
+E Thu gọn: $F = 2x + 6y + 2$. Từ $2x + 6y + 2 = 38$ suy ra $x + 3y = 18$, tức là $x = 18 - 3y$. Vì $x$, $y$ là số tự nhiên nên $3y \le 18$, tức là $y \in \{0; 1; 2; 3; 4; 5; 6\}$. Mỗi giá trị của $y$ cho một giá trị của $x$ nên có $7$ cặp số.
+#VD t2 TD,GQ
+Q Có bao nhiêu số nguyên $k$ để trong dạng thu gọn của đa thức $5x^2 + kxy - kx^2 - xy$ cả hai hệ số đều là số dương?
+A 3
+V (()=>{let c=0;for(let k=-50;k<=50;k++)if(5-k>0&&k-1>0)c++;return c})()
+E Thu gọn: $(5 - k)x^2 + (k - 1)xy$. Hai hệ số đều dương khi $5 - k > 0$ và $k - 1 > 0$, tức là $1 < k < 5$. Vậy $k \in \{2; 3; 4\}$, có $3$ giá trị.
+#VD t5 TD,GQ
+Q Đa thức $G = (a - 1)x^2 + (b + 2)xy + (a + b)y^2$ luôn bằng $c \cdot y^2$ với mọi giá trị của $x$, $y$ ($a$, $b$, $c$ là các số). Tìm $c$.
+A -1
+V 1+(-2)
+E Để $G = cy^2$ với mọi $x$, $y$ thì hệ số của $x^2$ và của $xy$ bằng $0$: $a = 1$ và $b = -2$. Khi đó $c = a + b = -1$.
+#VD t6 MH,GQ tt
+Q Một công ty taxi tính giá mở cửa $12$ nghìn đồng, mỗi kilômét đi trong thành phố giá $x$ nghìn đồng, mỗi kilômét ngoài thành phố giá $y$ nghìn đồng. Bác Minh đi $6$ km trong thành phố và $10$ km ngoài thành phố hết $198$ nghìn đồng. Cô Lan đi $3$ km trong thành phố và $5$ km ngoài thành phố thì phải trả bao nhiêu nghìn đồng?
+A 105
+V (198-12)/2+12
+E Số tiền bác Minh trả là $6x + 10y + 12 = 198$ nên $6x + 10y = 186$. Số tiền cô Lan trả là $3x + 5y + 12$. Vì $3x + 5y = 186 : 2 = 93$ nên cô Lan trả $93 + 12 = 105$ (nghìn đồng). Chú ý giá mở cửa không giảm đi một nửa.

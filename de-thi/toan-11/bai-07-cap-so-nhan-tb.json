@@ -1,0 +1,320 @@
+{
+  "grade": 11,
+  "chapter": "Chương II. Dãy số. Cấp số cộng và cấp số nhân",
+  "topic": "Bài 7. Cấp số nhân",
+  "exams": [
+    {
+      "slug": "toan11-bai7-cap-so-nhan-tb-01",
+      "title": "Bài 7. Cấp số nhân — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): nhận biết cấp số nhân, công bội, số hạng tổng quát, tổng của n số hạng đầu, bài toán vi khuẩn, giá trị máy móc và hình vuông lồng nhau.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Nhận biết cấp số nhân",
+          "kien_thuc": "Định nghĩa cấp số nhân, hệ thức truy hồi của cấp số nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số hữu hạn nào sau đây là một cấp số nhân?",
+          "options": [
+            "$2; 6; 18; 54$",
+            "$2; 4; 6; 8$",
+            "$1; 2; 4; 7$",
+            "$1; 4; 9; 16$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Dãy $2; 6; 18; 54$ có mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng ngay trước nhân với $3$ nên là cấp số nhân với công bội $q = 3$. Dãy ở phương án B là cấp số cộng. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số nhân $(u_n)$ có số hạng đầu $u_1$ và công bội $q$. Với $n \\ge 2$, công thức nào sau đây đúng?",
+          "options": [
+            "$u_n = u_1 \\cdot q^n$",
+            "$u_n = u_1 + (n - 1)q$",
+            "$u_n = u_1 \\cdot q^{n-1}$",
+            "$u_n = u_1 \\cdot (n - 1)q$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số hạng tổng quát của cấp số nhân là $u_n = u_1 \\cdot q^{n-1}$ với $n \\ge 2$. Phương án B có dạng công thức của cấp số cộng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tìm số hạng đầu, công bội",
+          "kien_thuc": "Xác định số hạng đầu và công bội của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": true,
+          "prompt": "Cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = -2$. Số hạng $u_5$ bằng",
+          "options": [
+            "$-48$",
+            "$-96$",
+            "$-5$",
+            "$48$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "3*(-2)**4",
+          "explanation": "Ta có $u_5 = u_1 \\cdot q^4 = 3 \\cdot (-2)^4 = 48$. Phương án B lấy $u_1 \\cdot q^5$; phương án C lấy $u_1 + 4q$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm số hạng đầu, công bội",
+          "kien_thuc": "Xác định số hạng đầu và công bội của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số nhân $(u_n)$ có $u_2 = 6$ và $u_5 = 162$. Công bội của cấp số nhân bằng",
+          "options": [
+            "$27$",
+            "$3$",
+            "$52$",
+            "$9$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [3,27,52,9].find(q=>ok(6*q**3,162))})()",
+          "explanation": "Ta có $\\dfrac{u_5}{u_2} = \\dfrac{u_1q^4}{u_1q} = q^3$. Do đó $q^3 = \\dfrac{162}{6} = 27$, $q = 3$. Phương án A quên lấy căn bậc ba; phương án C tính như cấp số cộng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Tổng $8$ số hạng đầu của cấp số nhân bằng",
+          "options": [
+            "$765$",
+            "$768$",
+            "$381$",
+            "$1533$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "[...Array(8)].reduce((s,_,i)=>s+3*2**i,0)",
+          "explanation": "Ta có $S_8 = \\dfrac{u_1(1 - q^8)}{1 - q} = \\dfrac{3(1 - 2^8)}{1 - 2} = 3 \\cdot 255 = 765$. Phương án C là $S_7$, phương án D là $S_9$; phương án B là $u_9$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính chất của cấp số nhân",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị dương của $x$ để ba số $4; x; 9$ theo thứ tự đó lập thành một cấp số nhân là",
+          "options": [
+            "$6{,}5$",
+            "$36$",
+            "$18$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return [6,6.5,36,18].find(x=>ok(x*x,36))})()",
+          "explanation": "Ba số lập thành cấp số nhân khi $\\dfrac{x}{4} = \\dfrac{9}{x}$, hay $x^2 = 36$. Vì $x > 0$ nên $x = 6$. Phương án A là giá trị để ba số lập thành cấp số cộng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết cấp số nhân",
+          "kien_thuc": "Định nghĩa cấp số nhân, hệ thức truy hồi của cấp số nhân",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số $(u_n)$ nào sau đây là một cấp số nhân?",
+          "options": [
+            "$u_n = 5n$",
+            "$u_n = 5 \\cdot 2^n$",
+            "$u_n = n^2$",
+            "$u_n = 2^n + 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Với $u_n = 5 \\cdot 2^n$, $\\dfrac{u_n}{u_{n-1}} = \\dfrac{5 \\cdot 2^n}{5 \\cdot 2^{n-1}} = 2$ không đổi với mọi $n \\ge 2$ nên $(u_n)$ là cấp số nhân có $u_1 = 10$, $q = 2$. Ở phương án D, $u_1 = 3$, $u_2 = 5$, $u_3 = 9$ và $\\dfrac{5}{3} \\ne \\dfrac{9}{5}$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cấp số nhân",
+          "kien_thuc": "Vận dụng cấp số nhân vào thực tiễn",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong điều kiện nuôi cấy thích hợp, một loại vi khuẩn cứ $20$ phút lại nhân đôi số lượng. Ban đầu có $100$ vi khuẩn. Sau $2$ giờ, số vi khuẩn là",
+          "options": [
+            "$1200$",
+            "$3200$",
+            "$6400$",
+            "$12\\,800$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[6400,1200,3200,12800].find(v=>v===100*2**6)",
+          "explanation": "Trong $2$ giờ có $120 : 20 = 6$ lần nhân đôi. Số vi khuẩn sau mỗi lần lập thành cấp số nhân có $u_1 = 200$, $q = 2$. Sau $6$ lần, số vi khuẩn là $u_6 = 200 \\cdot 2^5 = 6400$. Phương án B tính thiếu một lần nhân đôi; phương án A nhân $100$ với $2 \\cdot 6$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số nhân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = 2 \\cdot 3^{n-1}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$u_1 = 2$.",
+            "$(u_n)$ là cấp số nhân với công bội $q = 2$.",
+            "Số $162$ là số hạng thứ $5$ của dãy số.",
+            "Tổng $5$ số hạng đầu của dãy số bằng $242$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(f=>[f(1)===2,f(2)/f(1)===2,f(5)===162,[1,2,3,4,5].reduce((s,n)=>s+f(n),0)===242])(n=>2*3**(n-1))",
+          "explanation": "a) Đúng. $u_1 = 2 \\cdot 3^0 = 2$.\nb) Sai. $\\dfrac{u_n}{u_{n-1}} = \\dfrac{2 \\cdot 3^{n-1}}{2 \\cdot 3^{n-2}} = 3$ nên công bội là $q = 3$.\nc) Đúng. $2 \\cdot 3^{n-1} = 162 \\Leftrightarrow 3^{n-1} = 81 = 3^4 \\Leftrightarrow n = 5$.\nd) Đúng. $S_5 = \\dfrac{2(1 - 3^5)}{1 - 3} = 3^5 - 1 = 242$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cấp số nhân",
+          "kien_thuc": "Vận dụng cấp số nhân vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một chiếc máy có giá mua là $800$ triệu đồng. Cứ sau mỗi năm sử dụng, giá trị của máy giảm $20\\%$ so với năm liền trước. Gọi $u_n$ (triệu đồng) là giá trị của máy sau $n$ năm sử dụng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$u_1 = 640$.",
+            "$(u_n)$ là cấp số nhân với công bội $q = 0{,}2$.",
+            "$u_3 = 409{,}6$.",
+            "Sau $3$ năm sử dụng, máy mất hơn một nửa giá trị ban đầu."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (u=>[ok(u(1),640),ok(u(2)/u(1),0.2),ok(u(3),409.6),800-u(3)>400])(n=>800*0.8**n)})()",
+          "explanation": "a) Đúng. $u_1 = 800 - 20\\% \\cdot 800 = 640$ (triệu đồng).\nb) Sai. Mỗi năm giá trị còn $80\\%$ năm trước nên $u_n = 0{,}8u_{n-1}$, công bội là $q = 0{,}8$.\nc) Đúng. $u_3 = 640 \\cdot 0{,}8^2 = 409{,}6$ (triệu đồng).\nd) Sai. Sau $3$ năm máy còn $409{,}6$ triệu đồng, lớn hơn $400$ triệu đồng nên phần giá trị mất đi chưa đến một nửa."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm số hạng đầu, công bội",
+          "kien_thuc": "Xác định số hạng đầu và công bội của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số nhân $(u_n)$ có $u_3 = 12$ và $u_6 = 96$. Tìm $u_8$.",
+          "answer": [
+            "384"
+          ],
+          "points": 0.5,
+          "verify": "96*2**2",
+          "explanation": "Ta có $q^3 = \\dfrac{u_6}{u_3} = 8$ nên $q = 2$. Vậy $u_8 = u_6 \\cdot q^2 = 96 \\cdot 4 = 384$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số nhân hữu hạn $5; 10; 20; \\ldots; 640$ có bao nhiêu số hạng?",
+          "answer": [
+            "8"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&5*2**(n-1)===640)[0]})()",
+          "explanation": "Cấp số nhân có $u_1 = 5$, $q = 2$ nên $u_n = 5 \\cdot 2^{n-1}$. Ta có $5 \\cdot 2^{n-1} = 640 \\Leftrightarrow 2^{n-1} = 128 = 2^7 \\Leftrightarrow n = 8$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số nhân",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $3; 6; 12; \\ldots$ để được kết quả bằng $3069$?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>0&&3*(2**n-1)===3069)[0]})()",
+          "explanation": "Cấp số nhân có $u_1 = 3$, $q = 2$ nên $S_n = \\dfrac{3(1 - 2^n)}{1 - 2} = 3(2^n - 1)$. Ta có $3(2^n - 1) = 3069 \\Leftrightarrow 2^n = 1024 = 2^{10} \\Leftrightarrow n = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cấp số nhân",
+          "kien_thuc": "Vận dụng cấp số nhân vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nghệ nhân vẽ các hình vuông lồng nhau lên mặt bàn: hình vuông thứ nhất có cạnh $8$ dm, mỗi hình vuông tiếp theo có bốn đỉnh là trung điểm bốn cạnh của hình vuông liền trước (hình bên). Tính diện tích của hình vuông thứ $5$ (đơn vị: dm²).",
+          "image": "hinh/bai-07/tb-cau-14.svg",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "64/2**4",
+          "explanation": "Hình vuông có đỉnh là trung điểm các cạnh của hình vuông cạnh $a$ có cạnh $\\dfrac{a\\sqrt{2}}{2}$ nên diện tích bằng $\\dfrac{a^2}{2}$, tức là một nửa diện tích hình vuông liền trước. Diện tích các hình vuông lập thành cấp số nhân có $u_1 = 64$, $q = \\dfrac{1}{2}$. Vậy $u_5 = 64 \\cdot \\left(\\dfrac{1}{2}\\right)^4 = 4$ (dm²)."
+        }
+      ]
+    }
+  ]
+}

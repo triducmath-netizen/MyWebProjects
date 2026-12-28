@@ -1,0 +1,349 @@
+@chapter Chương III. Góc và đường thẳng song song
+@topic Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc
+@file bai-08-goc-o-vi-tri-dac-biet
+@slug bai08-goc-o-vi-tri-dac-biet
+@hinh bai-08
+@t1 Nhận biết và tính góc kề bù | Hai góc kề bù
+@t2 Nhận biết và tính góc đối đỉnh | Hai góc đối đỉnh
+@t3 Tính góc nhờ tia nằm giữa, hai góc kề nhau | Hai góc kề nhau
+@t4 Hai đường thẳng vuông góc | Hai đường thẳng vuông góc
+@t5 Tia phân giác của một góc | Tia phân giác của một góc
+@t6 Bài toán thực tế về góc | Vận dụng góc kề bù, đối đỉnh, tia phân giác
+
+## tb CBDAADBC nhận biết hai góc kề bù, hai góc đối đỉnh, tia phân giác và tính góc ở mức cơ bản.
+#NB t1 GT,TD
+Q Trong hình vẽ, Ox và Oy là hai tia đối nhau. Góc kề bù với <xOz> là
+F {p:{O:[0,0,'s!'],...ti({x:0,t:55,z:115,y:180})},sg:['O x','O y','O z','O t']}
+* <yOz>
+- <xOt>
+- <tOz>
+- <yOt>
+V [ang(y,O,z),ang(x,O,t),ang(t,O,z),ang(y,O,t)].map(a=>Math.abs(a+ang(x,O,z)-180)<1e-3)
+E Hai góc <xOz> và <yOz> có chung cạnh Oz, hai cạnh Ox và Oy là hai tia đối nhau nên là hai góc kề bù.
+#NB t2 GT,TD
+Q Hai đường thẳng $aa'$ và $bb'$ cắt nhau tại O như hình vẽ. Góc đối đỉnh với <aOb> là
+F {p:{O:[0,0,'nw!'],...ti({a:15,"a'":195,b:75,"b'":255},2.3)},sg:["a a'","b b'"]}
+* $\widehat{a'Ob'}$
+- $\widehat{aOb'}$
+- $\widehat{a'Ob}$
+- $\widehat{aOa'}$
+E Tia $Oa'$ là tia đối của tia $Oa$, tia $Ob'$ là tia đối của tia $Ob$ nên $\widehat{a'Ob'}$ là góc đối đỉnh với <aOb>.
+#NB t5 TD
+Q Cho $<xOy> = 80°$, tia Oz là tia phân giác của <xOy>. Số đo của <xOz> là
+N câu hỏi định nghĩa, học sinh tự hình dung
+* 40°
+- 80°
+- 160°
+- 20°
+V 80/2
+E Vì Oz là tia phân giác của <xOy> nên $<xOz> = [1|2] · <xOy> = [1|2] · 80° = 40°$.
+#TH t1 TD
+Q Hai góc kề bù có một góc bằng 65°. Số đo của góc còn lại là
+N chỉ cần tính chất tổng hai góc kề bù
+* 115°
+- 25°
+- 65°
+- 295°
+V 180-65
+E Hai góc kề bù có tổng số đo bằng 180° nên góc còn lại bằng $180° - 65° = 115°$. Phương án @2 lấy tổng bằng 90°.
+#TH t2 GT,TD
+Q Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại O, $<xOy> = 48°$ như hình vẽ. Số đo của $\widehat{x'Oy}$ là
+F {p:{O:[0,0,'se!'],...ti({x:0,"x'":180,y:48,"y'":228},2.4)},sg:["x x'","y y'"],an:['x O y 48°']}
+* 132°
+- 48°
+- 42°
+- 96°
+V Math.round(180-ang(x,O,y))
+E Hai góc <xOy> và $\widehat{x'Oy}$ kề bù nên $\widehat{x'Oy} = 180° - 48° = 132°$. Phương án @2 là số đo của góc đối đỉnh với <xOy>.
+#TH t5 TD
+Q Nếu tia Ot là tia phân giác của góc nhọn <xOy> thì khẳng định nào sau đây đúng?
+N câu hỏi lí thuyết về tia phân giác
+* $<xOt> = <tOy> = [1|2] · <xOy>$
+- $<xOt> = <xOy>$
+- $<xOt> + <tOy> = 180°$
+- $<xOt> = 2 · <xOy>$
+E Tia phân giác của một góc nằm giữa hai cạnh của góc và tạo với hai cạnh ấy hai góc bằng nhau nên $<xOt> = <tOy> = [1|2] · <xOy>$.
+#TH t4 GT,TD
+Q Hai đường thẳng $xx'$ và $yy'$ vuông góc với nhau tại O như hình vẽ. Khẳng định nào sau đây sai?
+F {p:{O:[0,0,'sw!'],...ti({x:0,"x'":180,y:90,"y'":270},2)},sg:["x x'","y y'"],an:['x O y v']}
+* $<xOy> + \widehat{x'Oy'} = 90°$
+- $<xOy> = 90°$
+- $\widehat{x'Oy} = \widehat{xOy'}$
+- $<xOy> + \widehat{x'Oy} = 180°$
+V [90+90===90,ok(ang(x,O,y),90),true,90+90===180].map(t=>!t)
+E Hai đường thẳng vuông góc tạo thành bốn góc vuông nên $<xOy> + \widehat{x'Oy'} = 90° + 90° = 180°$. Vậy phương án @1 sai.
+#TH t6 GT,MH tt
+Q Hình vẽ mô tả một chiếc kéo đang mở, AC và BD cắt nhau tại chốt O. Hai lưỡi kéo OA và OB tạo với nhau một góc 34°. Góc tạo bởi hai tay cầm OC và OD bằng
+F {p:{O:[0,0,'n!'],A:[...po(17,3),'e!'],B:[...po(-17,3),'e!'],C:[...po(197,2.2),'w!'],D:[...po(163,2.2),'w!']},sg:['A C','B D'],an:['A O B 34° 0.9']}
+* 34°
+- 146°
+- 56°
+- 68°
+V Math.round(ang(C,O,D))
+E Tia OC là tia đối của tia OA, tia OD là tia đối của tia OB nên <COD> và <AOB> là hai góc đối đỉnh. Vậy $<COD> = <AOB> = 34°$. Phương án @2 là góc kề bù với <AOB>.
+#TH t5 GT,TD
+Q Cho hai tia Ox và Oy đối nhau, $<xOz> = 60°$, tia Ot là tia phân giác của <zOy> như hình vẽ.
+F {p:{O:[0,0,'s!'],...ti({x:0,z:60,t:120,y:180})},sg:['O x','O y','O z','O t'],an:['x O z 60°']}
++ $<zOy> = 120°$. || Hai góc <xOz> và <zOy> kề bù nên $<zOy> = 180° - 60° = 120°$.
+- Hai góc <xOt> và <tOy> đối đỉnh. || Hai góc này có chung cạnh Ot, hai cạnh còn lại là hai tia đối nhau nên là hai góc kề bù, không đối đỉnh.
++ $<zOt> = 60°$. || Vì Ot là tia phân giác của <zOy> nên $<zOt> = [1|2] · 120° = 60°$.
++ Tia Oz là tia phân giác của <xOt>. || Tia Oz nằm giữa hai tia Ox, Ot và $<xOz> = <zOt> = 60°$.
+V [ok(ang(z,O,y),120),false,ok(ang(z,O,t),60),ok(ang(x,O,z),ang(z,O,t))]
+#TH t6 GT,GQ tt
+Q Một chiếc bánh tròn tâm O được cắt bằng bốn nhát dao thẳng đi qua O thành tám miếng bằng nhau, các điểm A, B, …, H nằm trên mép bánh như hình vẽ.
+F {p:{O:[0,0],A:[...po(0,2),'e!'],B:[...po(45,2),'ne!'],C:[...po(90,2),'n!'],D:[...po(135,2),'nw!'],E:[...po(180,2),'w!'],F:[...po(225,2),'sw!'],G:[...po(270,2),'s!'],H:[...po(315,2),'se!'],r0:[0,0],...Object.fromEntries([...Array(48).keys()].map(i=>['q'+i,po(i*7.5,2)]))},sg:['A E','B F','C G','D H',...[...Array(48).keys()].map(i=>'q'+i+' q'+(i+1)%48)],tx:[[0.6,0.24,'O',1]]}
++ Hai góc <AOB> và <EOF> là hai góc đối đỉnh. || Tia OE là tia đối của tia OA, tia OF là tia đối của tia OB.
++ Tia OB là tia phân giác của <AOC>. || Tia OB nằm giữa hai tia OA, OC và $<AOB> = <BOC> = 360° : 8 = 45°$.
+- $<AOD> = 120°$. || Góc <AOD> gồm ba góc 45° nên $<AOD> = 135°$.
++ Hai đường thẳng AE và CG vuông góc với nhau. || Ta có $<AOC> = 2 · 45° = 90°$.
+V [ok(ang(A,O,B),ang(E,O,F)),ok(ang(A,O,B),ang(B,O,C)),ok(ang(A,O,D),120),ok(ang(A,O,C),90)]
+#TH t3 GT,TD
+Q Cho $<xOy> = 125°$, tia Oz nằm giữa hai tia Ox, Oy và $<xOz> = 48°$ như hình vẽ. Số đo của <yOz> bằng bao nhiêu độ?
+F {p:{O:[0,0,'s!'],...ti({x:0,z:48,y:125})},sg:['O x','O y','O z'],an:['x O z 48°']}
+A 77
+V Math.round(ang(y,O,z))
+E Tia Oz nằm giữa hai tia Ox và Oy nên $<xOz> + <yOz> = <xOy>$. Suy ra $<yOz> = 125° - 48° = 77°$.
+#TH t2 TD
+Q Hai đường thẳng cắt nhau tạo thành hai góc đối đỉnh có tổng số đo bằng 100°. Mỗi góc đó bằng bao nhiêu độ?
+N chỉ dùng tính chất hai góc đối đỉnh bằng nhau
+A 50
+V 100/2
+E Hai góc đối đỉnh bằng nhau nên mỗi góc bằng $100° : 2 = 50°$.
+#VD t1 TD,GQ
+Q Cho hai góc kề bù <xOy> và <yOz>, biết $<xOy> = 3 · <yOz>$. Số đo của <yOz> bằng bao nhiêu độ?
+N học sinh tự vẽ hình hai góc kề bù
+A 45
+V 180/4
+E Ta có $<xOy> + <yOz> = 180°$ nên $4 · <yOz> = 180°$, suy ra $<yOz> = 45°$.
+#TH t6 GT,MH tt
+Q Một cây cột bị nghiêng, tạo với mặt đất bằng phẳng góc 72° ở một phía như hình vẽ. Góc tạo bởi cây cột và mặt đất ở phía còn lại bằng bao nhiêu độ?
+F {p:{x:[-2.6,0],y:[2.6,0],O:[0,0],A:po(72,2.6)},sg:['x y','O A'],an:['y O A 72°','x O A ? 0.4']}
+A 108
+V Math.round(ang(x,O,A))
+E Hai góc ở hai phía của cây cột là hai góc kề bù nên góc còn lại bằng $180° - 72° = 108°$.
+
+## kha ADBCDCBA tính góc bằng cách phối hợp kề bù, đối đỉnh, tia phân giác và hai đường thẳng vuông góc; góc trong đồng hồ, mái nhà, cánh quạt.
+#NB t2 TD
+Q Khẳng định nào sau đây đúng?
+N câu hỏi lí thuyết
+* Hai góc đối đỉnh thì bằng nhau.
+- Hai góc bằng nhau thì đối đỉnh.
+- Hai góc kề bù thì bằng nhau.
+- Hai góc có tổng số đo bằng 180° thì kề bù.
+E Phương án @1 là tính chất hai góc đối đỉnh. Hai góc bằng nhau có thể không chung đỉnh; hai góc kề bù có tổng 180° nhưng không nhất thiết bằng nhau; hai góc có tổng 180° có thể không kề nhau.
+#TH t5 GT,TD
+Q Cho $<xOy> = 140°$, Oz là tia phân giác của <xOy>, Ot là tia đối của tia Oz như hình vẽ. Số đo của <xOt> là
+F {p:{O:[0,0,'w!'],...ti({x:-20,y:120,z:50,t:230},2.3)},sg:['O x','O y','O z','O t']}
+* 110°
+- 70°
+- 140°
+- 40°
+V Math.round(ang(x,O,t))
+E Vì Oz là tia phân giác của <xOy> nên $<xOz> = 140° : 2 = 70°$. Hai góc <xOz> và <xOt> kề bù nên $<xOt> = 180° - 70° = 110°$.
+#TH t1 GT,TD
+Q Cho hai tia Ox, Oy đối nhau và tia Oz như hình vẽ. Giá trị của $x$ là
+F {p:{O:[0,0,'s!'],A:[2.7,0],B:[-2.7,0],C:po(70,2.4)},sg:['A B','O C'],an:['A O C x° 0.6','B O C x°_+_40° 0.9'],tx:[[2.95,0,'x',1],[-2.95,0,'y',1],[1.02,2.35,'z',1]]}
+* $70$
+- $110$
+- $40$
+- $90$
+V (180-40)/2
+E Hai góc kề bù có tổng bằng 180° nên $x + (x + 40) = 180$. Suy ra $2 · x = 140$, $x = 70$.
+#TH t4 GT,TD
+Q Cho $Ox ⊥ Oy$, tia Oz nằm giữa hai tia Ox, Oy và $<xOz> = 2 · <yOz>$ như hình vẽ. Số đo của <yOz> là
+F {p:{O:[0,0,'sw!'],...ti({x:0,z:60,y:90},2.4)},sg:['O x','O y','O z']}
+* 30°
+- 60°
+- 45°
+- 90°
+V Math.round(ang(y,O,z))
+E Ta có $<xOz> + <yOz> = 90°$ nên $3 · <yOz> = 90°$, suy ra $<yOz> = 30°$. Phương án @2 là số đo của <xOz>.
+#VD t2 TD,GQ
+Q Hai đường thẳng cắt nhau tạo thành bốn góc không kể góc bẹt. Biết tổng số đo của ba trong bốn góc đó bằng 250°. Số đo của góc nhỏ nhất trong bốn góc là
+N học sinh tự vẽ hai đường thẳng cắt nhau
+* 70°
+- 110°
+- 35°
+- 55°
+V Math.min(360-250,180-110)
+E Tổng bốn góc bằng 360° nên góc còn lại bằng $360° - 250° = 110°$. Góc kề bù với nó bằng $180° - 110° = 70°$. Vậy bốn góc là 110°, 70°, 110°, 70°, góc nhỏ nhất bằng 70°.
+#VD t5 GT,GQ
+Q Cho hai góc kề bù <xOy> và <yOz>, $<xOy> = 70°$. Tia Om là tia phân giác của <xOy>, tia On là tia phân giác của <yOz> như hình vẽ. Số đo của <mOn> là
+F {p:{O:[0,0,'s!'],...ti({x:0,m:35,y:70,n:125,z:180})},sg:['O x','O z','O y','O m','O n']}
+* 90°
+- 70°
+- 55°
+- 110°
+V Math.round(ang(m,O,n))
+E Ta có $<yOz> = 180° - 70° = 110°$; $<mOy> = 70° : 2 = 35°$; $<yOn> = 110° : 2 = 55°$. Tia Oy nằm giữa hai tia Om và On nên $<mOn> = 35° + 55° = 90°$.
+#VD t6 GT,GQ tt
+Q Đồng hồ trong hình chỉ $4$ giờ đúng. Tia phân giác của góc tạo bởi kim giờ và kim phút (góc nhỏ hơn 180°) đi qua vạch ghi số
+F {clk:[4,0]}
+* $2$
+- $3$
+- $1$
+- $8$
+V (4*30/2)/30
+E Hai vạch số liên tiếp ứng với góc $360° : 12 = 30°$. Lúc $4$ giờ, góc giữa hai kim bằng $4 · 30° = 120°$. Tia phân giác tạo với kim phút góc 60°, ứng với hai khoảng từ số $12$, tức là đi qua số $2$.
+#VD t3 GT,GQ
+Q Ba đường thẳng $aa'$, $bb'$, $cc'$ cùng đi qua O như hình vẽ. Biết $<aOb> = 50°$ và $\widehat{b'Oc'} = 60°$. Số đo của $\widehat{cOa'}$ là
+F {p:{O:[0,0],...ti({a:0,b:50,c:110,"a'":180,"b'":230,"c'":290},2.3)},sg:["a a'","b b'","c c'"],an:['a O b 50° 0.6',"b' O c' 60° 0.6"],tx:[[0.42,-0.25,'O',1]]}
+* 70°
+- 60°
+- 50°
+- 110°
+V 180-50-60
+E Hai góc <bOc> và $\widehat{b'Oc'}$ đối đỉnh nên $<bOc> = 60°$. Ta có $<aOb> + <bOc> + \widehat{cOa'} = 180°$ nên $\widehat{cOa'} = 180° - 50° - 60° = 70°$.
+#VD t5 GT,GQ
+Q Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại O, $<xOy> = 40°$. Tia Ot là tia phân giác của $\widehat{xOy'}$ như hình vẽ.
+F {p:{O:[0,0,'nw!'],...ti({x:0,y:40,"x'":180,"y'":220,t:290},2.3)},sg:["x x'","y y'",'O t'],an:['x O y 40°']}
++ $\widehat{x'Oy'} = 40°$. || Hai góc $\widehat{x'Oy'}$ và <xOy> đối đỉnh nên bằng nhau.
+- $\widehat{xOy'} = 150°$. || Hai góc $\widehat{xOy'}$ và <xOy> kề bù nên $\widehat{xOy'} = 180° - 40° = 140°$.
++ $<tOy> = 110°$. || Ta có $<xOt> = 140° : 2 = 70°$; tia Ox nằm giữa hai tia Ot, Oy nên $<tOy> = 70° + 40° = 110°$.
+- Hai tia Ot và Ox vuông góc với nhau. || Ta có $<xOt> = 70°$, khác 90°.
+V [ok(ang(x,O,y),40),180-40===150,ok(ang(t,O,y),110),ok(ang(t,O,x),90)]
+#VD t6 GT,MH tt
+Q Hình vẽ mô tả khung của một mái nhà. Thanh chống AH vuông góc với thanh ngang BC tại H, tia AH là tia phân giác của <BAC>, $<BAC> = 120°$.
+F {u:60,p:{B:[-2.6,0,'w!'],C:[2.6,0,'e!'],A:[0,2.6/Math.sqrt(3),'n!'],H:[0,0,'s!']},sg:['A B','A C','B C','A H'],an:['A H C v']}
+- Hai góc <AHB> và <AHC> là hai góc đối đỉnh. || Hai góc này có chung cạnh HA, hai cạnh HB và HC là hai tia đối nhau nên là hai góc kề bù.
++ $<BAH> = 60°$. || Vì AH là tia phân giác của <BAC> nên $<BAH> = 120° : 2 = 60°$.
++ $<AHB> = <AHC>$. || Hai góc này đều bằng 90° vì $AH ⊥ BC$.
++ Nếu làm mái dốc hơn để $<BAC> = 100°$, AH vẫn là tia phân giác của <BAC> thì <BAH> giảm 10°. || Khi đó $<BAH> = 50°$, giảm $60° - 50° = 10°$.
+V [false,ok(ang(B,A,H),60),ok(ang(A,H,B),ang(A,H,C)),60-100/2===10]
+#TH t3 TD
+Q Cho hai góc kề nhau <xOy> và <yOz>, biết $<xOy> = 35°$ và $<yOz> = 2 · <xOy>$. Số đo của <xOz> bằng bao nhiêu độ?
+N học sinh tự vẽ hai góc kề nhau
+A 105
+V 35*3
+E Ta có $<yOz> = 2 · 35° = 70°$. Tia Oy nằm giữa hai tia Ox, Oz nên $<xOz> = 35° + 70° = 105°$.
+#TH t1 TD
+Q Hai góc kề bù có hiệu số đo bằng 30°. Góc nhỏ hơn bằng bao nhiêu độ?
+N chỉ cần tổng và hiệu hai góc
+A 75
+V (180-30)/2
+E Tổng hai góc bằng 180°, hiệu bằng 30° nên góc nhỏ hơn bằng $(180° - 30°) : 2 = 75°$.
+#VD t6 MH,GQ tt
+Q Một chiếc quạt trần có $5$ cánh gắn cách đều nhau quanh trục O. Tính số đo (độ) của góc nhỏ hơn 180° tạo bởi cánh thứ nhất và cánh thứ ba (các cánh được đánh số lần lượt theo một chiều).
+N học sinh tự hình dung các cánh quạt chia đều một vòng
+A 144
+V 360/5*2
+E Hai cánh liên tiếp tạo với nhau góc $360° : 5 = 72°$. Từ cánh thứ nhất đến cánh thứ ba có hai góc như vậy nên góc cần tìm bằng $2 · 72° = 144°$.
+#VDC t5 GT,GQ
+Q Trên cùng một nửa mặt phẳng bờ chứa tia Ox, vẽ hai tia Oy, Oz sao cho $<xOy> = 50°$, $<xOz> = 130°$. Gọi Om, On lần lượt là tia phân giác của <xOy>, <yOz> như hình vẽ. Số đo của <mOn> bằng bao nhiêu độ?
+F {p:{O:[0,0,'s!'],...ti({x:0,m:25,y:50,n:90,z:130})},sg:['O x','O y','O z','O m','O n']}
+A 65
+V Math.round(ang(m,O,n))
+E Tia Oy nằm giữa hai tia Ox, Oz nên $<yOz> = 130° - 50° = 80°$. Ta có $<mOy> = 50° : 2 = 25°$ và $<yOn> = 80° : 2 = 40°$. Tia Oy nằm giữa hai tia Om, On nên $<mOn> = 25° + 40° = 65°$.
+
+## gioi BADCCABD suy luận nhiều bước với tia phân giác, góc vuông, ba đường thẳng đồng quy; góc của gương phẳng, đồng hồ, cần cẩu.
+#VD t4 GT,GQ
+Q Hai đường thẳng $aa'$ và $bb'$ vuông góc với nhau tại O, tia Om là tia phân giác của <aOb> như hình vẽ. Số đo của $\widehat{mOb'}$ là
+F {p:{O:[0,0,'sw!'],...ti({a:0,b:90,"a'":180,"b'":270,m:45},2.2)},sg:["a a'","b b'",'O m'],an:["a' O b v"]}
+* 135°
+- 45°
+- 90°
+- 120°
+V 45+90
+E Vì $aa' ⊥ bb'$ nên $<aOb> = \widehat{aOb'} = 90°$. Do Om là tia phân giác của <aOb> nên $<aOm> = 45°$. Tia Oa nằm giữa hai tia Om và $Ob'$ nên $\widehat{mOb'} = 45° + 90° = 135°$.
+#VD t1 TD,GQ
+Q Cho hai góc kề bù <xOy> và <yOz>, biết $5 · <xOy> = 4 · <yOz>$. Số đo của <xOy> là
+N học sinh tự vẽ hình hai góc kề bù
+* 80°
+- 100°
+- 72°
+- 36°
+V 180/9*4
+E Từ $5 · <xOy> = 4 · <yOz>$ suy ra $<yOz> = [5|4] · <xOy>$. Khi đó $<xOy> + [5|4] · <xOy> = 180°$, tức là $[9|4] · <xOy> = 180°$. Vậy $<xOy> = 180° · [4|9] = 80°$. Phương án @2 là số đo của <yOz>.
+#VD t5 GT,GQ
+Q Cho hai tia Ox và Oz đối nhau, $<yOz> = 50°$, tia Ot là tia phân giác của <xOy> như hình vẽ. Số đo của <tOz> là
+F {p:{O:[0,0,'s!'],...ti({x:0,t:65,y:130,z:180})},sg:['O x','O z','O y','O t'],an:['y O z 50°']}
+* 115°
+- 65°
+- 130°
+- 100°
+V Math.round(ang(t,O,z))
+E Ta có $<xOy> = 180° - 50° = 130°$ nên $<tOy> = 130° : 2 = 65°$. Tia Oy nằm giữa hai tia Ot, Oz nên $<tOz> = 65° + 50° = 115°$.
+#VD t4 GT,GQ
+Q Cho $<xOy> = 90°$. Các tia Oz, Ot nằm trong <xOy> sao cho $<xOz> = <yOt> = 35°$ như hình vẽ. Số đo của <zOt> là
+F {p:{O:[0,0,'sw!'],...ti({x:0,z:35,t:55,y:90},2.6)},sg:['O x','O y','O z','O t'],an:['x O z 35° 0.8','t O y 35° 0.8']}
+* 20°
+- 35°
+- 55°
+- 70°
+V Math.round(ang(z,O,t))
+E Các tia Oz, Ot chia góc vuông thành ba góc liên tiếp nên $<zOt> = 90° - 35° - 35° = 20°$. Phương án @3 là số đo của <yOz>.
+#TH t2 TD
+Q Khẳng định nào sau đây đúng?
+N câu hỏi suy luận lí thuyết
+* Nếu hai góc kề bù bằng nhau thì mỗi góc bằng 90°.
+- Hai góc đối đỉnh luôn có tổng số đo bằng 180°.
+- Góc kề bù với một góc nhọn là một góc nhọn.
+- Mọi tia nằm giữa hai cạnh của một góc đều là tia phân giác của góc đó.
+E Hai góc kề bù có tổng 180°, nếu bằng nhau thì mỗi góc bằng $180° : 2 = 90°$. Phương án @2 chỉ đúng khi hai góc đối đỉnh là góc vuông; góc kề bù với góc nhọn là góc tù; tia nằm giữa còn phải tạo với hai cạnh hai góc bằng nhau.
+#VD t6 GT,GQ tt
+Q Đồng hồ trong hình chỉ $2$ giờ $30$ phút, khi đó kim giờ ở chính giữa vạch số $2$ và vạch số $3$. Góc nhỏ hơn 180° tạo bởi kim giờ và kim phút bằng
+F {clk:[2,30]}
+* 105°
+- 120°
+- 90°
+- 75°
+V 180-(2*30+15)
+E Hai vạch số liên tiếp ứng với góc 30°. Kim phút chỉ số $6$. Từ kim giờ đến số $3$ là $30° : 2 = 15°$, từ số $3$ đến số $6$ là $3 · 30° = 90°$. Góc giữa hai kim bằng $15° + 90° = 105°$. Phương án @2 coi kim giờ chỉ đúng số $2$.
+#VD t5 GT,GQ
+Q Cho tia Om là tia phân giác của <xOy>, tia Ok là tia phân giác của <xOm> như hình vẽ. Biết $<kOy> = 75°$. Số đo của <xOy> là
+F {p:{O:[0,0,'s!'],...ti({x:0,k:25,m:50,y:100})},sg:['O x','O y','O k','O m']}
+* 100°
+- 150°
+- 125°
+- 90°
+V Math.round(ang(x,O,y))
+E Đặt $<xOk> = a$. Vì Ok là tia phân giác của <xOm> nên $<kOm> = a$ và $<xOm> = 2 · a$. Vì Om là tia phân giác của <xOy> nên $<mOy> = 2 · a$. Do đó $<kOy> = a + 2 · a = 3 · a = 75°$, $a = 25°$. Vậy $<xOy> = 4 · a = 100°$.
+#VD t4 GT,GQ
+Q Cho $<AOB> = 110°$. Ở trong góc này vẽ các tia OC, OD sao cho $OC ⊥ OA$ và $OD ⊥ OB$ như hình vẽ. Số đo của <COD> là
+F {p:{O:[0,0,'s!'],A:[...po(0,2.6),'e!'],D:[...po(20,2.6),'e!'],C:[...po(90,2.4),'n!'],B:[...po(110,2.6),'n!']},sg:['O A','O B','O C','O D']}
+* 70°
+- 20°
+- 90°
+- 55°
+V Math.round(ang(C,O,D))
+E Vì $OD ⊥ OB$ nên $<BOD> = 90°$, suy ra $<AOD> = 110° - 90° = 20°$. Vì $OC ⊥ OA$ nên $<AOC> = 90°$. Do đó $<COD> = 90° - 20° = 70°$. Phương án @2 là số đo của <AOD>.
+#VD t3 GT,GQ
+Q Ba đường thẳng $aa'$, $bb'$, $cc'$ cùng đi qua O như hình vẽ, biết $<aOb> = 40°$ và $bb' ⊥ cc'$. Gọi Om là tia phân giác của <bOc>.
+F {p:{O:[0,0],...ti({a:0,b:40,c:130,"a'":180,"b'":220,"c'":310,m:85},2.4)},sg:["a a'","b b'","c c'",'O m'],an:['a O b 40° 0.7',"b' O c' v"],tx:[[-0.58,0.25,'O',1]]}
++ $<bOc> = 90°$. || Hai đường thẳng $bb'$ và $cc'$ vuông góc nên tạo thành bốn góc vuông.
++ $\widehat{cOa'} = 50°$. || Ta có $<aOb> + <bOc> + \widehat{cOa'} = 180°$ nên $\widehat{cOa'} = 180° - 40° - 90° = 50°$.
+- $\widehat{aOc'} = 40°$. || Hai góc $\widehat{aOc'}$ và $\widehat{cOa'}$ đối đỉnh nên $\widehat{aOc'} = 50°$.
++ $<aOm> = 85°$. || Ta có $<bOm> = 90° : 2 = 45°$ nên $<aOm> = 40° + 45° = 85°$.
+V [ok(ang(b,O,c),90),180-40-90===50,360-310===40,ok(ang(a,O,m),85)]
+#VD t6 GT,GQ tt
+Q Khi một tia sáng SI chiếu tới gương phẳng AB tại I, tia phản xạ là IR. Tia IN vuông góc với AB và là tia phân giác của <SIR>. Trong hình vẽ, $<SIN> = 40°$.
+F {p:{A:[-2.8,0,'w!'],B:[2.8,0,'e!'],I:[0,0,'s!'],S:[...po(130,2.8),'nw!'],N:[...po(90,2.6),'n!'],R:[...po(50,2.8),'ne!']},sg:['A B','I S','I N','I R'],an:['S I N 40°','N I B v']}
++ $<SIR> = 80°$. || Vì IN là tia phân giác của <SIR> nên $<SIR> = 2 · 40° = 80°$.
+- Tia tới SI tạo với gương góc $<SIA> = 40°$. || Ta có $<SIA> = 90° - 40° = 50°$.
++ Nếu $<SIA> = 30°$ thì $<SIR> = 120°$. || Khi đó $<SIN> = 90° - 30° = 60°$ nên $<SIR> = 2 · 60° = 120°$.
++ Để $<SIR> = 90°$ thì $<SIA> = 45°$. || Khi đó $<SIN> = 45°$ nên $<SIA> = 90° - 45° = 45°$.
+V [ok(ang(S,I,R),80),ok(ang(S,I,A),40),2*(90-30)===120,90-90/2===45]
+#TH t1 TD
+Q Hai góc kề bù có số đo lần lượt là $(3 · x - 10)°$ và $(2 · x + 15)°$. Tìm $x$.
+N chỉ cần lập đẳng thức tổng bằng 180 độ
+A 35
+V (180+10-15)/5
+E Tổng hai góc kề bù bằng 180° nên $(3 · x - 10) + (2 · x + 15) = 180$. Suy ra $5 · x + 5 = 180$, $5 · x = 175$, $x = 35$.
+#VD t2 TD,GQ
+Q Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại O, biết $<xOy> = (4 · a - 20)°$ và $\widehat{x'Oy'} = (2 · a + 30)°$. Số đo của $\widehat{xOy'}$ bằng bao nhiêu độ?
+N học sinh tự vẽ hai đường thẳng cắt nhau
+A 100
+V 180-(4*25-20)*((4*25-20)===(2*25+30)?1:0)
+E Hai góc <xOy> và $\widehat{x'Oy'}$ đối đỉnh nên $4 · a - 20 = 2 · a + 30$. Suy ra $2 · a = 50$, $a = 25$ và $<xOy> = 80°$. Hai góc <xOy> và $\widehat{xOy'}$ kề bù nên $\widehat{xOy'} = 180° - 80° = 100°$.
+#VD t6 GT,MH tt
+Q Tay cần OA của một cần cẩu tạo với tia Ox trên mặt đất góc 40°. Gọi Oy là tia đối của tia Ox. Người ta quay tay cần lên đến vị trí OB, là tia phân giác của <AOy>, như hình vẽ. Tay cần đã quay một góc bao nhiêu độ?
+F {p:{O:[0,0,'s!'],...ti({x:0,y:180},2.8),A:[...po(40,2.9),'ne!'],B:[...po(110,2.9),'n!']},sg:['x y','O A'],ds:['O B'],an:['x O A 40°','A O B ?']}
+A 70
+V Math.round(ang(A,O,B))
+E Hai góc <xOA> và <AOy> kề bù nên $<AOy> = 180° - 40° = 140°$. Vì OB là tia phân giác của <AOy> nên $<AOB> = 140° : 2 = 70°$. Vậy tay cần đã quay góc 70°.
+#VDC t2 TD,GQ
+Q Vẽ $5$ đường thẳng phân biệt cùng đi qua điểm O. Có bao nhiêu cặp góc đối đỉnh (nhỏ hơn góc bẹt) được tạo thành?
+N học sinh đếm theo từng cặp đường thẳng
+A 20
+V 5*4/2*2
+E Cứ hai đường thẳng cắt nhau tại O tạo thành $2$ cặp góc đối đỉnh nhỏ hơn góc bẹt. Số cách chọn hai trong $5$ đường thẳng là $5 · 4 : 2 = 10$. Mỗi cặp góc đối đỉnh ứng với đúng một cách chọn hai đường thẳng nên có $10 · 2 = 20$ cặp.

@@ -1,0 +1,328 @@
+{
+  "grade": 10,
+  "chapter": "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+  "topic": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+  "exams": [
+    {
+      "slug": "toan10-bai13-cac-so-dac-trung-do-xu-the-trung-tam-kha-01",
+      "title": "Bài 13. Các số đặc trưng đo xu thế trung tâm — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tính và giải bài toán ngược về số trung bình, trung vị, tứ phân vị, mốt; lựa chọn số đại diện.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Lựa chọn, giải thích ý nghĩa của số đặc trưng",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo xu thế trung tâm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Nếu cộng thêm $2$ vào mỗi giá trị của một mẫu số liệu thì",
+          "options": [
+            "số trung bình tăng thêm $2$, trung vị không đổi.",
+            "số trung bình không đổi, trung vị tăng thêm $2$.",
+            "số trung bình và trung vị đều tăng thêm $2$.",
+            "số trung bình và trung vị đều không đổi."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Tổng của $n$ giá trị tăng thêm $2n$ nên số trung bình tăng thêm $2$. Thứ tự của các giá trị không đổi, giá trị chính giữa cũng tăng thêm $2$ nên trung vị tăng thêm $2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm các tứ phân vị",
+          "kien_thuc": "Tứ phân vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tứ phân vị thứ nhất của mẫu số liệu $15; 12; 18; 20; 11; 14; 25; 19$ là",
+          "options": [
+            "$15$",
+            "$13$",
+            "$12$",
+            "$16{,}5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]};return tpv([15,12,18,20,11,14,25,19])[0]})()",
+          "explanation": "Sắp xếp: $11; 12; 14; 15; 18; 19; 20; 25$. Nửa bên trái là $11; 12; 14; 15$ nên $Q_1 = \\dfrac{12 + 14}{2} = 13$. Phương án D là trung vị; phương án A tính khi chưa sắp xếp. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc bảng tần số, biểu đồ và rút ra kết luận",
+          "kien_thuc": "Vận dụng các số đặc trưng vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Điểm kiểm tra của $20$ học sinh được cho trong bảng tần số ở hình bên. Số trung bình của mẫu số liệu là",
+          "image": "hinh/bai-13/kha-cau-03.svg",
+          "options": [
+            "$7$",
+            "$6{,}5$",
+            "$4$",
+            "$6{,}9$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,bt=o=>o.flatMap(([x,n])=>Array(n).fill(x));return tbc(bt([[5,2],[6,5],[7,8],[8,3],[9,2]]))})()",
+          "explanation": "$\\overline{x} = \\dfrac{2 \\cdot  5 + 5 \\cdot  6 + 8 \\cdot  7 + 3 \\cdot  8 + 2 \\cdot  9}{20} = \\dfrac{138}{20} = 6{,}9$. Phương án A là mốt (cũng là trung vị); phương án C lấy trung bình của các tần số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một kì khảo sát, lớp 10A có $40$ học sinh với điểm trung bình là $7{,}5$; lớp 10B có $20$ học sinh với điểm trung bình là $6$. Điểm trung bình của tất cả học sinh hai lớp là",
+          "options": [
+            "$7$",
+            "$6{,}75$",
+            "$6{,}5$",
+            "$7{,}25$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(40*7.5+20*6)/60",
+          "explanation": "Tổng điểm của hai lớp là $40 \\cdot  7{,}5 + 20 \\cdot  6 = 420$, số học sinh là $60$. Điểm trung bình là $420 : 60 = 7$. Phương án B lấy trung bình cộng của $7{,}5$ và $6$, bỏ qua sĩ số. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm trung vị",
+          "kien_thuc": "Trung vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $2; 5; x; x + 4; 12; 14$ đã được sắp xếp theo thứ tự không giảm và có trung vị bằng $9$. Giá trị của $x$ là",
+          "options": [
+            "$7$",
+            "$5$",
+            "$9$",
+            "$8$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>x>=5&&x+4<=12&&tvi([2,5,x,x+4,12,14])===9,0,20)[0]})()",
+          "explanation": "Mẫu có $6$ giá trị, hai giá trị chính giữa là $x$ và $x + 4$ nên trung vị là $\\dfrac{x + (x + 4)}{2} = x + 2 = 9$. Vậy $x = 7$ (thoả mãn $5 \\le  7$ và $11 \\le  12$). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $10$ giá trị có số trung bình bằng $8$. Bỏ đi một giá trị thì $9$ giá trị còn lại có số trung bình bằng $7$. Giá trị bị bỏ đi là",
+          "options": [
+            "$1$",
+            "$15$",
+            "$9$",
+            "$17$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "10*8-9*7",
+          "explanation": "Tổng của $10$ giá trị là $80$, tổng của $9$ giá trị còn lại là $63$. Giá trị bị bỏ đi là $80 - 63 = 17$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm mốt",
+          "kien_thuc": "Mốt",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu nào sau đây có đúng hai mốt?",
+          "options": [
+            "$5; 7; 7; 7; 8; 8; 9$",
+            "$5; 7; 7; 8; 8; 9; 10$",
+            "$5; 6; 7; 8; 9; 10; 11$",
+            "$5; 5; 6; 6; 7; 7; 8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Ở phương án B, hai giá trị $7$ và $8$ cùng xuất hiện $2$ lần, nhiều nhất. Phương án A có một mốt là $7$; phương án C không có mốt vì các giá trị có tần số như nhau; phương án D có ba mốt $5; 6; 7$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lựa chọn, giải thích ý nghĩa của số đặc trưng",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo xu thế trung tâm",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Giá bán (đơn vị tỉ đồng) của $6$ căn nhà trong một khu phố là $2{,}1; 2{,}3; 2{,}4; 2{,}5; 2{,}6; 15$. Nên dùng số đặc trưng nào sau đây để đại diện cho giá nhà ở khu phố này?",
+          "options": [
+            "Số trung bình, bằng $4{,}48$ tỉ đồng.",
+            "Trung vị, bằng $2{,}4$ tỉ đồng.",
+            "Trung vị, bằng $2{,}45$ tỉ đồng.",
+            "Số trung bình, bằng $2{,}45$ tỉ đồng."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Giá trị $15$ lớn hơn hẳn các giá trị khác nên là giá trị bất thường, do đó dùng trung vị để đại diện. Trung vị là $\\dfrac{2{,}4 + 2{,}5}{2} = 2{,}45$. Số trung bình khoảng $4{,}48$, lớn hơn giá của $5$ trong $6$ căn nhà nên không phù hợp. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đọc bảng tần số, biểu đồ và rút ra kết luận",
+          "kien_thuc": "Vận dụng các số đặc trưng vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng tần số ở hình bên cho biết số giờ tự học môn Toán trong một tuần của $30$ học sinh. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-13/kha-cau-09.svg",
+          "options": [
+            "Trung vị của mẫu số liệu là $2$.",
+            "$Q_1 = 1$.",
+            "$Q_3 = 3$.",
+            "Số trung bình của mẫu số liệu nhỏ hơn trung vị."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},bt=o=>o.flatMap(([x,n])=>Array(n).fill(x));return (a=>{const q=tpv(a);return [a.length===30&&q[1]===2,q[0]===1,q[2]===3,tbc(a)<tvi(a)]})(bt([[0,3],[1,5],[2,9],[3,7],[4,4],[5,2]]))})()",
+          "explanation": "a) Đúng. $n = 30$ nên trung vị là trung bình cộng của giá trị thứ $15$ và thứ $16$, cùng bằng $2$.\nb) Đúng. $Q_1$ là trung vị của $15$ giá trị đầu, tức là giá trị thứ $8$, bằng $1$.\nc) Đúng. $Q_3$ là trung vị của $15$ giá trị cuối, tức là giá trị thứ $23$, bằng $3$.\nd) Sai. $\\overline{x} = \\dfrac{3 \\cdot  0 + 5 \\cdot  1 + 9 \\cdot  2 + 7 \\cdot  3 + 4 \\cdot  4 + 2 \\cdot  5}{30} = \\dfrac{70}{30} ≈ 2{,}33 > 2$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Đọc bảng tần số, biểu đồ và rút ra kết luận",
+          "kien_thuc": "Vận dụng các số đặc trưng vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biểu đồ ở hình bên cho biết doanh thu (đơn vị triệu đồng) của một cửa hàng trong các ngày của một tuần. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-13/kha-cau-10.svg",
+          "options": [
+            "Doanh thu trung bình mỗi ngày là $19$ triệu đồng.",
+            "Mốt của mẫu số liệu là $32$.",
+            "Trung vị của mẫu số liệu là $15$.",
+            "$Q_3 = 30$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},mot=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c));return sx(Object.keys(c).filter(k=>c[k]===m).map(Number))},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);return (a=>[tbc(a)===19,eq(mot(a),[32]),tvi(a)===15,tpv(a)[2]===30])([12,15,11,15,18,30,32])})()",
+          "explanation": "a) Đúng. $\\overline{x} = \\dfrac{12 + 15 + 11 + 15 + 18 + 30 + 32}{7} = \\dfrac{133}{7} = 19$.\nb) Sai. Mốt là giá trị xuất hiện nhiều nhất, ở đây là $15$ (hai lần); $32$ là giá trị lớn nhất.\nc) Đúng. Sắp xếp: $11; 12; 15; 15; 18; 30; 32$; giá trị thứ $4$ là $15$.\nd) Đúng. Nửa số liệu bên phải trung vị là $18; 30; 32$, có trung vị là $30$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng tần số ở hình bên có số trung bình bằng $6{,}5$. Tìm $m$.",
+          "image": "hinh/bai-13/kha-cau-11.svg",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,bt=o=>o.flatMap(([x,n])=>Array(n).fill(x)),ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(m=>ok(tbc(bt([[5,4],[6,m],[8,6]])),6.5),0,60)[0]})()",
+          "explanation": "$\\dfrac{4 \\cdot  5 + 6m + 6 \\cdot  8}{4 + m + 6} = 6{,}5$ nên $68 + 6m = 6{,}5(10 + m)$, tức là $68 + 6m = 65 + 6{,}5m$. Vậy $m = 6$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm trung vị",
+          "kien_thuc": "Trung vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $2; 4; 7; 8; x$ $(x \\ge  8)$ có số trung bình bằng trung vị. Tìm $x$.",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>tbc([2,4,7,8,x])===tvi([2,4,7,8,x]),8,60)[0]})()",
+          "explanation": "Vì $x \\ge  8$ nên mẫu đã sắp xếp theo thứ tự không giảm và trung vị là $7$. Số trung bình bằng $7$ nên $2 + 4 + 7 + 8 + x = 35$, $x = 14$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm mốt",
+          "kien_thuc": "Mốt",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $5$ số tự nhiên có trung vị bằng $6$, mốt duy nhất bằng $8$ và số trung bình bằng $6$. Tìm số nhỏ nhất trong mẫu số liệu.",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),mot=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c));return sx(Object.keys(c).filter(k=>c[k]===m).map(Number))},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);return (r=>r.length===1?r[0]:NaN)([...new Set(ints(a=>a,0,30).concat(0).flatMap(a=>[0,1,2,3,4,5,6].flatMap(b=>[6,7,8,9,10,11,12].flatMap(c=>[6,7,8,9,10,11,12,13].filter(d=>a<=b&&c<=d&&a+b+6+c+d===30&&eq(mot([a,b,6,c,d]),[8])).map(()=>a)))))])})()",
+          "explanation": "Sắp xếp mẫu: $a \\le  b \\le  6 \\le  c \\le  d$. Mốt duy nhất là $8$ nên $8$ xuất hiện ít nhất $2$ lần, do đó $c = d = 8$. Các số $a$, $b$, $6$ đôi một khác nhau (nếu có hai số bằng nhau thì mẫu có hai mốt).\nTổng của $5$ số là $30$ nên $a + b = 30 - 22 = 8$ với $a < b < 6$. Suy ra $a = 3$, $b = 5$. Vậy số nhỏ nhất là $3$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong $11$ tháng đầu năm, trung bình mỗi tháng gia đình bạn Lan dùng $210$ kWh điện. Tính cả năm, trung bình mỗi tháng gia đình dùng $215$ kWh điện. Hỏi tháng $12$ gia đình bạn Lan dùng bao nhiêu kilôoát giờ điện?",
+          "answer": [
+            "270"
+          ],
+          "points": 0.5,
+          "verify": "12*215-11*210",
+          "explanation": "Lượng điện dùng cả năm là $12 \\cdot  215 = 2580$ (kWh), $11$ tháng đầu là $11 \\cdot  210 = 2310$ (kWh). Tháng $12$ dùng $2580 - 2310 = 270$ (kWh)."
+        }
+      ]
+    }
+  ]
+}

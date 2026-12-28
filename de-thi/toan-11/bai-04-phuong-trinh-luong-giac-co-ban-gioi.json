@@ -1,0 +1,328 @@
+{
+  "grade": 11,
+  "chapter": "Chương I. Hàm số lượng giác và phương trình lượng giác",
+  "topic": "Bài 4. Phương trình lượng giác cơ bản",
+  "exams": [
+    {
+      "slug": "toan11-bai4-phuong-trinh-luong-giac-co-ban-gioi-01",
+      "title": "Bài 4. Phương trình lượng giác cơ bản — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): biến đổi về phương trình cơ bản, điều kiện xác định, tham số để có số nghiệm cho trước trên một đoạn, bài toán vòi tưới, vệ tinh và hai vật dao động.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đưa về phương trình lượng giác cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phương trình $\\sin^4 x - \\cos^4 x = \\dfrac{1}{2}$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?",
+          "options": [
+            "$2$",
+            "$3$",
+            "$4$",
+            "$8$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return zs(x=>Math.sin(x)**4-Math.cos(x)**4-0.5,0,2*Math.PI).length})()",
+          "explanation": "Ta có $\\sin^4 x - \\cos^4 x = \\left(\\sin^2 x - \\cos^2 x\\right)\\left(\\sin^2 x + \\cos^2 x\\right) = -\\cos 2x$. Phương trình trở thành $\\cos 2x = -\\dfrac{1}{2} \\Leftrightarrow x = \\pm\\dfrac{\\pi}{3} + k\\pi$ $(k \\in \\mathbb{Z})$. Trên đoạn $[0; 2\\pi]$ có các nghiệm $\\dfrac{\\pi}{3}$, $\\dfrac{2\\pi}{3}$, $\\dfrac{4\\pi}{3}$, $\\dfrac{5\\pi}{3}$. Vậy có $4$ nghiệm. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đưa về phương trình lượng giác cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải tìm đủ các nghiệm, loại nghiệm trùng rồi cộng",
+          "prompt": "Tổng tất cả các nghiệm thuộc khoảng $(0; \\pi)$ của phương trình $\\sin 3x = \\cos 2x$ bằng",
+          "options": [
+            "$\\dfrac{3\\pi}{2}$",
+            "$2\\pi$",
+            "$\\pi$",
+            "$\\dfrac{\\pi}{2}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Phương trình tương đương $\\sin 3x = \\sin\\left(\\dfrac{\\pi}{2} - 2x\\right)$, suy ra $3x = \\dfrac{\\pi}{2} - 2x + k2\\pi$ hoặc $3x = \\dfrac{\\pi}{2} + 2x + k2\\pi$, tức là $x = \\dfrac{\\pi}{10} + k\\dfrac{2\\pi}{5}$ hoặc $x = \\dfrac{\\pi}{2} + k2\\pi$ $(k \\in \\mathbb{Z})$. Trong khoảng $(0; \\pi)$ có các nghiệm $\\dfrac{\\pi}{10}$, $\\dfrac{\\pi}{2}$, $\\dfrac{9\\pi}{10}$ (nghiệm $\\dfrac{\\pi}{2}$ thuộc cả hai họ). Tổng bằng $\\dfrac{3\\pi}{2}$. Phương án B cộng nghiệm $\\dfrac{\\pi}{2}$ hai lần. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phương trình cos x = m",
+          "kien_thuc": "Công thức nghiệm của phương trình cos x = m",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để phương trình $\\cos 2x = m$ có nghiệm thuộc đoạn $\\left[0; \\dfrac{\\pi}{3}\\right]$ là",
+          "options": [
+            "$-1 \\le m \\le 1$",
+            "$\\dfrac{1}{2} \\le m \\le 1$",
+            "$-\\dfrac{1}{2} \\le m \\le \\dfrac{1}{2}$",
+            "$-\\dfrac{1}{2} \\le m \\le 1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Khi $0 \\le x \\le \\dfrac{\\pi}{3}$ thì $0 \\le 2x \\le \\dfrac{2\\pi}{3}$. Hàm số côsin nghịch biến trên khoảng $(0; \\pi)$ nên $\\cos 2x$ nhận mọi giá trị từ $\\cos \\dfrac{2\\pi}{3} = -\\dfrac{1}{2}$ đến $\\cos 0 = 1$. Vậy $-\\dfrac{1}{2} \\le m \\le 1$. Phương án B quên nhân đôi góc. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phương trình sin x = m",
+          "kien_thuc": "Công thức nghiệm của phương trình sin x = m",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để phương trình $\\sin x = m$ có đúng hai nghiệm thuộc đoạn $[0; \\pi]$ là",
+          "options": [
+            "$0 < m < 1$",
+            "$0 \\le m < 1$",
+            "$0 \\le m \\le 1$",
+            "$-1 < m < 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Trên đoạn $[0; \\pi]$, đồ thị hàm số $y = \\sin x$ đi lên từ điểm $(0; 0)$ đến điểm $\\left(\\dfrac{\\pi}{2}; 1\\right)$ rồi đi xuống đến điểm $(\\pi; 0)$. Đường thẳng $y = m$ cắt phần đồ thị này tại đúng hai điểm khi $0 \\le m < 1$. Với $m = 0$ có hai nghiệm $x = 0$, $x = \\pi$; với $m = 1$ chỉ có một nghiệm. Phương án A bỏ sót $m = 0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phương trình tan x = m, cot x = m",
+          "kien_thuc": "Công thức nghiệm của phương trình tan x = m và cot x = m",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phương trình $\\tan 3x = \\cot x$ có bao nhiêu nghiệm thuộc đoạn $[0; \\pi]$?",
+          "options": [
+            "$3$",
+            "$5$",
+            "$4$",
+            "$8$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(k=>{const x=1/8+k/4;return x>=0&&x<=1&&Math.abs(Math.cos(3*x*Math.PI))>1e-9&&Math.abs(Math.sin(x*Math.PI))>1e-9})})()",
+          "explanation": "Điều kiện: $\\cos 3x \\ne 0$, $\\sin x \\ne 0$. Phương trình tương đương $\\tan 3x = \\tan\\left(\\dfrac{\\pi}{2} - x\\right) \\Leftrightarrow 3x = \\dfrac{\\pi}{2} - x + k\\pi \\Leftrightarrow x = \\dfrac{\\pi}{8} + k\\dfrac{\\pi}{4}$ $(k \\in \\mathbb{Z})$. Trên đoạn $[0; \\pi]$ có $\\dfrac{\\pi}{8}$, $\\dfrac{3\\pi}{8}$, $\\dfrac{5\\pi}{8}$, $\\dfrac{7\\pi}{8}$, đều thỏa mãn điều kiện. Vậy có $4$ nghiệm. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đưa về phương trình lượng giác cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phương trình $\\dfrac{\\sin 2x}{1 - \\cos x} = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?",
+          "options": [
+            "$5$",
+            "$3$",
+            "$4$",
+            "$2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(k=>k>=0&&k<=4&&Math.abs(1-Math.cos(k*Math.PI/2))>1e-9)})()",
+          "explanation": "Điều kiện: $\\cos x \\ne 1$, tức là $x \\ne k2\\pi$. Ta có $\\sin 2x = 0 \\Leftrightarrow x = k\\dfrac{\\pi}{2}$ $(k \\in \\mathbb{Z})$. Trên đoạn $[0; 2\\pi]$ có các giá trị $0$, $\\dfrac{\\pi}{2}$, $\\pi$, $\\dfrac{3\\pi}{2}$, $2\\pi$; loại $x = 0$ và $x = 2\\pi$ vì không thỏa mãn điều kiện. Vậy có $3$ nghiệm. Phương án A quên điều kiện xác định. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế dẫn đến phương trình lượng giác",
+          "kien_thuc": "Vận dụng phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một vòi tưới cây đặt sát mặt đất phun nước theo phương tạo với mặt đất góc $\\alpha$ $(0^\\circ < \\alpha < 90^\\circ)$, tia nước chạm đất cách vòi một khoảng $R = 12\\sin 2\\alpha$ (m). Để tia nước chạm đất tại gốc cây cách vòi $6\\sqrt{3}$ m, góc $\\alpha$ có thể nhận tất cả các giá trị nào sau đây?",
+          "options": [
+            "$60^\\circ$ và $120^\\circ$",
+            "$15^\\circ$ và $75^\\circ$",
+            "Chỉ $30^\\circ$",
+            "$30^\\circ$ và $60^\\circ$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Ta có $12\\sin 2\\alpha = 6\\sqrt{3} \\Leftrightarrow \\sin 2\\alpha = \\dfrac{\\sqrt{3}}{2}$. Vì $0^\\circ < 2\\alpha < 180^\\circ$ nên $2\\alpha = 60^\\circ$ hoặc $2\\alpha = 120^\\circ$, tức là $\\alpha = 30^\\circ$ hoặc $\\alpha = 60^\\circ$. Phương án A là các giá trị của $2\\alpha$; phương án C bỏ sót góc bù. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Phương trình cos x = m",
+          "kien_thuc": "Công thức nghiệm của phương trình cos x = m",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải viết họ nghiệm rồi chọn nghiệm âm lớn nhất",
+          "prompt": "Nghiệm âm lớn nhất của phương trình $\\cos\\left(2x + \\dfrac{\\pi}{3}\\right) = 1$ là",
+          "options": [
+            "$-\\dfrac{\\pi}{6}$",
+            "$-\\dfrac{\\pi}{3}$",
+            "$-\\dfrac{7\\pi}{6}$",
+            "$-\\dfrac{5\\pi}{6}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $2x + \\dfrac{\\pi}{3} = k2\\pi \\Leftrightarrow x = -\\dfrac{\\pi}{6} + k\\pi$ $(k \\in \\mathbb{Z})$. Với $k = 0$ ta được nghiệm âm lớn nhất $x = -\\dfrac{\\pi}{6}$ (với $k = 1$ thì $x = \\dfrac{5\\pi}{6} > 0$). Phương án B quên chia cho $2$; phương án C ứng với $k = -1$. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Đưa về phương trình lượng giác cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho phương trình $(2\\sin x - 1)(\\cos x - m) = 0$ với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Với $m = 2$, phương trình tương đương với $\\sin x = \\dfrac{1}{2}$.",
+            "$x = \\dfrac{13\\pi}{6}$ là nghiệm của phương trình với mọi giá trị của $m$.",
+            "Với $m = 1$, phương trình có đúng ba nghiệm thuộc đoạn $[0; 2\\pi]$.",
+            "Có đúng ba giá trị của $m$ để phương trình có đúng ba nghiệm thuộc đoạn $[0; 2\\pi]$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return ((N)=>[[...Array(99)].every((_,i)=>Math.cos(i)-2<0),ok(Math.sin(13*Math.PI/6),0.5),N(1)===3,[-1,-Math.sqrt(3)/2,-0.5,-0.2,0,0.3,0.7,Math.sqrt(3)/2,0.95,1,1.5].filter(m=>N(m)===3).length===3])(m=>{const s=[1/6*Math.PI,5/6*Math.PI];if(Math.abs(m)<=1){const a=Math.acos(m);[a,2*Math.PI-a].forEach(x=>{if(!s.some(t=>Math.abs(t-x)<1e-7))s.push(x)})}return s.length})})()",
+          "explanation": "a) Đúng. Với $m = 2$, $\\cos x - 2 < 0$ với mọi $x$ nên phương trình tương đương $2\\sin x - 1 = 0$.\nb) Đúng. $\\sin \\dfrac{13\\pi}{6} = \\sin\\left(\\dfrac{\\pi}{6} + 2\\pi\\right) = \\dfrac{1}{2}$ nên thừa số $2\\sin x - 1$ bằng $0$.\nc) Sai. $\\sin x = \\dfrac{1}{2}$ cho $\\dfrac{\\pi}{6}$, $\\dfrac{5\\pi}{6}$; $\\cos x = 1$ cho $0$, $2\\pi$. Vậy có bốn nghiệm.\nd) Đúng. Cần $\\cos x = m$ cho đúng một nghiệm mới, khác $\\dfrac{\\pi}{6}$ và $\\dfrac{5\\pi}{6}$. Nếu $m = -1$, nghiệm mới là $\\pi$. Nếu $-1 < m < 1$, phương trình $\\cos x = m$ có hai nghiệm $x_0$ và $2\\pi - x_0$ với $0 < x_0 < \\pi$, trong đó $x_0$ phải trùng $\\dfrac{\\pi}{6}$ hoặc $\\dfrac{5\\pi}{6}$, tức là $m = \\pm\\dfrac{\\sqrt{3}}{2}$. Nếu $m = 1$ có hai nghiệm mới, nếu $|m| > 1$ không có nghiệm mới. Vậy có ba giá trị $m = -1$, $m = \\pm\\dfrac{\\sqrt{3}}{2}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế dẫn đến phương trình lượng giác",
+          "kien_thuc": "Vận dụng phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Độ cao $h$ (km) của một vệ tinh so với bề mặt Trái Đất tại thời điểm $t$ phút kể từ lúc vệ tinh bắt đầu bay vào quỹ đạo được cho bởi công thức $h = 550 + 450\\cos \\dfrac{\\pi t}{50}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Lúc bắt đầu bay vào quỹ đạo, vệ tinh ở độ cao $1000$ km.",
+            "Trong quá trình bay, vệ tinh có lúc ở độ cao $100$ km.",
+            "Tại thời điểm $t = 25$ phút, vệ tinh ở độ cao $775$ km.",
+            "Trong $100$ phút đầu tiên, chỉ có một thời điểm vệ tinh ở độ cao $325$ km."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return (h=>[ok(h(0),1000),ok(h(50),100),ok(h(25),775),zs(t=>(h(t)-325)/450,0,100).length===1])(t=>550+450*Math.cos(Math.PI*t/50))})()",
+          "explanation": "a) Đúng. Với $t = 0$, $h = 550 + 450 = 1000$ (km).\nb) Đúng. $h = 100 \\Leftrightarrow \\cos \\dfrac{\\pi t}{50} = -1 \\Leftrightarrow t = 50 + 100k$ với $k$ là số tự nhiên.\nc) Sai. $h = 550 + 450\\cos \\dfrac{\\pi}{2} = 550$ (km).\nd) Sai. $h = 325 \\Leftrightarrow \\cos \\dfrac{\\pi t}{50} = -\\dfrac{1}{2} \\Leftrightarrow t = \\pm\\dfrac{100}{3} + 100k$. Trong $100$ phút đầu có hai thời điểm $t = \\dfrac{100}{3}$ và $t = \\dfrac{200}{3}$ phút."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đưa về phương trình lượng giác cơ bản",
+          "kien_thuc": "Biến đổi đưa về phương trình lượng giác cơ bản",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Phương trình $\\sin x + \\sin 2x + \\sin 3x = 0$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return zs(x=>Math.sin(x)+Math.sin(2*x)+Math.sin(3*x),0,2*Math.PI).length})()",
+          "explanation": "Ta có $\\sin x + \\sin 3x = 2\\sin 2x \\cos x$ nên phương trình tương đương $\\sin 2x(2\\cos x + 1) = 0$. Từ $\\sin 2x = 0$ được $x = k\\dfrac{\\pi}{2}$; trên đoạn $[0; 2\\pi]$ có $0$, $\\dfrac{\\pi}{2}$, $\\pi$, $\\dfrac{3\\pi}{2}$, $2\\pi$. Từ $\\cos x = -\\dfrac{1}{2}$ được $x = \\pm\\dfrac{2\\pi}{3} + k2\\pi$; trên đoạn $[0; 2\\pi]$ có $\\dfrac{2\\pi}{3}$, $\\dfrac{4\\pi}{3}$. Vậy có $7$ nghiệm."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Phương trình tương đương, điều kiện có nghiệm",
+          "kien_thuc": "Phương trình tương đương và điều kiện để phương trình lượng giác có nghiệm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $a$ để phương trình $\\cos 2x + \\left(\\dfrac{a}{5} + 1\\right)\\sin x - \\dfrac{a}{10} - 1 = 0$ có đúng bốn nghiệm thuộc đoạn $[0; 2\\pi]$?",
+          "answer": [
+            "17"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return cnt(a=>zs(x=>Math.cos(2*x)+(a/5+1)*Math.sin(x)-a/10-1,0,2*Math.PI,2003).length===4,-14,14)})()",
+          "explanation": "Đặt $m = \\dfrac{a}{10}$. Phương trình trở thành $1 - 2\\sin^2 x + (2m + 1)\\sin x - m - 1 = 0 \\Leftrightarrow (2\\sin x - 1)(\\sin x - m) = 0$. Phương trình $\\sin x = \\dfrac{1}{2}$ có đúng hai nghiệm $\\dfrac{\\pi}{6}$, $\\dfrac{5\\pi}{6}$ thuộc đoạn $[0; 2\\pi]$. Do đó $\\sin x = m$ phải có đúng hai nghiệm thuộc đoạn này và khác hai nghiệm trên. Dựa vào đồ thị hàm số $y = \\sin x$, điều đó xảy ra khi $-1 < m < 1$, $m \\ne 0$ (vì $m = 0$ cho ba nghiệm $0$, $\\pi$, $2\\pi$) và $m \\ne \\dfrac{1}{2}$. Suy ra $-10 < a < 10$, $a \\ne 0$, $a \\ne 5$. Vậy có $19 - 2 = 17$ số nguyên $a$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phương trình sin x = m",
+          "kien_thuc": "Công thức nghiệm của phương trình sin x = m",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "phải dùng công thức cộng đưa về phương trình cơ bản, tìm đủ nghiệm rồi cộng",
+          "prompt": "Tính tổng (theo độ) tất cả các nghiệm thuộc đoạn $[0^\\circ; 360^\\circ]$ của phương trình $\\sin x + \\sqrt{3}\\cos x = 1$.",
+          "answer": [
+            "420"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(d=>Math.abs(Math.sin(d*Math.PI/180)+Math.sqrt(3)*Math.cos(d*Math.PI/180)-1)<1e-9,0,360).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Chia hai vế cho $2$: $\\sin x \\cos 60^\\circ + \\cos x \\sin 60^\\circ = \\dfrac{1}{2}$, hay $\\sin(x + 60^\\circ) = \\sin 30^\\circ$. Suy ra $x + 60^\\circ = 30^\\circ + k360^\\circ$ hoặc $x + 60^\\circ = 150^\\circ + k360^\\circ$, tức là $x = -30^\\circ + k360^\\circ$ hoặc $x = 90^\\circ + k360^\\circ$ $(k \\in \\mathbb{Z})$. Trên đoạn $[0^\\circ; 360^\\circ]$ có hai nghiệm $330^\\circ$ và $90^\\circ$. Tổng bằng $420^\\circ$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế dẫn đến phương trình lượng giác",
+          "kien_thuc": "Vận dụng phương trình lượng giác vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai chất điểm cùng dao động trên một trục $Ox$ quanh gốc $O$, có toạ độ (cm) tại thời điểm $t$ giây lần lượt là $x_1 = 2\\cos \\pi t$ và $x_2 = 2\\cos \\dfrac{\\pi t}{2}$. Trong khoảng thời gian $0 < t \\le 8$, hai chất điểm ở cùng một vị trí bao nhiêu lần?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const zs=(f,a,b,n=20011)=>{const r=[],h=(b-a)/n,A=x=>Math.abs(f(x));for(let i=0;i<=n;i++){const x=a+i*h;let l=Math.max(a,x-h),u=Math.min(b,x+h);if(A(x)>A(l)+1e-15||A(x)>A(u)+1e-15)continue;for(let k=0;k<100;k++){const p=l+(u-l)/3,q=u-(u-l)/3;A(p)<A(q)?u=q:l=p}const z=(l+u)/2;if(A(z)<1e-6&&!r.some(t=>Math.abs(t-z)<h))r.push(z)}return r};return zs(t=>Math.cos(Math.PI*t)-Math.cos(Math.PI*t/2),0.01,8).length})()",
+          "explanation": "Hai chất điểm ở cùng một vị trí khi $\\cos \\pi t = \\cos \\dfrac{\\pi t}{2} \\Leftrightarrow \\pi t = \\pm\\dfrac{\\pi t}{2} + k2\\pi$, tức là $t = 4k$ hoặc $t = \\dfrac{4k}{3}$ $(k \\in \\mathbb{Z})$. Các giá trị $t = 4k$ đều có dạng $\\dfrac{4k'}{3}$ nên chỉ cần xét $t = \\dfrac{4k}{3}$. Từ $0 < \\dfrac{4k}{3} \\le 8$ suy ra $k \\in \\{1; 2; \\ldots; 6\\}$. Vậy có $6$ lần."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+@chapter Chương I. Mệnh đề và tập hợp
+@topic Ôn tập Chương I. Mệnh đề và tập hợp
+@file on-tap-chuong-1
+@slug on-tap-chuong-1
+@hinh on-tap-chuong-1
+@t1 Nhận biết mệnh đề, lập mệnh đề phủ định | Mệnh đề, mệnh đề chứa biến, mệnh đề phủ định
+@t2 Mệnh đề kéo theo, điều kiện cần, điều kiện đủ | Mệnh đề kéo theo, mệnh đề đảo, mệnh đề tương đương
+@t3 Mệnh đề có chứa kí hiệu với mọi, tồn tại | Kí hiệu ∀, ∃
+@t4 Mô tả tập hợp, tập con, khoảng – đoạn – nửa khoảng | Tập hợp, tập con, các tập hợp số
+@t5 Tìm giao, hợp, hiệu, phần bù | Các phép toán trên tập hợp
+@t6 Bài toán thực tế về tập hợp | Biểu đồ Ven và số phần tử của hợp hai tập hợp
+
+## tb DBACACBD tổng hợp mệnh đề, mệnh đề phủ định, điều kiện cần và đủ, tập hợp, khoảng – đoạn và các phép toán trên tập hợp.
+#NB t1 TD
+Q Câu nào sau đây không phải là mệnh đề?
+* Bạn đã ăn sáng chưa?
+- $9 < 5$.
+- Số $2$ là số nguyên tố.
+- Paris là thủ đô của nước Anh.
+E “Bạn đã ăn sáng chưa?” là câu hỏi, không xác định được tính đúng sai nên không phải là mệnh đề. Các câu còn lại là mệnh đề (câu “Số $2$ là số nguyên tố” đúng, hai câu kia sai).
+#NB t4 GT
+Q Tập hợp $\{x ∈ ℝ \mid x > 4\}$ được viết là
+* $(4; +\infty)$
+- $[4; +\infty)$
+- $(-\infty; 4)$
+- $(-\infty; 4]$
+E Tập hợp gồm các số thực lớn hơn $4$, không chứa $4$, nên là khoảng $(4; +\infty)$.
+#NB t5 GT
+Q Phần được tô màu trong biểu đồ Ven ở hình bên biểu diễn tập hợp nào sau đây?
+F ven2({to:'agb'})
+* $A ∪ B$
+- $A ∩ B$
+- $A \setminus B$
+- $B \setminus A$
+E Phần được tô màu gồm các phần tử thuộc A hoặc thuộc B nên biểu diễn $A ∪ B$.
+#TH t2 TD
+Q Cho định lí: “Nếu hai số nguyên $a$ và $b$ cùng chia hết cho $7$ thì $a + b$ chia hết cho $7$”. Phát biểu nào sau đây đúng?
+* “$a + b$ chia hết cho $7$” là điều kiện cần để “$a$ và $b$ cùng chia hết cho $7$”.
+- “$a + b$ chia hết cho $7$” là điều kiện đủ để “$a$ và $b$ cùng chia hết cho $7$”.
+- “$a$ và $b$ cùng chia hết cho $7$” là điều kiện cần để “$a + b$ chia hết cho $7$”.
+- “$a + b$ chia hết cho $7$” là điều kiện cần và đủ để “$a$ và $b$ cùng chia hết cho $7$”.
+E Định lí $P ⇒ Q$ được phát biểu: P là điều kiện đủ để có Q, Q là điều kiện cần để có P. Ở đây Q là “$a + b$ chia hết cho $7$”. Phương án @4 sai vì mệnh đề đảo sai, chẳng hạn $a = 3, b = 4$.
+#TH t3 TD
+Q Mệnh đề nào sau đây đúng?
+* “$∃x ∈ ℝ, x^2 = x$”.
+- “$∀x ∈ ℝ, x^2 ≥ x$”.
+- “$∃x ∈ ℝ, x^2 + 4 = 0$”.
+- “$∀n ∈ ℕ, n > 0$”.
+V [[0,1].some(x=>x*x===x),[0.5].every(x=>x*x>=x),false,[0].every(n=>n>0)]
+E Với $x = 1$ thì $x^2 = x$ nên phương án @1 đúng. Phương án @2 sai với $x = \dfrac{1}{2}$; phương án @3 sai vì $x^2 + 4 ≥ 4 > 0$; phương án @4 sai với $n = 0$.
+#TH t4 TD
+Q Tập hợp $\{5; 6\}$ có tất cả bao nhiêu tập con?
+* $4$
+- $2$
+- $3$
+- $5$
+V 2**2
+E Các tập con là $∅$; $\{5\}$; $\{6\}$; $\{5; 6\}$. Vậy có $4$ tập con. Phương án @3 thường do quên tập rỗng hoặc quên chính tập hợp đó.
+#TH t5 TD
+Q Cho $A = \{x ∈ ℕ \mid x < 6\}$ và $B = \{1; 3; 5; 7\}$. Tập hợp $A \setminus B$ là
+* $\{0; 2; 4\}$
+- $\{2; 4\}$
+- $\{7\}$
+- $\{1; 3; 5\}$
+V (r=>['0,2,4','2,4','7','1,3,5'].map(s=>s===r))(ints(x=>![1,3,5,7].includes(x),0,5).join())
+E $A = \{0; 1; 2; 3; 4; 5\}$. Các phần tử thuộc A nhưng không thuộc B là $0; 2; 4$. Phương án @2 quên số $0$; phương án @3 là $B \setminus A$; phương án @4 là $A ∩ B$.
+#TH t6 MH tt
+Q Phỏng vấn $120$ khách du lịch, có $78$ khách đã thăm Văn Miếu, $67$ khách đã thăm Hoàng thành Thăng Long và khách nào cũng đã thăm ít nhất một trong hai địa điểm đó. Số khách đã thăm cả hai địa điểm là
+* $25$
+- $42$
+- $53$
+- $11$
+V 78+67-120
+E Theo công thức $n(A ∪ B) = n(A) + n(B) - n(A ∩ B)$, số khách đã thăm cả hai địa điểm là $78 + 67 - 120 = 25$. Phương án @2 và @3 là số khách chỉ thăm một địa điểm ($120 - 78 = 42$ khách chỉ thăm Hoàng thành Thăng Long, $120 - 67 = 53$ khách chỉ thăm Văn Miếu).
+#TH t5 TD
+Q Cho $A = [-3; 2]$ và $B = (0; 5]$. Xét tính đúng sai của các khẳng định sau:
++ $A ∩ B = (0; 2]$. || Các số thuộc cả A và B thoả mãn $0 < x ≤ 2$.
++ $A ∪ B = [-3; 5]$. || Các số thuộc A hoặc thuộc B thoả mãn $-3 ≤ x ≤ 5$.
+- $A \setminus B = [-3; 0)$. || Vì $0 ∈ A$ và $0 ∉ B$ nên $0 ∈ A \setminus B$. Do đó $A \setminus B = [-3; 0]$.
++ Phần bù của A trong $ℝ$ là $(-\infty; -3) ∪ (2; +\infty)$. || $ℝ \setminus [-3; 2]$ gồm các số $x < -3$ hoặc $x > 2$.
+V ((A,B)=>[sol(x=>A(x)&&B(x),[x=>x>0&&x<=2])[0],sol(x=>A(x)||B(x),[x=>x>=-3&&x<=5])[0],sol(x=>A(x)&&!B(x),[x=>x>=-3&&x<0])[0],sol(x=>!A(x),[x=>x<-3||x>2])[0]])(x=>x>=-3&&x<=2,x=>x>0&&x<=5)
+#TH t6 GT,TD tt
+Q Câu lạc bộ Lịch sử có $10$ thành viên. Gọi A là tập hợp các thành viên dự buổi toạ đàm thứ nhất, B là tập hợp các thành viên dự buổi toạ đàm thứ hai: $A = \{$An; Bình; Chi; Dũng; Hà; Khoa$\}$, $B = \{$Bình; Dũng; Khoa; Lan; Minh$\}$. Xét tính đúng sai của các khẳng định sau:
++ Có $3$ thành viên dự cả hai buổi toạ đàm. || $A ∩ B$ gồm Bình, Dũng, Khoa.
+- Có $11$ thành viên dự ít nhất một buổi toạ đàm. || $A ∪ B$ gồm An, Bình, Chi, Dũng, Hà, Khoa, Lan, Minh, có $8$ thành viên.
++ Có $2$ thành viên vắng mặt ở cả hai buổi toạ đàm. || $10 - 8 = 2$.
+- “Mọi thành viên dự buổi toạ đàm thứ hai đều dự buổi toạ đàm thứ nhất” là mệnh đề đúng. || Lan dự buổi thứ hai nhưng không dự buổi thứ nhất, tức là $B$ không là tập con của $A$.
+V ((A,B)=>[[...A].filter(x=>B.includes(x)).length===3,new Set([...A,...B]).size===11,10-new Set([...A,...B]).size===2,[...B].every(x=>A.includes(x))])('abcdhk','bdklm')
+#TH t3 TD
+Q Có bao nhiêu số nguyên $x$ để từ câu “$x^2 < 12$” ta nhận được một mệnh đề đúng?
+A 7
+V cnt(x=>x*x<12)
+E Vì $3^2 = 9 < 12 < 16 = 4^2$ nên các số nguyên thoả mãn là $-3; -2; -1; 0; 1; 2; 3$. Vậy có $7$ số.
+#TH t5 TD
+Q Tập hợp $(-4; 3] ∩ [-1; 6)$ chứa bao nhiêu số nguyên?
+A 5
+V cnt(x=>x>-4&&x<=3&&x>=-1&&x<6)
+E Ta có $(-4; 3] ∩ [-1; 6) = [-1; 3]$. Các số nguyên thuộc đoạn này là $-1; 0; 1; 2; 3$. Vậy có $5$ số.
+#TH t1 TD
+Q Trong các mệnh đề sau, có bao nhiêu mệnh đề đúng?
+Q (1) “$25$ là số chính phương”.
+Q (2) “Số $3$ không phải là số chẵn”.
+Q (3) “$-2 ∈ ℕ$”.
+Q (4) “$\sqrt{3} ∈ ℝ$”.
+Q (5) “Nếu $4$ là số lẻ thì $5$ là số chẵn”.
+A 4
+V [Math.sqrt(25)%1===0,3%2!==0,-2>=0,true,!(4%2===1)||5%2===0].filter(x=>x).length
+E (1) đúng vì $25 = 5^2$. (2) đúng. (3) sai vì $-2$ là số nguyên âm. (4) đúng vì số vô tỉ là số thực. (5) đúng vì mệnh đề kéo theo có vế trước sai thì đúng. Vậy có $4$ mệnh đề đúng.
+#VD t6 MH,GQ tt
+Q Lớp 10A có $36$ học sinh, trong đó $20$ bạn tham gia đội văn nghệ, $15$ bạn tham gia đội thể thao và $7$ bạn tham gia cả hai đội. Hỏi có bao nhiêu bạn không tham gia đội nào trong hai đội đó?
+A 8
+V 36-(20+15-7)
+E Số bạn tham gia ít nhất một đội là $20 + 15 - 7 = 28$. Số bạn không tham gia đội nào là $36 - 28 = 8$.
+
+## kha ACBDCDBA mệnh đề phủ định, điều kiện cần và đủ, mệnh đề chứa tham số, phép toán trên tập hợp và bài toán thực tế.
+#TH t1 GT tt
+Q Bạn Lan nói: “Tuần này có ít nhất một ngày trời mưa”. Mệnh đề phủ định của câu nói đó là
+* “Tuần này không có ngày nào trời mưa”.
+- “Tuần này có ít nhất một ngày trời không mưa”.
+- “Tuần này ngày nào trời cũng mưa”.
+- “Tuần này có nhiều nhất một ngày trời mưa”.
+E Phủ định của “có ít nhất một ngày trời mưa” là “mọi ngày trời đều không mưa”, tức là không có ngày nào trời mưa. Phương án @2 có thể cùng đúng với câu nói của Lan nên không phải là mệnh đề phủ định.
+#TH t3 TD
+Q Mệnh đề nào sau đây đúng?
+* “$∀x ∈ ℝ, x > 2 ⇒ x^2 > 4$”.
+- “$∀x ∈ ℝ, x^2 > 4 ⇒ x > 2$”.
+- “$∀x ∈ ℝ, x > -2 ⇒ x^2 > 4$”.
+- “$∀x ∈ ℝ, x^2 > 4 ⇒ x > -2$”.
+V (X=>[x=>!(x>2)||x*x>4,x=>!(x*x>4)||x>2,x=>!(x>-2)||x*x>4,x=>!(x*x>4)||x>-2].map(f=>X.every(f)))([-5,-3,-2,-1,0,1,2,3,5])
+E Nếu $x > 2$ thì $x^2 > 4$. Phương án @2 và @4 sai với $x = -3$ ($x^2 = 9 > 4$ nhưng $-3 < -2$); phương án @3 sai với $x = 0$.
+#VD t2 TD
+Q Điều kiện nào sau đây là điều kiện cần nhưng không phải là điều kiện đủ để tứ giác ABCD là hình vuông?
+N câu lí thuyết về điều kiện cần, điều kiện đủ
+* Tứ giác ABCD có hai đường chéo bằng nhau.
+- Tứ giác ABCD là hình chữ nhật có hai cạnh kề bằng nhau.
+- Tứ giác ABCD là hình thoi có một góc vuông.
+- Tứ giác ABCD là hình bình hành có một góc bằng $60°$.
+E Hình vuông luôn có hai đường chéo bằng nhau, nhưng tứ giác có hai đường chéo bằng nhau chưa chắc là hình vuông (chẳng hạn hình thang cân). Phương án @2 và @3 là các điều kiện cần và đủ; phương án @4 không phải là điều kiện cần vì hình vuông không có góc $60°$.
+#TH t4 TD
+Q Tập hợp $\{x ∈ ℝ \mid |x| > 3\}$ bằng tập hợp nào sau đây?
+* $(-\infty; -3) ∪ (3; +\infty)$
+- $(3; +\infty)$
+- $(-3; 3)$
+- $(-\infty; -3] ∪ [3; +\infty)$
+V sol(x=>Math.abs(x)>3,[x=>x<-3||x>3,x=>x>3,x=>x>-3&&x<3,x=>x<=-3||x>=3])
+E $|x| > 3$ khi $x < -3$ hoặc $x > 3$. Phương án @2 bỏ sót các số $x < -3$.
+#VD t5 GQ
+Q Cho $A = [-1; 4)$ và $B = (m; +\infty)$. Tất cả các giá trị của tham số $m$ để $A ∩ B = ∅$ là
+* $m ≥ 4$
+- $m > 4$
+- $m ≤ -1$
+- $m < 4$
+V [m=>m>=4,m=>m>4,m=>m<=-1,m=>m<4].map(f=>[-3,-1,0,3,3.9,4,4.5,6].every(m=>f(m)===![...Array(1000).keys()].some(i=>{const x=-1+i/200;return x>m})))
+E $A ∩ B = ∅$ khi mọi số thực lớn hơn $m$ đều không thuộc $[-1; 4)$, tức là $m ≥ 4$. Khi $m = 4$ thì $[-1; 4) ∩ (4; +\infty) = ∅$ nên phương án @2 bỏ sót giá trị $m = 4$.
+#VD t4 GQ
+Q Cho tập hợp $A = \{x ∈ ℤ \mid -1 ≤ x ≤ 2\}$. Số tập con của A chứa số $0$ nhưng không chứa số $1$ là
+* $4$
+- $8$
+- $3$
+- $16$
+V [...Array(16).keys()].filter(k=>(k&2)&&!(k&4)).length
+E $A = \{-1; 0; 1; 2\}$. Tập con cần tìm chứa $0$, không chứa $1$, còn $-1$ và $2$ có thể thuộc hoặc không. Các tập con đó là $\{0\}$; $\{-1; 0\}$; $\{0; 2\}$; $\{-1; 0; 2\}$. Vậy có $4$ tập con.
+#TH t5 GT
+Q Các tập hợp A, B là tập con của tập hợp E và được biểu diễn bằng biểu đồ Ven như hình bên. Phần bù của B trong E là
+F ven2({E:'E',so:[['1','5'],['3','7'],['2'],['4;  6']]})
+* $\{1; 4; 5; 6\}$
+- $\{1; 5\}$
+- $\{4; 6\}$
+- $\{2; 3; 7\}$
+V (r=>['1,4,5,6','1,5','4,6','2,3,7'].map(s=>s===r))([1,2,3,4,5,6,7].filter(x=>![3,7,2].includes(x)).join())
+E $E = \{1; 2; 3; 4; 5; 6; 7\}$ và $B = \{2; 3; 7\}$ nên phần bù của B trong E là $\{1; 4; 5; 6\}$. Phương án @2 là $A \setminus B$; phương án @3 là phần bù của $A ∪ B$ trong E.
+#VD t6 MH,GQ tt
+Q Lớp 10C có $42$ học sinh, bạn nào cũng học ít nhất một trong hai ngoại ngữ là tiếng Anh và tiếng Pháp. Có $36$ bạn học tiếng Anh và $15$ bạn học tiếng Pháp. Số bạn chỉ học đúng một ngoại ngữ là
+* $33$
+- $9$
+- $27$
+- $42$
+V 42-(36+15-42)
+E Số bạn học cả hai ngoại ngữ là $36 + 15 - 42 = 9$. Số bạn chỉ học đúng một ngoại ngữ là $42 - 9 = 33$. Phương án @3 là số bạn chỉ học tiếng Anh.
+#VD t3 GQ,TD
+Q Cho mệnh đề P: “$∃x ∈ ℝ, x^2 + 6x + m = 0$” với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 5$ thì P là mệnh đề đúng. || Phương trình $x^2 + 6x + 5 = 0$ có nghiệm $x = -1$ và $x = -5$.
++ Mệnh đề phủ định của P là “$∀x ∈ ℝ, x^2 + 6x + m ≠ 0$”. || Phủ định của “tồn tại” là “với mọi”, phủ định của “$=$” là “$≠$”.
+- Khi $m = 9$ thì P là mệnh đề sai. || Phương trình $x^2 + 6x + 9 = 0$ có nghiệm kép $x = -3$ nên P đúng.
++ P là mệnh đề sai khi và chỉ khi $m > 9$. || P sai khi phương trình vô nghiệm, tức là $\Delta' = 9 - m < 0$ hay $m > 9$.
+V (P=>[P(5),true,!P(9),[5,8,9,9.5,12].every(m=>!P(m)===(m>9))])(m=>9-m>=0)
+#TH t6 MH tt
+Q Trong một ngày, trạm y tế khám cho $80$ người, trong đó có $35$ người bị sốt, $42$ người bị ho và $18$ người vừa sốt vừa ho. Xét tính đúng sai của các khẳng định sau:
++ Có $59$ người bị sốt hoặc bị ho. || $35 + 42 - 18 = 59$.
++ Có $17$ người bị sốt nhưng không ho. || $35 - 18 = 17$.
+- Có $77$ người chỉ có đúng một trong hai triệu chứng đó. || Có $17 + (42 - 18) = 17 + 24 = 41$ người.
+- Có $3$ người không sốt và không ho. || $80 - 59 = 21$ người. Kết quả $3$ là do lấy $80 - (35 + 42)$, đã tính hai lần những người vừa sốt vừa ho.
+V [35+42-18===59,35-18===17,35+42-36===77,80-59===3]
+#VD t5 GQ
+Q Có bao nhiêu số nguyên $m$ để $[m; m + 1] ⊂ [-2; 5)$?
+A 6
+V cnt(m=>m>=-2&&m+1<5)
+E Ta có $[m; m + 1] ⊂ [-2; 5)$ khi và chỉ khi $m ≥ -2$ và $m + 1 < 5$, tức là $-2 ≤ m < 4$. Các số nguyên thoả mãn là $-2; -1; 0; 1; 2; 3$. Vậy có $6$ số.
+#TH t2 TD
+Q Cho ba mệnh đề P, Q, R, biết P đúng, Q sai, R đúng. Trong năm mệnh đề $P ⇒ Q$; $Q ⇒ P$; $P ⇔ R$; $\overline{P} ⇒ Q$; $R ⇒ \overline{Q}$, có bao nhiêu mệnh đề đúng?
+A 4
+V ((P,Q,R)=>[!P||Q,!Q||P,P===R,P||Q,!R||!Q].filter(x=>x).length)(true,false,true)
+E $P ⇒ Q$ sai vì P đúng, Q sai. $Q ⇒ P$ đúng vì Q sai. $P ⇔ R$ đúng vì P và R cùng đúng. $\overline{P} ⇒ Q$ đúng vì $\overline{P}$ sai. $R ⇒ \overline{Q}$ đúng vì cả R và $\overline{Q}$ đều đúng. Vậy có $4$ mệnh đề đúng.
+#TH t4 TD
+Q Tập hợp $A = \{x ∈ ℤ \mid 2 ≤ |x| < 5\}$ có bao nhiêu phần tử?
+A 6
+V cnt(x=>Math.abs(x)>=2&&Math.abs(x)<5)
+E Vì $x ∈ ℤ$ và $2 ≤ |x| < 5$ nên $|x| ∈ \{2; 3; 4\}$. Do đó $A = \{-4; -3; -2; 2; 3; 4\}$ có $6$ phần tử.
+#VD t6 MH,GQ tt
+Q Một rạp chiếu phim có $90$ khách, trong đó $8$ khách không mua bắp rang và cũng không mua nước uống, $14$ khách mua cả bắp rang và nước uống. Số khách mua nước uống gấp đôi số khách mua bắp rang. Hỏi có bao nhiêu khách mua bắp rang?
+A 32
+V ints(x=>x+2*x-14===90-8,0,90)[0]
+E Gọi $x$ là số khách mua bắp rang thì số khách mua nước uống là $2x$. Số khách mua ít nhất một thứ là $90 - 8 = 82$ nên $x + 2x - 14 = 82$, suy ra $3x = 96$ hay $x = 32$.
+
+## gioi BDACBADC tham số trong mệnh đề và tập hợp, đẳng thức tập hợp, điều kiện cần và đủ, bài toán ba tập hợp và cực trị.
+#VD t3 GQ
+Q Tất cả các giá trị của tham số $m$ để “$∀x ∈ ℝ, x^2 + 4x + m ≥ 0$” là mệnh đề đúng là
+* $m ≥ 4$
+- $m > 4$
+- $m ≤ 4$
+- $m ≥ 0$
+V [m=>m>=4,m=>m>4,m=>m<=4,m=>m>=0].map(f=>[-3,0,2,3.9,4,4.1,7].every(m=>f(m)===(m-4>=0)))
+E Ta có $x^2 + 4x + m = (x + 2)^2 + m - 4$, nhỏ nhất bằng $m - 4$ khi $x = -2$. Mệnh đề đúng khi và chỉ khi $m - 4 ≥ 0$, tức là $m ≥ 4$. Phương án @2 bỏ sót $m = 4$, khi đó $(x + 2)^2 ≥ 0$ luôn đúng.
+#VD t4 GQ
+Q Cho $A = [m; m + 2]$ và $B = [2m - 1; 2m + 3]$. Tập hợp tất cả các giá trị của tham số $m$ để $A ⊂ B$ là
+* $[-1; 1]$
+- $(-1; 1)$
+- $(-\infty; 1]$
+- $[-1; +\infty)$
+V sol(m=>2*m-1<=m&&m+2<=2*m+3,[m=>m>=-1&&m<=1,m=>m>-1&&m<1,m=>m<=1,m=>m>=-1])
+E $A ⊂ B$ khi và chỉ khi $2m - 1 ≤ m$ và $m + 2 ≤ 2m + 3$, tức là $m ≤ 1$ và $m ≥ -1$. Vậy $m ∈ [-1; 1]$. Phương án @3 và @4 mỗi phương án chỉ xét một đầu mút.
+#VD t2 TD,GQ
+Q Với $n$ là số tự nhiên, điều kiện nào sau đây là điều kiện cần và đủ để $n(n + 1)$ chia hết cho $3$?
+* $n$ chia cho $3$ không dư $1$
+- $n$ chia hết cho $3$
+- $n$ chia cho $3$ dư $2$
+- $n$ không chia hết cho $3$
+V [n=>n%3!==1,n=>n%3===0,n=>n%3===2,n=>n%3!==0].map(f=>[...Array(60).keys()].every(n=>f(n)===((n*(n+1))%3===0)))
+E Vì $3$ là số nguyên tố nên $n(n + 1)$ chia hết cho $3$ khi và chỉ khi $n$ chia hết cho $3$ hoặc $n + 1$ chia hết cho $3$, tức là $n$ chia cho $3$ dư $0$ hoặc dư $2$. Phương án @2 và @3 chỉ là các điều kiện đủ.
+#VD t5 TD
+Q Với A, B là hai tập hợp bất kì, đẳng thức nào sau đây luôn đúng?
+* $A \setminus (A \setminus B) = A ∩ B$
+- $(A \setminus B) ∪ B = A$
+- $(A ∪ B) \setminus B = A$
+- $A \setminus B = B \setminus A$
+V ((K,h)=>[(a,b)=>eq(h(a,h(a,b)),a.filter(x=>b.includes(x))),(a,b)=>eq([...new Set([...h(a,b),...b])].sort(),a),(a,b)=>eq(h([...new Set([...a,...b])].sort(),b),a),(a,b)=>eq(h(a,b),h(b,a))].map(f=>K.every(a=>K.every(b=>f(a,b)))))([...Array(8).keys()].map(k=>[1,2,3].filter(i=>k&(1<<(i-1)))),(a,b)=>a.filter(x=>!b.includes(x)))
+E $A \setminus B$ gồm các phần tử thuộc A mà không thuộc B; bỏ chúng khỏi A thì còn lại các phần tử thuộc cả A và B, tức là $A ∩ B$. Với $A = \{1; 2\}$, $B = \{2; 3\}$: $(A \setminus B) ∪ B = \{1; 2; 3\}$, $(A ∪ B) \setminus B = \{1\}$, $A \setminus B = \{1\}$ còn $B \setminus A = \{3\}$, nên các phương án còn lại sai.
+#TH t1 GT tt
+Q Mệnh đề phủ định của mệnh đề “Trong lớp 10A có ít nhất hai bạn đạt điểm $10$ ở bài kiểm tra” là
+* “Trong lớp 10A có nhiều nhất một bạn đạt điểm $10$ ở bài kiểm tra”.
+- “Trong lớp 10A có nhiều nhất hai bạn đạt điểm $10$ ở bài kiểm tra”.
+- “Trong lớp 10A không có bạn nào đạt điểm $10$ ở bài kiểm tra”.
+- “Trong lớp 10A có ít nhất hai bạn không đạt điểm $10$ ở bài kiểm tra”.
+V (N=>[n=>n<=1,n=>n<=2,n=>n===0,n=>40-n>=2].map(f=>N.every(n=>f(n)===!(n>=2))))([...Array(41).keys()])
+E “Có ít nhất hai bạn” nghĩa là số bạn đạt điểm $10$ lớn hơn hoặc bằng $2$. Phủ định là số bạn đó nhỏ hơn $2$, tức là nhiều nhất một bạn. Phương án @2 vẫn có thể cùng đúng với mệnh đề đã cho (khi có đúng hai bạn).
+#VD t5 GQ
+Q Cho $A = [-2; 6]$ và $B = (m; m + 3)$. Có bao nhiêu số nguyên $m$ thuộc đoạn $[-10; 10]$ để $A ∩ B = ∅$?
+* $11$
+- $9$
+- $10$
+- $12$
+V cnt(m=>!(Math.max(m,-2)<Math.min(m+3,6)),-10,10)
+E $A ∩ B = ∅$ khi và chỉ khi $m + 3 ≤ -2$ hoặc $m ≥ 6$, tức là $m ≤ -5$ hoặc $m ≥ 6$. Trong đoạn $[-10; 10]$ có $6$ số nguyên từ $-10$ đến $-5$ và $5$ số nguyên từ $6$ đến $10$. Vậy có $11$ số. Phương án @2 bỏ sót $m = -5$ và $m = 6$ vì quên khoảng B không chứa hai đầu mút.
+#VD t3 TD,GQ
+Q Mệnh đề nào sau đây đúng?
+* “$∀n ∈ ℕ, n^2 + 1$ không chia hết cho $3$”.
+- “$∀n ∈ ℕ, 2^n ≥ n + 2$”.
+- “$∃n ∈ ℕ, n^2 + n + 1$ là số chẵn”.
+- “$∀x ∈ ℝ, |x| ≥ x^2$”.
+V (N=>[N.every(n=>(n*n+1)%3),N.every(n=>2**n>=n+2),N.some(n=>(n*n+n+1)%2===0),[0,1,2].every(x=>Math.abs(x)>=x*x)])([...Array(50).keys()])
+E Khi chia cho $3$, số chính phương $n^2$ chỉ có số dư $0$ hoặc $1$ nên $n^2 + 1$ có số dư $1$ hoặc $2$, không chia hết cho $3$. Phương án @2 sai với $n = 0$; phương án @3 sai vì $n^2 + n + 1 = n(n + 1) + 1$ luôn lẻ; phương án @4 sai với $x = 2$.
+#VD t6 MH,TD tt
+Q Khối 10 của một trường có $50$ học sinh ở nội trú, trong đó có $35$ bạn làm thẻ thư viện và $28$ bạn làm thẻ bơi. Số bạn không làm cả hai loại thẻ nhiều nhất là
+* $15$
+- $22$
+- $13$
+- $0$
+V Math.max(...ints(g=>g<=28&&35+28-g<=50,0,50).map(g=>50-(35+28-g)))
+E Số bạn làm ít nhất một loại thẻ không nhỏ hơn $35$ (số bạn làm thẻ thư viện) nên số bạn không làm loại thẻ nào không vượt quá $50 - 35 = 15$. Dấu bằng xảy ra khi cả $28$ bạn làm thẻ bơi đều làm thẻ thư viện. Phương án @2 lấy $50 - 28$, không thoả mãn vì đã có $35$ bạn làm thẻ thư viện.
+#VD t5 GQ,TD
+Q Cho $A = [m - 1; m + 3]$ và $B = (-\infty; -2) ∪ [4; +\infty)$ với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 0$ thì $A ∩ B = ∅$. || Khi $m = 0$ thì $A = [-1; 3]$, không có phần tử chung với B.
+- Khi $m = 2$ thì $A \setminus B = [1; 4]$. || Khi $m = 2$ thì $A = [1; 5]$. Vì $4 ∈ B$ nên $A \setminus B = [1; 4)$.
++ $A ∩ B = ∅$ khi và chỉ khi $-1 ≤ m < 1$. || $A ∩ B = ∅$ khi $m - 1 ≥ -2$ và $m + 3 < 4$, tức là $-1 ≤ m < 1$.
++ Có đúng $2$ số nguyên $m$ để $A ∩ B = ∅$. || Các số nguyên thoả mãn $-1 ≤ m < 1$ là $-1$ và $0$.
+V ((A,B,X)=>[!X.some(x=>A(0,x)&&B(x)),X.every(x=>(A(2,x)&&!B(x))===(x>=1&&x<=4)),X.every(m=>!X.some(x=>A(m,x)&&B(x))===(m>=-1&&m<1)),cnt(m=>!X.some(x=>A(m,x)&&B(x)),-9,9)===2])((m,x)=>x>=m-1&&x<=m+3,x=>x<-2||x>=4,[...Array(241).keys()].map(i=>(i-120)/8))
+#VD t6 MH,GQ tt
+Q Lớp 10H có $50$ học sinh đăng kí tham gia các hoạt động tình nguyện: $22$ bạn đăng kí trồng cây, $23$ bạn đăng kí dọn vệ sinh, $22$ bạn đăng kí quyên góp sách; trong đó có đúng $14$ bạn đăng kí đúng hai hoạt động và $4$ bạn đăng kí cả ba hoạt động. Xét tính đúng sai của các khẳng định sau:
++ Có $18$ bạn đăng kí ít nhất hai hoạt động. || $14 + 4 = 18$.
++ Có $27$ bạn đăng kí đúng một hoạt động. || Tổng $22 + 23 + 22 = 67$ tính mỗi bạn đăng kí đúng hai hoạt động hai lần, mỗi bạn đăng kí cả ba hoạt động ba lần. Số bạn đăng kí đúng một hoạt động là $67 - 2 · 14 - 3 · 4 = 27$.
+- Có $49$ bạn đăng kí ít nhất một hoạt động. || $27 + 14 + 4 = 45$ bạn.
++ Có $5$ bạn không đăng kí hoạt động nào trong ba hoạt động đó. || $50 - 45 = 5$.
+V (n1=>[14+4===18,n1===27,n1+18===49,50-n1-18===5])(22+23+22-28-12)
+#VD t2 GQ
+Q Có bao nhiêu số nguyên $n$ để từ câu “$2n + 9$ chia hết cho $n + 2$” ta nhận được một mệnh đề đúng?
+A 4
+V cnt(n=>n!==-2&&(2*n+9)%(n+2)===0)
+E Ta có $2n + 9 = 2(n + 2) + 5$ nên $2n + 9$ chia hết cho $n + 2$ khi và chỉ khi $n + 2$ là ước của $5$, tức là $n + 2 ∈ \{1; -1; 5; -5\}$. Suy ra $n ∈ \{-1; -3; 3; -7\}$. Vậy có $4$ số nguyên $n$.
+#VDC t4 GQ,TD
+Q Cho tập hợp $A = \{1; 2; 3; 4; 5; 6\}$. Có bao nhiêu tập con khác rỗng của A mà tổng của phần tử lớn nhất và phần tử nhỏ nhất bằng $7$?
+A 21
+V [...Array(64).keys()].filter(k=>{const s=[1,2,3,4,5,6].filter(i=>k&(1<<(i-1)));return s.length&&s[0]+s[s.length-1]===7}).length
+E Cặp (nhỏ nhất; lớn nhất) có tổng bằng $7$ là $(1; 6)$, $(2; 5)$, $(3; 4)$. Với $(1; 6)$: mỗi số $2; 3; 4; 5$ có thể thuộc hoặc không thuộc tập con nên có $2 · 2 · 2 · 2 = 16$ tập con. Với $(2; 5)$: mỗi số $3; 4$ có thể thuộc hoặc không nên có $2 · 2 = 4$ tập con. Với $(3; 4)$: có $1$ tập con. Vậy có $16 + 4 + 1 = 21$ tập con.
+#VD t3 GQ
+Q Có bao nhiêu số nguyên $m$ thuộc đoạn $[-10; 10]$ để “$∃x ∈ ℝ, |x - 2| + |x + 1| ≤ m$” là mệnh đề sai?
+A 13
+V cnt(m=>![...Array(401).keys()].some(i=>{const x=(i-200)/20;return Math.abs(x-2)+Math.abs(x+1)<=m+1e-9}),-10,10)
+E Mệnh đề đã cho sai khi “$∀x ∈ ℝ, |x - 2| + |x + 1| > m$” đúng. Trên trục số, $|x - 2| + |x + 1|$ là tổng khoảng cách từ điểm $x$ đến hai điểm $2$ và $-1$, nhỏ nhất bằng $3$ (khi $-1 ≤ x ≤ 2$). Do đó cần $m < 3$. Các số nguyên thuộc $[-10; 10]$ thoả mãn là $-10; -9; …; 2$, có $13$ số.
+#VDC t6 MH,GQ tt
+Q Trong $100$ người dự một hội nghị quốc tế, có $80$ người biết tiếng Anh, $75$ người biết tiếng Pháp và $70$ người biết tiếng Đức. Hỏi có ít nhất bao nhiêu người biết cả ba thứ tiếng đó?
+A 25
+V 100-(100-80)-(100-75)-(100-70)
+E Số người không biết tiếng Anh, tiếng Pháp, tiếng Đức lần lượt là $20$, $25$, $30$. Số người không biết ít nhất một trong ba thứ tiếng nhiều nhất là $20 + 25 + 30 = 75$. Vậy có ít nhất $100 - 75 = 25$ người biết cả ba thứ tiếng. Dấu bằng xảy ra khi không có ai không biết từ hai thứ tiếng trở lên.

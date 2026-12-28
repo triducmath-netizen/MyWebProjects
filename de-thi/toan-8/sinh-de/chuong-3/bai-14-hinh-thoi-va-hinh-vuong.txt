@@ -1,0 +1,352 @@
+@chapter Chương III. Tứ giác
+@topic Bài 14. Hình thoi và hình vuông
+@file bai-14-hinh-thoi-va-hinh-vuong
+@slug bai14-hinh-thoi-va-hinh-vuong
+@hinh bai-14
+@t1 Nhận biết khái niệm, tính chất hình thoi | Định nghĩa và tính chất hai đường chéo của hình thoi
+@t2 Nhận biết khái niệm, tính chất hình vuông | Định nghĩa và tính chất hai đường chéo của hình vuông
+@t3 Tính góc, độ dài trong hình thoi, hình vuông | Vận dụng tính chất đường chéo của hình thoi, hình vuông
+@t4 Nhận biết tứ giác là hình thoi, hình vuông | Dấu hiệu nhận biết hình thoi, hình vuông
+@t5 Suy luận tổng hợp với hình thoi, hình vuông | Kết hợp tam giác bằng nhau, điều kiện để thành hình đặc biệt
+@t6 Bài toán thực tế | Vận dụng hình thoi, hình vuông vào thực tế
+
+## tb CDABADBC nhận biết hình thoi, hình vuông, tính chất đường chéo và các dấu hiệu nhận biết.
+#NB t1 TD
+Q Hình thoi là tứ giác có
+N Câu hỏi về định nghĩa.
+* bốn cạnh bằng nhau
+- bốn góc bằng nhau
+- hai đường chéo bằng nhau
+- hai cạnh kề vuông góc với nhau
+E Theo định nghĩa, hình thoi là tứ giác có bốn cạnh bằng nhau.
+#NB t1 TD
+Q Cho hình thoi ABCD có O là giao điểm hai đường chéo (hình vẽ). Khẳng định nào sau đây sai?
+F TH(1.3,2.1).pt('O',0,0).F('A n,B e,C s,D w,O se',{tg:'ABCD',sg:'A C,B D'})
+* $AC = BD$
+- $AC \perp BD$
+- $OA = OC$
+- AC là tia phân giác của góc BAD
+V [!ok(d(A,C),d(B,D)),ang(A,O,B)!==90,!ok(d(O,A),d(O,C)),!ok(ang(B,A,C),ang(D,A,C))]
+E Hai đường chéo của hình thoi vuông góc, cắt nhau tại trung điểm của mỗi đường và là các đường phân giác của các góc, nhưng nói chung không bằng nhau.
+#NB t2 TD
+Q Khẳng định nào sau đây về hình vuông là đúng?
+N Câu hỏi về định lí.
+* Hai đường chéo bằng nhau và vuông góc với nhau
+- Hai đường chéo bằng nhau nhưng không vuông góc với nhau
+- Hai đường chéo vuông góc nhưng không bằng nhau
+- Hai đường chéo bằng cạnh của hình vuông
+E Hình vuông vừa là hình chữ nhật (hai đường chéo bằng nhau) vừa là hình thoi (hai đường chéo vuông góc).
+#TH t3 TD,GT
+Q Cho hình thoi ABCD có $<BAD> = 70°$ (hình vẽ). Số đo góc ABD bằng
+F TH(2*Math.cos(35*Math.PI/180),2*Math.sin(35*Math.PI/180)).F('A n,B e,C s,D w',{tg:'ABCD',sg:'B D',an:'D A B 70° 0.45'})
+* $55°$
+- $35°$
+- $70°$
+- $110°$
+V ang(A,B,D)
+E Tam giác ABD cân tại A ($AB = AD$) nên $<ABD> = [180° - 70°|2] = 55°$. Phương án @2 là nửa góc BAD.
+#TH t4 TD
+Q Hình bình hành ABCD là hình thoi nếu có thêm điều kiện nào sau đây?
+N Hình vẽ làm lộ đáp án.
+* $AC \perp BD$
+- $AC = BD$
+- $<A> = 90°$
+- $AB = CD$
+E Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi. Phương án @2, @3 cho hình chữ nhật; phương án @4 luôn đúng với hình bình hành.
+#TH t4 TD
+Q Hình chữ nhật có thêm điều kiện nào sau đây thì là hình vuông?
+N Hình vẽ làm lộ đáp án.
+* Hai cạnh kề bằng nhau
+- Hai đường chéo bằng nhau
+- Hai cạnh đối bằng nhau
+- Hai đường chéo cắt nhau tại trung điểm của mỗi đường
+E Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông. Các điều kiện còn lại đúng với mọi hình chữ nhật.
+#TH t6 MH,GT tt
+Q Gấp một tờ giấy làm tư để được một góc vuông O, đánh dấu A, B trên hai cạnh góc vuông rồi cắt theo đoạn thẳng AB, với $OA = 6$ cm, $OB = 4$ cm (hình vẽ). Mở phần giấy có đỉnh O ra, ta được
+F PP({O:[0,0],A:[0,2.4],B:[1.6,0],X:[0,3],Y:[2.6,0],Z:[2.6,3]}).F('O sw,A w,B s',{fl:[['O A B','#ffe0b2']],sg:'O X,O Y,X Z,Y Z',ds:'A B',an:'A O B v'})
+* hình thoi có hai đường chéo $12$ cm và $8$ cm
+- hình vuông có đường chéo $12$ cm
+- hình chữ nhật có hai cạnh $6$ cm và $4$ cm
+- hình thoi có hai đường chéo $6$ cm và $4$ cm
+V [2*6===12&&2*4===8&&6!==4,6===4,false,false]
+E Khi mở ra, tứ giác có hai đường chéo vuông góc và cắt nhau tại trung điểm O nên là hình thoi. Hai đường chéo dài $2 \cdot 6 = 12$ (cm) và $2 \cdot 4 = 8$ (cm); vì chúng khác nhau nên không là hình vuông.
+#TH t2 TD,GT
+Q Cho hình vuông ABCD có hai đường chéo cắt nhau tại O (hình vẽ). Số đo góc OAB bằng
+F CN(2.6,2.6).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O s',{tg:'ABCD',sg:'A C,B D'})
+* $45°$
+- $90°$
+- $60°$
+- $30°$
+V ang(O,A,B)
+E Đường chéo AC là đường phân giác của góc A nên $<OAB> = 90° : 2 = 45°$.
+#TH t3 TD,GT
+Q Cho hình thoi ABCD có $AB = 5$ cm, $AC = 6$ cm, $BD = 8$ cm, O là giao điểm hai đường chéo (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TH(1.5,2).pt('O',0,0).F('A n,B e,C s,D w,O se',{tg:'ABCD',sg:'A C,B D',an:'A O D v'})
++ Chu vi hình thoi bằng $20$ cm. || $4 \cdot 5 = 20$ (cm).
++ $OB = 4$ cm. || O là trung điểm của BD nên $OB = 8 : 2 = 4$ (cm).
+- $OA = OB$. || $OA = 6 : 2 = 3$ (cm) còn $OB = 4$ cm.
++ Diện tích tam giác OAB bằng $6$ cm$^2$. || Tam giác OAB vuông tại O nên $S = [1|2] \cdot 3 \cdot 4 = 6$ (cm$^2$).
+V [4*5===20,ok(d(O,B)/d(A,B),4/5),ok(d(O,A),d(O,B)),3*4/2===6]
+#TH t6 MH,GT,GQ tt
+Q Một viên gạch trang trí hình vuông ABCD cạnh $30$ cm. Người thợ sơn hai đường chéo để chia viên gạch thành bốn phần và tô màu hai phần đối nhau (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F CN(2.8,2.8).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O e',{fl:[['A B O','#ffd59a'],['C D O','#ffd59a']],tg:'ABCD',sg:'A C,B D'})
++ Bốn phần của viên gạch là bốn tam giác vuông cân bằng nhau. || $OA = OB = OC = OD$ và $AC \perp BD$ nên bốn tam giác vuông cân tại O và bằng nhau (c.g.c).
+- Diện tích phần được tô màu là $225$ cm$^2$. || Hai phần tô màu chiếm nửa viên gạch: $30^2 : 2 = 450$ (cm$^2$).
++ Chu vi viên gạch là $120$ cm. || $4 \cdot 30 = 120$ (cm).
+- Hai đường chéo cắt nhau tạo thành góc $60°$. || Hai đường chéo của hình vuông vuông góc với nhau nên tạo thành góc $90°$.
+V [ok(d(O,A),d(O,B))&&ang(A,O,B)===90,30*30/2===225,4*30===120,ang(A,O,B)===60]
+#TH t1 TD
+Q Hình thoi có chu vi $52$ cm. Độ dài mỗi cạnh của hình thoi bằng bao nhiêu xentimét?
+N Hình vẽ không thêm dữ kiện.
+A 13
+V 52/4
+E Bốn cạnh của hình thoi bằng nhau nên mỗi cạnh dài $52 : 4 = 13$ (cm).
+#TH t3 TD
+Q Hình thoi MNPQ có $<M> = 60°$ và $MN = 9$ cm (hình vẽ). Độ dài đường chéo NQ bằng bao nhiêu xentimét?
+F (q=>PP({M:q.A,N:q.B,P:q.C,Q:q.D}).F('M n,N e,P s,Q w',{tg:'MNPQ',sg:'N Q',an:'Q M N 60° 0.45'}))(TH(1.95,1.95/Math.sqrt(3)).F('',{}).p)
+A 9
+V 9*d(N,Q)/d(M,N)
+E Tam giác MNQ có $MN = MQ$ và $<M> = 60°$ nên là tam giác đều. Vậy $NQ = MN = 9$ cm.
+#VD t5 TD,GT,GQ
+Q Cho hình vuông ABCD. Trên cạnh BC và CD lần lượt lấy hai điểm M, N sao cho $BM = CN$ (hình vẽ). Hai đoạn thẳng AM và BN cắt nhau tại I. Số đo góc AIB bằng bao nhiêu độ?
+F CN(3,3).on('M','B','C',0.4).on('N','C','D',0.4).X('I','A','M','B','N').F('A nw,B ne,C se,D sw,M e,N s,I s',{tg:'ABCD',sg:'A M,B N,B M 1,C N 1'})
+A 90
+V ang(A,I,B)
+E $ΔABM = ΔBCN$ (c.g.c: $AB = BC$, $<B> = <C> = 90°$, $BM = CN$) nên $<BAM> = <CBN>$. Do đó $<IAB> + <IBA> = <CBN> + <IBA> = 90°$, suy ra $<AIB> = 90°$.
+#VD t6 MH,GT,GQ tt
+Q Một hàng rào trang trí được ghép từ các thanh gỗ tạo thành các hình thoi, mỗi hình thoi có cạnh $25$ cm và một góc $60°$. Đường chéo ngắn của mỗi hình thoi được căng một dây thép (hình vẽ). Hỏi cần bao nhiêu xentimét dây thép cho $6$ hình thoi như thế?
+F JN(...[0,1,2].map(i=>({p:{['a'+i]:[2.2*i,1.9],['b'+i]:[2.2*i+1.1,0],['c'+i]:[2.2*i,-1.9],['d'+i]:[2.2*i-1.1,0]},sg:[`a${i} b${i}`,`b${i} c${i}`,`c${i} d${i}`,`d${i} a${i}`],ds:[`d${i} b${i}`]})),{tx:[[-1.2,1.25,'25 cm']]})
+A 150
+V 6*25
+E Đường chéo ngắn chia hình thoi thành hai tam giác cân có góc ở đỉnh $60°$, tức là hai tam giác đều, nên đường chéo ngắn dài $25$ cm. Cần $6 \cdot 25 = 150$ (cm) dây thép.
+
+## kha ACDBCBAD vận dụng tính chất, dấu hiệu nhận biết hình thoi, hình vuông để tính góc, độ dài, tìm điều kiện và giải bài toán thực tế.
+#TH t3 TD,GT
+Q Cho hình thoi ABCD có $<ABC> = 128°$ (hình vẽ). Số đo góc CAD bằng
+F PP({A:[0,0],C:[4.4*Math.cos(26*Math.PI/180),0],B:[2.2*Math.cos(26*Math.PI/180),2.2*Math.sin(26*Math.PI/180)],D:[2.2*Math.cos(26*Math.PI/180),-2.2*Math.sin(26*Math.PI/180)]}).F('A w,B n,C e,D s',{tg:'ABCD',sg:'A C',an:'A B C 128° 0.3',u:84})
+* $26°$
+- $52°$
+- $64°$
+- $38°$
+V ang(C,A,D)
+E $<BAD> = 180° - 128° = 52°$. AC là tia phân giác của góc BAD nên $<CAD> = 26°$. Phương án @2 quên chia cho $2$.
+#TH t4 TD
+Q Khẳng định nào sau đây đúng?
+N Câu lí thuyết tổng hợp.
+* Hình thoi có hai đường chéo bằng nhau là hình vuông
+- Tứ giác có hai đường chéo vuông góc với nhau là hình thoi
+- Tứ giác có ba cạnh bằng nhau là hình thoi
+- Hình chữ nhật có hai đường chéo bằng nhau là hình vuông
+E Hình thoi có hai đường chéo bằng nhau là hình vuông. Hình cái diều có hai đường chéo vuông góc nhưng có thể không là hình thoi; mọi hình chữ nhật đều có hai đường chéo bằng nhau.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, D là một điểm nằm giữa B và C. Kẻ DE // AB (E thuộc AC), DF // AC (F thuộc AB) như hình vẽ. Tứ giác AEDF là hình thoi khi
+F PP({B:[0,0],C:[4.4,0],A:[1.5,2.9]}).on('D','B','C',0.55).on('E','A','C',0.55).on('F','B','A',0.55).F('A n,B sw,C se,D s,E ne,F nw',{tg:'ABC',sg:'D E,D F'})
+* AD là tia phân giác của góc BAC
+- AD vuông góc với BC
+- D là trung điểm của BC
+- $<BAC> = 90°$
+E DE // AF và DF // AE nên AEDF là hình bình hành. Hình bình hành này là hình thoi khi đường chéo AD là đường phân giác của góc A. Phương án @4 cho hình chữ nhật.
+#VD t3 TD,GT,GQ
+Q Cho hình vuông ABCD. Vẽ tam giác đều ABE nằm trong hình vuông (hình vẽ). Số đo góc AED bằng
+F CN(3,3).pt('E',1.5,3-1.5*Math.sqrt(3)).F('A nw,B ne,C se,D sw,E e',{tg:'ABCD',sg:'A E,B E,D E',an:'B A E 60° 0.5'})
+* $75°$
+- $60°$
+- $45°$
+- $30°$
+V ang(A,E,D)
+E $<DAE> = 90° - 60° = 30°$ và $AE = AB = AD$ nên tam giác ADE cân tại A. Do đó $<AED> = [180° - 30°|2] = 75°$.
+#VD t5 TD,GT,GQ
+Q Gọi M, N, P, Q lần lượt là trung điểm các cạnh AB, BC, CD, DA của hình chữ nhật ABCD (hình vẽ). Biết $MN = 7$ cm. Chu vi tứ giác MNPQ bằng
+F CN(4,2.3).on('M','A','B').on('N','B','C').on('P','C','D').on('Q','D','A').F('A nw,B ne,C se,D sw,M n,N e,P s,Q w',{tg:'ABCD MNPQ'})
+* $28$ cm
+- $14$ cm
+- $21$ cm
+- $49$ cm
+V 7*(d(M,N)+d(N,P)+d(P,Q)+d(Q,M))/d(M,N)
+E Bốn tam giác vuông ở bốn góc bằng nhau (c.g.c) nên $MN = NP = PQ = QM$, MNPQ là hình thoi. Chu vi: $4 \cdot 7 = 28$ (cm).
+#TH t2 TD,GT
+Q Cho hình vuông ABCD có đường chéo $AC = 12$ cm (hình vẽ). Diện tích hình vuông bằng
+F CN(2.7,2.7).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'A C',ds:'B D'})
+* $72$ cm$^2$
+- $144$ cm$^2$
+- $36$ cm$^2$
+- $48$ cm$^2$
+V 4*(6*6/2)
+E Hai đường chéo chia hình vuông thành bốn tam giác vuông có hai cạnh góc vuông bằng $6$ cm. Diện tích: $4 \cdot [1|2] \cdot 6 \cdot 6 = 72$ (cm$^2$). Phương án @2 lấy $12^2$.
+#VD t6 MH,GT,GQ tt
+Q Một khung tre hình vuông có lắp đinh vít tại bốn đỉnh. Khi các đinh vít bị lỏng, khung bị xô lệch như hình vẽ và đo được một góc bằng $76°$. Nẹp thêm một thanh tre theo đường chéo dài thì góc giữa thanh nẹp và mỗi cạnh của khung bằng
+F BH(2.6,2.6,76).F('',{tg:'ABCD',ds:'B D',an:'A D C 76° 0.45',dt:'A B C D'})
+* $38°$
+- $76°$
+- $52°$
+- $45°$
+V 76/2
+E Khung bị xô lệch vẫn có bốn cạnh bằng nhau nên là hình thoi. Đường chéo dài nối hai đỉnh góc $76°$ và là đường phân giác của góc đó nên góc cần tìm bằng $76° : 2 = 38°$. Phương án @3 ứng với đường chéo ngắn.
+#TH t1 TD
+Q Cho hình thoi ABCD có $AB = BD$ (hình vẽ). Số đo góc ABC bằng
+F TH(1.95,1.95/Math.sqrt(3)).F('A n,B e,C s,D w',{sg:'A B 1,A D 1,B D 1,B C,C D'})
+* $120°$
+- $60°$
+- $90°$
+- $150°$
+V ang(A,B,C)
+E $AB = AD = BD$ nên tam giác ABD đều, $<BAD> = 60°$. Do đó $<ABC> = 180° - 60° = 120°$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC vuông tại A, M là trung điểm của BC. Gọi D là trung điểm của AB, E là điểm sao cho D là trung điểm của ME (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[0,0],B:[0,2.5],C:[3.8,0]}).on('M','B','C').on('D','A','B').on('E','M','D',2).F('A sw,B nw,C se,M ne,D se,E w',{tg:'ABC',sg:'M E,E A,E B,A M',an:'B A C v'})
++ Tứ giác AEBM là hình thoi. || AB và ME cắt nhau tại trung điểm D của mỗi đường nên AEBM là hình bình hành; $AM = BM = [BC|2]$ nên là hình thoi.
++ $AB \perp ME$. || Hai đường chéo của hình thoi AEBM vuông góc với nhau.
+- Tứ giác AEMC là hình thoi. || $AE = BM = MC$ và AE // MC nên AEMC là hình bình hành; nó chỉ là hình thoi khi $AC = MC$, giả thiết không cho điều này.
++ Nếu $AB = AC$ thì AEBM là hình vuông. || Khi $AB = AC$, trung tuyến AM đồng thời là đường cao nên $<AMB> = 90°$; hình thoi có một góc vuông là hình vuông.
+V [ok(d(A,E),d(E,B))&&ok(d(E,B),d(B,M))&&ok(d(B,M),d(M,A)),ang(A,D,M)===90,ok(d(A,E),d(A,C)),true]
+#VD t6 MH,GT,GQ tt
+Q Một công viên hình thoi ABCD có hai lối đi thẳng AC và BD cắt nhau tại đài phun nước O. Biết $AC = 160$ m, $BD = 120$ m, $AB = 100$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[-2.4,0],C:[2.4,0],B:[0,1.8],D:[0,-1.8],O:[0,0]}).F('A w,B n,C e,D s,O ne.',{fl:[['A B C D','#e3f1dc']],tg:'ABCD',sg:'A C,B D'})
+- Đi một vòng quanh công viên theo mép hết $280$ m. || Bốn cạnh bằng nhau nên quãng đường là $4 \cdot 100 = 400$ (m).
++ Đài phun nước cách A $80$ m. || O là trung điểm của AC nên $OA = 160 : 2 = 80$ (m).
++ Diện tích công viên là $9600$ m$^2$. || Bốn tam giác vuông bằng nhau: $4 \cdot [1|2] \cdot 80 \cdot 60 = 9600$ (m$^2$).
+- Đi từ A đến B qua O ngắn hơn đi thẳng dọc theo mép AB. || $AO + OB = 80 + 60 = 140$ (m), dài hơn $AB = 100$ m.
+V [4*100===280,160/2===80,160*120/2===9600,80+60<100]
+#TH t3 TD
+Q Hình thoi ABCD có $AC = 10$ cm, $BD = 24$ cm (hình vẽ). Diện tích hình thoi bằng bao nhiêu xentimét vuông?
+F TH(1,2.4).F('A n,B e,C s,D w',{tg:'ABCD',sg:'A C,B D'})
+A 120
+V 10*24/2
+E Hai đường chéo vuông góc và cắt nhau tại trung điểm nên diện tích bằng $4 \cdot [1|2] \cdot 5 \cdot 12 = 120$ (cm$^2$).
+#VD t3 TD,GT,GQ
+Q Cho hình thoi ABCD có $<A> = 60°$. Kẻ BE vuông góc với AD tại E, BF vuông góc với CD tại F (hình vẽ). Số đo góc EBF bằng bao nhiêu độ?
+F PP({A:[0,0],D:[2.9,0],B:[1.45,1.45*Math.sqrt(3)],C:[4.35,1.45*Math.sqrt(3)]}).H('E','B','A','D').H('F','B','C','D').F('A sw,B nw,C ne,D se,E s,F se',{tg:'ABCD',sg:'B E,B F',an:'B A D 60° 0.45,B E D v,B F C v'})
+A 60
+V ang(E,B,F)
+E Tứ giác BEDF có $<E> = <F> = 90°$, $<EDF> = <ADC> = 180° - 60° = 120°$. Do đó $<EBF> = 360° - 90° - 90° - 120° = 60°$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC vuông tại A, tia phân giác của góc A cắt BC tại D. Kẻ DE vuông góc với AB tại E, DF vuông góc với AC tại F (hình vẽ). Biết chu vi tứ giác AEDF là $20$ cm. Độ dài đoạn DE bằng bao nhiêu xentimét?
+F PP({A:[0,0],B:[0,2.6],C:[4,0],T:[1,1]}).X('D','A','T','B','C').H('E','D','A','B').H('F','D','A','C').F('A sw,B nw,C se,D ne,E w,F s',{tg:'ABC',sg:'A D,D E,D F',an:'B E D v,D F C v,B A D -,D A C - 0.7'})
+A 5
+V 20/4
+E AEDF có ba góc vuông nên là hình chữ nhật; đường chéo AD là đường phân giác của góc A nên AEDF là hình vuông. Vậy $DE = 20 : 4 = 5$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Người ta dùng các viên gạch hình thoi giống nhau, mỗi viên có góc nhọn $45°$, ghép khít quanh một điểm sao cho các góc nhọn chung đỉnh tại điểm đó để tạo thành hoạ tiết ngôi sao (hình vẽ một phần). Cần bao nhiêu viên gạch để ghép kín quanh điểm đó?
+F (c=>JN(...[0,1,2].map(i=>({p:{O:[0,0],['a'+i]:c(45*i,2),['b'+i]:[c(45*i,2)[0]+c(45*i+45,2)[0],c(45*i,2)[1]+c(45*i+45,2)[1]],['c'+i]:c(45*i+45,2)},fl:[[`O a${i} b${i} c${i}`,['#ffe0b2','#cfe3ff','#e3f1dc'][i]]],sg:[`O a${i}`,`a${i} b${i}`,`b${i} c${i}`,`c${i} O`]})),{an:['a0 O c0 45° 0.6']}))((g,r)=>[r*Math.cos(g*Math.PI/180),r*Math.sin(g*Math.PI/180)])
+A 8
+V 360/45
+E Tổng các góc quanh một điểm bằng $360°$ nên số viên gạch là $360 : 45 = 8$ (viên).
+
+## gioi BDCADACB vận dụng tổng hợp hình thoi, hình vuông để chứng minh, tính góc, độ dài, tìm điều kiện và giải bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, M và N lần lượt là trung điểm của AB và AC. Lấy điểm P sao cho N là trung điểm của MP (hình vẽ). Tứ giác AMCP là hình vuông khi tam giác ABC
+F PP({B:[0,0],C:[3.6,0],A:[1.1,2.9]}).on('M','A','B').on('N','A','C').on('P','M','N',2).F('A n,B sw,C se,M w,N ne,P e',{tg:'ABC',sg:'M P,A P,P C,M C'})
+* vuông cân tại C
+- vuông cân tại A
+- cân tại C
+- vuông tại C
+E AMCP có hai đường chéo cắt nhau tại trung điểm N nên là hình bình hành. AMCP là hình chữ nhật khi $<AMC> = 90°$, tức là trung tuyến CM vuông góc với AB, tam giác ABC cân tại C. AMCP là hình thoi khi $MA = MC$, tức là tam giác ABC vuông tại C. Vậy AMCP là hình vuông khi tam giác ABC vuông cân tại C.
+#VD t3 TD,GT,GQ
+Q Cho hình vuông ABCD. Vẽ tam giác đều CDE nằm ngoài hình vuông (hình vẽ). Số đo góc AEB bằng
+F CN(2.4,2.4).pt('E',1.2,-1.2*Math.sqrt(3)).F('A nw,B ne,C e,D w,E s',{tg:'ABCD CDE',sg:'A E,B E'})
+* $30°$
+- $15°$
+- $45°$
+- $60°$
+V ang(A,E,B)
+E $<ADE> = 90° + 60° = 150°$ và $DA = DE$ nên $<DEA> = 15°$. Tương tự $<CEB> = 15°$. Vậy $<AEB> = 60° - 15° - 15° = 30°$.
+#VD t5 TD,GT,GQ
+Q Cho hình vuông ABCD cạnh $6$ cm. Trên các cạnh AB, BC, CD, DA lần lượt lấy các điểm M, N, P, Q sao cho $AM = BN = CP = DQ = 2$ cm (hình vẽ). Diện tích tứ giác MNPQ bằng
+F CN(3,3).on('M','A','B',1/3).on('N','B','C',1/3).on('P','C','D',1/3).on('Q','D','A',1/3).F('A nw,B ne,C se,D sw,M n,N e,P s,Q w',{fl:[['M N P Q','#cfe3ff']],tg:'ABCD MNPQ'})
+* $20$ cm$^2$
+- $16$ cm$^2$
+- $28$ cm$^2$
+- $18$ cm$^2$
+V 36-4*(2*4/2)
+E Bốn tam giác vuông AMQ, BNM, CPN, DQP có hai cạnh góc vuông $2$ cm và $4$ cm. Diện tích MNPQ: $36 - 4 \cdot [1|2] \cdot 2 \cdot 4 = 20$ (cm$^2$).
+#TH t4 TD
+Q Trong các khẳng định sau, có bao nhiêu khẳng định đúng?
+Q (1) Hình bình hành có một đường chéo là đường phân giác của một góc là hình thoi.
+Q (2) Hình thoi có một góc vuông là hình vuông.
+Q (3) Tứ giác có hai đường chéo bằng nhau và vuông góc với nhau là hình vuông.
+Q (4) Hình vuông vừa là hình chữ nhật, vừa là hình thoi.
+N Câu lí thuyết tổng hợp.
+* $3$
+- $2$
+- $4$
+- $1$
+V [true,true,false,true].filter(Boolean).length
+E (1), (2), (4) đúng. (3) sai vì hai đường chéo cần cắt nhau tại trung điểm của mỗi đường. Có $3$ khẳng định đúng.
+#VD t3 TD,GT,GQ
+Q Cho hình thoi ABCD có $<A> = 120°$, cạnh $8$ cm. E là một điểm trên cạnh BC, F là điểm trên cạnh CD sao cho $BE = CF$ (hình vẽ). Số đo góc AEF bằng
+F PP({A:[0,1.6],C:[0,-1.6],B:[-1.6*Math.sqrt(3),0],D:[1.6*Math.sqrt(3),0]}).on('E','B','C',0.35).on('F','C','D',0.35).F('A n,B w,C s,D e,E sw,F se',{tg:'ABCD',sg:'A E,A F,E F,A C'})
+* $60°$
+- $45°$
+- $75°$
+- $90°$
+V ang(A,E,F)
+E Tam giác ABC có $AB = BC$, $<B> = 60°$ nên đều: $AB = AC$. $ΔABE = ΔACF$ (c.g.c: $AB = AC$, $<B> = <ACF> = 60°$, $BE = CF$) nên $AE = AF$, $<BAE> = <CAF>$. Do đó $<EAF> = <EAC> + <CAF> = <EAC> + <BAE> = 60°$, tam giác AEF đều.
+#VD t5 TD,GT,GQ
+Q Cho hình chữ nhật ABCD có chu vi $36$ cm, M là trung điểm của cạnh BC và $MA \perp MD$ (hình vẽ). Diện tích hình chữ nhật bằng
+F PP({A:[0,2],D:[4,2],B:[0,0],C:[4,0]}).on('M','B','C').F('A nw,D ne,C se,B sw,M s',{tg:'ABCD',sg:'M A,M D,B M 1,M C 1',an:'A M D v'})
+* $72$ cm$^2$
+- $81$ cm$^2$
+- $36$ cm$^2$
+- $144$ cm$^2$
+V 6*12
+E $ΔABM = ΔDCM$ (c.g.c) nên $MA = MD$, $<AMB> = <DMC> = [180° - 90°|2] = 45°$. Tam giác ABM vuông cân tại B: $AB = BM = [BC|2]$. Từ $AB + BC = 18$ cm được $3AB = 18$, $AB = 6$ cm, $BC = 12$ cm. Diện tích: $72$ cm$^2$.
+#VD t6 MH,GT,GQ tt
+Q Một hồ nước hình vuông ABCD có bốn cây cổ thụ ở bốn góc. Người ta mở rộng hồ thành hình vuông mới MNPQ mà không phải chặt cây, mỗi cạnh của hồ mới đi qua một cây (hình vẽ). Diện tích hồ mới gấp mấy lần diện tích hồ cũ, nếu A, B, C, D là trung điểm các cạnh của hồ mới?
+F PP({M:[0,3.4],N:[3.4,3.4],P:[3.4,0],Q:[0,0]}).on('A','M','N').on('B','N','P').on('C','P','Q').on('D','Q','M').F('M nw,N ne,P se,Q sw,A n.,B e.,C s.,D w.',{fl:[['A B C D','#a9c9ef']],tg:'ABCD',ds:'M N,N P,P Q,Q M'})
+* $2$ lần
+- $4$ lần
+- $3$ lần
+- $1,5$ lần
+V d(M,N)**2/d(A,B)**2
+E Hai đường chéo AC, BD chia hồ mới thành bốn hình vuông nhỏ, mỗi hình vuông nhỏ bị cạnh hồ cũ chia thành hai nửa bằng nhau. Do đó hồ cũ chiếm đúng một nửa hồ mới, diện tích hồ mới gấp $2$ lần.
+#VD t3 TD,GT,GQ
+Q Cho hình thoi ABCD có hai đường chéo cắt nhau tại O, kẻ OH vuông góc với AB tại H (hình vẽ). Biết $OH = 4$ cm và chu vi hình thoi là $36$ cm. Diện tích hình thoi bằng
+F TH(1.5,2.1).pt('O',0,0).H('H','O','A','B').F('A n,B e,C s,D w,O sw,H ne',{tg:'ABCD',sg:'A C,B D,O H',an:'O H B v'})
+* $72$ cm$^2$
+- $36$ cm$^2$
+- $18$ cm$^2$
+- $144$ cm$^2$
+V 4*(9*4/2)
+E Cạnh $AB = 36 : 4 = 9$ (cm). $S_{OAB} = [1|2] \cdot 9 \cdot 4 = 18$ (cm$^2$). Hình thoi gồm bốn tam giác bằng tam giác OAB nên có diện tích $4 \cdot 18 = 72$ (cm$^2$).
+#VD t5 TD,GT,GQ
+Q Cho hình vuông ABCD, E là một điểm trên cạnh CD (E khác C, D). Đường thẳng qua A vuông góc với AE cắt đường thẳng BC tại F (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F CN(2.6,2.6).on('E','D','C',0.4).pt('F',2.6,3.64).F('A nw,B e,C se,D sw,E s,F n',{tg:'ABCD',sg:'A E,A F,E F,B F',an:'E A F v'})
++ $<BAF> = <DAE>$. || Hai góc BAF và DAE cùng phụ với góc BAE.
++ Tam giác AEF vuông cân. || $ΔABF = ΔADE$ (g.c.g) nên $AF = AE$, mà $<EAF> = 90°$.
+- $<AFE> = 60°$. || Tam giác AEF vuông cân tại A nên $<AFE> = 45°$.
++ Diện tích tứ giác AECF bằng diện tích hình vuông ABCD. || $ΔABF = ΔADE$ nên $S_{AECF} = S_{ABCE} + S_{ABF} = S_{ABCE} + S_{ADE} = S_{ABCD}$.
+V [ok(ang(B,A,F),ang(D,A,E)),ok(d(A,E),d(A,F))&&ang(E,A,F)===90,ang(A,F,E)===60,ok(d(B,F),d(D,E))]
+#VD t6 MH,GT,GQ tt
+Q Từ tấm bìa hình vuông ABCD cạnh $40$ cm, bạn Lan gấp giấy sao cho đỉnh A trùng với tâm O của tấm bìa, nếp gấp là MN với M thuộc AB, N thuộc AD (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F CN(3.2,3.2).pt('O',1.6,1.6).on('M','A','B').on('N','A','D').F('A nw,B ne,C se,D sw,O se.,M n,N w',{fl:[['O M N','#ffd59a']],sg:'M B,B C,C D,D N,M N,O M,O N',ds:'A M,A N'})
++ $OM = AM$. || Khi gấp, đoạn AM trùng khít với đoạn OM.
+- MN song song với AC. || Nếp gấp MN là đường trung trực của AO nên $MN \perp AC$; do đó MN // BD.
++ Tứ giác AMON là hình vuông. || MN là đường trung trực của AO và AO là tia phân giác của góc A nên AMON là hình thoi; $<A> = 90°$ nên là hình vuông.
+- Hình còn lại sau khi gấp (phần nhìn thấy) có diện tích $1200$ cm$^2$. || $AMON$ là hình vuông cạnh $20$ cm nên tam giác AMN có diện tích $200$ cm$^2$. Hình còn lại có diện tích $1600 - 200 = 1400$ (cm$^2$).
+V [ok(d(O,M),d(A,M)),par(M,N,A,C),ok(d(A,M),d(A,N))&&ang(M,O,N)===90&&ang(A,M,O)===90,1600-200===1200]
+#VDC t5 TD,GT,GQ
+Q Cho hình vuông ABCD có chu vi $40$ cm. Trên các cạnh BC, CD lần lượt lấy các điểm M, N sao cho $<MAN> = 45°$ (hình vẽ). Chu vi tam giác CMN bằng bao nhiêu xentimét?
+F ((a,b)=>CN(3,3).pt('M',3,3-3*a).pt('N',3*b,0).F('A nw,B ne,C se,D sw,M e,N s',{tg:'ABCD',sg:'A M,A N,M N',an:'M A N 45° 0.8'}))(0.4,0.6/1.4)
+A 20
+V 10*(d(C,M)+d(M,N)+d(N,C))/d(A,B)
+E Trên tia đối của tia BC lấy điểm E sao cho $BE = DN$. $ΔABE = ΔADN$ (c.g.c) nên $AE = AN$, $<BAE> = <DAN>$. Do đó $<MAE> = <MAB> + <DAN> = 90° - 45° = 45° = <MAN>$.
+E $ΔMAE = ΔMAN$ (c.g.c) nên $MN = ME = MB + DN$. Chu vi tam giác CMN: $CM + CN + MB + DN = BC + CD = 20$ (cm).
+#VD t3 TD,GT,GQ
+Q Cho hình thoi ABCD có đường cao AH (H thuộc CD) và H là trung điểm của CD (hình vẽ). Số đo góc BAD bằng bao nhiêu độ?
+F BH(2.8,2.8,60).on('H','D','C').F('A nw,B ne,C se,D sw,H s',{tg:'ABCD',sg:'A H,D H 1,H C 1',an:'A H C v'})
+A 120
+V ang(B,A,D)
+E Tam giác ACD có AH vừa là đường cao vừa là đường trung tuyến nên cân tại A: $AC = AD$. Mà $AD = CD$ nên tam giác ACD đều, $<D> = 60°$. Vậy $<BAD> = 180° - 60° = 120°$.
+#VD t4 TD,GT,GQ
+Q Cho tứ giác ABCD có $AC = BD = 10$ cm. Lấy điểm E sao cho ACED là hình bình hành với DE // AC, $DE = AC$ (hình vẽ). Biết $AC \perp BD$. Diện tích tam giác BDE bằng bao nhiêu xentimét vuông?
+F PP({A:[0,1.5],C:[0,-1.7],D:[-1.3,0],B:[1.9,0],E:[-1.3,-3.2]}).F('A n,B e,C se,D w,E sw',{tg:'ABCD',sg:'A C,B D,D E,B E,C E'})
+A 50
+V 10*10/2
+E DE // AC và $AC \perp BD$ nên $DE \perp BD$. Tam giác BDE vuông tại D có $DE = AC = 10$ cm, $BD = 10$ cm. Diện tích: $[1|2] \cdot 10 \cdot 10 = 50$ (cm$^2$).
+#VD t6 MH,GT,GQ tt
+Q Một tấm vải hình thoi có hai đường chéo $60$ cm và $80$ cm. Bạn Mai cắt từ tấm vải một hình chữ nhật có bốn đỉnh là trung điểm bốn cạnh của hình thoi (hình vẽ). Diện tích phần vải bỏ đi bằng bao nhiêu xentimét vuông?
+F TH(1.8,2.4).on('M','A','B').on('N','B','C').on('P','C','D').on('Q','D','A').F('',{fl:[['A B C D','#f7d3df'],['M N P Q','#fff']],tg:'ABCD MNPQ'})
+A 1200
+V 60*80/2-30*40
+E Diện tích tấm vải: $4 \cdot [1|2] \cdot 30 \cdot 40 = 2400$ (cm$^2$). Hai đường chéo chia tấm vải thành bốn tam giác vuông có hai cạnh góc vuông $30$ cm, $40$ cm. Trong mỗi tam giác, phần thuộc hình chữ nhật là hình chữ nhật nhỏ có hai cạnh $15$ cm và $20$ cm.
+E Diện tích hình chữ nhật cắt được: $4 \cdot 15 \cdot 20 = 1200$ (cm$^2$). Phần bỏ đi: $2400 - 1200 = 1200$ (cm$^2$).
