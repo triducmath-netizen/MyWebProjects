@@ -4,8 +4,8 @@ import {
   passwordField, rememberCheckbox, setRemember, rememberedLogin, saveLogin, askConfirm,
 } from '../portal/common.js?v=20261219j';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../portal/config.js';
-import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds, duplicateQuizIds } from './quiz.js?v=20261225a';
-import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261214a';
+import { renderQuizList, renderTeacherQuizzes, setReadOnly, assignedPracticeIds, duplicateQuizIds } from './quiz.js?v=20261228a';
+import { loadGradeVideos, newVideosNotice, renderVideoTab, publicPromoNotice, publicVideoSection } from '../portal/videos.js?v=20261228a';
 import { weekTitle, studentSheetsHtml, printHtml, previewFrame } from '../portal/weekly-report.js?v=20261217a';
 import { renderStudentQA, studentUnread } from '../portal/qa.js?v=20261219a';
 

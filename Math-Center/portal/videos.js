@@ -1,5 +1,6 @@
 // Video bài giảng theo khối lớp (bảng lesson_videos) — dùng chung cho trang học sinh và trang giáo viên.
 // Học sinh chỉ đọc được video của khối mình (máy chủ chặn bằng RLS), chia theo chuyên đề.
+import { rpcAll } from './rpc-all.js?v=20261228a';
 import { sb, el, errMsg, toast, askConfirm, openDialog } from './common.js?v=20261219j';
 
 export const NEW_DAYS = 30; // video đăng trong 30 ngày gần đây mà em chưa mở xem → "Mới"
@@ -324,7 +325,7 @@ async function editVideo(v, state, rerender) {
     placeholder: 'Ví dụ: Chương 1. Ứng dụng đạo hàm' });
   // Gợi ý chuyên đề: chuyên đề video đã có + chuyên đề trong ngân hàng đề luyện tập của khối.
   let bankTopics = [];
-  sb.rpc('practice_topics').then(({ data }) => { bankTopics = data || []; fillTopics(); });
+  rpcAll(sb, 'practice_topics').then(({ data }) => { bankTopics = data || []; fillTopics(); });
   function fillTopics() {
     const g = Number(grade.value);
     const set = new Set([...(state.videoTopics || []).filter((x) => x.grade === g).map((x) => x.topic),
