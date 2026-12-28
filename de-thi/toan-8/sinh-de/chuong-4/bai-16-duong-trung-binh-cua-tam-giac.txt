@@ -1,0 +1,355 @@
+@chapter Chương IV. Định lí Thalès
+@topic Bài 16. Đường trung bình của tam giác
+@file bai-16-duong-trung-binh-cua-tam-giac
+@slug bai16-duong-trung-binh
+@hinh bai-16
+@t1 Nhận biết đường trung bình của tam giác | Định nghĩa đường trung bình của tam giác
+@t2 Tính độ dài nhờ đường trung bình | Đường trung bình bằng nửa cạnh thứ ba
+@t3 Dùng quan hệ song song của đường trung bình | Đường trung bình song song với cạnh thứ ba
+@t4 Chứng minh trung điểm | Đường thẳng qua trung điểm một cạnh và song song với cạnh thứ hai
+@t5 Suy luận tổng hợp với đường trung bình | Kết hợp đường trung bình với các tứ giác đặc biệt
+@t6 Bài toán thực tế | Vận dụng đường trung bình vào thực tế
+
+## tb ACBDBDCA nhận biết đường trung bình, tính độ dài, góc và chứng minh trung điểm ở mức cơ bản.
+#NB t1 TD
+Q Đường trung bình của tam giác là
+N Câu hỏi về định nghĩa.
+* đoạn thẳng nối trung điểm hai cạnh của tam giác
+- đoạn thẳng nối một đỉnh với trung điểm cạnh đối diện
+- đường thẳng đi qua trung điểm của một cạnh
+- đoạn thẳng song song với một cạnh của tam giác
+E Theo định nghĩa, đường trung bình của tam giác là đoạn thẳng nối trung điểm hai cạnh của tam giác. Phương án @2 là đường trung tuyến.
+#NB t2 TD
+Q Cho tam giác ABC, M và N lần lượt là trung điểm của AB và AC (hình vẽ). Khẳng định nào sau đây đúng?
+F PP({A:[1.4,2.6],B:[0,0],C:[4.2,0]}).on('M','A','B').on('N','A','C').F('A n,B sw,C se,M w,N ne',{sg:'A M 1,M B 1,A N 2,N C 2,B C,M N'})
+* $MN = [1|2]BC$
+- $MN = [1|3]BC$
+- $MN = BC$
+- $MN = [1|2]AB$
+V [ok(d(M,N),d(B,C)/2),ok(d(M,N),d(B,C)/3),ok(d(M,N),d(B,C)),ok(d(M,N),d(A,B)/2)]
+E MN là đường trung bình của tam giác ABC nên MN // BC và $MN = [1|2]BC$.
+#NB t1 TD
+Q Một tam giác có tất cả bao nhiêu đường trung bình?
+N Câu hỏi về khái niệm.
+* $3$
+- $1$
+- $2$
+- $6$
+V 3
+E Tam giác có ba cạnh, nối trung điểm của từng cặp cạnh được $3$ đường trung bình.
+#TH t2 TD,GT
+Q Cho tam giác DEF, H và K lần lượt là trung điểm của DF và EF (hình vẽ). Biết $HK = 6,5$ cm, độ dài DE bằng
+F PP({D:[1.2,2.6],E:[0,0],F:[4.6,-0.3]}).on('H','D','F').on('K','E','F').F('D n,E sw,F se,H ne,K s',{sg:'D H 1,H F 1,E K 2,K F 2,D E,H K'})
+* $13$ cm
+- $6,5$ cm
+- $3,25$ cm
+- $19,5$ cm
+V 6.5*2
+E HK là đường trung bình của tam giác FDE nên $HK = [1|2]DE$. Suy ra $DE = 2 \cdot 6{,}5 = 13$ (cm).
+#TH t3 TD,GT
+Q Cho tam giác ABC có $<B> = 58°$, D và E lần lượt là trung điểm của AB và AC (hình vẽ). Số đo góc BDE bằng
+F PP({A:[2.6*Math.cos(58*Math.PI/180)*1.15,2.6*Math.sin(58*Math.PI/180)*1.15],B:[0,0],C:[4.2,0]}).on('D','A','B').on('E','A','C').F('A n,B sw,C se,D w,E ne',{sg:'A D 1,D B 1,A E 2,E C 2,B C,D E',an:'A B C 58° 0.45'})
+* $122°$
+- $58°$
+- $116°$
+- $32°$
+V ang(B,D,E)
+E DE là đường trung bình nên DE // BC. Hai góc BDE và DBC là hai góc trong cùng phía nên $<BDE> = 180° - 58° = 122°$.
+#TH t4 TD,GT
+Q Cho tam giác MNP, E là trung điểm của MN. Đường thẳng qua E song song với NP cắt MP tại F (hình vẽ). Biết $MP = 14$ cm, độ dài MF bằng
+F PP({M:[1.8,2.6],N:[0,0],P:[4.4,0]}).on('E','M','N').on('F','M','P').F('M n,N sw,P se,E w,F ne',{sg:'M E 1,E N 1,M P,N P,E F'})
+* $7$ cm
+- $14$ cm
+- $3,5$ cm
+- $28$ cm
+V 14/2
+E Đường thẳng EF đi qua trung điểm E của MN và song song với NP nên đi qua trung điểm của MP. Vậy $MF = 14 : 2 = 7$ (cm).
+#TH t6 MH,GT tt
+Q Hai điểm B và C cách nhau bởi một hồ nước. Người ta chọn điểm A trên bờ rồi xác định trung điểm D của AB, trung điểm E của AC, đo được $DE = 85$ m (hình vẽ). Khoảng cách giữa B và C bằng
+F PP({A:[1.3,-2.4],B:[0,0],C:[4,0]}).on('D','A','B').on('E','A','C').F('A s.,B w.,C e.,D w.,E se.',{ci:[],sg:'A D 1,D B 1,A E 2,E C 2',ds:'B C,D E',tx:[[1.75,-0.85,'85 m']]})
+* $170$ m
+- $85$ m
+- $42,5$ m
+- $255$ m
+V 85*2
+E DE là đường trung bình của tam giác ABC nên $BC = 2DE = 2 \cdot 85 = 170$ (m).
+#TH t2 TD,GT
+Q Tam giác ABC có chu vi $32$ cm. Gọi M, N, P lần lượt là trung điểm của AB, AC, BC (hình vẽ). Chu vi tam giác MNP bằng
+F PP({A:[1.5,2.7],B:[0,0],C:[4.3,0]}).on('M','A','B').on('N','A','C').on('P','B','C').F('A n,B sw,C se,M w,N ne,P s',{tg:'ABC MNP'})
+* $16$ cm
+- $8$ cm
+- $64$ cm
+- $32$ cm
+V 32*(d(M,N)+d(N,P)+d(P,M))/(d(A,B)+d(B,C)+d(C,A))
+E MN, NP, PM là các đường trung bình nên mỗi cạnh của tam giác MNP bằng nửa một cạnh của tam giác ABC. Chu vi: $32 : 2 = 16$ (cm).
+#TH t5 TD,GT
+Q Cho tam giác ABC, M, N, P lần lượt là trung điểm của AB, AC, BC (hình vẽ). Biết $AB = 10$ cm, $BC = 14$ cm. Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.3,2.5],B:[0,0],C:[3.95,0]}).on('M','A','B').on('N','A','C').on('P','B','C').F('A n,B sw,C se,M w,N ne,P s',{tg:'ABC',sg:'M N,N P'})
++ $MN = 7$ cm. || MN là đường trung bình ứng với cạnh BC nên $MN = 14 : 2 = 7$ (cm).
++ Tứ giác BMNP là hình bình hành. || MN // BP và NP // BM.
+- Chu vi tứ giác BMNP bằng $48$ cm. || Chu vi bằng $2 \cdot (7 + 5) = 24$ (cm).
++ Tứ giác BMNC là hình thang. || MN // BC nên BMNC là hình thang.
+V [ok(14*d(M,N)/d(B,C),7),par(M,N,B,P)&&par(N,P,B,M),2*(7+5)===48,par(M,N,B,C)]
+#TH t6 MH,GT,GQ tt
+Q Thước chữ A dùng để đo đạc trên mặt đất có hai thanh bên $AB = AC = 2$ m, thanh ngang DE nối trung điểm của hai thanh bên. Khi chống thước xuống đất, khoảng cách giữa hai chân là $BC = 1,6$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.3,2.98],B:[0,0],C:[2.6,0],X:[-0.5,0],Y:[3.1,0]}).on('D','A','B').on('E','A','C').F('A n,B s,C s,D w,E e',{sg:'A D 1,D B 1,A E 1,E C 1,D E,X Y'})
++ Thanh ngang DE là đường trung bình của tam giác ABC. || D, E là trung điểm của AB, AC.
+- Thanh ngang DE dài $1$ m. || $DE = BC : 2 = 1{,}6 : 2 = 0{,}8$ (m).
++ Thanh ngang DE song song với mặt đất. || Đường trung bình song song với cạnh thứ ba BC.
+- Tứ giác BDEC là hình bình hành. || $DE \ne BC$ nên BDEC chỉ là hình thang (cân).
+V [mid(D,A,B)&&mid(E,A,C),1.6/2===1,par(D,E,B,C),ok(d(D,E),d(B,C))]
+#TH t2 TD
+Q Cho tam giác ABC vuông tại A, M là trung điểm của AB, MN // AC (N thuộc BC). Biết $BN = 5$ cm (hình vẽ). Độ dài BC bằng bao nhiêu xentimét?
+F PP({A:[0,0],B:[0,2.7],C:[3.6,0]}).on('M','A','B').on('N','B','C').F('A sw,B n,C se,M w,N ne',{sg:'A M 1,M B 1,A C,B C,M N',an:'B A C v'})
+A 10
+V 2*5
+E M là trung điểm của AB và MN // AC nên N là trung điểm của BC. Vậy $BC = 2BN = 10$ cm.
+#TH t3 TD
+Q Cho tam giác ABC có $<A> = 75°$, $<C> = 45°$, M và N lần lượt là trung điểm của AB và AC (hình vẽ). Số đo góc AMN bằng bao nhiêu độ?
+F PP({B:[0,0],A:[1.45,1.45*Math.sqrt(3)],C:[1.45+1.45*Math.sqrt(3),0]}).on('M','A','B').on('N','A','C').F('A n,B sw,C se,M w,N ne',{tg:'ABC',sg:'M N',an:'B A C 75° 0.3,A C B 45° 0.5'})
+A 60
+V ang(A,M,N)
+E $<B> = 180° - 75° - 45° = 60°$. MN là đường trung bình nên MN // BC, suy ra $<AMN> = <B> = 60°$ (hai góc đồng vị).
+#VD t5 TD,GT,GQ
+Q Cho hình chữ nhật ABCD có AC cắt BD tại O, H là trung điểm của AB (hình vẽ). Biết $AD = 9$ cm, độ dài OH bằng bao nhiêu xentimét?
+F CN(4,2.4).X('O','A','C','B','D').on('H','A','B').F('A nw,B ne,C se,D sw,O s,H n',{tg:'ABCD',sg:'A C,B D,O H'})
+A 4,5
+V 9*d(O,H)/d(A,D)
+E O là trung điểm của BD, H là trung điểm của AB nên OH là đường trung bình của tam giác ABD. Vậy $OH = [1|2]AD = 4{,}5$ cm.
+#VD t6 MH,GT,GQ tt
+Q Một mảnh vườn hình tam giác có ba cạnh $20$ m, $26$ m và $30$ m. Bác Hoà làm một lối đi nhỏ theo ba đoạn thẳng nối trung điểm của các cạnh (hình vẽ). Tổng chiều dài lối đi bằng bao nhiêu mét?
+F PP({A:[1.33,2.6],B:[0,0],C:[4.4,0]}).on('M','A','B').on('N','A','C').on('P','B','C').F('',{fl:[['A B C','#e3f1dc']],tg:'ABC MNP',tx:[[0.05,1.45,'20 m'],[3.5,1.5,'26 m'],[2.2,-0.32,'30 m']]})
+A 38
+V (20+26+30)/2
+E Ba đoạn của lối đi là ba đường trung bình, dài $10$ m, $13$ m, $15$ m. Tổng: $10 + 13 + 15 = 38$ (m).
+
+## kha BDACDBAC vận dụng tính chất đường trung bình để tính độ dài, chứng minh hình đặc biệt, trung điểm và giải bài toán thực tế.
+#TH t5 TD,GT
+Q Cho tam giác ABC cân tại A, D và E lần lượt là trung điểm của AB và AC (hình vẽ). Tứ giác BDEC là
+F PP({A:[1.6,2.8],B:[0,0],C:[3.2,0]}).on('D','A','B').on('E','A','C').F('A n,B sw,C se,D w,E e',{sg:'A D 1,D B 1,A E 1,E C 1,B C,D E'})
+* hình thang cân
+- hình bình hành
+- hình chữ nhật
+- hình thoi
+E DE là đường trung bình nên DE // BC, BDEC là hình thang. Lại có $<B> = <C>$ (tam giác ABC cân tại A) nên BDEC là hình thang cân.
+#TH t2 TD,GT
+Q Cho tam giác ABC vuông tại A, M là trung điểm của BC. Kẻ MN vuông góc với AC tại N (hình vẽ). Biết $MN = 4$ cm, $AC = 10$ cm. Diện tích tam giác ABC bằng
+F PP({A:[0,0],B:[0,2.88],C:[3.6,0]}).on('M','B','C').on('N','A','C').F('A sw,B nw,C se,M ne,N s',{tg:'ABC',sg:'M N',an:'B A C v,M N C v'})
+* $40$ cm$^2$
+- $20$ cm$^2$
+- $80$ cm$^2$
+- $10$ cm$^2$
+V 8*10/2
+E MN và AB cùng vuông góc với AC nên MN // AB; M là trung điểm của BC nên N là trung điểm của AC. MN là đường trung bình: $AB = 2MN = 8$ cm. Diện tích: $[1|2] \cdot 8 \cdot 10 = 40$ (cm$^2$).
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC có trung tuyến AM. Trên cạnh AB lấy hai điểm D, E sao cho $AD = DE = EB$ (D nằm giữa A và E). DC cắt AM tại I (hình vẽ). Biết $EM = 6$ cm, độ dài đoạn DI bằng
+F PP({A:[1.4,3.2],B:[0,0],C:[4.6,0]}).on('M','B','C').on('D','A','B',1/3).on('E','A','B',2/3).X('I','A','M','C','D').F('A n,B sw,C se,M s,D w,E w,I ne',{sg:'A D 1,D E 1,E B 1,A C,B C,A M,C D,E M'})
+* $3$ cm
+- $6$ cm
+- $2$ cm
+- $4$ cm
+V 6*d(D,I)/d(E,M)
+E EM là đường trung bình của tam giác BCD nên EM // CD. Trong tam giác AEM, D là trung điểm của AE và DI // EM nên I là trung điểm của AM. Vậy DI là đường trung bình của tam giác AEM, $DI = [1|2]EM = 3$ cm.
+#VD t5 TD,GT,GQ
+Q Cho tứ giác ABCD. Gọi M, N, P, Q lần lượt là trung điểm của AB, BC, CD, DA (hình vẽ). Tứ giác MNPQ luôn là
+F PP({A:[0.8,2.7],B:[3.4,3.1],C:[4.6,0.3],D:[0,0]}).on('M','A','B').on('N','B','C').on('P','C','D').on('Q','D','A').F('A nw,B ne,C se,D sw,M n,N e,P s,Q w',{tg:'ABCD MNPQ'})
+* hình bình hành
+- hình chữ nhật
+- hình thoi
+- hình thang cân
+V [par(M,N,P,Q)&&par(N,P,Q,M),ang(M,N,P)===90,ok(d(M,N),d(N,P)),ok(d(M,P),d(N,Q))]
+E MN là đường trung bình của tam giác ABC, PQ là đường trung bình của tam giác ADC nên MN và PQ cùng song song với AC và cùng bằng $[1|2]AC$. Vậy MNPQ là hình bình hành.
+#TH t1 TD,GT
+Q Cho tam giác ABC, D thuộc cạnh AB và E thuộc cạnh AC. Điều kiện nào sau đây bảo đảm DE là đường trung bình của tam giác ABC?
+N Hình vẽ làm lộ đáp án.
+* $DA = DB$ và DE // BC
+- DE // BC
+- $DE = [1|2]BC$
+- $DA = DB$ và $DE = EC$
+E D là trung điểm của AB và DE // BC nên E là trung điểm của AC, DE là đường trung bình. Chỉ có DE // BC thì D, E có thể không là trung điểm; chỉ có $DE = [1|2]BC$ cũng chưa đủ vì DE có thể không song song với BC.
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có ba đường trung bình dài $5$ cm, $6$ cm và $8$ cm. Gọi A', B', C' lần lượt là trung điểm của các cạnh của tam giác tạo bởi ba đường trung bình đó. Chu vi tam giác ABC lớn hơn chu vi tam giác A'B'C' bao nhiêu xentimét?
+N Bài toán về độ dài, hình nhiều điểm không giúp suy luận.
+* $28,5$ cm
+- $19$ cm
+- $9,5$ cm
+- $38$ cm
+V 2*19-19/2
+E Tam giác tạo bởi ba đường trung bình có chu vi $5 + 6 + 8 = 19$ (cm). Chu vi tam giác ABC là $38$ cm, chu vi tam giác A'B'C' là $9{,}5$ cm. Hiệu: $38 - 9{,}5 = 28{,}5$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Mặt trước của một ngôi nhà có phần mái hình tam giác cân ABC, $AB = AC = 6$ m, $BC = 9$ m. Người ta lắp một thanh gỗ DE nối trung điểm hai cạnh bên và hai thanh DM, EM với M là trung điểm của BC (hình vẽ). Tổng độ dài ba thanh gỗ bằng
+F PP({A:[2.25,1.98],B:[0,0],C:[4.5,0]}).on('D','A','B').on('E','A','C').on('M','B','C').F('A n,B sw,C se,D nw,E ne,M s',{fl:[['A B C','#fff3d6']],tg:'ABC DEM'})
+* $10,5$ m
+- $21$ m
+- $9$ m
+- $12$ m
+V (6+6+9)/2
+E DE, DM, EM là ba đường trung bình của tam giác ABC: $DE = 4{,}5$ m, $DM = [1|2]AC = 3$ m, $EM = [1|2]AB = 3$ m. Tổng: $10{,}5$ m.
+#TH t3 TD,GT
+Q Cho tam giác ABC, M và N lần lượt là trung điểm của AB, AC. Điểm H là chân đường cao kẻ từ A, AH cắt MN tại K (hình vẽ). Khẳng định nào sau đây sai?
+F PP({A:[1.4,2.8],B:[0,0],C:[4.4,0]}).on('M','A','B').on('N','A','C').H('H','A','B','C').X('K','A','H','M','N').F('A n,B sw,C se,M w,N ne,H s,K se',{tg:'ABC',sg:'M N,A H',an:'A H C v'})
+* $KM = KN$
+- $AH \perp MN$
+- $KA = KH$
+- $BC = 2MN$
+V [!ok(d(K,M),d(K,N)),ang(A,K,N)!==90,!ok(d(K,A),d(K,H)),!ok(d(B,C),2*d(M,N))]
+E MN là đường trung bình nên MN // BC, $BC = 2MN$ và $AH \perp MN$. Trong tam giác ABH, MK // BH và M là trung điểm của AB nên K là trung điểm của AH. $KM = [1|2]BH$, $KN = [1|2]CH$ nói chung không bằng nhau.
+#VD t5 TD,GT,GQ
+Q Cho tứ giác ABCD có $AB = 6$ cm, $CD = 10$ cm. Gọi E, F, K lần lượt là trung điểm của AD, BC, AC (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.1,2.5],B:[3.1,2.9],C:[4.0,0],D:[0,0]}).on('E','A','D').on('F','B','C').on('K','A','C').F('A nw,B ne,C se,D sw,E w,F e,K n',{tg:'ABCD',sg:'A C,E K,K F'})
++ EK // CD. || EK là đường trung bình của tam giác ACD.
+- $EK = 3$ cm. || $EK = [1|2]CD = 5$ cm.
+- $KF = 5$ cm. || KF là đường trung bình của tam giác ABC nên $KF = [1|2]AB = 3$ cm.
++ $EF \le 8$ cm. || $EF \le EK + KF = 5 + 3 = 8$ (cm).
+V [par(E,K,C,D),10/2===3,6/2===5,d(E,F)<=d(E,K)+d(K,F)]
+#VD t6 MH,GT,GQ tt
+Q Một cầu trượt có thang leo AB cao $2,4$ m dựng vuông góc với mặt đất và máng trượt AC. Người ta gia cố bằng một cột MN vuông góc với mặt đất, M là trung điểm của AC, N thuộc BC, $BC = 3,2$ m, $AC = 4$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({B:[0,0],A:[0,2.4],C:[3.2,0]}).on('M','A','C').on('N','B','C').F('A nw,B sw,C se,M ne,N s',{tg:'ABC',sg:'M N',an:'A B C v,M N C v',tx:[[-0.6,1.2,'2,4 m']]})
++ MN // AB. || MN và AB cùng vuông góc với mặt đất.
++ N là trung điểm của BC. || M là trung điểm của AC và MN // AB.
++ Cột MN cao $1,2$ m. || MN là đường trung bình nên $MN = 2{,}4 : 2 = 1{,}2$ (m).
+- Khoảng cách từ M đến B lớn hơn khoảng cách từ M đến A. || BM là trung tuyến ứng với cạnh huyền của tam giác vuông ABC nên $BM = [1|2]AC = MA = 2$ m.
+V [par(M,N,A,B),mid(N,B,C),ok(2.4/2,1.2),d(M,B)>d(M,A)+1e-6]
+#TH t2 TD
+Q Cho tam giác ABC, M là trung điểm của AB, N là trung điểm của AC. Biết $BC - MN = 7$ cm (hình vẽ). Độ dài BC bằng bao nhiêu xentimét?
+F PP({A:[2.6,2.6],B:[0,0],C:[4.4,0]}).on('M','A','B').on('N','A','C').F('A n,B sw,C se,M nw,N ne',{sg:'A M 1,M B 1,A N 2,N C 2,B C,M N'})
+A 14
+V 7*2
+E $MN = [1|2]BC$ nên $BC - MN = [1|2]BC = 7$ cm. Vậy $BC = 14$ cm.
+#VD t4 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD) có $AB = 5$ cm, $CD = 13$ cm. Gọi E là trung điểm của AD. Đường thẳng qua E song song với CD cắt AC tại I, cắt BC tại F (hình vẽ). Độ dài đoạn EF bằng bao nhiêu xentimét?
+F PP({A:[1.1,2.5],B:[2.85,2.5],C:[4.55,0],D:[0,0]}).on('E','A','D').on('F','B','C').on('I','A','C').F('A nw,B ne,C se,D sw,E w,F e,I s',{tg:'ABCD',sg:'A C,E F'})
+A 9
+V 13/2+5/2
+E Trong tam giác ACD: E là trung điểm của AD, EI // CD nên I là trung điểm của AC, $EI = [1|2]CD = 6{,}5$ cm. Trong tam giác ABC: I là trung điểm của AC, IF // AB nên $IF = [1|2]AB = 2{,}5$ cm. Vậy $EF = 6{,}5 + 2{,}5 = 9$ (cm).
+#VD t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $AC \perp BD$. Gọi M, N, P lần lượt là trung điểm của AB, BC, CD (hình vẽ). Số đo góc MNP bằng bao nhiêu độ?
+F PP({A:[0,1.7],C:[0,-1.7],B:[2.3,0.2],D:[-1.5,0.2]}).on('M','A','B').on('N','B','C').on('P','C','D').F('A n,B e,C s,D w,M ne,N se,P sw',{tg:'ABCD',sg:'A C,B D,M N,N P'})
+A 90
+V ang(M,N,P)
+E MN là đường trung bình của tam giác ABC nên MN // AC. NP là đường trung bình của tam giác BCD nên NP // BD. Mà $AC \perp BD$ nên $MN \perp NP$, $<MNP> = 90°$.
+#VD t6 MH,GT,GQ tt
+Q Một công viên hình tam giác ABC có $AB = 500$ m, $AC = 700$ m, $BC = 800$ m. Từ trung điểm M của AB, bạn Lan đi thẳng song song với BC tới điểm N trên AC, rồi đi thẳng song song với AB tới điểm P trên BC (hình vẽ). Quãng đường Lan đi từ M đến N rồi đến P dài bao nhiêu mét?
+F PP({A:[1.38,2.38],B:[0,0],C:[4.4,0]}).on('M','A','B').on('N','A','C').on('P','B','C').F('A n,B sw,C se,M w,N ne,P s',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'M N,N P'})
+A 650
+V 800/2+500/2
+E M là trung điểm của AB, MN // BC nên N là trung điểm của AC, $MN = 400$ m. N là trung điểm của AC, NP // AB nên P là trung điểm của BC, $NP = 250$ m. Tổng: $650$ m.
+
+## gioi CBDABDCA vận dụng tổng hợp đường trung bình với tứ giác đặc biệt, trọng tâm, trực tâm, bất đẳng thức độ dài và bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có hai đường trung tuyến BD, CE cắt nhau tại G. Gọi I, K lần lượt là trung điểm của GB, GC (hình vẽ). Tứ giác EDKI luôn là
+F PP({A:[1.6,3.2],B:[0,0],C:[4.8,0]}).on('D','A','C').on('E','A','B').X('G','B','D','C','E').on('I','G','B').on('K','G','C').F('A n,B sw,C se,D ne,E w,G n,I s,K s',{u:72,tg:'ABC',sg:'B D,C E,E D,E I,I K,K D'})
+* hình bình hành
+- hình thang cân
+- hình chữ nhật
+- hình thoi
+V [par(E,D,I,K)&&par(E,I,D,K),ok(d(E,K),d(D,I))&&false,ang(E,D,K)===90,ok(d(E,D),d(D,K))]
+E ED là đường trung bình của tam giác ABC, IK là đường trung bình của tam giác GBC nên ED và IK cùng song song với BC và cùng bằng $[1|2]BC$. Vậy EDKI là hình bình hành.
+#VD t2 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD, $AB < CD$). Gọi M, N lần lượt là trung điểm của hai đường chéo AC, BD (hình vẽ). Biết $AB = 6$ cm, $CD = 16$ cm. Độ dài MN bằng
+F PP({A:[1,2.6],B:[2.8,2.6],C:[4.8,0],D:[0,0]}).on('M','A','C').on('N','B','D').on('E','A','D').F('A nw,B ne,C se,D sw,M ne,N s',{tg:'ABCD',sg:'A C,B D,M N'})
+* $5$ cm
+- $11$ cm
+- $10$ cm
+- $8$ cm
+V 16*d(M,N)/d(C,D)
+E Gọi E là trung điểm của AD. EM là đường trung bình của tam giác ACD: EM // CD, $EM = 8$ cm. EN là đường trung bình của tam giác ABD: EN // AB, $EN = 3$ cm. Vì AB // CD nên E, N, M thẳng hàng, $MN = 8 - 3 = 5$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tứ giác ABCD, M, N, P, Q lần lượt là trung điểm của AB, BC, CD, DA (hình vẽ). Để MNPQ là hình vuông thì hai đường chéo AC, BD cần thoả mãn điều kiện
+F PP({A:[0.6,2.8],B:[3.6,2.6],C:[4.6,0],D:[0,0.4]}).on('M','A','B').on('N','B','C').on('P','C','D').on('Q','D','A').F('A nw,B ne,C se,D sw,M n,N e,P s,Q w',{tg:'ABCD MNPQ',ds:'A C,B D'})
+* bằng nhau và vuông góc với nhau
+- bằng nhau
+- vuông góc với nhau
+- cắt nhau tại trung điểm của mỗi đường
+E MNPQ là hình bình hành có $MN = [1|2]AC$, MN // AC và $NP = [1|2]BD$, NP // BD. MNPQ là hình vuông khi $MN = NP$ và $MN \perp NP$, tức là $AC = BD$ và $AC \perp BD$.
+#VD t3 TD,GT,GQ
+Q Cho tam giác ABC vuông tại A, đường cao AH. Gọi I, K lần lượt là trung điểm của AH, HB (hình vẽ). Khẳng định nào sau đây sai?
+F PP({A:[0,0],B:[0,2.9],C:[4.2,0]}).H('H','A','B','C').on('I','A','H').on('K','H','B').F('A sw,B nw,C se,H ne,I se,K ne',{u:64,tg:'ABC',sg:'A H,K I,A K,C I',an:'B A C v,A H C v'})
+* $CI = AK$
+- KI // AB
+- $KI \perp AC$
+- $CI \perp AK$
+V [!ok(d(C,I),d(A,K)),!par(K,I,A,B),!ok((I[0]-K[0])*(C[0]-A[0])+(I[1]-K[1])*(C[1]-A[1]),0),!ok((I[0]-C[0])*(K[0]-A[0])+(I[1]-C[1])*(K[1]-A[1]),0)]
+E KI là đường trung bình của tam giác HAB nên KI // AB, suy ra $KI \perp AC$. Tam giác AKC có $AH \perp KC$, $KI \perp AC$ nên I là trực tâm, $CI \perp AK$. Độ dài CI, AK nói chung không bằng nhau.
+#TH t1 TD
+Q Trong các khẳng định sau, có bao nhiêu khẳng định đúng?
+Q (1) Đoạn thẳng nối trung điểm hai cạnh của tam giác song song với cạnh thứ ba.
+Q (2) Đoạn thẳng có hai đầu mút trên hai cạnh của tam giác và bằng nửa cạnh thứ ba luôn là đường trung bình.
+Q (3) Đường thẳng đi qua trung điểm một cạnh của tam giác và song song với cạnh thứ hai thì đi qua trung điểm cạnh thứ ba.
+Q (4) Ba đường trung bình chia tam giác thành bốn tam giác bằng nhau.
+N Câu lí thuyết tổng hợp.
+* $3$
+- $2$
+- $4$
+- $1$
+V [true,false,true,true].filter(Boolean).length
+E (1), (3), (4) đúng; (4) vì bốn tam giác có các cạnh tương ứng bằng nhau (c.c.c). (2) sai vì đoạn thẳng bằng nửa cạnh thứ ba có thể không song song với cạnh đó.
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 9$ cm, $AC = 15$ cm, AD là tia phân giác của góc A. Kẻ BH vuông góc với AD tại H, M là trung điểm của BC (hình vẽ). Độ dài HM bằng
+F PP({A:[0,0]}).ray('B','A','A',-20,2.52).ray('C','A','A',-90,4.2).ray('T','A','A',-55,2).H('H','B','A','T').on('M','B','C').on('E','A','C',0.6).F('A nw,B ne,C s,H sw,M e',{tg:'ABC',sg:'A H,B H,H M',an:'A H B v,H A B - 0.5,C A H - 0.6'})
+* $3$ cm
+- $6$ cm
+- $4,5$ cm
+- $7,5$ cm
+V 15*d(H,M)/d(A,C)
+E BH kéo dài cắt AC tại E. Tam giác ABE có AH vừa là đường cao vừa là đường phân giác nên cân tại A: $AE = AB = 9$ cm, H là trung điểm của BE. HM là đường trung bình của tam giác BCE nên $HM = [1|2]EC = [1|2](15 - 9) = 3$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Để đo chiều rộng của một cái ao, bạn Minh chọn điểm O sao cho nhìn thấy hai điểm A, B ở hai bên bờ ao. Do vướng cây, bạn không tới được trung điểm của OA, OB mà chỉ đánh dấu được điểm C trên OA với $OC = [1|4]OA$ và điểm D trên OB với $OD = [1|4]OB$, đo được $CD = 18$ m (hình vẽ). Khoảng cách AB bằng
+F PP({O:[1.8,3],A:[0,0],B:[4.4,0]}).on('C','O','A',0.25).on('D','O','B',0.25).F('O n.,A sw.,B se.,C w.,D ne.',{sg:'O A,O B,C D',ds:'A B'})
+* $72$ m
+- $36$ m
+- $54$ m
+- $90$ m
+V 18*4
+E Gọi M, N là trung điểm của OA, OB. $OC = [1|2]OM$, $OD = [1|2]ON$ nên CD là đường trung bình của tam giác OMN: $MN = 2CD = 36$ m. MN là đường trung bình của tam giác OAB nên $AB = 2MN = 72$ m.
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC, M là trung điểm của BC, I là trung điểm của AM. Tia BI cắt AC tại D (hình vẽ). Biết $BD = 12$ cm, độ dài ID bằng
+F PP({A:[1.5,3],B:[0,0],C:[4.6,0]}).on('M','B','C').on('I','A','M').X('D','B','I','A','C').on('E','D','C').F('A n,B sw,C se,M s,I e,D ne',{tg:'ABC',sg:'A M,B D'})
+* $3$ cm
+- $4$ cm
+- $6$ cm
+- $2$ cm
+V 12*d(I,D)/d(B,D)
+E Kẻ ME // BD (E thuộc AC). M là trung điểm của BC nên ME là đường trung bình của tam giác BCD: $ME = [1|2]BD = 6$ cm. I là trung điểm của AM, ID // ME nên ID là đường trung bình của tam giác AME: $ID = [1|2]ME = 3$ cm.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có AC cắt BD tại O. Gọi E, F lần lượt là trung điểm của AB, BC; DE cắt AC tại M, DF cắt AC tại N (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F BH(4.6,3,66).X('O','A','C','B','D').on('E','A','B').on('F','B','C').X('M','A','C','D','E').X('N','A','C','D','F').F('A nw,B ne,C se,D sw,E n,F e,M e,N ne,O n',{u:64,tg:'ABCD',sg:'A C,B D,D E,D F'})
++ OE // AD. || O, E là trung điểm của BD, AB nên OE là đường trung bình của tam giác ABD.
++ M là trọng tâm của tam giác ABD. || AO và DE là hai đường trung tuyến của tam giác ABD cắt nhau tại M.
+- $MN = [1|2]AC$. || $AM = [2|3]AO = [1|3]AC$; tương tự $CN = [1|3]AC$ nên $MN = [1|3]AC$.
++ $EF = OA$. || EF là đường trung bình của tam giác ABC nên $EF = [1|2]AC = OA$.
+V [par(O,E,A,D),ok(d(A,M),d(A,O)*2/3)&&ok(d(D,M),d(D,E)*2/3),ok(d(M,N),d(A,C)/2),ok(d(E,F),d(O,A))]
+#VD t6 MH,GT,GQ tt
+Q Một mảnh đất hình tứ giác ABCD có hai đường chéo $AC = 60$ m, $BD = 80$ m. Người ta trồng một hàng cây dọc theo tứ giác MNPQ có các đỉnh là trung điểm của bốn cạnh AB, BC, CD, DA (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.2,2.8],B:[4,2.2],C:[3.4,0.1],D:[0,0]}).on('M','A','B').on('N','B','C').on('P','C','D').on('Q','D','A').F('A nw,B ne,C se,D sw,M n,N e,P s,Q w',{fl:[['A B C D','#e3f1dc']],tg:'ABCD MNPQ',ds:'A C,B D'})
++ $MN = 30$ m. || MN là đường trung bình của tam giác ABC nên $MN = 60 : 2 = 30$ (m).
++ Hàng cây dài $140$ m. || $MN = PQ = 30$ m, $NP = MQ = 40$ m, chu vi: $2 \cdot (30 + 40) = 140$ (m).
+- Tứ giác MNPQ là hình thoi. || $MN = 30$ m khác $NP = 40$ m.
+- Nếu $AC \perp BD$ thì diện tích MNPQ là $4800$ m$^2$. || Khi $AC \perp BD$, MNPQ là hình chữ nhật có diện tích $30 \cdot 40 = 1200$ (m$^2$).
+V [60/2===30,2*(30+40)===140,30===40,30*40===4800]
+#VDC t5 TD,GT,GQ
+Q Cho tứ giác ABCD có $AD = BC$. Gọi M, N, I lần lượt là trung điểm của AB, CD, BD (hình vẽ). Biết $<DAB> = 70°$ và $<ABC> = 50°$. Số đo góc MIN bằng bao nhiêu độ?
+F (c=>PP({A:[0,0],B:[4.6,0],D:[2.6*Math.cos(70*c),2.6*Math.sin(70*c)],C:[4.6-2.6*Math.cos(50*c),2.6*Math.sin(50*c)]}).on('M','A','B').on('N','C','D').on('I','B','D').F('A sw,B se,C ne,D nw,M s,N n,I ne',{u:60,tg:'ABCD',sg:'B D,M I,I N,M N',an:'B A D 70° 0.4,C B A 50° 0.55'}))(Math.PI/180)
+A 120
+V ang(M,I,N)
+E MI là đường trung bình của tam giác ABD: MI // AD nên $<BMI> = <DAB> = 70°$ và $<MIB> = <ADB> = 180° - 70° - <ABD> = 110° - <ABD>$.
+E IN là đường trung bình của tam giác BCD: IN // BC nên $<DIN> = <DBC> = 50° - <ABD>$, suy ra $<BIN> = 180° - <DIN> = 130° + <ABD>$.
+E Hai tia IM, IN nằm khác phía đối với đường thẳng BD nên hai góc MIB, BIN có tổng $240°$. Do đó $<MIN> = 360° - 240° = 120°$.
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có trọng tâm G. Gọi M, N lần lượt là trung điểm của GB, GC (hình vẽ). Biết $MN = 7$ cm và chu vi tam giác ABC là $40$ cm. Tổng $AB + AC$ bằng bao nhiêu xentimét?
+F PP({A:[1.8,3],B:[0,0],C:[4.6,0],G:[6.4/3,1]}).on('M','G','B').on('N','G','C').F('A n,B sw,C se,G n,M s,N s',{u:72,tg:'ABC',sg:'G B,G C,M N'})
+A 26
+V 40-14
+E MN là đường trung bình của tam giác GBC nên $BC = 2MN = 14$ cm. Vậy $AB + AC = 40 - 14 = 26$ (cm).
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC vuông cân tại A có $AB = 16$ cm. Gọi M là trung điểm của BC, đường thẳng qua M vuông góc với AB cắt AB tại E; đường thẳng qua E song song với BC cắt AC tại F (hình vẽ). Diện tích tam giác EMF bằng bao nhiêu xentimét vuông?
+F PP({A:[0,0],B:[0,3],C:[3,0]}).on('M','B','C').on('E','A','B').on('F','A','C').F('A sw,B nw,C se,M ne,E w,F s',{fl:[['E M F','#cfe3ff']],tg:'ABC EMF',an:'B A C v,B E M v'})
+A 32
+V 8*8/2
+E EM và AC cùng vuông góc với AB nên EM // AC; M là trung điểm của BC nên E là trung điểm của AB và $EM = [1|2]AC = 8$ cm. EF // BC nên F là trung điểm của AC, MF là đường trung bình: MF // AB, $MF = 8$ cm. Tam giác EMF vuông tại M nên có diện tích $[1|2] \cdot 8 \cdot 8 = 32$ (cm$^2$).
+#VD t6 MH,GT,GQ tt
+Q Một giàn mái có dạng tam giác ABC cân tại A, cột chống giữa AH vuông góc với BC, $AH = 3,2$ m. Người ta dựng thêm hai cột phụ DM, EN vuông góc với BC, với D, E lần lượt là trung điểm của AB, AC (hình vẽ). Tổng độ dài ba cột AH, DM, EN bằng bao nhiêu mét?
+F PP({A:[2.6,2.1],B:[0,0],C:[5.2,0],H:[2.6,0]}).on('D','A','B').on('E','A','C').on('M','B','H').on('N','C','H').F('A n,B sw,C se,H s,D nw,E ne,M s,N s',{tg:'ABC',sg:'A H,D M,E N',an:'A H C v,D M H v,E N C v'})
+A 6,4
+V 3.2+2*1.6
+E DM và AH cùng vuông góc với BC nên DM // AH. D là trung điểm của AB nên DM là đường trung bình của tam giác ABH: $DM = [1|2]AH = 1{,}6$ m. Tương tự $EN = 1{,}6$ m. Tổng: $3{,}2 + 1{,}6 + 1{,}6 = 6{,}4$ (m).

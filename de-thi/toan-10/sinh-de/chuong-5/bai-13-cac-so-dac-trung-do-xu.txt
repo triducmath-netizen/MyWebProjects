@@ -1,0 +1,325 @@
+@chapter Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+@topic Bài 13. Các số đặc trưng đo xu thế trung tâm
+@file bai-13-cac-so-dac-trung-do-xu
+@slug bai13-cac-so-dac-trung-do-xu-the-trung-tam
+@hinh bai-13
+@t1 Tính số trung bình, bài toán ngược | Số trung bình
+@t2 Tìm trung vị | Trung vị
+@t3 Tìm các tứ phân vị | Tứ phân vị
+@t4 Tìm mốt | Mốt
+@t5 Lựa chọn, giải thích ý nghĩa của số đặc trưng | Ý nghĩa của các số đặc trưng đo xu thế trung tâm
+@t6 Đọc bảng tần số, biểu đồ và rút ra kết luận | Vận dụng các số đặc trưng vào số liệu thực tế
+
+## tb DACBBCAD số trung bình, trung vị, tứ phân vị, mốt của mẫu số liệu và ý nghĩa của chúng.
+#NB t5 TD
+Q Khi mẫu số liệu có giá trị bất thường (rất lớn hoặc rất bé so với đa số các giá trị khác), người ta thường dùng số đặc trưng nào để đại diện cho mẫu số liệu?
+* Trung vị.
+- Số trung bình.
+- Giá trị lớn nhất.
+- Giá trị nhỏ nhất.
+E Trung vị không bị ảnh hưởng bởi giá trị bất thường, còn số trung bình thì bị ảnh hưởng. Vì vậy người ta dùng trung vị.
+#NB t4 TD
+Q Mốt của mẫu số liệu $5; 7; 7; 8; 9; 7; 10; 8$ là
+* $7$
+- $8$
+- $3$
+- $10$
+V mot([5,7,7,8,9,7,10,8])[0]
+E Giá trị $7$ xuất hiện $3$ lần, nhiều nhất trong mẫu số liệu nên mốt là $7$. Phương án @3 là tần số của mốt.
+#NB t1 GQ bm
+Q Số trung bình của mẫu số liệu $4; 6; 7; 8; 10$ là
+* $7$
+- $35$
+- $6$
+- $8$
+V tbc([4,6,7,8,10])
+E $\overline{x} = \dfrac{4 + 6 + 7 + 8 + 10}{5} = \dfrac{35}{5} = 7$.
+#TH t2 GQ
+Q Trung vị của mẫu số liệu $3; 9; 5; 8; 2; 7$ là
+* $6$
+- $6,5$
+- $5$
+- $7$
+V tvi([3,9,5,8,2,7])
+E Sắp xếp theo thứ tự không giảm: $2; 3; 5; 7; 8; 9$. Mẫu có $6$ giá trị, hai giá trị chính giữa là $5$ và $7$ nên trung vị là $\dfrac{5 + 7}{2} = 6$. Phương án @2 lấy hai số ở giữa khi chưa sắp xếp.
+#TH t3 GQ
+Q Tứ phân vị thứ ba của mẫu số liệu $2; 4; 5; 7; 8; 10; 12$ là
+* $10$
+- $8$
+- $9$
+- $4$
+V tpv([2,4,5,7,8,10,12])[2]
+E Mẫu có $7$ giá trị đã sắp xếp nên $Q_2 = 7$. Nửa số liệu bên phải $Q_2$ (không gồm $Q_2$) là $8; 10; 12$ có trung vị là $10$. Vậy $Q_3 = 10$. Phương án @4 là $Q_1$.
+#TH t6 GT,GQ
+Q Một nhóm học sinh được hỏi về số anh chị em trong gia đình (kể cả bản thân), kết quả cho trong bảng tần số ở hình bên. Số trung bình của mẫu số liệu là
+F bang([['Số anh chị em','1','2','3','4'],['Số học sinh','4','6','8','2']],{dau:true,cw:[2.7,0.9,0.9,0.9,0.9]})
+* $2,4$
+- $2,5$
+- $5$
+- $3$
+V tbc(bt([[1,4],[2,6],[3,8],[4,2]]))
+E Số học sinh là $4 + 6 + 8 + 2 = 20$. $\overline{x} = \dfrac{4 · 1 + 6 · 2 + 8 · 3 + 2 · 4}{20} = \dfrac{48}{20} = 2,4$. Phương án @2 lấy trung bình cộng của $1; 2; 3; 4$ mà không tính tần số; phương án @4 là mốt.
+#TH t4 GT,MH tt
+Q Một cửa hàng thống kê số đôi giày thể thao nam bán được trong tháng theo cỡ giày như biểu đồ ở hình bên. Căn cứ vào mốt của mẫu số liệu, tháng sau cửa hàng nên nhập cỡ giày nào với số lượng nhiều nhất?
+F cot(['38','39','40','41','42'],[12,25,38,30,10],{ty:'Số đôi',tx:'Cỡ giày',buoc:10})
+* Cỡ $40$
+- Cỡ $41$
+- Cỡ $38$
+- Cỡ $42$
+V [40,41,38,42].map(x=>x===mot(bt([[38,12],[39,25],[40,38],[41,30],[42,10]]))[0])
+E Cỡ $40$ bán được nhiều nhất ($38$ đôi) nên mốt của mẫu số liệu là $40$. Cửa hàng nên nhập cỡ $40$ nhiều nhất. Phương án @3 nhầm tần số $38$ với cỡ giày.
+#TH t2 GT,GQ
+Q Bảng tần số ở hình bên cho biết số bàn thắng trong mỗi trận đấu của một giải bóng đá. Trung vị của mẫu số liệu là
+F bang([['Số bàn thắng','0','1','2','3','4'],['Số trận','3','5','7','6','4']],{dau:true,cw:[2.6,0.9,0.9,0.9,0.9,0.9]})
+* $2$
+- $5$
+- $3$
+- $7$
+V tvi(bt([[0,3],[1,5],[2,7],[3,6],[4,4]]))
+E Có $3 + 5 + 7 + 6 + 4 = 25$ trận nên trung vị là giá trị thứ $13$ khi sắp xếp theo thứ tự không giảm. Từ giá trị thứ $9$ đến giá trị thứ $15$ đều bằng $2$ nên trung vị là $2$. Phương án @2 lấy trung vị của các tần số sau khi sắp xếp.
+#TH t5 MH,GQ tt
+Q Một cửa hàng có $6$ người (kể cả chủ cửa hàng) với thu nhập trong một tháng (đơn vị triệu đồng) là $8; 8; 9; 10; 10; 45$. Xét tính đúng sai của các khẳng định sau:
++ Thu nhập trung bình là $15$ triệu đồng. || $\overline{x} = \dfrac{8 + 8 + 9 + 10 + 10 + 45}{6} = \dfrac{90}{6} = 15$.
++ Trung vị của mẫu số liệu là $9,5$ triệu đồng. || Hai giá trị chính giữa là $9$ và $10$ nên trung vị là $\dfrac{9 + 10}{2} = 9,5$.
+- Số trung bình phản ánh tốt hơn trung vị về mức thu nhập của đa số người ở cửa hàng. || Có $5$ trong $6$ người có thu nhập không quá $10$ triệu đồng, số trung bình bị giá trị bất thường $45$ kéo lên cao; trung vị phản ánh tốt hơn.
++ Mẫu số liệu có hai mốt. || Hai giá trị $8$ và $10$ cùng xuất hiện $2$ lần, nhiều nhất trong mẫu.
+V (a=>[tbc(a)===15,tvi(a)===9.5,a.filter(x=>Math.abs(x-tbc(a))<Math.abs(x-tvi(a))).length>3,mot(a).length===2])([8,8,9,10,10,45])
+#TH t6 GT,GQ
+Q Biểu đồ chấm ở hình bên biểu diễn số cuốn sách mà mỗi học sinh trong một nhóm đã đọc trong tháng (mỗi chấm ứng với một học sinh). Xét tính đúng sai của các khẳng định sau:
+F cham([[1,2],[2,4],[3,5],[4,3],[5,1]],{tx:'Số cuốn sách',k:0.8})
+- Nhóm có $14$ học sinh. || Số chấm là $2 + 4 + 5 + 3 + 1 = 15$ nên nhóm có $15$ học sinh.
++ Mốt của mẫu số liệu là $3$. || Cột chấm ứng với giá trị $3$ cao nhất ($5$ chấm).
++ $Q_1 = 2$. || Trung vị là giá trị thứ $8$; $Q_1$ là trung vị của $7$ giá trị đầu, tức là giá trị thứ $4$, bằng $2$.
+- Số trung bình lớn hơn trung vị. || $\overline{x} = \dfrac{2 · 1 + 4 · 2 + 5 · 3 + 3 · 4 + 1 · 5}{15} = 2,8$, trung vị bằng $3$ nên số trung bình nhỏ hơn trung vị.
+V (a=>[a.length===14,eq(mot(a),[3]),tpv(a)[0]===2,tbc(a)>tvi(a)])(bt([[1,2],[2,4],[3,5],[4,3],[5,1]]))
+#TH t1 GQ
+Q Số trung bình của mẫu số liệu $6; 7; 9; 10; x$ bằng $9$. Tìm $x$.
+A 13
+V ints(x=>tbc([6,7,9,10,x])===9,0,60)[0]
+E Tổng các giá trị là $5 · 9 = 45$ nên $x = 45 - (6 + 7 + 9 + 10) = 13$.
+#TH t3 GQ
+Q Cho mẫu số liệu $3; 5; 6; 8; 9; 11; 12; 15; 16; 18; 20$. Tính $Q_1 + Q_3$.
+A 22
+V (q=>q[0]+q[2])(tpv([3,5,6,8,9,11,12,15,16,18,20]))
+E Mẫu có $11$ giá trị đã sắp xếp nên $Q_2 = 11$. Nửa bên trái $3; 5; 6; 8; 9$ có trung vị $Q_1 = 6$; nửa bên phải $12; 15; 16; 18; 20$ có trung vị $Q_3 = 16$. Vậy $Q_1 + Q_3 = 22$.
+#TH t4 GQ
+Q Mẫu số liệu $4; 5; 5; 6; 6; 7; x$ có mốt duy nhất là $6$. Tìm $x$.
+A 6
+V ints(x=>eq(mot([4,5,5,6,6,7,x]),[6]),-20,40)[0]
+E Trong sáu giá trị đã biết, $5$ và $6$ cùng xuất hiện $2$ lần. Để $6$ là mốt duy nhất thì $6$ phải xuất hiện nhiều hơn $5$, do đó $x = 6$.
+#VD t1 MH,GQ tt
+Q Sau $4$ bài kiểm tra môn Toán, bạn Minh được các điểm $7; 8; 7; 9$. Các bài kiểm tra có hệ số như nhau. Bạn Minh cần đạt bao nhiêu điểm ở bài kiểm tra thứ năm để điểm trung bình của cả $5$ bài bằng $8$?
+A 9
+V ints(x=>tbc([7,8,7,9,x])===8,0,10)[0]
+E Tổng điểm $5$ bài phải là $5 · 8 = 40$. Tổng điểm $4$ bài đầu là $31$. Vậy bài thứ năm cần đạt $40 - 31 = 9$ (điểm).
+
+## kha CBDAADBC tính và giải bài toán ngược về số trung bình, trung vị, tứ phân vị, mốt; lựa chọn số đại diện.
+#TH t5 TD
+Q Nếu cộng thêm $2$ vào mỗi giá trị của một mẫu số liệu thì
+* số trung bình và trung vị đều tăng thêm $2$.
+- số trung bình tăng thêm $2$, trung vị không đổi.
+- số trung bình không đổi, trung vị tăng thêm $2$.
+- số trung bình và trung vị đều không đổi.
+V ((a,b)=>[[2,2],[2,0],[0,2],[0,0]].map(([p,q])=>ok(tbc(b)-tbc(a),p)&&ok(tvi(b)-tvi(a),q)))([1,4,6,9,13],[3,6,8,11,15])
+E Tổng của $n$ giá trị tăng thêm $2n$ nên số trung bình tăng thêm $2$. Thứ tự của các giá trị không đổi, giá trị chính giữa cũng tăng thêm $2$ nên trung vị tăng thêm $2$.
+#TH t3 GQ
+Q Tứ phân vị thứ nhất của mẫu số liệu $15; 12; 18; 20; 11; 14; 25; 19$ là
+* $13$
+- $15$
+- $12$
+- $16,5$
+V tpv([15,12,18,20,11,14,25,19])[0]
+E Sắp xếp: $11; 12; 14; 15; 18; 19; 20; 25$. Nửa bên trái là $11; 12; 14; 15$ nên $Q_1 = \dfrac{12 + 14}{2} = 13$. Phương án @4 là trung vị; phương án @2 tính khi chưa sắp xếp.
+#TH t6 GT,GQ
+Q Điểm kiểm tra của $20$ học sinh được cho trong bảng tần số ở hình bên. Số trung bình của mẫu số liệu là
+F bang([['Điểm','5','6','7','8','9'],['Số học sinh','2','5','8','3','2']],{dau:true,cw:[2.4,0.9,0.9,0.9,0.9,0.9]})
+* $6,9$
+- $7$
+- $6,5$
+- $4$
+V tbc(bt([[5,2],[6,5],[7,8],[8,3],[9,2]]))
+E $\overline{x} = \dfrac{2 · 5 + 5 · 6 + 8 · 7 + 3 · 8 + 2 · 9}{20} = \dfrac{138}{20} = 6,9$. Phương án @2 là mốt (cũng là trung vị); phương án @4 lấy trung bình của các tần số.
+#VD t1 MH,GQ tt
+Q Trong một kì khảo sát, lớp 10A có $40$ học sinh với điểm trung bình là $7,5$; lớp 10B có $20$ học sinh với điểm trung bình là $6$. Điểm trung bình của tất cả học sinh hai lớp là
+* $7$
+- $6,75$
+- $6,5$
+- $7,25$
+V (40*7.5+20*6)/60
+E Tổng điểm của hai lớp là $40 · 7,5 + 20 · 6 = 420$, số học sinh là $60$. Điểm trung bình là $420 : 60 = 7$. Phương án @2 lấy trung bình cộng của $7,5$ và $6$, bỏ qua sĩ số.
+#VD t2 GQ
+Q Mẫu số liệu $2; 5; x; x + 4; 12; 14$ đã được sắp xếp theo thứ tự không giảm và có trung vị bằng $9$. Giá trị của $x$ là
+* $7$
+- $5$
+- $9$
+- $8$
+V ints(x=>x>=5&&x+4<=12&&tvi([2,5,x,x+4,12,14])===9,0,20)[0]
+E Mẫu có $6$ giá trị, hai giá trị chính giữa là $x$ và $x + 4$ nên trung vị là $\dfrac{x + (x + 4)}{2} = x + 2 = 9$. Vậy $x = 7$ (thoả mãn $5 ≤ 7$ và $11 ≤ 12$).
+#VD t1 GQ
+Q Một mẫu số liệu gồm $10$ giá trị có số trung bình bằng $8$. Bỏ đi một giá trị thì $9$ giá trị còn lại có số trung bình bằng $7$. Giá trị bị bỏ đi là
+* $17$
+- $1$
+- $15$
+- $9$
+V 10*8-9*7
+E Tổng của $10$ giá trị là $80$, tổng của $9$ giá trị còn lại là $63$. Giá trị bị bỏ đi là $80 - 63 = 17$.
+#TH t4 TD
+Q Mẫu số liệu nào sau đây có đúng hai mốt?
+* $5; 7; 7; 8; 8; 9; 10$
+- $5; 7; 7; 7; 8; 8; 9$
+- $5; 6; 7; 8; 9; 10; 11$
+- $5; 5; 6; 6; 7; 7; 8$
+V [[5,7,7,8,8,9,10],[5,7,7,7,8,8,9],[5,6,7,8,9,10,11],[5,5,6,6,7,7,8]].map(a=>mot(a).length===2)
+E Ở phương án @1, hai giá trị $7$ và $8$ cùng xuất hiện $2$ lần, nhiều nhất. Phương án @2 có một mốt là $7$; phương án @3 không có mốt vì các giá trị có tần số như nhau; phương án @4 có ba mốt $5; 6; 7$.
+#VD t5 MH,TD tt
+Q Giá bán (đơn vị tỉ đồng) của $6$ căn nhà trong một khu phố là $2,1; 2,3; 2,4; 2,5; 2,6; 15$. Nên dùng số đặc trưng nào sau đây để đại diện cho giá nhà ở khu phố này?
+* Trung vị, bằng $2,45$ tỉ đồng.
+- Số trung bình, bằng $4,48$ tỉ đồng.
+- Trung vị, bằng $2,4$ tỉ đồng.
+- Số trung bình, bằng $2,45$ tỉ đồng.
+V (a=>[ok(tvi(a),2.45),false,ok(tvi(a),2.4),ok(tbc(a),2.45)])([2.1,2.3,2.4,2.5,2.6,15])
+E Giá trị $15$ lớn hơn hẳn các giá trị khác nên là giá trị bất thường, do đó dùng trung vị để đại diện. Trung vị là $\dfrac{2,4 + 2,5}{2} = 2,45$. Số trung bình khoảng $4,48$, lớn hơn giá của $5$ trong $6$ căn nhà nên không phù hợp.
+#VD t6 GT,GQ
+Q Bảng tần số ở hình bên cho biết số giờ tự học môn Toán trong một tuần của $30$ học sinh. Xét tính đúng sai của các khẳng định sau:
+F bang([['Số giờ','0','1','2','3','4','5'],['Số học sinh','3','5','9','7','4','2']],{dau:true,cw:[2.4,0.9,0.9,0.9,0.9,0.9,0.9]})
++ Trung vị của mẫu số liệu là $2$. || $n = 30$ nên trung vị là trung bình cộng của giá trị thứ $15$ và thứ $16$, cùng bằng $2$.
++ $Q_1 = 1$. || $Q_1$ là trung vị của $15$ giá trị đầu, tức là giá trị thứ $8$, bằng $1$.
++ $Q_3 = 3$. || $Q_3$ là trung vị của $15$ giá trị cuối, tức là giá trị thứ $23$, bằng $3$.
+- Số trung bình của mẫu số liệu nhỏ hơn trung vị. || $\overline{x} = \dfrac{3 · 0 + 5 · 1 + 9 · 2 + 7 · 3 + 4 · 4 + 2 · 5}{30} = \dfrac{70}{30} ≈ 2,33 > 2$.
+V (a=>{const q=tpv(a);return [a.length===30&&q[1]===2,q[0]===1,q[2]===3,tbc(a)<tvi(a)]})(bt([[0,3],[1,5],[2,9],[3,7],[4,4],[5,2]]))
+#TH t6 GT,GQ tt
+Q Biểu đồ ở hình bên cho biết doanh thu (đơn vị triệu đồng) của một cửa hàng trong các ngày của một tuần. Xét tính đúng sai của các khẳng định sau:
+F cot(['T2','T3','T4','T5','T6','T7','CN'],[12,15,11,15,18,30,32],{ty:'Triệu đồng',buoc:10,cw:58})
++ Doanh thu trung bình mỗi ngày là $19$ triệu đồng. || $\overline{x} = \dfrac{12 + 15 + 11 + 15 + 18 + 30 + 32}{7} = \dfrac{133}{7} = 19$.
+- Mốt của mẫu số liệu là $32$. || Mốt là giá trị xuất hiện nhiều nhất, ở đây là $15$ (hai lần); $32$ là giá trị lớn nhất.
++ Trung vị của mẫu số liệu là $15$. || Sắp xếp: $11; 12; 15; 15; 18; 30; 32$; giá trị thứ $4$ là $15$.
++ $Q_3 = 30$. || Nửa số liệu bên phải trung vị là $18; 30; 32$, có trung vị là $30$.
+V (a=>[tbc(a)===19,eq(mot(a),[32]),tvi(a)===15,tpv(a)[2]===30])([12,15,11,15,18,30,32])
+#VD t1 GT,GQ
+Q Bảng tần số ở hình bên có số trung bình bằng $6,5$. Tìm $m$.
+F bang([['Giá trị','5','6','8'],['Tần số','4','m','6']],{dau:true,cw:[1.8,1,1,1]})
+A 6
+V ints(m=>ok(tbc(bt([[5,4],[6,m],[8,6]])),6.5),0,60)[0]
+E $\dfrac{4 · 5 + 6m + 6 · 8}{4 + m + 6} = 6,5$ nên $68 + 6m = 6,5(10 + m)$, tức là $68 + 6m = 65 + 6,5m$. Vậy $m = 6$.
+#TH t2 GQ
+Q Mẫu số liệu $2; 4; 7; 8; x$ $(x ≥ 8)$ có số trung bình bằng trung vị. Tìm $x$.
+A 14
+V ints(x=>tbc([2,4,7,8,x])===tvi([2,4,7,8,x]),8,60)[0]
+E Vì $x ≥ 8$ nên mẫu đã sắp xếp theo thứ tự không giảm và trung vị là $7$. Số trung bình bằng $7$ nên $2 + 4 + 7 + 8 + x = 35$, $x = 14$.
+#VD t4 GQ,TD
+Q Một mẫu số liệu gồm $5$ số tự nhiên có trung vị bằng $6$, mốt duy nhất bằng $8$ và số trung bình bằng $6$. Tìm số nhỏ nhất trong mẫu số liệu.
+A 3
+V (r=>r.length===1?r[0]:NaN)([...new Set(ints(a=>a,0,30).concat(0).flatMap(a=>[0,1,2,3,4,5,6].flatMap(b=>[6,7,8,9,10,11,12].flatMap(c=>[6,7,8,9,10,11,12,13].filter(d=>a<=b&&c<=d&&a+b+6+c+d===30&&eq(mot([a,b,6,c,d]),[8])).map(()=>a)))))])
+E Sắp xếp mẫu: $a ≤ b ≤ 6 ≤ c ≤ d$. Mốt duy nhất là $8$ nên $8$ xuất hiện ít nhất $2$ lần, do đó $c = d = 8$. Các số $a$, $b$, $6$ đôi một khác nhau (nếu có hai số bằng nhau thì mẫu có hai mốt).
+E Tổng của $5$ số là $30$ nên $a + b = 30 - 22 = 8$ với $a < b < 6$. Suy ra $a = 3$, $b = 5$. Vậy số nhỏ nhất là $3$.
+#VD t1 MH,GQ tt
+Q Trong $11$ tháng đầu năm, trung bình mỗi tháng gia đình bạn Lan dùng $210$ kWh điện. Tính cả năm, trung bình mỗi tháng gia đình dùng $215$ kWh điện. Hỏi tháng $12$ gia đình bạn Lan dùng bao nhiêu kilôoát giờ điện?
+A 270
+V 12*215-11*210
+E Lượng điện dùng cả năm là $12 · 215 = 2580$ (kWh), $11$ tháng đầu là $11 · 210 = 2310$ (kWh). Tháng $12$ dùng $2580 - 2310 = 270$ (kWh).
+
+## gioi ABDCADCB bài toán ngược, bài toán có tham số về số trung bình, trung vị, tứ phân vị, mốt và vận dụng vào thực tế.
+#TH t1 GQ
+Q Mẫu số liệu $x_1; x_2; …; x_n$ có số trung bình bằng $5$. Số trung bình của mẫu số liệu $3x_1 - 2; 3x_2 - 2; …; 3x_n - 2$ bằng
+* $13$
+- $15$
+- $5$
+- $9$
+V tbc([1,4,10].map(x=>3*x-2))
+E Số trung bình mới là $\dfrac{3(x_1 + x_2 + … + x_n) - 2n}{n} = 3 · 5 - 2 = 13$. Phương án @2 quên trừ $2$; phương án @4 tính $3(5 - 2)$.
+#VD t3 GQ
+Q Mẫu số liệu $2; 4; x; 9; 11; 13; y; 20$ đã được sắp xếp theo thứ tự không giảm, có $Q_1 = 5$ và $Q_3 = 14,5$. Giá trị của $x + y$ là
+* $22$
+- $20$
+- $19,5$
+- $24$
+V ints(x=>tpv([2,4,x,9,11,13,16,20])[0]===5,4,9)[0]+ints(y=>tpv([2,4,6,9,11,13,y,20])[2]===14.5,13,20)[0]
+E Nửa bên trái là $2; 4; x; 9$ nên $Q_1 = \dfrac{4 + x}{2} = 5$, $x = 6$. Nửa bên phải là $11; 13; y; 20$ nên $Q_3 = \dfrac{13 + y}{2} = 14,5$, $y = 16$. Vậy $x + y = 22$.
+#VD t1 MH,GQ tt
+Q Chiều cao trung bình của các vận động viên trong một câu lạc bộ là $165$ cm. Chiều cao trung bình của các vận động viên nam là $170$ cm, của các vận động viên nữ là $162$ cm. Tỉ số giữa số vận động viên nam và số vận động viên nữ là
+* $\dfrac{3}{5}$
+- $\dfrac{5}{3}$
+- $\dfrac{3}{8}$
+- $1$
+V (165-162)/(170-165)
+E Gọi số nam, số nữ lần lượt là $m$, $n$. Ta có $170m + 162n = 165(m + n)$, tức là $5m = 3n$. Vậy $\dfrac{m}{n} = \dfrac{3}{5}$. Phương án @3 là tỉ số giữa số nam và tổng số vận động viên.
+#VD t2 GQ,TD
+Q Một mẫu số liệu gồm $5$ số tự nhiên đôi một khác nhau, có trung vị bằng $10$ và số trung bình bằng $12$. Số lớn nhất trong mẫu số liệu có thể đạt giá trị lớn nhất là
+* $38$
+- $39$
+- $37$
+- $60$
+V 60-(0+1+10+11)
+E Tổng của $5$ số là $60$. Sắp xếp $a < b < 10 < c < d$. Để $d$ lớn nhất thì $a$, $b$, $c$ phải nhỏ nhất: $a = 0$, $b = 1$, $c = 11$. Khi đó $d = 60 - (0 + 1 + 10 + 11) = 38$. Phương án @2 lấy $c = 10$, trái với điều kiện các số khác nhau.
+#VD t5 GQ,TD
+Q Một mẫu số liệu gồm $9$ giá trị đôi một khác nhau. Nếu tăng giá trị lớn nhất thêm $90$ và giữ nguyên các giá trị khác thì
+* số trung bình tăng thêm $10$, trung vị không đổi.
+- số trung bình tăng thêm $90$, trung vị không đổi.
+- số trung bình và trung vị đều tăng thêm $10$.
+- số trung bình không đổi, trung vị tăng thêm $10$.
+V ((a,b)=>[[10,0],[90,0],[10,10],[0,10]].map(([p,q])=>ok(tbc(b)-tbc(a),p)&&ok(tvi(b)-tvi(a),q)))([1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,99])
+E Tổng tăng thêm $90$ nên số trung bình tăng thêm $90 : 9 = 10$. Giá trị lớn nhất vẫn đứng cuối nên giá trị chính giữa (thứ $5$) không đổi, trung vị không đổi.
+#VD t6 GT,GQ
+Q Bảng tần số ở hình bên cho biết điểm của $20$ học sinh. Biết điểm trung bình là $7,2$. Giá trị của $a$ là
+F bang([['Điểm','5','6','7','8','9'],['Số học sinh','2','a','7','b','3']],{dau:true,cw:[2.4,0.9,0.9,0.9,0.9,0.9]})
+* $3$
+- $5$
+- $4$
+- $2$
+V ints(a=>a<=8&&ok(tbc(bt([[5,2],[6,a],[7,7],[8,8-a],[9,3]])),7.2),0,8)[0]
+E $2 + a + 7 + b + 3 = 20$ nên $a + b = 8$. Tổng điểm là $20 · 7,2 = 144$: $10 + 6a + 49 + 8b + 27 = 144$ nên $6a + 8b = 58$, tức là $3a + 4b = 29$.
+E Thay $b = 8 - a$: $3a + 32 - 4a = 29$, $a = 3$ (và $b = 5$). Phương án @2 là giá trị của $b$.
+#TH t3 TD
+Q Một mẫu số liệu gồm $100$ giá trị đôi một khác nhau có các tứ phân vị là $Q_1$, $Q_2$, $Q_3$. Khẳng định nào sau đây đúng?
+* Có $75$ giá trị lớn hơn $Q_1$.
+- Có $25$ giá trị nằm giữa $Q_1$ và $Q_3$.
+- Có $75$ giá trị lớn hơn $Q_3$.
+- Có $25$ giá trị nhỏ hơn $Q_2$.
+V (a=>{const q=tpv(a),n=f=>a.filter(f).length;return [n(x=>x>q[0])===75,n(x=>x>q[0]&&x<q[2])===25,n(x=>x>q[2])===75,n(x=>x<q[1])===25]})([...Array(100).keys()])
+E Các tứ phân vị chia mẫu số liệu đã sắp xếp thành bốn phần, mỗi phần có $25$ giá trị. Do đó có $75$ giá trị lớn hơn $Q_1$, $50$ giá trị nằm giữa $Q_1$ và $Q_3$, $25$ giá trị lớn hơn $Q_3$, $50$ giá trị nhỏ hơn $Q_2$.
+#VD t4 MH,GQ tt
+Q Một công ty khảo sát cỡ áo của nhân viên. Trong $50$ người đầu tiên có $12$ người chọn cỡ S, $18$ người chọn cỡ M, $15$ người chọn cỡ L, $5$ người chọn cỡ XL. Còn $10$ người chưa trả lời. Cần ít nhất bao nhiêu người trong số $10$ người này chọn cỡ L để cỡ L chắc chắn là mốt duy nhất của mẫu dữ liệu?
+* $7$
+- $4$
+- $6$
+- $8$
+V ints(x=>[...Array(11-x).keys()].every(m=>15+x>18+m&&15+x>12+m),0,10)[0]
+E Gọi $x$ là số người chọn cỡ L trong $10$ người còn lại. Trường hợp bất lợi nhất là $10 - x$ người kia đều chọn cỡ M. Cần $15 + x > 18 + (10 - x)$, tức là $2x > 13$, $x > 6,5$. Vậy cần ít nhất $7$ người. Phương án @2 bỏ qua những người có thể chọn thêm cỡ M.
+#VD t2 GQ,TD
+Q Cho mẫu số liệu $5; 7; 8; 8; m; 12$ với $m$ là số thực thoả mãn $8 ≤ m ≤ 12$. Xét tính đúng sai của các khẳng định sau:
++ Trung vị của mẫu số liệu bằng $8$. || Mẫu đã sắp xếp theo thứ tự không giảm, hai giá trị chính giữa đều bằng $8$.
++ Số trung bình bằng $8,5$ khi $m = 11$. || $\dfrac{5 + 7 + 8 + 8 + 11 + 12}{6} = \dfrac{51}{6} = 8,5$.
++ $Q_3 = m$. || Nửa số liệu bên phải là $8; m; 12$ có trung vị là $m$.
+- Với mọi giá trị của $m$, mẫu số liệu chỉ có một mốt. || Khi $m = 12$, hai giá trị $8$ và $12$ cùng xuất hiện $2$ lần nên mẫu có hai mốt.
+V (f=>{const M=[8,9,10.5,11,12];return [M.every(m=>tvi(f(m))===8),tbc(f(11))===8.5,M.every(m=>tpv(f(m))[2]===m),M.every(m=>mot(f(m)).length===1)]})(m=>[5,7,8,8,m,12])
+#VD t5 MH,TD tt
+Q Thời gian đi từ nhà đến trường (đơn vị phút) của bạn Nam trong $5$ ngày theo tuyến đường A là $25; 27; 28; 30; 65$ và trong $5$ ngày theo tuyến đường B là $31; 32; 33; 34; 35$. Biết ngày đi hết $65$ phút là do tuyến đường A có sự cố. Xét tính đúng sai của các khẳng định sau:
++ Thời gian trung bình khi đi theo tuyến A lớn hơn theo tuyến B. || Số trung bình của A là $\dfrac{175}{5} = 35$, của B là $\dfrac{165}{5} = 33$.
++ Trung vị của mẫu số liệu ở tuyến A nhỏ hơn ở tuyến B. || Trung vị của A là $28$, của B là $33$.
+- Số trung bình đại diện cho thời gian đi theo tuyến A tốt hơn trung vị. || Giá trị $65$ là giá trị bất thường làm số trung bình ($35$) lớn hơn cả $4$ giá trị còn lại; trung vị đại diện tốt hơn.
++ Nếu không tính ngày có sự cố thì thời gian trung bình khi đi theo tuyến A là $27,5$ phút. || $\dfrac{25 + 27 + 28 + 30}{4} = 27,5$.
+V ((a,b)=>[tbc(a)>tbc(b),tvi(a)<tvi(b),a.filter(x=>Math.abs(x-tbc(a))<Math.abs(x-tvi(a))).length>=3,tbc(a.slice(0,4))===27.5])([25,27,28,30,65],[31,32,33,34,35])
+#VD t1 MH,GQ tt
+Q Một nhân viên nhập $20$ số liệu vào máy tính và được số trung bình là $15$. Sau đó người này phát hiện đã nhập nhầm một số liệu $45$ thành $25$, các số liệu khác đều nhập đúng. Tính số trung bình đúng của $20$ số liệu.
+A 16
+V (20*15-25+45)/20
+E Tổng đã nhập là $20 · 15 = 300$. Tổng đúng là $300 - 25 + 45 = 320$. Số trung bình đúng là $320 : 20 = 16$.
+#VD t2 GQ,TD
+Q Có một số giá trị của số thực $x$ để mẫu số liệu $1; 4; 6; 9; x$ có số trung bình bằng trung vị. Tính tổng các giá trị đó của $x$.
+A 15
+V ints(x=>tbc([1,4,6,9,x])===tvi([1,4,6,9,x]),-50,80).reduce((a,b)=>a+b,0)
+E Số trung bình là $\dfrac{20 + x}{5}$. Nếu $x ≤ 4$ thì trung vị là $4$: $\dfrac{20 + x}{5} = 4$, $x = 0$ (thoả mãn).
+E Nếu $4 < x < 6$ thì trung vị là $x$: $20 + x = 5x$, $x = 5$ (thoả mãn). Nếu $x ≥ 6$ thì trung vị là $6$: $20 + x = 30$, $x = 10$ (thoả mãn).
+E Tổng các giá trị là $0 + 5 + 10 = 15$.
+#VD t3 GQ
+Q Mẫu số liệu gồm tất cả các số tự nhiên lẻ từ $1$ đến $99$. Tìm tứ phân vị thứ ba của mẫu số liệu này.
+A 75
+V tpv([...Array(50).keys()].map(i=>2*i+1))[2]
+E Mẫu có $50$ giá trị. Nửa số liệu bên phải gồm $25$ giá trị $51; 53; …; 99$. Trung vị của nửa này là giá trị thứ $13$: $51 + 12 · 2 = 75$. Vậy $Q_3 = 75$.
+#VDC t5 MH,GQ tt
+Q Năm hộ gia đình nằm dọc theo một con đường thẳng, cách đầu đường lần lượt $1; 3; 4; 8; 14$ (đơn vị trăm mét). Người ta đặt một điểm thu gom rác trên con đường sao cho tổng khoảng cách từ điểm đó đến năm hộ là nhỏ nhất. Tổng khoảng cách nhỏ nhất đó là bao nhiêu trăm mét?
+A 18
+V Math.min(...[...Array(1501).keys()].map(i=>rd([1,3,4,8,14].reduce((s,x)=>s+Math.abs(x-i/100),0),6)))
+E Gọi $x$ là khoảng cách từ đầu đường đến điểm thu gom. Tổng khoảng cách là $S = (|x - 1| + |x - 14|) + (|x - 3| + |x - 8|) + |x - 4|$.
+E Ta có $|x - 1| + |x - 14| ≥ 13$ (dấu bằng khi $1 ≤ x ≤ 14$), $|x - 3| + |x - 8| ≥ 5$ (dấu bằng khi $3 ≤ x ≤ 8$), $|x - 4| ≥ 0$ (dấu bằng khi $x = 4$).
+E Vậy $S ≥ 18$, dấu bằng xảy ra khi $x = 4$, đúng bằng trung vị của mẫu số liệu. Tổng khoảng cách nhỏ nhất là $18$ trăm mét.

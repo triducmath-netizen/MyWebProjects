@@ -1,0 +1,351 @@
+@chapter Chương IV. Định lí Thalès
+@topic Bài 17. Tính chất đường phân giác của tam giác
+@file bai-17-tinh-chat-duong-phan-giac-cua
+@slug bai17-duong-phan-giac
+@hinh bai-17
+@t1 Viết tỉ lệ thức từ đường phân giác | Tính chất đường phân giác của tam giác
+@t2 Tính độ dài đoạn thẳng nhờ đường phân giác | Vận dụng tính chất đường phân giác để tính độ dài
+@t3 Nhận biết tia phân giác từ tỉ lệ thức | Chiều ngược lại của tính chất đường phân giác
+@t4 Tính tỉ số đoạn thẳng, tỉ số diện tích | Tỉ số diện tích hai tam giác có chung đường cao
+@t5 Suy luận tổng hợp với đường phân giác | Kết hợp đường phân giác, định lí Thalès, đường trung bình
+@t6 Bài toán thực tế | Vận dụng tính chất đường phân giác vào thực tế
+
+## tb DBACBCDA viết đúng tỉ lệ thức từ đường phân giác, tính độ dài và tỉ số ở mức cơ bản.
+#NB t1 TD
+Q Cho tam giác ABC có AD là đường phân giác của góc A, D thuộc BC (hình vẽ). Khẳng định nào sau đây đúng?
+F TG(4.4,3.2,4.6,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $[DB|DC] = [AB|AC]$
+- $[DB|DC] = [AC|AB]$
+- $[DB|DC] = [AD|AC]$
+- $[DB|BC] = [AB|AC]$
+V [ok(d(D,B)/d(D,C),d(A,B)/d(A,C)),ok(d(D,B)/d(D,C),d(A,C)/d(A,B)),ok(d(D,B)/d(D,C),d(A,D)/d(A,C)),ok(d(D,B)/d(B,C),d(A,B)/d(A,C))]
+E Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy: $[DB|DC] = [AB|AC]$.
+#NB t1 TD
+Q Cho tam giác MNP có NK là đường phân giác của góc N, K thuộc MP. Tỉ số $[KM|KP]$ bằng
+N Câu viết tỉ lệ thức, học sinh tự hình dung hình.
+* $[NM|NP]$
+- $[NP|NM]$
+- $[MN|MP]$
+- $[NK|NP]$
+E NK là đường phân giác của góc N nên chia cạnh đối diện MP thành hai đoạn tỉ lệ với hai cạnh kề: $[KM|KP] = [NM|NP]$.
+#NB t3 TD
+Q Cho tam giác ABC, D là điểm thuộc cạnh BC và $[DB|DC] = [AB|AC]$. Khi đó AD là
+N Hình vẽ làm lộ đáp án.
+* đường phân giác của tam giác ABC
+- đường trung tuyến của tam giác ABC
+- đường cao của tam giác ABC
+- đường trung trực của cạnh BC
+E Theo chú ý của tính chất đường phân giác: nếu D thuộc đoạn BC và $[DB|DC] = [AB|AC]$ thì AD là đường phân giác của góc A.
+#TH t2 TD,GT
+Q Cho tam giác ABC có $AB = 6$ cm, $AC = 9$ cm, đường phân giác AD, $DB = 4$ cm (hình vẽ). Độ dài DC bằng
+F TG(4.4,2.64,3.96,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $6$ cm
+- $[8|3]$ cm
+- $13,5$ cm
+- $7$ cm
+V [ok(4*9/6,6),ok(4*9/6,8/3),ok(4*9/6,13.5),ok(4*9/6,7)]
+E $[DB|DC] = [AB|AC]$ hay $[4|DC] = [6|9]$. Suy ra $DC = [4 \cdot 9|6] = 6$ (cm).
+#TH t4 TD,GT
+Q Cho tam giác ABC có $AB = 10$ cm, $AC = 14$ cm, đường phân giác AD (hình vẽ). Tỉ số diện tích của hai tam giác ABD và ACD bằng
+F TG(4.6,2.8,3.92,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $[5|7]$
+- $[7|5]$
+- $1$
+- $[5|12]$
+V [ok(d(B,D)/d(D,C),5/7),ok(d(B,D)/d(D,C),7/5),ok(d(B,D)/d(D,C),1),ok(d(B,D)/d(D,C),5/12)]
+E Hai tam giác ABD, ACD có chung đường cao kẻ từ A nên $[S_{ABD}|S_{ACD}] = [DB|DC] = [AB|AC] = [10|14] = [5|7]$.
+#TH t2 TD,GT
+Q Cho tam giác DEF có EM là đường phân giác của góc E, M thuộc DF. Biết $ED = 4,5$ cm, $MD = 3$ cm, $MF = 5$ cm (hình vẽ). Độ dài EF bằng
+F (q=>PP({D:q.B,F:q.C,E:q.A,M:q.D}).F('E n,D sw,F se,M s',{tg:'DEF',sg:'E M',an:'D E M - 0.45,M E F - 0.55'}))(TG(4.4,2.475,4.125,'D').F('',{}).p)
+* $7,5$ cm
+- $2,7$ cm
+- $6,5$ cm
+- $8$ cm
+V 4.5*5/3
+E $[MD|MF] = [ED|EF]$ hay $[3|5] = [4{,}5|EF]$. Suy ra $EF = [4{,}5 \cdot 5|3] = 7{,}5$ (cm).
+#TH t6 MH,GT tt
+Q Từ ngã ba A có hai con đường thẳng AB dài $600$ m và AC dài $800$ m. Một lối đi AD là tia phân giác của góc BAC, D nằm trên đường BC và cách B $450$ m (hình vẽ). Khoảng cách từ D đến C bằng
+F TG(4.6,2.63,3.505,'D').F('A n.,B sw.,C se.,D s.',{tg:'ABC',ds:'A D',an:'B A D - 0.45,D A C - 0.55',tx:[[0.3,1.25,'600 m'],[3.5,1.35,'800 m']]})
+* $600$ m
+- $337,5$ m
+- $650$ m
+- $500$ m
+V 450*800/600
+E AD là đường phân giác của tam giác ABC nên $[DB|DC] = [AB|AC] = [600|800] = [3|4]$. Suy ra $DC = [4 \cdot 450|3] = 600$ (m).
+#TH t3 TD,GT
+Q Cho tam giác ABC có $AB = 8$ cm, $AC = 12$ cm, $BC = 10$ cm. Điểm D trên cạnh BC có vị trí nào sau đây thì AD là tia phân giác của góc A?
+N Hình vẽ làm lộ vị trí điểm D.
+* $BD = 4$ cm
+- $BD = 5$ cm
+- $BD = 6$ cm
+- $BD = 3$ cm
+V [ok(4/6,8/12),ok(5/5,8/12),ok(6/4,8/12),ok(3/7,8/12)]
+E AD là tia phân giác của góc A khi $[DB|DC] = [8|12] = [2|3]$, tức là $DB = [2|5] \cdot 10 = 4$ (cm). Phương án @2 ứng với đường trung tuyến.
+#TH t2 TD,GT
+Q Cho tam giác ABC có $AB = 15$ cm, $AC = 20$ cm, $BC = 28$ cm, đường phân giác AD (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TG(4.76,2.55,3.4,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
++ $[DB|DC] = [3|4]$. || $[DB|DC] = [AB|AC] = [15|20] = [3|4]$.
++ $DB = 12$ cm. || $DB = [3|7] \cdot 28 = 12$ (cm).
+- $DC = 14$ cm. || $DC = 28 - 12 = 16$ (cm).
+- $[DB|BC] = [3|4]$. || $[DB|BC] = [12|28] = [3|7]$.
+V [ok(15/20,3/4),ok(28*3/7,12),ok(28*4/7,14),ok(d(D,B)/d(B,C),3/4)]
+#TH t6 MH,GT,GQ tt
+Q Một thửa ruộng hình tam giác ABC có $AB = 40$ m, $AC = 60$ m. Bác Năm đắp một bờ thẳng AD theo tia phân giác của góc A, D thuộc BC và $BD = 30$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TG(4.5,2.4,3.6,'D').F('A n,B sw,C se,D s',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+- $DC = 20$ m. || $[DB|DC] = [40|60] = [2|3]$ nên $DC = 45$ m.
++ Cạnh BC của thửa ruộng dài $75$ m. || $BC = 30 + 45 = 75$ (m).
+- Bờ AD chia thửa ruộng thành hai phần có diện tích bằng nhau. || $[S_{ABD}|S_{ACD}] = [DB|DC] = [2|3]$.
++ Diện tích tam giác ACD gấp $1,5$ lần diện tích tam giác ABD. || $[S_{ACD}|S_{ABD}] = [DC|DB] = [45|30] = 1{,}5$.
+V [ok(30*60/40,20),ok(30+45,75),ok(d(D,B),d(D,C)),ok(d(D,C)/d(D,B),1.5)]
+#TH t2 TD
+Q Cho tam giác MNP có MI là đường phân giác của góc M, $MN = 24$, $MP = 32$, $IN = 18$ (cùng đơn vị đo). Độ dài IP bằng bao nhiêu?
+F (q=>PP({M:q.A,N:q.B,P:q.C,I:q.D}).F('M n,N sw,P se,I s',{tg:'MNP',sg:'M I',an:'N M I - 0.45,I M P - 0.55',tx:[[0.4,1.3,'24'],[3.55,1.35,'32'],[0.95,-0.28,'18']]}))(TG(4.62,2.64,3.52,'D').F('',{}).p)
+A 24
+V 18*32/24
+E $[IN|IP] = [MN|MP]$ hay $[18|IP] = [24|32]$. Suy ra $IP = [18 \cdot 32|24] = 24$.
+#TH t4 TD
+Q Cho tam giác ABC có đường phân giác AD. Biết $DB = 5$ cm, $DC = 8$ cm và $AB = 7,5$ cm. Độ dài AC bằng bao nhiêu xentimét?
+F TG(4.42,2.55,4.08,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+A 12
+V 7.5*8/5
+E $[AB|AC] = [DB|DC]$ hay $[7{,}5|AC] = [5|8]$. Suy ra $AC = [7{,}5 \cdot 8|5] = 12$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC cân tại A có $AB = 15$ cm, $BC = 10$ cm. Đường phân giác của góc B cắt AC tại D (hình vẽ). Độ dài AD bằng bao nhiêu xentimét?
+F PP({B:[0,0],C:[2.2,0],A:[1.1,3.11]}).on('D','A','C',0.6).F('A n,B sw,C se,D ne',{tg:'ABC',sg:'B D',an:'D B C - 0.45,A B D - 0.55'})
+A 9
+V 15*d(A,D)/d(A,C)
+E $AC = AB = 15$ cm. BD là đường phân giác nên $[DA|DC] = [BA|BC] = [15|10] = [3|2]$. Vậy $AD = [3|5] \cdot 15 = 9$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Hai xe máy cùng xuất phát từ ngã ba D trên đường BC, một xe đi về B, một xe đi về C với cùng vận tốc. Biết AD là tia phân giác của góc BAC, $AB = 6$ km, $AC = 9$ km và xe thứ nhất đi từ D đến B hết $8$ phút (hình vẽ). Xe thứ hai đi từ D đến C hết bao nhiêu phút?
+F TG(4.5,2.4,3.6,'D').F('A n.,B sw.,C se.,D s.',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55',tx:[[0.3,1.15,'6 km'],[3.2,1.25,'9 km']]})
+A 12
+V 8*9/6
+E Hai xe đi cùng vận tốc nên thời gian tỉ lệ với quãng đường: tỉ số thời gian đi DB và DC bằng $[DB|DC] = [AB|AC] = [6|9] = [2|3]$. Thời gian xe thứ hai đi: $8 \cdot [3|2] = 12$ (phút).
+
+## kha CADBBDAC vận dụng tính chất đường phân giác, kết hợp định lí Thalès để tính độ dài, tỉ số diện tích và giải bài toán thực tế.
+#TH t2 TD,GT
+Q Cho tam giác ABC có $AB = 4,5$ cm, $AC = 7,5$ cm, $BC = 8$ cm, đường phân giác AD (hình vẽ). Độ dài DC bằng
+F TG(4.48,2.52,4.2,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $5$ cm
+- $3$ cm
+- $4$ cm
+- $4,8$ cm
+V 8*7.5/12
+E $[DB|DC] = [4{,}5|7{,}5] = [3|5]$ nên $DC = [5|8] \cdot BC = 5$ cm. Phương án @2 là độ dài DB.
+#TH t4 TD,GT
+Q Cho tam giác ABC có $AB = 12$ cm, $AC = 18$ cm, đường phân giác AD. Diện tích tam giác ABC bằng $75$ cm$^2$ (hình vẽ). Diện tích tam giác ABD bằng
+F TG(3.5,3.36,5.04,'D').F('A n,B sw,C se,D s',{fl:[['A B D','#cfe3ff']],tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $30$ cm$^2$
+- $45$ cm$^2$
+- $37,5$ cm$^2$
+- $50$ cm$^2$
+V 75*d(B,D)/d(B,C)
+E $[S_{ABD}|S_{ACD}] = [DB|DC] = [12|18] = [2|3]$ nên $S_{ABD} = [2|5] \cdot 75 = 30$ (cm$^2$).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 6$ cm, $AC = 12$ cm, đường phân giác AD. Đường thẳng qua D song song với AB cắt AC tại E (hình vẽ). Độ dài DE bằng
+F TG(4.6,2.3,4.6,'D').on('E','A','C',1/3).F('A n,B sw,C se,D s,E ne',{tg:'ABC',sg:'A D,D E',an:'B A D - 0.45,D A C - 0.55'})
+* $4$ cm
+- $3$ cm
+- $6$ cm
+- $8$ cm
+V 12*d(D,E)/d(A,C)
+E DE // AB nên $<EDA> = <DAB> = <DAE>$, tam giác EAD cân tại E: $DE = AE$. Theo định lí Thalès, $[AE|AC] = [BD|BC]$; mà $[BD|DC] = [6|12] = [1|2]$ nên $[BD|BC] = [1|3]$. Vậy $DE = AE = 12 : 3 = 4$ (cm).
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có $BC = 20$ cm, đường phân giác AD với $DC - DB = 4$ cm (hình vẽ). Biết $AB = 12$ cm, độ dài AC bằng
+F TG(4.6,2.76,4.14,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $18$ cm
+- $16$ cm
+- $8$ cm
+- $15$ cm
+V 12*12/8
+E $DB + DC = 20$, $DC - DB = 4$ nên $DC = 12$ cm, $DB = 8$ cm. $[AB|AC] = [DB|DC] = [2|3]$ nên $AC = [3|2] \cdot 12 = 18$ (cm).
+#TH t3 TD,GT
+Q Cho tam giác ABC có $AB = 9$ cm, $AC = 12$ cm. Trường hợp nào sau đây thì điểm D trên cạnh BC là chân đường phân giác của góc A?
+N Hình vẽ làm lộ đáp án.
+* $DB = 6$ cm, $DC = 8$ cm
+- $DB = 8$ cm, $DC = 6$ cm
+- $DB = 7$ cm, $DC = 7$ cm
+- $DB = 5$ cm, $DC = 8$ cm
+V [ok(6/8,9/12),ok(8/6,9/12),ok(1,9/12),ok(5/8,9/12)]
+E Cần $[DB|DC] = [AB|AC] = [9|12] = [3|4]$. Chỉ có $[6|8] = [3|4]$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có trung tuyến AM. Tia phân giác của góc AMB cắt AB tại D, tia phân giác của góc AMC cắt AC tại E (hình vẽ). Khẳng định nào sau đây sai?
+F ((a)=>PP({B:[0,0],C:[4.4,0],A:a,M:[2.2,0]}).on('D','A','B',Math.hypot(a[0]-2.2,a[1])/(Math.hypot(a[0]-2.2,a[1])+2.2)).on('E','A','C',Math.hypot(a[0]-2.2,a[1])/(Math.hypot(a[0]-2.2,a[1])+2.2)).F('A n,B sw,C se,M s,D w,E ne',{tg:'ABC',sg:'A M,M D,M E,D E',an:'A M D - 0.4,D M B - 0.5,E M A - 0.4,C M E - 0.5'}))([1.6,3])
+* $MD = ME$
+- $[DA|DB] = [MA|MB]$
+- DE // BC
+- $<DME> = 90°$
+V [!ok(d(M,D),d(M,E)),!ok(d(D,A)/d(D,B),d(M,A)/d(M,B)),!par(D,E,B,C),ang(D,M,E)!==90]
+E $[DA|DB] = [MA|MB]$, $[EA|EC] = [MA|MC]$ và $MB = MC$ nên $[DA|DB] = [EA|EC]$, suy ra DE // BC. Hai tia phân giác của hai góc kề bù vuông góc với nhau nên $<DME> = 90°$. MD và ME nói chung không bằng nhau.
+#VD t6 MH,GT,GQ tt
+Q Một công viên hình tam giác ABC có $AB = 240$ m, $BC = 300$ m, $CA = 360$ m. Người ta làm lối đi BE theo tia phân giác của góc B, E thuộc AC (hình vẽ). Từ E đi dọc theo mép công viên về A gần hơn về C bao nhiêu mét?
+F PP({B:[0,0],C:[4,0],A:[0.4,3.175]}).on('E','A','C',4/9).F('A n,B sw,C se,E ne',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'B E',an:'E B C - 0.5,A B E - 0.6'})
+* $40$ m
+- $60$ m
+- $20$ m
+- $160$ m
+V 360*(d(E,C)-d(E,A))/d(A,C)
+E $[EA|EC] = [BA|BC] = [240|300] = [4|5]$ nên $EA = [4|9] \cdot 360 = 160$ (m), $EC = 200$ m. Hiệu: $200 - 160 = 40$ (m).
+#TH t1 TD
+Q Cho tam giác ABC có đường phân giác AD. Từ tính chất đường phân giác, tích $AB \cdot DC$ bằng tích nào sau đây?
+N Câu biến đổi tỉ lệ thức.
+* $AC \cdot DB$
+- $AB \cdot DB$
+- $AD \cdot BC$
+- $AC \cdot BC$
+E $[DB|DC] = [AB|AC]$ nên $AB \cdot DC = AC \cdot DB$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 12$ cm, $AC = 16$ cm, $BC = 14$ cm. Hai đường phân giác AD và BE cắt nhau tại I (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TG(4.2,3.6,4.8,'D').on('E','A','C',12/26).X('I','A','D','B','E').F('A n,B sw,C se,D s,E ne,I e',{tg:'ABC',sg:'A D,B E',an:'B A D - 0.45,D A C - 0.55,E B C - 0.45,A B E - 0.55'})
++ $BD = 6$ cm. || $[DB|DC] = [12|16] = [3|4]$ nên $BD = [3|7] \cdot 14 = 6$ (cm).
++ $[IA|ID] = 2$. || BI là đường phân giác của tam giác ABD nên $[IA|ID] = [BA|BD] = [12|6] = 2$.
+- $[EA|EC] = [3|4]$. || BE là đường phân giác của góc B nên $[EA|EC] = [BA|BC] = [12|14] = [6|7]$.
++ CI là tia phân giác của góc C. || Ba đường phân giác của tam giác đồng quy tại I.
+V [ok(14*d(B,D)/d(B,C),6),ok(d(I,A)/d(I,D),2),ok(d(E,A)/d(E,C),3/4),ok(ang(A,C,I),ang(I,C,B))]
+#VD t6 MH,GT,GQ tt
+Q Khu đất hình vuông ABCD, M là trung điểm của AB. Nhà bạn Mai ở M, nhà bạn Dung ở D. Đường thẳng MD cắt đường chéo AC tại trạm xe buýt I (hình vẽ). Hai bạn đi bộ cùng vận tốc dọc theo MD tới I. Xét tính đúng sai của các khẳng định sau:
+F CN(3.2,3.2).on('M','A','B').X('I','A','C','D','M').F('A nw,B ne,C se,D sw.,M n.,I e.',{tg:'ABCD',sg:'A C,D M'})
++ AI là đường phân giác của tam giác AMD. || Đường chéo AC của hình vuông là tia phân giác của góc A.
+- $[IM|ID] = [1|3]$. || $[IM|ID] = [AM|AD] = [1|2]$.
+- Nếu Mai đi từ M đến I hết $10$ phút thì Dung đi từ D đến I hết $30$ phút. || $ID = 2IM$ và hai bạn cùng vận tốc nên Dung đi hết $20$ phút.
++ Muốn đến trạm cùng lúc, Dung phải xuất phát trước Mai. || Quãng đường DI dài gấp đôi quãng đường MI nên Dung cần nhiều thời gian hơn.
+V [ok(ang(M,A,I),ang(I,A,D)),ok(d(I,M)/d(I,D),1/3),ok(10*d(I,D)/d(I,M),30),d(I,D)>d(I,M)]
+#TH t2 TD
+Q Cho tam giác ABC có đường phân giác BE. Biết $BA = 10$ cm, $BC = 15$ cm, $AC = 12$ cm (hình vẽ). Độ dài EA bằng bao nhiêu xentimét?
+F (x=>PP({B:[0,0],C:[4.5,0],A:[x,Math.sqrt(9-x*x)]}).on('E','A','C',0.4).F('A n,B sw,C se,E ne',{tg:'ABC',sg:'B E',an:'E B C - 0.5,A B E - 0.6'}))((9+20.25-12.96)/9)
+A 4,8
+V 12*d(E,A)/d(A,C)
+E $[EA|EC] = [BA|BC] = [10|15] = [2|3]$ nên $EA = [2|5] \cdot 12 = 4{,}8$ (cm).
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC vuông tại A có $AB = 15$ cm, $AC = 30$ cm, đường phân giác AD (hình vẽ). Diện tích tam giác ACD bằng bao nhiêu xentimét vuông?
+F PP({A:[0,0],B:[0,2.2],C:[4.4,0]}).on('D','B','C',1/3).F('A sw,B nw,C se,D ne',{fl:[['A D C','#cfe3ff']],tg:'ABC',sg:'A D',an:'D A C - 0.4,B A D - 0.5'})
+A 150
+V 15*30/2*2/3
+E $S_{ABC} = [1|2] \cdot 15 \cdot 30 = 225$ (cm$^2$). $[DB|DC] = [15|30] = [1|2]$ nên $S_{ACD} = [2|3]S_{ABC} = 150$ cm$^2$.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB = 9$ cm, $AD = 6$ cm. Tia phân giác của góc A cắt đường chéo BD tại E (hình vẽ). Biết $BD = 10$ cm, độ dài DE bằng bao nhiêu xentimét?
+F (x=>PP({A:[0,0],B:[4.05,0],D:[x,Math.sqrt(7.29-x*x)],C:[4.05+x,Math.sqrt(7.29-x*x)]}).on('E','D','B',0.4).F('A sw,B se,C ne,D nw,E e',{tg:'ABCD',sg:'B D,A E',an:'E A B - 0.5,D A E - 0.6'}))((7.29+16.4025-20.25)/8.1)
+A 4
+V 10*d(D,E)/d(B,D)
+E AE là đường phân giác của tam giác ABD nên $[ED|EB] = [AD|AB] = [6|9] = [2|3]$. Vậy $DE = [2|5] \cdot 10 = 4$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Một tấm vải hình tam giác ABC có $AB = 50$ cm, $AC = 70$ cm và diện tích $1200$ cm$^2$. Người thợ cắt tấm vải theo tia phân giác của góc A thành hai mảnh (hình vẽ). Mảnh lớn có diện tích hơn mảnh nhỏ bao nhiêu xentimét vuông?
+F TG(3.12,3.25,4.55,'D').F('A n,B sw,C se',{fl:[['A B D','#f7d3df'],['A D C','#cfe3ff']],tg:'ABC',ds:'A D',an:'B A D - 0.45,D A C - 0.55'})
+A 200
+V 1200*(70-50)/120
+E Hai mảnh có tỉ số diện tích bằng $[DB|DC] = [AB|AC] = [5|7]$. Diện tích hai mảnh: $[5|12] \cdot 1200 = 500$ (cm$^2$) và $700$ cm$^2$. Hiệu: $200$ cm$^2$.
+
+## gioi ACDBDACB vận dụng tổng hợp đường phân giác, định lí Thalès, đường trung bình, diện tích và bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 8$ cm, $AC = 12$ cm, đường phân giác AD, M là trung điểm của BC và $DM = 1,5$ cm (hình vẽ). Độ dài BC bằng
+F TG(4.8,2.56,3.84,'D').on('M','B','C').F('A n,B sw,C se,D s,M s',{tg:'ABC',sg:'A D,A M',an:'B A D - 0.5,D A C - 0.6'})
+* $15$ cm
+- $12$ cm
+- $18$ cm
+- $10$ cm
+V 1.5*d(B,C)/d(D,M)
+E $[DB|DC] = [8|12] = [2|3]$ nên $DB = [2|5]BC$. $DM = BM - BD = ([1|2] - [2|5])BC = [1|10]BC$. Vậy $BC = 10 \cdot 1{,}5 = 15$ (cm).
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 10$ cm, $AC = 15$ cm, trung tuyến AM và đường phân giác AD. Diện tích tam giác ABC bằng $60$ cm$^2$ (hình vẽ). Diện tích tam giác ADM bằng
+F TG(4.21,3.5,5.25,'D').on('M','B','C').F('A n,B sw,C se,D s,M s',{fl:[['A D M','#cfe3ff']],tg:'ABC',sg:'A D,A M',an:'B A D - 0.5,D A C - 0.6'})
+* $6$ cm$^2$
+- $12$ cm$^2$
+- $10$ cm$^2$
+- $5$ cm$^2$
+V 60*d(D,M)/d(B,C)
+E $[DB|DC] = [2|3]$ nên $S_{ABD} = [2|5] \cdot 60 = 24$ (cm$^2$). $S_{ABM} = 30$ cm$^2$. Vậy $S_{ADM} = 30 - 24 = 6$ (cm$^2$).
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD ($AB > AD$). Tia phân giác của góc BAD cắt BD tại M, tia phân giác của góc ADC cắt AC tại N (hình vẽ). Khẳng định nào sau đây luôn đúng?
+F BH(4.6,2.9,62).X('O','A','C','B','D').on('M','D','B',2.9/7.5).on('N','A','C',2.9/7.5).F('A nw,B ne,C se,D sw,M s,N n',{u:62,tg:'ABCD',sg:'A C,B D,A M,D N,M N'})
+* MN // AD
+- MN // AB
+- $MN \perp BD$
+- $MN = [1|2]AD$
+V [par(M,N,A,D),par(M,N,A,B),ok((N[0]-M[0])*(D[0]-B[0])+(N[1]-M[1])*(D[1]-B[1]),0),ok(d(M,N),d(A,D)/2)]
+E AM là đường phân giác của tam giác ABD: $[MB|MD] = [AB|AD]$. DN là đường phân giác của tam giác ADC: $[NC|NA] = [DC|DA] = [AB|AD]$.
+E Do đó $[MB|MD] = [NC|NA]$, suy ra $[BD|MD] = [AC|NA]$. Gọi O là giao điểm của AC và BD thì $BD = 2OD$, $AC = 2OA$ nên $[OD|MD] = [OA|NA]$. Theo định lí Thalès đảo trong tam giác OAD, MN // AD.
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có I là giao điểm các đường phân giác, AI cắt BC tại D. Biết $AB = 10$ cm, $AC = 14$ cm, $BC = 12$ cm (hình vẽ). Tỉ số $[AI|ID]$ bằng
+F TG(4.2,3.5,4.9,'D').on('I','A','D',2/3).F('A n,B sw,C se,D s,I ne',{tg:'ABC',sg:'A D,I B,I C'})
+* $2$
+- $[5|7]$
+- $1,5$
+- $3$
+V [ok(d(A,I)/d(I,D),2),ok(d(A,I)/d(I,D),5/7),ok(d(A,I)/d(I,D),1.5),ok(d(A,I)/d(I,D),3)]
+E $[DB|DC] = [10|14] = [5|7]$ nên $BD = [5|12] \cdot 12 = 5$ (cm). BI là đường phân giác của tam giác ABD nên $[AI|ID] = [BA|BD] = [10|5] = 2$.
+#TH t1 TD
+Q Cho tam giác ABC có ba đường phân giác AD, BE, CF (D, E, F lần lượt thuộc BC, CA, AB). Tích $[DB|DC] \cdot [EC|EA] \cdot [FA|FB]$ bằng
+N Câu biến đổi tỉ lệ thức, hình không thêm dữ kiện.
+* $1$
+- $[AB|AC]$
+- $3$
+- $[BC|AB]$
+E $[DB|DC] = [AB|AC]$, $[EC|EA] = [BC|BA]$, $[FA|FB] = [CA|CB]$. Tích bằng $[AB|AC] \cdot [BC|AB] \cdot [AC|BC] = 1$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC cân tại A có $AB = 12$ cm, $BC = 6$ cm. Các đường phân giác BD, CE cắt AC, AB lần lượt tại D, E (hình vẽ). Độ dài DE bằng
+F PP({B:[0,0],C:[1.9,0],A:[0.95,3.68]}).on('D','A','C',2/3).on('E','A','B',2/3).F('A n,B sw,C se,D ne,E nw',{tg:'ABC',sg:'B D,C E,D E',an:'D B C - 0.4,A B D - 0.5'})
+* $4$ cm
+- $3$ cm
+- $2$ cm
+- $4,5$ cm
+V 6*d(D,E)/d(B,C)
+E $[DA|DC] = [BA|BC] = 2$, $[EA|EB] = [CA|CB] = 2$ nên DE // BC, $DC = [1|3]AC = 4$ cm. $<EDB> = <DBC> = <EBD>$ nên tam giác EBD cân tại E, $DE = EB = [1|3]AB = 4$ cm.
+#VD t6 MH,GT,GQ tt
+Q Ba thôn A, B, C nằm ở ba đỉnh của một tam giác có $AB = 6$ km, $AC = 4$ km, $BC = 5$ km. Người ta mở một con đường thẳng từ A theo tia phân giác của góc A, gặp đường BC tại D và đặt chợ ở D (hình vẽ). Quãng đường ngắn hơn trong hai quãng đường đi dọc theo BC từ B và từ C đến chợ là
+F TG(3.75,4.5,3,'D').F('A n.,B sw.,C se.,D s.',{tg:'ABC',ds:'A D',an:'B A D - 0.45,D A C - 0.55'})
+* $2$ km
+- $3$ km
+- $2,5$ km
+- $1,5$ km
+V 5*4/10
+E $[DB|DC] = [6|4] = [3|2]$ nên $DB = 3$ km, $DC = 2$ km. Quãng đường ngắn hơn là $DC = 2$ km.
+#VD t3 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 6$ cm, $AC = 10$ cm. Trên cạnh BC lấy điểm D sao cho $DB = 3$ cm, $DC = 5$ cm. Kẻ DE // AC (E thuộc AB), DF // AB (F thuộc AC) như hình vẽ. Tứ giác AEDF là
+F TG(4.2,3.15,5.25,'D').on('E','A','B',5/8).on('F','A','C',3/8).F('A n,B sw,C se,D s,E w,F ne',{tg:'ABC',sg:'A D,D E,D F'})
+* hình thoi
+- hình chữ nhật
+- hình vuông
+- hình bình hành không phải là hình thoi
+V [ok(d(A,E),d(E,D))&&ok(d(A,F),d(F,D))&&par(A,E,D,F),ang(E,A,F)===90,false,!ok(d(A,E),d(A,F))]
+E $[DB|DC] = [3|5] = [AB|AC]$ nên AD là tia phân giác của góc A. AEDF có các cạnh đối song song nên là hình bình hành, lại có đường chéo AD là tia phân giác của góc A nên là hình thoi.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có trung tuyến AM, $BC = 12$ cm, $AM = 9$ cm. Tia phân giác của góc AMB cắt AB tại D, tia phân giác của góc AMC cắt AC tại E; DE cắt AM tại I (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({B:[0,0],C:[4.4,0],M:[2.2,0],A:[1.5,3.225]}).on('D','A','B',0.6).on('E','A','C',0.6).X('I','D','E','A','M').F('A n,B sw,C se,M s,D w,E ne,I ne',{tg:'ABC',sg:'A M,M D,M E,D E',an:'A M D - 0.4,D M B - 0.5,E M A - 0.4,C M E - 0.5'})
++ $[DA|DB] = [3|2]$. || $MB = 6$ cm, $[DA|DB] = [MA|MB] = [9|6] = [3|2]$.
+- $[AE|AC] = [2|5]$. || $[EA|EC] = [MA|MC] = [3|2]$ nên $[AE|AC] = [3|5]$.
++ I là trung điểm của DE. || DE // BC; $<IDM> = <DMB> = <DMI>$ nên $ID = IM$, tương tự $IE = IM$.
+- $DE = 9$ cm. || DI // BM nên $[AI|AM] = [AD|AB] = [3|5]$, $IM = [2|5] \cdot 9 = 3{,}6$ (cm), $DE = 2IM = 7{,}2$ cm.
+V [ok(d(D,A)/d(D,B),1.5),ok(d(A,E)/d(A,C),0.4),mid(I,D,E),ok(12*d(D,E)/d(B,C),9)]
+#VD t6 MH,GT,GQ tt
+Q Một mảnh đất hình tam giác ABC có $AB = 30$ m, $AC = 50$ m, $BC = 56$ m, giá đất như nhau ở mọi vị trí. Ông Bình chia đất cho hai con bằng một hàng rào thẳng AD, D thuộc BC (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TG(5.04,2.7,4.5,'D').F('A n,B sw,C se,D s',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'A D'})
+- Nếu AD là tia phân giác của góc A thì $DB = 28$ m. || $[DB|DC] = [30|50] = [3|5]$ nên $DB = [3|8] \cdot 56 = 21$ (m).
++ Nếu AD là tia phân giác của góc A thì phần đất ACD có diện tích lớn hơn phần đất ABD. || $[S_{ACD}|S_{ABD}] = [DC|DB] = [5|3] > 1$.
++ Muốn hai phần đất có diện tích bằng nhau thì $DB = 28$ m. || Hai phần có chung đường cao từ A nên diện tích bằng nhau khi $DB = DC = 28$ m.
+- Nếu mảnh đất trị giá $1,6$ tỉ đồng và AD là tia phân giác của góc A thì phần đất ABD trị giá $0,8$ tỉ đồng. || Phần đất ABD chiếm $[3|8]$ mảnh đất nên trị giá $[3|8] \cdot 1{,}6 = 0{,}6$ (tỉ đồng).
+V [ok(56*3/8,28),5>3,ok(56/2,28),ok(1.6*3/8,0.8)]
+#VDC t5 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 14$ cm, $AC = 21$ cm, đường phân giác AD. Trên đoạn AD lấy điểm I là trung điểm của AD; đường thẳng BI cắt AC tại E (hình vẽ). Độ dài đoạn AE bằng bao nhiêu xentimét?
+F TG(4.8,2.76,4.14,'D').on('I','A','D').X('E','B','I','A','C').F('A n,B sw,C se,D s,I e,E ne',{u:64,tg:'ABC',sg:'A D,B E'})
+A 6
+V 21*d(A,E)/d(A,C)
+E $[DB|DC] = [14|21] = [2|3]$. Kẻ DK // BE (K thuộc AC). Trong tam giác ADK, I là trung điểm của AD, IE // DK nên $AE = EK$.
+E Trong tam giác CBE, DK // BE nên $[EK|KC] = [BD|DC] = [2|3]$, $KC = 1{,}5EK$. Do đó $AC = AE + EK + KC = 3{,}5AE$, $AE = 21 : 3{,}5 = 6$ (cm).
+#VD t2 TD,GT,GQ
+Q Tam giác ABC có chu vi $36$ cm, đường phân giác AD với $DB = 4$ cm, $DC = 5$ cm (hình vẽ). Độ dài cạnh AC bằng bao nhiêu xentimét?
+F TG(2.7,3.6,4.5,'D').F('A n,B sw,C se,D s',{tg:'ABC',sg:'A D',an:'B A D - 0.6,D A C - 0.7'})
+A 15
+V (36-9)*5/9
+E $BC = 9$ cm nên $AB + AC = 27$ cm. $[AB|AC] = [DB|DC] = [4|5]$ nên $AC = [5|9] \cdot 27 = 15$ (cm).
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 9$ cm, $AC = 12$ cm, đường phân giác AD. Kẻ DH vuông góc với AB tại H, DK vuông góc với AC tại K. Biết $DH = 4$ cm (hình vẽ). Diện tích tam giác ABC bằng bao nhiêu xentimét vuông?
+F TG(3.97,3.78,5.04,'D').H('H','D','A','B').H('K','D','A','C').F('A n,B sw,C se,D s,H w,K ne',{tg:'ABC',sg:'A D,D H,D K',an:'A H D v,D K C v'})
+A 42
+V (9+12)*4/2
+E D thuộc tia phân giác của góc A nên $DK = DH = 4$ cm. $S_{ABC} = S_{ABD} + S_{ACD} = [1|2] \cdot 9 \cdot 4 + [1|2] \cdot 12 \cdot 4 = 42$ (cm$^2$).
+#VD t6 MH,GT,GQ tt
+Q Hai con đường AB và AC gặp nhau tại A, một con đường thứ ba nối B với C dài $2,1$ km. Người ta đặt một cây xăng tại D trên đường BC sao cho D cách đều hai đường AB và AC (hình vẽ). Biết $AB = 1,5$ km và $AC = 2$ km. Cây xăng cách B bao nhiêu kilômét (tính dọc theo đường BC)?
+F TG(4.41,3.15,4.2,'D').F('A n.,B sw.,C se.,D s.',{tg:'ABC',tx:[[0.05,1.7,'1,5 km'],[3.6,1.7,'2 km']]})
+A 0,9
+V 2.1*1.5/3.5
+E D cách đều hai cạnh của góc BAC và nằm trong góc nên AD là tia phân giác của góc A. $[DB|DC] = [1{,}5|2] = [3|4]$, do đó $DB = [3|7] \cdot 2{,}1 = 0{,}9$ (km).

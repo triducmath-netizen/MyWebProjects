@@ -1,0 +1,327 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 9. Dấu hiệu chia hết",
+  "exams": [
+    {
+      "slug": "toan6-bai9-dau-hieu-chia-het-kha-01",
+      "title": "Bài 9. Dấu hiệu chia hết — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): kết hợp nhiều dấu hiệu chia hết, tìm chữ số chưa biết, lập số theo điều kiện và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết số chia hết cho 3, cho 9",
+          "kien_thuc": "Dấu hiệu chia hết cho 9, cho 3",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong các số sau, số nào chia hết cho cả $2$, $3$ và $5$?",
+          "options": [
+            "$1\\,740$",
+            "$1\\,725$",
+            "$1\\,730$",
+            "$1\\,734$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "[1740,1725,1730,1734][([1740,1725,1730,1734].map(x=>x%2===0&&x%3===0&&x%5===0)).indexOf(true)]",
+          "explanation": "Số chia hết cho cả $2$ và $5$ có tận cùng là $0$: chỉ có $1\\,740$ và $1\\,730$. Tổng các chữ số của $1\\,740$ là $12 \\ \\vdots\\  3$, của $1\\,730$ là $11 \\not\\vdots\\  3$. Vậy chọn $1\\,740$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét tính chia hết của tổng, hiệu và số dư",
+          "kien_thuc": "Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Không thực hiện phép tính, hãy cho biết hiệu nào sau đây **không** chia hết cho $5$.",
+          "options": [
+            "$1\\,995 - 1\\,930$",
+            "$2\\,020 - 945$",
+            "$2\\,025 - 1\\,954$",
+            "$3\\,000 - 1\\,235$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$2\\,025 \\ \\vdots\\  5$ nhưng $1\\,954 \\not\\vdots\\  5$ nên $(2\\,025 - 1\\,954) \\not\\vdots\\  5$. Trong các hiệu còn lại, cả số bị trừ và số trừ đều có tận cùng là $0$ hoặc $5$ nên hiệu chia hết cho $5$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm chữ số chưa biết",
+          "kien_thuc": "Thay chữ số để được số chia hết cho 2, 3, 5, 9",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu chữ số thay được cho dấu $*$ để số $\\overline{5*2}$ chia hết cho $3$?",
+          "options": [
+            "$4$",
+            "$2$",
+            "$10$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).filter(c=>(502+10*c)%3===0).length})()",
+          "explanation": "Tổng các chữ số là $5 + * + 2 = 7 + *$. Tổng này chia hết cho $3$ khi $* \\in  \\{2; 5; 8\\}$: $9$; $12$; $15$. Vậy có $3$ chữ số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét tính chia hết của tổng, hiệu và số dư",
+          "kien_thuc": "Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Yêu cầu vận dụng: số dư khi chia cho 9 bằng số dư của tổng các chữ số",
+          "prompt": "Số $3\\,527$ chia cho $9$ có số dư là",
+          "options": [
+            "$1$",
+            "$8$",
+            "$7$",
+            "$5$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "3527%9",
+          "explanation": "Một số bằng tổng các chữ số của nó cộng với một số chia hết cho $9$. Tổng các chữ số của $3\\,527$ là $3 + 5 + 2 + 7 = 17$, chia cho $9$ dư $8$ nên $3\\,527$ chia cho $9$ dư $8$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số thoả mãn điều kiện chia hết",
+          "kien_thuc": "Lập số từ các chữ số cho trước, đếm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng cả ba chữ số $2; 5; 8$ viết các số có ba chữ số khác nhau. Có bao nhiêu số chia hết cho $2$?",
+          "options": [
+            "$2$",
+            "$4$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),eqs=(a,b)=>JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort());return rg(100,999).filter(x=>eqs(dig(x),[2,5,8])&&x%2===0).length})()",
+          "explanation": "Chữ số tận cùng là $2$ hoặc $8$. Các số đó là $582; 852; 258; 528$, có $4$ số. Phương án C đếm tất cả các số lập được. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết số chia hết cho 3, cho 9",
+          "kien_thuc": "Dấu hiệu chia hết cho 9, cho 3",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khẳng định nào sau đây đúng?",
+          "options": [
+            "Mọi số chia hết cho $3$ đều chia hết cho $9$",
+            "Mọi số có chữ số tận cùng là $3$ đều chia hết cho $3$",
+            "Mọi số có chữ số tận cùng là $9$ đều chia hết cho $9$",
+            "Mọi số chia hết cho $9$ đều chia hết cho $3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$x = 9k = 3 \\cdot (3k)$ nên $x \\ \\vdots\\  3$. Các khẳng định khác sai: $12 \\ \\vdots\\  3$ nhưng $12 \\not\\vdots\\  9$; số $13$ không chia hết cho $3$; số $19$ không chia hết cho $9$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng xếp $1\\,314$ quả trứng vào các hộp giống nhau, vừa hết không thừa quả nào. Loại hộp nào sau đây **không** thể dùng?",
+          "options": [
+            "Hộp $5$ quả",
+            "Hộp $2$ quả",
+            "Hộp $3$ quả",
+            "Hộp $9$ quả"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$1\\,314$ có tận cùng là $4$ nên chia hết cho $2$, không chia hết cho $5$. Tổng các chữ số là $9$ nên $1\\,314$ chia hết cho $9$ và cho $3$. Vậy không thể dùng hộp $5$ quả. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Biển số xe của bác Hùng có bốn chữ số $\\overline{72a5}$. Biết số đó chia hết cho $9$, chữ số $a$ là",
+          "options": [
+            "$5$",
+            "$2$",
+            "$4$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).filter(a=>(7205+10*a)%9===0)[0]})()",
+          "explanation": "Tổng các chữ số là $7 + 2 + a + 5 = 14 + a$. Vì $14 \\le  14 + a \\le  23$ và tổng chia hết cho $9$ nên $14 + a = 18$, suy ra $a = 4$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm chữ số chưa biết",
+          "kien_thuc": "Thay chữ số để được số chia hết cho 2, 3, 5, 9",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho số $n = \\overline{63x}$ với $x$ là chữ số. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Có đúng $4$ chữ số $x$ để $n \\ \\vdots\\  2$.",
+            "Nếu $n \\ \\vdots\\  9$ thì $x = 0$ hoặc $x = 9$.",
+            "Có đúng một chữ số $x$ để $n$ chia hết cho cả $2$ và $5$.",
+            "Nếu $n \\ \\vdots\\  5$ thì $n \\ \\vdots\\  3$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),eqs=(a,b)=>JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort());return (L=>[L.filter(x=>(630+x)%2===0).length===4,eqs(L.filter(x=>(630+x)%9===0),[0,9]),L.filter(x=>(630+x)%10===0).length===1,L.every(x=>(630+x)%5||(630+x)%3===0)])(rg(0,9))})()",
+          "explanation": "a) Sai. $x \\in  \\{0; 2; 4; 6; 8\\}$, có $5$ chữ số.\nb) Đúng. Tổng các chữ số là $9 + x$, chia hết cho $9$ khi $x = 0$ hoặc $x = 9$.\nc) Đúng. $n$ phải có tận cùng là $0$ nên $x = 0$.\nd) Sai. Với $x = 5$ thì $635 \\ \\vdots\\  5$ nhưng tổng các chữ số là $14 \\not\\vdots\\  3$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Kho hàng có bốn lô bút với số lượng ghi ở bảng bên. Bút được đóng thành các hộp như nhau. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-09/kha-cau-10.svg",
+          "options": [
+            "Lô $A$ đóng vừa hết vào các hộp $9$ cái.",
+            "Gộp lô $A$ và lô $B$ thì đóng vừa hết vào các hộp $9$ cái.",
+            "Gộp lô $B$ và lô $C$ thì đóng vừa hết vào các hộp $3$ cái.",
+            "Có đúng ba lô đóng vừa hết vào các hộp $5$ cái."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const D=[[\"A\",\"B\",\"C\",\"D\"],[\"1 350\",\"2 412\",\"1 235\",\"3 105\"]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (t=>[t[0]%9===0,(t[0]+t[1])%9===0,(t[1]+t[2])%3===0,t.filter(x=>x%5===0).length===3])(D[1].map(s=>Number(String(s).replace(/\\D/g,''))))})()",
+          "explanation": "a) Đúng. $1 + 3 + 5 + 0 = 9 \\ \\vdots\\  9$ nên $1\\,350 \\ \\vdots\\  9$.\nb) Đúng. $2 + 4 + 1 + 2 = 9$ nên $2\\,412 \\ \\vdots\\  9$; cả hai số hạng chia hết cho $9$ thì tổng chia hết cho $9$.\nc) Sai. $2\\,412 \\ \\vdots\\  3$ nhưng $1 + 2 + 3 + 5 = 11 \\not\\vdots\\  3$ nên $1\\,235 \\not\\vdots\\  3$, tổng không chia hết cho $3$.\nd) Đúng. Các số $1\\,350$; $1\\,235$; $3\\,105$ có tận cùng là $0$ hoặc $5$; số $2\\,412$ thì không."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Nhận biết số chia hết cho 2, cho 5",
+          "kien_thuc": "Dấu hiệu chia hết cho 2, cho 5",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số chia hết cho cả $2$ và $5$?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(10,99).filter(x=>x%10===0).length})()",
+          "explanation": "Các số đó có tận cùng là $0$: $10; 20; 30; \\ldots; 90$. Có $9$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm chữ số chưa biết",
+          "kien_thuc": "Thay chữ số để được số chia hết cho 2, 3, 5, 9",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết số $\\overline{4a7b}$ chia hết cho cả $2$, $5$ và $9$. Tính $a + b$.",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (L=>L.length===1?L[0]:L)(rg(0,9).flatMap(a=>rg(0,9).filter(b=>(4070+100*a+b)%90===0).map(b=>a+b)))})()",
+          "explanation": "Số chia hết cho cả $2$ và $5$ nên $b = 0$. Tổng các chữ số là $4 + a + 7 + 0 = 11 + a$, chia hết cho $9$ nên $11 + a = 18$, $a = 7$. Vậy $a + b = 7$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Lập số thoả mãn điều kiện chia hết",
+          "kien_thuc": "Lập số từ các chữ số cho trước, đếm số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số lớn nhất có ba chữ số khác nhau chia hết cho $5$.",
+          "answer": [
+            "985"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return Math.max(...rg(100,999).filter(x=>new Set(dig(x)).size===3&&x%5===0))})()",
+          "explanation": "Để số lớn nhất, chọn chữ số hàng trăm là $9$, hàng chục là $8$. Chữ số tận cùng là $0$ hoặc $5$, chọn $5$. Số cần tìm là $985$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khối 6 có $290$ học sinh đi dã ngoại. Cô phụ trách muốn chia đều học sinh thành $9$ nhóm nhưng không được. Cần thêm ít nhất bao nhiêu học sinh để chia đều được?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).find(k=>(290+k)%9===0)})()",
+          "explanation": "$2 + 9 + 0 = 11$, chia cho $9$ dư $2$ nên $290$ chia cho $9$ dư $2$. Cần thêm ít nhất $9 - 2 = 7$ học sinh ($297$ có tổng các chữ số là $18 \\ \\vdots\\  9$)."
+        }
+      ]
+    }
+  ]
+}

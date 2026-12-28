@@ -1,0 +1,333 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+  "exams": [
+    {
+      "slug": "toan12-bai3-duong-tiem-can-kha-01",
+      "title": "Bài 3. Đường tiệm cận của đồ thị hàm số — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tiệm cận của đồ thị hàm số chứa căn, đếm số tiệm cận, đọc đồ thị và bảng biến thiên, tham số, bài toán về nồng độ, chất phóng xạ, chu vi mảnh vườn.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tiệm cận ngang của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận ngang và giới hạn của hàm số tại vô cực",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ các tiệm cận ngang.",
+          "prompt": "Tất cả các tiệm cận ngang của đồ thị hàm số $y = \\dfrac{\\sqrt{4x^2 + 3}}{x}$ là",
+          "options": [
+            "$y = 2$ và $y = -2$",
+            "$y = 2$",
+            "$y = 4$ và $y = -4$",
+            "$y = 4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Khi $x > 0$: $y = \\sqrt{4 + \\dfrac{3}{x^2}}$ nên $\\lim\\limits_{x \\to  +\\infty } y = 2$. Khi $x < 0$: $y = -\\sqrt{4 + \\dfrac{3}{x^2}}$ nên $\\lim\\limits_{x \\to  -\\infty } y = -2$. Đồ thị có hai tiệm cận ngang $y = 2$ và $y = -2$. Phương án B quên rằng $\\sqrt{x^2} = -x$ khi $x < 0$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm tiệm cận đứng của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận đứng và giới hạn vô cực tại một điểm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ số tiệm cận.",
+          "prompt": "Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{x^2 - 3x + 2}{x^2 - 4x + 3}$ là",
+          "options": [
+            "$3$",
+            "$1$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (f=>[1,3].filter(a=>Math.abs(f(a+1e-6))>1e4).length+new Set([rd(f(1e7),3),rd(f(-1e7),3)]).size)(x=>(x*x-3*x+2)/(x*x-4*x+3))})()",
+          "explanation": "Tập xác định: $\\mathbb{R} \\setminus \\{1; 3\\}$. Ta có $y = \\dfrac{(x - 1)(x - 2)}{(x - 1)(x - 3)} = \\dfrac{x - 2}{x - 3}$ với $x \\ne  1$, $x \\ne  3$. Do đó $\\lim\\limits_{x \\to  1} y = \\dfrac{1}{2}$, $\\lim\\limits_{x \\to  3^+} y = +\\infty $: chỉ có một tiệm cận đứng $x = 3$. Tiệm cận ngang là $y = 1$. Tổng số là $2$. Phương án A tính cả $x = 1$ là tiệm cận đứng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận đứng của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận đứng và giới hạn vô cực tại một điểm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận đứng.",
+          "prompt": "Đồ thị hàm số $y = \\dfrac{\\sqrt{x + 4} - 2}{x^2 + x}$ có tất cả các tiệm cận đứng là",
+          "options": [
+            "$x = 0$",
+            "$x = 0$ và $x = -1$",
+            "$x = -4$",
+            "$x = -1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Tập xác định: $x \\ge  -4$, $x \\ne  0$, $x \\ne  -1$. Nhân liên hợp: $y = \\dfrac{x}{x(x + 1)(\\sqrt{x + 4} + 2)} = \\dfrac{1}{(x + 1)(\\sqrt{x + 4} + 2)}$.\nDo đó $\\lim\\limits_{x \\to  0} y = \\dfrac{1}{4}$ nên $x = 0$ không là tiệm cận đứng; $\\lim\\limits_{x \\to  -1^+} y = +\\infty $ nên $x = -1$ là tiệm cận đứng. Phương án B chỉ xét mẫu bằng $0$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết tiệm cận qua đồ thị, bảng biến thiên",
+          "kien_thuc": "Hình ảnh hình học của các đường tiệm cận",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đồ thị hàm số $y = f(x)$ như hình bên có tiệm cận xiên là đường thẳng",
+          "image": "hinh/bai-03/kha-cau-04.svg",
+          "options": [
+            "$y = x - 1$",
+            "$y = x + 1$",
+            "$y = -x + 1$",
+            "$x = 1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Đồ thị tiến sát đường thẳng (nét đứt) đi qua hai điểm $(0; 1)$ và $(-1; 0)$ khi $x \\to  \\pm\\infty $. Đường thẳng đó có phương trình $y = x + 1$. Đường thẳng $x = 1$ ở phương án D là tiệm cận đứng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \\dfrac{x + 1}{x^2 - 2x + m}$ có đúng hai tiệm cận đứng.",
+          "options": [
+            "$m < 1$",
+            "$m > 1$",
+            "$m < 1$ và $m \\ne  -3$",
+            "$m \\le  1$ và $m \\ne  -3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Đồ thị có hai tiệm cận đứng khi mẫu $x^2 - 2x + m$ có hai nghiệm phân biệt đều khác $-1$: $\\Delta' = 1 - m > 0$ và $(-1)^2 - 2 \\cdot  (-1) + m \\ne  0$, tức là $m < 1$ và $m \\ne  -3$. Khi $m = -3$: $y = \\dfrac{x + 1}{(x + 1)(x - 3)}$ chỉ có một tiệm cận đứng $x = 3$. Phương án A bỏ sót trường hợp này. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tìm giá trị của tham số $m$ để tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2 + mx + 1}{x - 1}$ đi qua điểm $A(1; 4)$.",
+          "options": [
+            "$m = 3$",
+            "$m = 2$",
+            "$m = 4$",
+            "$m = -2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Chia tử cho mẫu: $y = x + m + 1 + \\dfrac{m + 2}{x - 1}$. Với $m \\ne  -2$, tiệm cận xiên là $y = x + m + 1$. Đường thẳng đi qua $A(1; 4)$ khi $4 = 1 + m + 1$, tức là $m = 2$ (thoả mãn). Phương án A do lấy nhầm tiệm cận xiên là $y = x + m$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận.",
+          "prompt": "Khối lượng còn lại của một mẫu chất phóng xạ sau $t$ ngày được cho bởi $m(t) = 20e^{-0{,}02t}$ (gam), $t \\ge  0$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Đồ thị có tiệm cận ngang $y = 20$: sau thời gian rất dài, khối lượng còn lại gần bằng $20$ gam",
+            "Đồ thị có tiệm cận đứng $t = 0$: ban đầu khối lượng chất phóng xạ lớn vô hạn",
+            "Đồ thị không có tiệm cận: khối lượng giảm đều mỗi ngày $0{,}02$ gam",
+            "Đồ thị có tiệm cận ngang $y = 0$: sau thời gian rất dài, khối lượng còn lại gần bằng $0$ gam"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$\\lim\\limits_{t \\to  +\\infty } 20e^{-0{,}02t} = 0$ nên đồ thị có tiệm cận ngang $y = 0$, nghĩa là sau thời gian rất dài lượng chất phóng xạ còn lại gần như bằng $0$. Phương án A nhầm với khối lượng ban đầu $m(0) = 20$; vì $m(0)$ hữu hạn nên $t = 0$ không là tiệm cận đứng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm tiệm cận xiên của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận xiên và cách xác định hệ số $a$, $b$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ tiệm cận xiên.",
+          "prompt": "Khi $x \\to  +\\infty $, đồ thị hàm số $y = \\sqrt{x^2 + 4x}$ có tiệm cận xiên là đường thẳng",
+          "options": [
+            "$y = x + 2$",
+            "$y = x + 4$",
+            "$y = x$",
+            "$y = -x - 2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$a = \\lim\\limits_{x \\to  +\\infty } \\dfrac{\\sqrt{x^2 + 4x}}{x} = \\lim\\limits_{x \\to  +\\infty } \\sqrt{1 + \\dfrac{4}{x}} = 1$; $b = \\lim\\limits_{x \\to  +\\infty } \\left(\\sqrt{x^2 + 4x} - x\\right) = \\lim\\limits_{x \\to  +\\infty } \\dfrac{4x}{\\sqrt{x^2 + 4x} + x} = \\dfrac{4}{1 + 1} = 2$. Vậy tiệm cận xiên khi $x \\to  +\\infty $ là $y = x + 2$. Phương án D là tiệm cận xiên khi $x \\to  -\\infty $. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Nhận biết tiệm cận qua đồ thị, bảng biến thiên",
+          "kien_thuc": "Hình ảnh hình học của các đường tiệm cận",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{-1; 2\\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-03/kha-cau-09.svg",
+          "options": [
+            "Đường thẳng $x = -1$ là tiệm cận đứng của đồ thị hàm số.",
+            "Đường thẳng $x = 2$ không phải là tiệm cận đứng vì $\\lim\\limits_{x \\to  2^-} f(x) = 5$.",
+            "Đồ thị hàm số có đúng hai tiệm cận ngang.",
+            "Đồ thị hàm số $g(x) = \\dfrac{1}{f(x)}$ có hai tiệm cận ngang $y = 1$ và $y = \\dfrac{1}{3}$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(L=>[!isFinite(L.a[0])||!isFinite(L.a[1]),isFinite(L.b[0])&&isFinite(L.b[1]),new Set(L.v).size===2,1/L.v[0]===1&&1/L.v[1]===1/3])({a:[1/0,-1/0],b:[5,-1/0],v:[1,3]})",
+          "explanation": "a) Đúng. $\\lim\\limits_{x \\to  -1^-} f(x) = +\\infty $ (và $\\lim\\limits_{x \\to  -1^+} f(x) = -\\infty $) nên $x = -1$ là tiệm cận đứng.\nb) Sai. Chỉ cần một giới hạn một bên bằng vô cực: $\\lim\\limits_{x \\to  2^+} f(x) = -\\infty $ nên $x = 2$ vẫn là tiệm cận đứng.\nc) Đúng. $\\lim\\limits_{x \\to  -\\infty } f(x) = 1$, $\\lim\\limits_{x \\to  +\\infty } f(x) = 3$ nên có hai tiệm cận ngang $y = 1$ và $y = 3$.\nd) Đúng. $\\lim\\limits_{x \\to  -\\infty } g(x) = \\dfrac{1}{1} = 1$ và $\\lim\\limits_{x \\to  +\\infty } g(x) = \\dfrac{1}{3}$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ các tiệm cận; mảnh vườn là hình chữ nhật đơn giản.",
+          "prompt": "Một mảnh vườn hình chữ nhật có diện tích $100$ m$^2$, độ dài một cạnh là $x$ (m), $x > 0$. Gọi $P(x)$ (m) là chu vi của mảnh vườn. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$P(x) = 2x + \\dfrac{200}{x}$.",
+            "Đồ thị hàm số $y = P(x)$ có tiệm cận đứng $x = 0$.",
+            "Đồ thị hàm số $y = P(x)$ có tiệm cận xiên $y = 2x + 200$.",
+            "Khi cạnh $x$ rất lớn, chu vi mảnh vườn gần bằng $2x$ nhưng luôn lớn hơn $2x$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (P=>[[4,5,20].every(x=>nr(2*(x+100/x),2*x+200/x)),P(1e-6)>1e5,nr(P(1e6)-2e6,200,1),P(1e6)>2e6&&nr(P(1e6)-2e6,0,1e-2)])(x=>2*(x+100/x))})()",
+          "explanation": "a) Đúng. Cạnh còn lại dài $\\dfrac{100}{x}$ (m) nên $P(x) = 2\\left(x + \\dfrac{100}{x}\\right) = 2x + \\dfrac{200}{x}$.\nb) Đúng. $\\lim\\limits_{x \\to  0^+} \\left(2x + \\dfrac{200}{x}\\right) = +\\infty $ nên $x = 0$ là tiệm cận đứng.\nc) Sai. $\\lim\\limits_{x \\to  +\\infty } \\left[P(x) - 2x\\right] = \\lim\\limits_{x \\to  +\\infty } \\dfrac{200}{x} = 0$ nên tiệm cận xiên là $y = 2x$.\nd) Đúng. $P(x) - 2x = \\dfrac{200}{x} > 0$ và dần tới $0$ khi $x \\to  +\\infty $: cạnh còn lại rất nhỏ nên chu vi gần bằng hai lần cạnh $x$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Gọi $I$ là giao điểm của hai đường tiệm cận của đồ thị hàm số $y = \\dfrac{2x - 1}{x - m}$ ($m$ là tham số dương, $m \\ne  \\dfrac{1}{2}$). Tìm $m$ để $OI = 2\\sqrt{5}$, với $O$ là gốc toạ độ.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(m=>m>0&&m*m+4===20)[0]})()",
+          "explanation": "Đồ thị có tiệm cận đứng $x = m$, tiệm cận ngang $y = 2$ nên $I(m; 2)$. $OI = \\sqrt{m^2 + 4} = 2\\sqrt{5} \\Leftrightarrow m^2 + 4 = 20 \\Leftrightarrow m = \\pm 4$. Vì $m > 0$ nên $m = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm tiệm cận ngang của đồ thị hàm số",
+          "kien_thuc": "Đường tiệm cận ngang và giới hạn của hàm số tại vô cực",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Hàm số f(x) không có công thức cụ thể để vẽ.",
+          "prompt": "Cho hàm số $y = f(x)$ có $\\lim\\limits_{x \\to  +\\infty } f(x) = 3$ và $\\lim\\limits_{x \\to  -\\infty } f(x) = -1$. Đồ thị hàm số $g(x) = \\dfrac{2f(x) + 1}{f(x) - 1}$ có hai tiệm cận ngang $y = a$ và $y = b$. Tính $a + b$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(h=>h(3)+h(-1))(u=>(2*u+1)/(u-1))",
+          "explanation": "$\\lim\\limits_{x \\to  +\\infty } g(x) = \\dfrac{2 \\cdot  3 + 1}{3 - 1} = \\dfrac{7}{2}$; $\\lim\\limits_{x \\to  -\\infty } g(x) = \\dfrac{2 \\cdot  (-1) + 1}{-1 - 1} = \\dfrac{1}{2}$. Hai tiệm cận ngang là $y = \\dfrac{7}{2}$ và $y = \\dfrac{1}{2}$ nên $a + b = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về đường tiệm cận",
+          "kien_thuc": "Ý nghĩa thực tiễn của các đường tiệm cận",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một bể đang chứa $500$ lít nước tinh khiết. Người ta bơm vào bể nước muối có nồng độ $20$ gam/lít với tốc độ $25$ lít/phút và khuấy đều (bể đủ lớn, không có nước chảy ra). Sau thời gian đủ dài, nồng độ muối trong bể tăng dần tới gần giá trị bao nhiêu gam/lít?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "Math.round(500*1e9/(500+25*1e9))",
+          "explanation": "Sau $t$ phút, trong bể có $500 + 25t$ (lít) nước và $20 \\cdot  25t = 500t$ (gam) muối. Nồng độ muối là $C(t) = \\dfrac{500t}{500 + 25t} = \\dfrac{20t}{20 + t}$ (gam/lít). Vì $\\lim\\limits_{t \\to  +\\infty } C(t) = 20$ nên đồ thị hàm số $C(t)$ có tiệm cận ngang $y = 20$: nồng độ muối tăng dần tới gần $20$ gam/lít."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm tham số để đồ thị có tiệm cận thoả mãn điều kiện",
+          "kien_thuc": "Điều kiện của tham số về các đường tiệm cận",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tính tổng tất cả các giá trị của tham số $m$ để đồ thị hàm số $y = \\dfrac{x - 1}{x^2 - 2mx + m + 2}$ có đúng một tiệm cận đứng.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(m=>{const r=rts(1,-2*m,m+2);return r.length===1||(r.length===2&&r.some(x=>ok(x,1)))}).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Xét mẫu $g(x) = x^2 - 2mx + m + 2$, $\\Delta' = m^2 - m - 2$.\nTrường hợp 1: $g(x)$ có nghiệm kép: $m^2 - m - 2 = 0 \\Leftrightarrow m = -1$ hoặc $m = 2$. Khi đó mẫu là $(x + 1)^2$ hoặc $(x - 2)^2$, đồ thị có đúng một tiệm cận đứng (thoả mãn).\nTrường hợp 2: $g(x)$ có hai nghiệm phân biệt, trong đó một nghiệm là $x = 1$: $g(1) = 3 - m = 0 \\Leftrightarrow m = 3$. Khi đó $y = \\dfrac{x - 1}{(x - 1)(x - 5)}$ có đúng một tiệm cận đứng $x = 5$ (thoả mãn).\nVậy $m \\in  \\{-1; 2; 3\\}$, tổng bằng $4$."
+        }
+      ]
+    }
+  ]
+}

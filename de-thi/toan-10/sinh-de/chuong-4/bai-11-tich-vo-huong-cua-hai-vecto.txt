@@ -1,0 +1,338 @@
+@chapter Chương IV. Vectơ
+@topic Bài 11. Tích vô hướng của hai vectơ
+@file bai-11-tich-vo-huong-cua-hai-vecto
+@slug bai11-tich-vo-huong-cua-hai-vecto
+@hinh bai-11
+@t1 Xác định góc giữa hai vectơ | Góc giữa hai vectơ
+@t2 Tính tích vô hướng theo định nghĩa | Định nghĩa tích vô hướng
+@t3 Tính tích vô hướng, góc bằng toạ độ | Biểu thức toạ độ của tích vô hướng
+@t4 Sử dụng tính chất của tích vô hướng, điều kiện vuông góc | Tính chất của tích vô hướng
+@t5 Ứng dụng tích vô hướng vào hình học | Tích vô hướng trong tam giác, tứ giác, tập hợp điểm
+@t6 Tính công của lực, bài toán thực tế | Vận dụng tích vô hướng trong thực tế
+
+## tb DBCAACDB góc giữa hai vectơ, định nghĩa và biểu thức toạ độ của tích vô hướng, công của một lực.
+#NB t2 TD
+Q Cho hai vectơ $«u»$, $«v»$ đều khác $«0»$. Khẳng định nào sau đây đúng?
+* $«u» · «v» = |«u»| · |«v»| · cos(«u», «v»)$
+- $«u» · «v» = |«u»| · |«v»|$
+- $«u» · «v» = |«u»| · |«v»| · sin(«u», «v»)$
+- $«u» · «v» = |«u» · «v»| · cos(«u», «v»)$
+E Đây là định nghĩa tích vô hướng: $«u» · «v» = |«u»| · |«v»| · cos(«u», «v»)$.
+#NB t3 TD
+Q Trong mặt phẳng toạ độ $Oxy$, tích vô hướng của hai vectơ $«u» = (x; y)$ và $«v» = (x'; y')$ bằng
+* $xx' + yy'$
+- $xy' + x'y$
+- $xx' - yy'$
+- $(xx'; yy')$
+V (([x,y],[a,b])=>[x*a+y*b,x*b+a*y,x*a-y*b,NaN].map(v=>ok(v,tvh([x,y],[a,b]))))([2,3],[5,-1])
+E Biểu thức toạ độ của tích vô hướng là $«u» · «v» = xx' + yy'$. Tích vô hướng là một số, không phải một vectơ nên phương án @4 sai.
+#NB t4 TD
+Q Hai vectơ $«u»$, $«v»$ đều khác $«0»$ vuông góc với nhau khi và chỉ khi
+* $«u» · «v» = 0$
+- $«u» · «v» = 1$
+- $«u» · «v» = -1$
+- $«u» · «v» = |«u»| · |«v»|$
+E $«u» ⊥ «v»$ khi $(«u», «v») = 90°$, $cos 90° = 0$ nên $«u» · «v» = 0$. Phương án @4 xảy ra khi hai vectơ cùng hướng.
+#TH t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $«u» = (2; -3)$ và $«v» = (4; 1)$. Tích vô hướng $«u» · «v»$ bằng
+* $5$
+- $11$
+- $-10$
+- $-5$
+V tvh([2,-3],[4,1])
+E $«u» · «v» = 2 · 4 + (-3) · 1 = 8 - 3 = 5$. Phương án @2 quên dấu âm của $-3$.
+#TH t1 TD
+Q Cho tam giác đều ABC như hình bên. Góc giữa hai vectơ $«AB»$ và $«BC»$ bằng
+F {p:{A:[1.6,2.7713,'n'],B:[0,0,'sw'],C:[3.2,0,'se']},sg:['C A'],vc:['A B','B C'],u:52}
+* $120°$
+- $60°$
+- $90°$
+- $30°$
+V rd(Math.acos(tvh([-1,-Math.sqrt(3)],[2,0])/4)*180/Math.PI,6)
+E Lấy điểm D sao cho $«BD» = «AB»$ (B là trung điểm của AD). Khi đó $(«AB», «BC») = («BD», «BC») = <DBC> = 180° - 60° = 120°$. Phương án @2 lấy nhầm góc ABC, đó là góc giữa $«BA»$ và $«BC»$.
+#TH t2 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 4$, $|«b»| = 3$, $(«a», «b») = 60°$. Tích vô hướng $«a» · «b»$ bằng
+* $6$
+- $12$
+- $6√{3}$
+- $-6$
+V [6,12,6*Math.sqrt(3),-6].map(x=>ok(x,12*cd(60)))
+E $«a» · «b» = 4 · 3 · cos 60° = 12 · \dfrac{1}{2} = 6$. Phương án @3 dùng nhầm $sin 60°$.
+#TH t1 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, góc giữa hai vectơ $«u» = (1; √{3})$ và $«v» = (2; 0)$ bằng
+* $60°$
+- $30°$
+- $45°$
+- $120°$
+V rd(Math.acos(tvh([1,Math.sqrt(3)],[2,0])/4)*180/Math.PI,6)
+E $cos(«u», «v») = \dfrac{1 · 2 + √{3} · 0}{√{1 + 3} · √{4 + 0}} = \dfrac{2}{4} = \dfrac{1}{2}$. Vậy $(«u», «v») = 60°$.
+#TH t6 MH,GQ tt
+Q Một người kéo một thùng hàng trượt thẳng từ M đến N dài $10$ m bằng lực $\vec{F}$ không đổi có độ lớn $50$ N, tạo với hướng chuyển động góc $60°$ như hình bên. Công của lực $\vec{F}$ bằng
+F {p:{M:[0,0,'w'],N:[4.4,0,'n'],f:[0.9,1.5588],k1:[-0.8,-0.45],k2:[0,-0.45],k3:[0,0.45],k4:[-0.8,0.45],g1:[-1.1,-0.45],g2:[4.9,-0.45]},fill:['k1 k2 k3 k4'],sg:['k1 k2','k2 k3','k3 k4','k4 k1','g1 g2'],ds:['M N'],vc:['M f >F -1'],an:['N M f 60° 0.4'],u:55}
+* $250$ J
+- $500$ J
+- $433$ J
+- $25$ J
+V rd(500*cd(60),6)
+E Công của lực là $|\vec{F}| · |«MN»| · cos(\vec{F}, «MN») = 50 · 10 · cos 60° = 250$ (J). Phương án @2 bỏ quên góc giữa lực và hướng chuyển động.
+#TH t2 GQ
+Q Cho hình vuông ABCD có cạnh bằng $2$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,2.6,'nw'],B:[2.6,2.6,'ne'],C:[2.6,0,'se'],D:[0,0,'sw']},sg:['A B','B C','C D','D A','A C','B D'],tx:[[1.3,2.87,'2']],u:52}
++ $«AB» · «AD» = 0$. || $AB ⊥ AD$ nên tích vô hướng bằng $0$.
++ $«AB» · «AC» = 4$. || $AC = 2√{2}$, $<BAC> = 45°$ nên $«AB» · «AC» = 2 · 2√{2} · \dfrac{√{2}}{2} = 4$.
+- $«AB» · «CD» = 4$. || $«AB»$, $«CD»$ ngược hướng nên $«AB» · «CD» = 2 · 2 · cos 180° = -4$.
++ $«AC» · «BD» = 0$. || Hai đường chéo của hình vuông vuông góc với nhau.
+V ((A,B,C,D)=>[ok(tvh(vv(A,B),vv(A,D)),0),ok(tvh(vv(A,B),vv(A,C)),4),ok(tvh(vv(A,B),vv(C,D)),4),ok(tvh(vv(A,C),vv(B,D)),0)])([0,2],[2,2],[2,0],[0,0])
+#VD t6 MH,GQ tt
+Q Một hành khách kéo chiếc vali đi thẳng $20$ m trên sàn nằm ngang bằng lực $\vec{F}$ không đổi có độ lớn $40$ N, tạo với hướng chuyển động một góc $α$ $(0° < α < 90°)$. Xét tính đúng sai của các khẳng định sau:
++ Công của trọng lực tác dụng lên vali bằng $0$. || Trọng lực có phương thẳng đứng, vuông góc với hướng chuyển động nên tích vô hướng bằng $0$.
+- Khi $α$ tăng thì công của lực $\vec{F}$ tăng. || Công bằng $40 · 20 · cos α$; khi $α$ tăng từ $0°$ đến $90°$ thì $cos α$ giảm nên công giảm.
++ Khi $α = 30°$, công của lực $\vec{F}$ bằng $400√{3}$ J. || $40 · 20 · cos 30° = 800 · \dfrac{√{3}}{2} = 400√{3}$ (J).
++ Khi $α = 60°$, công của lực $\vec{F}$ bằng $400$ J. || $40 · 20 · cos 60° = 400$ (J).
+V (w=>[ok(tvh([20,0],[0,-100]),0),w(50)>w(40),ok(w(30),400*Math.sqrt(3)),ok(w(60),400)])(a=>tvh([40*cd(a),40*sd(a)],[20,0]))
+#TH t4 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, tìm số thực $m$ để hai vectơ $«a» = (m; 2)$ và $«b» = (3; -6)$ vuông góc với nhau.
+A 4
+V ints(m=>tvh([m,2],[3,-6])===0,-20,20)[0]
+E $«a» ⊥ «b»$ khi $«a» · «b» = 3m - 12 = 0$. Vậy $m = 4$.
+#TH t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 5$ và $«a» · «b» = 7$. Tính $«a» · («a» + 2«b»)$.
+A 39
+V 25+2*7
+E $«a» · («a» + 2«b») = «a»^2 + 2«a» · «b» = |«a»|^2 + 2 · 7 = 25 + 14 = 39$.
+#TH t3 GQ
+N chỉ tính theo toạ độ
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(1; 2)$, $B(4; 3)$, $C(3; 7)$. Tính $«AB» · «AC»$.
+A 11
+V tvh(vv([1,2],[4,3]),vv([1,2],[3,7]))
+E $«AB» = (3; 1)$, $«AC» = (2; 5)$ nên $«AB» · «AC» = 3 · 2 + 1 · 5 = 11$.
+#VD t6 MH,GQ tt
+Q Trong mặt phẳng toạ độ $Oxy$ (đơn vị trên mỗi trục là mét), một vật di chuyển thẳng từ điểm $M(1; 2)$ đến điểm $N(6; 5)$ dưới tác dụng của lực không đổi $\vec{F} = (20; 10)$ (các toạ độ tính theo niutơn). Tính công của lực $\vec{F}$ theo jun.
+A 130
+V tvh([20,10],vv([1,2],[6,5]))
+E $«MN» = (5; 3)$. Công của lực là $\vec{F} · «MN» = 20 · 5 + 10 · 3 = 130$ (J).
+
+## kha ACBDBDCA góc giữa hai vectơ, tính chất của tích vô hướng, ứng dụng vào tam giác và tính công của lực.
+#TH t2 TD
+Q Cho hai vectơ $«u»$, $«v»$ đều khác $«0»$. Đẳng thức $«u» · «v» = -|«u»| · |«v»|$ xảy ra khi và chỉ khi
+* $«u»$ và $«v»$ ngược hướng.
+- $«u»$ và $«v»$ cùng hướng.
+- $«u»$ và $«v»$ vuông góc với nhau.
+- $«u»$ và $«v»$ là hai vectơ đối nhau.
+V ((T)=>[(a,b)=>cp(a,b)&&tvh(a,b)<0,(a,b)=>cp(a,b)&&tvh(a,b)>0,(a,b)=>ok(tvh(a,b),0),(a,b)=>bn(cg(a,b),[0,0])].map(f=>T.every(([a,b])=>f(a,b)===ok(tvh(a,b),-dd(a)*dd(b)))))([[[1,2],[-2,-4]],[[1,2],[-1,-2]],[[1,2],[2,4]],[[1,2],[2,-1]],[[3,0],[-1,2]]])
+E Đẳng thức tương đương với $cos(«u», «v») = -1$, tức là $(«u», «v») = 180°$, hai vectơ ngược hướng. Hai vectơ không cần cùng độ dài nên phương án @4 chưa đủ.
+#TH t1 GQ
+Q Cho tam giác ABC vuông tại A có $<B> = 40°$ như hình bên. Góc giữa hai vectơ $«AB»$ và $«BC»$ bằng
+F {p:{A:[3,0,'se'],B:[0,0,'sw'],C:[3,2.5173,'ne']},sg:['A C'],vc:['A B','B C'],an:['A B C 40° 0.5','B A C v'],u:55}
+* $140°$
+- $40°$
+- $50°$
+- $130°$
+V rd(Math.acos(tvh([-1,0],[cd(40),sd(40)]))*180/Math.PI,6)
+E Lấy điểm D sao cho $«BD» = «AB»$. Khi đó $(«AB», «BC») = («BD», «BC») = <DBC> = 180° - 40° = 140°$. Phương án @2 là góc giữa $«BA»$ và $«BC»$.
+#VD t5 GQ
+N chỉ cần thay số vào định lí côsin
+Q Tam giác ABC có $AB = 5$, $AC = 8$, $BC = 7$. Tích vô hướng $«AB» · «AC»$ bằng
+* $20$
+- $40$
+- $-20$
+- $69$
+V (25+64-49)/2
+E Theo định lí côsin: $BC^2 = AB^2 + AC^2 - 2AB · AC · cos A = AB^2 + AC^2 - 2«AB» · «AC»$. Do đó $«AB» · «AC» = \dfrac{25 + 64 - 49}{2} = 20$. Phương án @2 quên chia cho $2$.
+#TH t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, côsin của góc giữa hai vectơ $«a» = (1; 2)$ và $«b» = (3; -1)$ bằng
+* $\dfrac{√{2}}{10}$
+- $\dfrac{√{2}}{2}$
+- $-\dfrac{√{2}}{10}$
+- $\dfrac{1}{50}$
+V [Math.sqrt(2)/10,Math.sqrt(2)/2,-Math.sqrt(2)/10,1/50].map(x=>ok(x,1/Math.sqrt(50)))
+E $«a» · «b» = 3 - 2 = 1$, $|«a»| = √{5}$, $|«b»| = √{10}$ nên $cos(«a», «b») = \dfrac{1}{√{50}} = \dfrac{1}{5√{2}} = \dfrac{√{2}}{10}$. Phương án @2 tính nhầm $«a» · «b» = 5$.
+#VD t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 2$, $|«b»| = 3$, $(«a», «b») = 120°$. Giá trị của $(«a» + 2«b») · («a» - «b»)$ bằng
+* $-17$
+- $-11$
+- $-14$
+- $-5$
+V ((a,b)=>rd(tvh(cg(a,nh(2,b)),cg(a,nh(-1,b))),6))([2,0],[3*cd(120),3*sd(120)])
+E $«a» · «b» = 2 · 3 · cos 120° = -3$. Khai triển: $(«a» + 2«b») · («a» - «b») = «a»^2 + «a» · «b» - 2«b»^2 = 4 - 3 - 18 = -17$. Phương án @2 lấy nhầm $«a» · «b» = 3$.
+#VD t5 GQ
+N vẽ hình sẽ lộ dạng của tam giác
+Q Trong mặt phẳng toạ độ $Oxy$, cho ba điểm $A(1; 1)$, $B(4; 2)$, $C(3; 5)$. Tam giác ABC là tam giác
+* vuông cân tại B.
+- vuông cân tại A.
+- đều.
+- cân tại C và không vuông.
+V ((A,B,C)=>{const d=(p,q)=>dd(vv(p,q));return [ok(tvh(vv(B,A),vv(B,C)),0)&&ok(d(A,B),d(B,C)),ok(tvh(vv(A,B),vv(A,C)),0)&&ok(d(A,B),d(A,C)),ok(d(A,B),d(B,C))&&ok(d(A,B),d(A,C)),ok(d(C,A),d(C,B))]})([1,1],[4,2],[3,5])
+E $«BA» = (-3; -1)$, $«BC» = (-1; 3)$ nên $«BA» · «BC» = 3 - 3 = 0$, tam giác vuông tại B. Mặt khác $BA = BC = √{10}$. Vậy tam giác ABC vuông cân tại B.
+#TH t4 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, vectơ nào sau đây vuông góc với $«u» = (3; -4)$ và có độ dài bằng $10$?
+* $(8; 6)$
+- $(4; 3)$
+- $(6; -8)$
+- $(-8; 6)$
+V [[8,6],[4,3],[6,-8],[-8,6]].map(v=>tvh(v,[3,-4])===0&&ok(dd(v),10))
+E $(8; 6)$: tích vô hướng với $«u»$ là $24 - 24 = 0$ và độ dài $√{64 + 36} = 10$. Vectơ $(4; 3)$ vuông góc với $«u»$ nhưng có độ dài $5$; hai vectơ còn lại không vuông góc với $«u»$.
+#VD t6 MH,GQ tt
+Q Một thùng hàng có trọng lượng $500$ N được kéo thẳng từ A lên B theo một con dốc dài $8$ m, nghiêng $30°$ so với phương nằm ngang như hình bên. Công của trọng lực $\vec{P}$ tác dụng lên thùng hàng bằng
+F {p:{A:[0,0,'sw'],B:[4.1569,2.4,'ne'],H:[4.1569,0],O:[2.0785,1.2],q:[2.0785,-0.4]},sg:['A H','H B','A B'],vc:['O q >P 1'],an:['H A B 30° 0.6'],tx:[[1.3,1.15,'8 m']],u:55}
+* $-2000$ J
+- $2000$ J
+- $-3464$ J
+- $4000$ J
+V rd(500*8*cd(120),6)
+E $\vec{P}$ hướng thẳng đứng xuống dưới, $«AB»$ hướng lên và tạo với phương thẳng đứng (hướng lên) góc $60°$ nên $(\vec{P}, «AB») = 180° - 60° = 120°$. Công của trọng lực là $500 · 8 · cos 120° = -2000$ (J).
+#VD t5 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(1; 5)$, $B(-1; 1)$, $C(7; 1)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.5,8.5,-1.2,6.2],p:{A:[1,5,'ne'],B:[-1,1,'nw'],C:[7,1,'ne']},sg:['A B','B C','C A'],xt:[-1,1,7],yt:[5],u:34}
++ $«AB» · «AC» = 4$. || $«AB» = (-2; -4)$, $«AC» = (6; -4)$ nên $«AB» · «AC» = -12 + 16 = 4$.
+- Tam giác ABC là tam giác tù. || $«AB» · «AC» = 4 > 0$, $«BA» · «BC» = 16 > 0$, $«CA» · «CB» = 48 > 0$ nên cả ba góc đều nhọn.
++ Trực tâm của tam giác ABC là $H(1; 4)$. || $«AH» · «BC» = (0; -1) · (8; 0) = 0$ và $«BH» · «AC» = (2; 3) · (6; -4) = 12 - 12 = 0$.
++ Diện tích tam giác ABC bằng $16$. || BC song song với trục $Ox$, $BC = 8$, chiều cao kẻ từ A bằng $5 - 1 = 4$ nên $S = \dfrac{1}{2} · 8 · 4 = 16$.
+V ((A,B,C,H)=>[tvh(vv(A,B),vv(A,C))===4,Math.min(tvh(vv(A,B),vv(A,C)),tvh(vv(B,A),vv(B,C)),tvh(vv(C,A),vv(C,B)))<0,tvh(vv(A,H),vv(B,C))===0&&tvh(vv(B,H),vv(A,C))===0,ok(dt([A,B,C]),16)])([1,5],[-1,1],[7,1],[1,4])
+#TH t6 MH,GQ tt
+Q Lực $\vec{F}$ không đổi có độ lớn $100$ N kéo một xe trượt chuyển động thẳng trên mặt đường nằm ngang từ A đến B dài $12$ m và tạo với $«AB»$ góc $60°$. Người ta phân tích $\vec{F} = \vec{F_1} + \vec{F_2}$ với $\vec{F_1}$ cùng hướng với $«AB»$, $\vec{F_2}$ vuông góc với $«AB»$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'s'],B:[4.4,0,'s'],a:[1.2,0],b:[0,2.0785],f:[1.2,2.0785],g1:[-0.5,0],g2:[4.8,0]},sg:['g1 g2'],ds:['b f','a f'],vc:['A f >F 1','A a >F_1 1.3 #1565c0','A b >F_2 -1.5 #1565c0'],an:['a A f 60° 0.3'],u:58}
++ $\vec{F_1}$ có độ lớn $50$ N. || $|\vec{F_1}| = 100 · cos 60° = 50$ (N).
++ Công của lực $\vec{F_2}$ bằng $0$. || $\vec{F_2} ⊥ «AB»$ nên $\vec{F_2} · «AB» = 0$.
++ Công của lực $\vec{F}$ bằng $600$ J. || $\vec{F} · «AB» = \vec{F_1} · «AB» + \vec{F_2} · «AB» = 50 · 12 + 0 = 600$ (J).
+- $\vec{F_2}$ có độ lớn $50$ N. || $|\vec{F_2}| = 100 · sin 60° = 50√{3}$ (N).
+V ((F,s)=>[ok(F[0],50),ok(tvh([0,F[1]],s),0),ok(tvh(F,s),600),ok(F[1],50)])([100*cd(60),100*sd(60)],[12,0])
+#TH t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 3$, $|«b»| = 5$, $|«a» + «b»| = 7$. Tính $«a» · «b»$.
+A 7,5
+V (49-9-25)/2
+E $|«a» + «b»|^2 = «a»^2 + 2«a» · «b» + «b»^2$ nên $49 = 9 + 2«a» · «b» + 25$. Vậy $«a» · «b» = \dfrac{15}{2} = 7,5$.
+#VD t5 GQ
+N hình vẽ sẽ lộ vị trí điểm M
+Q Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A(1; 2)$, $B(6; 2)$. Có hai điểm M thuộc trục hoành sao cho $<AMB> = 90°$. Tính hoành độ của điểm M nằm xa gốc toạ độ hơn.
+A 5
+V Math.max(...ints(t=>tvh(vv([t,0],[1,2]),vv([t,0],[6,2]))===0,-20,20))
+E Gọi $M(t; 0)$. Ta có $«MA» = (1 - t; 2)$, $«MB» = (6 - t; 2)$. $<AMB> = 90°$ khi $(1 - t)(6 - t) + 4 = 0$, tức là $t^2 - 7t + 10 = 0$.
+E Giải ra $t = 2$ hoặc $t = 5$. Điểm nằm xa gốc toạ độ hơn có hoành độ $5$.
+#TH t2 GQ
+N chỉ cần xác định đúng góc giữa hai vectơ
+Q Cho tam giác đều ABC có cạnh bằng $4$. Tính $«AB» · «BC»$.
+A -8
+V rd(16*cd(120),6)
+E $(«AB», «BC») = 180° - 60° = 120°$ nên $«AB» · «BC» = 4 · 4 · cos 120° = -8$.
+#VD t6 MH,GQ tt
+Q Một con ngựa kéo một xe hàng chuyển động thẳng bằng lực không đổi có độ lớn $100$ N, tạo với hướng chuyển động góc $60°$. Công của lực kéo trên cả quãng đường là $1200$ J. Hỏi quãng đường xe đi được dài bao nhiêu mét?
+A 24
+V rd(1200/(100*cd(60)),6)
+E Gọi $s$ (m) là quãng đường. Ta có $100 · s · cos 60° = 1200$, tức là $50s = 1200$. Vậy $s = 24$ (m).
+
+## gioi CDABDACB tính chất của tích vô hướng, tập hợp điểm, cực trị và bài toán thực tế mức nâng cao.
+#TH t4 TD
+Q Với hai vectơ $«a»$, $«b»$ bất kì, biểu thức $|«a» + «b»|^2 - |«a» - «b»|^2$ bằng
+* $4«a» · «b»$
+- $2«a» · «b»$
+- $0$
+- $2(|«a»|^2 + |«b»|^2)$
+V ((a,b)=>{const s=dd(cg(a,b))**2-dd(cg(a,nh(-1,b)))**2;return [4*tvh(a,b),2*tvh(a,b),0,2*(tvh(a,a)+tvh(b,b))].map(x=>ok(x,s))})([1,2],[3,1])
+E $|«a» + «b»|^2 = «a»^2 + 2«a» · «b» + «b»^2$ và $|«a» - «b»|^2 = «a»^2 - 2«a» · «b» + «b»^2$. Trừ hai vế được $4«a» · «b»$. Phương án @4 là tổng của hai bình phương.
+#VD t5 GQ
+N hình vẽ đúng tỉ lệ sẽ lộ góc cần tìm
+Q Cho hình vuông ABCD có M là trung điểm của BC. Điểm N thuộc đường chéo AC sao cho $AN = \dfrac{1}{4}AC$. Số đo góc DNM bằng
+* $90°$
+- $60°$
+- $120°$
+- $45°$
+V ((D,M,N)=>rd(Math.acos(tvh(vv(N,D),vv(N,M))/dd(vv(N,D))/dd(vv(N,M)))*180/Math.PI,6))([0,4],[4,2],[1,1])
+E Chọn hệ trục toạ độ sao cho $A(0; 0)$, $B(4; 0)$, $C(4; 4)$, $D(0; 4)$. Khi đó $M(4; 2)$, $N(1; 1)$.
+E $«ND» = (-1; 3)$, $«NM» = (3; 1)$ nên $«ND» · «NM» = -3 + 3 = 0$. Vậy $<DNM> = 90°$.
+#VD t5 GQ,TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Cho tam giác ABC, gọi I là trung điểm của BC. Tập hợp các điểm M thoả mãn $«MA» · («MB» + «MC») = 0$ là
+* đường tròn đường kính AI.
+- đường tròn đường kính BC.
+- đường thẳng đi qua A và vuông góc với BC.
+- đường tròn tâm A, bán kính AI.
+V ((A,B,C)=>{const I=nh(.5,cg(B,C)),c=(P,r)=>[15,100,230].map(d=>[P[0]+r*cd(d),P[1]+r*sd(d)]),n=[-(C[1]-B[1]),C[0]-B[0]];return [c(nh(.5,cg(A,I)),dd(vv(A,I))/2),c(I,dd(vv(B,C))/2),[1,-2,3].map(t=>cg(A,nh(t,n))),c(A,dd(vv(A,I)))].map(T=>T.every(M=>Math.abs(tvh(vv(M,A),cg(vv(M,B),vv(M,C))))<1e-6))})([1,6],[0,0],[5,1])
+E $«MB» + «MC» = 2«MI»$ nên đẳng thức trở thành $«MA» · «MI» = 0$. Điều này xảy ra khi M trùng A, M trùng I hoặc $<AMI> = 90°$. Vậy tập hợp các điểm M là đường tròn đường kính AI.
+#VD t5 GQ
+N mô tả điểm thay đổi, hình không giúp thêm
+Q Cho tam giác đều ABC có cạnh bằng $6$. Giá trị nhỏ nhất của $MA^2 + MB^2 + MC^2$ khi điểm M thay đổi bằng
+* $36$
+- $12$
+- $108$
+- $54$
+V (T=>{const G=nh(1/3,cg(...T));return rd(T.reduce((s,p)=>s+dd(vv(G,p))**2,0),6)})([[0,0],[6,0],[3,3*Math.sqrt(3)]])
+E Gọi G là trọng tâm của tam giác. $MA^2 = («MG» + «GA»)^2 = MG^2 + 2«MG» · «GA» + GA^2$. Làm tương tự với MB, MC rồi cộng lại, dùng $«GA» + «GB» + «GC» = «0»$ được $MA^2 + MB^2 + MC^2 = 3MG^2 + GA^2 + GB^2 + GC^2$.
+E $GA = GB = GC = \dfrac{2}{3} · 3√{3} = 2√{3}$ nên tổng $GA^2 + GB^2 + GC^2 = 36$. Vậy giá trị nhỏ nhất là $36$, đạt được khi M trùng G.
+#VD t6 MH,GQ tt
+Q Trong mặt phẳng toạ độ $Oxy$ (đơn vị trên mỗi trục là mét), một vật di chuyển thẳng từ $A(0; 0)$ đến $B(2; 3)$, sau đó di chuyển thẳng từ B đến $C(5; 1)$ dưới tác dụng của lực không đổi $\vec{F} = (30; 40)$ (các toạ độ tính theo niutơn). Tổng công của lực $\vec{F}$ trên cả hai đoạn đường bằng
+* $190$ J
+- $180$ J
+- $170$ J
+- $350$ J
+V tvh([30,40],[2,3])+tvh([30,40],[3,-2])
+E Công trên đoạn AB: $\vec{F} · «AB» = 30 · 2 + 40 · 3 = 180$ (J). Công trên đoạn BC: $\vec{F} · «BC» = 30 · 3 + 40 · (-2) = 10$ (J). Tổng công là $190$ J.
+E Cách khác: $\vec{F} · «AB» + \vec{F} · «BC» = \vec{F} · «AC» = 30 · 5 + 40 · 1 = 190$ (J). Phương án @4 lấy nhầm $«BC» = (3; 2)$.
+#VD t1 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có độ dài bằng nhau và khác $0$. Biết hai vectơ $«a» + 2«b»$ và $5«a» - 4«b»$ vuông góc với nhau. Góc giữa hai vectơ $«a»$ và $«b»$ bằng
+* $60°$
+- $30°$
+- $120°$
+- $90°$
+V ints(g=>Math.abs(tvh(cg([1,0],nh(2,[cd(g),sd(g)])),cg([5,0],nh(-4,[cd(g),sd(g)]))))<1e-9,0,180)[0]
+E Đặt $|«a»| = |«b»| = k$. Ta có $(«a» + 2«b») · (5«a» - 4«b») = 5«a»^2 + 6«a» · «b» - 8«b»^2 = 6«a» · «b» - 3k^2 = 0$ nên $«a» · «b» = \dfrac{k^2}{2}$.
+E Do đó $cos(«a», «b») = \dfrac{1}{2}$, góc giữa hai vectơ bằng $60°$.
+#VD t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $«u» = (3; 1)$ và $«v» = (1; m)$. Tổng tất cả các giá trị của $m$ để $(«u», «v») = 45°$ bằng
+* $\dfrac{3}{2}$
+- $2$
+- $-1$
+- $-\dfrac{3}{2}$
+V rts(2,-3,-2).filter(m=>ok((3+m)/Math.sqrt(10*(1+m*m)),cd(45))).reduce((a,b)=>a+b,0)
+E $\dfrac{3 + m}{√{10} · √{1 + m^2}} = \dfrac{√{2}}{2}$. Điều kiện $m > -3$; bình phương hai vế: $2(3 + m)^2 = 10(1 + m^2)$, thu gọn được $2m^2 - 3m - 2 = 0$.
+E Giải ra $m = 2$ hoặc $m = -\dfrac{1}{2}$, đều thoả mãn $m > -3$. Tổng bằng $2 - \dfrac{1}{2} = \dfrac{3}{2}$.
+#VD t2 GQ
+Q Cho tam giác ABC có $AB = 3$, $AC = 5$, $<A> = 120°$ và M là trung điểm của BC như hình bên. Tích vô hướng $«AM» · «BC»$ bằng
+F tg(7,5,3,{nhan:['','5','3'],goc:['','',''],them:{p:P=>({M:[P[2][0]/2,0,'s']}),sg:['A M']}})
+* $8$
+- $16$
+- $-8$
+- $0$
+V ((b,c)=>rd(tvh(nh(.5,cg(b,c)),vv(b,c)),6))([3,0],[5*cd(120),5*sd(120)])
+E $«AM» = \dfrac{1}{2}(«AB» + «AC»)$ và $«BC» = «AC» - «AB»$. Do đó $«AM» · «BC» = \dfrac{1}{2}(«AC»^2 - «AB»^2) = \dfrac{25 - 9}{2} = 8$. Phương án @3 sai thứ tự hiệu.
+#VD t5 GQ
+Q Cho tam giác ABC có $AB = 4$, $AC = 6$, $<A> = 60°$, M là trung điểm của BC và N là điểm thuộc cạnh AC sao cho $BN ⊥ AM$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F ((c)=>{const B=[2,2*Math.sqrt(3)],s=0.8,f=p=>p.map(x=>x*s),M=[4,Math.sqrt(3)],N=[3.5,0],t=((B[0])*M[0]+B[1]*M[1])/(M[0]**2+M[1]**2);return {p:{A:[0,0,'sw'],B:[...f(B),'n'],C:[4.8,0,'se'],M:[...f(M),'ne'],N:[...f(N),'s'],K:[M[0]*t*s,M[1]*t*s]},sg:['A B','B C','C A','A M','B N'],an:['C A B - 0.4','M K B v'],tx:[[0.55,1.55,'4'],[0.62,0.55,'60°',{c:'#1565c0'}]],u:58}})()
++ $«AB» · «AC» = 12$. || $«AB» · «AC» = 4 · 6 · cos 60° = 12$.
++ $BC = 2√{7}$. || $BC^2 = («AC» - «AB»)^2 = 36 - 24 + 16 = 28$.
++ $«AM» · «BC» = 10$. || $«AM» · «BC» = \dfrac{1}{2}(«AB» + «AC») · («AC» - «AB») = \dfrac{36 - 16}{2} = 10$.
+- $AN = 3$. || Đặt $«AN» = t«AC»$ thì $«BN» = t«AC» - «AB»$. Từ $(t«AC» - «AB») · («AB» + «AC») = 0$ được $12t + 36t - 16 - 12 = 0$, $t = \dfrac{7}{12}$ nên $AN = 3,5$.
+V ((b,c)=>{const m=nh(.5,cg(b,c)),t=tvh(b,m)/tvh(c,m);return [ok(tvh(b,c),12),ok(dd(vv(b,c)),2*Math.sqrt(7)),ok(tvh(m,vv(b,c)),10),ok(6*t,3)]})([4*cd(60),4*sd(60)],[6,0])
+#VD t6 MH,GQ tt
+Q Một chiếc xe được kéo chuyển động thẳng trên đường ray từ A đến B dài $10$ m bởi hai lực không đổi: $\vec{F_1}$ có độ lớn $200$ N tạo với $«AB»$ góc $30°$, $\vec{F_2}$ có độ lớn $100$ N tạo với $«AB»$ góc $60°$. Gọi $A_1$, $A_2$ (J) lần lượt là công của $\vec{F_1}$, $\vec{F_2}$ khi xe đi từ A đến B. Xét tính đúng sai của các khẳng định sau:
+- $A_1 = 2A_2$. || $A_1 = 200 · 10 · cos 30° = 1000√{3}$, $A_2 = 100 · 10 · cos 60° = 500$ nên $A_1 = 2√{3}A_2$.
++ $A_2 = 500$. || $A_2 = 100 · 10 · cos 60° = 500$.
++ Tổng công của hai lực (làm tròn đến hàng đơn vị) là $2232$ J. || $1000√{3} + 500 ≈ 2232$ (J).
++ Nếu thay hai lực bằng hợp lực của chúng thì công của hợp lực bằng $A_1 + A_2$. || $(\vec{F_1} + \vec{F_2}) · «AB» = \vec{F_1} · «AB» + \vec{F_2} · «AB»$.
+V ((p,q,s)=>[ok(tvh(p,s),2*tvh(q,s)),ok(tvh(q,s),500),rd(tvh(p,s)+tvh(q,s),0)===2232,ok(tvh(cg(p,q),s),tvh(p,s)+tvh(q,s))])([200*cd(30),200*sd(30)],[100*cd(60),-100*sd(60)],[10,0])
+#VD t3 GQ
+N điểm M thay đổi trên trục hoành, hình không giúp thêm
+Q Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A(1; 3)$, $B(5; 4)$. Điểm M thay đổi trên trục hoành. Tìm giá trị nhỏ nhất của $«MA» · «MB»$.
+A 8
+V Math.min(...[...Array(401).keys()].map(i=>rd(tvh(vv([i/20-10,0],[1,3]),vv([i/20-10,0],[5,4])),6)))
+E Gọi $M(t; 0)$. $«MA» = (1 - t; 3)$, $«MB» = (5 - t; 4)$ nên $«MA» · «MB» = (1 - t)(5 - t) + 12 = t^2 - 6t + 17 = (t - 3)^2 + 8 ≥ 8$.
+E Dấu bằng xảy ra khi $t = 3$. Vậy giá trị nhỏ nhất là $8$.
+#VD t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 2$, $|«b»| = √{3}$, $(«a», «b») = 30°$. Tính $|«a» - 2«b»|$.
+A 2
+V rd(dd(cg([2,0],nh(-2,[Math.sqrt(3)*cd(30),Math.sqrt(3)*sd(30)]))),6)
+E $«a» · «b» = 2 · √{3} · \dfrac{√{3}}{2} = 3$. Do đó $|«a» - 2«b»|^2 = «a»^2 - 4«a» · «b» + 4«b»^2 = 4 - 12 + 12 = 4$. Vậy $|«a» - 2«b»| = 2$.
+#VD t5 GQ,TD
+N vị trí của điểm M không cho trước
+Q Cho hình chữ nhật ABCD và điểm M thoả mãn $MA = 1$, $MB = 4$, $MC = 8$. Tính độ dài đoạn thẳng MD.
+A 7
+V Math.sqrt(1+64-16)
+E Gọi O là tâm hình chữ nhật. $MA^2 + MC^2 = («MO» + «OA»)^2 + («MO» + «OC»)^2 = 2MO^2 + 2OA^2$ (vì $«OA» + «OC» = «0»$). Tương tự $MB^2 + MD^2 = 2MO^2 + 2OB^2$.
+E Mà $OA = OB$ nên $MA^2 + MC^2 = MB^2 + MD^2$. Do đó $MD^2 = 1 + 64 - 16 = 49$, $MD = 7$.
+#VDC t6 MH,GQ tt
+Q Trên bản đồ có hệ trục toạ độ $Oxy$ (đơn vị trên mỗi trục là kilômét), ba khu dân cư ở các vị trí $A(1; 2)$, $B(7; 4)$, $C(4; 9)$, con đường quốc lộ trùng với trục hoành. Người ta xây một trạm phát sóng M trên quốc lộ. Chi phí hằng năm để truyền tín hiệu từ M đến mỗi khu dân cư (tính theo triệu đồng) bằng bình phương khoảng cách từ M đến khu dân cư đó. Tổng chi phí hằng năm nhỏ nhất là bao nhiêu triệu đồng?
+A 119
+V Math.min(...[...Array(401).keys()].map(i=>rd([[1,2],[7,4],[4,9]].reduce((s,p)=>s+dd(vv([i/20-10,0],p))**2,0),6)))
+E Trọng tâm của tam giác ABC là $G(4; 5)$. Vì $«GA» + «GB» + «GC» = «0»$ nên $MA^2 + MB^2 + MC^2 = 3MG^2 + 2«MG» · («GA» + «GB» + «GC») + GA^2 + GB^2 + GC^2 = 3MG^2 + GA^2 + GB^2 + GC^2$.
+E $GA^2 + GB^2 + GC^2 = 18 + 10 + 16 = 44$. Tổng nhỏ nhất khi MG nhỏ nhất, tức là M là hình chiếu của G trên trục hoành, $M(4; 0)$, $MG = 5$.
+E Vậy tổng chi phí nhỏ nhất là $3 · 25 + 44 = 119$ (triệu đồng).

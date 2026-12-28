@@ -1,0 +1,329 @@
+@chapter Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+@topic Bài 3. Bất phương trình bậc nhất hai ẩn
+@file bai-03-bat-phuong-trinh-bac-nhat-hai
+@slug bai03-bat-phuong-trinh-bac-nhat-hai-an
+@hinh bai-03
+@t1 Nhận biết bất phương trình bậc nhất hai ẩn | Khái niệm bất phương trình bậc nhất hai ẩn
+@t2 Kiểm tra và tìm nghiệm | Nghiệm của bất phương trình bậc nhất hai ẩn
+@t3 Xác định miền nghiệm là nửa mặt phẳng nào | Biểu diễn miền nghiệm trên mặt phẳng toạ độ
+@t4 Đọc hình, viết bất phương trình có miền nghiệm cho trước | Miền nghiệm và đường thẳng bờ
+@t5 Đếm nghiệm nguyên, tìm tham số | Điều kiện để cặp số là nghiệm
+@t6 Lập bất phương trình từ tình huống thực tế | Vận dụng bất phương trình bậc nhất hai ẩn
+
+## tb CADBBDAC nhận biết bất phương trình bậc nhất hai ẩn, kiểm tra nghiệm, miền nghiệm và bài toán thực tế đơn giản.
+#NB t1 TD
+Q Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?
+* $3x - 2y ≤ 5$
+- $3x^2 - 2y ≤ 5$
+- $3x - 2y + z ≤ 5$
+- $xy > 4$
+E Bất phương trình bậc nhất hai ẩn $x$, $y$ có dạng $ax + by ≤ c$ (hoặc $≥, <, >$) với $a$, $b$ không đồng thời bằng $0$. Phương án @2 chứa $x^2$, phương án @3 có ba ẩn, phương án @4 chứa tích $xy$.
+#NB t2 TD bm
+Q Cặp số nào sau đây là một nghiệm của bất phương trình $x - 3y > 4$?
+* $(6; 0)$
+- $(4; 1)$
+- $(1; -1)$
+- $(0; 2)$
+V [[6,0],[4,1],[1,-1],[0,2]].map(([x,y])=>x-3*y>4)
+E Với $(6; 0)$: $6 - 3 · 0 = 6 > 4$ (đúng). Với $(1; -1)$: $1 + 3 = 4$, không lớn hơn $4$ nên không phải là nghiệm. Hai cặp số còn lại cho giá trị $1$ và $-6$.
+#NB t3 TD
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Gọi $d$ là đường thẳng $x + 2y = 6$. Miền nghiệm của bất phương trình $x + 2y < 6$ là nửa mặt phẳng bờ $d$
+* chứa gốc toạ độ, không kể đường thẳng $d$.
+- chứa gốc toạ độ, kể cả đường thẳng $d$.
+- không chứa gốc toạ độ, không kể đường thẳng $d$.
+- không chứa gốc toạ độ, kể cả đường thẳng $d$.
+V [0<6,false,!(0<6),false]
+E Vì $0 + 2 · 0 = 0 < 6$ nên gốc toạ độ thuộc miền nghiệm. Dấu “$<$” không có dấu bằng nên miền nghiệm không kể đường thẳng $d$.
+#TH t4 GT
+Q Phần được tô màu (kể cả đường thẳng bờ) ở hình bên biểu diễn miền nghiệm của bất phương trình nào sau đây?
+F mien([-2,4.5,-2,6],[[2,1,4]],{them:{xt:[2],yt:[4]}})
+* $2x + y ≤ 4$
+- $2x + y ≥ 4$
+- $x + 2y ≤ 4$
+- $2x - y ≤ 4$
+V [[2,1,1],[2,1,-1],[1,2,1],[2,-1,1]].map(([a,b,s])=>2*a===4&&4*b===4&&s*0<=s*4)
+E Đường thẳng bờ đi qua $(2; 0)$ và $(0; 4)$ nên có phương trình $2x + y = 4$. Gốc toạ độ thuộc phần tô màu và $2 · 0 + 0 = 0 ≤ 4$ nên bất phương trình là $2x + y ≤ 4$. Đường thẳng $x + 2y = 4$ ở phương án @3 đi qua $(4; 0)$ và $(0; 2)$.
+#NB t2 TD bm
+Q Điểm nào sau đây thuộc miền nghiệm của bất phương trình $2x - 5y + 3 ≥ 0$?
+* $M(1; 1)$
+- $N(0; 1)$
+- $P(-2; 0)$
+- $Q(-1; 1)$
+V [[1,1],[0,1],[-2,0],[-1,1]].map(([x,y])=>2*x-5*y+3>=0)
+E Với điểm M: $2 · 1 - 5 · 1 + 3 = 0 ≥ 0$ (đúng) nên M thuộc miền nghiệm. Với các điểm N, P, Q, vế trái lần lượt bằng $-2$, $-1$, $-4$, đều âm.
+#TH t3 TD
+Q Bất phương trình $3x - y > 2(x + 1)$ được viết lại thành bất phương trình nào sau đây?
+* $x - y > 2$
+- $x - y > 1$
+- $5x - y > 2$
+- $x + y > 2$
+V [(x,y)=>x-y>2,(x,y)=>x-y>1,(x,y)=>5*x-y>2,(x,y)=>x+y>2].map(f=>[...Array(441).keys()].every(i=>{const x=i%21-10,y=Math.floor(i/21)-10;return f(x,y)===(3*x-y>2*(x+1))}))
+E $3x - y > 2x + 2$, chuyển vế ta được $x - y > 2$. Phương án @2 quên nhân $2$ với $1$; phương án @3 chuyển vế mà không đổi dấu.
+#TH t6 MH tt
+Q Một rạp xiếc bán hai loại vé: vé trẻ em giá $40$ nghìn đồng, vé người lớn giá $70$ nghìn đồng. Gọi $x$, $y$ lần lượt là số vé trẻ em, số vé người lớn bán được. Để số tiền bán vé thu được ít nhất là $3500$ nghìn đồng thì $x$, $y$ phải thoả mãn bất phương trình
+* $4x + 7y ≥ 350$
+- $4x + 7y ≤ 350$
+- $7x + 4y ≥ 350$
+- $4x + 7y ≥ 35$
+V [(x,y)=>4*x+7*y>=350,(x,y)=>4*x+7*y<=350,(x,y)=>7*x+4*y>=350,(x,y)=>4*x+7*y>=35].map(f=>[...Array(10000).keys()].every(i=>{const x=i%100,y=Math.floor(i/100);return f(x,y)===(40*x+70*y>=3500)}))
+E Số tiền thu được là $40x + 70y$ (nghìn đồng). Theo đề bài $40x + 70y ≥ 3500$, chia hai vế cho $10$ được $4x + 7y ≥ 350$. Phương án @4 chia vế phải cho $100$.
+#TH t4 GT
+Q Phần được tô màu (không kể đường thẳng bờ vẽ nét đứt) ở hình bên biểu diễn miền nghiệm của bất phương trình nào sau đây?
+F mien([-5.5,3,-2,4],[[-1,2,4]],{nd:[0],them:{xt:[-4],yt:[[2,'2','r']]}})
+* $x - 2y > -4$
+- $x - 2y ≥ -4$
+- $x - 2y < -4$
+- $2x - y > -4$
+V [[1,-2,1,0],[1,-2,1,1],[1,-2,-1,0],[2,-1,1,0]].map(([a,b,s,e])=>-4*a===-4&&2*b===-4&&s>0&&!e)
+E Đường thẳng bờ đi qua $(-4; 0)$ và $(0; 2)$ nên có phương trình $x - 2y = -4$. Gốc toạ độ thuộc phần tô màu và $0 > -4$ nên bất phương trình là $x - 2y > -4$ (không có dấu bằng vì không kể bờ).
+#TH t3 TD
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Cho bất phương trình $2x - 3y ≤ 6$. Xét tính đúng sai của các khẳng định sau:
++ Cặp số $(0; 0)$ là một nghiệm của bất phương trình. || $2 · 0 - 3 · 0 = 0 ≤ 6$ là bất đẳng thức đúng.
+- Đường thẳng $2x - 3y = 6$ đi qua hai điểm $(3; 0)$ và $(0; 2)$. || Đường thẳng đi qua $(3; 0)$ và $(0; -2)$; với $(0; 2)$ thì $2 · 0 - 3 · 2 = -6 ≠ 6$.
++ Miền nghiệm của bất phương trình là nửa mặt phẳng chứa gốc toạ độ, kể cả đường thẳng bờ. || Gốc toạ độ thoả mãn bất phương trình và dấu “$≤$” có dấu bằng nên miền nghiệm kể cả bờ.
++ Có đúng $3$ số nguyên dương $x$ để cặp số $(x; 0)$ là nghiệm của bất phương trình. || Với $y = 0$ ta có $2x ≤ 6$, tức là $x ≤ 3$. Các số nguyên dương thoả mãn là $1; 2; 3$.
+V (f=>[f(0,0)<=6,f(3,0)===6&&f(0,2)===6,f(0,0)<=6,cnt(x=>f(x,0)<=6,1,60)===3])((x,y)=>2*x-3*y)
+#TH t6 MH,GQ tt
+Q Bạn Hoa có $500$ nghìn đồng để mua trà sữa giá $25$ nghìn đồng một cốc và nước cam giá $20$ nghìn đồng một cốc cho buổi liên hoan. Gọi $x$, $y$ lần lượt là số cốc trà sữa, số cốc nước cam Hoa mua. Xét tính đúng sai của các khẳng định sau:
++ $x$ và $y$ phải thoả mãn bất phương trình $5x + 4y ≤ 100$. || Số tiền phải trả là $25x + 20y$ (nghìn đồng), không vượt quá $500$ nên $25x + 20y ≤ 500$ hay $5x + 4y ≤ 100$.
++ Hoa đủ tiền mua $12$ cốc trà sữa và $10$ cốc nước cam. || $5 · 12 + 4 · 10 = 100 ≤ 100$ nên vừa đủ tiền.
+- Hoa đủ tiền mua $15$ cốc trà sữa và $8$ cốc nước cam. || $5 · 15 + 4 · 8 = 107 > 100$ nên không đủ tiền.
+- Nếu mua $8$ cốc trà sữa thì Hoa mua được nhiều nhất $16$ cốc nước cam. || $5 · 8 + 4y ≤ 100$ hay $y ≤ 15$, nên mua được nhiều nhất $15$ cốc nước cam.
+V (f=>[ok(25/5,20/4)&&500/5===100,f(12,10)<=500,f(15,8)<=500,Math.max(...ints(y=>f(8,y)<=500,0,60))===16])((x,y)=>25*x+20*y)
+#TH t5 TD
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Có bao nhiêu cặp số tự nhiên $(x; y)$ là nghiệm của bất phương trình $x + y ≤ 3$?
+A 10
+V [0,1,2,3].reduce((s,y)=>s+cnt(x=>x+y<=3,0,9),0)
+E Với $y = 0$: $x ∈ \{0; 1; 2; 3\}$, có $4$ cặp. Với $y = 1$ có $3$ cặp, với $y = 2$ có $2$ cặp, với $y = 3$ có $1$ cặp. Vậy có $4 + 3 + 2 + 1 = 10$ cặp số.
+#TH t2 TD
+Q Tìm số nguyên $m$ lớn nhất để cặp số $(2; m)$ là nghiệm của bất phương trình $3x + 2y ≤ 15$.
+A 4
+V Math.max(...ints(m=>3*2+2*m<=15))
+E Thay $x = 2$, $y = m$ ta được $6 + 2m ≤ 15$, tức là $m ≤ 4,5$. Số nguyên $m$ lớn nhất là $4$.
+#TH t5 TD
+Q Tìm giá trị nhỏ nhất của tham số $m$ để cặp số $(1; -2)$ là nghiệm của bất phương trình $x - 3y ≤ m$.
+A 7
+V Math.min(...ints(m=>1-3*(-2)<=m))
+E Thay $x = 1$, $y = -2$ ta được $1 - 3 · (-2) ≤ m$, tức là $m ≥ 7$. Vậy giá trị nhỏ nhất của $m$ là $7$.
+#VD t6 MH,GQ tt
+Q Anh Minh làm thêm hai công việc: giao hàng được trả $30$ nghìn đồng một giờ, gia sư được trả $45$ nghìn đồng một giờ. Trong một tuần, anh muốn thu nhập từ hai công việc này ít nhất là $600$ nghìn đồng. Nếu tuần đó anh giao hàng $8$ giờ thì anh phải làm gia sư ít nhất bao nhiêu giờ?
+A 8
+V Math.min(...ints(y=>30*8+45*y>=600,0,60))
+E Gọi $x$, $y$ lần lượt là số giờ giao hàng, số giờ làm gia sư. Ta có $30x + 45y ≥ 600$. Với $x = 8$: $240 + 45y ≥ 600$, tức là $45y ≥ 360$ hay $y ≥ 8$. Vậy anh phải làm gia sư ít nhất $8$ giờ.
+
+## kha BDACCABD đọc và viết bất phương trình từ miền nghiệm, điều kiện để điểm thuộc miền nghiệm, đếm nghiệm nguyên và bài toán thực tế.
+#TH t1 TD
+Q Tất cả các giá trị của tham số $m$ để $(m - 2)x^2 + 3x - y < 1$ là bất phương trình bậc nhất hai ẩn $x$, $y$ là
+* $m = 2$
+- $m ≠ 2$
+- $m = 0$
+- mọi số thực $m$
+V [m=>m===2,m=>m!==2,m=>m===0,m=>true].map(f=>[-1,0,1,2,3].every(m=>f(m)===(m-2===0)))
+E Để bất phương trình là bậc nhất hai ẩn thì hệ số của $x^2$ phải bằng $0$, tức là $m - 2 = 0$ hay $m = 2$. Khi đó bất phương trình là $3x - y < 1$. Phương án @2 là trường hợp vẫn còn $x^2$.
+#TH t4 GT
+Q Phần được tô màu (kể cả đường thẳng bờ) ở hình bên biểu diễn miền nghiệm của bất phương trình nào sau đây?
+F mien([-2,5,-2,5],[[-3,-2,-6]],{them:{xt:[2],yt:[3]}})
+* $3x + 2y ≥ 6$
+- $3x + 2y ≤ 6$
+- $2x + 3y ≥ 6$
+- $3x - 2y ≥ 6$
+V [[3,2,1],[3,2,-1],[2,3,1],[3,-2,1]].map(([a,b,s])=>2*a===6&&3*b===6&&!(s*0>=s*6))
+E Đường thẳng bờ đi qua $(2; 0)$ và $(0; 3)$ nên có phương trình $3x + 2y = 6$. Gốc toạ độ không thuộc phần tô màu, mà $0 < 6$, nên bất phương trình là $3x + 2y ≥ 6$. Đường thẳng $2x + 3y = 6$ ở phương án @3 đi qua $(3; 0)$ và $(0; 2)$.
+#TH t3 TD
+Q Bất phương trình $\dfrac{x - y}{2} < \dfrac{x + 2y + 1}{4}$ có cùng miền nghiệm với bất phương trình nào sau đây?
+* $x - 4y < 1$
+- $x < 1$
+- $x - 4y > 1$
+- $x - 3y < 1$
+V [(x,y)=>x-4*y<1,(x,y)=>x<1,(x,y)=>x-4*y>1,(x,y)=>x-3*y<1].map(f=>[...Array(441).keys()].every(i=>{const x=i%21-10,y=Math.floor(i/21)-10;return f(x,y)===((x-y)/2<(x+2*y+1)/4)}))
+E Nhân hai vế với $4$: $2(x - y) < x + 2y + 1$, tức là $2x - 2y < x + 2y + 1$ hay $x - 4y < 1$. Phương án @4 quên nhân $2$ với $y$.
+#VD t5 GQ
+Q Tất cả các giá trị của tham số $m$ để điểm $M(m; 2m - 1)$ thuộc miền nghiệm của bất phương trình $3x - 2y < 5$ là
+* $m > -3$
+- $m < -3$
+- $m > 3$
+- $m < 3$
+V sol(m=>3*m-2*(2*m-1)<5,[m=>m>-3,m=>m<-3,m=>m>3,m=>m<3])
+E Thay toạ độ của M: $3m - 2(2m - 1) < 5$, tức là $-m + 2 < 5$ hay $m > -3$. Phương án @2 quên đổi chiều bất phương trình khi nhân hai vế với số âm.
+#VD t3 GQ,TD
+Q Cho đường thẳng $d: x + 2y = 6$ và hai điểm $A(1; 3)$, $B(4; m)$. Tất cả các giá trị của tham số $m$ để A và B nằm về cùng một phía của đường thẳng $d$ (không nằm trên $d$) là
+N câu về dấu của biểu thức, hình phụ thuộc tham số
+* $m > 1$
+- $m ≥ 1$
+- $m < 1$
+- $m > 3$
+V sol(m=>(1+6-6)*(4+2*m-6)>0,[m=>m>1,m=>m>=1,m=>m<1,m=>m>3])
+E Tại A: $1 + 2 · 3 = 7 > 6$. Do đó B nằm cùng phía với A khi $4 + 2m > 6$, tức là $m > 1$. Khi $m = 1$ thì B nằm trên $d$ nên phương án @2 sai.
+#NB t2 TD bm
+Q Điểm nào sau đây không thuộc miền nghiệm của bất phương trình $4x - 3y ≥ -2$?
+* $(-2; -1)$
+- $(0; 0)$
+- $(1; 2)$
+- $(3; 4)$
+V [[-2,-1],[0,0],[1,2],[3,4]].map(([x,y])=>!(4*x-3*y>=-2))
+E Với $(-2; -1)$: $4 · (-2) - 3 · (-1) = -5 < -2$ nên điểm này không thuộc miền nghiệm. Với $(1; 2)$: $4 - 6 = -2 ≥ -2$ (đúng). Hai điểm còn lại cho giá trị $0$ và $0$, đều thoả mãn.
+#VD t6 MH,GQ tt
+Q Bác Tư có $60$ ngày công để chăm sóc ruộng. Mỗi sào lúa cần $3$ ngày công, mỗi sào rau cần $8$ ngày công. Bác muốn số sào rau gấp đôi số sào lúa và số sào mỗi loại là số nguyên. Số sào lúa nhiều nhất bác có thể trồng là
+* $3$
+- $4$
+- $6$
+- $2$
+V Math.max(...ints(x=>3*x+8*2*x<=60,0,60))
+E Gọi $x$, $y$ lần lượt là số sào lúa, số sào rau. Ta có $3x + 8y ≤ 60$. Với $y = 2x$: $3x + 16x ≤ 60$, tức là $19x ≤ 60$ hay $x ≤ \dfrac{60}{19} ≈ 3,16$. Vì $x$ nguyên nên nhiều nhất là $3$ sào lúa. Phương án @3 là số sào rau khi đó.
+#VD t4 GT
+Q Phần được tô màu (không kể đường thẳng bờ vẽ nét đứt) ở hình bên biểu diễn miền nghiệm của bất phương trình nào sau đây?
+F mien([-5,3,-2,5],[[2,-3,-6]],{nd:[0],them:{xt:[-3],yt:[[2,'2','r']]}})
+* $2x - 3y < -6$
+- $2x - 3y > -6$
+- $3x - 2y < -6$
+- $2x - 3y ≤ -6$
+V [[2,-3,-1,0],[2,-3,1,0],[3,-2,-1,0],[2,-3,-1,1]].map(([a,b,s,e])=>-3*a===-6&&2*b===-6&&s<0&&!e)
+E Đường thẳng bờ đi qua $(-3; 0)$ và $(0; 2)$ nên có phương trình $2x - 3y = -6$. Gốc toạ độ không thuộc phần tô màu; tại gốc toạ độ, $2x - 3y = 0 > -6$, nên bất phương trình là $2x - 3y < -6$. Vì không kể bờ nên phương án @4 sai.
+#VD t5 GQ,GT
+Q Cho bất phương trình $3x + 4y < 24$ và đường thẳng $d: 3x + 4y = 24$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F mien([-2,10,-2,8],[[3,4,24]],{nd:[0],u:30,them:{xt:[8],yt:[6],fill:[]}})
++ Miền nghiệm của bất phương trình là nửa mặt phẳng bờ $d$ chứa gốc toạ độ, không kể đường thẳng $d$. || $3 · 0 + 4 · 0 = 0 < 24$ và dấu “$<$” không có dấu bằng.
+- Cặp số $(4; 3)$ là một nghiệm của bất phương trình. || $3 · 4 + 4 · 3 = 24$, không nhỏ hơn $24$; điểm $(4; 3)$ nằm trên $d$.
+- Có đúng $5$ số tự nhiên $x$ để cặp số $(x; 2)$ là nghiệm của bất phương trình. || $3x + 8 < 24$ khi $x < \dfrac{16}{3}$, nên $x ∈ \{0; 1; 2; 3; 4; 5\}$, có $6$ số.
++ Đường thẳng $d$ và hai trục toạ độ tạo thành một tam giác có diện tích bằng $24$. || $d$ cắt hai trục tại $(8; 0)$ và $(0; 6)$ nên diện tích tam giác là $\dfrac{1}{2} · 8 · 6 = 24$.
+V (f=>[f(0,0)<24,f(4,3)<24,cnt(x=>f(x,2)<24,0,60)===5,(24/3)*(24/4)/2===24])((x,y)=>3*x+4*y)
+#TH t6 MH,GT tt
+Q Ông An thuê một chiếc ô tô trong một tuần với giá cho trong bảng ở hình bên (đơn vị: nghìn đồng). Gọi $x$, $y$ lần lượt là số kilômét ông đi trong các ngày từ thứ Hai đến thứ Sáu và trong hai ngày cuối tuần. Ông muốn tổng số tiền phải trả không quá $10$ triệu đồng. Xét tính đúng sai của các khẳng định sau:
+F bang([['','Thứ Hai – thứ Sáu','Thứ Bảy, Chủ nhật'],['Phí cố định mỗi ngày','800','1200'],['Phí mỗi kilômét','8','10']],{dau:true})
++ Tổng phí cố định trong cả tuần là $6400$ nghìn đồng. || $5 · 800 + 2 · 1200 = 6400$ (nghìn đồng).
++ $x$ và $y$ thoả mãn bất phương trình $4x + 5y ≤ 1800$. || $6400 + 8x + 10y ≤ 10 \, 000$, tức là $8x + 10y ≤ 3600$ hay $4x + 5y ≤ 1800$.
+- Ông An có thể đi $200$ km trong các ngày từ thứ Hai đến thứ Sáu và $220$ km trong hai ngày cuối tuần. || $4 · 200 + 5 · 220 = 1900 > 1800$ nên vượt quá số tiền dự kiến.
++ Nếu hai ngày cuối tuần đi $200$ km thì từ thứ Hai đến thứ Sáu ông đi nhiều nhất $200$ km. || $4x + 5 · 200 ≤ 1800$, tức là $x ≤ 200$.
+V (f=>[f(0,0)===6400,ok(8/4,10/5)&&(10000-6400)/2===1800,f(200,220)<=10000,(10000-f(0,200))/8===200])((x,y)=>5*800+2*1200+8*x+10*y)
+#TH t2 TD
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Có bao nhiêu số nguyên dương $x$ để cặp số $(x; -1)$ là nghiệm của bất phương trình $2x - 3y ≤ 14$?
+A 5
+V cnt(x=>2*x+3<=14,1,60)
+E Thay $y = -1$ ta được $2x + 3 ≤ 14$, tức là $x ≤ 5,5$. Các số nguyên dương thoả mãn là $1; 2; 3; 4; 5$. Vậy có $5$ số.
+#VD t5 GQ
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Có bao nhiêu cặp số nguyên dương $(x; y)$ là nghiệm của bất phương trình $2x + 3y ≤ 12$?
+A 8
+V [1,2,3,4].reduce((s,y)=>s+cnt(x=>2*x+3*y<=12,1,60),0)
+E Với $y = 1$: $2x ≤ 9$ nên $x ∈ \{1; 2; 3; 4\}$, có $4$ cặp. Với $y = 2$: $2x ≤ 6$ nên có $3$ cặp. Với $y = 3$: $2x ≤ 3$ nên có $1$ cặp. Với $y ≥ 4$: $2x ≤ 0$, không có $x$ nguyên dương. Vậy có $4 + 3 + 1 = 8$ cặp số.
+#VD t3 GQ,TD
+Q Có bao nhiêu số nguyên $m$ để gốc toạ độ O và điểm $A(2; 1)$ nằm về hai phía khác nhau của đường thẳng $3x - y = m$ (không điểm nào nằm trên đường thẳng)?
+A 4
+V cnt(m=>(0-m)*(5-m)<0)
+E Giá trị của $3x - y$ tại O là $0$, tại A là $3 · 2 - 1 = 5$. Hai điểm nằm về hai phía của đường thẳng khi $m$ nằm giữa hai giá trị này, tức là $0 < m < 5$. Các số nguyên thoả mãn là $1; 2; 3; 4$. Vậy có $4$ số.
+#VD t6 MH,GQ tt
+Q Một nhà hát bán vé học sinh giá $60$ nghìn đồng và vé thường giá $120$ nghìn đồng. Để không phải bù lỗ, số tiền bán vé phải đạt tối thiểu $24$ triệu đồng. Biết nhà hát đã bán được $150$ vé học sinh, hỏi phải bán ít nhất bao nhiêu vé thường để không phải bù lỗ?
+A 125
+V Math.min(...ints(y=>60*150+120*y>=24000,0,400))
+E Gọi $x$, $y$ lần lượt là số vé học sinh, số vé thường bán được. Đổi $24$ triệu đồng $= 24 \, 000$ nghìn đồng. Ta có $60x + 120y ≥ 24 \, 000$ hay $x + 2y ≥ 400$. Với $x = 150$ thì $2y ≥ 250$, tức là $y ≥ 125$. Vậy phải bán ít nhất $125$ vé thường.
+
+## gioi CBDACDAB vị trí của điểm so với đường thẳng, tham số, đếm điểm nguyên thuộc miền nghiệm và bài toán tối ưu với số nguyên.
+#VD t3 GQ,TD
+Q Cho đường thẳng $d: 2x - y = 3$ và hai điểm $A(1; 1)$, $B(m; 2)$. Tất cả các giá trị của tham số $m$ để đoạn thẳng AB cắt $d$ tại một điểm nằm giữa A và B là
+N hình phụ thuộc tham số, vẽ hình sẽ lộ đáp án
+* $m > \dfrac{5}{2}$
+- $m ≥ \dfrac{5}{2}$
+- $m < \dfrac{5}{2}$
+- $m > \dfrac{1}{2}$
+V sol(m=>(2-1-3)*(2*m-2-3)<0,[m=>m>2.5,m=>m>=2.5,m=>m<2.5,m=>m>0.5])
+E Tại A: $2 · 1 - 1 = 1 < 3$. Đoạn thẳng AB cắt $d$ tại điểm nằm giữa A và B khi A và B nằm về hai phía của $d$, tức là $2m - 2 > 3$ hay $m > \dfrac{5}{2}$. Khi $m = \dfrac{5}{2}$ thì B nằm trên $d$, giao điểm trùng với B nên không nằm giữa A và B.
+#VD t4 GT,GQ
+Q Phần được tô màu (kể cả đường thẳng bờ) ở hình bên biểu diễn miền nghiệm của bất phương trình $ax + by ≥ 12$ với $a$, $b$ là các số thực. Giá trị của $a + b$ bằng
+F mien([-2,6,-2,5],[[-3,-4,-12]],{them:{xt:[4],yt:[3]}})
+* $7$
+- $-7$
+- $12$
+- $1$
+V 12/4+12/3
+E Đường thẳng bờ $ax + by = 12$ đi qua $(4; 0)$ và $(0; 3)$ nên $4a = 12$ và $3b = 12$, suy ra $a = 3$, $b = 4$. Kiểm tra: gốc toạ độ có $0 < 12$ nên không thuộc miền nghiệm, đúng với hình. Vậy $a + b = 7$.
+#TH t1 TD
+Q Bất phương trình $x^2 + y > (x - 1)^2 + 3$ tương đương với bất phương trình bậc nhất hai ẩn nào sau đây?
+* $2x + y > 4$
+- $2x + y > 2$
+- $-2x + y > 4$
+- $2x - y > 4$
+V [(x,y)=>2*x+y>4,(x,y)=>2*x+y>2,(x,y)=>-2*x+y>4,(x,y)=>2*x-y>4].map(f=>[...Array(441).keys()].every(i=>{const x=i%21-10,y=Math.floor(i/21)-10;return f(x,y)===(x*x+y>(x-1)*(x-1)+3)}))
+E $x^2 + y > x^2 - 2x + 1 + 3$, rút gọn được $2x + y > 4$. Bất phương trình ban đầu có chứa $x^2$ nhưng sau khi rút gọn thì $x^2$ bị triệt tiêu. Phương án @3 quên đổi dấu khi chuyển vế.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của tham số $m$ để mọi điểm của đường thẳng $y = 2x$ đều thuộc miền nghiệm của bất phương trình $4x - 2y < m$ là
+* $m > 0$
+- $m ≥ 0$
+- $m < 0$
+- $m ≤ 0$
+V sol(m=>[-3,0,1,5].every(x=>4*x-2*(2*x)<m),[m=>m>0,m=>m>=0,m=>m<0,m=>m<=0])
+E Với mọi điểm $(x; 2x)$ của đường thẳng $y = 2x$, ta có $4x - 2 · 2x = 0$. Do đó các điểm này đều thuộc miền nghiệm khi và chỉ khi $0 < m$. Khi $m = 0$ thì $0 < 0$ sai nên phương án @2 sai.
+#VD t5 GQ
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Số cặp số nguyên dương $(x; y)$ là nghiệm của bất phương trình $x + 2y < 9$ là
+* $12$
+- $16$
+- $20$
+- $9$
+V [1,2,3,4].reduce((s,y)=>s+cnt(x=>x+2*y<9,1,60),0)
+E Với $y = 1$: $x < 7$ có $6$ cặp; $y = 2$: $x < 5$ có $4$ cặp; $y = 3$: $x < 3$ có $2$ cặp; $y = 4$: $x < 1$ không có cặp nào. Vậy có $6 + 4 + 2 = 12$ cặp. Phương án @2 là số nghiệm nguyên dương của $x + 2y ≤ 9$ (kể cả bờ).
+#VD t2 TD
+Q Biết cặp số $(a; b)$ là một nghiệm của bất phương trình $x + 2y > 5$. Cặp số nào sau đây chắc chắn cũng là nghiệm của bất phương trình đó?
+* $(a + 2; b - 1)$
+- $(a - 1; b)$
+- $(b; a)$
+- $(a; b - 1)$
+V [(a,b)=>[a+2,b-1],(a,b)=>[a-1,b],(a,b)=>[b,a],(a,b)=>[a,b-1]].map(f=>[...Array(441).keys()].every(i=>{const a=i%21-10,b=Math.floor(i/21)-10,[x,y]=f(a,b);return !(a+2*b>5)||x+2*y>5}))
+E Với cặp $(a + 2; b - 1)$: $(a + 2) + 2(b - 1) = a + 2b > 5$ nên luôn là nghiệm. Các phương án khác có thể sai, chẳng hạn $(a; b) = (0; 3)$ là nghiệm nhưng $(-1; 3)$ cho $5$, $(3; 0)$ cho $3$, $(0; 2)$ cho $4$, đều không lớn hơn $5$.
+#VD t6 MH,GQ tt
+Q Lớp 10A dùng $600$ nghìn đồng quỹ lớp để mua vở giá $12$ nghìn đồng một quyển và bút giá $8$ nghìn đồng một chiếc làm phần thưởng, sao cho số bút gấp $3$ lần số vở. Số quyển vở mua được nhiều nhất là
+* $16$
+- $17$
+- $15$
+- $50$
+V Math.max(...ints(x=>12*x+8*3*x<=600,0,100))
+E Gọi $x$, $y$ lần lượt là số vở, số bút. Ta có $12x + 8y ≤ 600$ hay $3x + 2y ≤ 150$. Với $y = 3x$: $9x ≤ 150$, tức là $x ≤ 16,66…$ Vì $x$ là số tự nhiên nên mua được nhiều nhất $16$ quyển vở. Phương án @2 làm tròn lên, khi đó cần $17 · 36 = 612$ nghìn đồng.
+#VD t3 GT,TD
+Q Miền nghiệm của bất phương trình nào sau đây chứa toàn bộ miền tam giác ABC (kể cả các cạnh) ở hình bên?
+F {ax:[-1.5,4,-1,4.2],p:{A:[0,1,'w'],B:[2,0,'se'],C:[1,3,'ne']},fill:['A B C'],sg:['A B','B C','C A'],ds:[],xt:[1,2],yt:[[1,'1','r'],3],u:45}
+* $x + y ≤ 4$
+- $x + y < 4$
+- $2x + y ≤ 4$
+- $x - y ≥ -1$
+V [(x,y)=>x+y<=4,(x,y)=>x+y<4,(x,y)=>2*x+y<=4,(x,y)=>x-y>=-1].map(f=>[[0,1],[2,0],[1,3]].every(p=>f(...p)))
+E Từ hình vẽ: $A(0; 1)$, $B(2; 0)$, $C(1; 3)$. Nếu cả ba đỉnh thuộc miền nghiệm thì cả miền tam giác thuộc miền nghiệm (vì miền nghiệm là nửa mặt phẳng). Giá trị $x + y$ tại A, B, C lần lượt là $1; 2; 4$, đều không vượt quá $4$. Điểm C không thoả mãn các bất phương trình còn lại: $1 + 3 = 4$ không nhỏ hơn $4$; $2 · 1 + 3 = 5 > 4$; $1 - 3 = -2 < -1$.
+#VD t5 GQ,TD
+Q Cho bất phương trình $x + my ≤ 4$ với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 0$, bất phương trình đã cho vẫn là bất phương trình bậc nhất hai ẩn. || Khi $m = 0$ thì hệ số của $x$ là $1 ≠ 0$ nên hai hệ số không đồng thời bằng $0$; bất phương trình có dạng $x + 0y ≤ 4$.
++ Cặp số $(1; 1)$ là nghiệm của bất phương trình khi và chỉ khi $m ≤ 3$. || $1 + m ≤ 4$ khi và chỉ khi $m ≤ 3$.
+- Khi $m = 2$, đường thẳng $x + my = 4$ và hai trục toạ độ tạo thành tam giác có diện tích bằng $8$. || Đường thẳng $x + 2y = 4$ cắt hai trục tại $(4; 0)$ và $(0; 2)$ nên diện tích tam giác là $\dfrac{1}{2} · 4 · 2 = 4$.
++ Với mọi giá trị của $m$, cặp số $(5; 0)$ không phải là nghiệm của bất phương trình. || $5 + m · 0 = 5 > 4$ với mọi $m$.
+V [1!==0,[...Array(41).keys()].map(i=>(i-20)/2).every(m=>(1+m<=4)===(m<=3)),4*2/2===8,[-9,-1,0,2,7].every(m=>!(5+m*0<=4))]
+#VD t6 MH,GQ tt
+Q Khi chạy bộ, chị Mai tiêu hao $10$ kcal mỗi phút; khi đạp xe, chị tiêu hao $6$ kcal mỗi phút. Mỗi ngày chị muốn tiêu hao ít nhất $300$ kcal nhờ hai hoạt động này. Gọi $x$, $y$ lần lượt là số phút chạy bộ và số phút đạp xe trong một ngày. Xét tính đúng sai của các khẳng định sau:
++ $x$ và $y$ phải thoả mãn $5x + 3y ≥ 150$. || Số kcal tiêu hao là $10x + 6y$ nên $10x + 6y ≥ 300$ hay $5x + 3y ≥ 150$.
++ Nếu chạy bộ $15$ phút và đạp xe $25$ phút thì chị đạt mục tiêu. || $5 · 15 + 3 · 25 = 150 ≥ 150$.
++ Nếu chạy bộ $12$ phút thì chị phải đạp xe ít nhất $30$ phút. || $60 + 3y ≥ 150$, tức là $y ≥ 30$.
+- Nếu tổng thời gian tập là $40$ phút thì chị chỉ cần chạy bộ $12$ phút là đạt mục tiêu. || Khi đó $y = 40 - x$ nên $5x + 3(40 - x) ≥ 150$, tức là $2x ≥ 30$ hay $x ≥ 15$. Chạy bộ $12$ phút, đạp xe $28$ phút chỉ tiêu hao $288$ kcal.
+V (f=>[10/5===2&&6/3===2&&300/150===2,f(15,25)>=300,Math.min(...ints(y=>f(12,y)>=300,0,99))===30,f(12,28)>=300])((x,y)=>10*x+6*y)
+#VD t5 GQ
+Q Có bao nhiêu số nguyên $m$ để cả hai điểm $A(m; 1)$ và $B(2; m)$ đều thuộc miền nghiệm của bất phương trình $2x - y < 7$?
+A 6
+V cnt(m=>2*m-1<7&&4-m<7)
+E Điểm A thuộc miền nghiệm khi $2m - 1 < 7$ hay $m < 4$. Điểm B thuộc miền nghiệm khi $4 - m < 7$ hay $m > -3$. Vậy $-3 < m < 4$, các số nguyên thoả mãn là $-2; -1; 0; 1; 2; 3$, có $6$ số.
+#VD t5 GQ
+M Bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự lập luận
+Q Có bao nhiêu cặp số tự nhiên $(x; y)$ là nghiệm của bất phương trình $3x + 4y ≤ 24$?
+A 33
+V ints(y=>true,0,6).reduce((s,y)=>s+cnt(x=>3*x+4*y<=24,0,60),0)
+E Lần lượt cho $y = 0; 1; 2; 3; 4; 5; 6$ thì $3x$ không vượt quá $24; 20; 16; 12; 8; 4; 0$ nên $x$ nhiều nhất lần lượt là $8; 6; 5; 4; 2; 1; 0$. Kể cả $x = 0$, số giá trị của $x$ tương ứng là $9; 7; 6; 5; 3; 2; 1$. Vậy có $9 + 7 + 6 + 5 + 3 + 2 + 1 = 33$ cặp số.
+#VD t3 GQ,TD
+Q Có bao nhiêu số nguyên $m$ để điểm $A(1; 2)$ thuộc miền nghiệm của bất phương trình $mx + (m - 1)y ≥ 6 - m$ còn gốc toạ độ O thì không thuộc miền nghiệm đó?
+A 4
+V cnt(m=>m+2*(m-1)>=6-m&&!(0>=6-m))
+E Điểm A thuộc miền nghiệm khi $m + 2(m - 1) ≥ 6 - m$, tức là $4m ≥ 8$ hay $m ≥ 2$. Gốc toạ độ không thuộc miền nghiệm khi $0 < 6 - m$ hay $m < 6$. Vậy $2 ≤ m < 6$, các số nguyên thoả mãn là $2; 3; 4; 5$, có $4$ số.
+#VDC t6 MH,GQ tt
+Q Một đoàn $45$ khách thuê thuyền tham quan. Có hai loại thuyền: loại nhỏ chở tối đa $4$ khách, giá thuê $80$ nghìn đồng; loại lớn chở tối đa $7$ khách, giá thuê $130$ nghìn đồng. Hỏi đoàn phải trả ít nhất bao nhiêu nghìn đồng để tất cả khách đều được lên thuyền?
+A 860
+V Math.min(...ints(y=>true,0,7).map(y=>130*y+80*Math.max(0,Math.ceil((45-7*y)/4))))
+E Gọi $x$, $y$ lần lượt là số thuyền nhỏ, số thuyền lớn $(x, y ∈ ℕ)$. Cần $4x + 7y ≥ 45$ và số tiền $80x + 130y$ nhỏ nhất. Với mỗi $y$, chọn $x$ nhỏ nhất thoả mãn: 
+E $y = 7$: $x = 0$, trả $910$; $y = 6$: $x = 1$, trả $860$; $y = 5$: $x = 3$, trả $890$; $y = 4$: $x = 5$, trả $920$; $y = 3$: $x = 6$, trả $870$; $y = 2$: $x = 8$, trả $900$; $y = 1$: $x = 10$, trả $930$; $y = 0$: $x = 12$, trả $960$ (nghìn đồng).
+E Vậy đoàn phải trả ít nhất $860$ nghìn đồng (thuê $6$ thuyền lớn và $1$ thuyền nhỏ).

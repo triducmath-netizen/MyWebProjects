@@ -1,0 +1,315 @@
+@chapter Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@topic Bài 8. Quan hệ chia hết và tính chất
+@file bai-08-quan-he-chia-het-va-tinh
+@slug bai8-quan-he-chia-het-va-tinh-chat
+@hinh bai-08
+@t1 Nhận biết quan hệ chia hết | Quan hệ chia hết, kí hiệu chia hết và không chia hết
+@t2 Tìm ước của một số | Ước và cách tìm ước
+@t3 Tìm bội của một số | Bội và cách tìm bội
+@t4 Xét tính chia hết của tổng, hiệu | Tính chất chia hết của một tổng, một hiệu
+@t5 Suy luận về chia hết | Lập luận với tính chất chia hết, số dư
+@t6 Bài toán thực tế về chia hết | Vận dụng quan hệ chia hết vào thực tế
+
+## tb CADBBDCA nhận biết quan hệ chia hết, ước, bội, tính chất chia hết của một tổng và bài toán chia đều đơn giản.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng?
+* $24 ⋮ 6$
+- $42 ⋮ 4$
+- $45 ⋮ 10$
+- $35 ⋮̸ 5$
+V [24%6===0,42%4===0,45%10===0,35%5!==0]
+E $24 = 6 \cdot 4$ nên $24 ⋮ 6$. Số $42$ chia cho $4$ dư $2$; số $45$ chia cho $10$ dư $5$; còn $35 = 5 \cdot 7$ nên $35 ⋮ 5$, phương án @4 sai.
+#NB t2 TD
+Q Biết $a$ chia hết cho $b$ (với $a, b$ là số tự nhiên khác $0$). Cách nói nào sau đây đúng?
+* $b$ là ước của $a$
+- $a$ là ước của $b$
+- $b$ là bội của $a$
+- $a$ là số dư khi chia cho $b$
+E Nếu $a$ chia hết cho $b$ thì $b$ là ước của $a$ và $a$ là bội của $b$. Phương án @2, @3 nói ngược.
+#NB t3 TD
+Q Số nào sau đây là bội của $7$?
+* $42$
+- $27$
+- $17$
+- $1$
+V [42,27,17,1].map(x=>x%7===0)
+E $42 = 7 \cdot 6$ nên $42$ là bội của $7$. Số $1$ là ước của $7$ chứ không phải bội của $7$; các số $27$, $17$ không chia hết cho $7$.
+#NB t2 TD
+Q Tập hợp các ước của $10$ là
+* $\{1; 2; 5; 10\}$
+- $\{2; 5\}$
+- $\{1; 2; 5\}$
+- $\{0; 10; 20; 30; \ldots\}$
+V [[1,2,5,10],[2,5],[1,2,5],[0,10,20,30]].map(a=>eqs(a,dv(10)))
+E Lần lượt chia $10$ cho các số từ $1$ đến $10$, ta thấy $10$ chia hết cho $1; 2; 5; 10$. Phương án @3 bỏ sót chính số $10$; phương án @4 là tập hợp các bội của $10$.
+#TH t4 TD
+Q Không thực hiện phép tính, hãy cho biết tổng nào sau đây chia hết cho $6$.
+* $18 + 30$
+- $18 + 20$
+- $25 + 12$
+- $36 + 15$
+V [18+30,18+20,25+12,36+15].map(x=>x%6===0)
+E $18 ⋮ 6$ và $30 ⋮ 6$ nên $(18 + 30) ⋮ 6$. Ở mỗi tổng còn lại chỉ có một số hạng chia hết cho $6$, số hạng kia không chia hết nên tổng không chia hết cho $6$.
+#TH t3 TD
+Q Có bao nhiêu bội của $9$ nhỏ hơn $40$?
+* $5$
+- $4$
+- $3$
+- $6$
+V rg(0,39).filter(x=>x%9===0).length
+E Các bội của $9$ nhỏ hơn $40$ là $0; 9; 18; 27; 36$, có $5$ số. Phương án @2 bỏ sót số $0$.
+#TH t4 TD
+Q Biết $a ⋮ 5$ và $b ⋮̸ 5$. Khẳng định nào sau đây đúng?
+* $(a + b) ⋮̸ 5$
+- $(a + b) ⋮ 5$
+- $(a \cdot b) ⋮̸ 5$
+- $b$ là bội của $5$
+V (P=>[P.every(([a,b])=>(a+b)%5!==0),P.every(([a,b])=>(a+b)%5===0),P.every(([a,b])=>a*b%5!==0),P.every(([a,b])=>b%5===0)])([5,10,15].flatMap(a=>[1,2,3,4,6].map(b=>[a,b])))
+E Một số hạng chia hết cho $5$, số hạng còn lại không chia hết cho $5$ thì tổng không chia hết cho $5$. Tích $a \cdot b$ có thừa số $a ⋮ 5$ nên $(a \cdot b) ⋮ 5$, phương án @3 sai.
+#TH t6 MH tt
+Q Cô giáo muốn chia đều $32$ học sinh thành các nhóm. Cách chia nào sau đây thực hiện được?
+* $4$ nhóm
+- $5$ nhóm
+- $6$ nhóm
+- $10$ nhóm
+V [4,5,6,10].map(n=>32%n===0)
+E Số nhóm phải là ước của $32$. Trong các số $4; 5; 6; 10$ chỉ có $4$ là ước của $32$ ($32 = 4 \cdot 8$), mỗi nhóm có $8$ học sinh.
+#TH t2 TD
+Q Cho số $18$. Xét tính đúng sai của các khẳng định sau:
++ $6$ là ước của $18$. || $18 = 6 \cdot 3$ nên $18 ⋮ 6$.
++ $18$ là bội của $9$. || $18 = 9 \cdot 2$ nên $18 ⋮ 9$.
+- $18$ có đúng $5$ ước. || Các ước của $18$ là $1; 2; 3; 6; 9; 18$, có $6$ ước.
+- $36$ là ước của $18$. || $36$ là bội của $18$; ước của $18$ không vượt quá $18$.
+V [18%6===0,18%9===0,dv(18).length===5,18%36===0]
+#TH t6 MH,GQ tt
+Q Mẹ mua $4$ hộp bánh, mỗi hộp $15$ cái và $10$ cái bánh lẻ để chia cho các cháu. Xét tính đúng sai của các khẳng định sau:
++ Mẹ mua tất cả $70$ cái bánh. || $4 \cdot 15 + 10 = 70$ (cái).
+- Số bánh trong $4$ hộp không chia đều được cho $5$ cháu. || Mỗi hộp có $15$ cái, $15 ⋮ 5$ nên $(4 \cdot 15) ⋮ 5$, chia đều được.
++ Có thể chia đều tất cả số bánh cho $5$ cháu. || $(4 \cdot 15) ⋮ 5$ và $10 ⋮ 5$ nên tổng số bánh chia hết cho $5$.
+- Có thể chia đều tất cả số bánh cho $4$ cháu. || $(4 \cdot 15) ⋮ 4$ nhưng $10 ⋮̸ 4$ nên tổng số bánh không chia hết cho $4$.
+V [4*15+10===70,60%5!==0,70%5===0,70%4===0]
+#TH t2 TD
+Q Số $20$ có tất cả bao nhiêu ước?
+A 6
+V dv(20).length
+E Các ước của $20$ là $1; 2; 4; 5; 10; 20$, có $6$ ước.
+#TH t3 TD
+Q Tìm bội lớn nhất có hai chữ số của $12$.
+A 96
+V Math.max(...rg(10,99).filter(x=>x%12===0))
+E $12 \cdot 8 = 96$ và $12 \cdot 9 = 108$ đã có ba chữ số. Vậy bội lớn nhất có hai chữ số của $12$ là $96$.
+#VD t4 TD,GQ
+Q Tìm số $x$ thuộc tập hợp $\{12; 15; 21; 26\}$, biết tổng $35 + x$ chia hết cho $7$.
+A 21
+V [12,15,21,26].filter(x=>(35+x)%7===0)[0]
+E Vì $35 ⋮ 7$ nên $(35 + x) ⋮ 7$ khi $x ⋮ 7$. Trong tập hợp đã cho chỉ có $21 ⋮ 7$, vậy $x = 21$.
+#VD t6 MH,GQ tt
+Q Một đội múa có $28$ bạn, được xếp thành các hàng có số người bằng nhau, mỗi hàng có ít nhất $5$ bạn và không quá $12$ bạn. Hỏi mỗi hàng có bao nhiêu bạn?
+A 7
+V dv(28).filter(x=>x>=5&&x<=12)[0]
+E Số bạn ở mỗi hàng là ước của $28$, tức là một trong các số $1; 2; 4; 7; 14; 28$. Vì mỗi hàng có từ $5$ đến $12$ bạn nên mỗi hàng có $7$ bạn.
+
+## kha BDCAADCB tìm ước, bội theo điều kiện, xét tính chia hết của tổng, hiệu và bài toán chia nhóm trong thực tế.
+#TH t4 TD
+Q Không thực hiện phép tính, hãy cho biết hiệu nào sau đây chia hết cho $8$.
+* $88 - 40$
+- $100 - 40$
+- $80 - 18$
+- $96 - 20$
+V [88-40,100-40,80-18,96-20].map(x=>x%8===0)
+E $88 ⋮ 8$ và $40 ⋮ 8$ nên $(88 - 40) ⋮ 8$. Trong mỗi hiệu còn lại chỉ có một số chia hết cho $8$ nên hiệu không chia hết cho $8$.
+#TH t2 TD
+Q Có bao nhiêu ước của $50$ lớn hơn $5$?
+* $3$
+- $4$
+- $2$
+- $6$
+V dv(50).filter(x=>x>5).length
+E Ước của $50$ là $1; 2; 5; 10; 25; 50$. Các ước lớn hơn $5$ là $10; 25; 50$, có $3$ số. Phương án @2 tính cả số $5$; phương án @4 đếm tất cả các ước.
+#VD t5 TD,GQ
+Q Khẳng định nào sau đây đúng?
+* $(219 \cdot 7 + 14) ⋮ 7$
+- $(219 \cdot 7 + 8) ⋮ 7$
+- $(8 \cdot 12 + 10) ⋮ 3$
+- $(15 \cdot 6 + 4) ⋮ 5$
+M Yêu cầu lập luận theo tính chất chia hết của tổng, các số được chọn để nhìn ra ngay
+V [(219*7+14)%7===0,(219*7+8)%7===0,(8*12+10)%3===0,(15*6+4)%5===0]
+E $(219 \cdot 7) ⋮ 7$ và $14 ⋮ 7$ nên tổng chia hết cho $7$. Các phương án còn lại có tích chia hết nhưng số hạng cộng thêm ($8$; $10$; $4$) không chia hết cho số đã cho.
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ thoả mãn $x$ là bội của $6$ và $20 < x < 70$?
+* $8$
+- $9$
+- $7$
+- $11$
+V rg(21,69).filter(x=>x%6===0).length
+E Các bội của $6$ trong khoảng đó là $24; 30; 36; 42; 48; 54; 60; 66$, có $8$ số. Phương án @2 tính thêm số $18$ hoặc $72$.
+#TH t4 TD
+Q Biết $m ⋮ 9$ và $n ⋮ 9$ ($m > n$). Khẳng định nào sau đây **sai**?
+* $(m + n + 3) ⋮ 9$
+- $(m + n) ⋮ 9$
+- $(m - n) ⋮ 9$
+- $(m + n + 18) ⋮ 9$
+V (P=>[P.some(([m,n])=>(m+n+3)%9!==0),P.some(([m,n])=>(m+n)%9!==0),P.some(([m,n])=>(m-n)%9!==0),P.some(([m,n])=>(m+n+18)%9!==0)])([[18,9],[45,27],[90,36]])
+E $m ⋮ 9$, $n ⋮ 9$ nhưng $3 ⋮̸ 9$ nên $(m + n + 3) ⋮̸ 9$. Các tổng, hiệu còn lại có mọi số hạng đều chia hết cho $9$.
+#VD t6 MH,GQ tt
+Q Một câu lạc bộ có $45$ bạn. Huấn luyện viên muốn chia thành các nhóm có số người như nhau, mỗi nhóm có ít nhất $2$ bạn và không quá $10$ bạn. Có bao nhiêu cách chia?
+* $3$
+- $4$
+- $6$
+- $2$
+V dv(45).filter(x=>x>=2&&x<=10).length
+E Số người mỗi nhóm là ước của $45$: $1; 3; 5; 9; 15; 45$. Trong đó từ $2$ đến $10$ có $3; 5; 9$, nên có $3$ cách chia. Phương án @2 tính cả nhóm $1$ người.
+#VD t5 TD,GQ
+Q Số $a$ chia cho $12$ dư $8$. Khẳng định nào sau đây đúng?
+* $a$ chia hết cho $4$ nhưng không chia hết cho $6$
+- $a$ chia hết cho $6$ nhưng không chia hết cho $4$
+- $a$ chia hết cho cả $4$ và $6$
+- $a$ không chia hết cho cả $4$ và $6$
+V (L=>[L.every(a=>a%4===0&&a%6!==0),L.every(a=>a%4!==0&&a%6===0),L.every(a=>a%4===0&&a%6===0),L.every(a=>a%4!==0&&a%6!==0)])(rg(0,20).map(q=>12*q+8))
+E $a = 12q + 8$. Vì $12q ⋮ 4$ và $8 ⋮ 4$ nên $a ⋮ 4$. Vì $12q ⋮ 6$ nhưng $8 ⋮̸ 6$ nên $a ⋮̸ 6$.
+#TH t6 MH,GT tt
+Q Bảng bên ghi số học sinh ba lớp tham gia trồng cây. Cả ba lớp được gộp lại rồi chia đều thành các nhóm. Số nhóm có thể là
+F {tab:[['Lớp','6A','6B','6C'],['Số học sinh','16','24','30']]}
+* $7$
+- $4$
+- $6$
+- $8$
+V [7,4,6,8].map(n=>sum(D[1].map(Number))%n===0)
+E Tổng số học sinh là $16 + 24 + 30 = 70$. Số nhóm phải là ước của $70$; trong các số đã cho chỉ có $7$ là ước của $70$. Với $4$ nhóm: $16 ⋮ 4$, $24 ⋮ 4$ nhưng $30 ⋮̸ 4$ nên không chia đều được.
+#VD t4 TD,GQ
+Q Cho tổng $S = 24 + 36 + x$ với $x$ là số tự nhiên. Xét tính đúng sai của các khẳng định sau:
++ Nếu $x = 60$ thì $S ⋮ 12$. || $24$, $36$, $60$ đều chia hết cho $12$ nên $S ⋮ 12$.
+- Nếu $x ⋮̸ 4$ thì $S$ vẫn có thể chia hết cho $4$. || $24 ⋮ 4$, $36 ⋮ 4$ mà $x ⋮̸ 4$ thì $S ⋮̸ 4$.
++ Nếu $S ⋮ 6$ thì $x ⋮ 6$. || $24 ⋮ 6$, $36 ⋮ 6$; nếu $x ⋮̸ 6$ thì $S ⋮̸ 6$. Vậy $S ⋮ 6$ thì $x ⋮ 6$.
+- Có đúng $3$ số $x$ thuộc tập hợp $\{3; 6; 8; 9; 10\}$ để $S ⋮ 3$ và $x$ là số lẻ. || $S ⋮ 3$ khi $x ⋮ 3$, tức là $x ∈ \{3; 6; 9\}$; trong đó chỉ có $3$ và $9$ là số lẻ, tức là $2$ số.
+V [(60+60)%12===0,rg(0,99).some(x=>x%4!==0&&(60+x)%4===0),rg(0,99).every(x=>(60+x)%6!==0||x%6===0),[3,6,8,9,10].filter(x=>(60+x)%3===0&&x%2===1).length===3]
+#VD t6 MH,GQ tt
+Q Khối 6 được thưởng $5$ thùng vở, mỗi thùng $48$ quyển và thêm $20$ quyển vở lẻ. Xét tính đúng sai của các khẳng định sau:
+- Tổng số vở chia hết cho $8$. || $48 ⋮ 8$ nên $(5 \cdot 48) ⋮ 8$, nhưng $20 ⋮̸ 8$ nên tổng không chia hết cho $8$.
++ Có thể chia đều tất cả số vở cho $4$ lớp. || $(5 \cdot 48) ⋮ 4$ và $20 ⋮ 4$ nên tổng số vở chia hết cho $4$.
++ Có thể chia đều tất cả số vở cho $5$ lớp. || $(5 \cdot 48) ⋮ 5$ và $20 ⋮ 5$ nên tổng số vở chia hết cho $5$.
++ Muốn chia đều cho $6$ lớp thì có thể mua thêm ít nhất $4$ quyển. || $(5 \cdot 48) ⋮ 6$; $20 ⋮̸ 6$, số nhỏ nhất cộng với $20$ được số chia hết cho $6$ là $4$ ($20 + 4 = 24$).
+V (n=>[n%8===0,n%4===0,n%5===0,rg(0,9).find(k=>(n+k)%6===0)===4])(5*48+20)
+#TH t3 TD
+Q Tìm số tự nhiên $x$, biết $x$ là bội của $13$ và $40 < x < 60$.
+A 52
+V rg(41,59).find(x=>x%13===0)
+E Các bội của $13$ là $0; 13; 26; 39; 52; 65; \ldots$ Trong khoảng từ $40$ đến $60$ chỉ có $52$.
+#VD t2 TD,GQ
+Q Tính tổng tất cả các ước của $28$.
+A 56
+V sum(dv(28))
+E Các ước của $28$ là $1; 2; 4; 7; 14; 28$. Tổng của chúng là $1 + 2 + 4 + 7 + 14 + 28 = 56$.
+#TH t5 TD
+Q Tìm số tự nhiên $x$ nhỏ nhất khác $0$ để tổng $42 + 70 + x$ chia hết cho $14$.
+A 14
+V rg(1,99).find(x=>(112+x)%14===0)
+E $42 ⋮ 14$ và $70 ⋮ 14$ nên tổng chia hết cho $14$ khi $x ⋮ 14$. Số tự nhiên nhỏ nhất khác $0$ chia hết cho $14$ là $14$.
+#VD t6 MH,GQ tt
+Q Người ta dán các viên gạch hoa hình vuông bằng nhau kín một dải tường hình chữ nhật dài $72$ dm, rộng $12$ dm (không phải cắt gạch). Cạnh viên gạch là một số tự nhiên đề-xi-mét, lớn hơn $4$ dm và nhỏ hơn $10$ dm. Cạnh viên gạch dài bao nhiêu đề-xi-mét?
+A 6
+N Chỉ cần hai số đo đã cho trong lời văn, hình không giúp thêm
+V rg(5,9).filter(x=>72%x===0&&12%x===0)[0]
+E Cạnh viên gạch phải vừa là ước của $72$ vừa là ước của $12$. Ước của $12$ là $1; 2; 3; 4; 6; 12$; số lớn hơn $4$ và nhỏ hơn $10$ là $6$, và $72 ⋮ 6$. Vậy cạnh viên gạch dài $6$ dm.
+
+## gioi DBACBCAD lập luận với tính chất chia hết và số dư, tìm số thoả mãn điều kiện chia hết và bài toán thực tế nhiều điều kiện.
+#VD t5 TD,GQ
+Q Hai số $a$ và $b$ đều chia cho $5$ dư $3$ ($a > b$). Khẳng định nào sau đây đúng?
+* $(a - b) ⋮ 5$
+- $(a + b) ⋮ 5$
+- $(a + b + 3) ⋮ 5$
+- $(a - b + 3) ⋮ 5$
+V (P=>[P.every(([a,b])=>(a-b)%5===0),P.every(([a,b])=>(a+b)%5===0),P.every(([a,b])=>(a+b+3)%5===0),P.every(([a,b])=>(a-b+3)%5===0)])([[8,3],[23,13],[18,8]])
+E $a = 5m + 3$, $b = 5n + 3$ nên $a - b = 5m - 5n$ chia hết cho $5$. Còn $a + b = 5m + 5n + 6$ chia cho $5$ dư $1$ nên phương án @2, @3 sai.
+#VD t3 TD,GQ
+Q Có bao nhiêu số có ba chữ số là bội của $45$?
+* $20$
+- $22$
+- $19$
+- $21$
+V rg(100,999).filter(x=>x%45===0).length
+E $45 \cdot 2 = 90$ có hai chữ số, $45 \cdot 3 = 135$; $45 \cdot 22 = 990$. Các bội cần đếm ứng với thừa số từ $3$ đến $22$, có $22 - 3 + 1 = 20$ số.
+#VD t2 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ để $18$ chia hết cho $x + 2$?
+* $5$
+- $6$
+- $4$
+- $3$
+V rg(0,99).filter(x=>18%(x+2)===0).length
+E $x + 2$ là ước của $18$ và $x + 2 ≥ 2$ nên $x + 2 ∈ \{2; 3; 6; 9; 18\}$. Suy ra $x ∈ \{0; 1; 4; 7; 16\}$, có $5$ số. Phương án @2 tính cả ước $1$; phương án @3 bỏ sót $x = 0$.
+#VD t4 TD,GQ
+Q Trong các tổng sau, tổng nào chia hết cho $11$?
+* $11 \cdot 2 025 + 5 + 6$
+- $11 \cdot 2 025 + 5 \cdot 6$
+- $11 + 2 025 \cdot 5$
+- $11 \cdot 2 025 + 56$
+M Cần nhận ra 5 + 6 = 11 và lập luận theo tính chất chia hết của tổng
+V [11*2025+11,11*2025+30,11+2025*5,11*2025+56].map(x=>x%11===0)
+E $(11 \cdot 2 025) ⋮ 11$ và $5 + 6 = 11 ⋮ 11$ nên tổng ở phương án @1 chia hết cho $11$. Các số $30$, $56$ không chia hết cho $11$; $2 025 \cdot 5 = 10 125 = 11 \cdot 920 + 5$ cũng không chia hết cho $11$.
+#TH t5 TD
+Q Khẳng định nào sau đây **sai**?
+* Hai số không chia hết cho $4$ thì tổng của chúng không chia hết cho $4$
+- Hai số chia hết cho $4$ thì tổng của chúng chia hết cho $4$
+- Một số chia hết cho $8$ thì chia hết cho $4$
+- Tích của một số chia hết cho $4$ với số tự nhiên bất kì luôn chia hết cho $4$
+V (L=>[L.some(a=>L.some(b=>a%4&&b%4&&(a+b)%4===0)),L.some(a=>L.some(b=>a%4===0&&b%4===0&&(a+b)%4!==0)),L.some(a=>a%8===0&&a%4!==0),L.some(a=>L.some(b=>a%4===0&&a*b%4!==0))])(rg(1,24))
+E Chẳng hạn $5$ và $7$ đều không chia hết cho $4$ nhưng $5 + 7 = 12$ chia hết cho $4$. Các khẳng định còn lại đúng: ví dụ $a = 8k = 4 \cdot (2k)$ thì $a ⋮ 4$.
+#VD t5 TD,GQ
+Q Tổng của ba số tự nhiên liên tiếp luôn chia hết cho
+* $3$
+- $2$
+- $6$
+- $4$
+V (L=>[3,2,6,4].map(k=>L.every(s=>s%k===0)))(rg(0,20).map(n=>3*n+3))
+E Gọi ba số là $n; n + 1; n + 2$. Tổng là $3n + 3$, có $3n ⋮ 3$ và $3 ⋮ 3$ nên luôn chia hết cho $3$. Với $n = 0$, tổng là $3$, không chia hết cho $2$, $4$, $6$.
+#VD t6 MH,GQ tt
+Q Bác Ba có một số trứng, chia đều được vào các khay $12$ quả hoặc các khay $18$ quả. Biết số trứng nhiều hơn $80$ và ít hơn $140$. Số trứng của bác Ba là
+* $108$
+- $96$
+- $126$
+- $120$
+V rg(81,139).filter(x=>x%12===0&&x%18===0)[0]
+E Các bội của $18$ từ $80$ đến $140$ là $90; 108; 126$. Trong đó chỉ có $108 = 12 \cdot 9$ chia hết cho $12$. Phương án @2 và @4 không chia hết cho $18$; phương án @3 không chia hết cho $12$.
+#VD t6 MH,GQ,GT tt
+Q Một người bán hàng có $5$ giỏ cam, số quả ghi ở bảng bên. Sau khi bán đi một giỏ, số cam còn lại chia đều được vào các túi $4$ quả. Giỏ cam đã bán là
+F {tab:[['Giỏ','1','2','3','4','5'],['Số quả','20','32','25','28','36']]}
+* giỏ 3
+- giỏ 1
+- giỏ 2
+- giỏ 5
+V (t=>[3,1,2,5].map(g=>(sum(t)-t[g-1])%4===0))(D[1].map(Number))
+E Các số $20; 32; 28; 36$ đều chia hết cho $4$, chỉ có $25 ⋮̸ 4$. Nếu còn giỏ 3 thì tổng số cam còn lại không chia hết cho $4$. Vậy giỏ đã bán là giỏ 3.
+#VD t5 TD,GQ
+Q Số tự nhiên $n$ chia cho $15$ dư $9$. Xét tính đúng sai của các khẳng định sau:
++ $n ⋮ 3$. || $n = 15q + 9$, có $15q ⋮ 3$ và $9 ⋮ 3$.
+- $n ⋮ 5$. || $15q ⋮ 5$ nhưng $9 ⋮̸ 5$ nên $n ⋮̸ 5$.
+- $n$ luôn chia hết cho $9$. || Với $q = 1$ thì $n = 24$, không chia hết cho $9$.
++ $(n + 21) ⋮ 15$. || $n + 21 = 15q + 30$, cả hai số hạng đều chia hết cho $15$.
+V (L=>[L.every(n=>n%3===0),L.every(n=>n%5===0),L.every(n=>n%9===0),L.every(n=>(n+21)%15===0)])(rg(0,20).map(q=>15*q+9))
+#VD t6 MH,GQ tt
+Q Trường tổ chức cho $96$ học sinh cắm trại, chia thành các đội có số người bằng nhau. Mỗi đội có ít nhất $5$ và nhiều nhất $16$ học sinh. Xét tính đúng sai của các khẳng định sau:
+- Có thể chia mỗi đội $10$ học sinh. || $96$ chia cho $10$ dư $6$ nên không chia được.
++ Có đúng $4$ cách chia đội. || Số người mỗi đội là ước của $96$ từ $5$ đến $16$: $6; 8; 12; 16$.
+- Số đội nhiều nhất là $12$. || Mỗi đội ít người nhất là $6$ thì số đội nhiều nhất: $96 : 6 = 16$ (đội).
++ Nếu thêm $4$ học sinh nữa thì có thể chia mỗi đội $10$ học sinh. || $96 + 4 = 100$ chia hết cho $10$, được $10$ đội.
+V (u=>[96%10===0,u.length===4,96/Math.min(...u)===12,100%10===0])(dv(96).filter(x=>x>=5&&x<=16))
+#VD t2 TD,GQ
+Q Tìm ba ước khác nhau của $24$ sao cho tổng của chúng bằng $24$. Số lớn nhất trong ba ước đó là bao nhiêu?
+A 12
+V (u=>{const r=[];u.forEach(a=>u.forEach(b=>u.forEach(c=>{if(a<b&&b<c&&a+b+c===24)r.push(c)})));return r.length===1?r[0]:r})(dv(24))
+E Các ước của $24$ là $1; 2; 3; 4; 6; 8; 12; 24$. Không thể có ước $24$. Nếu không có $12$ thì tổng lớn nhất là $8 + 6 + 4 = 18 < 24$. Vậy có $12$, hai số còn lại có tổng $12$: đó là $4$ và $8$. Số lớn nhất là $12$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ để $n + 13$ chia hết cho $n + 1$?
+A 6
+V rg(0,99).filter(n=>(n+13)%(n+1)===0).length
+E $n + 13 = (n + 1) + 12$. Vì $(n + 1) ⋮ (n + 1)$ nên cần $12 ⋮ (n + 1)$. Do đó $n + 1 ∈ \{1; 2; 3; 4; 6; 12\}$, suy ra $n ∈ \{0; 1; 2; 3; 5; 11\}$. Có $6$ số.
+#VD t3 TD,GQ
+Q Tìm số tự nhiên lớn nhất có hai chữ số mà khi chia cho $16$ dư $5$.
+A 85
+V Math.max(...rg(10,99).filter(x=>x%16===5))
+E Bớt số cần tìm đi $5$ ta được một bội của $16$. Các bội của $16$ là $\ldots; 64; 80; 96; \ldots$ Ta có $80 + 5 = 85$, còn $96 + 5 = 101$ có ba chữ số. Vậy số cần tìm là $85$.
+#VDC t6 MH,GQ tt
+Q Một cửa hàng có $6$ thùng nước mắm chứa lần lượt $15$; $16$; $18$; $19$; $20$; $31$ lít. Hai khách mua hết $5$ thùng (nguyên thùng), khách thứ nhất mua gấp đôi khách thứ hai. Thùng còn lại chứa bao nhiêu lít?
+A 20
+V (t=>t.filter((x,i)=>{const u=t.filter((_,j)=>j!==i),S=sum(u);if(S%3)return false;return rg(1,31).some(m=>sum(u.filter((_,j)=>m>>j&1))===S/3)})[0])([15,16,18,19,20,31])
+E Nếu khách thứ hai mua $k$ lít thì khách thứ nhất mua $2k$ lít, cả hai mua $3k$ lít, là số chia hết cho $3$. Tổng $6$ thùng là $15 + 16 + 18 + 19 + 20 + 31 = 119$, chia cho $3$ dư $2$. Vậy thùng còn lại chia cho $3$ phải dư $2$. Trong các số đã cho chỉ có $20$ chia cho $3$ dư $2$. Kiểm tra: khách thứ hai mua $15 + 18 = 33$ (lít), khách thứ nhất mua $16 + 19 + 31 = 66$ (lít).

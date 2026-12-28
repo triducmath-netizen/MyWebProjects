@@ -1,0 +1,312 @@
+@chapter Chương I. Số hữu tỉ
+@topic Bài 4. Thứ tự thực hiện các phép tính. Quy tắc chuyển vế
+@file bai-04-thu-tu-thuc-hien-cac-phep
+@slug bai04-thu-tu-thuc-hien-cac-phep-tinh
+@hinh bai-04
+@t1 Xác định thứ tự thực hiện phép tính | Thứ tự thực hiện các phép tính
+@t2 Tính giá trị biểu thức, tính hợp lí | Phối hợp các phép tính với số hữu tỉ
+@t3 Vận dụng quy tắc chuyển vế để biến đổi đẳng thức | Đẳng thức và quy tắc chuyển vế
+@t4 Tìm số chưa biết | Quy tắc chuyển vế, quan hệ giữa các phép tính
+@t5 Tìm số chưa biết có lũy thừa, nhiều bước | Phối hợp quy tắc chuyển vế và lũy thừa
+@t6 Bài toán thực tế đưa về đẳng thức | Lập đẳng thức và dùng quy tắc chuyển vế
+
+## tb DBCAACBD nắm thứ tự thực hiện các phép tính, quy tắc chuyển vế và tìm số chưa biết trong các đẳng thức đơn giản.
+#NB t1 TD
+Q Với biểu thức không có dấu ngoặc, thứ tự thực hiện các phép tính là
+* Lũy thừa → Nhân và chia → Cộng và trừ
+- Nhân và chia → Lũy thừa → Cộng và trừ
+- Cộng và trừ → Nhân và chia → Lũy thừa
+- Lũy thừa → Cộng và trừ → Nhân và chia
+E Với biểu thức không có dấu ngoặc, ta tính lũy thừa trước, rồi nhân và chia, cuối cùng là cộng và trừ.
+#NB t3 TD
+Q Từ đẳng thức $x - [2|3] = [1|5]$, áp dụng quy tắc chuyển vế ta được
+* $x = [1|5] + [2|3]$
+- $x = [1|5] - [2|3]$
+- $x = -[1|5] + [2|3]$
+- $x = [2|3] - [1|5]$
+V [1/5+2/3,1/5-2/3,-1/5+2/3,2/3-1/5].map(x=>ok(x-2/3,0.2))
+E Khi chuyển số hạng $-[2|3]$ từ vế trái sang vế phải, ta đổi dấu "$-$" thành dấu "$+$": $x = [1|5] + [2|3]$. Phương án @2 quên đổi dấu.
+#NB t3 TD
+Q Trong đẳng thức $5,1 + x = 7$, vế trái là
+* $5,1 + x$
+- $7$
+- $x$
+- $5,1$
+E Vế trái là biểu thức đứng bên trái dấu "=", đó là $5,1 + x$; vế phải là $7$.
+#TH t1 TD
+Q Khi tính giá trị của biểu thức $1,5 + 2,5 · (([1|2] - 0,3))^2$, phép tính cần thực hiện đầu tiên là
+* $[1|2] - 0,3$
+- $1,5 + 2,5$
+- $(0,3)^2$
+- $2,5 · [1|2]$
+E Biểu thức có dấu ngoặc nên thực hiện phép tính trong ngoặc trước: $[1|2] - 0,3 = 0,2$; sau đó tính lũy thừa, nhân rồi cộng.
+#TH t4 TD
+Q Số hữu tỉ $x$ thoả mãn $[3|4] - x = [5|4]$ là
+* $-[1|2]$
+- $[1|2]$
+- $2$
+- $-2$
+V 0.75-1.25
+E Chuyển vế: $x = [3|4] - [5|4] = -[2|4] = -[1|2]$. Phương án @2 lấy $[5|4] - [3|4]$.
+#TH t2 TD
+Q Bạn Hoa tính $A = 10 - 6 : 2 + (([1|2]))^2$ theo các bước: (1) $A = 10 - 6 : 2 + [1|4]$; (2) $A = 4 : 2 + [1|4]$; (3) $A = 2 + [1|4]$; (4) $A = [9|4]$. Bạn Hoa làm sai từ bước nào?
+* Bước (2)
+- Bước (1)
+- Bước (3)
+- Bước (4)
+V [2,1,3,4].map(k=>k===[10-3+0.25,4/2+0.25].findIndex(x=>x!==7.25)+1)
+E Phải thực hiện phép chia trước phép trừ: $10 - 6 : 2 = 10 - 3 = 7$. Ở bước (2) bạn Hoa đã trừ trước nên sai. Kết quả đúng là $A = 7 + [1|4] = [29|4]$.
+#TH t6 MH,GQ tt
+Q Cân ở trạng thái thăng bằng như hình vẽ: đĩa bên trái có quả dưa nặng $5,1$ kg và quả bưởi nặng $x$ kg; đĩa bên phải có quả cân nặng $7$ kg. Khối lượng của quả bưởi là
+F {u:40,p:{a:[0,0],b:[3,0],c:[5,0],d:[8,0],m:[1.5,0],n:[6.5,0],m2:[1.5,-0.7],n2:[6.5,-0.7],o:[4,-0.7],t:[4,-1.5],e:[2.6,-1.5],f:[5.4,-1.5],q1:[0.25,0],q2:[1.75,0],q3:[1.75,1.1],q4:[0.25,1.1],r1:[2,0],r2:[2.9,0],r3:[2.9,0.8],r4:[2,0.8],s1:[5.7,0],s2:[7.3,0],s3:[7.3,1.1],s4:[5.7,1.1]},fill:['q1 q2 q3 q4','r1 r2 r3 r4','s1 s2 s3 s4'],sg:['a b','c d','m m2','n n2','m2 n2','o t','e f','q1 q4','q4 q3','q3 q2','r1 r4','r4 r3','r3 r2','s1 s4','s4 s3','s3 s2'],tx:[[1,0.55,'5,1 kg'],[2.45,0.4,'x kg'],[6.5,0.55,'7 kg']]}
+* $1,9$ kg
+- $2,1$ kg
+- $12,1$ kg
+- $1,1$ kg
+V Math.round((7-5.1)*1e6)/1e6
+E Cân thăng bằng nên $5,1 + x = 7$. Chuyển vế: $x = 7 - 5,1 = 1,9$ (kg).
+#TH t3 TD
+Q Cho $a$, $b$, $c$ là các số hữu tỉ thoả mãn $a - b = c$. Khẳng định nào sau đây đúng?
+* $a = c + b$
+- $a = c - b$
+- $b = a + c$
+- $b = c - a$
+V [(a,b,c)=>a===c+b,(a,b,c)=>a===c-b,(a,b,c)=>b===a+c,(a,b,c)=>b===c-a].map(f=>[[5,2,3],[1,-4,5]].every(t=>f(...t)))
+E Chuyển $-b$ sang vế phải và đổi dấu, ta được $a = c + b$. Từ đó $b = a - c$ nên phương án @3 và @4 sai.
+#TH t4 TD
+Q Cho đẳng thức $2 · x + 1,5 = -0,5$ với $x$ là số hữu tỉ.
++ $2 · x = -0,5 - 1,5$. || Chuyển số hạng $1,5$ sang vế phải và đổi dấu.
+- $2 · x = 1$. || Ta có $-0,5 - 1,5 = -2$ nên $2 · x = -2$.
++ $x = -1$. || Từ $2 · x = -2$ suy ra $x = -2 : 2 = -1$.
++ Số đối của $x$ là $1$. || Vì $x = -1$ nên $-x = 1$.
+V (()=>{const x=(-0.5-1.5)/2;return [2*x===-0.5-1.5,2*x===1,x===-1,-x===1]})()
+#TH t6 MH,GQ tt
+Q Mỗi cái bánh chưng sau khi gói nặng khoảng $0,8$ kg gồm $0,5$ kg gạo; $0,125$ kg đậu xanh; $0,04$ kg lá dong và $x$ kg thịt.
++ Ta có đẳng thức $0,5 + 0,125 + 0,04 + x = 0,8$. || Tổng khối lượng các nguyên liệu bằng khối lượng chiếc bánh.
+- Khối lượng thịt trong mỗi cái bánh khoảng $0,175$ kg. || Ta có $x = 0,8 - 0,5 - 0,125 - 0,04 = 0,135$ (kg).
++ Khối lượng thịt nhiều hơn khối lượng đậu xanh. || Vì $0,135 > 0,125$.
+- Để gói $10$ cái bánh cần $4$ kg gạo. || Số gạo cần là $10 · 0,5 = 5$ (kg).
+V (()=>{const x=0.8-0.5-0.125-0.04;return [ok(0.5+0.125+0.04+x,0.8),ok(x,0.175),x>0.125+1e-9,10*0.5===4]})()
+#TH t4 TD
+Q Tìm số hữu tỉ $x$ biết $x + 0,25 = -[1|4]$ (viết kết quả dưới dạng số thập phân).
+A -0,5
+V -0.25-0.25
+E Chuyển vế: $x = -[1|4] - 0,25 = -0,25 - 0,25 = -0,5$.
+#TH t2 TD
+Q Biết $a = [1|2]$. Tính giá trị của biểu thức $3 - 4 · a^2 + a$.
+A 2,5
+V 3-4*0.25+0.5
+E Thay $a = [1|2]$: $3 - 4 · (([1|2]))^2 + [1|2] = 3 - 4 · [1|4] + [1|2] = 3 - 1 + 0,5 = 2,5$.
+#VD t6 MH,GQ tt
+Q Để làm một chiếc bánh cần $2[3|4]$ cốc bột. Lan đã có $1,5$ cốc bột. Lan cần thêm bao nhiêu cốc bột nữa để vừa đủ làm chiếc bánh đó? (Viết kết quả dưới dạng số thập phân.)
+A 1,25
+V 2.75-1.5
+E Gọi số cốc bột cần thêm là $x$. Ta có $1,5 + x = 2[3|4]$ nên $x = 2,75 - 1,5 = 1,25$ (cốc).
+#VD t5 TD,GQ
+Q Tìm số hữu tỉ $x$ biết $x - (([5|4] - [7|5])) = (([1|2]))^2$ (viết kết quả dưới dạng số thập phân).
+A 0,1
+V Math.round((0.25+1.25-1.4)*1e6)/1e6
+E Ta có $[5|4] - [7|5] = 1,25 - 1,4 = -0,15$ và $(([1|2]))^2 = 0,25$. Do đó $x + 0,15 = 0,25$, suy ra $x = 0,25 - 0,15 = 0,1$.
+
+## kha CADBCBAD tìm số chưa biết qua nhiều bước, đặt dấu ngoặc, tính hợp lí, bài toán giá tiền, cân và cước taxi.
+#NB t1 TD
+Q Khi thực hiện phép tính trong biểu thức có nhiều loại dấu ngoặc, thứ tự đúng là
+* $(\ ) → [\ ] → \{\ \}$
+- $\{\ \} → [\ ] → (\ )$
+- $[\ ] → (\ ) → \{\ \}$
+- $(\ ) → \{\ \} → [\ ]$
+E Với biểu thức có dấu ngoặc, ta thực hiện trong ngoặc trước, ngoài ngoặc sau, theo thứ tự ngoặc tròn, ngoặc vuông, ngoặc nhọn.
+#TH t1 TD
+Q Cách đặt một cặp dấu ngoặc nào sau đây làm cho biểu thức $2,2 - 3,3 + 4,4 - 5,5$ có giá trị bằng $0$?
+* $2,2 - (3,3 + 4,4 - 5,5)$
+- $2,2 - (3,3 + 4,4) - 5,5$
+- $(2,2 - 3,3) + 4,4 - 5,5$
+- $2,2 - 3,3 + (4,4 - 5,5)$
+V [2.2-(3.3+4.4-5.5),2.2-(3.3+4.4)-5.5,2.2-3.3+4.4-5.5,2.2-3.3+(4.4-5.5)].map(x=>Math.abs(x)<1e-9)
+E Ta có $3,3 + 4,4 - 5,5 = 2,2$ nên $2,2 - (3,3 + 4,4 - 5,5) = 0$. Phương án @2 bằng $-11$; hai phương án còn lại bằng $-2,2$.
+#TH t4 TD
+Q Số hữu tỉ $x$ thoả mãn $[2|3] · x - [1|6] = [1|2]$ là
+* $1$
+- $[1|2]$
+- $[4|9]$
+- $[2|3]$
+V Math.round((1/2+1/6)/(2/3)*1e9)/1e9
+E Chuyển vế: $[2|3] · x = [1|2] + [1|6] = [2|3]$. Suy ra $x = [2|3] : [2|3] = 1$. Phương án @2 do quên đổi dấu khi chuyển vế; phương án @3 do nhân thay vì chia.
+#TH t3 TD
+Q Biết $a + b - c = d$. Đẳng thức nào sau đây được suy ra đúng từ quy tắc chuyển vế?
+* $a - d = c - b$
+- $a + d = c - b$
+- $a - d = b - c$
+- $a + b = d - c$
+V [(a,b,c,d)=>a-d===c-b,(a,b,c,d)=>a+d===c-b,(a,b,c,d)=>a-d===b-c,(a,b,c,d)=>a+b===d-c].map(f=>[[1,2,5,-2],[4,-3,2,-1]].every(t=>f(...t)))
+E Chuyển $b$ và $-c$ sang vế phải, chuyển $d$ sang vế trái, đều đổi dấu: $a - d = c - b$. Phương án @4 quên đổi dấu của $c$.
+#VD t5 TD,GQ
+Q Tất cả các số hữu tỉ $x$ thoả mãn $2 · x^2 - [1|3] = [7|6] - 1$ là
+* $[1|2]$ và $-[1|2]$
+- $[1|2]$
+- $[1|4]$
+- $[1|4]$ và $-[1|4]$
+V [[0.5,-0.5],[0.5],[0.25],[0.25,-0.25]].map(s=>s.length===2&&s.every(x=>ok(2*x*x-1/3,7/6-1)))
+E Vế phải bằng $[1|6]$. Chuyển vế: $2 · x^2 = [1|6] + [1|3] = [1|2]$ nên $x^2 = [1|4]$. Vì $[1|4] = (([1|2]))^2 = ((-[1|2]))^2$ nên $x = [1|2]$ hoặc $x = -[1|2]$.
+#VD t2 TD,GQ
+Q Giá trị của biểu thức $12,4 · 6[1|4] - 12,4 · (2,5)^2 + (([2|3]))^2 : [4|9]$ bằng
+M cần nhận ra $6[1|4] = (2,5)^2$ để tính hợp lí
+* $1$
+- $0$
+- $[16|81]$
+- $13,4$
+V Math.round((12.4*6.25-12.4*6.25+(4/9)/(4/9))*1e9)/1e9
+E Ta có $6[1|4] = 6,25 = (2,5)^2$ nên hai số hạng đầu triệt tiêu. Còn lại $[4|9] : [4|9] = 1$. Phương án @3 do nhân thay vì chia.
+#VD t6 MH,GQ tt
+Q Cước một hãng taxi: $12$ nghìn đồng cho $1$ km đầu tiên; từ km thứ hai, mỗi km $14,5$ nghìn đồng. Bác An trả $84,5$ nghìn đồng. Quãng đường bác An đã đi là
+* $6$ km
+- $5$ km
+- $7$ km
+- $5,5$ km
+V (84.5-12)/14.5+1
+E Gọi quãng đường từ km thứ hai là $x$ (km). Ta có $12 + 14,5 · x = 84,5$ nên $14,5 · x = 72,5$, suy ra $x = 5$. Quãng đường đã đi là $5 + 1 = 6$ (km). Phương án @2 quên cộng km đầu tiên.
+#TH t3 TD
+Q Cho $x - y = [3|7]$. Giá trị của $y - x + [10|7]$ là
+* $1$
+- $[13|7]$
+- $-1$
+- $[7|3]$
+V Math.round((10/7-3/7)*1e9)/1e9
+E Từ $x - y = [3|7]$ suy ra $y - x = -[3|7]$. Do đó $y - x + [10|7] = -[3|7] + [10|7] = 1$. Phương án @2 do lấy $y - x = [3|7]$.
+#VD t4 TD,GQ
+Q Cho hai đẳng thức $[3|4] - 6 · x = [1|4]$ và $y : ((-[2|3])) + 1 = 2,5$ với $x$, $y$ là các số hữu tỉ.
+- $6 · x = [1|4] - [3|4]$. || Ta có $6 · x = [3|4] - [1|4] = [1|2]$.
++ $x = [1|12]$. || Từ $6 · x = [1|2]$ suy ra $x = [1|2] : 6 = [1|12]$.
++ $y = -1$. || Ta có $y : ((-[2|3])) = 2,5 - 1 = 1,5$ nên $y = 1,5 · ((-[2|3])) = -1$.
+- $12 · x + y > 0$. || Ta có $12 · [1|12] + (-1) = 0$.
+V (()=>{const x=(3/4-1/4)/6,y=1.5*(-2/3);return [ok(6*x,1/4-3/4),ok(x,1/12),ok(y,-1),12*x+y>1e-9]})()
+#VD t6 MH,GQ tt
+Q Mẹ đưa cho Minh $200$ nghìn đồng để mua $3$ kg cam và $2$ kg táo. Giá mỗi kilôgam cam là $32,5$ nghìn đồng. Sau khi mua, Minh còn lại $12,5$ nghìn đồng. Gọi giá mỗi kilôgam táo là $x$ (nghìn đồng).
++ Ta có đẳng thức $200 - 3 · 32,5 - 2 · x = 12,5$. || Số tiền còn lại bằng số tiền ban đầu trừ tiền cam và tiền táo.
++ Số tiền mua cam là $97,5$ nghìn đồng. || Tiền cam là $3 · 32,5 = 97,5$ (nghìn đồng).
+- Giá mỗi kilôgam táo là $90$ nghìn đồng. || Ta có $2 · x = 200 - 97,5 - 12,5 = 90$ nên $x = 45$ (nghìn đồng).
++ Với số tiền còn lại và thêm $20$ nghìn đồng, Minh mua được thêm đúng $1$ kg cam. || Ta có $12,5 + 20 = 32,5$ (nghìn đồng), bằng giá $1$ kg cam.
+V (()=>{const x=(200-97.5-12.5)/2;return [200-97.5-2*x===12.5,3*32.5===97.5,x===90,12.5+20===32.5]})()
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $n$ biết $5 · 2^n - 3 · 2^n + 8 = 72$.
+A 5
+V [...Array(12).keys()].find(n=>2*2**n+8===72)
+E Ta có $(5 - 3) · 2^n = 72 - 8 = 64$ nên $2 · 2^n = 2^6$, tức là $2^{n + 1} = 2^6$. Suy ra $n + 1 = 6$ và $n = 5$.
+#TH t2 TD
+Q Biết $a = -0,5$ và $b = 3$. Tính giá trị của biểu thức $[(a + 1) · b - a^2] : [5|2]$.
+A 0,5
+V ((-0.5+1)*3-0.25)/2.5
+E Ta có $a + 1 = 0,5$; $(a + 1) · b = 1,5$; $a^2 = 0,25$. Biểu thức bằng $(1,5 - 0,25) : 2,5 = 1,25 : 2,5 = 0,5$.
+#VD t6 MH,GQ tt
+Q Chuyến bay của bố Hà cất cánh lúc $14$ giờ $40$ phút. Bố cần có mặt ở sân bay trước giờ bay $2$ giờ, thời gian đi từ nhà đến sân bay là $45$ phút. Bố phải ra khỏi nhà muộn nhất lúc $11$ giờ $x$ phút. Tìm $x$.
+A 55
+V 14*60+40-120-45-11*60
+E Đổi ra phút: $14$ giờ $40$ phút là $14 · 60 + 40 = 880$ (phút). Thời điểm ra khỏi nhà là $880 - 120 - 45 = 715$ (phút). Vì $715 = 11 · 60 + 55$ nên bố phải ra khỏi nhà muộn nhất lúc $11$ giờ $55$ phút. Vậy $x = 55$.
+#VDC t5 TD,GQ
+Q Tìm số tự nhiên $x$ lớn nhất thoả mãn $(x - 5)^{4} = (x - 5)^{2}$.
+A 6
+V [...Array(50).keys()].filter(x=>(x-5)**4===(x-5)**2).pop()
+E Chuyển vế: $(x - 5)^4 - (x - 5)^2 = 0$, tức là $(x - 5)^2 · [(x - 5)^2 - 1] = 0$. Do đó $(x - 5)^2 = 0$ hoặc $(x - 5)^2 = 1$. Suy ra $x - 5 = 0$; $x - 5 = 1$ hoặc $x - 5 = -1$, tức là $x = 5$; $x = 6$ hoặc $x = 4$. Số lớn nhất là $6$.
+
+## gioi BDACDBCA biến đổi đẳng thức có nhiều số chưa biết, tìm số nguyên thoả mãn, tính tổng theo quy luật và bài toán thực tế nhiều bước.
+#TH t3 TD
+Q Cho các số hữu tỉ $a$, $b$, $c$ thoả mãn $a - (b - c) = 0$. Khẳng định nào sau đây đúng?
+* $a + c = b$
+- $a - c = b$
+- $a + b = c$
+- $a = b + c$
+V [(a,b,c)=>a+c===b,(a,b,c)=>a-c===b,(a,b,c)=>a+b===c,(a,b,c)=>a===b+c].map(f=>[[1,4,3],[-2,3,5]].every(t=>f(...t)))
+E Bỏ dấu ngoặc: $a - b + c = 0$. Chuyển $-b$ sang vế phải và đổi dấu: $a + c = b$. Phương án @2 quên đổi dấu của $c$ khi bỏ ngoặc.
+#VD t4 TD,GQ
+Q Số hữu tỉ $x$ thoả mãn $[1|2] · x + [2|3] · x = [7|3] - x + [7|6] · x$ là
+* $[7|3]$
+- $[14|13]$
+- $2$
+- $[7|6]$
+V (7/3)/(1/2+2/3+1-7/6)
+E Vế trái bằng $(([1|2] + [2|3])) · x = [7|6] · x$. Chuyển $-x$ và $[7|6] · x$ sang vế trái, đổi dấu: $[7|6] · x + x - [7|6] · x = [7|3]$. Vậy $x = [7|3]$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số hữu tỉ $x$ thoả mãn $((2 · x - 1))^3 = 4 · (2 · x - 1)$?
+* $3$
+- $1$
+- $2$
+- $4$
+V [1.5,-0.5,0.5].filter(x=>(2*x-1)**3===4*(2*x-1)).length
+E Chuyển vế: $(2 · x - 1) · [(2 · x - 1)^2 - 4] = 0$. Do đó $2 · x - 1 = 0$ hoặc $(2 · x - 1)^2 = 4$, tức là $2 · x - 1$ bằng $0$; $2$ hoặc $-2$. Suy ra $x = [1|2]$; $x = [3|2]$ hoặc $x = -[1|2]$. Vậy có $3$ số. Phương án @3 do chia cả hai vế cho $2 · x - 1$ nên mất giá trị $x = [1|2]$.
+#VD t2 TD,GQ
+Q Giá trị của biểu thức $1 - \dfrac{1}{1 + \dfrac{1}{1 + \dfrac{1}{n}}}$ khi $n = 2$ là
+M cần thực hiện lần lượt từ mẫu trong cùng ra ngoài
+* $[2|5]$
+- $[3|5]$
+- $[1|3]$
+- $[1|4]$
+V 1-1/(1+1/(1+1/2))
+E Tính từ trong ra ngoài: $1 + [1|2] = [3|2]$; $1 : [3|2] = [2|3]$; $1 + [2|3] = [5|3]$; $1 : [5|3] = [3|5]$; $1 - [3|5] = [2|5]$. Phương án @2 quên bước lấy $1$ trừ đi.
+#VD t6 MH,GQ tt
+Q Một cây nến cao $20$ cm, sau khi thắp mỗi giờ ngắn đi $1,5$ cm. Một cây nến khác cao $26$ cm, mỗi giờ ngắn đi $2,5$ cm. Hai cây nến được thắp cùng lúc. Sau bao lâu hai cây nến cao bằng nhau?
+* $6$ giờ
+- $4$ giờ
+- $1,5$ giờ
+- $5$ giờ
+V (26-20)/(2.5-1.5)
+E Gọi thời gian là $x$ (giờ). Ta có $20 - 1,5 · x = 26 - 2,5 · x$. Chuyển vế: $2,5 · x - 1,5 · x = 26 - 20$ nên $x = 6$ (giờ). Khi đó mỗi cây cao $11$ cm. Phương án @3 do chuyển vế mà không đổi dấu: $4 · x = 6$.
+#VD t2 TD,GQ
+Q Cho $A = 2025 · 2027 - 2026^2$. Khẳng định nào sau đây đúng?
+M cần tách $2025 · 2027$ để tính hợp lí
+* $A = -1$
+- $A = 1$
+- $A = 0$
+- $A = -2$
+V [-1,1,0,-2].map(x=>x===2025*2027-2026**2)
+E Ta có $2025 · 2027 = 2025 · (2026 + 1) = 2025 · 2026 + 2025$ và $2026^2 = 2026 · (2025 + 1) = 2025 · 2026 + 2026$. Do đó $A = 2025 - 2026 = -1$.
+#VD t4 TD,GQ
+Q Biết $x + y = [5|6]$ và $x - y = -[1|2]$. Giá trị của $x · y$ là
+* $[1|9]$
+- $[2|3]$
+- $[1|3]$
+- $[4|9]$
+V (()=>{const x=(5/6-0.5)/2,y=5/6-x;return x*y})()
+E Cộng hai đẳng thức: $2 · x = [5|6] - [1|2] = [1|3]$ nên $x = [1|6]$. Suy ra $y = [5|6] - [1|6] = [2|3]$. Vậy $x · y = [1|6] · [2|3] = [1|9]$. Phương án @2 mới là giá trị của $y$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ để giá trị của biểu thức $[2 · x + 7|x + 1]$ (với $x ≠ -1$) là số nguyên?
+* $4$
+- $2$
+- $3$
+- $8$
+V [...Array(101).keys()].map(k=>k-50).filter(x=>x!==-1&&(2*x+7)%(x+1)===0).length
+E Ta có $2 · x + 7 = 2 · (x + 1) + 5$ nên biểu thức bằng $2 + [5|x + 1]$. Biểu thức là số nguyên khi $x + 1$ là ước của $5$: $x + 1 ∈ \{1; -1; 5; -5\}$. Suy ra $x ∈ \{0; -2; 4; -6\}$. Vậy có $4$ số.
+#VD t3 TD,GQ
+Q Kí hiệu $a ∗ b = a · b - a - b$ với $a$, $b$ là các số hữu tỉ.
++ $3 ∗ 2 = 1$. || Ta có $3 · 2 - 3 - 2 = 1$.
++ $a ∗ b = b ∗ a$ với mọi số hữu tỉ $a$, $b$. || Vì $a · b - a - b = b · a - b - a$.
+- Nếu $x ∗ 3 = 0$ thì $x = 3$. || Ta có $3 · x - x - 3 = 0$ nên $2 · x = 3$, suy ra $x = 1,5$.
++ Có đúng một số hữu tỉ $x$ thoả mãn $x ∗ [1|2] = [1|4]$. || Ta có $[1|2] · x - x - [1|2] = [1|4]$ nên $-[1|2] · x = [3|4]$, suy ra $x = -[3|2]$ là số duy nhất.
+V (()=>{const f=(a,b)=>a*b-a-b;return [f(3,2)===1,[[1,2],[-3,0.5]].every(([a,b])=>f(a,b)===f(b,a)),f(3,3)===0,ok(f(-1.5,0.5),0.25)]})()
+#VD t6 MH,GQ tt
+Q Một cửa hàng có hai thùng dầu, tổng cộng $75,5$ lít. Nếu chuyển $6,25$ lít từ thùng thứ nhất sang thùng thứ hai thì hai thùng có số lít dầu bằng nhau.
+- Lúc đầu, thùng thứ nhất nhiều hơn thùng thứ hai $6,25$ lít. || Sau khi chuyển, thùng thứ nhất bớt $6,25$ lít, thùng thứ hai thêm $6,25$ lít thì bằng nhau, nên lúc đầu hơn nhau $2 · 6,25 = 12,5$ lít.
++ Sau khi chuyển, mỗi thùng có $37,75$ lít. || Tổng số dầu không đổi nên mỗi thùng có $75,5 : 2 = 37,75$ (lít).
++ Lúc đầu thùng thứ nhất có $44$ lít. || Số dầu lúc đầu của thùng thứ nhất là $37,75 + 6,25 = 44$ (lít).
+- Lúc đầu, số dầu ở thùng thứ hai bằng $[3|4]$ số dầu ở thùng thứ nhất. || Thùng thứ hai lúc đầu có $37,75 - 6,25 = 31,5$ (lít), còn $[3|4] · 44 = 33$ (lít).
+V (()=>{const a=75.5/2+6.25,b=75.5-a;return [a-b===6.25,75.5/2===37.75,a===44,b===0.75*a]})()
+#VD t2 TD,GQ
+Q Tính giá trị của biểu thức $[2^{12} + 2^{15}|1 + 2^3] : 2^{10}$.
+M cần đặt thừa số chung để rút gọn
+A 4
+V (2**12+2**15)/9/2**10
+E Ta có $2^{12} + 2^{15} = 2^{12} · (1 + 2^3)$ nên $[2^{12} + 2^{15}|1 + 2^3] = 2^{12}$. Giá trị của biểu thức là $2^{12} : 2^{10} = 2^2 = 4$.
+#VD t5 TD,GQ
+Q Tìm số hữu tỉ $x$ biết $[x - 1|4] + [x - 1|12] = [x - 1|5] + [2|5]$.
+A 4
+V [...Array(41).keys()].map(k=>k-20).find(x=>ok((x-1)/4+(x-1)/12,(x-1)/5+0.4))
+E Chuyển vế: $(x - 1) · (([1|4] + [1|12] - [1|5])) = [2|5]$. Ta có $[1|4] + [1|12] - [1|5] = [15|60] + [5|60] - [12|60] = [2|15]$. Do đó $x - 1 = [2|5] : [2|15] = 3$, suy ra $x = 4$.
+#VD t6 MH,GQ tt
+Q Một người đi xe đạp từ nhà đến thư viện với vận tốc $12$ km/h, lúc về đi với vận tốc $10$ km/h nên thời gian về nhiều hơn thời gian đi $0,1$ giờ. Quãng đường từ nhà đến thư viện dài bao nhiêu kilômét?
+A 6
+V Math.round(0.1/(1/10-1/12)*1e9)/1e9
+E Gọi quãng đường là $x$ (km). Thời gian đi là $[x|12]$ giờ, thời gian về là $[x|10]$ giờ. Ta có $[x|10] = [x|12] + 0,1$. Chuyển vế: $x · (([1|10] - [1|12])) = [1|10]$, tức là $[1|60] · x = [1|10]$. Vậy $x = 6$ (km).
+#VDC t5 TD,GQ
+Q Cho các số hữu tỉ $x$, $y$ thoả mãn $(x - 2)^2 + (y + 0,5)^2 = 0$. Tính giá trị của biểu thức $x^3 · y^2 + x$.
+A 4
+V 8*0.25+2
+E Vì $(x - 2)^2 ≥ 0$ và $(y + 0,5)^2 ≥ 0$ nên tổng bằng $0$ chỉ khi cả hai số hạng bằng $0$. Suy ra $x = 2$ và $y = -0,5$. Do đó $x^3 · y^2 + x = 8 · 0,25 + 2 = 4$.

@@ -1,0 +1,323 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 3. Thứ tự trong tập hợp các số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai3-thu-tu-trong-tap-hop-cac-so-tu-nhien-kha-01",
+      "title": "Bài 3. Thứ tự trong tập hợp các số tự nhiên — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): liệt kê tập hợp theo điều kiện so sánh, tìm chữ số chưa biết, vận dụng tính chất bắc cầu và so sánh trong thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng",
+          "kien_thuc": "Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tập hợp nào sau đây bằng tập hợp $\\{x \\in  \\mathbb{N} \\mid 5 \\le  x \\le  8\\}$?",
+          "options": [
+            "$\\{x \\in  \\mathbb{N} \\mid 5 < x < 8\\}$",
+            "$\\{x \\in  \\mathbb{N} \\mid 4 < x < 9\\}$",
+            "$\\{x \\in  \\mathbb{N} \\mid 4 \\le  x < 9\\}$",
+            "$\\{x \\in  \\mathbb{N} \\mid 5 < x \\le  8\\}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Cả hai tập hợp đều gồm các số $5; 6; 7; 8$. Phương án A chỉ có $6; 7$; phương án C có thêm số $4$; phương án D thiếu số $5$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "So sánh, sắp xếp các số tự nhiên",
+          "kien_thuc": "Thứ tự trong tập hợp các số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu chữ số $a$ thoả mãn $\\overline{45a7} < 4\\,552$?",
+          "options": [
+            "$6$",
+            "$4$",
+            "$7$",
+            "$5$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).filter(a=>4507+10*a<4552).length})()",
+          "explanation": "Hàng nghìn, hàng trăm giống nhau. Nếu $a = 5$ thì $4\\,557 > 4\\,552$ (loại). Vậy $a < 5$, tức là $a \\in  \\{0; 1; 2; 3; 4\\}$, có $5$ chữ số. Phương án A lấy cả $a = 5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Biểu diễn số tự nhiên trên tia số",
+          "kien_thuc": "Tia số và thứ tự của các điểm",
+          "nang_luc": [
+            "TD",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên tia số ở hình vẽ bên, các vạch chia cách đều nhau. Điểm $B$ biểu diễn số",
+          "image": "hinh/bai-03/kha-cau-03.svg",
+          "options": [
+            "$55$",
+            "$51$",
+            "$53$",
+            "$43$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const D={\"B\":55},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return D.B})()",
+          "explanation": "Từ $0$ đến $20$ có $4$ khoảng bằng nhau nên mỗi khoảng ứng với $20 : 4 = 5$ đơn vị. Điểm $B$ cách vạch $40$ ba khoảng về bên phải nên biểu diễn số $40 + 3 \\cdot 5 = 55$. Phương án D coi mỗi khoảng là $1$ đơn vị. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Số liền trước, số liền sau, số liên tiếp",
+          "kien_thuc": "Hai số tự nhiên liên tiếp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $a$, $b$, $c$ là ba số tự nhiên liên tiếp tăng dần và $b = 2\\,100$. Tổng $a + c$ bằng",
+          "options": [
+            "$4\\,201$",
+            "$4\\,199$",
+            "$4\\,200$",
+            "$4\\,202$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "2099+2101",
+          "explanation": "$a = 2\\,099$, $c = 2\\,101$ nên $a + c = 4\\,200$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Vận dụng tính chất bắc cầu",
+          "kien_thuc": "Tính chất bắc cầu của quan hệ thứ tự",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho bốn số tự nhiên $a$, $b$, $c$, $d$ thoả mãn $a < b$; $c < a$; $b < d$. Sắp xếp bốn số theo thứ tự từ bé đến lớn, ta được",
+          "options": [
+            "$c; a; b; d$",
+            "$a; c; b; d$",
+            "$c; a; d; b$",
+            "$d; b; a; c$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Từ $c < a$, $a < b$, $b < d$ suy ra $c < a < b < d$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh, sắp xếp các số tự nhiên",
+          "kien_thuc": "Thứ tự trong tập hợp các số tự nhiên",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $2; 0; 7; 5$, lập số lớn nhất và số nhỏ nhất có bốn chữ số khác nhau. Hai số đó lần lượt là",
+          "options": [
+            "$7\\,520$ và $2\\,075$",
+            "$7\\,520$ và $0\\,257$",
+            "$7\\,520$ và $2\\,057$",
+            "$7\\,502$ và $2\\,057$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số lớn nhất xếp các chữ số giảm dần: $7\\,520$. Số nhỏ nhất có chữ số hàng nghìn khác $0$ và nhỏ nhất là $2$, rồi đến $0; 5; 7$: $2\\,057$. Phương án B có chữ số hàng nghìn là $0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng ghi lại: số tiền thu buổi sáng nhiều hơn buổi chiều, số tiền thu buổi tối ít hơn buổi chiều. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Buổi chiều thu được ít tiền nhất",
+            "Buổi tối thu được nhiều tiền hơn buổi sáng",
+            "Không so sánh được số tiền thu buổi sáng và buổi tối",
+            "Buổi tối thu được ít tiền nhất"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi số tiền thu buổi sáng, chiều, tối là $s$, $c$, $t$. Ta có $t < c$ và $c < s$ nên $t < s$. Buổi tối thu được ít tiền nhất, buổi sáng thu được nhiều tiền nhất. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bảng bên ghi độ cao của bốn ngọn núi. Bạn Lan muốn lần lượt giới thiệu các ngọn núi từ thấp đến cao. Ngọn núi được giới thiệu thứ hai là",
+          "image": "hinh/bai-03/kha-cau-08.svg",
+          "options": [
+            "Núi $P$",
+            "Núi $M$",
+            "Núi $N$",
+            "Núi $Q$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Vì $2\\,194 < 2\\,419 < 2\\,491 < 2\\,914$ nên thứ tự giới thiệu là $Q, M, P, N$. Ngọn núi thứ hai là $M$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng",
+          "kien_thuc": "Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hai tập hợp $A = \\{x \\in  \\mathbb{N} \\mid x \\ge  6\\}$ và $B = \\{x \\in  \\mathbb{N}^* \\mid x \\le  9\\}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$6 \\in  A$ và $6 \\in  B$.",
+            "Tập hợp $B$ có $10$ phần tử.",
+            "Có đúng $4$ số tự nhiên vừa thuộc $A$ vừa thuộc $B$.",
+            "Tập hợp $A$ có phần tử lớn nhất."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return [6>=6&&6<=9,rg(1,9).length===10,rg(1,99).filter(x=>x>=6&&x<=9).length===4,false]})()",
+          "explanation": "a) Đúng. $6 \\ge  6$ nên $6 \\in  A$; $6 \\le  9$ và $6 \\ne 0$ nên $6 \\in  B$.\nb) Sai. $B = \\{1; 2; \\ldots; 9\\}$ có $9$ phần tử, vì $0 \\notin  \\mathbb{N}^*$.\nc) Đúng. Các số đó thoả mãn $6 \\le  x \\le  9$: $6; 7; 8; 9$.\nd) Sai. Với mỗi số $n \\in  A$, số liền sau $n + 1$ cũng thuộc $A$ và lớn hơn $n$ nên $A$ không có phần tử lớn nhất."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bốn bạn Hà, Khoa, Vân, Phúc so sánh chiều cao (tính theo xăng-ti-mét, đều là số tự nhiên khác nhau). Biết Hà cao hơn Khoa, Vân thấp hơn Khoa, Phúc cao hơn Hà. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Hà cao hơn Vân.",
+            "Phúc là bạn cao nhất.",
+            "Khoa là bạn thấp nhất.",
+            "Nếu Phúc cao $155$ cm và Vân cao $152$ cm thì Hà cao $153$ cm."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (([p,h,k,m])=>[h>m,p>h&&p>k&&p>m,k<m,rg(153,154).filter(x=>x>153)[0]===153])([155,154,153,152])})()",
+          "explanation": "a) Đúng. Hà cao hơn Khoa, Khoa cao hơn Vân nên Hà cao hơn Vân (tính chất bắc cầu).\nb) Đúng. Phúc cao hơn Hà, Hà cao hơn Khoa, Khoa cao hơn Vân.\nc) Sai. Vân thấp hơn Khoa nên Vân là bạn thấp nhất.\nd) Sai. Thứ tự từ thấp đến cao là Vân, Khoa, Hà, Phúc và các số đo là số tự nhiên khác nhau nên Khoa cao $153$ cm, Hà cao $154$ cm."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Số liền trước, số liền sau, số liên tiếp",
+          "kien_thuc": "Hai số tự nhiên liên tiếp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên lớn hơn $98$ và nhỏ hơn số liền trước của $120$?",
+          "answer": [
+            "20"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(99,118).length})()",
+          "explanation": "Số liền trước của $120$ là $119$. Các số cần đếm là $99; 100; \\ldots; 118$, có $118 - 99 + 1 = 20$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng",
+          "kien_thuc": "Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tính tổng các phần tử của tập hợp $\\{x \\in  \\mathbb{N} \\mid 7 < x \\le  11\\}$.",
+          "answer": [
+            "38"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(0,30).filter(x=>7<x&&x<=11))})()",
+          "explanation": "Tập hợp đó là $\\{8; 9; 10; 11\\}$. Tổng các phần tử là $8 + 9 + 10 + 11 = 38$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Vận dụng tính chất bắc cầu",
+          "kien_thuc": "Tính chất bắc cầu của quan hệ thứ tự",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên $n$ thoả mãn cả ba điều kiện: $n > 25$; $n \\le  40$; chữ số hàng đơn vị của $n$ lớn hơn chữ số hàng chục. Có bao nhiêu số $n$ như vậy?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(26,40).filter(n=>dig(n)[1]>dig(n)[0]).length})()",
+          "explanation": "Ta có $26 \\le  n \\le  40$. Từ $26$ đến $29$: cả $4$ số thoả mãn. Từ $30$ đến $39$: các số $34; 35; 36; 37; 38; 39$, có $6$ số. Số $40$ không thoả mãn. Tổng cộng $4 + 6 = 10$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về thứ tự",
+          "kien_thuc": "So sánh số liệu trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong hàng người xếp hàng mua vé, bạn Tâm đứng thứ $18$ tính từ đầu hàng và đứng thứ $25$ tính từ cuối hàng. Hỏi hàng đó có bao nhiêu người?",
+          "answer": [
+            "42"
+          ],
+          "points": 0.5,
+          "verify": "18+25-1",
+          "explanation": "Từ đầu hàng đến Tâm có $18$ người, từ Tâm đến cuối hàng có $25$ người. Tâm được tính hai lần nên số người là $18 + 25 - 1 = 42$."
+        }
+      ]
+    }
+  ]
+}

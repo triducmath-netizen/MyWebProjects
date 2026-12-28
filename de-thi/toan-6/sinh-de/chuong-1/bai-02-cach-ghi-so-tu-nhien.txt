@@ -1,0 +1,314 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 2. Cách ghi số tự nhiên
+@file bai-02-cach-ghi-so-tu-nhien
+@slug bai2-cach-ghi-so-tu-nhien
+@hinh bai-02
+@t1 Nhận biết hàng, lớp và giá trị của chữ số | Hệ thập phân, giá trị các chữ số của một số tự nhiên
+@t2 Viết số thành tổng giá trị các chữ số | Biểu diễn số tự nhiên thành tổng giá trị các chữ số
+@t3 Đọc, viết số La Mã | Số La Mã từ 1 đến 30
+@t4 Lập số tự nhiên theo điều kiện | Cách ghi số tự nhiên trong hệ thập phân
+@t5 Sự thay đổi của số khi thêm, đổi chữ số | Giá trị chữ số phụ thuộc vị trí
+@t6 Bài toán thực tế về cách ghi số | Vận dụng hệ thập phân và số La Mã vào thực tế
+
+## tb CADBBDCA giá trị của chữ số trong hệ thập phân, viết số thành tổng giá trị các chữ số, đọc và viết số La Mã.
+#NB t1 TD
+Q Trong số $58 274$, chữ số $8$ có giá trị bằng
+* $8 000$
+- $80 000$
+- $800$
+- $8$
+V Math.floor(58274/1000)%10*1000
+E Chữ số $8$ nằm ở hàng nghìn nên có giá trị bằng $8 \cdot 1 000 = 8 000$.
+#NB t3 TD
+Q Số La Mã $\mathrm{XIV}$ biểu diễn số nào trong hệ thập phân?
+* $14$
+- $16$
+- $15$
+- $24$
+V 10+4
+E $\mathrm{XIV}$ có hai thành phần là $\mathrm{X}$ và $\mathrm{IV}$ với giá trị $10$ và $4$ nên biểu diễn số $10 + 4 = 14$. Phương án @2 là $\mathrm{XVI}$.
+#NB t2 TD
+Q Số $4 306$ viết thành tổng giá trị các chữ số của nó là
+* $4 \cdot 1 000 + 3 \cdot 100 + 6$
+- $4 \cdot 1 000 + 3 \cdot 10 + 6$
+- $4 \cdot 100 + 3 \cdot 10 + 6$
+- $4 \cdot 1 000 + 3 \cdot 100 + 6 \cdot 10$
+V [4*1000+3*100+6===4306,4*1000+3*10+6===4306,4*100+3*10+6===4306,4*1000+3*100+6*10===4306]
+E Chữ số $4$ ở hàng nghìn, $3$ ở hàng trăm, $0$ ở hàng chục, $6$ ở hàng đơn vị nên $4 306 = 4 \cdot 1 000 + 3 \cdot 100 + 6$. Phương án @2 đặt nhầm chữ số $3$ vào hàng chục.
+#NB t3 TD,GT
+Q Đồng hồ ở hình vẽ bên có mặt số La Mã. Kim giờ (kim ngắn) đang chỉ đúng vào số
+F {rclk:[9,0]}
+* $\mathrm{IX}$
+- $\mathrm{XI}$
+- $\mathrm{XII}$
+- $\mathrm{VIII}$
+V [true,false,false,false]
+E Kim ngắn chỉ vào số $\mathrm{IX}$ (số $9$), kim dài chỉ vào số $\mathrm{XII}$, đồng hồ chỉ $9$ giờ. Phương án @2 nhầm $\mathrm{IX} = 9$ với $\mathrm{XI} = 11$.
+#TH t4 TD
+Q Số tự nhiên lớn nhất có ba chữ số khác nhau là
+* $987$
+- $999$
+- $998$
+- $789$
+V Math.max(...rg(100,999).filter(x=>new Set(dig(x)).size===3))
+E Chọn chữ số lớn nhất cho hàng trăm là $9$, hàng chục là $8$, hàng đơn vị là $7$. Phương án @2 và @3 có các chữ số giống nhau.
+#TH t2 TD
+Q Với $a$, $b$ là các chữ số, $a \ne 0$, số $\overline{a5b}$ bằng
+* $a \cdot 100 + 50 + b$
+- $a + 5 + b$
+- $a \cdot 100 + 5 + b$
+- $a \cdot 10 + 50 + b$
+V [same2((x,y)=>100*x+50+y,(x,y)=>100*x+50+y),same2((x,y)=>100*x+50+y,(x,y)=>x+5+y),same2((x,y)=>100*x+50+y,(x,y)=>100*x+5+y),same2((x,y)=>100*x+50+y,(x,y)=>10*x+50+y)]
+E $\overline{a5b}$ có chữ số hàng trăm là $a$, hàng chục là $5$, hàng đơn vị là $b$ nên bằng $a \cdot 100 + 5 \cdot 10 + b = a \cdot 100 + 50 + b$.
+#TH t6 MH tt
+Q Bác Hoa mua hàng hết $375$ nghìn đồng và trả vừa đủ bằng ba loại tiền $100$ nghìn, $10$ nghìn và $1$ nghìn đồng, mỗi loại không quá $9$ tờ. Số tờ tiền loại $10$ nghìn đồng bác Hoa đã trả là
+* $7$
+- $3$
+- $5$
+- $37$
+V rg(0,9).filter(b=>rg(0,9).some(a=>rg(0,9).some(c=>100*a+10*b+c===375)))[0]
+E $375 = 3 \cdot 100 + 7 \cdot 10 + 5$ và mỗi loại không quá $9$ tờ nên bác trả $3$ tờ $100$ nghìn, $7$ tờ $10$ nghìn và $5$ tờ $1$ nghìn đồng.
+#TH t3 TD
+Q Cách viết số $29$ bằng số La Mã là
+* $\mathrm{XXIX}$
+- $\mathrm{XXVIIII}$
+- $\mathrm{XXXI}$
+- $\mathrm{XIXX}$
+V [10+10+9===29,false,30+1===29,false]
+E $29 = 10 + 10 + 9$ nên viết là $\mathrm{XXIX}$. Phương án @3 biểu diễn số $31$; các phương án @2, @4 viết sai quy tắc.
+#TH t1 TD
+Q Cho số $n = 706 452$. Xét tính đúng sai của các khẳng định sau:
++ Chữ số hàng trăm của $n$ là $4$. || Kể từ phải sang trái: hàng đơn vị là $2$, hàng chục là $5$, hàng trăm là $4$.
+- Chữ số $7$ có giá trị bằng $70 000$. || Chữ số $7$ nằm ở hàng trăm nghìn nên có giá trị bằng $700 000$.
+- Tập hợp các chữ số của $n$ có $5$ phần tử. || Các chữ số $7; 0; 6; 4; 5; 2$ đều khác nhau nên tập hợp có $6$ phần tử.
++ Chữ số $6$ có giá trị gấp $1 000$ lần số $6$. || Chữ số $6$ nằm ở hàng nghìn nên có giá trị bằng $6 \cdot 1 000 = 6 000$.
+V (n=>[Math.floor(n/100)%10===4,Math.floor(n/100000)*100000===70000,new Set(dig(n)).size===5,Math.floor(n/1000)%10===6])(706452)
+#TH t6 MH,GQ tt
+Q Một xưởng đóng gói bánh: mỗi gói có $10$ cái bánh, mỗi hộp có $10$ gói, mỗi thùng có $10$ hộp. Cô Lan mua $2$ thùng, $5$ hộp và $8$ gói bánh. Xét tính đúng sai của các khẳng định sau:
++ Mỗi hộp có $100$ cái bánh. || $10 \cdot 10 = 100$ (cái).
++ Mỗi thùng có $1 000$ cái bánh. || $10 \cdot 100 = 1 000$ (cái).
+- Cô Lan mua tất cả $258$ cái bánh. || Cô Lan mua $2 \cdot 1 000 + 5 \cdot 100 + 8 \cdot 10 = 2 580$ (cái).
+- Nếu mua thêm $2$ gói bánh nữa thì cô Lan có đúng $2 700$ cái bánh. || Thêm $2$ gói là $20$ cái, được $2 580 + 20 = 2 600$ (cái).
+V [10*10===100,10*10*10===1000,2*1000+5*100+8*10===258,2580+20===2700]
+#TH t1 TD
+Q Chữ số $5$ trong số $25 318$ có giá trị bằng bao nhiêu?
+A 5000
+V Math.floor(25318/1000)%10*1000
+E Chữ số $5$ nằm ở hàng nghìn nên có giá trị bằng $5 \cdot 1 000 = 5 000$.
+#TH t3 TD
+Q Số La Mã $\mathrm{XXVI}$ biểu diễn số tự nhiên nào?
+A 26
+V 10+10+5+1
+E Các thành phần $\mathrm{X}, \mathrm{X}, \mathrm{V}, \mathrm{I}$ có giá trị $10; 10; 5; 1$. Vậy $\mathrm{XXVI}$ biểu diễn số $10 + 10 + 5 + 1 = 26$.
+#VD t4 TD,GQ
+Q Dùng cả ba chữ số $0; 4; 9$, viết được bao nhiêu số tự nhiên có ba chữ số khác nhau?
+A 4
+V rg(100,999).filter(x=>eqs(dig(x),[0,4,9])).length
+E Chữ số hàng trăm khác $0$ nên là $4$ hoặc $9$. Các số viết được là $409; 490; 904; 940$, có $4$ số.
+#VD t6 MH,GT tt
+Q Nhìn đồng hồ ở hình vẽ bên, bạn Nam biết còn bao nhiêu giờ nữa thì đến $11$ giờ (cùng buổi sáng)?
+F {rclk:[8,0]}
+A 3
+V 11-8
+E Kim giờ chỉ vào số $\mathrm{VIII}$, kim phút chỉ vào số $\mathrm{XII}$ nên đồng hồ chỉ $8$ giờ. Còn $11 - 8 = 3$ giờ nữa thì đến $11$ giờ.
+
+## kha BCADACDB lập số theo điều kiện, so sánh giá trị các chữ số, biến đổi số có chữ chưa biết, số La Mã và tình huống thực tế.
+#TH t1 TD
+Q Trong số $52 582$, giá trị của chữ số $5$ ở bên trái gấp bao nhiêu lần giá trị của chữ số $5$ ở bên phải?
+* $100$
+- $10$
+- $1 000$
+- $1$
+V 50000/500
+E Chữ số $5$ bên trái ở hàng chục nghìn, có giá trị $50 000$; chữ số $5$ bên phải ở hàng trăm, có giá trị $500$. Vì $50 000 : 500 = 100$ nên gấp $100$ lần. Phương án @3 nhầm khi đếm số hàng cách nhau.
+#TH t3 TD
+Q Dãy số La Mã nào sau đây được sắp xếp theo thứ tự từ bé đến lớn?
+* $\mathrm{IX}; \mathrm{XI}; \mathrm{XIV}; \mathrm{XVI}$
+- $\mathrm{XI}; \mathrm{IX}; \mathrm{XIV}; \mathrm{XVI}$
+- $\mathrm{IX}; \mathrm{XI}; \mathrm{XVI}; \mathrm{XIV}$
+- $\mathrm{XIV}; \mathrm{XVI}; \mathrm{IX}; \mathrm{XI}$
+V [[9,11,14,16],[11,9,14,16],[9,11,16,14],[14,16,9,11]].map(a=>a.every((x,i)=>!i||a[i-1]<x))
+E $\mathrm{IX} = 9$; $\mathrm{XI} = 11$; $\mathrm{XIV} = 14$; $\mathrm{XVI} = 16$. Phương án @3 nhầm $\mathrm{XIV}$ lớn hơn $\mathrm{XVI}$.
+#VD t5 TD,GQ
+Q Viết thêm chữ số $3$ vào bên phải một số tự nhiên có hai chữ số thì được số mới lớn hơn số cũ $480$ đơn vị. Số có hai chữ số đó là
+* $53$
+- $48$
+- $54$
+- $43$
+V rg(10,99).find(x=>10*x+3-x===480)
+E Khi viết thêm chữ số $3$ vào bên phải số $n$, ta được số bằng $10 \cdot n + 3$. Số mới lớn hơn số cũ $9 \cdot n + 3 = 480$, suy ra $9 \cdot n = 477$ và $n = 53$. Thử lại: $533 - 53 = 480$.
+#TH t4 TD
+Q Số tự nhiên nhỏ nhất có bốn chữ số khác nhau và đều là số lẻ là
+* $1 357$
+- $1 023$
+- $1 111$
+- $1 359$
+V rg(1000,9999).find(x=>new Set(dig(x)).size===4&&dig(x).every(c=>c%2===1))
+E Chọn lần lượt các chữ số lẻ nhỏ nhất, khác nhau từ hàng nghìn đến hàng đơn vị: $1; 3; 5; 7$. Phương án @2 có chữ số chẵn; phương án @3 có các chữ số giống nhau.
+#VD t4 TD,GQ
+Q Có bao nhiêu số tự nhiên có hai chữ số mà chữ số hàng chục lớn hơn chữ số hàng đơn vị là $4$?
+* $6$
+- $5$
+- $4$
+- $9$
+V rg(10,99).filter(x=>dig(x)[0]-dig(x)[1]===4).length
+E Chữ số hàng đơn vị là $0; 1; 2; 3; 4; 5$ thì chữ số hàng chục tương ứng là $4; 5; 6; 7; 8; 9$. Các số đó là $40; 51; 62; 73; 84; 95$, có $6$ số. Phương án @2 bỏ sót số $40$.
+#TH t2 TD
+Q Biết $\overline{abc} = 6 \cdot 100 + 4$. Khẳng định nào sau đây đúng?
+* $a = 6$, $b = 0$, $c = 4$
+- $a = 6$, $b = 4$, $c = 0$
+- $a = 0$, $b = 6$, $c = 4$
+- $a = 6$, $b = 4$, $c = 4$
+V [[6,0,4],[6,4,0],[0,6,4],[6,4,4]].map(([a,b,c])=>100*a+10*b+c===604)
+E $6 \cdot 100 + 4 = 6 \cdot 100 + 0 \cdot 10 + 4 = 604$ nên $a = 6$, $b = 0$, $c = 4$.
+#VD t6 MH,TD tt
+Q Tập hai của một bộ truyện có $5$ chương, đánh số La Mã từ $\mathrm{XII}$ đến $\mathrm{XVI}$. Bạn Tú đã đọc xong ba chương đầu của tập này. Chương tiếp theo bạn Tú sẽ đọc được đánh số
+* $\mathrm{XV}$
+- $\mathrm{XIV}$
+- $\mathrm{XVI}$
+- $\mathrm{XIII}$
+V [12+3===15,12+3===14,12+3===16,12+3===13]
+E Các chương đánh số $12; 13; 14; 15; 16$. Tú đã đọc các chương $\mathrm{XII}, \mathrm{XIII}, \mathrm{XIV}$ nên chương tiếp theo là $\mathrm{XV}$.
+#TH t6 MH,GT tt
+Q Bảng bên ghi số tờ tiền mỗi loại trong két của một cửa hàng. Tổng số tiền trong két là
+F {tab:[['Loại tiền (nghìn đồng)','100','10','1'],['Số tờ','4','0','7']]}
+* $407$ nghìn đồng
+- $47$ nghìn đồng
+- $470$ nghìn đồng
+- $11$ nghìn đồng
+V D[0].reduce((t,x,i)=>t+x*D[1][i],0)
+E Tổng số tiền là $4 \cdot 100 + 0 \cdot 10 + 7 \cdot 1 = 407$ (nghìn đồng). Phương án @2 bỏ mất chữ số $0$ ở hàng chục; phương án @4 cộng số tờ tiền.
+#VD t2 TD,GQ
+Q Cho số tự nhiên $n = \overline{ab}$ có hai chữ số, $m = \overline{ba}$ là số viết theo thứ tự ngược lại ($a$, $b$ khác $0$). Xét tính đúng sai của các khẳng định sau:
+- $n = a + b$. || $n = \overline{ab} = a \cdot 10 + b$, khác $a + b$ vì $a \ne 0$.
++ $n + m = 11 \cdot (a + b)$. || $n + m = (10a + b) + (10b + a) = 11a + 11b = 11 \cdot (a + b)$.
++ Nếu $a$ lớn hơn $b$ là $3$ thì $n$ lớn hơn $m$ là $27$. || $n - m = (10a + b) - (10b + a) = 9a - 9b = 9 \cdot 3 = 27$.
+- Có đúng $8$ số $n$ mà $n = m$. || $n = m$ khi $a = b$: các số $11; 22; \ldots; 99$, có $9$ số.
+V (L=>[L.every(n=>n===sum(dig(n))),L.every(n=>n+Number([...String(n)].reverse().join(''))===11*sum(dig(n))),L.filter(n=>dig(n)[0]-dig(n)[1]===3).every(n=>n-Number([...String(n)].reverse().join(''))===27),L.filter(n=>dig(n)[0]===dig(n)[1]).length===8])(rg(10,99).filter(n=>n%10))
+#VD t6 MH,GQ tt
+Q Biển số nhà trên một con phố chỉ dùng các tấm nhựa, mỗi tấm ghi một chữ số. Các nhà được đánh số liên tiếp từ $1$ đến $30$. Xét tính đúng sai của các khẳng định sau:
++ Có $9$ nhà chỉ cần dùng một tấm nhựa. || Đó là các nhà có số từ $1$ đến $9$.
+- Cần tất cả $60$ tấm nhựa để làm biển số cho các nhà trên phố. || Có $9$ nhà dùng $1$ tấm và $21$ nhà (từ $10$ đến $30$) dùng $2$ tấm: $9 + 21 \cdot 2 = 51$ (tấm).
++ Số nhà cần dùng tấm nhựa ghi chữ số $2$ ở hàng chục là $10$ nhà. || Đó là các nhà từ $20$ đến $29$.
+- Cần đúng $12$ tấm nhựa ghi chữ số $2$. || Hàng chục có $10$ tấm; hàng đơn vị có các nhà $2; 12; 22$ nên thêm $3$ tấm. Tổng cộng $13$ tấm.
+V (L=>[L.filter(x=>x<10).length===9,L.flatMap(x=>dig(x)).length===60,L.filter(x=>x>9&&dig(x)[0]===2).length===10,L.flatMap(x=>dig(x)).filter(c=>c===2).length===12])(rg(1,30))
+#TH t3 TD
+Q Có bao nhiêu số La Mã biểu diễn các số từ $1$ đến $30$ được viết chỉ bằng chữ số $\mathrm{X}$?
+A 3
+V rg(1,30).filter(x=>x%10===0).length
+E Đó là $\mathrm{X} = 10$; $\mathrm{XX} = 20$; $\mathrm{XXX} = 30$. Vậy có $3$ số.
+#VD t4 TD,GQ
+Q Một số tự nhiên có ba chữ số, chữ số hàng trăm gấp đôi chữ số hàng đơn vị, chữ số hàng chục bằng $7$, tổng ba chữ số bằng $19$. Tìm số đó.
+A 874
+V rg(100,999).find(x=>{const [a,b,c]=dig(x);return a===2*c&&b===7&&a+b+c===19})
+E Tổng của chữ số hàng trăm và hàng đơn vị là $19 - 7 = 12$. Chữ số hàng trăm gấp đôi chữ số hàng đơn vị nên chữ số hàng đơn vị là $12 : 3 = 4$, chữ số hàng trăm là $8$. Số cần tìm là $874$.
+#TH t1 TD
+Q Một số tự nhiên gồm $13$ trăm, $4$ chục và $25$ đơn vị. Tìm số đó.
+A 1365
+V 13*100+4*10+25
+E Số đó bằng $13 \cdot 100 + 4 \cdot 10 + 25 = 1 300 + 40 + 25 = 1 365$.
+#VD t6 MH,GQ tt
+Q Người ta dùng que tính để xếp số La Mã: $\mathrm{I}$ cần $1$ que, $\mathrm{V}$ cần $2$ que, $\mathrm{X}$ cần $2$ que. Cần bao nhiêu que tính để xếp số La Mã biểu diễn số $28$?
+A 9
+V 2+2+2+3
+E $28$ viết là $\mathrm{XXVIII}$, gồm hai chữ số $\mathrm{X}$, một chữ số $\mathrm{V}$ và ba chữ số $\mathrm{I}$. Số que là $2 \cdot 2 + 2 + 3 = 9$ (que).
+
+## gioi DBACDBCA tìm số theo tính chất các chữ số, đếm số và đếm chữ số, đổi chỗ chữ số, xếp số La Mã và bài toán thực tế.
+#VD t4 TD,GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số mà các chữ số đều là số chẵn?
+* $100$
+- $125$
+- $64$
+- $80$
+V rg(100,999).filter(x=>dig(x).every(c=>c%2===0)).length
+E Hàng trăm có $4$ cách chọn ($2; 4; 6; 8$), hàng chục có $5$ cách chọn ($0; 2; 4; 6; 8$), hàng đơn vị có $5$ cách chọn. Có $4 \cdot 5 \cdot 5 = 100$ số. Phương án @2 quên điều kiện chữ số hàng trăm khác $0$.
+#VD t5 TD,GQ
+Q Khi viết thêm chữ số $1$ vào bên trái một số tự nhiên có hai chữ số ta được số mới gấp $6$ lần số ban đầu. Số ban đầu là
+* $20$
+- $15$
+- $25$
+- $16$
+V rg(10,99).find(x=>100+x===6*x)
+E Viết thêm chữ số $1$ vào bên trái số có hai chữ số $n$ được số $100 + n$. Ta có $100 + n = 6 \cdot n$ nên $5 \cdot n = 100$, suy ra $n = 20$. Thử lại: $120 = 6 \cdot 20$.
+#TH t3 TD
+Q Nếu đổi chỗ các chữ số của số La Mã $\mathrm{XVI}$ để được một số La Mã khác viết đúng quy tắc thì số đó biểu diễn số
+* $14$
+- $11$
+- $15$
+- $24$
+V 10+4
+E Từ ba chữ số $\mathrm{X}, \mathrm{V}, \mathrm{I}$, ngoài $\mathrm{XVI} = 16$ chỉ viết được thêm $\mathrm{XIV}$ đúng quy tắc, biểu diễn số $10 + 4 = 14$.
+#VD t2 TD,GQ
+Q Cho số có hai chữ số $\overline{ab}$. Biết $\overline{ab} = 7 \cdot (a + b)$. Có bao nhiêu số $\overline{ab}$ thoả mãn?
+* $4$
+- $1$
+- $3$
+- $5$
+V rg(10,99).filter(x=>x===7*sum(dig(x))).length
+E Ta có $10a + b = 7a + 7b$ nên $3a = 6b$, tức là $a = 2b$. Vì $a \ne 0$ và $a$ là chữ số nên $b = 1; 2; 3; 4$. Các số cần tìm là $21; 42; 63; 84$, có $4$ số.
+#VD t1 TD
+Q Đổi chỗ chữ số hàng nghìn và chữ số hàng đơn vị của số $2 417$ thì được số mới lớn hơn số cũ bao nhiêu đơn vị?
+* $4 995$
+- $5 000$
+- $4 005$
+- $4 950$
+V 7412-2417
+E Số mới là $7 412$. Hiệu là $7 412 - 2 417 = 4 995$. Phương án @2 chỉ tính phần thay đổi ở hàng nghìn mà quên hàng đơn vị giảm $5$.
+#VD t4 TD,GQ
+Q Số tự nhiên nhỏ nhất có tổng các chữ số bằng $30$ là
+* $3 999$
+- $9 993$
+- $7 779$
+- $4 899$
+V rg(1,9999).find(x=>sum(dig(x))===30)
+E Ba chữ số có tổng lớn nhất là $27 < 30$ nên số cần tìm có ít nhất bốn chữ số. Để số nhỏ nhất thì chữ số hàng nghìn phải nhỏ nhất: $30 - 27 = 3$, ba chữ số còn lại đều là $9$. Số cần tìm là $3 999$.
+#TH t6 MH,TD tt
+Q Một rạp hát kí hiệu các dãy ghế bằng số La Mã từ $\mathrm{I}$ đến $\mathrm{XXV}$. Bác bảo vệ cần dán lại biển cho những dãy ghế có kí hiệu chứa chữ số $\mathrm{V}$ trong khoảng từ dãy $\mathrm{XI}$ đến dãy $\mathrm{XX}$. Số dãy cần dán lại là
+* $5$
+- $4$
+- $6$
+- $3$
+V rg(11,20).filter(x=>x%10>=4&&x%10<=8).length
+E Các dãy từ $11$ đến $20$ có chữ số $\mathrm{V}$ là $\mathrm{XIV}, \mathrm{XV}, \mathrm{XVI}, \mathrm{XVII}, \mathrm{XVIII}$, có $5$ dãy. Phương án @2 bỏ sót $\mathrm{XIV}$.
+#VD t6 MH,GQ tt
+Q Để đánh số trang một cuốn sách từ trang $1$ đến trang $120$, người ta cần dùng bao nhiêu chữ số?
+* $252$
+- $240$
+- $249$
+- $360$
+V rg(1,120).flatMap(x=>dig(x)).length
+E Từ trang $1$ đến $9$ dùng $9$ chữ số; từ trang $10$ đến $99$ có $90$ trang, dùng $90 \cdot 2 = 180$ chữ số; từ trang $100$ đến $120$ có $21$ trang, dùng $21 \cdot 3 = 63$ chữ số. Tổng cộng $9 + 180 + 63 = 252$. Phương án @3 đếm thiếu một trang có ba chữ số.
+#VD t4 TD,GQ
+Q Xét các số tự nhiên có ba chữ số khác nhau được lập từ bốn chữ số $0; 1; 3; 8$. Xét tính đúng sai của các khẳng định sau:
++ Số lớn nhất lập được là $831$. || Chọn lần lượt các chữ số lớn nhất: $8; 3; 1$.
+- Số nhỏ nhất lập được là $13$. || Số có ba chữ số nên chữ số hàng trăm khác $0$; số nhỏ nhất là $103$.
+- Lập được tất cả $24$ số. || Hàng trăm có $3$ cách chọn (khác $0$), hàng chục có $3$ cách chọn, hàng đơn vị có $2$ cách chọn: $3 \cdot 3 \cdot 2 = 18$ số.
++ Có đúng $6$ số có chữ số hàng trăm là $3$. || Hàng chục có $3$ cách chọn, hàng đơn vị có $2$ cách chọn: $301; 310; 308; 380; 318; 381$.
+V (L=>[Math.max(...L)===831,Math.min(...L)===13,L.length===24,L.filter(x=>dig(x)[0]===3).length===6])(rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[0,1,3,8].includes(c))))
+#VD t6 MH,GQ tt
+Q Một nhà máy đóng $5 436$ quyển vở thành thùng $1 000$ quyển, kiện $100$ quyển và tập $10$ quyển, ưu tiên đóng thùng trước, rồi đến kiện, rồi đến tập; số còn lại để lẻ. Xét tính đúng sai của các khẳng định sau:
+- Đóng được $54$ thùng. || $5 436 = 5 \cdot 1 000 + 4 \cdot 100 + 3 \cdot 10 + 6$ nên đóng được $5$ thùng.
++ Sau khi đóng thùng và kiện còn lại $36$ quyển vở. || $5 436 - 5 000 - 400 = 36$ (quyển).
++ Tổng số thùng, kiện và tập là $12$. || $5 + 4 + 3 = 12$.
+- Cần thêm ít nhất $64$ quyển vở nữa thì đóng được thêm đúng một thùng. || Để có $6$ thùng cần $6 000$ quyển, tức là thêm $6 000 - 5 436 = 564$ (quyển); $64$ quyển chỉ đủ để có thêm một kiện.
+V [Math.floor(5436/1000)===54,5436%100===36,5+4+3===12,6000-5436===64]
+#VD t2 TD,GQ
+Q Tìm số có hai chữ số $\overline{ab}$, biết $\overline{ab} + a + b = 87$.
+A 75
+V rg(10,99).find(x=>x+sum(dig(x))===87)
+E Ta có $10a + b + a + b = 11a + 2b = 87$. Vì $2b$ chẵn và $87$ lẻ nên $a$ lẻ. Nếu $a = 7$ thì $2b = 10$, $b = 5$. Nếu $a = 5$ thì $2b = 32$ (loại); $a = 9$ thì $99 > 87$ (loại). Số cần tìm là $75$.
+#VDC t4 TD,GQ
+Q Viết liên tiếp các số tự nhiên từ $1$ đến $100$ thì chữ số $0$ xuất hiện bao nhiêu lần?
+A 11
+V rg(1,100).flatMap(x=>dig(x)).filter(c=>c===0).length
+E Các số $10; 20; \ldots; 90$ mỗi số có một chữ số $0$, được $9$ lần. Số $100$ có hai chữ số $0$. Tổng cộng $9 + 2 = 11$ lần.
+#VDC t5 TD,GQ
+Q Một số có ba chữ số, chữ số hàng đơn vị là $4$. Nếu chuyển chữ số $4$ này lên đầu thì được số mới lớn hơn số ban đầu $180$ đơn vị. Tìm số ban đầu.
+A 244
+V rg(100,999).find(x=>x%10===4&&400+Math.floor(x/10)===x+180)
+E Gọi số ban đầu là $\overline{ab4} = 10n + 4$ với $n = \overline{ab}$. Số mới là $400 + n$. Ta có $400 + n = 10n + 4 + 180$ nên $9n = 216$, suy ra $n = 24$. Số ban đầu là $244$. Thử lại: $424 - 244 = 180$.
+#VD t6 MH,GQ tt
+Q Bạn An có đúng $5$ que tính và dùng hết để xếp một số La Mã không quá $30$ ($\mathrm{I}$ cần $1$ que, $\mathrm{V}$ cần $2$ que, $\mathrm{X}$ cần $2$ que). Số lớn nhất bạn An xếp được biểu diễn số tự nhiên nào?
+A 21
+V Math.max(...rg(1,30).filter(n=>2*Math.floor(n/10)+[0,1,2,3,3,2,3,4,5,3][n%10]===5))
+E Số lớn hơn $20$ phải có ít nhất hai chữ số $\mathrm{X}$ (dùng $4$ que), còn lại $1$ que xếp được $\mathrm{I}$, được $\mathrm{XXI} = 21$. Số $30$ là $\mathrm{XXX}$ cần $6$ que, các số từ $22$ đến $29$ đều cần từ $6$ que trở lên. Vậy số lớn nhất là $21$.

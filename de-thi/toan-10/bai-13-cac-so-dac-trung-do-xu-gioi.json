@@ -1,0 +1,327 @@
+{
+  "grade": 10,
+  "chapter": "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+  "topic": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+  "exams": [
+    {
+      "slug": "toan10-bai13-cac-so-dac-trung-do-xu-the-trung-tam-gioi-01",
+      "title": "Bài 13. Các số đặc trưng đo xu thế trung tâm — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): bài toán ngược, bài toán có tham số về số trung bình, trung vị, tứ phân vị, mốt và vận dụng vào thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $x_1; x_2; …; x_n$ có số trung bình bằng $5$. Số trung bình của mẫu số liệu $3x_1 - 2; 3x_2 - 2; …; 3x_n - 2$ bằng",
+          "options": [
+            "$13$",
+            "$15$",
+            "$5$",
+            "$9$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length;return tbc([1,4,10].map(x=>3*x-2))})()",
+          "explanation": "Số trung bình mới là $\\dfrac{3(x_1 + x_2 + … + x_n) - 2n}{n} = 3 \\cdot  5 - 2 = 13$. Phương án B quên trừ $2$; phương án D tính $3(5 - 2)$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm các tứ phân vị",
+          "kien_thuc": "Tứ phân vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $2; 4; x; 9; 11; 13; y; 20$ đã được sắp xếp theo thứ tự không giảm, có $Q_1 = 5$ và $Q_3 = 14{,}5$. Giá trị của $x + y$ là",
+          "options": [
+            "$20$",
+            "$22$",
+            "$19{,}5$",
+            "$24$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>tpv([2,4,x,9,11,13,16,20])[0]===5,4,9)[0]+ints(y=>tpv([2,4,6,9,11,13,y,20])[2]===14.5,13,20)[0]})()",
+          "explanation": "Nửa bên trái là $2; 4; x; 9$ nên $Q_1 = \\dfrac{4 + x}{2} = 5$, $x = 6$. Nửa bên phải là $11; 13; y; 20$ nên $Q_3 = \\dfrac{13 + y}{2} = 14{,}5$, $y = 16$. Vậy $x + y = 22$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Chiều cao trung bình của các vận động viên trong một câu lạc bộ là $165$ cm. Chiều cao trung bình của các vận động viên nam là $170$ cm, của các vận động viên nữ là $162$ cm. Tỉ số giữa số vận động viên nam và số vận động viên nữ là",
+          "options": [
+            "$\\dfrac{5}{3}$",
+            "$\\dfrac{3}{8}$",
+            "$1$",
+            "$\\dfrac{3}{5}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi số nam, số nữ lần lượt là $m$, $n$. Ta có $170m + 162n = 165(m + n)$, tức là $5m = 3n$. Vậy $\\dfrac{m}{n} = \\dfrac{3}{5}$. Phương án B là tỉ số giữa số nam và tổng số vận động viên. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm trung vị",
+          "kien_thuc": "Trung vị",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $5$ số tự nhiên đôi một khác nhau, có trung vị bằng $10$ và số trung bình bằng $12$. Số lớn nhất trong mẫu số liệu có thể đạt giá trị lớn nhất là",
+          "options": [
+            "$39$",
+            "$37$",
+            "$38$",
+            "$60$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "60-(0+1+10+11)",
+          "explanation": "Tổng của $5$ số là $60$. Sắp xếp $a < b < 10 < c < d$. Để $d$ lớn nhất thì $a$, $b$, $c$ phải nhỏ nhất: $a = 0$, $b = 1$, $c = 11$. Khi đó $d = 60 - (0 + 1 + 10 + 11) = 38$. Phương án A lấy $c = 10$, trái với điều kiện các số khác nhau. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lựa chọn, giải thích ý nghĩa của số đặc trưng",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo xu thế trung tâm",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $9$ giá trị đôi một khác nhau. Nếu tăng giá trị lớn nhất thêm $90$ và giữ nguyên các giá trị khác thì",
+          "options": [
+            "số trung bình tăng thêm $10$, trung vị không đổi.",
+            "số trung bình tăng thêm $90$, trung vị không đổi.",
+            "số trung bình và trung vị đều tăng thêm $10$.",
+            "số trung bình không đổi, trung vị tăng thêm $10$."
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tổng tăng thêm $90$ nên số trung bình tăng thêm $90 : 9 = 10$. Giá trị lớn nhất vẫn đứng cuối nên giá trị chính giữa (thứ $5$) không đổi, trung vị không đổi. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đọc bảng tần số, biểu đồ và rút ra kết luận",
+          "kien_thuc": "Vận dụng các số đặc trưng vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng tần số ở hình bên cho biết điểm của $20$ học sinh. Biết điểm trung bình là $7{,}2$. Giá trị của $a$ là",
+          "image": "hinh/bai-13/gioi-cau-06.svg",
+          "options": [
+            "$5$",
+            "$4$",
+            "$2$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,bt=o=>o.flatMap(([x,n])=>Array(n).fill(x)),ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(a=>a<=8&&ok(tbc(bt([[5,2],[6,a],[7,7],[8,8-a],[9,3]])),7.2),0,8)[0]})()",
+          "explanation": "$2 + a + 7 + b + 3 = 20$ nên $a + b = 8$. Tổng điểm là $20 \\cdot  7{,}2 = 144$: $10 + 6a + 49 + 8b + 27 = 144$ nên $6a + 8b = 58$, tức là $3a + 4b = 29$.\nThay $b = 8 - a$: $3a + 32 - 4a = 29$, $a = 3$ (và $b = 5$). Phương án A là giá trị của $b$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm các tứ phân vị",
+          "kien_thuc": "Tứ phân vị",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu gồm $100$ giá trị đôi một khác nhau có các tứ phân vị là $Q_1$, $Q_2$, $Q_3$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Có $25$ giá trị nằm giữa $Q_1$ và $Q_3$.",
+            "Có $75$ giá trị lớn hơn $Q_3$.",
+            "Có $75$ giá trị lớn hơn $Q_1$.",
+            "Có $25$ giá trị nhỏ hơn $Q_2$."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Các tứ phân vị chia mẫu số liệu đã sắp xếp thành bốn phần, mỗi phần có $25$ giá trị. Do đó có $75$ giá trị lớn hơn $Q_1$, $50$ giá trị nằm giữa $Q_1$ và $Q_3$, $25$ giá trị lớn hơn $Q_3$, $50$ giá trị nhỏ hơn $Q_2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm mốt",
+          "kien_thuc": "Mốt",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một công ty khảo sát cỡ áo của nhân viên. Trong $50$ người đầu tiên có $12$ người chọn cỡ $S$, $18$ người chọn cỡ $M$, $15$ người chọn cỡ $L$, $5$ người chọn cỡ $XL$. Còn $10$ người chưa trả lời. Cần ít nhất bao nhiêu người trong số $10$ người này chọn cỡ $L$ để cỡ $L$ chắc chắn là mốt duy nhất của mẫu dữ liệu?",
+          "options": [
+            "$4$",
+            "$7$",
+            "$6$",
+            "$8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>[...Array(11-x).keys()].every(m=>15+x>18+m&&15+x>12+m),0,10)[0]})()",
+          "explanation": "Gọi $x$ là số người chọn cỡ $L$ trong $10$ người còn lại. Trường hợp bất lợi nhất là $10 - x$ người kia đều chọn cỡ $M$. Cần $15 + x > 18 + (10 - x)$, tức là $2x > 13$, $x > 6{,}5$. Vậy cần ít nhất $7$ người. Phương án A bỏ qua những người có thể chọn thêm cỡ $M$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm trung vị",
+          "kien_thuc": "Trung vị",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu $5; 7; 8; 8; m; 12$ với $m$ là số thực thoả mãn $8 \\le  m \\le  12$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Trung vị của mẫu số liệu bằng $8$.",
+            "Số trung bình bằng $8{,}5$ khi $m = 11$.",
+            "$Q_3 = m$.",
+            "Với mọi giá trị của $m$, mẫu số liệu chỉ có một mốt."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},mot=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c));return sx(Object.keys(c).filter(k=>c[k]===m).map(Number))};return (f=>{const M=[8,9,10.5,11,12];return [M.every(m=>tvi(f(m))===8),tbc(f(11))===8.5,M.every(m=>tpv(f(m))[2]===m),M.every(m=>mot(f(m)).length===1)]})(m=>[5,7,8,8,m,12])})()",
+          "explanation": "a) Đúng. Mẫu đã sắp xếp theo thứ tự không giảm, hai giá trị chính giữa đều bằng $8$.\nb) Đúng. $\\dfrac{5 + 7 + 8 + 8 + 11 + 12}{6} = \\dfrac{51}{6} = 8{,}5$.\nc) Đúng. Nửa số liệu bên phải là $8; m; 12$ có trung vị là $m$.\nd) Sai. Khi $m = 12$, hai giá trị $8$ và $12$ cùng xuất hiện $2$ lần nên mẫu có hai mốt."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lựa chọn, giải thích ý nghĩa của số đặc trưng",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo xu thế trung tâm",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Thời gian đi từ nhà đến trường (đơn vị phút) của bạn Nam trong $5$ ngày theo tuyến đường $A$ là $25; 27; 28; 30; 65$ và trong $5$ ngày theo tuyến đường $B$ là $31; 32; 33; 34; 35$. Biết ngày đi hết $65$ phút là do tuyến đường $A$ có sự cố. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Thời gian trung bình khi đi theo tuyến $A$ lớn hơn theo tuyến $B$.",
+            "Trung vị của mẫu số liệu ở tuyến $A$ nhỏ hơn ở tuyến $B$.",
+            "Số trung bình đại diện cho thời gian đi theo tuyến $A$ tốt hơn trung vị.",
+            "Nếu không tính ngày có sự cố thì thời gian trung bình khi đi theo tuyến $A$ là $27{,}5$ phút."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};return ((a,b)=>[tbc(a)>tbc(b),tvi(a)<tvi(b),a.filter(x=>Math.abs(x-tbc(a))<Math.abs(x-tvi(a))).length>=3,tbc(a.slice(0,4))===27.5])([25,27,28,30,65],[31,32,33,34,35])})()",
+          "explanation": "a) Đúng. Số trung bình của $A$ là $\\dfrac{175}{5} = 35$, của $B$ là $\\dfrac{165}{5} = 33$.\nb) Đúng. Trung vị của $A$ là $28$, của $B$ là $33$.\nc) Sai. Giá trị $65$ là giá trị bất thường làm số trung bình ($35$) lớn hơn cả $4$ giá trị còn lại; trung vị đại diện tốt hơn.\nd) Đúng. $\\dfrac{25 + 27 + 28 + 30}{4} = 27{,}5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính số trung bình, bài toán ngược",
+          "kien_thuc": "Số trung bình",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhân viên nhập $20$ số liệu vào máy tính và được số trung bình là $15$. Sau đó người này phát hiện đã nhập nhầm một số liệu $45$ thành $25$, các số liệu khác đều nhập đúng. Tính số trung bình đúng của $20$ số liệu.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(20*15-25+45)/20",
+          "explanation": "Tổng đã nhập là $20 \\cdot  15 = 300$. Tổng đúng là $300 - 25 + 45 = 320$. Số trung bình đúng là $320 : 20 = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm trung vị",
+          "kien_thuc": "Trung vị",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có một số giá trị của số thực $x$ để mẫu số liệu $1; 4; 6; 9; x$ có số trung bình bằng trung vị. Tính tổng các giá trị đó của $x$.",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>tbc([1,4,6,9,x])===tvi([1,4,6,9,x]),-50,80).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Số trung bình là $\\dfrac{20 + x}{5}$. Nếu $x \\le  4$ thì trung vị là $4$: $\\dfrac{20 + x}{5} = 4$, $x = 0$ (thoả mãn).\nNếu $4 < x < 6$ thì trung vị là $x$: $20 + x = 5x$, $x = 5$ (thoả mãn). Nếu $x \\ge  6$ thì trung vị là $6$: $20 + x = 30$, $x = 10$ (thoả mãn).\nTổng các giá trị là $0 + 5 + 10 = 15$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm các tứ phân vị",
+          "kien_thuc": "Tứ phân vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu gồm tất cả các số tự nhiên lẻ từ $1$ đến $99$. Tìm tứ phân vị thứ ba của mẫu số liệu này.",
+          "answer": [
+            "75"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]};return tpv([...Array(50).keys()].map(i=>2*i+1))[2]})()",
+          "explanation": "Mẫu có $50$ giá trị. Nửa số liệu bên phải gồm $25$ giá trị $51; 53; …; 99$. Trung vị của nửa này là giá trị thứ $13$: $51 + 12 \\cdot  2 = 75$. Vậy $Q_3 = 75$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Lựa chọn, giải thích ý nghĩa của số đặc trưng",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo xu thế trung tâm",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Năm hộ gia đình nằm dọc theo một con đường thẳng, cách đầu đường lần lượt $1; 3; 4; 8; 14$ (đơn vị trăm mét). Người ta đặt một điểm thu gom rác trên con đường sao cho tổng khoảng cách từ điểm đó đến năm hộ là nhỏ nhất. Tổng khoảng cách nhỏ nhất đó là bao nhiêu trăm mét?",
+          "answer": [
+            "18"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return Math.min(...[...Array(1501).keys()].map(i=>rd([1,3,4,8,14].reduce((s,x)=>s+Math.abs(x-i/100),0),6)))})()",
+          "explanation": "Gọi $x$ là khoảng cách từ đầu đường đến điểm thu gom. Tổng khoảng cách là $S = (|x - 1| + |x - 14|) + (|x - 3| + |x - 8|) + |x - 4|$.\nTa có $|x - 1| + |x - 14| \\ge  13$ (dấu bằng khi $1 \\le  x \\le  14$), $|x - 3| + |x - 8| \\ge  5$ (dấu bằng khi $3 \\le  x \\le  8$), $|x - 4| \\ge  0$ (dấu bằng khi $x = 4$).\nVậy $S \\ge  18$, dấu bằng xảy ra khi $x = 4$, đúng bằng trung vị của mẫu số liệu. Tổng khoảng cách nhỏ nhất là $18$ trăm mét."
+        }
+      ]
+    }
+  ]
+}

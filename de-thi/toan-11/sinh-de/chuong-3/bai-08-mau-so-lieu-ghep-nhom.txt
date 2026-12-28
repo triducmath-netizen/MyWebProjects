@@ -1,0 +1,332 @@
+@chapter Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
+@topic Bài 8. Mẫu số liệu ghép nhóm
+@file bai-08-mau-so-lieu-ghep-nhom
+@slug bai8-mau-so-lieu-ghep-nhom
+@hinh bai-08
+@t1 Nhận biết mẫu số liệu ghép nhóm | Khái niệm mẫu số liệu ghép nhóm, nhóm số liệu, tần số
+@t2 Đọc bảng tần số ghép nhóm | Đọc và giải thích mẫu số liệu ghép nhóm
+@t3 Độ dài nhóm và đầu mút | Xác định đầu mút, độ dài của nhóm số liệu
+@t4 Ghép nhóm mẫu số liệu | Chuyển mẫu số liệu không ghép nhóm sang mẫu số liệu ghép nhóm
+@t5 Tỉ lệ và ước lượng | Tính tỉ lệ từ mẫu số liệu ghép nhóm và ước lượng cho tổng thể
+@t6 Bài toán thực tế | Vận dụng mẫu số liệu ghép nhóm vào tình huống thực tiễn
+
+## tb BCADACDB khái niệm mẫu số liệu ghép nhóm, đọc bảng tần số, độ dài nhóm, ghép nhóm số liệu, bài toán may áo đồng phục, tiền lương và phân loại cam.
+#NB t1 TD
+Q Mẫu số liệu ghép nhóm là
+* mẫu số liệu cho dưới dạng bảng tần số của các nhóm số liệu
+- mẫu số liệu được sắp xếp theo thứ tự không giảm
+- mẫu số liệu có tất cả các giá trị bằng nhau
+- mẫu số liệu liệt kê đầy đủ từng giá trị thu được
+E Theo định nghĩa, mẫu số liệu ghép nhóm là mẫu số liệu cho dưới dạng bảng tần số của các nhóm số liệu. Khi ghép nhóm, ta không còn biết chính xác từng giá trị của mẫu số liệu gốc.
+#NB t3 GQ bm
+Q Độ dài của nhóm số liệu $[20; 35)$ bằng
+* $15$
+- $27,5$
+- $55$
+- $35$
+V 35-20
+E Độ dài của nhóm $[a; b)$ là $b - a$. Vậy độ dài của nhóm $[20; 35)$ là $35 - 20 = 15$. Phương án @2 là trung bình cộng của hai đầu mút.
+#NB t2 GT
+Q Thời gian tự học trong một ngày của các học sinh lớp 11A được cho trong bảng sau. Có bao nhiêu học sinh tự học từ $60$ phút đến dưới $90$ phút?
+F {tab:[['Thời gian (phút)','[0; 30)','[30; 60)','[60; 90)','[90; 120)','[120; 150)'],['Số học sinh','4','10','16','8','2']]}
+* $16$
+- $10$
+- $8$
+- $30$
+V [4,10,16,8,2][2]
+E Thời gian từ $60$ phút đến dưới $90$ phút ứng với nhóm $[60; 90)$, tần số của nhóm này là $16$. Phương án @4 là số học sinh tự học dưới $90$ phút.
+#TH t3 TD
+Q Một mẫu số liệu được ghép thành các nhóm $[15; 20)$, $[20; 25)$, $[25; 30)$, $[30; 35)$. Giá trị $25$ thuộc nhóm nào?
+* $[25; 30)$
+- $[20; 25)$
+- Cả hai nhóm $[20; 25)$ và $[25; 30)$
+- Không thuộc nhóm nào
+V [25>=25&&25<30,25>=20&&25<25,25<25&&25>=25,!(25>=25&&25<30)]
+E Nhóm $[a; b)$ gồm các giá trị $x$ thỏa mãn $a \le x < b$. Vì $25 \le 25 < 30$ nên giá trị $25$ thuộc nhóm $[25; 30)$. Nhóm $[20; 25)$ không chứa đầu mút phải $25$.
+#TH t2 GQ
+Q Cân nặng của các học sinh trong một lớp được cho trong bảng sau. Cỡ mẫu của mẫu số liệu ghép nhóm này là
+F {tab:[['Cân nặng (kg)','[40; 45)','[45; 50)','[50; 55)','[55; 60)','[60; 65)'],['Số học sinh','6','11','15','8','5']]}
+* $45$
+- $5$
+- $15$
+- $65$
+V 6+11+15+8+5
+E Cỡ mẫu bằng tổng các tần số: $6 + 11 + 15 + 8 + 5 = 45$. Phương án @2 là số nhóm; phương án @3 là tần số lớn nhất.
+#TH t4 GQ
+Q Chiều cao (cm) của $12$ cây giống là: $8$; $11$; $14$; $15$; $9$; $10$; $13$; $17$; $12$; $19$; $15$; $6$. Khi ghép nhóm mẫu số liệu này, tần số của nhóm $[10; 15)$ là
+* $5$
+- $7$
+- $4$
+- $6$
+V [8,11,14,15,9,10,13,17,12,19,15,6].filter(x=>x>=10&&x<15).length
+E Các giá trị thỏa mãn $10 \le x < 15$ là $11; 14; 10; 13; 12$, có $5$ giá trị. Phương án @2 tính cả hai giá trị $15$; phương án @3 bỏ sót giá trị $10$.
+#TH t5 GQ
+Q Thời gian chờ xe buýt của $40$ hành khách được cho trong bảng sau. Tỉ lệ hành khách phải chờ từ $10$ phút trở lên là
+F {tab:[['Thời gian (phút)','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Số hành khách','12','18','8','2']]}
+* $25\%$
+- $20\%$
+- $75\%$
+- $10\%$
+V [25,20,75,10].map(v=>ok(v,(8+2)/40*100))
+E Số hành khách chờ từ $10$ phút trở lên là $8 + 2 = 10$. Tỉ lệ là $\dfrac{10}{40} = 25\%$. Phương án @2 chỉ tính nhóm $[10; 15)$; phương án @3 là tỉ lệ chờ dưới $10$ phút.
+#TH t6 MH tt
+Q Một công ty may khảo sát chiều cao của $40$ học sinh khối 11 để chọn cỡ áo, kết quả cho trong bảng sau. Nếu may $500$ áo cho học sinh khối 11 thì số áo cỡ M nên may khoảng
+F {tab:[['Chiều cao (cm)','[150; 160)','[160; 167)','[167; 172)','[172; 180)'],['Cỡ áo','S','M','L','XL'],['Số học sinh','6','18','12','4']]}
+* $225$ chiếc
+- $180$ chiếc
+- $75$ chiếc
+- $150$ chiếc
+V [225,180,75,150].map(v=>ok(v,500*18/40))
+E Tỉ lệ học sinh mặc cỡ M trong mẫu là $\dfrac{18}{40} = 45\%$. Số áo cỡ M nên may khoảng $500 \cdot 45\% = 225$ (chiếc). Phương án @3 và @4 là số áo cỡ S và cỡ L.
+#TH t2 TD
+Q Nhiệt độ cao nhất trong ngày tại một địa điểm được ghi lại trong một số ngày như bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Nhiệt độ (°C)','[20; 23)','[23; 26)','[26; 29)','[29; 32)'],['Số ngày','6','14','13','7']]}
++ Nhiệt độ được ghi lại trong $40$ ngày. || $6 + 14 + 13 + 7 = 40$.
++ Các nhóm số liệu đều có độ dài bằng $3$. || $23 - 20 = 26 - 23 = 29 - 26 = 32 - 29 = 3$.
+- Có $27$ ngày nhiệt độ cao nhất dưới $26$ °C. || Nhiệt độ dưới $26$ °C gồm hai nhóm $[20; 23)$ và $[23; 26)$, có $6 + 14 = 20$ (ngày).
+- Ngày có nhiệt độ cao nhất đúng bằng $26$ °C được tính vào nhóm $[23; 26)$. || Nhóm $[23; 26)$ không chứa đầu mút phải; ngày đó được tính vào nhóm $[26; 29)$.
+V [6+14+13+7===40,true,6+14===27,26<26]
+#TH t6 MH,TD tt
+Q Phòng nhân sự của một công ty thống kê mức lương tháng của $50$ nhân viên như bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Lương (triệu đồng)','[5; 8)','[8; 11)','[11; 14)','[14; 17)','[17; 20)'],['Số nhân viên','8','20','14','6','2']]}
++ Nhóm lương có nhiều nhân viên nhất là từ $8$ triệu đồng đến dưới $11$ triệu đồng. || Tần số lớn nhất là $20$, ứng với nhóm $[8; 11)$.
++ Có $22$ nhân viên nhận lương từ $11$ triệu đồng trở lên. || $14 + 6 + 2 = 22$ (nhân viên).
++ Có $16\%$ số nhân viên nhận lương dưới $8$ triệu đồng. || $\dfrac{8}{50} = 16\%$.
+- Từ bảng trên có thể khẳng định người có lương cao nhất nhận đúng $20$ triệu đồng. || Nhóm $[17; 20)$ chỉ cho biết hai người lương cao nhất nhận từ $17$ đến dưới $20$ triệu đồng, không cho biết giá trị chính xác, và $20$ không thuộc nhóm này.
+V [Math.max(8,20,14,6,2)===20,14+6+2===22,8/50===0.16,20<20]
+#TH t4 GQ
+Q Một mẫu số liệu có giá trị nhỏ nhất là $52$ và giá trị lớn nhất là $88$. Người ta muốn ghép nhóm mẫu số liệu với các nhóm có độ dài bằng $5$ sao cho tổng độ dài các nhóm lớn hơn khoảng biến thiên. Cần chia thành ít nhất bao nhiêu nhóm?
+A 8
+V ints(k=>k>0&&5*k>88-52)[0]
+E Khoảng biến thiên là $88 - 52 = 36$. Với $k$ nhóm, tổng độ dài là $5k$. Từ $5k > 36$ suy ra $k > 7,2$ nên cần ít nhất $8$ nhóm.
+#TH t2 GQ
+Q Bảng sau cho biết tuổi của $50$ người tham gia một câu lạc bộ. Tìm $x$.
+F {tab:[['Tuổi','[20; 30)','[30; 40)','[40; 50)','[50; 60)'],['Số người','9','x','17','8']]}
+A 16
+V 50-9-17-8
+E Tổng các tần số bằng cỡ mẫu nên $9 + x + 17 + 8 = 50$, suy ra $x = 16$.
+#VD t4 GQ
+Q Cân nặng (kg) của $20$ người là: $43$; $51$; $47$; $62$; $48$; $40$; $50$; $58$; $53$; $56$; $41$; $48$; $56$; $53$; $50$; $42$; $55$; $52$; $47$; $61$. Ghép mẫu số liệu này thành năm nhóm có độ dài bằng nhau, nhóm đầu tiên là $[40; 45)$. Tìm tần số lớn nhất trong các nhóm.
+A 6
+V (a=>Math.max(...[40,45,50,55,60].map(l=>a.filter(x=>x>=l&&x<l+5).length)))([43,51,47,62,48,40,50,58,53,56,41,48,56,53,50,42,55,52,47,61])
+E Các nhóm là $[40; 45)$, $[45; 50)$, $[50; 55)$, $[55; 60)$, $[60; 65)$. Đếm số giá trị thuộc mỗi nhóm, ta được các tần số lần lượt là $4; 4; 6; 4; 2$ (tổng bằng $20$). Tần số lớn nhất là $6$, ứng với nhóm $[50; 55)$.
+#VD t5 MH,GQ tt
+Q Để phân loại một lô $2000$ quả cam, người ta cân ngẫu nhiên $60$ quả và được kết quả như bảng sau. Cam loại một là những quả nặng từ $190$ g trở lên. Dựa vào mẫu, hãy ước lượng số cam loại một trong cả lô.
+F {tab:[['Khối lượng (g)','[150; 170)','[170; 190)','[190; 210)','[210; 230)'],['Số quả','6','15','24','15']]}
+A 1300
+V 2000*(24+15)/60
+E Trong mẫu có $24 + 15 = 39$ quả loại một, chiếm tỉ lệ $\dfrac{39}{60} = 65\%$. Vậy số cam loại một trong lô khoảng $2000 \cdot 65\% = 1300$ (quả).
+
+## kha DACBBDAC xác định các nhóm, tìm tần số chưa biết, chọn độ dài nhóm, tính tỉ lệ, bài toán đặt may áo, tốc độ xe và hỗ trợ tiền điện.
+#TH t1 TD
+Q Mẫu số liệu nào sau đây là mẫu số liệu ghép nhóm?
+* Bảng cho biết số học sinh có chiều cao thuộc từng nhóm $[150; 155)$, $[155; 160)$, $[160; 165)$
+- Dãy số liệu ghi chiều cao của từng học sinh trong một tổ
+- Bảng cho biết số học sinh có số anh chị em ruột là $0$, $1$, $2$, $3$
+- Bảng ghi tên và chiều cao của từng cầu thủ trong một đội bóng
+E Mẫu số liệu ghép nhóm là bảng tần số của các nhóm số liệu nên phương án @1 đúng. Bảng ở phương án @3 là bảng tần số của từng giá trị, không phải của các nhóm; hai phương án còn lại ghi từng giá trị riêng lẻ.
+#TH t3 GQ
+Q Một mẫu số liệu được chia thành $5$ nhóm có độ dài bằng nhau, nhóm đầu tiên có đầu mút trái là $10$, nhóm cuối cùng có đầu mút phải là $45$. Nhóm thứ tư là
+* $[31; 38)$
+- $[24; 31)$
+- $[38; 45)$
+- $[30; 37)$
+V (h=>[[31,38],[24,31],[38,45],[30,37]].map(([a,b])=>a===10+3*h&&b===10+4*h))((45-10)/5)
+E Độ dài mỗi nhóm là $\dfrac{45 - 10}{5} = 7$. Các nhóm là $[10; 17)$, $[17; 24)$, $[24; 31)$, $[31; 38)$, $[38; 45)$. Vậy nhóm thứ tư là $[31; 38)$.
+#NB t2 GT
+Q Quãng đường từ nhà đến trường của một số học sinh được cho trong bảng sau. Nhóm có tần số lớn nhất là
+F {tab:[['Quãng đường (km)','[0; 2)','[2; 4)','[4; 6)','[6; 8)'],['Số học sinh','15','22','9','4']]}
+* $[2; 4)$
+- $[0; 2)$
+- $[4; 6)$
+- $[6; 8)$
+V [22,15,9,4].map(v=>v===22)
+E Tần số lớn nhất là $22$, ứng với nhóm $[2; 4)$.
+#VD t2 GQ
+Q Thời gian sử dụng điện thoại trong một ngày của $60$ người được cho trong bảng sau, trong đó tần số nhóm $[2; 3)$ gấp đôi tần số nhóm $[1; 2)$. Giá trị của $y$ bằng
+F {tab:[['Thời gian (giờ)','[0; 1)','[1; 2)','[2; 3)','[3; 4)','[4; 5)'],['Số người','8','x','y','12','4']]}
+* $24$
+- $12$
+- $18$
+- $36$
+V 2*(60-8-12-4)/3
+E Ta có $8 + x + y + 12 + 4 = 60$ nên $x + y = 36$. Vì $y = 2x$ nên $3x = 36$, $x = 12$, $y = 24$. Phương án @2 là giá trị của $x$; phương án @4 là $x + y$.
+#TH t5 GQ
+Q Kết quả một bài kiểm tra (thang điểm $100$) của $80$ học sinh được cho trong bảng sau. Tỉ lệ học sinh có điểm từ $40$ đến dưới $80$ là
+F {tab:[['Điểm','[0; 20)','[20; 40)','[40; 60)','[60; 80)','[80; 100)'],['Số học sinh','6','18','26','22','8']]}
+* $60\%$
+- $48\%$
+- $32,5\%$
+- $70\%$
+V [60,48,32.5,70].map(v=>ok(v,(26+22)/80*100))
+E Số học sinh có điểm từ $40$ đến dưới $80$ là $26 + 22 = 48$. Tỉ lệ là $\dfrac{48}{80} = 60\%$. Phương án @2 nhầm số học sinh thành phần trăm; phương án @3 chỉ tính nhóm $[40; 60)$; phương án @4 tính cả nhóm $[80; 100)$.
+#VD t4 TD,GQ
+Q Một mẫu số liệu gồm các số nguyên có giá trị nhỏ nhất là $41$, giá trị lớn nhất là $96$. Người ta muốn chia thành $6$ nhóm có độ dài bằng nhau và là số nguyên, tổng độ dài các nhóm lớn hơn khoảng biến thiên. Độ dài nhỏ nhất có thể của mỗi nhóm là
+* $10$
+- $9$
+- $11$
+- $16$
+V ints(h=>h>0&&6*h>96-41)[0]
+E Khoảng biến thiên là $96 - 41 = 55$. Gọi độ dài mỗi nhóm là $h$ thì $6h > 55$, tức là $h > 9,1\ldots$ Vì $h$ nguyên nên giá trị nhỏ nhất là $h = 10$. Phương án @2 cho tổng độ dài $54 < 55$; phương án @4 lấy $96 : 6$.
+#TH t4 GQ
+Q Điểm kiểm tra của $15$ học sinh là: $5,5$; $7$; $8,5$; $6$; $9$; $7,5$; $6,5$; $8$; $4,5$; $7$; $8$; $5$; $6,5$; $7,5$; $9,5$. Khi ghép nhóm, tần số của nhóm $[6,5; 8)$ là
+* $6$
+- $8$
+- $4$
+- $5$
+V [5.5,7,8.5,6,9,7.5,6.5,8,4.5,7,8,5,6.5,7.5,9.5].filter(x=>x>=6.5&&x<8).length
+E Các giá trị thỏa mãn $6,5 \le x < 8$ là $7; 7,5; 6,5; 7; 6,5; 7,5$, có $6$ giá trị. Phương án @2 tính cả hai giá trị $8$; phương án @3 bỏ sót hai giá trị $6,5$.
+#VD t5 MH,GQ tt
+Q Một xưởng may khảo sát chiều cao của $40$ công nhân để đặt may $480$ bộ đồng phục cho cả nhà máy, kết quả như bảng sau. Dựa vào mẫu, tổng số bộ cỡ L và cỡ XL nên đặt may khoảng
+F {tab:[['Chiều cao (cm)','[150; 158)','[158; 165)','[165; 172)','[172; 180)'],['Cỡ','S','M','L','XL'],['Số công nhân','5','14','13','8']]}
+* $252$ bộ
+- $156$ bộ
+- $210$ bộ
+- $228$ bộ
+V [252,156,210,228].map(v=>ok(v,480*(13+8)/40))
+E Tỉ lệ công nhân mặc cỡ L hoặc XL trong mẫu là $\dfrac{13 + 8}{40} = 52,5\%$. Số bộ nên đặt may khoảng $480 \cdot 52,5\% = 252$. Phương án @2 chỉ tính cỡ L; phương án @4 là số bộ cỡ S và M.
+#VD t2 TD,GQ
+Q Điểm thi của $40$ thí sinh được cho trong bảng sau, trong đó có đúng $20\%$ số thí sinh đạt từ $8$ điểm trở lên. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Điểm','[0; 2)','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Số thí sinh','2','5','a','14','b']]}
++ $b = 8$. || $b = 20\% \cdot 40 = 8$.
+- $a = 13$. || $a = 40 - 2 - 5 - 14 - 8 = 11$.
++ Tỉ lệ thí sinh đạt từ $6$ điểm trở lên là $55\%$. || $\dfrac{14 + 8}{40} = \dfrac{22}{40} = 55\%$.
++ Thí sinh đạt đúng $6$ điểm thuộc nhóm có tần số lớn nhất. || Điểm $6$ thuộc nhóm $[6; 8)$ có tần số $14$, lớn nhất trong các tần số $2; 5; 11; 14; 8$.
+V [0.2*40===8,40-2-5-14-8===13,ok(22/40,0.55),Math.max(2,5,11,14,8)===14]
+#VD t6 MH,TD tt
+Q Một máy đo tốc độ ghi lại tốc độ của $100$ xe trên một đoạn đường có tốc độ tối đa cho phép là $60$ km/h, kết quả như bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tốc độ (km/h)','[40; 50)','[50; 60)','[60; 70)','[70; 80)'],['Số xe','18','42','30','10']]}
++ Có $40$ xe chạy với tốc độ từ $60$ km/h trở lên. || $30 + 10 = 40$ (xe).
++ Nếu ghép lại thành hai nhóm $[40; 60)$ và $[60; 80)$ thì tần số của hai nhóm lần lượt là $60$ và $40$. || $18 + 42 = 60$ và $30 + 10 = 40$.
+- Từ bảng trên có thể khẳng định chắc chắn có đúng $40$ xe vượt quá tốc độ cho phép. || Nhóm $[60; 70)$ chứa cả những xe chạy đúng $60$ km/h, các xe này không vượt quá tốc độ cho phép. Bảng không cho biết có bao nhiêu xe như vậy.
++ Nếu mỗi ngày có $5000$ xe qua đoạn đường đó thì ước tính có khoảng $500$ xe chạy với tốc độ từ $70$ km/h trở lên. || Tỉ lệ trong mẫu là $\dfrac{10}{100} = 10\%$ nên số xe khoảng $5000 \cdot 10\% = 500$.
+V [30+10===40,18+42===60,60>60,5000*0.1===500]
+#TH t5 GQ
+Q Thời gian ngủ mỗi đêm của $40$ học sinh được cho trong bảng sau. Có bao nhiêu phần trăm số học sinh ngủ dưới $7$ giờ mỗi đêm?
+F {tab:[['Thời gian (giờ)','[5; 6)','[6; 7)','[7; 8)','[8; 9)'],['Số học sinh','4','10','18','8']]}
+A 35
+V (4+10)/40*100
+E Số học sinh ngủ dưới $7$ giờ là $4 + 10 = 14$, chiếm $\dfrac{14}{40} = 35\%$.
+#TH t2 GQ
+Q Trong một mẫu số liệu ghép nhóm, nhóm $[25; 30)$ có tần số bằng $18$ và chiếm $30\%$ cỡ mẫu. Tìm cỡ mẫu.
+A 60
+V 18/0.3
+E Gọi cỡ mẫu là $n$ thì $30\% \cdot n = 18$, suy ra $n = 18 : 0,3 = 60$.
+#VD t4 GQ
+Q Số sản phẩm làm được trong một ngày của $24$ công nhân là: $18$; $25$; $39$; $12$; $45$; $27$; $46$; $25$; $19$; $8$; $36$; $22$; $20$; $17$; $44$; $14$; $18$; $23$; $28$; $25$; $34$; $46$; $27$; $16$. Ghép mẫu số liệu này thành năm nhóm có độ dài bằng $8$, nhóm đầu tiên là $[7; 15)$. Có bao nhiêu nhóm có tần số không nhỏ hơn $4$?
+A 3
+V (a=>[7,15,23,31,39].filter(l=>a.filter(x=>x>=l&&x<l+8).length>=4).length)([18,25,39,12,45,27,46,25,19,8,36,22,20,17,44,14,18,23,28,25,34,46,27,16])
+E Các nhóm là $[7; 15)$, $[15; 23)$, $[23; 31)$, $[31; 39)$, $[39; 47)$. Đếm số giá trị thuộc mỗi nhóm, ta được các tần số lần lượt là $3; 7; 7; 2; 5$ (tổng bằng $24$). Có $3$ nhóm có tần số không nhỏ hơn $4$.
+#VD t6 MH,GQ tt
+Q Khảo sát lượng điện tiêu thụ trong một tháng của $100$ hộ ở một khu dân cư có $1500$ hộ, người ta được bảng sau. Khu dân cư dự định hỗ trợ mỗi hộ dùng dưới $100$ kWh số tiền $30$ nghìn đồng. Dựa vào mẫu, ước tính tổng số tiền hỗ trợ là bao nhiêu triệu đồng?
+F {tab:[['Điện năng (kWh)','[0; 50)','[50; 100)','[100; 150)','[150; 200)'],['Số hộ','12','28','40','20']]}
+A 18
+V 1500*(12+28)/100*30/1000
+E Tỉ lệ hộ dùng dưới $100$ kWh trong mẫu là $\dfrac{12 + 28}{100} = 40\%$. Ước tính cả khu có $1500 \cdot 40\% = 600$ hộ được hỗ trợ. Tổng số tiền là $600 \cdot 30 = 18\,000$ (nghìn đồng) $= 18$ triệu đồng.
+
+## gioi CBADDACB suy luận từ mẫu số liệu ghép nhóm về mẫu số liệu gốc, tìm tần số chưa biết, chọn số nhóm hợp lí, gộp hai mẫu số liệu, bài toán bảo hành, điểm chuẩn và phí gửi xe.
+#VD t3 TD,GQ
+Q Có bao nhiêu số nguyên $a$ để nhóm số liệu $[a; a + 6)$ chứa cả hai giá trị $17$ và $20$?
+* $3$
+- $4$
+- $2$
+- $6$
+V cnt(a=>a<=17&&20<a+6)
+E Nhóm chứa cả hai giá trị khi $a \le 17$ và $20 < a + 6$, tức là $14 < a \le 17$. Các số nguyên $a$ là $15; 16; 17$, có $3$ số. Phương án @2 tính cả $a = 14$, khi đó nhóm $[14; 20)$ không chứa $20$.
+#TH t2 TD
+Q Một mẫu số liệu gồm $25$ giá trị được ghép nhóm như bảng sau. Khẳng định nào sau đây chắc chắn đúng?
+F {tab:[['Nhóm','[10; 20)','[20; 30)','[30; 40)','[40; 50)'],['Tần số','5','9','7','4']]}
+* Có đúng $14$ giá trị của mẫu số liệu gốc nhỏ hơn $30$
+- Giá trị nhỏ nhất của mẫu số liệu gốc bằng $10$
+- Khoảng biến thiên của mẫu số liệu gốc bằng $40$
+- Có $9$ giá trị của mẫu số liệu gốc bằng $25$
+V [5+9===14,false,false,false]
+E Các giá trị nhỏ hơn $30$ thuộc hai nhóm đầu nên có $5 + 9 = 14$ giá trị. Bảng chỉ cho biết giá trị nhỏ nhất thuộc $[10; 20)$, chưa chắc bằng $10$; khoảng biến thiên luôn nhỏ hơn $50 - 10 = 40$; $9$ giá trị thuộc nhóm $[20; 30)$ không nhất thiết bằng $25$.
+#VD t2 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có $40\%$ số giá trị từ $20$ trở lên và tần số nhóm $[10; 20)$ gấp đôi tần số nhóm $[0; 10)$. Giá trị của $y$ bằng
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','x','y','12','8']]}
+* $20$
+- $10$
+- $30$
+- $16$
+V (12+8)/0.4*0.6*2/3
+E Hai nhóm cuối có $12 + 8 = 20$ giá trị, chiếm $40\%$ nên cỡ mẫu là $20 : 0,4 = 50$. Do đó $x + y = 30$, mà $y = 2x$ nên $x = 10$, $y = 20$. Phương án @3 là $x + y$.
+#VD t4 TD,GQ
+Q Một mẫu số liệu gồm các số nguyên có khoảng biến thiên bằng $52$ được chia thành $k$ nhóm có cùng độ dài $h$ ($h$ là số nguyên dương, $5 \le k \le 8$) sao cho tổng độ dài các nhóm lớn hơn khoảng biến thiên. Để tổng độ dài các nhóm nhỏ nhất thì $k$ bằng
+* $6$
+- $5$
+- $7$
+- $8$
+V [5,6,7,8].map(k=>[k*(Math.floor(52/k)+1),k]).sort((a,b)=>a[0]-b[0])[0][1]
+E Với mỗi $k$, chọn $h$ nguyên nhỏ nhất để $kh > 52$. Với $k = 5$: $h = 11$, tổng độ dài $55$. Với $k = 6$: $h = 9$, tổng $54$. Với $k = 7$: $h = 8$, tổng $56$. Với $k = 8$: $h = 7$, tổng $56$. Vậy tổng độ dài nhỏ nhất là $54$ khi $k = 6$.
+#VD t5 GQ
+Q Thời gian tập thể thao trong tuần của học sinh hai lớp được cho trong bảng sau. Trong số học sinh của cả hai lớp, tỉ lệ học sinh tập từ $2$ giờ trở lên là
+F {tab:[['Thời gian (giờ)','[0; 1)','[1; 2)','[2; 3)','[3; 4)'],['Lớp 11A','4','12','16','8'],['Lớp 11B','8','12','10','5']]}
+* $52\%$
+- $60\%$
+- $48\%$
+- $39\%$
+V [52,60,48,39].map(v=>ok(v,(16+8+10+5)/75*100))
+E Lớp 11A có $40$ học sinh, lớp 11B có $35$ học sinh, tổng cộng $75$ học sinh. Số học sinh tập từ $2$ giờ trở lên là $16 + 8 + 10 + 5 = 39$. Tỉ lệ là $\dfrac{39}{75} = 52\%$. Phương án @2 là tỉ lệ riêng của lớp 11A; phương án @4 nhầm số học sinh thành phần trăm.
+#TH t3 GQ
+Q Một mẫu số liệu được chia thành $6$ nhóm liên tiếp có độ dài bằng nhau, trong đó nhóm thứ hai là $[24; 31)$. Nhóm thứ năm là
+* $[45; 52)$
+- $[52; 59)$
+- $[38; 45)$
+- $[44; 51)$
+V [[45,52],[52,59],[38,45],[44,51]].map(([a,b])=>a===24+3*7&&b-a===7)
+E Độ dài mỗi nhóm là $31 - 24 = 7$. Từ nhóm thứ hai đến nhóm thứ năm, đầu mút trái tăng thêm $3 \cdot 7 = 21$ nên nhóm thứ năm là $[45; 52)$. Phương án @2 và @3 là nhóm thứ sáu và nhóm thứ tư.
+#VD t6 MH,GQ tt
+Q Một nhà máy kiểm tra tuổi thọ của $200$ bóng đèn, kết quả như bảng sau. Đèn có tuổi thọ dưới $1200$ giờ được đổi miễn phí, mỗi lần đổi tốn $40$ nghìn đồng. Nếu nhà máy bán ra $15\,000$ bóng đèn thì chi phí đổi đèn ước tính khoảng
+F {tab:[['Tuổi thọ (giờ)','[1000; 1200)','[1200; 1400)','[1400; 1600)','[1600; 1800)'],['Số bóng đèn','6','44','98','52']]}
+* $18$ triệu đồng
+- $24$ triệu đồng
+- $1,8$ triệu đồng
+- $36$ triệu đồng
+V [18,24,1.8,36].map(v=>ok(v,15000*6/200*40/1000))
+E Tỉ lệ đèn phải đổi trong mẫu là $\dfrac{6}{200} = 3\%$. Ước tính có $15\,000 \cdot 3\% = 450$ đèn phải đổi, chi phí khoảng $450 \cdot 40 = 18\,000$ (nghìn đồng) $= 18$ triệu đồng. Phương án @4 lấy tỉ lệ $6\%$.
+#TH t2 TD
+Q Trong một lớp có $40$ học sinh, có $9$ em nặng dưới $50$ kg, $27$ em nặng dưới $55$ kg, $36$ em nặng dưới $60$ kg. Khi ghép nhóm, tần số của nhóm $[50; 55)$ là
+* $18$
+- $27$
+- $9$
+- $13$
+V 27-9
+E Các em nặng dưới $55$ kg gồm các em nặng dưới $50$ kg và các em thuộc nhóm $[50; 55)$. Vậy tần số của nhóm $[50; 55)$ là $27 - 9 = 18$. Phương án @3 là tần số của nhóm $[55; 60)$; phương án @4 là số em nặng từ $55$ kg trở lên.
+#VD t2 TD,GQ
+Q Một mẫu số liệu gồm $20$ số nguyên được ghép nhóm như bảng sau. Xét tính đúng sai của các khẳng định sau về mẫu số liệu gốc:
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','3','7','6','4']]}
++ Tổng của $20$ số không nhỏ hơn $310$. || Tổng nhỏ nhất khi mỗi số bằng đầu mút trái của nhóm: $3 \cdot 0 + 7 \cdot 10 + 6 \cdot 20 + 4 \cdot 30 = 310$.
++ Tổng của $20$ số không lớn hơn $490$. || Các số nguyên lớn nhất thuộc mỗi nhóm là $9; 19; 29; 39$ nên tổng lớn nhất là $3 \cdot 9 + 7 \cdot 19 + 6 \cdot 29 + 4 \cdot 39 = 490$.
+- Khoảng biến thiên có thể bằng $20$. || Giá trị lớn nhất không nhỏ hơn $30$, giá trị nhỏ nhất không lớn hơn $9$ nên khoảng biến thiên không nhỏ hơn $30 - 9 = 21$.
++ Trung vị không lớn hơn $24$. || Khi sắp xếp tăng dần, số thứ $10$ thuộc $[10; 20)$, không lớn hơn $19$; số thứ $11$ thuộc $[20; 30)$, không lớn hơn $29$. Trung vị là trung bình cộng của hai số này nên không lớn hơn $\dfrac{19 + 29}{2} = 24$.
+V [7*10+6*20+4*30===310,3*9+7*19+6*29+4*39===490,30-9<=20,(19+29)/2<=24]
+#VD t6 MH,GQ tt
+Q Điểm một kì thi đánh giá năng lực của $200$ thí sinh được cho trong bảng sau. Một trường đại học xét tuyển theo điểm thi này. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Điểm','[500; 600)','[600; 700)','[700; 800)','[800; 900)','[900; 1000)'],['Số thí sinh','30','54','66','38','12']]}
+- Nếu lấy các thí sinh từ $700$ điểm trở lên thì tỉ lệ trúng tuyển là $33\%$. || Số thí sinh từ $700$ điểm trở lên là $66 + 38 + 12 = 116$, chiếm $58\%$. Tỉ lệ $33\%$ chỉ ứng với nhóm $[700; 800)$.
++ Có $50$ thí sinh đạt từ $800$ điểm trở lên. || $38 + 12 = 50$ (thí sinh).
++ Nếu trường muốn lấy đúng $25\%$ số thí sinh có điểm cao nhất thì có thể chọn điểm chuẩn là $800$. || $25\%$ của $200$ là $50$ thí sinh, đúng bằng số thí sinh đạt từ $800$ điểm trở lên.
++ Nếu sau khi phúc khảo, một thí sinh được tăng từ $790$ lên $810$ điểm thì tần số của nhóm $[800; 900)$ là $39$. || Thí sinh đó chuyển từ nhóm $[700; 800)$ sang nhóm $[800; 900)$ nên tần số nhóm này là $38 + 1 = 39$.
+V [ok((66+38+12)/200,0.33),38+12===50,(38+12)/200===0.25,38+1===39]
+#VD t5 TD,GQ
+Q Trong một mẫu số liệu ghép nhóm, nhóm thứ nhất chiếm đúng $15\%$ và nhóm thứ hai chiếm đúng $37,5\%$ cỡ mẫu. Tìm cỡ mẫu nhỏ nhất có thể.
+A 40
+V ints(n=>n>0&&(15*n)%100===0&&(375*n)%1000===0,1,500)[0]
+E Gọi cỡ mẫu là $n$. Tần số của hai nhóm là $\dfrac{3n}{20}$ và $\dfrac{3n}{8}$, phải là các số nguyên. Do đó $n$ chia hết cho $20$ và cho $8$, tức là chia hết cho bội chung nhỏ nhất của $20$ và $8$ là $40$. Vậy cỡ mẫu nhỏ nhất là $40$ (khi đó hai tần số là $6$ và $15$).
+#VDC t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm có $4$ nhóm với cỡ mẫu bằng $65$. Biết tần số của các nhóm từ nhóm thứ nhất đến nhóm thứ tư là các số nguyên dương lập thành một cấp số nhân tăng. Tìm tần số của nhóm thứ tư.
+A 27
+V (()=>{const r=[];for(let a=1;a<65;a++)for(let b=a+1;b<65;b++)if(b*b%a===0){const c=b*b/a;if(c*b%a===0&&a+b+c+c*b/a===65)r.push(c*b/a)}return r.length===1?r[0]:NaN})()
+E Viết công bội dưới dạng phân số tối giản $\dfrac{r}{s}$ với $r > s \ge 1$. Tần số thứ tư là $u_1 \cdot \dfrac{r^3}{s^3}$ nguyên nên $u_1 = ks^3$, bốn tần số là $ks^3; ks^2r; ksr^2; kr^3$. Tổng bằng $k(s + r)(s^2 + r^2) = 65$. Vì $s + r \ge 3$ và $s^2 + r^2 \ge 5$ đều là ước của $65$, $s^2 + r^2 > s + r$, nên $s + r = 5$, $s^2 + r^2 = 13$, $k = 1$. Suy ra $s = 2$, $r = 3$. Các tần số là $8; 12; 18; 27$. Tần số của nhóm thứ tư là $27$.
+#VD t4 TD,GQ
+Q Một mẫu số liệu gồm $20$ số nguyên: $16$; $18$; $22$; $27$; $31$; $24$; $20$; $15$; $29$; $26$; $33$; $21$; $19$; $23$; $25$; $30$; $17$; $24$; $28$; $x$. Ghép mẫu số liệu thành các nhóm $[15; 20)$, $[20; 25)$, $[25; 30)$, $[30; 35)$. Có bao nhiêu giá trị nguyên của $x$ thuộc $[15; 35)$ để hai nhóm $[20; 25)$ và $[25; 30)$ có tần số bằng nhau?
+A 5
+V cnt(x=>{const a=[16,18,22,27,31,24,20,15,29,26,33,21,19,23,25,30,17,24,28,x],g=l=>a.filter(t=>t>=l&&t<l+5).length;return g(20)===g(25)},15,34)
+E Chưa tính $x$, tần số của các nhóm lần lượt là $5; 6; 5; 3$. Để hai nhóm $[20; 25)$ và $[25; 30)$ có tần số bằng nhau thì $x$ phải thuộc nhóm $[25; 30)$, tức là $x \in \{25; 26; 27; 28; 29\}$. Vậy có $5$ giá trị.
+#VD t6 MH,GQ tt
+Q Một bãi xe khảo sát thời gian gửi của $50$ xe trong ngày, kết quả và mức phí mỗi lượt gửi như bảng sau. Mỗi ngày bãi có khoảng $800$ lượt xe gửi. Dựa vào mẫu, ước tính tiền phí thu được mỗi ngày là bao nhiêu triệu đồng?
+F {tab:[['Thời gian (giờ)','[0; 2)','[2; 4)','[4; 6)'],['Số xe','20','20','10'],['Phí (nghìn đồng)','5','8','12']]}
+A 6,08
+V rd((20*5+20*8+10*12)*800/50/1000,6)
+E Tiền phí thu được từ $50$ xe trong mẫu là $20 \cdot 5 + 20 \cdot 8 + 10 \cdot 12 = 380$ (nghìn đồng). Với $800$ lượt xe, gấp $16$ lần mẫu, tiền phí ước tính là $380 \cdot 16 = 6080$ (nghìn đồng) $= 6,08$ triệu đồng.

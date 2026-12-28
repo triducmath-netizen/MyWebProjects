@@ -1,0 +1,321 @@
+@chapter Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+@topic Ôn tập Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+@file on-tap-chuong-5
+@slug on-tap-chuong-v-cac-so-dac-trung
+@hinh on-tap-chuong-5
+@t1 Sai số tuyệt đối, sai số tương đối, độ chính xác | Số gần đúng và sai số
+@t2 Quy tròn số gần đúng | Quy tròn số gần đúng
+@t3 Tính số trung bình, trung vị, tứ phân vị, mốt | Các số đặc trưng đo xu thế trung tâm
+@t4 Tính khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn | Các số đặc trưng đo độ phân tán
+@t5 Phát hiện giá trị bất thường, đọc biểu đồ hộp | Giá trị bất thường, biểu đồ hộp
+@t6 Phân tích, so sánh số liệu thực tế | Vận dụng các số đặc trưng vào thực tế
+
+## tb ACDBBDCA số gần đúng, sai số và các số đặc trưng của mẫu số liệu không ghép nhóm.
+#NB t1 TD
+Q Khối lượng của một túi đường được ghi là $1000 ± 5$ (gam). Độ chính xác của số gần đúng $1000$ là
+* $5$ gam.
+- $10$ gam.
+- $995$ gam.
+- $0,5$ gam.
+V [5,10,995,0.5].map(x=>x===1005-1000)
+E Cách viết $\overline{a} = a ± d$ cho biết $d$ là độ chính xác. Ở đây $d = 5$ (gam).
+#NB t3 TD
+Q Tứ phân vị thứ hai $Q_2$ của một mẫu số liệu chính là
+* trung vị của mẫu số liệu.
+- số trung bình của mẫu số liệu.
+- mốt của mẫu số liệu.
+- khoảng tứ phân vị của mẫu số liệu.
+E Theo cách tìm các tứ phân vị, $Q_2$ là trung vị của mẫu số liệu.
+#NB t4 TD
+Q Mẫu số liệu có giá trị nhỏ nhất là $15$, giá trị lớn nhất là $42$, $Q_1 = 20$, $Q_3 = 33$. Khoảng biến thiên của mẫu số liệu là
+* $27$
+- $13$
+- $57$
+- $22$
+V 42-15
+E $R = 42 - 15 = 27$. Phương án @2 là khoảng tứ phân vị.
+#TH t2 GQ
+Q Cho số gần đúng $a = 3486$ với độ chính xác $d = 7$. Số quy tròn của số $a$ là
+* $3490$
+- $3500$
+- $3486$
+- $3480$
+V rd(3486,-1)
+E $1 < d = 7 < 10$ nên ta làm tròn $a$ đến hàng chục. Chữ số hàng đơn vị là $6 ≥ 5$ nên số quy tròn là $3490$.
+#TH t3 GQ
+Q Trung vị của mẫu số liệu $21; 15; 18; 30; 12; 17; 25$ là
+* $18$
+- $30$
+- $17$
+- $21$
+V tvi([21,15,18,30,12,17,25])
+E Sắp xếp: $12; 15; 17; 18; 21; 25; 30$. Mẫu có $7$ giá trị nên trung vị là giá trị thứ $4$, bằng $18$. Phương án @2 lấy số đứng giữa khi chưa sắp xếp.
+#TH t4 GQ
+Q Phương sai của mẫu số liệu $10; 12; 13; 13; 17$ là
+* $5,2$
+- $6,5$
+- $26$
+- $13$
+V ps([10,12,13,13,17])
+E $\overline{x} = \dfrac{65}{5} = 13$. $s^2 = \dfrac{9 + 1 + 0 + 0 + 16}{5} = \dfrac{26}{5} = 5,2$. Phương án @2 chia cho $4$.
+#TH t5 GT,GQ
+Q Biểu đồ hộp ở hình bên biểu diễn một mẫu số liệu. Các tứ phân vị $Q_1$, $Q_2$, $Q_3$ của mẫu số liệu lần lượt là
+F hop([10,30,45,50,75],{a:0,b:80,st:10,nhan:false})
+* $30; 45; 50$
+- $10; 45; 75$
+- $10; 30; 45$
+- $45; 50; 75$
+V [[30,45,50],[10,45,75],[10,30,45],[45,50,75]].map(a=>eq(a,[30,45,50]))
+E Hai cạnh bên của hộp ứng với $Q_1 = 30$ và $Q_3 = 50$, vạch bên trong hộp ứng với $Q_2 = 45$ (nằm chính giữa hai vạch $40$ và $50$).
+#TH t6 GT,MH tt
+Q Một quán trà sữa ghi lại số cốc bán được theo từng hương vị trong một ngày như biểu đồ ở hình bên. Mốt của mẫu dữ liệu về hương vị là
+F cot(['Dâu','Xoài','Đào','Dừa','Vải'],[24,35,42,18,30],{ty:'Số cốc',tx:'Hương vị',buoc:10})
+* Đào.
+- Xoài.
+- Dừa.
+- Vải.
+V [42,35,18,30].map(x=>x===Math.max(24,35,42,18,30))
+E Hương vị Đào có nhiều cốc bán được nhất ($42$ cốc), tức là có tần số lớn nhất, nên mốt là Đào.
+#TH t3 GQ,TD
+Q Cho mẫu số liệu $5; 8; 8; 10; 12; 14; 20$. Xét tính đúng sai của các khẳng định sau:
++ Mốt của mẫu số liệu là $8$. || Giá trị $8$ xuất hiện $2$ lần, nhiều nhất.
++ Số trung bình của mẫu số liệu là $11$. || $\overline{x} = \dfrac{5 + 8 + 8 + 10 + 12 + 14 + 20}{7} = \dfrac{77}{7} = 11$.
+- $Q_3 = 20$. || Trung vị là $10$; nửa số liệu bên phải là $12; 14; 20$ có trung vị $Q_3 = 14$.
+- Khoảng tứ phân vị của mẫu số liệu là $15$. || $Q_1 = 8$, $Q_3 = 14$ nên $Δ_Q = 6$; $15$ là khoảng biến thiên.
+V (a=>{const q=tpv(a);return [eq(mot(a),[8]),tbc(a)===11,q[2]===20,q[2]-q[0]===15]})([5,8,8,10,12,14,20])
+#TH t6 MH,GQ tt
+Q Thời gian chờ xe buýt (đơn vị phút) của một học sinh trong $6$ ngày là $4; 5; 5; 6; 7; 27$. Xét tính đúng sai của các khẳng định sau:
++ Thời gian chờ trung bình là $9$ phút. || $\overline{x} = \dfrac{4 + 5 + 5 + 6 + 7 + 27}{6} = \dfrac{54}{6} = 9$.
+- Trung vị của mẫu số liệu là $5$ phút. || Hai giá trị chính giữa là $5$ và $6$ nên trung vị là $5,5$ phút.
++ Giá trị $27$ là giá trị bất thường của mẫu số liệu. || $Q_1 = 5$, $Q_3 = 7$, $Δ_Q = 2$ nên $Q_3 + 1,5Δ_Q = 10 < 27$.
++ Nên dùng trung vị để đại diện cho thời gian chờ xe. || Mẫu có giá trị bất thường làm số trung bình ($9$) lớn hơn $5$ trong $6$ giá trị; trung vị không bị ảnh hưởng.
+V (a=>{const q=tpv(a);return [tbc(a)===9,tvi(a)===5,27>q[2]+1.5*(q[2]-q[0]),a.filter(x=>x<tbc(a)).length===5]})([4,5,5,6,7,27])
+#TH t1 GQ
+Q Lấy $2,24$ làm số gần đúng của số đúng $\overline{a} = 2,236$. Sai số tuyệt đối của số gần đúng này bằng $\dfrac{1}{n}$. Tìm $n$.
+A 250
+V rd(1/(2.24-2.236),4)
+E $Δ = |2,24 - 2,236| = 0,004 = \dfrac{1}{250}$. Vậy $n = 250$.
+#TH t3 GT,GQ
+Q Bảng tần số ở hình bên cho biết số lần đến thư viện trong tháng của một nhóm học sinh. Tính số trung bình của mẫu số liệu.
+F bang([['Số lần','1','2','3','4','5'],['Số học sinh','3','4','6','5','2']],{dau:true,cw:[2.4,0.9,0.9,0.9,0.9,0.9]})
+A 2,95
+V rd(tbc(bt([[1,3],[2,4],[3,6],[4,5],[5,2]])),6)
+E Số học sinh là $3 + 4 + 6 + 5 + 2 = 20$. $\overline{x} = \dfrac{3 · 1 + 4 · 2 + 6 · 3 + 5 · 4 + 2 · 5}{20} = \dfrac{59}{20} = 2,95$.
+#TH t4 GQ
+Q Tính độ lệch chuẩn của mẫu số liệu $1; 3; 9; 11$ (làm tròn đến hàng phần chục).
+A 4,1
+V rd(Math.sqrt(ps([1,3,9,11])),1)
+E $\overline{x} = 6$, $s^2 = \dfrac{25 + 9 + 9 + 25}{4} = 17$. Độ lệch chuẩn là $s = √{17} ≈ 4,1$.
+#VD t6 MH,GQ tt
+Q Trong một cuộc thi, bạn Mai được $5$ giám khảo cho điểm. Điểm trung bình của $5$ giám khảo là $8,4$. Bốn giám khảo đầu cho các điểm $8; 9; 8; 8,5$. Giám khảo thứ năm cho bao nhiêu điểm?
+A 8,5
+V rd(5*8.4-33.5,6)
+E Tổng điểm của $5$ giám khảo là $5 · 8,4 = 42$. Tổng điểm của $4$ giám khảo đầu là $33,5$. Giám khảo thứ năm cho $42 - 33,5 = 8,5$ (điểm).
+
+## kha DBACADBC tổng hợp sai số, các số đặc trưng đo xu thế trung tâm và độ phân tán, vận dụng vào thực tế.
+#TH t1 GQ
+Q Cho $\overline{a} = 25 ± 0,5$ và $\overline{b} = 80 ± 1,2$. Khẳng định nào sau đây đúng khi đánh giá theo sai số tương đối?
+* Phép đo $\overline{b}$ có chất lượng cao hơn vì $1,5\% < 2\%$.
+- Phép đo $\overline{a}$ có chất lượng cao hơn vì $0,5 < 1,2$.
+- Phép đo $\overline{a}$ có chất lượng cao hơn vì $1,5\% < 2\%$.
+- Hai phép đo có chất lượng như nhau.
+V [ok(1.2/80,.015)&&ok(.5/25,.02),false,1.2/80>.5/25,ok(1.2/80,.5/25)]
+E $\dfrac{0,5}{25} = 2\%$ và $\dfrac{1,2}{80} = 1,5\%$. Sai số tương đối của phép đo $\overline{b}$ nhỏ hơn nên phép đo này có chất lượng cao hơn. Phương án @2 so sánh độ chính xác, không phải sai số tương đối.
+#TH t5 GQ
+Q Một mẫu số liệu có $Q_1 = 14$, $Q_2 = 19$, $Q_3 = 24$. Trong các giá trị $0; 5; 38; 40$ của mẫu số liệu, những giá trị bất thường là
+* $40$
+- $0$ và $40$
+- $38$ và $40$
+- $0; 38; 40$
+V [[40],[0,40],[38,40],[0,38,40]].map(a=>eq(a,[0,5,38,40].filter(x=>x<14-15||x>24+15)))
+E $Δ_Q = 24 - 14 = 10$. $Q_1 - 1,5Δ_Q = -1$ và $Q_3 + 1,5Δ_Q = 39$. Chỉ có $40 > 39$; các giá trị $0; 5; 38$ thuộc đoạn $[-1; 39]$ nên không bất thường.
+#TH t3 GT,GQ
+Q Bảng tần số ở hình bên cho biết số ngày nghỉ phép trong quý của $30$ nhân viên. Tứ phân vị thứ nhất của mẫu số liệu là
+F bang([['Số ngày','0','1','2','3','4'],['Số nhân viên','6','9','8','5','2']],{dau:true,cw:[2.7,0.9,0.9,0.9,0.9,0.9]})
+* $1$
+- $0$
+- $1,5$
+- $5$
+V tpv(bt([[0,6],[1,9],[2,8],[3,5],[4,2]]))[0]
+E Mẫu có $30$ giá trị, nửa bên trái gồm $15$ giá trị đầu nên $Q_1$ là giá trị thứ $8$. Từ giá trị thứ $7$ đến giá trị thứ $15$ đều bằng $1$ nên $Q_1 = 1$. Phương án @3 là trung vị.
+#VD t4 GQ
+Q Mẫu số liệu $4; 6; x; 10; 12$ có số trung bình bằng $8$. Phương sai của mẫu số liệu là
+* $8$
+- $10$
+- $40$
+- $6$
+V ps([4,6,40-32,10,12])
+E $x = 5 · 8 - (4 + 6 + 10 + 12) = 8$. $s^2 = \dfrac{16 + 4 + 0 + 4 + 16}{5} = 8$. Phương án @2 chia cho $4$; phương án @3 chưa chia.
+#VD t6 MH,GQ tt
+Q Giá vé (đơn vị nghìn đồng) của $6$ chuyến xe là $120; 130; 130; 150; 160; 180$. Nhà xe giảm giá mỗi vé $10$ nghìn đồng. So với trước khi giảm giá thì
+* số trung bình giảm $10$ nghìn đồng, độ lệch chuẩn không đổi.
+- số trung bình và độ lệch chuẩn đều giảm $10$ nghìn đồng.
+- số trung bình không đổi, độ lệch chuẩn giảm $10$ nghìn đồng.
+- số trung bình và độ lệch chuẩn đều không đổi.
+V ((a,b)=>[[10,0],[10,10],[0,10],[0,0]].map(([p,q])=>ok(tbc(a)-tbc(b),p)&&ok(Math.sqrt(ps(a))-Math.sqrt(ps(b)),q)))([120,130,130,150,160,180],[110,120,120,140,150,170])
+E Mỗi giá trị giảm $10$ nên số trung bình giảm $10$. Các độ lệch $x_i - \overline{x}$ không đổi nên phương sai và độ lệch chuẩn không đổi.
+#VD t2 GQ,TD
+Q Làm tròn số đúng $\overline{a}$ đến hàng phần trăm được $1,37$. Sai số tuyệt đối của số quy tròn không vượt quá
+* $0,005$
+- $0,01$
+- $0,05$
+- $0,001$
+V rd(1.375-1.37,6)
+E Vì $1,365 ≤ \overline{a} < 1,375$ nên $|1,37 - \overline{a}| ≤ 0,005$, tức là nửa đơn vị của hàng phần trăm.
+#VD t3 GQ
+Q Mẫu số liệu $x; 7; 9; 12; 15; y$ đã được sắp xếp theo thứ tự không giảm, có số trung bình bằng $11$ và khoảng biến thiên bằng $15$. Giá trị của $y$ là
+* $19$
+- $4$
+- $23$
+- $15$
+V ints(y=>tbc([y-15,7,9,12,15,y])===11,15,60)[0]
+E Tổng các giá trị là $66$ nên $x + y = 66 - 43 = 23$. Khoảng biến thiên bằng $15$ nên $y - x = 15$. Suy ra $y = 19$, $x = 4$. Phương án @2 là giá trị của $x$.
+#TH t4 TD
+Q Khẳng định nào sau đây đúng?
+* Nếu phương sai của một mẫu số liệu bằng $0$ thì mọi giá trị của mẫu số liệu bằng nhau.
+- Khoảng tứ phân vị sử dụng giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu.
+- Mẫu số liệu càng phân tán thì độ lệch chuẩn càng nhỏ.
+- Khoảng biến thiên bằng hiệu số giữa $Q_3$ và $Q_1$.
+E Phương sai bằng $0$ khi mọi $(x_i - \overline{x})^2 = 0$, tức là mọi giá trị đều bằng $\overline{x}$. Khoảng tứ phân vị bằng $Q_3 - Q_1$, không dùng giá trị lớn nhất, nhỏ nhất; số liệu càng phân tán thì độ lệch chuẩn càng lớn.
+#VD t5 GQ,TD
+Q Cho mẫu số liệu $2; 11; 12; 13; 14; 15; 16; 18; 30$. Xét tính đúng sai của các khẳng định sau:
++ Trung vị của mẫu số liệu là $14$. || Mẫu có $9$ giá trị đã sắp xếp, giá trị thứ $5$ là $14$.
+- Khoảng tứ phân vị của mẫu số liệu là $7$. || $Q_1 = \dfrac{11 + 12}{2} = 11,5$, $Q_3 = \dfrac{16 + 18}{2} = 17$ nên $Δ_Q = 5,5$.
++ Mẫu số liệu có hai giá trị bất thường. || $Q_1 - 1,5Δ_Q = 3,25$ và $Q_3 + 1,5Δ_Q = 25,25$ nên $2$ và $30$ là các giá trị bất thường.
++ Nếu bỏ hai giá trị $2$ và $30$ thì trung vị của mẫu số liệu không đổi. || Còn $11; 12; 13; 14; 15; 16; 18$, giá trị chính giữa vẫn là $14$.
+V (a=>{const q=tpv(a),d=q[2]-q[0];return [q[1]===14,d===7,a.filter(x=>x<q[0]-1.5*d||x>q[2]+1.5*d).length===2,tvi(a.slice(1,8))===14]})([2,11,12,13,14,15,16,18,30])
+#VD t6 GT,MH,GQ tt
+Q Bảng ở hình bên ghi số đơn hàng giao được trong $5$ ngày của hai nhân viên giao hàng. Xét tính đúng sai của các khẳng định sau:
+F bang([['Ngày','1','2','3','4','5'],['Phúc','30','32','34','36','38'],['Quang','24','36','34','36','40']],{dau:true,cw:[1.8,1,1,1,1,1]})
++ Trung bình mỗi ngày hai nhân viên giao được số đơn hàng bằng nhau. || Tổng của mỗi người đều là $170$ nên cùng có số trung bình $34$ đơn.
++ Trung vị của mẫu số liệu của Quang lớn hơn của Phúc. || Quang: $24; 34; 36; 36; 40$ có trung vị $36$; Phúc có trung vị $34$.
++ Phương sai của mẫu số liệu của Phúc bằng $8$. || $s^2 = \dfrac{16 + 4 + 0 + 4 + 16}{5} = 8$.
+- Số đơn hàng giao được mỗi ngày của Quang ổn định hơn của Phúc. || Phương sai của Quang là $\dfrac{100 + 4 + 0 + 4 + 36}{5} = 28,8 > 8$ nên số liệu của Quang phân tán hơn.
+V ((a,b)=>[tbc(a)===tbc(b),tvi(b)>tvi(a),ps(a)===8,ps(b)<ps(a)])([30,32,34,36,38],[24,36,34,36,40])
+#TH t1 GQ
+Q Chiều dài của một mảnh vải là $\overline{a} = 12,5 ± d$ (m). Biết sai số tương đối của số gần đúng $12,5$ không vượt quá $2\%$. Tìm giá trị lớn nhất của $d$ (đơn vị mét).
+A 0,25
+V rd(12.5*.02,6)
+E $\dfrac{d}{12,5} ≤ 0,02$ nên $d ≤ 0,25$. Vậy giá trị lớn nhất của $d$ là $0,25$.
+#VD t3 GT,GQ
+Q Biểu đồ chấm ở hình bên biểu diễn điểm của một nhóm học sinh nhưng còn thiếu các chấm của một số học sinh cùng đạt điểm $9$. Biết điểm trung bình của cả nhóm là $7$. Có bao nhiêu học sinh đạt điểm $9$?
+F cham([[5,3],[6,4],[7,5],[8,2]],{a:4,b:10,tx:'Điểm',k:0.75})
+A 4
+V ints(n=>ok(tbc(bt([[5,3],[6,4],[7,5],[8,2],[9,n]])),7),0,60)[0]
+E So với $7$, tổng độ lệch của các học sinh đã có chấm là $3 · (-2) + 4 · (-1) + 5 · 0 + 2 · 1 = -8$. Mỗi điểm $9$ có độ lệch $2$ nên số học sinh đạt điểm $9$ là $8 : 2 = 4$.
+#TH t4 GQ
+Q Một mẫu số liệu có $Q_1 = 2k$, $Q_3 = 5k + 1$ và khoảng tứ phân vị bằng $16$. Tìm $k$.
+A 5
+V ints(k=>5*k+1-2*k===16)[0]
+E $Δ_Q = (5k + 1) - 2k = 3k + 1 = 16$ nên $k = 5$.
+#VD t6 MH,GQ tt
+Q Một cửa hàng bán $20$ kg táo loại I giá $60$ nghìn đồng một kilôgam và $x$ kg táo loại II giá $40$ nghìn đồng một kilôgam. Biết giá bán trung bình của mỗi kilôgam táo là $48$ nghìn đồng. Tìm $x$.
+A 30
+V ints(x=>ok((20*60+40*x)/(20+x),48),1,60)[0]
+E $\dfrac{20 · 60 + 40x}{20 + x} = 48$ nên $1200 + 40x = 960 + 48x$, tức là $8x = 240$, $x = 30$.
+
+## gioi DBCABDAC bài toán có tham số, bài toán ngược và vận dụng tổng hợp các số đặc trưng của mẫu số liệu.
+#TH t2 GQ
+Q Cho $\overline{a} = 0,2718 ± 0,003$. Số quy tròn của số gần đúng $0,2718$ là
+* $0,27$
+- $0,272$
+- $0,3$
+- $0,28$
+V rd(.2718,2)
+E $0,001 < d = 0,003 < 0,01$ nên ta làm tròn đến hàng phần trăm. Chữ số ngay sau hàng phần trăm là $1 < 5$ nên số quy tròn là $0,27$.
+#VD t1 MH,GQ tt
+Q Một mảnh đất hình chữ nhật được đo với kết quả: chiều dài $30 ± 0,1$ (m), chiều rộng $20 ± 0,1$ (m). Giá đất là $10$ triệu đồng một mét vuông. Nếu tính tiền theo diện tích gần đúng $600$ m² thì số tiền tính thiếu so với giá trị thực nhiều nhất là bao nhiêu triệu đồng?
+N chỉ dùng công thức diện tích
+* $50,1$
+- $49,9$
+- $0,1$
+- $50$
+V rd((30.1*20.1-600)*10,6)
+E Diện tích thực lớn nhất là $30,1 · 20,1 = 605,01$ (m²), lớn hơn $600$ m² là $5,01$ m². Số tiền tính thiếu nhiều nhất là $5,01 · 10 = 50,1$ (triệu đồng). Phương án @2 dùng diện tích nhỏ nhất $29,9 · 19,9 = 595,01$ (m²).
+#VD t4 GQ,TD
+Q Hai mẫu số liệu $A$: $x_1; x_2; …; x_{10}$ và $B$: $2x_1 + 1; 2x_2 + 1; …; 2x_{10} + 1$. Biết mẫu $B$ có số trung bình bằng $15$ và phương sai bằng $36$. Số trung bình và độ lệch chuẩn của mẫu $A$ lần lượt là
+* $7$ và $3$.
+- $7$ và $9$.
+- $7$ và $18$.
+- $8$ và $3$.
+V [[7,3],[7,9],[7,18],[8,3]].map(([m,s])=>ok(tbc([m-s,m+s].map(x=>2*x+1)),15)&&ok(ps([m-s,m+s].map(x=>2*x+1)),36))
+E Gọi $\overline{x}$, $s$ là số trung bình và độ lệch chuẩn của mẫu $A$. $2\overline{x} + 1 = 15$ nên $\overline{x} = 7$. Phương sai của $B$ là $4s^2 = 36$ nên $s^2 = 9$, $s = 3$. Phương án @2 là phương sai của $A$.
+#VD t3 GQ,TD
+Q Một mẫu số liệu gồm $7$ số nguyên dương có trung vị bằng $10$ và số trung bình bằng $9$. Giá trị lớn nhất trong mẫu số liệu nhiều nhất là
+* $30$
+- $40$
+- $33$
+- $27$
+V 63-(1+1+1+10+10+10)
+E Tổng của $7$ số là $63$. Sắp xếp $a ≤ b ≤ c ≤ 10 ≤ d ≤ e ≤ f$. Để $f$ lớn nhất thì các số khác nhỏ nhất: $a = b = c = 1$, $d = e = 10$. Khi đó $f = 63 - (3 + 30) = 30$.
+#VD t5 GQ
+Q Mẫu số liệu gồm $8$ giá trị đã sắp xếp $m; 20; 22; 24; 26; 28; 30; 31$ với $m ≤ 20$. Giá trị $m$ là giá trị bất thường khi
+* $m < 9$
+- $m < 13$
+- $m < 11$
+- $m < 41$
+V (q=>[9,13,11,41].map(k=>ok(k,q[0]-1.5*(q[2]-q[0]))))(tpv([1,20,22,24,26,28,30,31]))
+E $Q_1 = \dfrac{20 + 22}{2} = 21$, $Q_3 = \dfrac{28 + 30}{2} = 29$, $Δ_Q = 8$. Giá trị $m$ bất thường khi $m < 21 - 1,5 · 8 = 9$. Phương án @2 quên nhân $1,5$.
+#VD t6 MH,GQ tt
+Q Một tổ có $12$ công nhân với lương trung bình là $9$ triệu đồng một tháng. Tổ nhận thêm $3$ công nhân mới có mức lương bằng nhau thì lương trung bình của cả tổ là $8,6$ triệu đồng. Lương của mỗi công nhân mới là
+* $7$ triệu đồng.
+- $8,2$ triệu đồng.
+- $7,4$ triệu đồng.
+- $21$ triệu đồng.
+V [7,8.2,7.4,21].map(x=>ok((12*9+3*x)/15,8.6))
+E Tổng lương của $15$ người là $15 · 8,6 = 129$ (triệu đồng), của $12$ người cũ là $108$ (triệu đồng). Lương của mỗi người mới là $\dfrac{129 - 108}{3} = 7$ (triệu đồng). Phương án @2 tìm $x$ từ $\dfrac{9 + x}{2} = 8,6$, bỏ qua số người.
+#VD t4 GQ
+Q Mẫu số liệu $4; 7; a; b$ có số trung bình bằng $6$ và phương sai bằng $2,5$ với $a < b$. Giá trị của $b$ là
+* $8$
+- $5$
+- $9$
+- $13$
+V ints(b=>13-b<b&&ok(ps([4,7,13-b,b]),2.5),-60,60)[0]
+E $a + b = 24 - 11 = 13$. Tổng bình phương các độ lệch là $4 · 2,5 = 10$ nên $4 + 1 + (a - 6)^2 + (b - 6)^2 = 10$, tức là $(a - 6)^2 + (b - 6)^2 = 5$.
+E Đặt $u = b - 6$ thì $a - 6 = 1 - u$: $(1 - u)^2 + u^2 = 5$, $u^2 - u - 2 = 0$ nên $u = 2$ hoặc $u = -1$. Vì $a < b$ nên $u = 2$, $b = 8$ (và $a = 5$). Phương án @2 là giá trị của $a$.
+#TH t3 TD
+Q Trong một mẫu số liệu gồm các giá trị không hoàn toàn bằng nhau, thay giá trị lớn nhất bằng một giá trị lớn hơn thì số đặc trưng nào sau đây chắc chắn thay đổi?
+* Số trung bình.
+- Trung vị.
+- Tứ phân vị thứ nhất.
+- Mốt.
+E Tổng các giá trị tăng nên số trung bình chắc chắn tăng. Chẳng hạn với mẫu $1; 1; 2; 3; 5; 6; 9$, thay $9$ bằng $20$ thì trung vị vẫn là $3$, $Q_1$ vẫn là $1$ và mốt vẫn là $1$.
+#VD t4 GQ,TD
+Q Cho mẫu số liệu $2; 5; 8; 11; 14$. Xét tính đúng sai của các khẳng định sau:
++ Độ lệch chuẩn của mẫu số liệu lớn hơn $4$. || $\overline{x} = 8$, $s^2 = \dfrac{36 + 9 + 0 + 9 + 36}{5} = 18$, $s = √{18} > √{16} = 4$.
++ Thêm giá trị $8$ vào mẫu số liệu thì phương sai giảm. || Số trung bình vẫn là $8$, tổng bình phương độ lệch vẫn là $90$ nên phương sai mới là $\dfrac{90}{6} = 15 < 18$.
+- Thêm giá trị $8$ vào mẫu số liệu thì khoảng tứ phân vị không đổi. || Mẫu ban đầu: $Q_1 = 3,5$, $Q_3 = 12,5$, $Δ_Q = 9$. Mẫu mới $2; 5; 8; 8; 11; 14$ có $Q_1 = 5$, $Q_3 = 11$, $Δ_Q = 6$.
+- Bỏ hai giá trị $2$ và $14$ thì phương sai giảm còn một nửa. || Mẫu $5; 8; 11$ có $s^2 = \dfrac{9 + 0 + 9}{3} = 6$, bằng một phần ba phương sai ban đầu.
+V (a=>{const b=[...a,8],d=x=>tpv(x)[2]-tpv(x)[0];return [Math.sqrt(ps(a))>4,ps(b)<ps(a),d(a)===d(b),ok(ps([5,8,11]),ps(a)/2)]})([2,5,8,11,14])
+#VD t6 GT,MH,GQ tt
+Q Hai biểu đồ hộp ở hình bên biểu diễn thời gian hoàn thành một sản phẩm (đơn vị phút) của các công nhân ở phân xưởng I (hộp phía trên) và phân xưởng II (hộp phía dưới). Hai đầu mút của mỗi biểu đồ ứng với giá trị nhỏ nhất và giá trị lớn nhất; mẫu số liệu không có giá trị bất thường. Xét tính đúng sai của các khẳng định sau:
+F (()=>{const o={a:20,b:60,st:5,nhan:false},b=hop([25,35,40,50,55],o),a=hop([30,35,38,42,50],o),P={...b.p},m=1.25,g=(s)=>s.split(' ').map(x=>/^[abm]\d/.test(x)?'z'+x:x).join(' ');Object.entries(a.p).forEach(([k,v])=>{if(/^[abm]\d/.test(k))P['z'+k]=[v[0],v[1]+m]});return{p:P,sg:[...b.sg,...a.sg.filter(s=>/^[abm]\d/.test(s)).map(g)],tx:[...b.tx,[-0.55,1.1+m,'I'],[-0.55,1.1,'II']],fill:[...b.fill,...a.fill.map(g)],u:52}})()
++ Hai mẫu số liệu có cùng tứ phân vị thứ nhất. || Cạnh bên trái của hai hộp cùng ứng với $35$.
++ Khoảng biến thiên của mẫu số liệu ở phân xưởng II là $30$. || $R = 55 - 25 = 30$.
+- Khoảng tứ phân vị của mẫu số liệu ở phân xưởng I lớn hơn ở phân xưởng II. || Phân xưởng II có $Δ_Q = 50 - 35 = 15$; cạnh bên phải của hộp I nằm giữa $40$ và $45$ nên $Δ_Q < 45 - 35 = 10$.
++ Ở phân xưởng II, có khoảng $50\%$ công nhân hoàn thành sản phẩm trong không quá $40$ phút. || Trung vị của mẫu số liệu ở phân xưởng II là $40$ nên khoảng một nửa số giá trị không vượt quá $40$.
+V [35===35,55-25===30,42-35>50-35,40===40]
+#VD t2 GQ,TD
+Q Có bao nhiêu số tự nhiên $n$ mà khi làm tròn đến hàng chục được số $480$ và sai số tuyệt đối của số quy tròn không vượt quá $3$?
+A 7
+V cnt(n=>Math.floor(n/10+.5)*10===480&&Math.abs(n-480)<=3,0,999)
+E Sai số tuyệt đối là $|n - 480| ≤ 3$ nên $477 ≤ n ≤ 483$. Các số này khi làm tròn đến hàng chục đều được $480$. Vậy có $7$ số.
+#VD t3 GQ,TD
+Q Cho mẫu số liệu $3; 6; 8; 14; 15; x$ với $x$ là số nguyên. Có bao nhiêu giá trị của $x$ để trung vị của mẫu số liệu lớn hơn $8$ và nhỏ hơn $11$?
+A 5
+V cnt(x=>tvi([3,6,8,14,15,x])>8&&tvi([3,6,8,14,15,x])<11)
+E Nếu $x ≤ 8$ thì hai giá trị chính giữa không vượt quá $8$ nên trung vị không vượt quá $8$ (loại). Nếu $x ≥ 14$ thì hai giá trị chính giữa là $8$ và $14$, trung vị bằng $11$ (loại).
+E Nếu $8 < x < 14$ thì trung vị là $\dfrac{8 + x}{2} < 11$ khi $x < 14$, luôn đúng, và lớn hơn $8$. Vậy $x ∈ \{9; 10; 11; 12; 13\}$, có $5$ giá trị.
+#VD t5 MH,GQ tt
+Q Một trạm đo ghi lại lượng mưa (đơn vị mm) trong $8$ ngày là $12; 15; 16; 18; 20; 21; 24; x$ với $x$ là số nguyên lớn hơn $24$. Trạm chỉ báo động khi $x$ là giá trị bất thường của mẫu số liệu. Tìm giá trị nhỏ nhất của $x$ để trạm báo động.
+A 34
+V ints(x=>{const q=tpv([12,15,16,18,20,21,24,x]);return x>q[2]+1.5*(q[2]-q[0])},25,60)[0]
+E $Q_1 = \dfrac{15 + 16}{2} = 15,5$; $Q_3 = \dfrac{21 + 24}{2} = 22,5$; $Δ_Q = 7$. $x$ là giá trị bất thường khi $x > 22,5 + 1,5 · 7 = 33$. Vì $x$ là số nguyên nên giá trị nhỏ nhất là $34$.
+#VDC t4 MH,GQ tt
+Q Một lớp có $40$ học sinh gồm $20$ nam và $20$ nữ. Điểm kiểm tra của các bạn nam có số trung bình là $6$ và phương sai là $3$; của các bạn nữ có số trung bình là $8$ và phương sai là $2$. Tính phương sai của mẫu số liệu gồm điểm của cả lớp.
+A 3,5
+V rd((3+36+2+64)/2-49,6)
+E Điểm trung bình của cả lớp là $\dfrac{20 · 6 + 20 · 8}{40} = 7$.
+E Với các bạn nam: $(x_i - 7)^2 = (x_i - 6)^2 - 2(x_i - 6) + 1$. Cộng lại, tổng của $(x_i - 6)$ bằng $0$ nên tổng bình phương độ lệch so với $7$ là $20 · 3 + 20 = 80$.
+E Với các bạn nữ: $(y_i - 7)^2 = (y_i - 8)^2 + 2(y_i - 8) + 1$, tương tự tổng bình phương độ lệch so với $7$ là $20 · 2 + 20 = 60$.
+E Phương sai của cả lớp là $\dfrac{80 + 60}{40} = 3,5$.

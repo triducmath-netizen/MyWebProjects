@@ -1,0 +1,326 @@
+@chapter Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn
+@topic Ôn tập Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn
+@file on-tap-chuong-1
+@slug on-tap-chuong-1
+@hinh on-tap-chuong-1
+@t1 Phương trình bậc nhất hai ẩn và nghiệm | Nghiệm tổng quát, đường thẳng biểu diễn nghiệm, nghiệm nguyên
+@t2 Giải hệ hai phương trình bậc nhất hai ẩn | Phương pháp thế, phương pháp cộng đại số, đặt ẩn phụ
+@t3 Số nghiệm của hệ và hệ có tham số | Hệ có nghiệm duy nhất, vô nghiệm, vô số nghiệm
+@t4 Tìm hệ số chưa biết | Hệ có nghiệm cho trước, đường thẳng đi qua hai điểm
+@t5 Giải bài toán bằng cách lập hệ phương trình | Bài toán về số, chuyển động, làm chung công việc
+@t6 Bài toán thực tế về giá tiền, sản lượng, kích thước | Mô hình hoá bằng hệ phương trình và trả lời câu hỏi thực tế
+
+## tb BDACCBDA nghiệm của phương trình bậc nhất hai ẩn, giải hệ bằng hai phương pháp, số nghiệm của hệ, đường thẳng đi qua hai điểm và các bài toán lập hệ phương trình cơ bản.
+#NB t1 TD
+Q Tất cả các nghiệm của phương trình $0x - 3y = 9$ là
+* $(x; -3)$ với $x ∈ ℝ$ tuỳ ý
+- $(-3; y)$ với $y ∈ ℝ$ tuỳ ý
+- $(x; 3)$ với $x ∈ ℝ$ tuỳ ý
+- $(x; -3x)$ với $x ∈ ℝ$ tuỳ ý
+V [t=>[t,-3],t=>[-3,t],t=>[t,3],t=>[t,-3*t]].map(f=>[0,1,4].every(t=>-3*f(t)[1]===9))
+M Câu hỏi về nghiệm tổng quát, không có đáp số để bấm.
+E Phương trình $0x - 3y = 9$ viết gọn thành $y = -3$, còn $x$ nhận giá trị tuỳ ý. Vậy nghiệm là $(x; -3)$ với $x ∈ ℝ$ tuỳ ý. Phương án @2 đổi chỗ $x$ và $y$.
+#NB t1 TD bm
+Q Trong mặt phẳng toạ độ Oxy, đường thẳng $4x - 3y = -1$ đi qua điểm nào sau đây?
+* $(5; 7)$
+- $(1; 2)$
+- $(7; 5)$
+- $(-1; 1)$
+N Hình vẽ làm lộ đáp án.
+V [[5,7],[1,2],[7,5],[-1,1]].map(p=>4*p[0]-3*p[1]===-1)
+E Thay $x = 5$, $y = 7$: $4 · 5 - 3 · 7 = 20 - 21 = -1$ là khẳng định đúng nên đường thẳng đi qua $(5; 7)$. Phương án @3 đổi chỗ hoành độ và tung độ.
+#NB t2 TD
+Q Trừ từng vế hai phương trình của hệ $\begin{cases} 5x - 7y = 9 \\ 5x - 3y = 1 \end{cases}$ (phương trình thứ nhất trừ phương trình thứ hai) ta được
+* $-4y = 8$
+- $-10y = 8$
+- $4y = 8$
+- $-4y = 10$
+E $(5x - 5x) + (-7y + 3y) = 9 - 1$, hay $-4y = 8$. Phương án @2 lấy $-7y - 3y$ (quên đổi dấu); phương án @4 cộng hai vế phải.
+#NB t3 TD bm
+Q Kết luận nào sau đây đúng về số nghiệm của hệ $\begin{cases} 0,6x + 0,3y = 1,8 \\ 2x + y = -6 \end{cases}$?
+* Hệ vô nghiệm
+- Hệ có vô số nghiệm
+- Hệ có nghiệm duy nhất
+- Hệ có đúng hai nghiệm
+V [ok(0.6/2,0.3)&&!ok(1.8/0.3,-6),ok(1.8/0.3,-6),!ok(0.6*1-0.3*2,0),false]
+E Chia hai vế của phương trình thứ nhất cho $0,3$ ta được $2x + y = 6$. Trừ từng vế cho phương trình thứ hai: $0x + 0y = 12$, vô lí. Vậy hệ vô nghiệm. Phương án @2 do nhầm $6$ với $-6$.
+#TH t1 GT,TD
+Q Đường thẳng $d$ trong hình vẽ biểu diễn tất cả các nghiệm của phương trình nào sau đây?
+F {u:42,ax:[-1.6,4.4,-3.8,2.4],xt:[-1,1,2,3],yt:[-3,-2,-1,1],lw:['3 -2 -6 d'],p:{M:[2,0,'.'],N:[0,-3,'.']}}
+* $3x - 2y = 6$
+- $2x - 3y = 6$
+- $3x + 2y = 6$
+- $3x - 2y = -6$
+V [[3,-2,6],[2,-3,6],[3,2,6],[3,-2,-6]].map(c=>c[0]*2===c[2]&&c[1]*-3===c[2])
+E Đường thẳng $d$ đi qua $(2; 0)$ và $(0; -3)$. Hai cặp số này đều là nghiệm của $3x - 2y = 6$ vì $3 · 2 - 0 = 6$ và $0 - 2 · (-3) = 6$. Phương án @2 đi qua $(3; 0)$ và $(0; -2)$.
+#TH t4 TD,GQ
+Q Biết hệ phương trình $\begin{cases} ax + y = 5 \\ x + by = 3 \end{cases}$ (ẩn $x$, $y$) có nghiệm là $(-1; 2)$. Giá trị của $a$ và $b$ lần lượt là
+* $-3$ và $2$
+- $3$ và $2$
+- $-3$ và $1$
+- $-7$ và $2$
+V [[-3,2],[3,2],[-3,1],[-7,2]].map(p=>-p[0]+2===5&&-1+2*p[1]===3)
+E Thay $x = -1$, $y = 2$: $-a + 2 = 5$ nên $a = -3$; $-1 + 2b = 3$ nên $b = 2$. Phương án @4 chuyển vế sai dấu: $-a = 5 + 2$.
+#TH t2 TD,GQ
+Q Giải hệ $\begin{cases} x + 3y = -2 \\ 5x - 4y = 28 \end{cases}$ bằng phương pháp thế, từ phương trình thứ nhất biểu diễn $x$ theo $y$ rồi thế vào phương trình thứ hai. Phương trình một ẩn thu gọn là
+* $-19y = 38$
+- $-19y = 18$
+- $-7y = 38$
+- $11y = 38$
+V [[-19,38],[-19,18],[-7,38],[11,38]].map(c=>c[0]===-3*5-4&&c[1]===28+10)
+M Hỏi phương trình trung gian của phép thế.
+E Từ phương trình thứ nhất: $x = -2 - 3y$. Thế vào: $5(-2 - 3y) - 4y = 28$, hay $-10 - 19y = 28$, tức là $-19y = 38$. Phương án @2 chuyển $-10$ sang vế phải mà không đổi dấu; phương án @3 quên nhân $5$ với $-3y$.
+#TH t6 MH,GQ tt
+Q Lớp 9C mua $12$ gói gồm kẹo và bánh để liên hoan, hết $220$ nghìn đồng. Mỗi gói kẹo giá $15$ nghìn đồng, mỗi gói bánh giá $25$ nghìn đồng. Số gói bánh đã mua là
+* $4$ gói
+- $8$ gói
+- $6$ gói
+- $5$ gói
+V he(1,1,12,15,25,220)[1]
+E Gọi $x$, $y$ là số gói kẹo và số gói bánh. Ta có $x + y = 12$ và $15x + 25y = 220$, hay $3x + 5y = 44$. Thế $x = 12 - y$: $36 + 2y = 44$, $y = 4$. Phương án @2 là số gói kẹo.
+#TH t3 TD,GQ
+Q Cho hệ phương trình $\begin{cases} 2x - y = 3 \\ 4x - 2y = m \end{cases}$ với $x$, $y$ là ẩn, $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Nhân hai vế của phương trình thứ nhất với $2$ ta được $4x - 2y = 6$. || $2(2x - y) = 2 · 3$, hay $4x - 2y = 6$.
++ Khi $m = 6$, hệ có vô số nghiệm. || Khi $m = 6$, hai phương trình của hệ có cùng tập hợp nghiệm nên hệ có vô số nghiệm.
+- Khi $m = 1$, hệ có nghiệm duy nhất. || Từ phương trình thứ nhất suy ra $4x - 2y = 6$, trong khi phương trình thứ hai là $4x - 2y = 1$. Không có cặp số nào thoả mãn cả hai nên hệ vô nghiệm.
++ Khi $m = 6$, nghiệm của hệ là $(x; 2x - 3)$ với $x ∈ ℝ$ tuỳ ý. || Từ $2x - y = 3$ suy ra $y = 2x - 3$.
+V [2*3===6,2*3===6&&2*2===4&&2*-1===-2,2*2-4*1!==0,[0,1,-3].every(x=>2*x-(2*x-3)===3&&4*x-2*(2*x-3)===6)]
+#TH t5 MH,GQ tt
+Q Bạn Nam đi từ quê lên thành phố dài $130$ km gồm hai đoạn: đoạn đầu đi taxi với vận tốc $40$ km/h, đoạn sau đi xe khách với vận tốc $60$ km/h. Thời gian đi trên đường tất cả là $2,5$ giờ. Gọi $x$, $y$ (giờ) lần lượt là thời gian đi taxi và thời gian đi xe khách. Xét tính đúng sai của các khẳng định sau:
++ $x + y = 2,5$. || Tổng thời gian đi trên hai đoạn là $2,5$ giờ.
+- $60x + 40y = 130$. || Đoạn đi taxi dài $40x$ (km), đoạn đi xe khách dài $60y$ (km) nên phương trình đúng là $40x + 60y = 130$.
++ Thời gian đi xe khách là $1,5$ giờ. || Thế $x = 2,5 - y$ vào $40x + 60y = 130$: $100 + 20y = 130$, $y = 1,5$.
++ Đoạn đường đi xe khách dài hơn đoạn đường đi taxi $50$ km. || $x = 1$ nên đoạn đi taxi dài $40$ km, đoạn đi xe khách dài $60 · 1,5 = 90$ (km), hơn $50$ km.
+V (p=>[ok(p[0]+p[1],2.5),ok(60*p[0]+40*p[1],130),ok(p[1],1.5),ok(60*p[1]-40*p[0],50)])(he(1,1,2.5,40,60,130))
+#TH t5 TD,GQ
+Q Tìm số tự nhiên có hai chữ số, biết tổng hai chữ số bằng $11$ và chữ số hàng đơn vị lớn hơn chữ số hàng chục $5$ đơn vị.
+A 38
+V (p=>10*p[0]+p[1])(he(1,1,11,-1,1,5))
+E Gọi $x$, $y$ là chữ số hàng chục và hàng đơn vị. Ta có $x + y = 11$ và $y - x = 5$. Cộng từng vế: $2y = 16$, $y = 8$, $x = 3$. Số cần tìm là $38$.
+#TH t4 TD,GQ
+Q Trong mặt phẳng toạ độ Oxy, đường thẳng $y = ax + b$ đi qua hai điểm $A(1; 5)$ và $B(3; 9)$. Tính giá trị của tích $ab$.
+N Bài toán tính toán toạ độ, không cần hình.
+A 6
+V (p=>p[0]*p[1])(he(1,1,5,3,1,9))
+E Ta có hệ $\begin{cases} a + b = 5 \\ 3a + b = 9 \end{cases}$. Trừ từng vế: $2a = 4$, $a = 2$, $b = 3$. Vậy $ab = 6$.
+#VD t6 MH,GQ tt
+Q Trong tháng đầu, hai tổ sản xuất làm được tất cả $800$ sản phẩm. Sang tháng thứ hai, tổ một vượt mức $15\%$, tổ hai vượt mức $20\%$ so với tháng đầu nên cả hai tổ làm được nhiều hơn tháng đầu $145$ sản phẩm. Hỏi trong tháng đầu, tổ một làm được bao nhiêu sản phẩm?
+A 300
+V Math.round(he(1,1,800,0.15,0.2,145)[0]*1e6)/1e6
+E Gọi $x$, $y$ là số sản phẩm tháng đầu của tổ một và tổ hai. Ta có $x + y = 800$ và $0,15x + 0,2y = 145$. Thế $y = 800 - x$: $0,15x + 160 - 0,2x = 145$, hay $0,05x = 15$, suy ra $x = 300$. Tháng đầu tổ một làm được $300$ sản phẩm.
+#VD t2 TD,GQ
+Q Gọi $(x_0; y_0)$ là nghiệm của hệ $\begin{cases} 3x + y = 2m + 1 \\ x + 3y = 2m + 7 \end{cases}$ ($m$ là tham số). Tìm $m$ để $x_0 + y_0 = 9$.
+A 7
+V [...Array(41)].map((_,i)=>i-20).find(m=>(p=>ok(p[0]+p[1],9))(he(3,1,2*m+1,1,3,2*m+7)))
+E Cộng từng vế: $4x + 4y = 4m + 8$, suy ra $x_0 + y_0 = m + 2$. Từ $m + 2 = 9$ suy ra $m = 7$.
+
+## kha CADBBCAD thu gọn và giải hệ phương trình, điều kiện vô nghiệm, đường thẳng cắt trục toạ độ, nghiệm nguyên, bài toán công việc, giá điện, phân số, sân hình chữ nhật và chuyển động.
+#TH t1 TD,GQ
+Q Giá trị của $m$ để đường thẳng $(m - 3)x + 2y = 1$ đi qua điểm $A(1; -2)$ là
+* $8$
+- $0$
+- $6$
+- $-8$
+N Bài toán thay toạ độ, không cần hình.
+V 1+4+3
+E Thay $x = 1$, $y = -2$: $(m - 3) - 4 = 1$, suy ra $m = 8$. Phương án @2 thay nhầm $y = 2$: $(m - 3) + 4 = 1$.
+#TH t3 GT,TD
+Q Hai đường thẳng trong hình vẽ biểu diễn các nghiệm của hai phương trình trong một hệ hai phương trình bậc nhất hai ẩn. Gọi $(x_0; y_0)$ là nghiệm của hệ đó. Giá trị của $3x_0 + 5y_0$ là
+F {u:40,ax:[-4.6,2.6,-2.4,3.4],g:[-4,-2,2,3],xt:[-4,-3,-2,-1,1,2],yt:[-2,-1,1,2,3],lw:['1 1 1','1 -2 4']}
+* $-1$
+- $-7$
+- $1$
+- $-11$
+V (p=>3*p[0]+5*p[1])(he(1,1,-1,1,-2,-4))
+E Nghiệm của hệ là toạ độ giao điểm của hai đường thẳng. Từ hình vẽ, giao điểm là $(-2; 1)$ nên $3x_0 + 5y_0 = 3 · (-2) + 5 · 1 = -1$. Phương án @2 đổi chỗ $x_0$ và $y_0$; phương án @4 nhầm $y_0 = -1$.
+#TH t2 TD,GQ
+Q Thu gọn từng phương trình của hệ $\begin{cases} 2(x + y) + 3(x - y) = 4 \\ (x + y) + 2(x - y) = 5 \end{cases}$ ta được hệ
+* $\begin{cases} 5x - y = 4 \\ 3x - y = 5 \end{cases}$
+- $\begin{cases} 5x + 5y = 4 \\ 3x + 3y = 5 \end{cases}$
+- $\begin{cases} 5x - y = 4 \\ 3x + y = 5 \end{cases}$
+- $\begin{cases} 5x + y = 4 \\ 3x - y = 5 \end{cases}$
+V [[5,-1,3,-1],[5,5,3,3],[5,-1,3,1],[5,1,3,-1]].map(c=>c[0]===2+3&&c[1]===2-3&&c[2]===1+2&&c[3]===1-2)
+E $2(x + y) + 3(x - y) = 2x + 2y + 3x - 3y = 5x - y$ và $(x + y) + 2(x - y) = x + y + 2x - 2y = 3x - y$. Phương án @2 cộng nhầm hệ số của $y$ mà không chú ý dấu trừ.
+#VD t3 TD,GQ
+Q Giá trị của $m$ để hệ phương trình $\begin{cases} x + 2y = 3 \\ mx - 6y = 5 \end{cases}$ vô nghiệm là
+* $-3$
+- $3$
+- $-6$
+- $\dfrac{5}{3}$
+V -6/2
+E Từ phương trình thứ nhất: $x = 3 - 2y$. Thế vào phương trình thứ hai: $m(3 - 2y) - 6y = 5$, hay $(-2m - 6)y = 5 - 3m$. Hệ vô nghiệm khi $-2m - 6 = 0$ và $5 - 3m ≠ 0$, tức là $m = -3$ (khi đó $0y = 14$). Phương án @4 là giá trị làm vế phải bằng $0$.
+#VD t4 TD,GQ
+Q Đường thẳng $y = ax + b$ đi qua hai điểm $M(2; -1)$ và $N(-1; 5)$ thì cắt trục hoành tại điểm có hoành độ bằng
+* $\dfrac{3}{2}$
+- $3$
+- $-\dfrac{3}{2}$
+- $\dfrac{2}{3}$
+N Hình vẽ làm lộ đáp án.
+V (p=>-p[1]/p[0])(he(2,1,-1,-1,1,5))
+E Ta có hệ $\begin{cases} 2a + b = -1 \\ -a + b = 5 \end{cases}$. Trừ từng vế: $3a = -6$, $a = -2$, $b = 3$. Đường thẳng $y = -2x + 3$ cắt trục hoành khi $-2x + 3 = 0$, tức là $x = \dfrac{3}{2}$. Phương án @2 là tung độ giao điểm với trục tung.
+#VD t5 MH,GQ tt
+Q Hai người thợ cùng làm một công việc thì xong trong $6$ giờ. Nếu người thứ nhất làm trong $2$ giờ và người thứ hai làm trong $3$ giờ thì hoàn thành $\dfrac{2}{5}$ công việc. Nếu làm một mình, người thứ hai hoàn thành công việc trong
+* $15$ giờ
+- $10$ giờ
+- $12$ giờ
+- $9$ giờ
+V Math.round(1e6/he(1,1,1/6,2,3,2/5)[1])/1e6
+E Gọi $u$, $v$ là phần công việc mỗi người làm được trong một giờ. Ta có $u + v = \dfrac{1}{6}$ và $2u + 3v = \dfrac{2}{5}$. Từ phương trình đầu: $2u + 2v = \dfrac{1}{3}$. Trừ từng vế: $v = \dfrac{2}{5} - \dfrac{1}{3} = \dfrac{1}{15}$. Vậy người thứ hai làm một mình trong $15$ giờ. Phương án @2 là thời gian của người thứ nhất.
+#VD t6 MH,GQ tt
+Q Giả sử giá điện được tính theo hai mức: mỗi kilôoát giờ trong $50$ kWh đầu tiên có giá $x$ nghìn đồng; từ kilôoát giờ thứ $51$ trở đi, mỗi kilôoát giờ có giá $y$ nghìn đồng. Một gia đình dùng $80$ kWh phải trả $166$ nghìn đồng, gia đình khác dùng $70$ kWh phải trả $144$ nghìn đồng (chưa kể thuế). Giá trị của $y$ là
+* $2,2$
+- $2$
+- $2,1$
+- $2,5$
+V Math.round(he(50,30,166,50,20,144)[1]*1e6)/1e6
+E Gia đình thứ nhất: $50x + 30y = 166$. Gia đình thứ hai: $50x + 20y = 144$. Trừ từng vế: $10y = 22$, suy ra $y = 2,2$. Phương án @2 là giá trị của $x$.
+#VD t5 TD,GQ
+Q Một phân số có tử số bé hơn mẫu số $7$ đơn vị. Nếu cộng thêm $1$ vào cả tử số và mẫu số thì được phân số mới có giá trị bằng $\dfrac{1}{2}$. Phân số ban đầu là
+* $\dfrac{6}{13}$
+- $\dfrac{7}{14}$
+- $\dfrac{5}{12}$
+- $\dfrac{8}{15}$
+V [[6,13],[7,14],[5,12],[8,15]].map(p=>p[1]-p[0]===7&&ok((p[0]+1)/(p[1]+1),0.5))
+E Gọi tử số là $x$, mẫu số là $y$ ($y ≠ 0$, $y ≠ -1$). Ta có $y - x = 7$ và $2(x + 1) = y + 1$, hay $2x - y = -1$. Cộng từng vế: $x = 6$, $y = 13$. Phân số ban đầu là $\dfrac{6}{13}$. Phương án @2 là phân số sau khi cộng thêm $1$.
+#VD t3 TD,GQ
+Q Cho hệ phương trình $\begin{cases} x + y = m \\ mx + y = 1 \end{cases}$ với $x$, $y$ là ẩn, $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 3$, hệ có nghiệm là $(-1; 4)$. || $-1 + 4 = 3$ và $3 · (-1) + 4 = 1$.
+- Khi $m = 1$, hệ vô nghiệm. || Khi $m = 1$, cả hai phương trình đều là $x + y = 1$ nên hệ có vô số nghiệm.
++ Khi $m ≠ 1$, nghiệm $(x_0; y_0)$ của hệ luôn có $x_0 = -1$. || Trừ từng vế: $(m - 1)x = 1 - m$. Với $m ≠ 1$, chia hai vế cho $m - 1$ được $x = -1$.
++ Không có giá trị nào của $m$ để hệ có nghiệm duy nhất $(x_0; y_0)$ với $y_0 = 2$. || Hệ có nghiệm duy nhất khi $m ≠ 1$, khi đó $y_0 = m + 1$. Từ $y_0 = 2$ suy ra $m = 1$, không thoả mãn điều kiện.
+V [la(he(1,1,3,3,1,1),[-1,4]),1!==1,[-2,0,3,5].every(m=>ok(he(1,1,m,m,1,1)[0],-1)),ints(m=>m!==1&&ok(he(1,1,m,m,1,1)[1],2)).length===0]
+#VD t6 GQ,MH tt
+Q Một sân tập hình chữ nhật có chu vi $80$ m, chiều dài $x$ m, chiều rộng $y$ m (hình vẽ). Nếu giảm chiều dài $5$ m và tăng chiều rộng $5$ m thì diện tích sân tăng $25$ m$^2$. Xét tính đúng sai của các khẳng định sau:
+F {u:34,p:{A:[0,3.3],B:[5.5,3.3],C:[5.5,0],D:[0,0]},fill:['A B C D'],sg:['A B','B C','C D','D A'],an:['A D C v'],dm:['D C x_(m) -0.4','C B y_(m) -0.4']}
++ $x + y = 40$. || Nửa chu vi là $80 : 2 = 40$ (m).
++ $x - y = 10$. || $(x - 5)(y + 5) = xy + 25$, hay $5x - 5y - 25 = 25$, suy ra $x - y = 10$.
+- Diện tích ban đầu của sân là $400$ m$^2$. || Từ $x + y = 40$ và $x - y = 10$ suy ra $x = 25$, $y = 15$. Diện tích ban đầu là $25 · 15 = 375$ (m$^2$).
++ Sau khi thay đổi, sân tập trở thành hình vuông. || Chiều dài mới $25 - 5 = 20$ (m), chiều rộng mới $15 + 5 = 20$ (m).
+V (p=>[p[0]+p[1]===40,p[0]-p[1]===10&&(p[0]-5)*(p[1]+5)===p[0]*p[1]+25,p[0]*p[1]===400,p[0]-5===p[1]+5])([25,15])
+#TH t1 TD,GQ
+Q Phương trình $2x + 3y = 20$ có bao nhiêu nghiệm $(x; y)$ với $x$, $y$ đều là số nguyên dương?
+A 3
+V dem(day(1,10),day(1,10),(x,y)=>2*x+3*y===20)
+E Ta có $x = \dfrac{20 - 3y}{2}$. Vì $x$ nguyên nên $3y$ chẵn, tức là $y$ chẵn; vì $x ≥ 1$ nên $3y ≤ 18$, $y ≤ 6$. Với $y = 2; 4; 6$ ta được $x = 7; 4; 1$. Vậy có $3$ nghiệm.
+#VD t2 TD,GQ
+Q Cho hai số $x$, $y$ thoả mãn $(x + y - 5)^2 + (2x - y - 1)^2 = 0$. Tính giá trị của tích $xy$.
+A 6
+V (p=>p[0]*p[1])(he(1,1,5,2,-1,1))
+E Tổng hai bình phương bằng $0$ khi và chỉ khi cả hai số hạng bằng $0$. Do đó $\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases}$. Cộng từng vế: $3x = 6$, $x = 2$, $y = 3$. Vậy $xy = 6$.
+#TH t4 TD,GQ
+Q Biết hệ phương trình $\begin{cases} ax - by = 4 \\ bx + ay = 7 \end{cases}$ (ẩn $x$, $y$) có nghiệm là $(2; 1)$. Tính giá trị của $3a + b$.
+A 11
+V (p=>3*p[0]+p[1])(he(2,-1,4,1,2,7))
+E Thay $x = 2$, $y = 1$: $\begin{cases} 2a - b = 4 \\ a + 2b = 7 \end{cases}$. Từ phương trình thứ nhất: $b = 2a - 4$. Thế vào phương trình thứ hai: $5a - 8 = 7$, $a = 3$, $b = 2$. Vậy $3a + b = 11$. (Cũng có thể cộng từng vế hai phương trình: $3a + b = 4 + 7 = 11$.)
+#VDC t5 MH,GQ tt
+Q Một ô tô dự định đi từ tỉnh A đến tỉnh B với vận tốc và thời gian xác định. Nếu mỗi giờ đi nhanh hơn $10$ km thì ô tô đến sớm hơn dự định $1$ giờ. Nếu mỗi giờ đi chậm hơn $10$ km thì ô tô đến muộn hơn dự định $1$ giờ $30$ phút. Tính quãng đường giữa hai tỉnh (đơn vị: km).
+A 300
+V (p=>p[0]*p[1])(he(-1,10,10,1.5,-10,15))
+E Gọi vận tốc dự định là $x$ (km/h, $x > 10$), thời gian dự định là $y$ (giờ, $y > 1$). Quãng đường là $xy$ (km).
+E Trường hợp thứ nhất: $(x + 10)(y - 1) = xy$, hay $-x + 10y = 10$.
+E Trường hợp thứ hai: $(x - 10)(y + 1,5) = xy$, hay $1,5x - 10y = 15$.
+E Cộng từng vế: $0,5x = 25$, $x = 50$, suy ra $10y = 60$, $y = 6$ (thoả mãn). Quãng đường dài $50 · 6 = 300$ (km).
+
+## gioi DBCADACB phương trình tương đương, hệ có tham số và biện luận, nghiệm nguyên, đặt ẩn phụ, bài toán số, công việc, giảm giá, lãi bán hàng và vận chuyển hàng hoá.
+#TH t1 TD
+Q Phương trình nào sau đây có cùng tập hợp nghiệm với phương trình $3x - 2y = 4$?
+* $-1,5x + y = -2$
+- $6x - 4y = 4$
+- $3x + 2y = 4$
+- $-3x + 2y = 4$
+V [[-1.5,1,-2],[6,-4,4],[3,2,4],[-3,2,4]].map(c=>[0,1,2].every(x=>ok(c[0]*x+c[1]*(3*x-4)/2,c[2])))
+E Nhân hai vế của $3x - 2y = 4$ với $-0,5$ ta được $-1,5x + y = -2$ nên hai phương trình có cùng tập hợp nghiệm. Phương án @2 chỉ nhân vế trái với $2$; phương án @4 đổi dấu vế trái mà không đổi dấu vế phải.
+#TH t2 TD,GQ
+Q Cho hai số $x$, $y$ thoả mãn $\begin{cases} 2x + 3y = m \\ 2x - 3y = n \end{cases}$. Giá trị của biểu thức $4x^2 - 9y^2$ tính theo $m$ và $n$ là
+* $mn$
+- $m + n$
+- $m^2 - n^2$
+- $m - n$
+V [(m,n)=>m*n,(m,n)=>m+n,(m,n)=>m*m-n*n,(m,n)=>m-n].map(f=>[[5,1],[7,-2],[3,4]].every(q=>(p=>ok(4*p[0]*p[0]-9*p[1]*p[1],f(q[0],q[1])))(he(2,3,q[0],2,-3,q[1]))))
+E Ta có $4x^2 - 9y^2 = (2x)^2 - (3y)^2 = (2x + 3y)(2x - 3y) = mn$. Phương án @2 là giá trị của $4x$; phương án @4 là giá trị của $6y$.
+#VD t3 TD,GQ
+Q Tất cả các giá trị của $m$ để hệ phương trình $\begin{cases} x + my = 2 \\ mx + 9y = 6 \end{cases}$ có vô số nghiệm là
+* $m = 3$
+- $m = -3$
+- $m = 3$ hoặc $m = -3$
+- $m = 9$
+V [m=>m===3,m=>m===-3,m=>m===3||m===-3,m=>m===9].map(f=>[-3,0,1,3,9].every(m=>f(m)===(9-m*m===0&&6-2*m===0)))
+E Từ phương trình thứ nhất: $x = 2 - my$. Thế vào phương trình thứ hai: $m(2 - my) + 9y = 6$, hay $(9 - m^2)y = 6 - 2m$. Hệ có vô số nghiệm khi $9 - m^2 = 0$ và $6 - 2m = 0$, tức là $m = 3$. Với $m = -3$ ta được $0y = 12$, hệ vô nghiệm.
+#VD t5 TD,GQ
+Q Một số tự nhiên có hai chữ số, khi chia cho tổng các chữ số của nó thì được thương là $6$ và số dư là $2$. Nếu viết hai chữ số theo thứ tự ngược lại thì được số mới nhỏ hơn số ban đầu $9$ đơn vị. Số ban đầu là
+* $32$
+- $86$
+- $23$
+- $43$
+V [...Array(90)].map((_,i)=>i+10).find(n=>(x=>(y=>n===6*(x+y)+2&&x+y>2&&n-10*y-x===9)(n%10))(Math.floor(n/10)))
+E Gọi $x$, $y$ là chữ số hàng chục, hàng đơn vị. Ta có $10x + y = 6(x + y) + 2$, hay $4x - 5y = 2$; và $(10x + y) - (10y + x) = 9$, hay $x - y = 1$. Thế $x = y + 1$: $4 - y = 2$, $y = 2$, $x = 3$. Số ban đầu là $32$ ($32 : 5$ được thương $6$, dư $2$). Số $86$ chỉ thoả mãn điều kiện thứ nhất; số $43$ chỉ thoả mãn điều kiện thứ hai.
+#VD t4 GT,GQ
+Q Cho đường thẳng $d$ như hình vẽ. Điểm thuộc $d$ có tung độ bằng $11$ thì có hoành độ bằng
+F {u:38,ax:[-5.4,4.4,-2.4,3.6],g:[-5,-2,4,3],xt:[-5,-4,-3,-2,-1,1,2,3,4],yt:[-2,-1,1,2],lw:['1 -2 2 d'],p:{A:[-4,-1,'s'],B:[2,2,'n']}}
+* $20$
+- $6,5$
+- $24$
+- $10$
+V (p=>(11-p[1])/p[0])(he(-4,1,-1,2,1,2))
+E Đường thẳng $d$: $y = ax + b$ đi qua $A(-4; -1)$ và $B(2; 2)$ nên $\begin{cases} -4a + b = -1 \\ 2a + b = 2 \end{cases}$. Trừ từng vế: $6a = 3$, $a = \dfrac{1}{2}$, $b = 1$. Từ $\dfrac{1}{2}x + 1 = 11$ suy ra $x = 20$. Phương án @2 thay $x = 11$ để tính $y$; phương án @3 lấy $11 + 1 = 12$ rồi nhân $2$.
+#VD t6 MH,GQ tt
+Q Một khu vui chơi bán vé người lớn giá $60$ nghìn đồng, vé trẻ em giá $40$ nghìn đồng; đoàn có trên $40$ người được giảm $10\%$ tổng số tiền vé. Một đoàn $45$ người đã trả $1980$ nghìn đồng. Số trẻ em trong đoàn là
+* $25$
+- $20$
+- $30$
+- $15$
+V Math.round(he(1,1,45,60,40,1980/0.9)[1]*1e6)/1e6
+E Đoàn có $45 > 40$ người nên được giảm $10\%$. Tổng tiền vé trước khi giảm là $1980 : 0,9 = 2200$ (nghìn đồng). Gọi $x$, $y$ là số người lớn và số trẻ em: $x + y = 45$, $60x + 40y = 2200$, hay $3x + 2y = 110$. Thế $x = 45 - y$: $135 - y = 110$, $y = 25$. Phương án @2 là số người lớn.
+#VD t3 TD,GQ
+Q Gọi $(x_0; y_0)$ là nghiệm của hệ $\begin{cases} x + 2y = 3m + 2 \\ 2x + y = 3m + 4 \end{cases}$ ($m$ là tham số). Giá trị của $m$ để $x_0^2 - y_0^2 = 20$ là
+* $4$
+- $5$
+- $6$
+- $9$
+V [5,6,9,4].find(m=>(p=>ok(p[0]*p[0]-p[1]*p[1],20))(he(1,2,3*m+2,2,1,3*m+4)))
+E Cộng từng vế: $3x + 3y = 6m + 6$ nên $x_0 + y_0 = 2m + 2$. Lấy phương trình thứ hai trừ phương trình thứ nhất: $x_0 - y_0 = 2$. Do đó $x_0^2 - y_0^2 = 2(2m + 2) = 4m + 4 = 20$, suy ra $m = 4$.
+#VD t5 MH,GQ tt
+Q Hai đội công nhân cùng làm thì hoàn thành một công việc trong $12$ ngày. Hai đội cùng làm được $8$ ngày thì đội thứ nhất nghỉ; đội thứ hai làm một mình với năng suất tăng gấp đôi nên hoàn thành phần việc còn lại trong $5$ ngày. Với năng suất ban đầu, nếu làm một mình thì đội thứ hai hoàn thành công việc trong
+* $30$ ngày
+- $20$ ngày
+- $15$ ngày
+- $24$ ngày
+V Math.round(1e6/he(1,1,1/12,8,18,1)[1])/1e6
+E Gọi $u$, $v$ là phần công việc mỗi đội làm được trong một ngày với năng suất ban đầu. Ta có $u + v = \dfrac{1}{12}$. Sau $8$ ngày còn lại $1 - \dfrac{8}{12} = \dfrac{1}{3}$ công việc, đội thứ hai làm trong $5$ ngày với năng suất $2v$: $10v = \dfrac{1}{3}$, $v = \dfrac{1}{30}$. Vậy đội thứ hai làm một mình trong $30$ ngày. Phương án @2 là thời gian của đội thứ nhất; phương án @3 tính theo năng suất đã tăng.
+#VDC t3 TD,GQ
+Q Cho hệ phương trình $\begin{cases} (m - 1)x + y = 2 \\ mx + y = m + 1 \end{cases}$ với $x$, $y$ là ẩn, $m$ là tham số. Gọi $(x_0; y_0)$ là nghiệm của hệ. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 2$, hệ có nghiệm là $(1; 1)$. || Khi $m = 2$: $1 + 1 = 2$ và $2 · 1 + 1 = 3 = m + 1$.
++ Với mọi $m$, hệ luôn có nghiệm duy nhất. || Lấy phương trình thứ hai trừ phương trình thứ nhất: $x = m - 1$; suy ra $y = 2 - (m - 1)^2$. Mỗi giá trị $m$ cho đúng một nghiệm.
+- Với mọi $m$, ta có $x_0 = m + 1$. || $mx - (m - 1)x = (m + 1) - 2$, hay $x = m - 1$.
++ Giá trị lớn nhất của biểu thức $2x_0 + y_0$ là $3$. || $2x_0 + y_0 = 2(m - 1) + 2 - (m - 1)^2 = 3 - (m - 2)^2 ≤ 3$; dấu "=" xảy ra khi $m = 2$.
+V [la(he(1,1,2,2,1,3),[1,1]),[-3,0,1,2,5].every(m=>(m-1)*1-m*1!==0),[-3,0,5].every(m=>ok(he(m-1,1,2,m,1,m+1)[0],m+1)),ok(Math.max(...day(-40,40).map(k=>(p=>2*p[0]+p[1])(he(k/4-1,1,2,k/4,1,k/4+1)))),3)]
+#VD t6 MH,GQ tt
+Q Một cửa hàng nhập $40$ thùng sữa gồm hai loại hết $10,4$ triệu đồng; mỗi thùng loại một giá $300$ nghìn đồng, mỗi thùng loại hai giá $200$ nghìn đồng. Khi bán hết, cửa hàng lãi $10\%$ giá nhập đối với loại một và $15\%$ giá nhập đối với loại hai. Gọi $x$, $y$ là số thùng sữa loại một và loại hai. Xét tính đúng sai của các khẳng định sau:
++ Phương trình về số tiền nhập hàng có thể viết là $3x + 2y = 104$. || $300x + 200y = 10,4$ triệu đồng $= 10\,400$ nghìn đồng; chia hai vế cho $100$ được $3x + 2y = 104$.
+- Số thùng loại một nhiều hơn số thùng loại hai $10$ thùng. || Thế $y = 40 - x$: $x + 80 = 104$, $x = 24$, $y = 16$. Chênh lệch là $8$ thùng.
++ Tiền lãi thu được từ sữa loại một là $720$ nghìn đồng. || Mỗi thùng loại một lãi $10\% · 300 = 30$ (nghìn đồng), $24$ thùng lãi $720$ nghìn đồng.
+- Tổng tiền lãi nhiều hơn $1,3$ triệu đồng. || Loại hai lãi $16 · 15\% · 200 = 480$ (nghìn đồng). Tổng tiền lãi là $720 + 480 = 1200$ (nghìn đồng) $= 1,2$ triệu đồng.
+V (p=>[ok(300*p[0]+200*p[1],10400),ok(p[0]-p[1],10),ok(30*p[0],720),30*p[0]+30*p[1]>1300])(he(1,1,40,3,2,104))
+#VD t1 TD,GQ
+Q Trong các nghiệm $(x; y)$ của phương trình $3x + 4y = 60$ với $x$, $y$ là số nguyên dương, giá trị nhỏ nhất của $x + y$ là bao nhiêu?
+A 16
+V Math.min(...day(1,19).filter(x=>60-3*x>0&&(60-3*x)%4===0).map(x=>x+(60-3*x)/4))
+E Vì $4y$ và $60$ chia hết cho $4$ nên $3x$ chia hết cho $4$, tức là $x$ chia hết cho $4$. Vì $3x < 60$ nên $x ∈ \{4; 8; 12; 16\}$, ứng với $y = 12; 9; 6; 3$. Khi đó $x + y$ lần lượt bằng $16; 17; 18; 19$. Giá trị nhỏ nhất là $16$.
+#VD t2 TD,GQ
+Q Biết $(x_0; y_0)$ thoả mãn $\begin{cases} \dfrac{4}{x} + \dfrac{3}{y} = 3 \\ \dfrac{2}{x} - \dfrac{3}{y} = 0 \end{cases}$. Tính giá trị của $x_0 + y_0$.
+A 5
+V (p=>Math.round((1/p[0]+1/p[1])*1e6)/1e6)(he(4,3,3,2,-3,0))
+E Điều kiện: $x ≠ 0$, $y ≠ 0$. Đặt $u = \dfrac{1}{x}$, $v = \dfrac{1}{y}$, ta có $\begin{cases} 4u + 3v = 3 \\ 2u - 3v = 0 \end{cases}$. Cộng từng vế: $6u = 3$, $u = \dfrac{1}{2}$; suy ra $3v = 1$, $v = \dfrac{1}{3}$. Vậy $x_0 = 2$, $y_0 = 3$ và $x_0 + y_0 = 5$.
+#VD t4 TD,GQ
+Q Trong mặt phẳng toạ độ Oxy, đường thẳng $y = ax + b$ đi qua điểm $A(2; 5)$ và cắt trục hoành tại điểm có hoành độ bằng $-3$. Tính diện tích tam giác tạo bởi đường thẳng đó và hai trục toạ độ.
+N Học sinh cần tự xác định các giao điểm, hình vẽ làm lộ đáp án.
+A 4,5
+V (p=>Math.abs(p[1])*3/2)(he(2,1,5,-3,1,0))
+E Đường thẳng đi qua $(2; 5)$ và $(-3; 0)$ nên $\begin{cases} 2a + b = 5 \\ -3a + b = 0 \end{cases}$. Trừ từng vế: $5a = 5$, $a = 1$, $b = 3$. Đường thẳng $y = x + 3$ cắt trục tung tại $(0; 3)$, cắt trục hoành tại $(-3; 0)$. Tam giác vuông tạo thành có hai cạnh góc vuông đều bằng $3$, diện tích $\dfrac{1}{2} · 3 · 3 = 4,5$.
+#VDC t5 MH,GQ tt
+Q Một đội xe dự định chở hết một lượng hàng, mỗi xe chở số tấn hàng như nhau. Nếu tăng thêm $2$ xe thì mỗi xe chở ít đi $2$ tấn; nếu giảm đi $2$ xe thì mỗi xe phải chở thêm $3$ tấn mới hết lượng hàng đó. Hỏi lượng hàng cần chở là bao nhiêu tấn?
+A 120
+V (p=>p[0]*p[1])(he(-2,2,4,3,-2,6))
+E Gọi $x$ là số xe dự định ($x$ nguyên, $x > 2$), $y$ là số tấn hàng mỗi xe chở theo dự định ($y > 2$). Lượng hàng là $xy$ (tấn).
+E Ta có $(x + 2)(y - 2) = xy$, hay $-2x + 2y = 4$; và $(x - 2)(y + 3) = xy$, hay $3x - 2y = 6$.
+E Cộng từng vế: $x = 10$, suy ra $2y = 24$, $y = 12$ (thoả mãn). Lượng hàng cần chở là $10 · 12 = 120$ (tấn).

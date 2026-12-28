@@ -1,0 +1,317 @@
+@chapter Chương I. Số hữu tỉ
+@topic Bài 1. Tập hợp các số hữu tỉ
+@file bai-01-tap-hop-cac-so-huu-ti
+@slug bai01-tap-hop-cac-so-huu-ti
+@hinh bai-01
+@t1 Nhận biết số hữu tỉ, dùng kí hiệu tập hợp | Khái niệm số hữu tỉ, tập hợp ℚ
+@t2 Tìm số đối, các cách viết của một số hữu tỉ | Số đối, phân số bằng nhau
+@t3 Đọc và biểu diễn số hữu tỉ trên trục số | Biểu diễn số hữu tỉ trên trục số
+@t4 So sánh, sắp xếp các số hữu tỉ | Thứ tự trong tập hợp các số hữu tỉ
+@t5 Tìm số nguyên thoả mãn điều kiện về số hữu tỉ | Số hữu tỉ dương, âm và thứ tự
+@t6 Bài toán thực tế về so sánh số hữu tỉ | Vận dụng thứ tự số hữu tỉ vào thực tế
+
+## tb BDACCABD nhận biết số hữu tỉ, số đối, đọc điểm trên trục số, so sánh và sắp xếp các số hữu tỉ.
+#NB t1 TD
+Q Khẳng định nào sau đây là đúng?
+* $-3,5 ∈ ℚ$
+- $[2|7] ∉ ℚ$
+- $-8 ∉ ℚ$
+- $[1|3] ∈ ℤ$
+E Ta có $-3,5 = [-35|10]$ viết được dưới dạng phân số nên $-3,5 ∈ ℚ$. Các số $[2|7]$ và $-8 = [-8|1]$ cũng là số hữu tỉ nên phương án @2 và @3 sai; $[1|3]$ không là số nguyên nên phương án @4 sai.
+#NB t2 TD
+Q Số đối của số hữu tỉ $-[5|9]$ là
+* $[5|9]$
+- $-[9|5]$
+- $[9|5]$
+- $-[5|9]$
+V [5/9,-9/5,9/5,-5/9].map(x=>Math.abs(x-5/9)<1e-9)
+E Số đối của số hữu tỉ $m$ là $-m$. Số đối của $-[5|9]$ là $[5|9]$. Phương án @3 nhầm với việc đảo tử và mẫu.
+#NB t3 GT,TD
+Q Điểm A trên trục số trong hình vẽ biểu diễn số hữu tỉ nào?
+F {so:{a:-2,b:2,n:4,p:{A:0.75}}}
+* $[3|4]$
+- $[3|5]$
+- $[1|3]$
+- $[4|3]$
+V 3/4
+E Mỗi đoạn đơn vị được chia thành $4$ phần bằng nhau nên đơn vị mới bằng $[1|4]$. Điểm A nằm sau gốc O và cách O ba đơn vị mới nên biểu diễn số $[3|4]$.
+#TH t4 TD
+Q So sánh nào sau đây là đúng?
+* $-[3|4] < -[2|3]$
+- $-1,5 > -1,25$
+- $[5|6] < [4|5]$
+- $0 < -[1|7]$
+V [-3/4<-2/3,-1.5>-1.25,5/6<4/5,0<-1/7]
+E Ta có $-[3|4] = [-9|12]$ và $-[2|3] = [-8|12]$. Vì $-9 < -8$ nên $-[3|4] < -[2|3]$. Phương án @2 sai vì $-1,5 < -1,25$; phương án @3 sai vì $[25|30] > [24|30]$; phương án @4 sai vì số âm nhỏ hơn $0$.
+#TH t2 TD
+Q Phân số nào sau đây không biểu diễn số hữu tỉ $-0,4$?
+* $[-6|10]$
+- $[-2|5]$
+- $[4|-10]$
+- $[-12|30]$
+V [-6/10,-2/5,4/-10,-12/30].map(x=>Math.abs(x+0.4)>1e-9)
+E Ta có $-0,4 = [-4|10] = [-2|5] = [4|-10] = [-12|30]$. Phân số $[-6|10] = -0,6$ không biểu diễn số $-0,4$.
+#TH t1 TD
+Q Trong các số $-2$; $0$; $-[7|3]$; $1[1|2]$; $-0,09$ có bao nhiêu số là số hữu tỉ âm?
+* $3$
+- $2$
+- $4$
+- $5$
+V [-2,0,-7/3,1.5,-0.09].filter(x=>x<0).length
+E Các số hữu tỉ âm là $-2$; $-[7|3]$; $-0,09$. Số $0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm; $1[1|2] > 0$. Vậy có $3$ số. Phương án @3 tính nhầm cả số $0$.
+#TH t6 MH,TD tt
+Q Nhiệt độ thấp nhất trong một ngày mùa đông ở bốn địa điểm là: Sa Pa $-0,7$ °C; Mẫu Sơn $-1,2$ °C; Đồng Văn $0,5$ °C; Tam Đảo $2,4$ °C. Địa điểm nào lạnh nhất?
+* Mẫu Sơn
+- Sa Pa
+- Đồng Văn
+- Tam Đảo
+V [-1.2,-0.7,0.5,2.4].map((x,i,a)=>x===Math.min(...a))
+E Ta có $-1,2 < -0,7 < 0,5 < 2,4$ nên Mẫu Sơn có nhiệt độ thấp nhất. Phương án @2 do nhầm $-0,7 < -1,2$.
+#NB t3 TD
+Q Trên trục số, điểm biểu diễn số hữu tỉ nào sau đây nằm trước gốc O?
+* $-[1|6]$
+- $[1|6]$
+- $0,06$
+- $6$
+V [-1/6,1/6,0.06,6].map(x=>x<0)
+E Các điểm nằm trước gốc O biểu diễn các số hữu tỉ âm. Trong các số đã cho chỉ có $-[1|6]$ là số âm.
+#TH t3 GT,TD
+Q Cho trục số với các điểm M, N, P như hình vẽ.
+F {so:{a:-2,b:2,n:3,p:{M:-5/3,N:-2/3,P:4/3}}}
++ Điểm N biểu diễn số hữu tỉ $-[2|3]$. || Mỗi đoạn đơn vị được chia thành $3$ phần bằng nhau. Điểm N nằm trước O và cách O hai phần nên biểu diễn số $-[2|3]$.
+- Điểm P biểu diễn số hữu tỉ $[3|4]$. || Điểm P nằm sau O và cách O bốn phần, mỗi phần $[1|3]$ nên biểu diễn số $[4|3]$.
++ Số hữu tỉ mà điểm M biểu diễn nhỏ hơn số hữu tỉ mà điểm N biểu diễn. || Điểm M nằm trước điểm N trên trục số nên số mà M biểu diễn nhỏ hơn.
+- Điểm biểu diễn số đối của số mà điểm N biểu diễn trùng với điểm P. || Số đối của $-[2|3]$ là $[2|3]$, còn P biểu diễn số $[4|3]$ nên hai điểm không trùng nhau.
+V (()=>{const M=-5/3,N=-2/3,P=4/3,e=(a,b)=>Math.abs(a-b)<1e-9;return [e(N,-2/3),e(P,3/4),M<N,e(-N,P)]})()
+#TH t6 MH,GT tt
+Q Bảng sau cho biết độ cao của bốn vị trí so với mực nước biển (số âm chỉ vị trí thấp hơn mực nước biển).
+F {tab:[['Vị trí','Tàu ngầm','Thợ lặn','Đỉnh hải đăng','Cầu cảng'],['Độ cao (m)','−62,5','−18,4','45,2','3,75']]}
+- Thợ lặn ở vị trí thấp nhất trong bốn vị trí. || Vì $-62,5 < -18,4$ nên tàu ngầm mới ở vị trí thấp nhất.
++ Có hai vị trí ở thấp hơn mực nước biển. || Đó là tàu ngầm ($-62,5$ m) và thợ lặn ($-18,4$ m) vì hai số này nhỏ hơn $0$.
++ Sắp xếp độ cao từ thấp đến cao, cầu cảng đứng ở vị trí thứ ba. || Ta có $-62,5 < -18,4 < 3,75 < 45,2$ nên cầu cảng đứng thứ ba.
++ Độ cao của cầu cảng viết được dưới dạng phân số $[15|4]$. || Ta có $3,75 = [375|100] = [15|4]$.
+V (()=>{const a=[-62.5,-18.4,45.2,3.75];return [Math.min(...a)===-18.4,a.filter(x=>x<0).length===2,[...a].sort((x,y)=>x-y)[2]===3.75,3.75===15/4]})()
+#TH t5 TD
+Q Có bao nhiêu số nguyên $x$ thoả mãn $-[7|2] < x < [5|3]$?
+A 5
+V [...Array(41).keys()].map(k=>k-20).filter(x=>x>-3.5&&x<5/3).length
+E Ta có $-[7|2] = -3,5$ và $[5|3] = 1[2|3]$. Các số nguyên $x$ thoả mãn là $-3$; $-2$; $-1$; $0$; $1$. Vậy có $5$ số.
+#TH t2 TD
+Q Tìm số nguyên $x$ để phân số $[x|12]$ biểu diễn số hữu tỉ $-0,75$.
+A -9
+V [...Array(61).keys()].map(k=>k-30).find(x=>Math.abs(x/12+0.75)<1e-9)
+E Ta có $-0,75 = -[3|4] = [-9|12]$. Vậy $x = -9$.
+#VD t5 TD
+Q Tìm số nguyên $a$ lớn nhất để số hữu tỉ $[a|7]$ nhỏ hơn $-1$.
+A -8
+V [...Array(61).keys()].map(k=>k-30).filter(a=>a/7<-1).pop()
+E Ta có $-1 = [-7|7]$. Để $[a|7] < [-7|7]$ thì $a < -7$. Số nguyên $a$ lớn nhất thoả mãn là $-8$.
+#VD t6 MH,TD tt
+Q Bốn bạn chạy cự li $60$ m với thời gian (giây): An $9[1|2]$; Bình $9,45$; Cường $9[3|5]$; Dũng $9,55$. Bạn chạy nhanh nhất có thời gian chạy là bao nhiêu giây?
+A 9,45
+V Math.min(9.5,9.45,9.6,9.55)
+E Viết các số dưới dạng số thập phân: $9[1|2] = 9,5$; $9[3|5] = 9,6$. Ta có $9,45 < 9,5 < 9,55 < 9,6$. Bạn chạy nhanh nhất có thời gian ít nhất, đó là Bình với $9,45$ giây.
+
+## kha CBDAADBC so sánh số hữu tỉ bằng nhiều cách, đọc trục số chia nhỏ, tìm số nguyên theo điều kiện, bài toán chỉ số sức khoẻ và tuổi thọ.
+#NB t1 TD
+Q Khẳng định nào sau đây là sai?
+* Số $0$ là số hữu tỉ dương.
+- Mọi số nguyên đều là số hữu tỉ.
+- Mỗi số hữu tỉ đều có một số đối.
+- Hỗn số $2[1|3]$ là số hữu tỉ.
+E Số $0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm nên phương án @1 sai. Số nguyên $a = [a|1]$ là số hữu tỉ; $2[1|3] = [7|3]$ là số hữu tỉ.
+#TH t3 GT,TD
+Q Trong hình vẽ, điểm biểu diễn số hữu tỉ $-[6|5]$ là điểm nào?
+F {so:{a:-2,b:1,n:5,p:{M:-1.8,N:-1.2,P:-0.8,Q:0.4}}}
+* Điểm N
+- Điểm M
+- Điểm P
+- Điểm Q
+V [-1.2,-1.8,-0.8,0.4].map(x=>Math.abs(x+6/5)<1e-9)
+E Mỗi đoạn đơn vị được chia thành $5$ phần bằng nhau, mỗi phần là $[1|5]$. Số $-[6|5]$ được biểu diễn bởi điểm nằm trước O, cách O sáu phần, đó là điểm N. Điểm P cách O bốn phần nên biểu diễn số $-[4|5]$.
+#TH t4 TD
+Q Các số hữu tỉ $-[5|4]$; $0,3$; $-1,2$; $[1|4]$ được sắp xếp theo thứ tự từ nhỏ đến lớn là
+* $-[5|4]$; $-1,2$; $[1|4]$; $0,3$
+- $-1,2$; $-[5|4]$; $[1|4]$; $0,3$
+- $-[5|4]$; $-1,2$; $0,3$; $[1|4]$
+- $0,3$; $[1|4]$; $-1,2$; $-[5|4]$
+V [[-1.25,-1.2,0.25,0.3],[-1.2,-1.25,0.25,0.3],[-1.25,-1.2,0.3,0.25],[0.3,0.25,-1.2,-1.25]].map(a=>a.every((x,i)=>!i||a[i-1]<x))
+E Ta có $-[5|4] = -1,25$ và $[1|4] = 0,25$. Vì $-1,25 < -1,2 < 0,25 < 0,3$ nên thứ tự đúng là phương án @1. Phương án @2 so sánh nhầm hai số âm.
+#TH t4 TD
+Q Không quy đồng mẫu, cách so sánh nào sau đây dùng đúng tính chất bắc cầu?
+* $[19|20] < 1$ và $1 < [21|20]$ nên $[19|20] < [21|20]$
+- $[19|20] < 1$ và $[17|18] < 1$ nên $[19|20] < [17|18]$
+- $[21|20] > 1$ và $[31|30] > 1$ nên $[21|20] < [31|30]$
+- $-[1|9] < 0$ và $-[1|8] < 0$ nên $-[1|9] < -[1|8]$
+E Tính chất bắc cầu: nếu $a < b$ và $b < c$ thì $a < c$. Phương án @1 dùng đúng với số trung gian $1$. Các phương án còn lại, hai số cùng nhỏ hơn hoặc cùng lớn hơn số trung gian nên không kết luận được.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $a$ để $-[2|3] < [a|6] < [1|2]$?
+* $6$
+- $7$
+- $5$
+- $8$
+V [...Array(41).keys()].map(k=>k-20).filter(a=>a/6>-2/3+1e-9&&a/6<0.5-1e-9).length
+E Ta có $-[2|3] = [-4|6]$ và $[1|2] = [3|6]$. Do đó $-4 < a < 3$, tức là $a$ nhận các giá trị $-3$; $-2$; $-1$; $0$; $1$; $2$. Vậy có $6$ số.
+#VD t5 TD
+Q Cho số hữu tỉ $x = [a - 5|7]$ với $a$ là số nguyên. Số $x$ là số hữu tỉ âm khi
+* $a < 5$
+- $a > 5$
+- $a < 0$
+- $a = 5$
+V [a=>a<5,a=>a>5,a=>a<0,a=>a===5].map(f=>[...Array(41).keys()].map(k=>k-20).every(a=>f(a)===((a-5)/7<0)))
+E Mẫu $7 > 0$ nên $x < 0$ khi tử $a - 5 < 0$, tức là $a < 5$. Khi $a = 5$ thì $x = 0$, không là số hữu tỉ âm. Phương án @3 bỏ sót các giá trị $a = 0; 1; 2; 3; 4$.
+#TH t6 MH,GT tt
+Q Bảng sau cho biết khối lượng thực tế của bốn gói kẹo cùng loại (đơn vị: kg). Gói nào nặng nhất?
+F {tab:[['Gói','I','II','III','IV'],['Khối lượng (kg)','0,52','0,505','0,498','0,51']]}
+* Gói I
+- Gói II
+- Gói III
+- Gói IV
+V [0.52,0.505,0.498,0.51].map((x,i,a)=>x===Math.max(...a))
+E Ta có $0,498 < 0,505 < 0,51 < 0,52$ nên gói I nặng nhất. Phương án @2 do nhầm số có nhiều chữ số sau dấu phẩy hơn thì lớn hơn.
+#VD t2 TD
+Q Có bao nhiêu phân số bằng $-[3|5]$ có mẫu là số nguyên dương nhỏ hơn $30$?
+* $5$
+- $6$
+- $4$
+- $29$
+V [...Array(29).keys()].map(k=>k+1).filter(b=>(3*b)%5===0).length
+E Phân số $[-3|5]$ tối giản nên các phân số bằng nó, có mẫu dương, có dạng $[-3k|5k]$ với $k$ là số nguyên dương. Vì $5k < 30$ nên $k = 1; 2; 3; 4; 5$. Vậy có $5$ phân số. Phương án @2 tính cả mẫu bằng $30$.
+#VD t3 GT,TD
+Q Trên trục số, mỗi đoạn đơn vị được chia thành $6$ phần bằng nhau. Các điểm A, B, C được đánh dấu như hình vẽ.
+F {so:{a:-1,b:2,n:6,p:{A:-5/6,B:0.5,C:5/3}}}
++ Điểm A biểu diễn số hữu tỉ $-[5|6]$. || Điểm A nằm trước O và cách O năm phần, mỗi phần $[1|6]$.
++ Điểm B biểu diễn số hữu tỉ $0,5$. || Điểm B nằm sau O và cách O ba phần nên biểu diễn số $[3|6] = 0,5$.
+- Điểm C biểu diễn số hữu tỉ $1[4|5]$. || Điểm C nằm sau điểm $1$ và cách điểm này bốn phần nên biểu diễn số $1[4|6] = 1[2|3]$.
+- Có đúng $7$ điểm biểu diễn số nguyên nằm giữa hai điểm A và C. || Các số nguyên $n$ thoả mãn $-[5|6] < n < [5|3]$ là $0$ và $1$. Vậy chỉ có $2$ điểm.
+V (()=>{const A=-5/6,B=0.5,C=5/3,e=(a,b)=>Math.abs(a-b)<1e-9;return [e(A,-5/6),e(B,0.5),e(C,1.8),[-2,-1,0,1,2].filter(n=>n>A&&n<C).length===7]})()
+#VD t6 MH,GQ tt
+Q Chỉ số WHtR của một người trưởng thành bằng tỉ số giữa số đo vòng bụng và chiều cao (cùng đơn vị đo). Với nam giới, chỉ số lớn hơn $0,42$ và nhỏ hơn hoặc bằng $0,52$ được xếp loại "Tốt"; lớn hơn $0,52$ và nhỏ hơn hoặc bằng $0,57$ là "Hơi béo". Bác Nam cao $170$ cm, vòng bụng $85$ cm; bác Hải cao $160$ cm, vòng bụng $88$ cm.
++ Chỉ số WHtR của bác Nam bằng $[1|2]$. || Ta có $[85|170] = [1|2]$.
+- Chỉ số WHtR của bác Hải nhỏ hơn chỉ số của bác Nam. || Chỉ số của bác Hải là $[88|160] = [11|20] = 0,55 > 0,5$.
++ Bác Nam được xếp loại "Tốt". || Vì $0,42 < 0,5 < 0,52$.
++ Bác Hải được xếp loại "Hơi béo". || Vì $0,52 < 0,55 < 0,57$.
+V (()=>{const n=85/170,h=88/160;return [n===0.5,h<n,n>0.42&&n<=0.52,h>0.52&&h<=0.57]})()
+#TH t5 TD
+Q Có bao nhiêu chữ số $a$ để $-5,3a7 < -5,349$? (Kí hiệu $5,3a7$ là số thập phân có chữ số hàng phần trăm là $a$.)
+A 5
+V [0,1,2,3,4,5,6,7,8,9].filter(a=>-(5307+a*10)<-5349).length
+E Ta có $-5,3a7 < -5,349$ khi $5,3a7 > 5,349$. Với $a = 4$ thì $5,347 < 5,349$ (không thoả mãn). Với $a ≥ 5$ thì $5,3a7 > 5,349$. Các chữ số thoả mãn là $5$; $6$; $7$; $8$; $9$. Vậy có $5$ chữ số.
+#VD t2 TD
+Q Cho phân số $[-15|24]$. Tìm số nguyên $x$ để phân số $[10|x]$ bằng phân số đã cho.
+A -16
+V [...Array(81).keys()].map(k=>k-40).filter(x=>x).find(x=>Math.abs(10/x+15/24)<1e-9)
+E Rút gọn: $[-15|24] = [-5|8] = [5|-8]$. Nhân cả tử và mẫu với $2$ được $[10|-16]$. Vậy $x = -16$.
+#VD t6 MH,TD tt
+Q Một cửa hàng xếp các mũi khoan vào hộp theo đường kính tăng dần. Các mũi khoan có đường kính (mm): $6[1|2]$; $6,45$; $6[2|5]$; $6,25$; $6[3|10]$. Mũi khoan đứng ở vị trí thứ ba có đường kính bao nhiêu milimét? (Viết kết quả dưới dạng số thập phân.)
+M đề yêu cầu đổi hỗn số ra số thập phân rồi sắp xếp
+A 6,4
+V [6.5,6.45,6.4,6.25,6.3].sort((a,b)=>a-b)[2]
+E Ta có $6[1|2] = 6,5$; $6[2|5] = 6,4$; $6[3|10] = 6,3$. Sắp xếp: $6,25 < 6,3 < 6,4 < 6,45 < 6,5$. Mũi khoan thứ ba có đường kính $6,4$ mm.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để số hữu tỉ $[12|n]$ là một số nguyên nhỏ hơn $3$?
+A 8
+V [...Array(41).keys()].map(k=>k-20).filter(n=>n&&12%n===0&&12/n<3).length
+E Để $[12|n]$ là số nguyên thì $n$ là ước của $12$: $±1$; $±2$; $±3$; $±4$; $±6$; $±12$. Với $n < 0$ thì $[12|n] < 0 < 3$ nên cả $6$ ước âm đều thoả mãn. Với $n > 0$, các giá trị của phân số là $12$; $6$; $4$; $3$; $2$; $1$; chỉ có $n = 6$ (được $2$) và $n = 12$ (được $1$) thoả mãn. Vậy có $6 + 2 = 8$ số.
+
+## gioi DACBBCAD suy luận về dấu, thứ tự số hữu tỉ; tìm số nguyên thoả mãn điều kiện; so sánh phân số không quy đồng.
+#TH t1 TD
+Q Cho $a$, $b$ là hai số nguyên khác $0$. Khẳng định nào sau đây luôn đúng?
+* Nếu $a$, $b$ khác dấu thì $[a|b]$ là số hữu tỉ âm.
+- Nếu $a < b$ thì $[a|b] < 1$.
+- Nếu $a < 0$ thì $[a|b] < 0$.
+- Nếu $a > b$ thì $[a|b]$ là số hữu tỉ dương.
+V (()=>{const s=[];for(let a=-5;a<6;a++)for(let b=-5;b<6;b++)if(a&&b)s.push([a,b]);return [([a,b])=>!(a*b<0)||a/b<0,([a,b])=>!(a<b)||a/b<1,([a,b])=>!(a<0)||a/b<0,([a,b])=>!(a>b)||a/b>0].map(f=>s.every(f))})()
+E Hai số nguyên khác dấu có thương âm nên phương án @1 luôn đúng. Phương án @2 sai, chẳng hạn $a = -4$, $b = -2$ thì $[a|b] = 2 > 1$. Phương án @3 sai khi $b < 0$. Phương án @4 sai, chẳng hạn $a = 1$, $b = -1$.
+#TH t3 GT,TD
+Q Trên trục số trong hình vẽ, hai vạch liên tiếp cách đều nhau. Điểm A biểu diễn số $-1$, điểm B biểu diễn số $1$. Điểm C biểu diễn số hữu tỉ nào?
+F {so:{a:-10,b:12,d:22,n:11,lab:{},p:{A:-6,B:4,C:10},goc:false,u:600}}
+* $2,2$
+- $1,3$
+- $1,6$
+- $4$
+V 1+3*2/5
+E Từ A đến B có $5$ khoảng, ứng với độ dài $1 - (-1) = 2$ đơn vị nên mỗi khoảng là $2 : 5 = 0,4$ đơn vị. Điểm C nằm sau B và cách B ba khoảng, tức là $3 · 0,4 = 1,2$ đơn vị. Vậy C biểu diễn số $1 + 1,2 = 2,2$.
+#VD t4 TD
+Q Cho $x = -[2025|2026]$; $y = -[2027|2026]$; $z = -[2026|2027]$. Khẳng định nào sau đây đúng?
+* $y < z < x$
+- $x < z < y$
+- $y < x < z$
+- $z < x < y$
+V (()=>{const x=-2025/2026,y=-2027/2026,z=-2026/2027;return [y<z&&z<x,x<z&&z<y,y<x&&x<z,z<x&&x<y]})()
+E Ta có $y < -1$ còn $x > -1$, $z > -1$ nên $y$ nhỏ nhất. So sánh $[2025|2026] = 1 - [1|2026]$ và $[2026|2027] = 1 - [1|2027]$: vì $[1|2026] > [1|2027]$ nên $[2025|2026] < [2026|2027]$, do đó $x > z$. Vậy $y < z < x$. Phương án @3 so sánh nhầm $x$ và $z$ do quên đổi chiều với số âm.
+#VD t5 TD,GQ
+Q Có bao nhiêu phân số có mẫu bằng $20$, tử là số nguyên, lớn hơn $-[3|4]$ và nhỏ hơn $-[3|5]$?
+* $2$
+- $3$
+- $4$
+- $1$
+V [...Array(61).keys()].map(k=>k-30).filter(a=>a/20>-0.75&&a/20<-0.6).length
+E Ta có $-[3|4] = [-15|20]$ và $-[3|5] = [-12|20]$. Tử $a$ thoả mãn $-15 < a < -12$ nên $a = -14$ hoặc $a = -13$. Vậy có $2$ phân số. Phương án @3 tính cả hai đầu mút.
+#VD t5 TD
+Q Tất cả các số nguyên $a$ để số hữu tỉ $[a + 3|-4]$ là số hữu tỉ dương thoả mãn điều kiện
+* $a < -3$
+- $a > -3$
+- $a < 3$
+- $a ≤ -3$
+V [a=>a<-3,a=>a>-3,a=>a<3,a=>a<=-3].map(f=>[...Array(41).keys()].map(k=>k-20).every(a=>f(a)===((a+3)/-4>0)))
+E Mẫu $-4 < 0$ nên phân số dương khi tử cũng âm: $a + 3 < 0$, tức là $a < -3$. Khi $a = -3$ thì phân số bằng $0$, không là số dương, nên phương án @4 sai.
+#VD t4 TD
+Q Cho hai số hữu tỉ $a < 0 < b$. Khẳng định nào sau đây luôn đúng?
+* $-b < 0 < -a$
+- $-a < 0 < -b$
+- $a < -b$
+- $-a < b$
+V (()=>{const s=[];for(const a of [-5,-1,-0.3])for(const b of [0.2,1,7])s.push([a,b]);return [([a,b])=>-b<0&&0<-a,([a,b])=>-a<0&&0<-b,([a,b])=>a<-b,([a,b])=>-a<b].map(f=>s.every(f))})()
+E Vì $a < 0$ nên $-a > 0$; vì $b > 0$ nên $-b < 0$. Do đó $-b < 0 < -a$. Phương án @3 và @4 không luôn đúng, chẳng hạn $a = -1$, $b = 7$ thì $-b = -7 < a$; với $a = -5$, $b = 1$ thì $-a = 5 > b$.
+#VD t6 MH,GQ tt
+Q Ba vòi nước chảy vào ba bể có cùng dung tích. Sau $1$ giờ, vòi thứ nhất chảy được $[7|15]$ bể, vòi thứ hai chảy được $[9|19]$ bể, vòi thứ ba chảy được $[8|15]$ bể. Khẳng định nào sau đây đúng?
+* Vòi thứ ba chảy nhanh nhất, vòi thứ nhất chảy chậm nhất.
+- Vòi thứ hai chảy nhanh nhất, vòi thứ nhất chảy chậm nhất.
+- Vòi thứ ba chảy nhanh nhất, vòi thứ hai chảy chậm nhất.
+- Vòi thứ nhất và vòi thứ hai chảy nhanh như nhau.
+V (()=>{const a=7/15,b=9/19,c=8/15;return [c>b&&b>a,b>c&&c>a,c>a&&a>b,a===b]})()
+E Ta có $[8|15] > [1|2]$, còn $[7|15] < [1|2]$ và $[9|19] < [1|2]$ nên vòi thứ ba chảy nhanh nhất. So sánh $[7|15] = [133|285]$ và $[9|19] = [135|285]$: $[7|15] < [9|19]$ nên vòi thứ nhất chảy chậm nhất.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để số hữu tỉ $[n + 6|n]$ (với $n ≠ 0$) là số nguyên?
+* $8$
+- $4$
+- $6$
+- $7$
+V [...Array(81).keys()].map(k=>k-40).filter(n=>n&&(n+6)%n===0).length
+E Ta có $[n + 6|n] = [n|n] + [6|n] = 1 + [6|n]$. Số này là số nguyên khi $n$ là ước của $6$: $±1$; $±2$; $±3$; $±6$. Vậy có $8$ số. Phương án @2 chỉ tính các ước dương.
+#VD t4 TD,GQ
+Q Cho số hữu tỉ $x = [a|a + 5]$ với $a$ là số nguyên, $a ≠ -5$.
++ Khi $a > 0$ thì $0 < x < 1$. || Khi $a > 0$, tử và mẫu đều dương và tử nhỏ hơn mẫu nên $0 < x < 1$.
+- Khi $a < 0$ thì $x$ luôn là số hữu tỉ âm. || Khi $a < -5$, cả tử và mẫu đều âm nên $x > 0$, chẳng hạn $a = -6$ thì $x = 6$.
++ Có đúng $4$ giá trị của $a$ để $x$ là số hữu tỉ âm. || Khi $-5 < a < 0$ thì tử âm, mẫu dương nên $x < 0$; có các giá trị $a = -4; -3; -2; -1$. Các giá trị khác cho $x ≥ 0$.
+- Khi $a < -5$ thì $x < 1$. || Khi $a < -5$, chẳng hạn $a = -10$ thì $x = [-10|-5] = 2 > 1$.
+V (()=>{const s=[...Array(201).keys()].map(k=>k-100).filter(a=>a!==-5),x=a=>a/(a+5);return [s.filter(a=>a>0).every(a=>x(a)>0&&x(a)<1),s.filter(a=>a<0).every(a=>x(a)<0),s.filter(a=>x(a)<0).length===4,s.filter(a=>a<-5).every(a=>x(a)<1)]})()
+#VD t6 MH,GT tt
+Q Bảng sau cho biết độ sai lệch (đơn vị: gam) giữa khối lượng thật và khối lượng ghi trên bao bì ($200$ g) của năm hộp sữa bột: số dương là thừa, số âm là thiếu. Một hộp đạt tiêu chuẩn nếu độ sai lệch không nhỏ hơn $-1,5$ và không lớn hơn $1,5$.
+F {tab:[['Hộp','1','2','3','4','5'],['Sai lệch (g)','−1,45','0,8','−1,6','1,52','−0,75']]}
++ Hộp số $3$ có khối lượng nhỏ nhất. || Ta có $-1,6 < -1,45 < -0,75 < 0,8 < 1,52$ nên hộp số $3$ thiếu nhiều nhất.
++ Hộp số $1$ nhẹ hơn hộp số $5$. || Vì $-1,45 < -0,75$.
++ Có đúng ba hộp đạt tiêu chuẩn. || Các hộp $1$, $2$, $5$ có độ sai lệch từ $-1,5$ đến $1,5$. Hộp $3$ có $-1,6 < -1,5$; hộp $4$ có $1,52 > 1,5$ nên không đạt.
+- Hộp có khối lượng gần $200$ g nhất là hộp số $2$. || Hộp số $2$ thừa $0,8$ g, hộp số $5$ chỉ thiếu $0,75$ g. Vì $0,75 < 0,8$ nên hộp số $5$ gần $200$ g nhất.
+V (()=>{const s=[-1.45,0.8,-1.6,1.52,-0.75];return [Math.min(...s)===s[2],s[0]<s[4],s.filter(x=>x>=-1.5&&x<=1.5).length===3,s.every(x=>Math.abs(x)>=Math.abs(s[1]))]})()
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ để $-1 < [x|5] < [2|3]$?
+A 8
+V [...Array(41).keys()].map(k=>k-20).filter(x=>x/5>-1&&x/5<2/3).length
+E Quy đồng mẫu: $[-15|15] < [3x|15] < [10|15]$ nên $-15 < 3x < 10$. Vì $x$ là số nguyên nên $x$ nhận các giá trị $-4$; $-3$; $-2$; $-1$; $0$; $1$; $2$; $3$. Vậy có $8$ số.
+#VD t2 TD,GQ
+Q Trong các phân số bằng phân số $-[18|42]$, phân số có mẫu dương và có tổng của tử và mẫu bằng $24$ có tử bằng bao nhiêu?
+A -18
+V [...Array(30).keys()].map(k=>k+1).map(k=>[-3*k,7*k]).find(([a,b])=>a+b===24)[0]
+E Rút gọn $-[18|42] = [-3|7]$. Các phân số bằng nó, có mẫu dương, có dạng $[-3k|7k]$ với $k$ là số nguyên dương. Tổng của tử và mẫu là $7k - 3k = 4k = 24$ nên $k = 6$. Tử bằng $-3 · 6 = -18$.
+#VD t6 MH,TD tt
+Q Ba bạn cùng đọc một cuốn truyện. Sau một tuần, Hà đọc được $[5|8]$ cuốn, Lan đọc được $0,6$ cuốn, Mai đọc được $[13|20]$ cuốn. Biết cuốn truyện có $200$ trang, bạn đọc được nhiều nhất đã đọc bao nhiêu trang?
+A 130
+V Math.max(5/8,0.6,13/20)*200
+E Ta có $[5|8] = 0,625$; $[13|20] = 0,65$. Vì $0,6 < 0,625 < 0,65$ nên Mai đọc được nhiều nhất. Số trang Mai đã đọc là $[13|20]$ của $200$ trang, tức là $200 : 20 · 13 = 130$ trang.
+#VDC t4 TD,GQ
+Q Tìm số tự nhiên $n$ nhỏ nhất để có ít nhất ba phân số có mẫu $n$, tử là số nguyên, lớn hơn $[1|3]$ và nhỏ hơn $[1|2]$.
+A 17
+V (()=>{for(let n=1;n<100;n++){let c=0;for(let a=1;a<n;a++)if(3*a>n&&2*a<n)c++;if(c>=3)return n}})()
+E Phân số $[a|n]$ thoả mãn khi $3a > n$ và $2a < n$, tức là $2a < n < 3a$. Xét ba tử liên tiếp $a$, $a + 1$, $a + 2$: cần $n < 3a$ và $2(a + 2) < n$, tức là $2a + 4 < n < 3a$. Phải có số nguyên nằm giữa $2a + 4$ và $3a$ nên $3a - (2a + 4) ≥ 2$, suy ra $a ≥ 6$. Với $a = 6$: $16 < n < 18$ nên $n = 17$. Với $a ≥ 7$ thì $n > 18$. Thử lại: $[6|17]$, $[7|17]$, $[8|17]$ đều lớn hơn $[1|3]$ và nhỏ hơn $[1|2]$. Vậy $n = 17$.

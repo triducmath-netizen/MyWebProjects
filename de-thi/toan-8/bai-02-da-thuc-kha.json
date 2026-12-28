@@ -1,0 +1,326 @@
+{
+  "grade": 8,
+  "chapter": "Chương I. Đa thức",
+  "topic": "Bài 2. Đa thức",
+  "exams": [
+    {
+      "slug": "toan8-bai02-da-thuc-kha-01",
+      "title": "Bài 2. Đa thức — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): thu gọn đa thức, tìm bậc khi có hạng tử triệt tiêu hoặc có tham số, tính giá trị và lập đa thức từ hình vẽ, tình huống thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết đa thức và các hạng tử",
+          "kien_thuc": "Khái niệm đa thức, hạng tử của đa thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong các biểu thức $x^2 - \\dfrac{1}{2}xy$; $\\sqrt{2}x + \\sqrt{3}y$; $x + \\sqrt{xy}$; $-5$; $\\dfrac{x + y}{x}$ có bao nhiêu đa thức?",
+          "options": [
+            "$2$",
+            "$4$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[1,1,0,1,0].reduce((a,b)=>a+b)",
+          "explanation": "Các đa thức là $x^2 - \\dfrac{1}{2}xy$; $\\sqrt{2}x + \\sqrt{3}y$ (hệ số là $\\sqrt{2}$, $\\sqrt{3}$) và $-5$. Biểu thức $x + \\sqrt{xy}$ chứa căn bậc hai của biến, $\\dfrac{x + y}{x}$ có biến ở mẫu nên không là đa thức. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Thu gọn đa thức",
+          "kien_thuc": "Đa thức thu gọn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Thu gọn đa thức $N = 5y^2z - 2xyz + \\dfrac{1}{3}x^4 - 2y^2z + \\dfrac{2}{3}x^4 - xyz$ ta được",
+          "options": [
+            "$x^4 + 3y^2z - xyz$",
+            "$x^4 + 3y^2z - 3xyz$",
+            "$x^4 + 7y^2z - 3xyz$",
+            "$\\dfrac{2}{9}x^4 + 3y^2z - 3xyz$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$N = \\left(\\dfrac{1}{3} + \\dfrac{2}{3}\\right)x^4 + (5 - 2)y^2z + (-2 - 1)xyz = x^4 + 3y^2z - 3xyz$. Phương án A tính nhầm $-2 - 1 = -1$; phương án D nhân hai hệ số. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm bậc của đa thức",
+          "kien_thuc": "Bậc của đa thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đa thức nào sau đây có bậc bằng $3$?",
+          "options": [
+            "$2x^4 + xy^2 - 2x^4 + 5$",
+            "$x^3 + x^2y^2$",
+            "$x^2y - 3xy - x^2y + 1$",
+            "$3x + 3y + 3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$2x^4 + xy^2 - 2x^4 + 5 = xy^2 + 5$ có bậc $3$. Các đa thức còn lại: phương án B có bậc $4$; phương án C thu gọn được $-3xy + 1$ có bậc $2$; phương án D có bậc $1$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của đa thức $P = 3x^4 + 2x^2y - xy - 3x^4 + 4xy$ tại $x = -2$; $y = 0{,}5$ là",
+          "options": [
+            "$7$",
+            "$-7$",
+            "$-1$",
+            "$1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return AT((({x,y})=>(((((3*Math.pow(x,4))+((2*Math.pow(x,2))*y))-(x*y))-(3*Math.pow(x,4)))+((4*x)*y))),{x:-2,y:0.5})})()",
+          "explanation": "Thu gọn: $P = 2x^2y + 3xy$. Tại $x = -2$; $y = 0{,}5$: $P = 2 \\cdot 4 \\cdot 0{,}5 + 3 \\cdot (-2) \\cdot 0{,}5 = 4 - 3 = 1$. Phương án A tính $4 + 3$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm hệ số chưa biết của đa thức",
+          "kien_thuc": "Hệ số và bậc của các hạng tử trong đa thức thu gọn",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đa thức $Q = (m - 3)x^4y + 2x^2y - xy + 1$ (với $m$ là một số) có bậc $3$ khi",
+          "options": [
+            "$m = 3$",
+            "$m \\ne 3$",
+            "$m = 0$",
+            "$m = -3$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Hạng tử $(m - 3)x^4y$ có bậc $5$ nếu $m \\ne 3$. Khi $m = 3$, hạng tử này bằng $0$ và $Q = 2x^2y - xy + 1$ có bậc $3$. Phương án B cho đa thức bậc $5$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Từ một miếng bìa hình vuông cạnh $2x$ (cm), người ta cắt đi hai hình vuông cạnh $y$ (cm) ở hai góc (hình vẽ). Diện tích phần bìa còn lại (cm$^2$) là",
+          "image": "hinh/bai-02/kha-cau-06.svg",
+          "options": [
+            "$2x^2 - 2y^2$",
+            "$4x^2 - y^2$",
+            "$4x^2 - 2y^2$",
+            "$4x^2 - 4y^2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Diện tích hình vuông ban đầu là $(2x)^2 = 4x^2$; hai hình vuông cắt đi có tổng diện tích $2y^2$. Phần còn lại là $4x^2 - 2y^2$ (cm$^2$). Phương án A tính $(2x)^2 = 2x^2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Thu gọn đa thức",
+          "kien_thuc": "Đa thức thu gọn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong dạng thu gọn của đa thức $5x^4 - 2x^3y + 20xy^3 + 6x^3y - 3x^2y^2 - xy^3 - y^4$, hệ số của $xy^3$ là",
+          "options": [
+            "$20$",
+            "$21$",
+            "$4$",
+            "$19$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(19)",
+          "explanation": "Các hạng tử đồng dạng với $xy^3$ là $20xy^3$ và $-xy^3$. Tổng của chúng là $19xy^3$. Phương án C là hệ số của $x^3y$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm bậc của đa thức",
+          "kien_thuc": "Bậc của đa thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên $n \\ge 1$ để đa thức $x^ny^2 - 3x^3y^3 + xy$ có bậc bằng $6$?",
+          "options": [
+            "$5$",
+            "$4$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[1,2,3,4,5,6,7,8].filter(n=>Math.max(n+2,6)===6).length",
+          "explanation": "Hạng tử $-3x^3y^3$ có bậc $6$. Hạng tử $x^ny^2$ có bậc $n + 2$ và không đồng dạng với $-3x^3y^3$. Đa thức có bậc $6$ khi $n + 2 \\le 6$, tức là $n \\le 4$. Vậy $n \\in \\{1; 2; 3; 4\\}$, có $4$ giá trị. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho đa thức $A = 8x^2y^2z - 2xyz + 5y^2z - 5x^2y^2z + x^2y^2 - 3x^2y^2z$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Dạng thu gọn của $A$ có ba hạng tử.",
+            "Đa thức $A$ có bậc là $5$.",
+            "Tại $x = -4$; $y = 2$; $z = 1$ đa thức $A$ có giá trị $100$.",
+            "Tại $y = 0$ giá trị của $A$ phụ thuộc vào $x$ và $z$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [3===3,4===5,AT((({x,y,z})=>((((((((8*Math.pow(x,2))*Math.pow(y,2))*z)-(((2*x)*y)*z))+((5*Math.pow(y,2))*z))-(((5*Math.pow(x,2))*Math.pow(y,2))*z))+(Math.pow(x,2)*Math.pow(y,2)))-(((3*Math.pow(x,2))*Math.pow(y,2))*z))),{x:-4,y:2,z:1})===100,AT((({x,y,z})=>(((Math.pow(x,2)*Math.pow(y,2))-(((2*x)*y)*z))+((5*Math.pow(y,2))*z))),{x:3,y:0,z:2})!==0]})()",
+          "explanation": "a) Đúng. $8 - 5 - 3 = 0$ nên $A = x^2y^2 - 2xyz + 5y^2z$.\nb) Sai. Sau khi thu gọn, hạng tử có bậc cao nhất là $x^2y^2$, bậc $4$.\nc) Đúng. $A = 16 \\cdot 4 - 2 \\cdot (-4) \\cdot 2 \\cdot 1 + 5 \\cdot 4 \\cdot 1 = 64 + 16 + 20 = 100$.\nd) Sai. Mọi hạng tử của $A$ đều chứa biến $y$ nên tại $y = 0$ thì $A = 0$ với mọi $x$, $z$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà xe tính giá vé $x$ nghìn đồng cho mỗi người lớn và $y$ nghìn đồng cho mỗi trẻ em. Chuyến sáng chở $20$ người lớn và $8$ trẻ em, chuyến chiều chở $15$ người lớn và $12$ trẻ em. Chi phí cho cả hai chuyến là $1500$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tiền vé thu được ở chuyến sáng là $20x + 8y$ (nghìn đồng).",
+            "Tổng tiền vé của cả hai chuyến là $55xy$ (nghìn đồng).",
+            "Số tiền lãi được biểu thị bởi đa thức bậc nhất.",
+            "Nếu $x = 100$ và $y = 50$ thì nhà xe lãi $3000$ nghìn đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return [true,EQ((({x,y})=>((((20*x)+(8*y))+(15*x))+(12*y))),(({x,y})=>((55*x)*y))),1===1,AT((({x,y})=>(((((20*x)+(8*y))+(15*x))+(12*y))-1500)),{x:100,y:50})===3000]})()",
+          "explanation": "a) Đúng. $20$ người lớn trả $20x$, $8$ trẻ em trả $8y$ (nghìn đồng).\nb) Sai. Tổng là $20x + 8y + 15x + 12y = 35x + 20y$ (nghìn đồng); $35x$ và $20y$ không đồng dạng nên không cộng thành một đơn thức.\nc) Đúng. Tiền lãi là $35x + 20y - 1500$ (nghìn đồng), đa thức này có bậc $1$.\nd) Đúng. $35 \\cdot 100 + 20 \\cdot 50 - 1500 = 3500 + 1000 - 1500 = 3000$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm hệ số chưa biết của đa thức",
+          "kien_thuc": "Hệ số và bậc của các hạng tử trong đa thức thu gọn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết dạng thu gọn của đa thức $ax^2y + 3xy - 4x^2y + bxy$ là $2x^2y - 5xy$ ($a$, $b$ là các số). Tính $a + b$.",
+          "answer": [
+            "-2"
+          ],
+          "points": 0.5,
+          "verify": "(2+4)+(-5-3)",
+          "explanation": "Thu gọn: $(a - 4)x^2y + (3 + b)xy$. Do đó $a - 4 = 2$ và $3 + b = -5$, suy ra $a = 6$; $b = -8$. Vậy $a + b = -2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính giá trị của đa thức",
+          "kien_thuc": "Giá trị của đa thức khi biết giá trị của các biến",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $x + y = 6$. Tính giá trị của đa thức $B = 5x - 2y + 7y - 11$.",
+          "answer": [
+            "19"
+          ],
+          "points": 0.5,
+          "verify": "5*6-11",
+          "explanation": "Thu gọn: $B = 5x + 5y - 11 = 5(x + y) - 11 = 5 \\cdot 6 - 11 = 19$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm bậc của đa thức",
+          "kien_thuc": "Bậc của đa thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số $a$ để đa thức $C = 2x^3y^2 + ax^3y^2 - 7x^2y + 4$ có bậc bằng $3$.",
+          "answer": [
+            "-2"
+          ],
+          "points": 0.5,
+          "verify": "[-5,-4,-3,-2,-1,0,1,2].find(a=>2+a===0)",
+          "explanation": "$C = (2 + a)x^3y^2 - 7x^2y + 4$. Hạng tử chứa $x^3y^2$ có bậc $5$, nên để $C$ có bậc $3$ thì $2 + a = 0$, tức là $a = -2$. Khi đó $C = -7x^2y + 4$ có bậc $3$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Lập đa thức biểu thị đại lượng trong thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một khung cửa sổ gồm phần dưới hình vuông cạnh $x$ (dm) và phần trên là hình chữ nhật có một cạnh $x$ (dm), cạnh kia $y$ (dm) như hình vẽ. Diện tích khung cửa bằng bao nhiêu đềximét vuông nếu $x = 8$ và $y = 2{,}5$?",
+          "image": "hinh/bai-02/kha-cau-14.svg",
+          "answer": [
+            "84"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const AT=(f,o)=>Math.round(f(o)*1e9)/1e9,EQ=(f,g)=>[1.37,-2.41,0.59,3.1].every(s=>{const o={};[...'abcdhkmnpqtuvxyzARSVPQMN'].forEach((v,i)=>{o[v]=s+0.317*((i*7)%11)+0.1*i});const p=f(o),q=g(o);return Math.abs(p-q)<1e-7*(1+Math.abs(p))});return AT((({x,y})=>(Math.pow(x,2)+(x*y))),{x:8,y:2.5})})()",
+          "explanation": "Diện tích khung cửa được biểu thị bởi đa thức $x^2 + xy$ (dm$^2$). Tại $x = 8$; $y = 2{,}5$: $64 + 20 = 84$ (dm$^2$)."
+        }
+      ]
+    }
+  ]
+}

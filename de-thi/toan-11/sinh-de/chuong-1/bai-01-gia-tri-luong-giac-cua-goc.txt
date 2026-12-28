@@ -1,0 +1,324 @@
+@chapter Chương I. Hàm số lượng giác và phương trình lượng giác
+@topic Bài 1. Giá trị lượng giác của góc lượng giác
+@file bai-01-gia-tri-luong-giac-cua-goc
+@slug bai1-gia-tri-luong-giac-cua-goc
+@hinh bai-01
+@t1 Xác định số đo của góc lượng giác, dùng hệ thức Chasles | Góc lượng giác, số đo của góc lượng giác và hệ thức Chasles
+@t2 Đổi đơn vị đo góc, tính độ dài cung tròn | Đơn vị độ, rađian và độ dài cung tròn
+@t3 Biểu diễn góc trên đường tròn lượng giác, xét dấu | Đường tròn lượng giác và dấu của các giá trị lượng giác
+@t4 Tính giá trị lượng giác, giá trị biểu thức khi biết một dữ kiện | Các công thức lượng giác cơ bản
+@t5 Dùng giá trị lượng giác của các góc liên quan đặc biệt | Giá trị lượng giác của các góc đối, bù, phụ, hơn kém π
+@t6 Bài toán thực tế về góc lượng giác và cung tròn | Vận dụng góc lượng giác, độ dài cung tròn vào thực tiễn
+
+## tb CADBBDAC số đo góc lượng giác, đổi độ và rađian, dấu và giá trị lượng giác, các góc liên quan đặc biệt, bài toán bánh xe, đu quay, đồng hồ.
+#NB t2 CC bm
+Q Góc có số đo $135°$ đổi sang rađian bằng
+* $\dfrac{3\pi}{4}$
+- $\dfrac{2\pi}{3}$
+- $\dfrac{4\pi}{3}$
+- $\dfrac{5\pi}{6}$
+V [3/4,2/3,4/3,5/6].map(k=>ok(k*180,135))
+E Ta có $135° = 135 \cdot \dfrac{\pi}{180} = \dfrac{3\pi}{4}$. Phương án @3 viết ngược tỉ số $\dfrac{135}{180}$.
+#NB t3 GT
+Q Trên đường tròn lượng giác, điểm $M$ trong hình bên biểu diễn góc lượng giác có số đo $\alpha$. Khẳng định nào sau đây đúng?
+F {ax:[-1.5,1.6,-1.4,1.5],u:95,ci:[[0,0,1]],p:{A:[1,0,'se'],M:[-0.643,0.766,'nw'],Q:[0,0]},sg:['Q M'],ar:[[0,0,0.25,0,130,'α']]}
+* $\sin \alpha > 0$ và $\cos \alpha < 0$
+- $\sin \alpha > 0$ và $\cos \alpha > 0$
+- $\sin \alpha < 0$ và $\cos \alpha < 0$
+- $\sin \alpha < 0$ và $\cos \alpha > 0$
+V ((x,y)=>[y>0&&x<0,y>0&&x>0,y<0&&x<0,y<0&&x>0])(-0.643,0.766)
+E Điểm $M$ nằm phía trên trục hoành nên tung độ dương, tức là $\sin \alpha > 0$; điểm $M$ nằm bên trái trục tung nên hoành độ âm, tức là $\cos \alpha < 0$. Phương án @4 nhầm vai trò của hoành độ và tung độ.
+#NB t5 TD
+Q Với mọi góc lượng giác $\alpha$, khẳng định nào sau đây đúng?
+* $\sin(\pi - \alpha) = \sin \alpha$
+- $\cos(\pi - \alpha) = \cos \alpha$
+- $\sin(-\alpha) = \sin \alpha$
+- $\cos(\pi + \alpha) = \cos \alpha$
+V [x=>Math.sin(Math.PI-x)-Math.sin(x),x=>Math.cos(Math.PI-x)-Math.cos(x),x=>Math.sin(-x)-Math.sin(x),x=>Math.cos(Math.PI+x)-Math.cos(x)].map(f=>same(f,x=>0))
+E Hai góc bù nhau có sin bằng nhau nên $\sin(\pi - \alpha) = \sin \alpha$. Các công thức đúng còn lại là $\cos(\pi - \alpha) = -\cos \alpha$, $\sin(-\alpha) = -\sin \alpha$ và $\cos(\pi + \alpha) = -\cos \alpha$.
+#NB t1 GT
+Q Cho góc hình học $uOv$ có số đo $60°$. Góc lượng giác tia đầu $Ou$, tia cuối $Ov$ được đánh dấu mũi tên trong hình bên có số đo bằng
+F {p:{O:[0,0,'nw'],u1:[3.2,0],v1:[1.6,2.77]},sg:['O u1','O v1'],tx:[[3.4,-0.25,'u',{it:true,size:20}],[1.85,2.8,'v',{it:true,size:20}],[1.25,0.62,'60°']],ar:[[0,0,0.7,0,-300]]}
+* $-300°$
+- $300°$
+- $60°$
+- $-60°$
+V 60-360
+E Mũi tên chỉ chiều quay cùng chiều kim đồng hồ (chiều âm), tia quay từ $Ou$ đến $Ov$ quét phần góc $360° - 60° = 300°$. Vậy số đo của góc lượng giác là $-300°$. Phương án @2 quên rằng chiều quay này là chiều âm.
+#TH t1 TD
+Q Cho ba tia $Ou$, $Ov$, $Ow$. Biết một góc lượng giác $(Ou, Ov)$ có số đo $40°$ và một góc lượng giác $(Ov, Ow)$ có số đo $-100°$. Số đo của các góc lượng giác $(Ou, Ow)$ là
+* $-60° + k360°$ $(k \in \mathbb{Z})$
+- $140° + k360°$ $(k \in \mathbb{Z})$
+- $60° + k360°$ $(k \in \mathbb{Z})$
+- $-60° + k180°$ $(k \in \mathbb{Z})$
+V [[-60,360],[140,360],[60,360],[-60,180]].map(([a,p])=>p===360&&(a-(40-100))%360===0)
+E Theo hệ thức Chasles, $\text{sđ}(Ou, Ow) = \text{sđ}(Ou, Ov) + \text{sđ}(Ov, Ow) + k360° = 40° + (-100°) + k360° = -60° + k360°$. Phương án @2 lấy hiệu thay vì tổng.
+#TH t4 GQ
+Q Biết $\sin \alpha = \dfrac{4}{5}$ và $\dfrac{\pi}{2} < \alpha < \pi$. Giá trị của $\cos \alpha$ bằng
+* $-\dfrac{3}{5}$
+- $\dfrac{3}{5}$
+- $\dfrac{1}{5}$
+- $-\dfrac{1}{5}$
+V [-3/5,3/5,1/5,-1/5].map(c=>ok(c*c+16/25,1)&&c<0)
+E Vì $\dfrac{\pi}{2} < \alpha < \pi$ nên $\cos \alpha < 0$. Do đó $\cos \alpha = -\sqrt{1 - \sin^2 \alpha} = -\sqrt{1 - \dfrac{16}{25}} = -\dfrac{3}{5}$. Phương án @2 quên xét dấu của $\cos \alpha$.
+#TH t6 MH tt
+Q Một bánh xe đạp quay đều được $3$ vòng trong $2$ giây. Trong $1$ giây, bánh xe đó quay được một góc có số đo (theo rađian, không tính dấu) bằng
+* $3\pi$
+- $\dfrac{3\pi}{2}$
+- $6\pi$
+- $\dfrac{4\pi}{3}$
+V [3,1.5,6,4/3].map(k=>ok(k,3/2*2))
+E Trong $1$ giây bánh xe quay được $\dfrac{3}{2}$ vòng. Mỗi vòng ứng với góc $2\pi$ rad nên góc quay được là $\dfrac{3}{2} \cdot 2\pi = 3\pi$ (rad). Phương án @2 coi một vòng là $\pi$ rad.
+#TH t5 GQ
+Q Cho góc $\alpha$ thỏa mãn $\cos \alpha = \dfrac{1}{3}$. Giá trị của biểu thức $P = \sin\left(\dfrac{\pi}{2} - \alpha\right) + \cos(\pi + \alpha) + 2\cos(-\alpha)$ bằng
+* $\dfrac{2}{3}$
+- $\dfrac{4}{3}$
+- $-\dfrac{2}{3}$
+- $0$
+V (a=>[2/3,4/3,-2/3,0].map(v=>ok(v,Math.sin(Math.PI/2-a)+Math.cos(Math.PI+a)+2*Math.cos(-a))))(Math.acos(1/3))
+E Ta có $\sin\left(\dfrac{\pi}{2} - \alpha\right) = \cos \alpha$, $\cos(\pi + \alpha) = -\cos \alpha$, $\cos(-\alpha) = \cos \alpha$. Do đó $P = \cos \alpha - \cos \alpha + 2\cos \alpha = 2\cos \alpha = \dfrac{2}{3}$. Phương án @2 lấy nhầm $\cos(\pi + \alpha) = \cos \alpha$.
+#TH t4 TD,GQ
+Q Cho góc $\alpha$ thỏa mãn $\cos \alpha = \dfrac{3}{5}$ và $\dfrac{3\pi}{2} < \alpha < 2\pi$. Xét tính đúng sai của các khẳng định sau:
++ $\sin \alpha < 0$. || Với $\dfrac{3\pi}{2} < \alpha < 2\pi$, điểm biểu diễn góc $\alpha$ nằm phía dưới trục hoành nên $\sin \alpha < 0$.
++ $\sin \alpha = -\dfrac{4}{5}$. || $\sin^2 \alpha = 1 - \dfrac{9}{25} = \dfrac{16}{25}$ và $\sin \alpha < 0$ nên $\sin \alpha = -\dfrac{4}{5}$.
+- $\tan \alpha = \dfrac{4}{3}$. || $\tan \alpha = \dfrac{\sin \alpha}{\cos \alpha} = -\dfrac{4}{5} : \dfrac{3}{5} = -\dfrac{4}{3}$.
++ $\cot(\pi + \alpha) = -\dfrac{3}{4}$. || $\cot(\pi + \alpha) = \cot \alpha = \dfrac{1}{\tan \alpha} = -\dfrac{3}{4}$.
+V (a=>[Math.sin(a)<0,ok(Math.sin(a),-0.8),ok(Math.tan(a),4/3),ok(1/Math.tan(Math.PI+a),-0.75)])(2*Math.PI-Math.acos(0.6))
+#TH t6 MH,GQ tt
+Q Một đu quay hình tròn bán kính $20$ m quay đều theo một chiều, mỗi vòng hết $12$ phút. Coi mỗi cabin là một điểm trên đường tròn. Xét tính đúng sai của các khẳng định sau:
+F {ax:undefined,u:44,ci:[[0,0,2.4]],p:{I:[0,0,'s'],M:[2.078,1.2,'e'],N:[-1.2,2.078,'nw'],P:[-2.078,-1.2,'w'],B1:[-1.3,-3],B2:[1.3,-3]},sg:['I M','I N','I P','I B1 0 #777','I B2 0 #777'],tx:[[0.75,1.05,'20 m']]}
+- Mỗi phút, đu quay quay được một góc $\dfrac{\pi}{12}$ rad. || Mỗi vòng ứng với góc $2\pi$ rad nên mỗi phút đu quay quay được góc $\dfrac{2\pi}{12} = \dfrac{\pi}{6}$ rad.
++ Sau $4$ phút, mỗi cabin đi được cung tròn dài $\dfrac{40\pi}{3}$ m. || Sau $4$ phút, góc quay được là $4 \cdot \dfrac{\pi}{6} = \dfrac{2\pi}{3}$ rad nên độ dài cung tròn là $20 \cdot \dfrac{2\pi}{3} = \dfrac{40\pi}{3}$ m.
+- Sau $15$ phút, mỗi cabin trở lại đúng vị trí ban đầu. || $15$ phút ứng với $\dfrac{15}{12} = 1,25$ vòng, không phải số nguyên vòng nên cabin không ở vị trí ban đầu.
++ Sau $18$ phút, mỗi cabin ở vị trí đối xứng với vị trí ban đầu qua tâm của đu quay. || $18$ phút ứng với $1,5$ vòng, tức là góc quay $3\pi = \pi + 2\pi$, nên vị trí mới đối xứng với vị trí ban đầu qua tâm.
+V [ok(2/12,1/12),ok(20*4*2/12,40/3),15%12===0,18%12===6]
+#TH t4 GQ
+Q Cho góc $\alpha$ thỏa mãn $\tan \alpha = 2$. Tính giá trị của biểu thức $A = \dfrac{3\sin \alpha + \cos \alpha}{\sin \alpha - \cos \alpha}$.
+A 7
+V (3*2+1)/(2-1)
+E Vì $\tan \alpha = 2$ nên $\cos \alpha \ne 0$. Chia cả tử và mẫu cho $\cos \alpha$, ta được $A = \dfrac{3\tan \alpha + 1}{\tan \alpha - 1} = \dfrac{3 \cdot 2 + 1}{2 - 1} = 7$.
+#TH t2 GQ
+Q Trên một đường tròn, cung có số đo $1,5$ rad dài $12$ cm. Tính bán kính của đường tròn đó (đơn vị: cm).
+N câu chỉ dùng công thức độ dài cung, hình không thêm dữ kiện
+A 8
+V 12/1.5
+E Từ công thức $l = R\alpha$ suy ra $R = \dfrac{l}{\alpha} = \dfrac{12}{1,5} = 8$ (cm).
+#VD t6 MH tt
+Q Kim phút của một đồng hồ treo tường dài $12$ cm (tính từ trục quay đến đầu kim). Trong $20$ phút, đầu kim phút vạch nên một cung tròn dài $a\pi$ cm. Tìm $a$.
+A 8
+V 12*2*20/60
+E Trong $60$ phút, kim phút quay một vòng, tức là góc $2\pi$ rad (không tính dấu). Trong $20$ phút, kim phút quay góc $\dfrac{20}{60} \cdot 2\pi = \dfrac{2\pi}{3}$ rad. Độ dài cung tròn là $12 \cdot \dfrac{2\pi}{3} = 8\pi$ (cm). Vậy $a = 8$.
+#VD t5 TD,GQ
+Q Cho góc $\alpha$ thỏa mãn $\sin \alpha = 0,4$. Tính giá trị của biểu thức $P = 5\sin(\pi - \alpha) - \cos\left(\dfrac{\pi}{2} - \alpha\right) + \sin(5\pi + \alpha)$.
+A 1,2
+V rd((a=>5*Math.sin(Math.PI-a)-Math.cos(Math.PI/2-a)+Math.sin(5*Math.PI+a))(Math.asin(0.4)),6)
+E Ta có $\sin(\pi - \alpha) = \sin \alpha$, $\cos\left(\dfrac{\pi}{2} - \alpha\right) = \sin \alpha$ và $\sin(5\pi + \alpha) = \sin(\pi + \alpha + 2 \cdot 2\pi) = \sin(\pi + \alpha) = -\sin \alpha$. Do đó $P = 5\sin \alpha - \sin \alpha - \sin \alpha = 3\sin \alpha = 3 \cdot 0,4 = 1,2$.
+
+## kha BDACDBCA hệ thức Chasles, các góc có cùng điểm biểu diễn, tính giá trị biểu thức khi biết một giá trị lượng giác, góc liên quan đặc biệt, bài toán bánh xe, kim giờ và guồng nước.
+#TH t1 TD
+Q Cho một góc lượng giác $(Ox, Ou)$ có số đo $-250°$ và một góc lượng giác $(Ox, Ov)$ có số đo $130°$. Số đo nào sau đây là số đo của một góc lượng giác $(Ou, Ov)$?
+* $-340°$
+- $-120°$
+- $340°$
+- $-380°$
+V [-340,-120,340,-380].map(a=>(a-(130+250))%360===0)
+E Theo hệ thức Chasles, $\text{sđ}(Ou, Ov) = \text{sđ}(Ox, Ov) - \text{sđ}(Ox, Ou) + k360° = 130° + 250° + k360° = 380° + k360°$. Với $k = -2$ ta được $-340°$. Phương án @2 lấy tổng thay vì hiệu; phương án @4 lấy hiệu theo thứ tự ngược lại.
+#TH t3 TD
+Q Trên đường tròn lượng giác, góc nào sau đây có điểm biểu diễn trùng với điểm biểu diễn của góc $\dfrac{7\pi}{6}$?
+* $-\dfrac{17\pi}{6}$
+- $-\dfrac{7\pi}{6}$
+- $\dfrac{17\pi}{6}$
+- $\dfrac{13\pi}{6}$
+N hình vẽ sẽ làm lộ vị trí các điểm biểu diễn
+V [-17,-7,17,13].map(k=>(k-7)%12===0)
+E Hai góc có cùng điểm biểu diễn khi hiệu số đo là bội nguyên của $2\pi$. Ta có $-\dfrac{17\pi}{6} - \dfrac{7\pi}{6} = -4\pi = -2 \cdot 2\pi$ nên góc $-\dfrac{17\pi}{6}$ thỏa mãn. Phương án @4 hơn góc đã cho đúng $\pi$ nên điểm biểu diễn đối xứng qua gốc tọa độ, không trùng nhau.
+#VD t4 GQ
+Q Biết $\tan \alpha = -2$ và $\dfrac{\pi}{2} < \alpha < \pi$. Giá trị của $\sin \alpha + \cos \alpha$ bằng
+* $\dfrac{\sqrt{5}}{5}$
+- $-\dfrac{\sqrt{5}}{5}$
+- $\dfrac{3\sqrt{5}}{5}$
+- $-\dfrac{3\sqrt{5}}{5}$
+V (a=>[1,-1,3,-3].map(k=>ok(k*Math.sqrt(5)/5,Math.sin(a)+Math.cos(a))))(Math.PI-Math.atan(2))
+E Ta có $\cos^2 \alpha = \dfrac{1}{1 + \tan^2 \alpha} = \dfrac{1}{5}$. Vì $\dfrac{\pi}{2} < \alpha < \pi$ nên $\cos \alpha = -\dfrac{\sqrt{5}}{5}$, suy ra $\sin \alpha = \tan \alpha \cdot \cos \alpha = \dfrac{2\sqrt{5}}{5}$. Vậy $\sin \alpha + \cos \alpha = \dfrac{\sqrt{5}}{5}$. Phương án @2 lấy nhầm $\cos \alpha > 0$.
+#TH t5 GQ
+Q Rút gọn biểu thức $A = \sin(\pi - \alpha)\cos\left(\dfrac{\pi}{2} - \alpha\right) - \cos(\pi + \alpha)\cos \alpha$, ta được
+* $A = 1$
+- $A = 0$
+- $A = \sin^2 \alpha - \cos^2 \alpha$
+- $A = 2\sin^2 \alpha$
+V [x=>1,x=>0,x=>Math.sin(x)**2-Math.cos(x)**2,x=>2*Math.sin(x)**2].map(f=>same(f,x=>Math.sin(Math.PI-x)*Math.cos(Math.PI/2-x)-Math.cos(Math.PI+x)*Math.cos(x)))
+E Ta có $\sin(\pi - \alpha) = \sin \alpha$, $\cos\left(\dfrac{\pi}{2} - \alpha\right) = \sin \alpha$, $\cos(\pi + \alpha) = -\cos \alpha$. Do đó $A = \sin^2 \alpha + \cos^2 \alpha = 1$. Phương án @3 lấy nhầm $\cos(\pi + \alpha) = \cos \alpha$.
+#VD t4 GQ,TD
+Q Cho góc $\alpha$ thỏa mãn $\sin \alpha + \cos \alpha = \dfrac{1}{2}$. Giá trị của $\sin \alpha \cos \alpha$ bằng
+* $-\dfrac{3}{8}$
+- $\dfrac{3}{8}$
+- $-\dfrac{3}{4}$
+- $-\dfrac{1}{4}$
+V [-3/8,3/8,-3/4,-1/4].map(p=>ok(1+2*p,1/4))
+E Bình phương hai vế: $\sin^2 \alpha + \cos^2 \alpha + 2\sin \alpha \cos \alpha = \dfrac{1}{4}$, hay $1 + 2\sin \alpha \cos \alpha = \dfrac{1}{4}$. Suy ra $\sin \alpha \cos \alpha = -\dfrac{3}{8}$. Phương án @3 quên chia cho $2$.
+#NB t3 TD
+Q Cho góc $\alpha$ thỏa mãn $\pi < \alpha < \dfrac{3\pi}{2}$. Khẳng định nào sau đây đúng?
+* $\tan \alpha > 0$
+- $\sin \alpha > 0$
+- $\cos \alpha > 0$
+- $\cot \alpha < 0$
+V (a=>[Math.tan(a)>0,Math.sin(a)>0,Math.cos(a)>0,1/Math.tan(a)<0])(4)
+E Điểm biểu diễn góc $\alpha$ nằm ở góc phần tư thứ ba nên $\sin \alpha < 0$ và $\cos \alpha < 0$. Do đó $\tan \alpha = \dfrac{\sin \alpha}{\cos \alpha} > 0$ và $\cot \alpha > 0$.
+#VD t6 MH,GQ tt
+Q Một người đi xe đạp với tốc độ không đổi. Bánh xe có bán kính $35$ cm và mỗi giây quay được góc $4\pi$ rad. Biết bánh xe lăn không trượt, quãng đường người đó đi được trong $5$ giây là
+* $7\pi$ m
+- $14\pi$ m
+- $1,4\pi$ m
+- $70\pi$ m
+V [7,14,1.4,70].map(s=>ok(s,0.35*4*5))
+E Trong $5$ giây, bánh xe quay được góc $5 \cdot 4\pi = 20\pi$ (rad). Quãng đường đi được bằng độ dài cung tròn tương ứng: $35 \cdot 20\pi = 700\pi$ (cm) $= 7\pi$ (m). Phương án @2 dùng nhầm đường kính; phương án @3 chỉ tính trong $1$ giây.
+#TH t6 MH tt
+Q Quy ước chiều dương là chiều ngược chiều quay của kim đồng hồ. Trong $40$ phút, kim giờ của một đồng hồ quét một góc lượng giác có số đo là
+* $-\dfrac{\pi}{9}$
+- $\dfrac{\pi}{9}$
+- $-\dfrac{4\pi}{3}$
+- $-\dfrac{\pi}{18}$
+V [-1/9,1/9,-4/3,-1/18].map(k=>ok(k,-2*40/720))
+E Kim giờ quay một vòng hết $12$ giờ, tức là $720$ phút. Trong $40$ phút, kim giờ quay $\dfrac{40}{720} = \dfrac{1}{18}$ vòng theo chiều âm nên số đo góc là $-\dfrac{1}{18} \cdot 2\pi = -\dfrac{\pi}{9}$. Phương án @3 là góc quét của kim phút.
+#VD t4 TD,GQ
+Q Cho góc $\alpha$ thỏa mãn $\tan \alpha = 3$ và $\pi < \alpha < \dfrac{3\pi}{2}$. Xét tính đúng sai của các khẳng định sau:
++ $\cos \alpha < 0$. || Với $\pi < \alpha < \dfrac{3\pi}{2}$, điểm biểu diễn góc $\alpha$ nằm bên trái trục tung nên $\cos \alpha < 0$.
+- $\cos^2 \alpha = \dfrac{1}{9}$. || $\cos^2 \alpha = \dfrac{1}{1 + \tan^2 \alpha} = \dfrac{1}{1 + 9} = \dfrac{1}{10}$.
++ $\sin \alpha = -\dfrac{3\sqrt{10}}{10}$. || $\cos \alpha = -\dfrac{\sqrt{10}}{10}$ nên $\sin \alpha = \tan \alpha \cdot \cos \alpha = -\dfrac{3\sqrt{10}}{10}$.
+- $\sin(\pi + \alpha)\cos(-\alpha) = \dfrac{3}{10}$. || $\sin(\pi + \alpha)\cos(-\alpha) = -\sin \alpha \cos \alpha = -\left(-\dfrac{3\sqrt{10}}{10}\right)\left(-\dfrac{\sqrt{10}}{10}\right) = -\dfrac{3}{10}$.
+V (a=>[Math.cos(a)<0,ok(Math.cos(a)**2,1/9),ok(Math.sin(a),-3*Math.sqrt(10)/10),ok(Math.sin(Math.PI+a)*Math.cos(-a),0.3)])(Math.PI+Math.atan(3))
+#VD t6 MH,GQ tt
+Q Một guồng nước hình tròn tâm $I$ bán kính $3$ m, tâm $I$ cách mặt nước $2$ m. Guồng quay đều ngược chiều kim đồng hồ, mỗi vòng hết $40$ giây. Ban đầu, một chiếc gàu ở vị trí $A$ (hình bên, $IA$ song song với mặt nước). Sau $t$ giây, gàu ở vị trí $M$ và tia $IA$ quét góc lượng giác $(IA, IM)$ có số đo $\alpha$. Quy ước độ cao của gàu so với mặt nước là số âm khi gàu ở dưới nước. Xét tính đúng sai của các khẳng định sau:
+F {u:46,ci:[[0,2,3]],p:{I:[0,2,'sw'],A:[3,2,'e'],M:[1.8,4.4,'ne'],W1:[-4,0],W2:[4,0],J:[0,0]},sg:['I A','I M','W1 W2 0 #1565c0'],dm:['I J 2_m -0.5'],ar:[[0,2,0.55,0,53.1,'α']],tx:[[0.5,3.35,'3 m'],[3.1,-0.35,'mặt nước']]}
++ $\alpha = \dfrac{\pi t}{20}$. || Mỗi giây guồng quay được góc $\dfrac{2\pi}{40} = \dfrac{\pi}{20}$ rad theo chiều dương nên sau $t$ giây $\alpha = \dfrac{\pi t}{20}$.
++ Độ cao của gàu so với mặt nước là $h = 2 + 3\sin \alpha$ (m). || So với tâm $I$, gàu cao hơn $3\sin \alpha$ (m) (âm nếu gàu thấp hơn $I$). Tâm $I$ cao $2$ m so với mặt nước nên $h = 2 + 3\sin \alpha$.
++ Sau $10$ giây, gàu ở vị trí cao nhất. || Với $t = 10$ thì $\alpha = \dfrac{\pi}{2}$, $\sin \alpha = 1$ nên $h = 5$ m là độ cao lớn nhất.
+- Sau $\dfrac{70}{3}$ giây, gàu cao hơn mặt nước $3,5$ m. || Với $t = \dfrac{70}{3}$ thì $\alpha = \dfrac{7\pi}{6}$, $\sin \alpha = -\dfrac{1}{2}$ nên $h = 2 - 1,5 = 0,5$ (m).
+V (h=>[ok(2*Math.PI/40,Math.PI/20),ok(h(0),2)&&ok(h(30),-1),ok(h(10),5),ok(h(70/3),3.5)])(t=>2+3*Math.sin(2*Math.PI*t/40))
+#VD t4 GQ
+Q Cho góc $\alpha$ thỏa mãn $\cot \alpha = \dfrac{1}{3}$. Tính giá trị của biểu thức $A = \dfrac{\sin^2 \alpha + 3\sin \alpha \cos \alpha}{2\sin^2 \alpha - 3\cos^2 \alpha}$.
+A 1,2
+V rd((9+9)/(18-3),6)
+E Từ $\cot \alpha = \dfrac{1}{3}$ suy ra $\tan \alpha = 3$. Chia cả tử và mẫu cho $\cos^2 \alpha \ne 0$, ta được $A = \dfrac{\tan^2 \alpha + 3\tan \alpha}{2\tan^2 \alpha - 3} = \dfrac{9 + 9}{18 - 3} = \dfrac{18}{15} = 1,2$.
+#TH t2 GQ
+Q Trên đường tròn có đường kính $12$ cm, một cung dài $15$ cm có số đo bằng bao nhiêu rađian?
+N câu chỉ dùng công thức độ dài cung, hình không thêm dữ kiện
+A 2,5
+V 15/6
+E Bán kính của đường tròn là $R = 6$ cm. Từ $l = R\alpha$ suy ra $\alpha = \dfrac{l}{R} = \dfrac{15}{6} = 2,5$ (rad).
+#VD t3 TD,GQ
+Q Trên đường tròn lượng giác, các góc lượng giác có số đo $\dfrac{\pi}{3} + k\dfrac{2\pi}{5}$ $(k \in \mathbb{Z})$ được biểu diễn bởi tất cả bao nhiêu điểm phân biệt?
+N hình vẽ sẽ làm lộ đáp số
+A 5
+V (()=>{const s={};for(let k=-30;k<=30;k++)s[(((5+6*k)%30)+30)%30]=1;return Object.keys(s).length})()
+E Hai giá trị $k$, $k'$ cho cùng một điểm biểu diễn khi $(k - k')\dfrac{2\pi}{5}$ là bội nguyên của $2\pi$, tức là $k - k'$ chia hết cho $5$. Vì vậy chỉ cần xét $k = 0; 1; 2; 3; 4$, ta được $5$ điểm phân biệt.
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ có $\cos C = 0,6$. Tính giá trị của biểu thức $T = 5\left[\sin(A + B) - \cos(A + B)\right]$.
+N câu biến đổi góc trong tam giác, hình không thêm dữ kiện
+A 7
+V rd((c=>5*(Math.sin(Math.PI-c)-Math.cos(Math.PI-c)))(Math.acos(0.6)),6)
+E Vì $A + B + C = \pi$ nên $A + B = \pi - C$. Do đó $\sin(A + B) = \sin C$ và $\cos(A + B) = -\cos C = -0,6$. Vì $0 < C < \pi$ nên $\sin C > 0$, $\sin C = \sqrt{1 - 0,36} = 0,8$. Vậy $T = 5(0,8 + 0,6) = 7$.
+
+## gioi CBADACDB đếm góc lượng giác, biến đổi biểu thức theo tổng và tích của sin, côsin, góc trong tam giác, biểu thức không phụ thuộc góc, bài toán bánh răng, kinh tuyến, đu quay và đồng hồ.
+#TH t1 TD,GQ
+Q Biết một góc lượng giác $(Ou, Ov)$ có số đo $130°$. Có bao nhiêu góc lượng giác $(Ou, Ov)$ có số đo lớn hơn $-1000°$ và nhỏ hơn $1000°$?
+* $6$
+- $5$
+- $7$
+- $4$
+V cnt(k=>Math.abs(130+360*k)<1000)
+E Các góc lượng giác $(Ou, Ov)$ có số đo $130° + k360°$ $(k \in \mathbb{Z})$. Điều kiện $-1000 < 130 + 360k < 1000$ tương đương $-\dfrac{113}{36} < k < \dfrac{29}{12}$, tức là $-3,1\ldots < k < 2,4\ldots$. Vậy $k \in \{-3; -2; -1; 0; 1; 2\}$, có $6$ góc.
+#VD t4 GQ,TD
+Q Cho góc $\alpha$ thỏa mãn $0 < \alpha < \pi$ và $\sin \alpha + \cos \alpha = \dfrac{1}{5}$. Giá trị của $\tan \alpha$ bằng
+* $-\dfrac{4}{3}$
+- $-\dfrac{3}{4}$
+- $\dfrac{4}{3}$
+- $\dfrac{3}{4}$
+V [[4,-3],[3,-4],[4,3],[3,4]].map(([s,c])=>ok((s+c)/5,0.2)&&s>0)
+E Thay $\cos \alpha = \dfrac{1}{5} - \sin \alpha$ vào $\sin^2 \alpha + \cos^2 \alpha = 1$, ta được $25\sin^2 \alpha - 5\sin \alpha - 12 = 0$, suy ra $\sin \alpha = \dfrac{4}{5}$ hoặc $\sin \alpha = -\dfrac{3}{5}$. Vì $0 < \alpha < \pi$ nên $\sin \alpha = \dfrac{4}{5}$, $\cos \alpha = -\dfrac{3}{5}$ và $\tan \alpha = -\dfrac{4}{3}$. Phương án @2 ứng với $\sin \alpha = -\dfrac{3}{5}$, không thỏa mãn điều kiện.
+#VD t3 TD
+Q Cho góc $\alpha$ thỏa mãn $\pi < \alpha < \dfrac{3\pi}{2}$. Khẳng định nào sau đây đúng?
+* $\sin\left(\alpha - \dfrac{\pi}{2}\right) > 0$
+- $\cos(\pi - \alpha) < 0$
+- $\tan(\alpha + \pi) < 0$
+- $\sin(-\alpha) < 0$
+V (a=>[Math.sin(a-Math.PI/2)>0,Math.cos(Math.PI-a)<0,Math.tan(a+Math.PI)<0,Math.sin(-a)<0])(3.9)
+E Vì $\pi < \alpha < \dfrac{3\pi}{2}$ nên $\sin \alpha < 0$, $\cos \alpha < 0$, $\tan \alpha > 0$. Ta có $\sin\left(\alpha - \dfrac{\pi}{2}\right) = -\sin\left(\dfrac{\pi}{2} - \alpha\right) = -\cos \alpha > 0$; $\cos(\pi - \alpha) = -\cos \alpha > 0$; $\tan(\alpha + \pi) = \tan \alpha > 0$; $\sin(-\alpha) = -\sin \alpha > 0$.
+#TH t5 TD
+Q Với mọi tam giác $ABC$, khẳng định nào sau đây sai?
+* $\sin \dfrac{A + B}{2} = \sin \dfrac{C}{2}$
+- $\sin(A + B) = \sin C$
+- $\cos(A + B) = -\cos C$
+- $\tan \dfrac{A + B}{2} = \cot \dfrac{C}{2}$
+N câu biến đổi góc trong tam giác, hình không thêm dữ kiện
+V ((A,B,C)=>[!ok(Math.sin((A+B)/2),Math.sin(C/2)),!ok(Math.sin(A+B),Math.sin(C)),!ok(Math.cos(A+B),-Math.cos(C)),!ok(Math.tan((A+B)/2),1/Math.tan(C/2))])(0.7,1.1,Math.PI-1.8)
+E Vì $A + B = \pi - C$ nên $\sin(A + B) = \sin C$, $\cos(A + B) = -\cos C$. Mặt khác $\dfrac{A + B}{2} = \dfrac{\pi}{2} - \dfrac{C}{2}$ nên $\sin \dfrac{A + B}{2} = \cos \dfrac{C}{2}$ và $\tan \dfrac{A + B}{2} = \cot \dfrac{C}{2}$. Vậy khẳng định ở phương án @1 sai.
+#VD t6 MH,GQ tt
+Q Hai bánh răng tròn ăn khớp với nhau, bánh răng tâm $P$ có bán kính $6$ cm, bánh răng tâm $Q$ có bán kính $10$ cm (hình bên). Khi bánh răng tâm $P$ quay một góc lượng giác có số đo $\dfrac{5\pi}{3}$ thì bánh răng tâm $Q$ quay một góc lượng giác có số đo bằng
+F {u:42,ci:[[-1.8,0,1.8],[3,0,3]],p:{P:[-1.8,0,'s'],Q:[3,0,'s'],E:[-1.8,1.8],G:[5.12,2.12]},sg:['P E','Q G'],tx:[[-1.1,0.95,'6 cm'],[4.9,0.75,'10 cm']]}
+* $-\pi$
+- $\pi$
+- $-\dfrac{25\pi}{9}$
+- $\dfrac{25\pi}{9}$
+V [-1,1,-25/9,25/9].map(k=>ok(k,-6*(5/3)/10))
+E Khi ăn khớp, hai bánh răng quay ngược chiều nhau và độ dài cung chúng quay được bằng nhau: $6 \cdot \dfrac{5\pi}{3} = 10\pi$ (cm). Bánh răng tâm $Q$ quay góc có độ lớn $\dfrac{10\pi}{10} = \pi$ (rad) theo chiều âm nên số đo là $-\pi$. Phương án @2 quên đổi chiều quay; phương án @3 nhân nhầm tỉ số bán kính $\dfrac{10}{6}$.
+#VD t4 GQ
+Q Cho góc $\alpha$ thỏa mãn $\sin \alpha \cos \alpha = \dfrac{1}{4}$. Giá trị của $\sin^4 \alpha + \cos^4 \alpha$ bằng
+* $\dfrac{7}{8}$
+- $\dfrac{1}{2}$
+- $\dfrac{15}{16}$
+- $\dfrac{9}{8}$
+V [7/8,1/2,15/16,9/8].map(v=>ok(v,1-2/16))
+E Ta có $\sin^4 \alpha + \cos^4 \alpha = \left(\sin^2 \alpha + \cos^2 \alpha\right)^2 - 2\sin^2 \alpha \cos^2 \alpha = 1 - 2 \cdot \dfrac{1}{16} = \dfrac{7}{8}$. Phương án @2 quên bình phương tích $\sin \alpha \cos \alpha$; phương án @3 quên hệ số $2$.
+#VD t4 TD,GQ
+Q Với $\dfrac{\pi}{2} < \alpha < \pi$, biểu thức $P = \sqrt{\dfrac{1 + \sin \alpha}{1 - \sin \alpha}} + \sqrt{\dfrac{1 - \sin \alpha}{1 + \sin \alpha}}$ bằng
+* $-\dfrac{2}{\cos \alpha}$
+- $\dfrac{2}{\cos \alpha}$
+- $-2\tan \alpha$
+- $2\tan \alpha$
+V [a=>-2/Math.cos(a),a=>2/Math.cos(a),a=>-2*Math.tan(a),a=>2*Math.tan(a)].map(f=>[1.8,2.2,2.9].every(a=>ok(f(a),Math.sqrt((1+Math.sin(a))/(1-Math.sin(a)))+Math.sqrt((1-Math.sin(a))/(1+Math.sin(a))))))
+E Quy đồng: $P = \dfrac{(1 + \sin \alpha) + (1 - \sin \alpha)}{\sqrt{1 - \sin^2 \alpha}} = \dfrac{2}{\sqrt{\cos^2 \alpha}} = \dfrac{2}{|\cos \alpha|}$. Vì $\dfrac{\pi}{2} < \alpha < \pi$ nên $\cos \alpha < 0$, $|\cos \alpha| = -\cos \alpha$. Vậy $P = -\dfrac{2}{\cos \alpha}$. Phương án @2 quên dấu giá trị tuyệt đối.
+#VD t6 MH,GQ tt
+Q Hai địa điểm $M$ và $N$ cùng nằm trên một kinh tuyến; $M$ ở vĩ độ $16°$ Bắc, $N$ ở vĩ độ $2°$ Nam. Coi Trái Đất là hình cầu bán kính $6400$ km. Độ dài cung kinh tuyến nối $M$ và $N$ bằng
+F {u:60,ci:[[0,0,2.4]],p:{O:[0,0,'sw'],M:[2.307,0.662,'e'],N:[2.3985,-0.084,'se'],E1:[-2.9,0],E2:[3.6,0]},sg:['O M','O N'],ds:['E1 E2'],tx:[[-1.5,0.25,'xích đạo']]}
+* $640\pi$ km
+- $\dfrac{4480\pi}{9}$ km
+- $1280\pi$ km
+- $320\pi$ km
+V [640,4480/9,1280,320].map(v=>ok(v,6400*18/180))
+E Hai địa điểm nằm ở hai phía của xích đạo nên góc ở tâm $\widehat{MON} = 16° + 2° = 18° = \dfrac{\pi}{10}$ rad. Độ dài cung là $6400 \cdot \dfrac{\pi}{10} = 640\pi$ (km). Phương án @2 lấy hiệu $16° - 2° = 14°$.
+#VD t4 TD,GQ
+Q Cho góc $\alpha$ thỏa mãn $\sin \alpha - \cos \alpha = \dfrac{1}{2}$ và $0 < \alpha < \dfrac{\pi}{2}$. Xét tính đúng sai của các khẳng định sau:
+- $\sin \alpha \cos \alpha = -\dfrac{3}{8}$. || Bình phương hai vế: $1 - 2\sin \alpha \cos \alpha = \dfrac{1}{4}$ nên $\sin \alpha \cos \alpha = \dfrac{3}{8}$.
++ $\sin \alpha + \cos \alpha = \dfrac{\sqrt{7}}{2}$. || $(\sin \alpha + \cos \alpha)^2 = 1 + 2 \cdot \dfrac{3}{8} = \dfrac{7}{4}$ và $\sin \alpha + \cos \alpha > 0$ nên $\sin \alpha + \cos \alpha = \dfrac{\sqrt{7}}{2}$.
++ $\tan \alpha + \cot \alpha = \dfrac{8}{3}$. || $\tan \alpha + \cot \alpha = \dfrac{\sin^2 \alpha + \cos^2 \alpha}{\sin \alpha \cos \alpha} = \dfrac{1}{\sin \alpha \cos \alpha} = \dfrac{8}{3}$.
+- $\sin^3 \alpha - \cos^3 \alpha = \dfrac{5}{16}$. || $\sin^3 \alpha - \cos^3 \alpha = (\sin \alpha - \cos \alpha)(1 + \sin \alpha \cos \alpha) = \dfrac{1}{2} \cdot \dfrac{11}{8} = \dfrac{11}{16}$.
+V ((s,c)=>[ok(s*c,-3/8),ok(s+c,Math.sqrt(7)/2),ok(s/c+c/s,8/3),ok(s**3-c**3,5/16)])((Math.sqrt(7)/2+0.5)/2,(Math.sqrt(7)/2-0.5)/2)
+#VD t6 MH,GQ tt
+Q Một đu quay hình tròn tâm $I$ bán kính $25$ m, tâm $I$ cao $30$ m so với mặt đất, quay đều ngược chiều kim đồng hồ, mỗi vòng hết $15$ phút. Bạn Lan bước vào cabin khi cabin ở vị trí thấp nhất $S$ (hình bên). Sau $t$ phút kể từ lúc đó, cabin ở vị trí $M$. Xét tính đúng sai của các khẳng định sau:
+F {u:40,ci:[[0,3,2.5]],p:{I:[0,3,'n'],S:[0,0.5,'sw'],M:[2.165,1.75,'e'],J:[0,0],G1:[-3.6,0],G2:[3.6,0],C:[2.5,3]},sg:['I S','I M','G1 G2 0 #2e7d32'],ds:['S J','I C'],ar:[[0,3,0.7,-90,-30]],dm:['I J 30_m -3.1'],tx:[[1.15,1.75,'25 m'],[2.9,-0.35,'mặt đất']]}
++ Trong $t$ phút, cabin quay được góc $\dfrac{2\pi t}{15}$ rad. || Mỗi phút cabin quay được góc $\dfrac{2\pi}{15}$ rad nên sau $t$ phút góc quay là $\dfrac{2\pi t}{15}$ rad.
+- Độ cao của cabin so với mặt đất sau $t$ phút là $h = 30 + 25\cos \dfrac{2\pi t}{15}$ (m). || Góc tạo bởi tia nằm ngang qua $I$ hướng sang phải và tia $IM$ có số đo $-\dfrac{\pi}{2} + \dfrac{2\pi t}{15}$ nên $h = 30 + 25\sin\left(\dfrac{2\pi t}{15} - \dfrac{\pi}{2}\right) = 30 - 25\cos \dfrac{2\pi t}{15}$. Cũng có thể thử $t = 0$: cabin thấp nhất nên $h = 5$, không phải $55$.
++ Sau $5$ phút, cabin cao $42,5$ m so với mặt đất. || Với $t = 5$ thì góc quay là $\dfrac{2\pi}{3}$, $h = 30 - 25 \cdot \left(-\dfrac{1}{2}\right) = 42,5$ (m).
++ Trong $6$ phút đầu, cabin đi được quãng đường dài $20\pi$ m. || Góc quay trong $6$ phút là $\dfrac{12\pi}{15} = \dfrac{4\pi}{5}$ rad nên quãng đường là $25 \cdot \dfrac{4\pi}{5} = 20\pi$ (m).
+V (h=>[ok(2*Math.PI/15*15,2*Math.PI),ok(h(0),55),ok(h(5),42.5),ok(25*2*6/15,20)])(t=>30+25*Math.sin(-Math.PI/2+2*Math.PI*t/15))
+#VD t4 GQ
+Q Cho góc $\alpha$ thỏa mãn $\tan \alpha + \cot \alpha = 3$. Tính $\tan^3 \alpha + \cot^3 \alpha$.
+A 18
+V 3**3-3*1*3
+E Đặt $a = \tan \alpha$, $b = \cot \alpha$ thì $a + b = 3$, $ab = 1$. Ta có $a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 27 - 3 \cdot 1 \cdot 3 = 18$.
+#VD t4 TD,GQ
+Q Tìm giá trị của tham số $m$ để biểu thức $P = 2\left(\sin^6 x + \cos^6 x\right) - m\left(\sin^4 x + \cos^4 x\right)$ có giá trị không đổi với mọi $x$.
+A 3
+V ints(m=>{const P=x=>2*(Math.sin(x)**6+Math.cos(x)**6)-m*(Math.sin(x)**4+Math.cos(x)**4);return [0.3,0.7,1.2,2].every(x=>Math.abs(P(x)-P(0))<1e-9)})[0]
+E Đặt $u = \sin^2 x \cos^2 x$. Ta có $\sin^4 x + \cos^4 x = 1 - 2u$ và $\sin^6 x + \cos^6 x = \left(\sin^2 x + \cos^2 x\right)^3 - 3u\left(\sin^2 x + \cos^2 x\right) = 1 - 3u$. Do đó $P = 2(1 - 3u) - m(1 - 2u) = (2 - m) + (2m - 6)u$. Giá trị của $P$ không đổi với mọi $x$ khi $2m - 6 = 0$, tức là $m = 3$.
+#VDC t5 TD,GQ
+Q Cho góc $\alpha$ thỏa mãn $\cos \alpha = 0,3$. Xét tổng gồm $21$ số hạng $T = \cos \alpha + \cos\left(\alpha + \dfrac{\pi}{10}\right) + \cos\left(\alpha + \dfrac{2\pi}{10}\right) + \ldots + \cos\left(\alpha + \dfrac{20\pi}{10}\right)$. Tính $T$.
+A 0,3
+V rd((a=>[...Array(21)].reduce((s,_,k)=>s+Math.cos(a+k*Math.PI/10),0))(Math.acos(0.3)),6)
+E Với mỗi $k = 0; 1; \ldots; 9$, hai số hạng $\cos\left(\alpha + \dfrac{k\pi}{10}\right)$ và $\cos\left(\alpha + \dfrac{(k + 10)\pi}{10}\right) = \cos\left(\alpha + \dfrac{k\pi}{10} + \pi\right)$ đối nhau nên có tổng bằng $0$. Vì vậy $20$ số hạng đầu có tổng bằng $0$. Số hạng cuối là $\cos(\alpha + 2\pi) = \cos \alpha$. Vậy $T = \cos \alpha = 0,3$.
+#VD t6 MH,GQ tt
+Q Một đồng hồ treo tường có kim giờ dài $6$ cm. Trong một khoảng thời gian, kim phút quét một góc lượng giác có số đo $-15\pi$. Cũng trong khoảng thời gian đó, đầu kim giờ vạch nên một cung tròn dài $b\pi$ cm. Tìm $b$.
+A 7,5
+V 6*2*(15/2)/12
+E Kim phút quay $\dfrac{15\pi}{2\pi} = 7,5$ vòng nên khoảng thời gian đó là $7,5$ giờ. Kim giờ quay một vòng hết $12$ giờ nên trong $7,5$ giờ quay góc có độ lớn $\dfrac{7,5}{12} \cdot 2\pi = \dfrac{5\pi}{4}$ rad. Độ dài cung là $6 \cdot \dfrac{5\pi}{4} = 7,5\pi$ (cm). Vậy $b = 7,5$.

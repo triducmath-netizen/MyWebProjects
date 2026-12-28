@@ -1,0 +1,316 @@
+@chapter Chương I. Số hữu tỉ
+@topic Bài 2. Cộng, trừ, nhân, chia số hữu tỉ
+@file bai-02-cong-tru-nhan-chia-so-huu
+@slug bai02-cong-tru-nhan-chia-so-huu-ti
+@hinh bai-02
+@t1 Cộng, trừ số hữu tỉ | Quy tắc cộng, trừ hai số hữu tỉ
+@t2 Nhân, chia số hữu tỉ | Quy tắc nhân, chia hai số hữu tỉ
+@t3 Bỏ dấu ngoặc, tính hợp lí | Quy tắc dấu ngoặc, tính chất của phép cộng và phép nhân
+@t4 Xét dấu, so sánh kết quả phép tính | Dấu của tổng, hiệu, tích, thương các số hữu tỉ
+@t5 Điền số vào sơ đồ, tìm số chưa biết | Quan hệ giữa các phép tính với số hữu tỉ
+@t6 Bài toán thực tế dùng phép tính với số hữu tỉ | Vận dụng bốn phép tính vào thực tế
+
+## tb CADBBDAC thực hiện bốn phép tính với số hữu tỉ, quy tắc dấu ngoặc, tính hợp lí và bài toán thực tế đơn giản.
+#NB t1 TD bm
+Q Kết quả của phép tính $-[3|8] + [1|4]$ là
+* $-[1|8]$
+- $-[2|12]$
+- $[1|8]$
+- $-[5|8]$
+V -3/8+1/4
+E Ta có $-[3|8] + [1|4] = [-3|8] + [2|8] = -[1|8]$. Phương án @2 do cộng tử với tử, mẫu với mẫu.
+#NB t2 TD bm
+Q Kết quả của phép tính $-[2|5] : [4|15]$ là
+* $-[3|2]$
+- $-[8|75]$
+- $[3|2]$
+- $-[2|3]$
+V -2/5/(4/15)
+E Ta có $-[2|5] : [4|15] = [-2|5] · [15|4] = [-30|20] = -[3|2]$. Phương án @2 do nhân mà không đảo phân số chia.
+#NB t3 TD
+Q Với các số hữu tỉ $a$, $b$, $c$ bất kì, biểu thức $a - (b - c)$ bằng
+* $a - b + c$
+- $a - b - c$
+- $a + b - c$
+- $a + b + c$
+V [(a,b,c)=>a-b+c,(a,b,c)=>a-b-c,(a,b,c)=>a+b-c,(a,b,c)=>a+b+c].map(f=>[[1,2,5],[0.5,-3,7]].every(t=>f(...t)===t[0]-(t[1]-t[2])))
+E Khi bỏ dấu ngoặc có dấu "$-$" đằng trước, ta đổi dấu các số hạng trong ngoặc: $a - (b - c) = a - b + c$. Phương án @2 quên đổi dấu của $c$.
+#TH t3 TD
+Q Để tính nhanh tổng $-[5|7] + 1,25 + [12|7] + 2,75$, cách nhóm nào sau đây hợp lí nhất?
+* $((-[5|7] + [12|7])) + (1,25 + 2,75)$
+- $((-[5|7] + 1,25)) + (([12|7] + 2,75))$
+- $((-[5|7] + 2,75)) + ((1,25 + [12|7]))$
+- $-(([5|7] + [12|7])) + (1,25 + 2,75)$
+E Nhóm các phân số cùng mẫu và các số thập phân có tổng là số nguyên: $((-[5|7] + [12|7])) + (1,25 + 2,75) = 1 + 4 = 5$. Phương án @4 đổi sai dấu của $[12|7]$.
+#TH t4 TD
+Q Cho hai số hữu tỉ $a > 0$ và $b < 0$. Khẳng định nào sau đây luôn đúng?
+* $a - b > 0$
+- $a + b > 0$
+- $a · b > 0$
+- $a : b > 0$
+V [(a,b)=>a-b>0,(a,b)=>a+b>0,(a,b)=>a*b>0,(a,b)=>a/b>0].map(f=>[[1,-3],[5,-0.2],[2,-2]].every(t=>f(...t)))
+E Vì $b < 0$ nên $-b > 0$, do đó $a - b = a + (-b) > 0$. Tích và thương của hai số khác dấu là số âm; tổng $a + b$ có thể âm, chẳng hạn $1 + (-3) = -2$.
+#TH t6 MH,GQ tt
+Q Trong $100$ g khoai tây khô có $11$ g nước; $6,6$ g protein; $0,3$ g chất béo; $75,1$ g glucid, còn lại là các chất khác. Khối lượng các chất khác trong $100$ g khoai tây khô là
+* $7$ g
+- $93$ g
+- $7,3$ g
+- $17$ g
+V Math.round((100-11-6.6-0.3-75.1)*1e6)/1e6
+E Tổng khối lượng bốn chất đã biết là $11 + 6,6 + 0,3 + 75,1 = 93$ (g). Khối lượng các chất khác là $100 - 93 = 7$ (g). Phương án @3 quên trừ chất béo.
+#TH t5 TD
+Q Cho sơ đồ trong hình vẽ, biết số ở mỗi vị trí hàng trên bằng tổng của hai số ở hàng dưới được nối với nó. Số cần điền vào dấu "?" là
+F {p:{a0:[0,0],b0:[2,0],c0:[4,0],a1:[1,1.2],b1:[3,1.2],t:[2,2.4]},sg:['a0 a1','b0 a1','b0 b1','c0 b1','a1 t','b1 t'],tx:[[0,-0.3,'0,5'],[2,-0.3,'−1,2'],[4,-0.3,'2,5'],[0.55,1.4,'−0,7'],[3.45,1.4,'1,3'],[2,2.75,'?']],dt:'a0 b0 c0 a1 b1 t'}
+* $0,6$
+- $2$
+- $-0,6$
+- $1,8$
+V Math.round((0.5-1.2-1.2+2.5)*1e6)/1e6
+E Hai số ở hàng giữa là $-0,7$ và $1,3$. Số cần điền là $-0,7 + 1,3 = 0,6$. Phương án @2 do cộng $0,7 + 1,3$.
+#TH t2 TD
+Q Viết số hữu tỉ $-[6|35]$ thành tích của hai số hữu tỉ, cách viết nào sau đây đúng?
+* $[2|-5] · [3|7]$
+- $[-2|5] · [-3|7]$
+- $[2|5] · [3|7]$
+- $[-6|5] · [7|1]$
+V [2/-5*3/7,-2/5*-3/7,2/5*3/7,-6/5*7].map(x=>Math.abs(x+6/35)<1e-9)
+E Ta có $[2|-5] · [3|7] = [-2|5] · [3|7] = -[6|35]$. Phương án @2 và @3 cho kết quả $[6|35]$; phương án @4 cho kết quả $-[42|5]$.
+#TH t3 TD
+Q Cho hai biểu thức $A = [7|9] · [5|13] + [7|9] · [8|13]$ và $B = [3|4] - (([3|4] - [2|5]))$.
++ $A = [7|9] · (([5|13] + [8|13]))$. || Áp dụng tính chất phân phối của phép nhân đối với phép cộng.
++ $A = [7|9]$. || Vì $[5|13] + [8|13] = 1$ nên $A = [7|9] · 1 = [7|9]$.
+- $B = [3|4] - [3|4] - [2|5]$. || Bỏ dấu ngoặc có dấu "$-$" đằng trước phải đổi dấu cả hai số hạng: $B = [3|4] - [3|4] + [2|5]$.
+- $A < B$. || Ta có $A = [7|9]$ và $B = [2|5]$. Vì $[7|9] > [1|2] > [2|5]$ nên $A > B$.
+V (()=>{const A=7/9*5/13+7/9*8/13,B=3/4-(3/4-2/5),e=(a,b)=>Math.abs(a-b)<1e-9;return [e(A,7/9*(5/13+8/13)),e(A,7/9),e(B,3/4-3/4-2/5),A<B]})()
+#TH t6 MH,GQ tt
+Q Một khinh khí cầu bay lên từ mặt đất theo chiều thẳng đứng với vận tốc $0,8$ m/s trong $40$ giây. Sau đó nó hạ độ cao với vận tốc $[5|9]$ m/s.
++ Sau $40$ giây đầu, khinh khí cầu cách mặt đất $32$ m. || Quãng đường bay lên là $0,8 · 40 = 32$ (m).
+- Trong $18$ giây hạ độ cao, khinh khí cầu xuống được $15$ m. || Quãng đường xuống là $[5|9] · 18 = 10$ (m).
++ Sau $18$ giây kể từ khi hạ độ cao, khinh khí cầu cách mặt đất $22$ m. || Độ cao là $32 - 10 = 22$ (m).
+- Khinh khí cầu cần đúng $32$ giây hạ độ cao để chạm mặt đất. || Thời gian cần là $32 : [5|9] = 32 · [9|5] = 57,6$ (giây).
+V (()=>{const e=(a,b)=>Math.abs(a-b)<1e-9;return [e(0.8*40,32),e(5/9*18,15),e(32-5/9*18,22),e(32/(5/9),32)]})()
+#TH t3 TD
+Q Biết $a + b = -[3|4]$. Tính giá trị của biểu thức $(a + 1,5) + (b - 0,25)$.
+A 0,5
+V -0.75+1.5-0.25
+E Đổi chỗ và nhóm các số hạng: $(a + b) + (1,5 - 0,25) = -0,75 + 1,25 = 0,5$.
+#TH t5 TD
+Q Số hữu tỉ $x$ nhân với $-[4|5]$ thì được $2$. Tìm $x$ (viết kết quả dưới dạng số thập phân).
+A -2,5
+V 2/(-4/5)
+E Ta có $x = 2 : ((-[4|5])) = 2 · ((-[5|4])) = -[5|2] = -2,5$.
+#VD t6 MH,GQ tt
+Q Một ngăn sách của thư viện dài $120$ cm. Người ta xếp vào ngăn các cuốn sách cùng loại, mỗi cuốn dày $2,5$ cm. Khi đã xếp được $30$ cuốn thì ngăn sách còn chứa thêm được nhiều nhất bao nhiêu cuốn như vậy?
+A 18
+V Math.floor((120-30*2.5)/2.5)
+E $30$ cuốn sách chiếm $30 · 2,5 = 75$ (cm). Phần còn trống dài $120 - 75 = 45$ (cm). Ta có $45 : 2,5 = 18$ nên xếp thêm được nhiều nhất $18$ cuốn.
+#TH t2 TD
+Q Biết $a · b = -[5|6]$. Tính giá trị của biểu thức $((3a)) · ((-2b))$.
+A 5
+V -6*(-5/6)
+E Dùng tính chất giao hoán và kết hợp: $(3a) · (-2b) = 3 · (-2) · (a · b) = -6 · ((-[5|6])) = 5$.
+
+## kha BACDCBDA tính hợp lí, bỏ dấu ngoặc nhiều lớp, xét dấu, hoàn thiện sơ đồ, bài toán cắt ảnh, giảm giá và nhiệt độ.
+#NB t2 TD bm
+Q Kết quả của phép tính $-0,7 : [3|2]$ là
+* $-[7|15]$
+- $-[21|20]$
+- $[7|15]$
+- $-[15|7]$
+V -0.7/1.5
+E Ta có $-0,7 : [3|2] = -[7|10] · [2|3] = -[14|30] = -[7|15]$. Phương án @2 do nhân thay vì chia.
+#TH t3 TD
+Q Bỏ dấu ngoặc trong biểu thức $x - [y - ((z - [1|2]))]$ ta được
+* $x - y + z - [1|2]$
+- $x - y - z + [1|2]$
+- $x - y + z + [1|2]$
+- $x - y - z - [1|2]$
+V [(x,y,z)=>x-y+z-0.5,(x,y,z)=>x-y-z+0.5,(x,y,z)=>x-y+z+0.5,(x,y,z)=>x-y-z-0.5].map(f=>[[1,2,5],[4,-3,7]].every(([x,y,z])=>f(x,y,z)===x-(y-(z-0.5))))
+E Ta có $x - [y - ((z - [1|2]))] = x - y + (z - [1|2]) = x - y + z - [1|2]$. Phương án @2 chỉ đổi dấu một lần cho cả dấu ngoặc trong.
+#TH t4 TD
+Q Không tính kết quả cụ thể, hãy cho biết biểu thức nào sau đây có giá trị âm.
+* $((-[7|9])) · ((-[4|5])) · ((-[1|3]))$
+- $((-[7|9])) · ((-[4|5])) : [1|3]$
+- $((-[7|9])) : ((-[4|5])) - ((-[1|3]))$
+- $[7|9] : ((-[4|5])) · ((-[1|3]))$
+V [-7/9*-4/5*-1/3,-7/9*-4/5*3,7/9*5/4+1/3,7/9/(-4/5)*(-1/3)].map(x=>x<0)
+E Tích của ba số âm là số âm nên phương án @1 âm. Phương án @2 và @4 có hai số âm trong phép nhân, chia nên kết quả dương; phương án @3 bằng số dương trừ số âm nên dương.
+#TH t6 MH,GQ tt
+Q Một chiếc áo có giá niêm yết $240$ nghìn đồng. Cửa hàng giảm $[1|4]$ giá niêm yết, sau đó giảm tiếp $[1|10]$ giá đã giảm. Giá bán của chiếc áo là
+* $162$ nghìn đồng
+- $156$ nghìn đồng
+- $180$ nghìn đồng
+- $216$ nghìn đồng
+V 240*3/4*9/10
+E Sau lần giảm thứ nhất, giá là $240 · [3|4] = 180$ (nghìn đồng). Sau lần thứ hai, giá là $180 · [9|10] = 162$ (nghìn đồng). Phương án @2 do tính cả hai lần giảm theo giá niêm yết.
+#VD t3 TD,GQ
+Q Biết $a + b = [2|3]$ và $c = -[3|5]$. Giá trị của biểu thức $a · c + b · c + 1$ bằng
+* $[3|5]$
+- $[7|5]$
+- $-[2|5]$
+- $[16|15]$
+V 2/3*(-3/5)+1
+E Ta có $a · c + b · c = (a + b) · c = [2|3] · ((-[3|5])) = -[2|5]$. Do đó biểu thức bằng $-[2|5] + 1 = [3|5]$. Phương án @3 quên cộng $1$.
+#VD t5 GT,TD
+Q Cho sơ đồ trong hình vẽ, biết số ở mỗi vị trí hàng trên bằng tích của hai số ở hàng dưới được nối với nó. Giá trị của $x$ là
+F {p:{a0:[0,0],b0:[2,0],c0:[4,0],a1:[1,1.2],b1:[3,1.2],t:[2,2.4]},sg:['a0 a1','b0 a1','b0 b1','c0 b1','a1 t','b1 t'],tx:[[0,-0.3,'−0,5'],[2,-0.3,'x',1],[4,-0.3,'4'],[2,2.75,'−18']],dt:'a0 b0 c0 a1 b1 t'}
+* $3$ hoặc $-3$
+- $9$
+- $-9$
+- $3$
+V [[3,-3],[9],[-9],[3]].map((s,i)=>s.every(x=>(-0.5*x)*(4*x)===-18)&&s.length===2)
+E Hai số ở hàng giữa là $-0,5 · x$ và $4 · x$. Số trên cùng là $(-0,5 · x) · (4 · x) = -2 · x · x = -18$ nên $x · x = 9$. Vậy $x = 3$ hoặc $x = -3$. Phương án @4 bỏ sót giá trị âm.
+#VD t2 TD
+Q Cho các số $-[3|2]$; $0,4$; $-5$; $[1|3]$. Chọn hai số khác nhau trong bốn số đó rồi nhân với nhau. Tích lớn nhất có thể nhận được là
+* $7,5$
+- $2$
+- $[2|15]$
+- $-0,5$
+V (()=>{const s=[-1.5,0.4,-5,1/3];let m=-99;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)m=Math.max(m,s[i]*s[j]);return m})()
+E Tích dương khi hai số cùng dấu. Hai số âm: $-[3|2] · (-5) = 7,5$. Hai số dương: $0,4 · [1|3] = [2|15]$. Các tích còn lại là số âm. Tích lớn nhất là $7,5$.
+#VD t5 TD
+Q Bạn Nam định nhân một số với $-[2|3]$ nhưng lại chia nhầm số đó cho $-[2|3]$ và được kết quả là $-[9|4]$. Kết quả đúng của phép nhân là
+* $-1$
+- $[3|2]$
+- $1$
+- $-[27|8]$
+V (-9/4)*(-2/3)*(-2/3)
+E Số đã cho là $-[9|4] · ((-[2|3])) = [3|2]$. Kết quả đúng là $[3|2] · ((-[2|3])) = -1$. Phương án @2 mới là số ban đầu.
+#VD t3 TD,GQ
+Q Cho biểu thức $M = 2,7 · x + 2,7 · y - 2,7 · 3$ với $x$, $y$ là các số hữu tỉ.
++ $M = 2,7 · (x + y - 3)$. || Áp dụng tính chất phân phối của phép nhân đối với phép cộng, phép trừ.
+- Khi $x + y = 13$ thì $M = 35,1$. || Khi đó $M = 2,7 · (13 - 3) = 27$.
++ Khi $x = 3 - y$ thì $M = 0$. || Khi đó $x + y - 3 = 0$ nên $M = 2,7 · 0 = 0$.
++ Khi $x + y < 3$ thì $M$ là số hữu tỉ âm. || Khi đó $x + y - 3 < 0$, nhân với $2,7 > 0$ được số âm.
+V (()=>{const M=(x,y)=>2.7*(x+y-3),e=(a,b)=>Math.abs(a-b)<1e-9;return [e(2.7*4+2.7*5-8.1,M(4,5)),e(M(6,7),35.1),e(M(3-1.3,1.3),0),[[1,1],[-4,2.5],[2.9,0]].every(t=>M(...t)<0)]})()
+#VD t6 MH,GQ tt
+Q Hai tấm ảnh kích thước $10$ cm × $15$ cm được in trên một tờ giấy ảnh kích thước $21,5$ cm × $28$ cm như hình vẽ (phần tô màu là hai tấm ảnh).
+F {u:14,p:{A:[0,0],B:[21.5,0],C:[21.5,28],D:[0,28],E:[15,0],F:[15,20],G:[0,20],H:[0,10],I:[15,10]},fill:['A E F G'],sg:['A B','B C','C D','D A','E F','F G','H I'],dm:['D C 21,5_cm 1.6','B C 28_cm -2.4','A E 15_cm -1.6','A H 10_cm 2.4','H G 10_cm 2.4']}
++ Diện tích của hai tấm ảnh là $300$ cm$^2$. || Diện tích hai tấm ảnh là $2 · 10 · 15 = 300$ (cm$^2$).
++ Diện tích phần giấy ảnh còn lại là $302$ cm$^2$. || Diện tích tờ giấy là $21,5 · 28 = 602$ (cm$^2$), phần còn lại là $602 - 300 = 302$ (cm$^2$).
+- Phần giấy còn lại cắt được thêm một tấm ảnh kích thước $10$ cm × $15$ cm nguyên vẹn. || Phần trống phía trên cao $28 - 20 = 8$ (cm), phần trống bên phải rộng $21,5 - 15 = 6,5$ (cm); cả hai đều nhỏ hơn $10$ cm nên không cắt được.
++ Diện tích hai tấm ảnh nhỏ hơn một nửa diện tích tờ giấy. || Một nửa diện tích tờ giấy là $602 : 2 = 301$ (cm$^2$) và $300 < 301$.
+V [2*10*15===300,21.5*28-300===302,28-20>=10||21.5-15>=10,300<21.5*28/2]
+#VD t6 MH,GQ tt
+Q Lúc $6$ giờ sáng nhiệt độ ở đỉnh núi là $-1,8$ °C. Đến $12$ giờ trưa nhiệt độ tăng thêm $7,5$ °C, sau đó cứ mỗi giờ nhiệt độ lại giảm $0,9$ °C. Lúc $17$ giờ cùng ngày, nhiệt độ ở đỉnh núi là bao nhiêu (°C)?
+A 1,2
+V Math.round((-1.8+7.5-0.9*5)*1e6)/1e6
+E Lúc $12$ giờ, nhiệt độ là $-1,8 + 7,5 = 5,7$ (°C). Từ $12$ giờ đến $17$ giờ là $5$ giờ, nhiệt độ giảm $0,9 · 5 = 4,5$ (°C). Nhiệt độ lúc $17$ giờ là $5,7 - 4,5 = 1,2$ (°C).
+#TH t3 TD
+Q Biết $a - b = 1,6$. Tính giá trị của biểu thức $([5|7] + b) - (([12|7] + a))$.
+A -2,6
+V 5/7-12/7-1.6
+E Bỏ dấu ngoặc: $[5|7] + b - [12|7] - a = (([5|7] - [12|7])) - (a - b) = -1 - 1,6 = -2,6$.
+#VDC t4 TD,GQ
+Q Tính tổng $S = [1|1 · 2] + [1|2 · 3] + [1|3 · 4] + … + [1|19 · 20]$ (viết kết quả dưới dạng số thập phân).
+M cần nhận ra quy luật tách mỗi phân số thành hiệu hai phân số
+A 0,95
+V Math.round([...Array(19).keys()].reduce((s,k)=>s+1/((k+1)*(k+2)),0)*1e9)/1e9
+E Mỗi số hạng tách được thành hiệu: $[1|1 · 2] = 1 - [1|2]$; $[1|2 · 3] = [1|2] - [1|3]$; …; $[1|19 · 20] = [1|19] - [1|20]$. Cộng lại, các số hạng ở giữa triệt tiêu: $S = 1 - [1|20] = [19|20] = 0,95$.
+#TH t1 TD
+Q Cho $x = -[7|4]$ và $y = 0,5$. Trên trục số, khoảng cách giữa điểm $x$ và điểm $y$ bằng bao nhiêu đơn vị?
+A 2,25
+V 0.5+7/4
+E Điểm $x$ nằm trước gốc O và cách O là $1,75$ đơn vị; điểm $y$ nằm sau O và cách O là $0,5$ đơn vị. Khoảng cách giữa hai điểm là $1,75 + 0,5 = 2,25$ đơn vị.
+
+## gioi ADBCDACB tính tổng, tích theo quy luật, tìm số nguyên để biểu thức nguyên, suy luận về dấu và bài toán thực tế nhiều bước.
+#TH t4 TD
+Q Cho ba số hữu tỉ $a$, $b$, $c$ khác $0$ thoả mãn $a · b > 0$ và $b · c < 0$. Khẳng định nào sau đây luôn đúng?
+* $a · c < 0$
+- $a + c < 0$
+- $a · b · c < 0$
+- $a > c$
+V (()=>{const s=[],v=[-2,-0.5,0.5,3];for(const a of v)for(const b of v)for(const c of v)if(a*b>0&&b*c<0)s.push([a,b,c]);return [([a,b,c])=>a*c<0,([a,b,c])=>a+c<0,([a,b,c])=>a*b*c<0,([a,b,c])=>a>c].map(f=>s.every(f))})()
+E Vì $a · b > 0$ nên $a$ cùng dấu với $b$; vì $b · c < 0$ nên $b$ khác dấu với $c$. Do đó $a$ khác dấu với $c$ và $a · c < 0$. Các khẳng định khác phụ thuộc vào dấu của $c$ hoặc độ lớn của các số.
+#VD t3 TD,GQ
+Q Giá trị của tích $P = ((1 - [1|2])) · ((1 - [1|3])) · ((1 - [1|4])) · … · ((1 - [1|50]))$ bằng
+M cần nhận ra quy luật rút gọn của tích $49$ thừa số
+* $[1|50]$
+- $[49|50]$
+- $[1|49]$
+- $[1|2]$
+V [...Array(49).keys()].reduce((p,k)=>p*(1-1/(k+2)),1)
+E Ta có $P = [1|2] · [2|3] · [3|4] · … · [49|50]$. Rút gọn tử của mỗi phân số với mẫu của phân số đứng trước, còn lại $P = [1|50]$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để tích $[7|n] · [n + 3|7]$ (với $n ≠ 0$) là một số nguyên?
+* $4$
+- $2$
+- $8$
+- $3$
+V [...Array(81).keys()].map(k=>k-40).filter(n=>n&&(n+3)%n===0).length
+E Tích bằng $[n + 3|n] = 1 + [3|n]$. Tích là số nguyên khi $n$ là ước của $3$: $n ∈ \{1; -1; 3; -3\}$. Vậy có $4$ số. Phương án @2 chỉ tính ước dương.
+#VD t2 TD
+Q Cho năm số $-2$; $-[3|4]$; $-[1|3]$; $[1|2]$; $6$. Chọn ba số khác nhau trong năm số đó rồi nhân với nhau. Tích nhỏ nhất có thể nhận được là
+* $-6$
+- $-12$
+- $-[1|2]$
+- $-9$
+V (()=>{const s=[-2,-0.75,-1/3,0.5,6];let m=99;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++)m=Math.min(m,s[i]*s[j]*s[k]);return m})()
+E Tích ba số âm khi có một hoặc ba thừa số âm. Ba thừa số âm: $-2 · ((-[3|4])) · ((-[1|3])) = -[1|2]$. Một thừa số âm và hai số dương: $-2 · [1|2] · 6 = -6$. Tích nhỏ nhất là $-6$. Phương án @2 do bỏ quên thừa số $[1|2]$.
+#VD t1 TD,GQ
+Q Cho ba số hữu tỉ $a$, $b$, $c$ thoả mãn $a + b = [1|2]$; $b + c = -[3|4]$; $c + a = [5|4]$. Tổng $a + b + c$ bằng
+* $[1|2]$
+- $1$
+- $2$
+- $[5|2]$
+V (0.5-0.75+1.25)/2
+E Cộng ba đẳng thức: $2 · (a + b + c) = [1|2] - [3|4] + [5|4] = 1$. Vậy $a + b + c = [1|2]$. Phương án @2 quên chia cho $2$.
+#VD t6 MH,GQ tt
+Q Một vòi nước chảy vào bể cạn, mỗi giờ được $[1|4]$ bể. Cùng lúc đó, một vòi khác tháo nước ra, mỗi giờ hết $[1|6]$ bể. Sau $3$ giờ, người ta đóng vòi tháo. Kể từ lúc đó, cần thêm bao lâu để bể đầy?
+* $3$ giờ
+- $4$ giờ
+- $9$ giờ
+- $2$ giờ
+V Math.round((1-3*(1/4-1/6))/(1/4)*1e9)/1e9
+E Khi mở cả hai vòi, mỗi giờ lượng nước tăng $[1|4] - [1|6] = [1|12]$ (bể). Sau $3$ giờ có $3 · [1|12] = [1|4]$ (bể). Phần còn thiếu là $1 - [1|4] = [3|4]$ (bể). Thời gian cần thêm là $[3|4] : [1|4] = 3$ (giờ).
+#VD t4 TD
+Q Cho hai số hữu tỉ $a$ và $b$ được biểu diễn trên trục số như hình vẽ. Khẳng định nào sau đây đúng?
+F {so:{a:-1,b:1,n:1,p:{a:-0.75,b:0.4}}}
+* $a · b > a$
+- $a + b > 0$
+- $a : b > -1$
+- $a - b > a$
+V (()=>{const a=-0.75,b=0.4;return [a*b>a,a+b>0,a/b>-1,a-b>a]})()
+E Theo hình vẽ, $-1 < a < 0 < b < 1$ và điểm $a$ cách gốc O xa hơn điểm $b$. Vì $b < 1$ và $a < 0$ nên $a · b > a · 1 = a$. Phương án @2 sai vì $a + b < 0$; phương án @3 sai vì $-a > b$ nên $a : b < -1$; phương án @4 sai vì $a - b < a$.
+#VDC t3 TD,GQ
+Q Người ta viết dãy số hữu tỉ: số đầu tiên là $3$; từ số thứ hai, mỗi số bằng $1$ trừ đi nghịch đảo của số đứng ngay trước nó. Số thứ $2026$ của dãy là
+* $3$
+- $[2|3]$
+- $-[1|2]$
+- $-3$
+V (()=>{const s=[[3,1]];const g=[3,2/3,-1/2];return Math.round(g[2025%3]*1e9)/1e9})()
+E Số thứ hai: $1 - [1|3] = [2|3]$. Số thứ ba: $1 - 1 : [2|3] = 1 - [3|2] = -[1|2]$. Số thứ tư: $1 - 1 : ((-[1|2])) = 1 + 2 = 3$. Dãy lặp lại sau mỗi $3$ số. Vì $2026 = 3 · 675 + 1$ nên số thứ $2026$ bằng số đầu tiên, tức là $3$.
+#VD t4 TD,GQ
+Q Cho biểu thức $A = [n|n + 1] · [n + 1|n + 2]$ với $n$ là số tự nhiên khác $0$.
++ $A = [n|n + 2]$. || Rút gọn thừa số $n + 1$ ở tử và mẫu.
++ $A = 1 - [2|n + 2]$. || Ta có $[n|n + 2] = [n + 2|n + 2] - [2|n + 2] = 1 - [2|n + 2]$.
+- Có giá trị của $n$ để $A > 1$. || Vì $[2|n + 2] > 0$ nên $A = 1 - [2|n + 2] < 1$ với mọi $n$.
++ Số $n$ nhỏ nhất để $A > 0,9$ là $n = 19$. || $A > 0,9$ khi $[2|n + 2] < [1|10] = [2|20]$, tức là $n + 2 > 20$, $n > 18$. Số $n$ nhỏ nhất là $19$.
+V (()=>{const A=n=>n/(n+1)*(n+1)/(n+2),N=[...Array(100).keys()].map(k=>k+1),e=(a,b)=>Math.abs(a-b)<1e-9;return [N.every(n=>e(A(n),n/(n+2))),N.every(n=>e(A(n),1-2/(n+2))),N.some(n=>A(n)>1),N.find(n=>A(n)>0.9+1e-9)===19]})()
+#VD t6 MH,GQ tt
+Q Một bể cá đang chứa $90$ lít nước, bằng $[3|5]$ dung tích của bể. Mỗi ngày nước trong bể bay hơi và hao hụt $1,5$ lít.
++ Dung tích của bể là $150$ lít. || Dung tích của bể là $90 : [3|5] = 90 · [5|3] = 150$ (lít).
+- Cần đổ thêm $50$ lít để bể đầy. || Lượng nước cần thêm là $150 - 90 = 60$ (lít).
++ Sau $10$ ngày không thêm nước, lượng nước còn lại bằng một nửa dung tích bể. || Lượng nước còn lại là $90 - 1,5 · 10 = 75$ (lít), bằng một nửa của $150$ lít.
+- Nếu không thêm nước thì sau $30$ ngày lượng nước còn lại bằng $[1|4]$ dung tích bể. || Lượng nước còn lại là $90 - 1,5 · 30 = 45$ (lít), bằng $[45|150] = [3|10]$ dung tích bể.
+V (()=>{const V=90/(3/5),e=(a,b)=>Math.abs(a-b)<1e-9;return [e(V,150),e(V-90,50),e(90-15,V/2),e(90-45,V/4)]})()
+#VD t3 TD
+Q Biết $a + b + c = -4$ và $a · m = 6$; $b · m = -9$; $c · m = 5$. Tìm số hữu tỉ $m$ (viết kết quả dưới dạng số thập phân).
+A -0,5
+V (6-9+5)/-4
+E Cộng ba đẳng thức: $a · m + b · m + c · m = (a + b + c) · m = 6 - 9 + 5 = 2$. Do đó $-4 · m = 2$ nên $m = 2 : (-4) = -0,5$.
+#VD t1 TD,GQ
+Q Tính giá trị của biểu thức $T = 1 - 2 + 3 - 4 + … + 99 - 100 + [1|2] + [1|2] + … + [1|2]$, trong đó có $24$ số hạng $[1|2]$.
+A -38
+V (()=>{let t=0;for(let k=1;k<=100;k++)t+=k%2?k:-k;return t+12})()
+E Nhóm $(1 - 2) + (3 - 4) + … + (99 - 100)$ có $50$ nhóm, mỗi nhóm bằng $-1$ nên tổng là $-50$. Tổng của $24$ số hạng $[1|2]$ là $24 · [1|2] = 12$. Vậy $T = -50 + 12 = -38$.
+#VD t6 MH,GQ tt
+Q Hai tổ công nhân cùng sửa một đoạn đường. Nếu làm một mình, tổ I sửa xong trong $6$ ngày, tổ II sửa xong trong $4$ ngày. Tổ I làm một mình trong $1$ ngày rồi hai tổ cùng làm. Hỏi sau khi cùng làm bao nhiêu ngày thì đoạn đường được sửa xong?
+A 2
+V Math.round((1-1/6)/(1/6+1/4)*1e9)/1e9
+E Mỗi ngày tổ I làm được $[1|6]$ đoạn đường, tổ II làm được $[1|4]$ đoạn đường. Sau $1$ ngày, phần còn lại là $1 - [1|6] = [5|6]$. Mỗi ngày cả hai tổ làm được $[1|6] + [1|4] = [5|12]$. Thời gian cùng làm là $[5|6] : [5|12] = 2$ (ngày).
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ để biểu thức $[2|3] · ((x - [1|2]))$ có giá trị lớn hơn $-2$ và nhỏ hơn $[7|3]$?
+A 6
+V [...Array(41).keys()].map(k=>k-20).filter(x=>2/3*(x-0.5)>-2+1e-9&&2/3*(x-0.5)<7/3-1e-9).length
+E Nhân với $[3|2]$ (là số dương) thì thứ tự không đổi: $x - [1|2]$ lớn hơn $-2 · [3|2] = -3$ và nhỏ hơn $[7|3] · [3|2] = 3,5$. Do đó $x$ lớn hơn $-2,5$ và nhỏ hơn $4$. Các số nguyên $x$ là $-2$; $-1$; $0$; $1$; $2$; $3$. Vậy có $6$ số.

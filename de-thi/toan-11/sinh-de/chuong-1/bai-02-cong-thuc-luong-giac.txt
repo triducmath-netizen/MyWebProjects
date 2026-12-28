@@ -1,0 +1,320 @@
+@chapter Chương I. Hàm số lượng giác và phương trình lượng giác
+@topic Bài 2. Công thức lượng giác
+@file bai-02-cong-thuc-luong-giac
+@slug bai2-cong-thuc-luong-giac
+@hinh bai-02
+@t1 Dùng công thức cộng | Công thức cộng của sin, côsin, tang
+@t2 Dùng công thức nhân đôi, công thức hạ bậc | Công thức nhân đôi và công thức hạ bậc
+@t3 Biến đổi tích thành tổng | Công thức biến đổi tích thành tổng
+@t4 Biến đổi tổng thành tích | Công thức biến đổi tổng thành tích
+@t5 Rút gọn biểu thức, hệ thức trong tam giác | Phối hợp các công thức lượng giác
+@t6 Bài toán thực tế dùng công thức lượng giác | Vận dụng công thức lượng giác vào thực tiễn
+
+## tb DBACCABD công thức cộng, công thức nhân đôi, biến đổi tích thành tổng và tổng thành tích, bài toán sóng âm, dao động và đo chiều cao.
+#NB t1 TD
+Q Với mọi góc lượng giác $a$, $b$, khẳng định nào sau đây đúng?
+* $\cos(a - b) = \cos a \cos b + \sin a \sin b$
+- $\cos(a - b) = \cos a \cos b - \sin a \sin b$
+- $\sin(a + b) = \sin a \cos b - \cos a \sin b$
+- $\sin(a - b) = \cos a \cos b - \sin a \sin b$
+V ((a,b,s,c)=>[ok(c(a-b),c(a)*c(b)+s(a)*s(b)),ok(c(a-b),c(a)*c(b)-s(a)*s(b)),ok(s(a+b),s(a)*c(b)-c(a)*s(b)),ok(s(a-b),c(a)*c(b)-s(a)*s(b))])(0.7,1.9,Math.sin,Math.cos)
+E Theo công thức cộng, $\cos(a - b) = \cos a \cos b + \sin a \sin b$. Phương án @2 là khai triển của $\cos(a + b)$.
+#NB t2 TD
+Q Với mọi góc lượng giác $a$, khẳng định nào sau đây sai?
+* $\cos 2a = 1 - 2\cos^2 a$
+- $\sin 2a = 2\sin a \cos a$
+- $\cos 2a = \cos^2 a - \sin^2 a$
+- $\cos 2a = 2\cos^2 a - 1$
+V ((a,s,c)=>[!ok(c(2*a),1-2*c(a)**2),!ok(s(2*a),2*s(a)*c(a)),!ok(c(2*a),c(a)**2-s(a)**2),!ok(c(2*a),2*c(a)**2-1)])(0.7,Math.sin,Math.cos)
+E Công thức nhân đôi: $\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1 = 1 - 2\sin^2 a$. Khẳng định ở phương án @1 viết nhầm $\sin^2 a$ thành $\cos^2 a$ nên sai.
+#NB t4 TD
+Q Với mọi góc lượng giác $u$, $v$, biểu thức $\sin u + \sin v$ bằng
+* $2\sin \dfrac{u + v}{2} \cos \dfrac{u - v}{2}$
+- $2\cos \dfrac{u + v}{2} \sin \dfrac{u - v}{2}$
+- $2\cos \dfrac{u + v}{2} \cos \dfrac{u - v}{2}$
+- $-2\sin \dfrac{u + v}{2} \sin \dfrac{u - v}{2}$
+V ((p,q,s,c,t)=>[2*s(p)*c(q),2*c(p)*s(q),2*c(p)*c(q),-2*s(p)*s(q)].map(v=>ok(v,t)))(0.95,-0.25,Math.sin,Math.cos,Math.sin(0.7)+Math.sin(1.2))
+E Đây là công thức biến đổi tổng thành tích của hai sin: $\sin u + \sin v = 2\sin \dfrac{u + v}{2} \cos \dfrac{u - v}{2}$. Phương án @2 là công thức của $\sin u - \sin v$; phương án @3 là công thức của $\cos u + \cos v$.
+#TH t1 GQ
+Q Biết $\sin a = \dfrac{3}{5}$ và $0 < a < \dfrac{\pi}{2}$. Giá trị của $\sin\left(a + \dfrac{\pi}{3}\right)$ bằng
+* $\dfrac{3 + 4\sqrt{3}}{10}$
+- $\dfrac{3 - 4\sqrt{3}}{10}$
+- $\dfrac{4 + 3\sqrt{3}}{10}$
+- $\dfrac{4 - 3\sqrt{3}}{10}$
+V (r=>[(3+4*r)/10,(3-4*r)/10,(4+3*r)/10,(4-3*r)/10].map(v=>ok(v,Math.sin(Math.asin(0.6)+Math.PI/3))))(Math.sqrt(3))
+E Vì $0 < a < \dfrac{\pi}{2}$ nên $\cos a = \sqrt{1 - \dfrac{9}{25}} = \dfrac{4}{5}$. Do đó $\sin\left(a + \dfrac{\pi}{3}\right) = \sin a \cos \dfrac{\pi}{3} + \cos a \sin \dfrac{\pi}{3} = \dfrac{3}{5} \cdot \dfrac{1}{2} + \dfrac{4}{5} \cdot \dfrac{\sqrt{3}}{2} = \dfrac{3 + 4\sqrt{3}}{10}$. Phương án @3 đổi chỗ $\sin \dfrac{\pi}{3}$ và $\cos \dfrac{\pi}{3}$.
+#TH t2 GQ
+Q Biết $\cos a = -\dfrac{1}{4}$. Giá trị của $\cos 2a$ bằng
+* $-\dfrac{7}{8}$
+- $\dfrac{7}{8}$
+- $-\dfrac{1}{2}$
+- $-\dfrac{9}{8}$
+V [-7/8,7/8,-1/2,-9/8].map(v=>ok(v,2/16-1))
+E Ta có $\cos 2a = 2\cos^2 a - 1 = 2 \cdot \dfrac{1}{16} - 1 = -\dfrac{7}{8}$. Phương án @2 dùng nhầm công thức $1 - 2\cos^2 a$; phương án @3 lấy $2\cos a$.
+#TH t3 GQ
+Q Với mọi số thực $x$, tích $\cos 3x \cos x$ bằng
+* $\dfrac{1}{2}\left(\cos 2x + \cos 4x\right)$
+- $\dfrac{1}{2}\left(\cos 2x - \cos 4x\right)$
+- $\dfrac{1}{2}\left(\sin 2x + \sin 4x\right)$
+- $\cos 2x + \cos 4x$
+V [x=>(Math.cos(2*x)+Math.cos(4*x))/2,x=>(Math.cos(2*x)-Math.cos(4*x))/2,x=>(Math.sin(2*x)+Math.sin(4*x))/2,x=>Math.cos(2*x)+Math.cos(4*x)].map(f=>same(f,x=>Math.cos(3*x)*Math.cos(x)))
+E Áp dụng $\cos a \cos b = \dfrac{1}{2}\left[\cos(a - b) + \cos(a + b)\right]$ với $a = 3x$, $b = x$, ta được $\cos 3x \cos x = \dfrac{1}{2}(\cos 2x + \cos 4x)$. Phương án @2 là kết quả của $\sin 3x \sin x$; phương án @4 quên hệ số $\dfrac{1}{2}$.
+#TH t1 GQ
+Q Biết $\tan a = 2$ và $\tan b = 3$. Giá trị của $\tan(a + b)$ bằng
+* $-1$
+- $1$
+- $5$
+- $\dfrac{5}{7}$
+V (2+3)/(1-2*3)
+E Ta có $\tan(a + b) = \dfrac{\tan a + \tan b}{1 - \tan a \tan b} = \dfrac{2 + 3}{1 - 2 \cdot 3} = -1$. Phương án @4 lấy nhầm mẫu số là $1 + \tan a \tan b$; phương án @3 chỉ cộng hai giá trị tang.
+#TH t6 MH,GQ tt
+Q Một thiết bị nhận được âm có phương trình $f_1(t) = 3\sin t$ và phát lại âm có phương trình $f_2(t) = 3\cos t$. Âm kết hợp $f(t) = f_1(t) + f_2(t)$ được viết dưới dạng $f(t) = k\sin(t + \varphi)$ với $k > 0$ và $-\pi \le \varphi \le \pi$. Khẳng định nào sau đây đúng?
+* $k = 3\sqrt{2}$ và $\varphi = \dfrac{\pi}{4}$
+- $k = 6$ và $\varphi = \dfrac{\pi}{4}$
+- $k = 3\sqrt{2}$ và $\varphi = -\dfrac{\pi}{4}$
+- $k = 3$ và $\varphi = \dfrac{\pi}{2}$
+V [[3*Math.SQRT2,1/4],[6,1/4],[3*Math.SQRT2,-1/4],[3,1/2]].map(([k,p])=>same(t=>k*Math.sin(t+p*Math.PI),t=>3*Math.sin(t)+3*Math.cos(t)))
+E Ta có $3\sin t + 3\cos t = 3\sqrt{2}\left(\sin t \cos \dfrac{\pi}{4} + \cos t \sin \dfrac{\pi}{4}\right) = 3\sqrt{2}\sin\left(t + \dfrac{\pi}{4}\right)$. Phương án @2 cộng hai biên độ; phương án @3 ứng với $3\sin t - 3\cos t$.
+#TH t2 TD,GQ
+Q Cho góc $a$ thỏa mãn $\sin a = \dfrac{1}{3}$ và $\dfrac{\pi}{2} < a < \pi$. Xét tính đúng sai của các khẳng định sau:
++ $\cos a = -\dfrac{2\sqrt{2}}{3}$. || Vì $\dfrac{\pi}{2} < a < \pi$ nên $\cos a < 0$, $\cos a = -\sqrt{1 - \dfrac{1}{9}} = -\dfrac{2\sqrt{2}}{3}$.
+- $\sin 2a = \dfrac{4\sqrt{2}}{9}$. || $\sin 2a = 2\sin a \cos a = 2 \cdot \dfrac{1}{3} \cdot \left(-\dfrac{2\sqrt{2}}{3}\right) = -\dfrac{4\sqrt{2}}{9}$.
++ $\cos 2a = \dfrac{7}{9}$. || $\cos 2a = 1 - 2\sin^2 a = 1 - \dfrac{2}{9} = \dfrac{7}{9}$.
++ $\tan 2a = -\dfrac{4\sqrt{2}}{7}$. || $\tan 2a = \dfrac{\sin 2a}{\cos 2a} = -\dfrac{4\sqrt{2}}{9} : \dfrac{7}{9} = -\dfrac{4\sqrt{2}}{7}$.
+V ((a,r)=>[ok(Math.cos(a),-2*r/3),ok(Math.sin(2*a),4*r/9),ok(Math.cos(2*a),7/9),ok(Math.tan(2*a),-4*r/7)])(Math.PI-Math.asin(1/3),Math.SQRT2)
+#TH t6 MH,GQ tt
+Q Một chiếc phao trên mặt hồ chịu đồng thời hai dao động có phương trình $x_1(t) = 2\cos\left(\dfrac{\pi}{3}t + \dfrac{\pi}{6}\right)$ và $x_2(t) = 2\cos\left(\dfrac{\pi}{3}t - \dfrac{\pi}{6}\right)$, trong đó $t$ tính bằng giây, $x_1$, $x_2$ tính bằng xentimét. Dao động tổng hợp của phao là $x(t) = x_1(t) + x_2(t)$. Xét tính đúng sai của các khẳng định sau:
++ Tại thời điểm $t = 1$, ta có $x_1 = 0$ cm. || Với $t = 1$, $x_1 = 2\cos\left(\dfrac{\pi}{3} + \dfrac{\pi}{6}\right) = 2\cos \dfrac{\pi}{2} = 0$.
++ $x(t) = 4\cos \dfrac{\pi t}{3} \cos \dfrac{\pi}{6}$. || Áp dụng $\cos u + \cos v = 2\cos \dfrac{u + v}{2}\cos \dfrac{u - v}{2}$ với $\dfrac{u + v}{2} = \dfrac{\pi t}{3}$, $\dfrac{u - v}{2} = \dfrac{\pi}{6}$, rồi nhân với $2$.
+- Biên độ của dao động tổng hợp bằng $4$ cm. || Vì $\cos \dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$ nên $x(t) = 2\sqrt{3}\cos \dfrac{\pi t}{3}$, biên độ bằng $2\sqrt{3}$ cm.
++ Tại thời điểm $t = 3$, ta có $x = -2\sqrt{3}$ cm. || Với $t = 3$, $x = 2\sqrt{3}\cos \pi = -2\sqrt{3}$.
+V ((f,g)=>[ok(f(1),0),same(t=>f(t)+g(t),t=>4*Math.cos(Math.PI*t/3)*Math.cos(Math.PI/6)),ok(f(0)+g(0),4),ok(f(3)+g(3),-2*Math.sqrt(3))])(t=>2*Math.cos(Math.PI*t/3+Math.PI/6),t=>2*Math.cos(Math.PI*t/3-Math.PI/6))
+#TH t2 GQ
+Q Biết $\sin a + \cos a = 1,2$. Tính giá trị của $\sin 2a$.
+A 0,44
+V rd(1.2*1.2-1,6)
+E Bình phương hai vế: $\sin^2 a + \cos^2 a + 2\sin a \cos a = 1,44$, hay $1 + \sin 2a = 1,44$. Vậy $\sin 2a = 0,44$.
+#VD t1 GQ
+Q Biết $\tan\left(a + \dfrac{\pi}{4}\right) = 3$. Tính giá trị của $\tan a$.
+A 0,5
+V rd(Math.tan(Math.atan(3)-Math.PI/4),6)
+E Ta có $a = \left(a + \dfrac{\pi}{4}\right) - \dfrac{\pi}{4}$ nên $\tan a = \dfrac{\tan\left(a + \frac{\pi}{4}\right) - \tan \frac{\pi}{4}}{1 + \tan\left(a + \frac{\pi}{4}\right)\tan \frac{\pi}{4}} = \dfrac{3 - 1}{1 + 3} = 0,5$.
+#TH t4 GQ
+Q Khi biểu thức có nghĩa, $\dfrac{\sin 5x + \sin 3x}{\cos 5x + \cos 3x} = \tan(kx)$ với $k$ là một số nguyên dương. Tìm $k$.
+A 4
+V ints(k=>[0.1,0.2,0.33].every(x=>ok(Math.tan(k*x),(Math.sin(5*x)+Math.sin(3*x))/(Math.cos(5*x)+Math.cos(3*x)))),1,20)[0]
+E Biến đổi tổng thành tích: $\sin 5x + \sin 3x = 2\sin 4x \cos x$, $\cos 5x + \cos 3x = 2\cos 4x \cos x$. Do đó biểu thức bằng $\dfrac{2\sin 4x \cos x}{2\cos 4x \cos x} = \tan 4x$. Vậy $k = 4$.
+#VD t6 MH,GQ tt
+Q Bạn An đứng cách một cột cờ $6$ m. Gọi $H$ là điểm trên cột cờ ngang tầm mắt $O$ của An, $B$ là điểm trên cột cao hơn $H$ là $2$ m, $A$ là đỉnh cột (hình bên). Biết góc $HOA$ gấp đôi góc $HOB$. Tính độ dài đoạn $HA$ (đơn vị: mét).
+F {u:46,p:{O:[0,0,'w'],H:[6,0,'se'],B:[6,2,'e'],A:[6,4.5,'ne']},sg:['O H','O B','O A','H A'],an:['O H A v'],dm:['O H 6_m -0.5','H B 2_m -0.7']}
+A 4,5
+V rd(6*Math.tan(2*Math.atan(2/6)),6)
+E Đặt $\widehat{HOB} = \beta$ thì $\tan \beta = \dfrac{HB}{OH} = \dfrac{1}{3}$ và $\widehat{HOA} = 2\beta$. Ta có $\tan 2\beta = \dfrac{2\tan \beta}{1 - \tan^2 \beta} = \dfrac{\frac{2}{3}}{1 - \frac{1}{9}} = \dfrac{3}{4}$. Vậy $HA = OH \cdot \tan 2\beta = 6 \cdot \dfrac{3}{4} = 4,5$ (m).
+
+## kha ACBDADCB phối hợp công thức cộng, công thức nhân đôi, hạ bậc, biến đổi tích và tổng, hệ thức trong tam giác, bài toán âm phím điện thoại, ném bóng và thiết kế mảnh vườn.
+#TH t3 TD,GQ
+Q Với mọi góc lượng giác $a$, $b$, tích $\cos(a + b)\cos(a - b)$ bằng
+* $\cos^2 a - \sin^2 b$
+- $\cos^2 a - \cos^2 b$
+- $\sin^2 a - \sin^2 b$
+- $\cos^2 a + \sin^2 b$
+V ((a,b,s,c)=>[c(a)**2-s(b)**2,c(a)**2-c(b)**2,s(a)**2-s(b)**2,c(a)**2+s(b)**2].map(v=>ok(v,c(a+b)*c(a-b))))(0.7,1.9,Math.sin,Math.cos)
+E Ta có $\cos(a + b)\cos(a - b) = \dfrac{1}{2}(\cos 2b + \cos 2a) = \dfrac{1}{2}\left(1 - 2\sin^2 b + 2\cos^2 a - 1\right) = \cos^2 a - \sin^2 b$. Phương án @3 là kết quả của $\sin(a + b)\sin(a - b)$.
+#TH t1 GQ
+Q Biết $\cos a = -\dfrac{12}{13}$ và $\pi < a < \dfrac{3\pi}{2}$. Giá trị của $\tan\left(a + \dfrac{\pi}{4}\right)$ bằng
+* $\dfrac{17}{7}$
+- $\dfrac{7}{17}$
+- $-\dfrac{17}{7}$
+- $-\dfrac{7}{17}$
+V [17/7,7/17,-17/7,-7/17].map(v=>ok(v,Math.tan(Math.PI+Math.acos(12/13)+Math.PI/4)))
+E Vì $\pi < a < \dfrac{3\pi}{2}$ nên $\sin a = -\sqrt{1 - \dfrac{144}{169}} = -\dfrac{5}{13}$, $\tan a = \dfrac{5}{12}$. Do đó $\tan\left(a + \dfrac{\pi}{4}\right) = \dfrac{\tan a + 1}{1 - \tan a} = \dfrac{17}{12} : \dfrac{7}{12} = \dfrac{17}{7}$. Phương án @2 xuất hiện khi lấy nhầm $\sin a > 0$; phương án @3 sai dấu của kết quả.
+#VD t2 GQ,TD
+Q Biết $\sin a - \cos a = \dfrac{1}{3}$. Giá trị của $\cos 4a$ bằng
+* $-\dfrac{47}{81}$
+- $\dfrac{47}{81}$
+- $-\dfrac{7}{9}$
+- $\dfrac{17}{81}$
+V [-47/81,47/81,-7/9,17/81].map(v=>ok(v,1-2*(1-1/9)**2))
+E Bình phương hai vế: $1 - \sin 2a = \dfrac{1}{9}$ nên $\sin 2a = \dfrac{8}{9}$. Do đó $\cos 4a = 1 - 2\sin^2 2a = 1 - 2 \cdot \dfrac{64}{81} = -\dfrac{47}{81}$. Phương án @4 là $1 - \sin^2 2a$, quên hệ số $2$; phương án @2 dùng nhầm công thức $2\sin^2 2a - 1$.
+#TH t4 GQ
+Q Với mọi số thực $x$, hiệu $\cos 7x - \cos 3x$ bằng
+* $-2\sin 5x \sin 2x$
+- $2\sin 5x \sin 2x$
+- $2\cos 5x \cos 2x$
+- $-2\sin 10x \sin 4x$
+V [x=>-2*Math.sin(5*x)*Math.sin(2*x),x=>2*Math.sin(5*x)*Math.sin(2*x),x=>2*Math.cos(5*x)*Math.cos(2*x),x=>-2*Math.sin(10*x)*Math.sin(4*x)].map(f=>same(f,x=>Math.cos(7*x)-Math.cos(3*x)))
+E Ta có $\cos u - \cos v = -2\sin \dfrac{u + v}{2}\sin \dfrac{u - v}{2}$. Với $u = 7x$, $v = 3x$, ta được $\cos 7x - \cos 3x = -2\sin 5x \sin 2x$. Phương án @2 quên dấu trừ; phương án @4 quên chia đôi các góc.
+#NB t2 TD
+Q Với mọi số thực $x$, biểu thức $\sin^2 3x$ bằng
+* $\dfrac{1 - \cos 6x}{2}$
+- $\dfrac{1 + \cos 6x}{2}$
+- $\dfrac{1 - \cos 3x}{2}$
+- $1 - \cos 6x$
+V [x=>(1-Math.cos(6*x))/2,x=>(1+Math.cos(6*x))/2,x=>(1-Math.cos(3*x))/2,x=>1-Math.cos(6*x)].map(f=>same(f,x=>Math.sin(3*x)**2))
+E Công thức hạ bậc $\sin^2 a = \dfrac{1 - \cos 2a}{2}$ với $a = 3x$ cho $\sin^2 3x = \dfrac{1 - \cos 6x}{2}$. Phương án @2 là $\cos^2 3x$.
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ có $\cos A = \dfrac{3}{5}$ và $\cos B = \dfrac{5}{13}$. Giá trị của $\cos C$ bằng
+N câu biến đổi góc trong tam giác, hình không thêm dữ kiện
+* $\dfrac{33}{65}$
+- $-\dfrac{33}{65}$
+- $\dfrac{63}{65}$
+- $-\dfrac{63}{65}$
+V [33/65,-33/65,63/65,-63/65].map(v=>ok(v,-Math.cos(Math.acos(0.6)+Math.acos(5/13))))
+E Vì $A$, $B$ là góc của tam giác nên $\sin A = \dfrac{4}{5}$, $\sin B = \dfrac{12}{13}$. Ta có $\cos C = -\cos(A + B) = -\left(\cos A \cos B - \sin A \sin B\right) = -\left(\dfrac{15}{65} - \dfrac{48}{65}\right) = \dfrac{33}{65}$. Phương án @2 quên dấu trừ trong $\cos C = -\cos(A + B)$.
+#TH t6 MH,GQ tt
+Q Khi nhấn một phím trên điện thoại, bàn phím tạo ra sóng âm $y = \sin(2\pi f_1 t) + \sin(2\pi f_2 t)$, trong đó $f_1$, $f_2$ là tần số thấp và tần số cao ứng với phím đó, $t$ là thời gian tính bằng giây. Phím số $5$ có $f_1 = 770$ Hz và $f_2 = 1336$ Hz. Khi nhấn phím số $5$, sóng âm được viết dưới dạng tích là
+* $y = 2\sin(2106\pi t)\cos(566\pi t)$
+- $y = 2\cos(2106\pi t)\sin(566\pi t)$
+- $y = 2\sin(1053\pi t)\cos(283\pi t)$
+- $y = 2\sin(4212\pi t)\cos(1132\pi t)$
+V [t=>2*Math.sin(2106*Math.PI*t)*Math.cos(566*Math.PI*t),t=>2*Math.cos(2106*Math.PI*t)*Math.sin(566*Math.PI*t),t=>2*Math.sin(1053*Math.PI*t)*Math.cos(283*Math.PI*t),t=>2*Math.sin(4212*Math.PI*t)*Math.cos(1132*Math.PI*t)].map(f=>[0.0011,0.0023,0.0037].every(t=>Math.abs(f(t)-Math.sin(1540*Math.PI*t)-Math.sin(2672*Math.PI*t))<1e-7))
+E Sóng âm là $y = \sin(1540\pi t) + \sin(2672\pi t)$. Ta có $\dfrac{1540 + 2672}{2} = 2106$ và $\dfrac{2672 - 1540}{2} = 566$ nên $y = 2\sin(2106\pi t)\cos(566\pi t)$. Phương án @4 quên chia đôi; phương án @3 quên thừa số $2$ trong $2\pi f t$.
+#VD t5 GQ
+Q Khi biểu thức có nghĩa, $\dfrac{\sin 2x + \sin x}{1 + \cos 2x + \cos x}$ bằng
+* $\tan x$
+- $\cot x$
+- $\tan 2x$
+- $2\tan x$
+V [x=>Math.tan(x),x=>1/Math.tan(x),x=>Math.tan(2*x),x=>2*Math.tan(x)].map(f=>[0.3,0.9,1.3].every(x=>ok(f(x),(Math.sin(2*x)+Math.sin(x))/(1+Math.cos(2*x)+Math.cos(x)))))
+E Tử số: $2\sin x \cos x + \sin x = \sin x(2\cos x + 1)$. Mẫu số: $1 + 2\cos^2 x - 1 + \cos x = \cos x(2\cos x + 1)$. Vậy biểu thức bằng $\dfrac{\sin x}{\cos x} = \tan x$.
+#VD t1 TD,GQ
+Q Cho hai góc $a$, $b$ thuộc khoảng $\left(0; \dfrac{\pi}{2}\right)$ thỏa mãn $\tan a = \dfrac{1}{2}$ và $\tan b = \dfrac{1}{3}$. Xét tính đúng sai của các khẳng định sau:
++ $\tan(a + b) = 1$. || $\tan(a + b) = \dfrac{\frac{1}{2} + \frac{1}{3}}{1 - \frac{1}{2} \cdot \frac{1}{3}} = \dfrac{5}{6} : \dfrac{5}{6} = 1$.
+- $a + b = \dfrac{5\pi}{4}$. || Vì $0 < a + b < \pi$ và $\tan(a + b) = 1$ nên $a + b = \dfrac{\pi}{4}$.
++ $\sin 2a = \dfrac{4}{5}$. || $\cos^2 a = \dfrac{1}{1 + \tan^2 a} = \dfrac{4}{5}$ nên $\sin 2a = 2\sin a \cos a = 2\tan a \cos^2 a = 2 \cdot \dfrac{1}{2} \cdot \dfrac{4}{5} = \dfrac{4}{5}$.
+- $\tan(2a + b) = \dfrac{15}{13}$. || $\tan 2a = \dfrac{1}{1 - \frac{1}{4}} = \dfrac{4}{3}$ nên $\tan(2a + b) = \dfrac{\frac{4}{3} + \frac{1}{3}}{1 - \frac{4}{3} \cdot \frac{1}{3}} = \dfrac{5}{3} : \dfrac{5}{9} = 3$. Giá trị $\dfrac{15}{13}$ xuất hiện khi lấy nhầm mẫu là $1 + \tan 2a \tan b$.
+V ((a,b)=>[ok(Math.tan(a+b),1),ok(a+b,5*Math.PI/4),ok(Math.sin(2*a),0.8),ok(Math.tan(2*a+b),15/13)])(Math.atan(1/2),Math.atan(1/3))
+#VD t6 MH,GQ tt
+Q Một quả bóng được ném lên từ mặt đất với vận tốc ban đầu $v_0 = 20$ m/s theo phương tạo với mặt đất góc $\alpha$ $(0° < \alpha < 90°)$. Bỏ qua sức cản của không khí, khoảng cách từ vị trí ném đến điểm quả bóng chạm đất được tính bởi công thức $R = \dfrac{2v_0^2 \sin \alpha \cos \alpha}{g}$ (m), lấy $g = 10$ m/s$^2$. Xét tính đúng sai của các khẳng định sau:
+F {u:42,p:{O:[0,0,'sw'],P:[1.7,1.7],Q:[7.6,0],K:[7,0,'s!']},fn:[{f:'x-x*x/7',a:0,b:7}],sg:['O Q'],vc:['O P'],an:['Q O P α 0.8'],dm:['O K R -0.8']}
++ $R = 40\sin 2\alpha$. || $R = \dfrac{v_0^2 \cdot 2\sin \alpha \cos \alpha}{g} = \dfrac{400\sin 2\alpha}{10} = 40\sin 2\alpha$.
++ Khi $\alpha = 15°$, quả bóng chạm đất cách vị trí ném $20$ m. || $R = 40\sin 30° = 20$ (m).
++ Ném bóng theo góc $30°$ hay góc $60°$ thì $R$ như nhau. || $40\sin 60° = 40\sin 120°$ vì $60°$ và $120°$ là hai góc bù nhau.
+- Quả bóng có thể chạm đất cách vị trí ném $45$ m. || Vì $\sin 2\alpha \le 1$ nên $R \le 40$; giá trị lớn nhất $40$ m đạt được khi $\alpha = 45°$. Do đó không thể ném xa $45$ m.
+V (R=>[ok(R(20),40*Math.sin(40*Math.PI/180)),ok(R(15),20),ok(R(30),R(60)),R(45)>=45])(d=>2*400*Math.sin(d*Math.PI/180)*Math.cos(d*Math.PI/180)/10)
+#VD t2 GQ,TD
+Q Biết $\cos 2a = 0,28$ và $\pi < a < \dfrac{3\pi}{2}$. Tính giá trị của biểu thức $P = 10(\sin a + \cos a)$.
+A -14
+V rd((a=>10*(Math.sin(a)+Math.cos(a)))(Math.PI+Math.acos(0.28)/2),6)
+E Ta có $\sin^2 a = \dfrac{1 - \cos 2a}{2} = 0,36$ và $\cos^2 a = \dfrac{1 + \cos 2a}{2} = 0,64$. Vì $\pi < a < \dfrac{3\pi}{2}$ nên $\sin a = -0,6$, $\cos a = -0,8$. Vậy $P = 10(-0,6 - 0,8) = -14$.
+#TH t3 GQ
+Q Biết $\sin(a + b) = 0,7$ và $\sin(a - b) = 0,1$. Tính giá trị của $\sin a \cos b$.
+A 0,4
+V rd((0.7+0.1)/2,6)
+E Theo công thức biến đổi tích thành tổng, $\sin a \cos b = \dfrac{1}{2}\left[\sin(a - b) + \sin(a + b)\right] = \dfrac{1}{2}(0,1 + 0,7) = 0,4$.
+#VD t3 TD,GQ
+Q Biết rằng với mọi số thực $x$, biểu thức $P = 4\cos x \cos\left(x - \dfrac{\pi}{3}\right)$ luôn viết được dưới dạng $P = m + n\cos\left(2x - \dfrac{\pi}{3}\right)$, trong đó $m$, $n$ là các số nguyên. Tính $m + 2n$.
+A 5
+V (P=>{const S=P(Math.PI/6),D=P(2*Math.PI/3);const m=(S+D)/2,n=(S-D)/2;return rd(m+2*n,6)})(x=>4*Math.cos(x)*Math.cos(x-Math.PI/3))
+E Biến đổi tích thành tổng: $P = 2\left[\cos \dfrac{\pi}{3} + \cos\left(2x - \dfrac{\pi}{3}\right)\right] = 1 + 2\cos\left(2x - \dfrac{\pi}{3}\right)$. Vậy $m = 1$, $n = 2$ và $m + 2n = 5$.
+#VD t6 MH,GQ tt
+Q Bác Tâm có mảnh đất hình nửa hình tròn tâm $O$ bán kính $10$ m. Bác muốn rào một vườn rau hình chữ nhật $ABCD$ có cạnh $AB$ nằm trên đường kính, hai đỉnh $C$, $D$ nằm trên nửa đường tròn (hình bên). Tính diện tích lớn nhất của vườn rau (đơn vị: mét vuông).
+F {u:42,cv:[{x:'4*Math.cos(t)',y:'4*Math.sin(t)',a:0,b:3.14159265}],p:{O:[0,0,'s'],E:[-4,0],G:[4,0],A:[-3.2,0,'s'],B:[3.2,0,'s'],C:[3.2,2.4,'ne'],D:[-3.2,2.4,'nw']},fill:['A B C D'],sg:['E G','B C','C D','D A','O C'],an:['B O C α 0.8'],tx:[[1.0,1.5,'10 m']]}
+A 100
+V 100*Math.max(...[...Array(901)].map((_,i)=>Math.sin(2*i/10*Math.PI/180)))
+E Đặt $\widehat{BOC} = \alpha$ $(0° < \alpha < 90°)$. Khi đó $BC = 10\sin \alpha$, $OB = 10\cos \alpha$, $AB = 20\cos \alpha$. Diện tích vườn rau là $S = AB \cdot BC = 200\sin \alpha \cos \alpha = 100\sin 2\alpha \le 100$. Dấu bằng xảy ra khi $\sin 2\alpha = 1$, tức là $\alpha = 45°$. Vậy diện tích lớn nhất là $100$ m$^2$.
+
+## gioi BADCDBCA biến đổi biểu thức nhiều bước, hệ thức giữa hai góc, nhận dạng tam giác, giá trị lớn nhất, bài toán tổng hợp dao động, góc nhìn và đo chiều cao tháp.
+#TH t4 GQ
+Q Với mọi số thực $x$, tổng $\sin x + \sin 2x + \sin 3x$ bằng
+* $\sin 2x(2\cos x + 1)$
+- $\sin 2x(2\sin x + 1)$
+- $\cos 2x(2\cos x + 1)$
+- $2\sin 2x \cos x$
+V [x=>Math.sin(2*x)*(2*Math.cos(x)+1),x=>Math.sin(2*x)*(2*Math.sin(x)+1),x=>Math.cos(2*x)*(2*Math.cos(x)+1),x=>2*Math.sin(2*x)*Math.cos(x)].map(f=>same(f,x=>Math.sin(x)+Math.sin(2*x)+Math.sin(3*x)))
+E Ta có $\sin x + \sin 3x = 2\sin 2x \cos x$ nên tổng bằng $2\sin 2x \cos x + \sin 2x = \sin 2x(2\cos x + 1)$. Phương án @4 quên cộng số hạng $\sin 2x$; phương án @3 là kết quả của $\cos x + \cos 2x + \cos 3x$.
+#VD t1 TD,GQ
+Q Cho hai góc $a$, $b$ thỏa mãn $a + b = \dfrac{\pi}{4}$ và $\tan a$, $\tan b$ đều xác định. Giá trị của $(1 + \tan a)(1 + \tan b)$ bằng
+* $2$
+- $1$
+- $4$
+- $0$
+V rd((1+Math.tan(0.3))*(1+Math.tan(Math.PI/4-0.3)),6)
+E Từ $\tan(a + b) = 1$ suy ra $\tan a + \tan b = 1 - \tan a \tan b$. Do đó $(1 + \tan a)(1 + \tan b) = 1 + (\tan a + \tan b) + \tan a \tan b = 1 + 1 = 2$.
+#VD t2 GQ
+Q Với mọi số thực $x$, biểu thức $\sin^4 x + \cos^4 x$ bằng
+* $\dfrac{3}{4} + \dfrac{1}{4}\cos 4x$
+- $\dfrac{3}{4} - \dfrac{1}{4}\cos 4x$
+- $\dfrac{1}{2} + \dfrac{1}{2}\cos 4x$
+- $1 - \dfrac{1}{4}\cos 4x$
+V [[3/4,1/4],[3/4,-1/4],[1/2,1/2],[1,-1/4]].map(([p,q])=>same(x=>p+q*Math.cos(4*x),x=>Math.sin(x)**4+Math.cos(x)**4))
+E Ta có $\sin^4 x + \cos^4 x = 1 - 2\sin^2 x \cos^2 x = 1 - \dfrac{1}{2}\sin^2 2x = 1 - \dfrac{1}{2} \cdot \dfrac{1 - \cos 4x}{2} = \dfrac{3}{4} + \dfrac{1}{4}\cos 4x$. Phương án @2 sai dấu khi hạ bậc $\sin^2 2x$.
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ thỏa mãn $\sin A = 2\sin B \cos C$. Khẳng định nào sau đây đúng?
+* Tam giác $ABC$ cân tại $A$
+- Tam giác $ABC$ cân tại $B$
+- Tam giác $ABC$ cân tại $C$
+- Tam giác $ABC$ vuông tại $A$
+N hình vẽ sẽ làm lộ dạng của tam giác
+V ((A,B,C)=>[ok(Math.sin(A),2*Math.sin(B)*Math.cos(C)),ok(Math.sin(B),2*Math.sin(A)*Math.cos(B)),ok(Math.sin(C),2*Math.sin(C)*Math.cos(A)),ok(1,2*Math.sin(B)*Math.cos(1.2))])(Math.PI-2,1,1)
+E Vì $\sin A = \sin(B + C) = \sin B \cos C + \cos B \sin C$ nên giả thiết tương đương $\cos B \sin C - \sin B \cos C = 0$, hay $\sin(C - B) = 0$. Do $-\pi < C - B < \pi$ nên $C = B$. Vậy tam giác $ABC$ cân tại $A$.
+#VD t1 GQ,TD
+Q Biết $\cos(a + b) = \dfrac{1}{3}$ và $\cos(a - b) = \dfrac{1}{2}$. Giá trị của $\tan a \tan b$ bằng
+* $\dfrac{1}{5}$
+- $5$
+- $-\dfrac{1}{5}$
+- $\dfrac{1}{6}$
+V [1/5,5,-1/5,1/6].map(v=>ok(v,(1/2-1/3)/(1/2+1/3)))
+E Ta có $\sin a \sin b = \dfrac{1}{2}\left[\cos(a - b) - \cos(a + b)\right] = \dfrac{1}{12}$ và $\cos a \cos b = \dfrac{1}{2}\left[\cos(a - b) + \cos(a + b)\right] = \dfrac{5}{12}$. Vậy $\tan a \tan b = \dfrac{1}{12} : \dfrac{5}{12} = \dfrac{1}{5}$. Phương án @2 lấy tỉ số ngược lại.
+#VD t3 TD,GQ
+Q Giá trị lớn nhất của biểu thức $P = \sin\left(x + \dfrac{\pi}{3}\right)\sin\left(x - \dfrac{\pi}{3}\right)$ khi $x$ thay đổi bằng
+* $\dfrac{1}{4}$
+- $\dfrac{3}{4}$
+- $1$
+- $\dfrac{1}{2}$
+V (m=>[1/4,3/4,1,1/2].map(v=>ok(v,rd(m,8))))(Math.max(...[...Array(361)].map((_,i)=>Math.sin(i*Math.PI/180+Math.PI/3)*Math.sin(i*Math.PI/180-Math.PI/3))))
+E Biến đổi tích thành tổng: $P = \dfrac{1}{2}\left(\cos \dfrac{2\pi}{3} - \cos 2x\right) = -\dfrac{1}{4} - \dfrac{1}{2}\cos 2x$. Vì $\cos 2x \ge -1$ nên $P \le -\dfrac{1}{4} + \dfrac{1}{2} = \dfrac{1}{4}$, dấu bằng xảy ra khi $\cos 2x = -1$, chẳng hạn $x = \dfrac{\pi}{2}$. Phương án @2 lấy nhầm $\cos \dfrac{2\pi}{3} = \dfrac{1}{2}$.
+#VD t6 MH,GQ tt
+Q Một vật nhỏ gắn trên máy rung tham gia đồng thời hai dao động điều hoà có phương trình $x_1(t) = 4\cos\left(2t + \dfrac{\pi}{6}\right)$ (cm) và $x_2(t) = 4\cos\left(2t - \dfrac{\pi}{2}\right)$ (cm). Dao động tổng hợp $x(t) = x_1(t) + x_2(t)$ có biên độ và pha ban đầu lần lượt là
+* $4$ cm và $-\dfrac{\pi}{6}$
+- $8$ cm và $-\dfrac{\pi}{6}$
+- $4$ cm và $-\dfrac{\pi}{3}$
+- $4\sqrt{3}$ cm và $-\dfrac{\pi}{6}$
+V [[4,-1/6],[8,-1/6],[4,-1/3],[4*Math.sqrt(3),-1/6]].map(([A,p])=>same(t=>A*Math.cos(2*t+p*Math.PI),t=>4*Math.cos(2*t+Math.PI/6)+4*Math.cos(2*t-Math.PI/2)))
+E Đặt $u = 2t + \dfrac{\pi}{6}$, $v = 2t - \dfrac{\pi}{2}$ thì $\dfrac{u + v}{2} = 2t - \dfrac{\pi}{6}$, $\dfrac{u - v}{2} = \dfrac{\pi}{3}$. Do đó $x(t) = 4 \cdot 2\cos\left(2t - \dfrac{\pi}{6}\right)\cos \dfrac{\pi}{3} = 4\cos\left(2t - \dfrac{\pi}{6}\right)$. Phương án @2 cộng hai biên độ; phương án @3 cộng hai pha mà quên chia đôi.
+#VD t2 TD,GQ
+Q Với $0 < x < \dfrac{\pi}{4}$, biểu thức $\sqrt{2 + \sqrt{2 + 2\cos 4x}}$ bằng
+* $2\cos x$
+- $2\sin x$
+- $2\cos 2x$
+- $\sqrt{2}\cos x$
+V [x=>2*Math.cos(x),x=>2*Math.sin(x),x=>2*Math.cos(2*x),x=>Math.SQRT2*Math.cos(x)].map(f=>[0.1,0.4,0.7].every(x=>ok(f(x),Math.sqrt(2+Math.sqrt(2+2*Math.cos(4*x))))))
+E Ta có $2 + 2\cos 4x = 4\cos^2 2x$. Vì $0 < 2x < \dfrac{\pi}{2}$ nên $\cos 2x > 0$ và $\sqrt{2 + 2\cos 4x} = 2\cos 2x$. Khi đó $\sqrt{2 + 2\cos 2x} = \sqrt{4\cos^2 x} = 2\cos x$ (vì $\cos x > 0$).
+#VD t1 TD,GQ
+M các ý là đẳng thức đúng với mọi x và giá trị lớn nhất, phải biến đổi
+Q Cho biểu thức $f(x) = \sin x + \sqrt{3}\cos x$ với $x \in ℝ$. Xét tính đúng sai của các khẳng định sau:
+- $f(x) = 2\sin\left(x + \dfrac{\pi}{6}\right)$ với mọi $x$. || $f(x) = 2\left(\sin x \cos \dfrac{\pi}{3} + \cos x \sin \dfrac{\pi}{3}\right) = 2\sin\left(x + \dfrac{\pi}{3}\right)$, không phải $2\sin\left(x + \dfrac{\pi}{6}\right)$.
++ $f(x) = 2\cos\left(x - \dfrac{\pi}{6}\right)$ với mọi $x$. || $2\cos\left(x - \dfrac{\pi}{6}\right) = 2\left(\cos x \cdot \dfrac{\sqrt{3}}{2} + \sin x \cdot \dfrac{1}{2}\right) = \sqrt{3}\cos x + \sin x$.
++ $\left[f(x)\right]^2 = 2 + 2\cos\left(2x - \dfrac{\pi}{3}\right)$ với mọi $x$. || Từ ý b, $\left[f(x)\right]^2 = 4\cos^2\left(x - \dfrac{\pi}{6}\right) = 2\left[1 + \cos\left(2x - \dfrac{\pi}{3}\right)\right]$.
+- Giá trị lớn nhất của $f(x)$ bằng $1 + \sqrt{3}$. || Vì $f(x) = 2\cos\left(x - \dfrac{\pi}{6}\right) \le 2$, dấu bằng xảy ra khi $x = \dfrac{\pi}{6}$, nên giá trị lớn nhất là $2$. Hai số hạng $\sin x$ và $\cos x$ không đồng thời bằng $1$.
+V (f=>[same(f,x=>2*Math.sin(x+Math.PI/6)),same(f,x=>2*Math.cos(x-Math.PI/6)),same(x=>f(x)**2,x=>2+2*Math.cos(2*x-Math.PI/3)),ok(rd(Math.max(...[...Array(361)].map((_,i)=>f(i*Math.PI/180))),8),1+Math.sqrt(3))])(x=>Math.sin(x)+Math.sqrt(3)*Math.cos(x))
+#VD t6 MH,GQ tt
+Q Một bức tranh treo thẳng đứng trên tường có mép dưới $B$ cao hơn tầm mắt người xem $1$ m và mép trên $A$ cao hơn tầm mắt $3$ m. Người xem đứng cách tường $x$ mét $(x > 0)$, mắt ở vị trí $O$; $H$ là hình chiếu của $O$ trên tường (hình bên). Gọi $\varphi = \widehat{AOB}$ là góc nhìn bức tranh. Xét tính đúng sai của các khẳng định sau:
+F {u:52,p:{O:[0,0,'w'],H:[3.4,0,'se'],B:[3.4,1.1,'e'],A:[3.4,3.3,'ne']},sg:['O H','O B','O A','H A'],an:['O H A v','B O A φ 1.1'],dm:['O H x -0.4','H B 1_m -0.6','H A 3_m -2.1']}
++ $\tan \widehat{HOA} = \dfrac{3}{x}$. || Tam giác $OHA$ vuông tại $H$ nên $\tan \widehat{HOA} = \dfrac{HA}{OH} = \dfrac{3}{x}$.
++ $\tan \varphi = \dfrac{2x}{x^2 + 3}$. || $\varphi = \widehat{HOA} - \widehat{HOB}$ nên $\tan \varphi = \dfrac{\frac{3}{x} - \frac{1}{x}}{1 + \frac{3}{x} \cdot \frac{1}{x}} = \dfrac{2x}{x^2 + 3}$.
++ Khi $x = 3$ thì $\tan \varphi = \dfrac{1}{2}$. || $\tan \varphi = \dfrac{2 \cdot 3}{9 + 3} = \dfrac{1}{2}$.
+- Khi $x = \sqrt{3}$ thì $\varphi = 60°$. || $\tan \varphi = \dfrac{2\sqrt{3}}{3 + 3} = \dfrac{\sqrt{3}}{3}$ nên $\varphi = 30°$.
+V (p=>[ok(Math.tan(Math.atan2(3,2)),3/2),[0.5,1,2,5].every(x=>ok(Math.tan(p(x)),2*x/(x*x+3))),ok(Math.tan(p(3)),0.5),ok(p(Math.sqrt(3))*180/Math.PI,60)])(x=>Math.atan(3/x)-Math.atan(1/x))
+#VD t2 GQ
+Q Biết $\sin 2a = 0,6$. Tính giá trị của $\sin^6 a + \cos^6 a$.
+A 0,73
+V rd((a=>Math.sin(a)**6+Math.cos(a)**6)(Math.asin(0.6)/2),8)
+E Ta có $\sin^6 a + \cos^6 a = \left(\sin^2 a + \cos^2 a\right)^3 - 3\sin^2 a \cos^2 a\left(\sin^2 a + \cos^2 a\right) = 1 - \dfrac{3}{4}\sin^2 2a = 1 - \dfrac{3}{4} \cdot 0,36 = 0,73$.
+#VDC t5 TD,GQ
+Q Xét tất cả các tam giác $ABC$. Tìm giá trị lớn nhất của biểu thức $P = \cos A + \cos B + \cos C$.
+N bài toán xét mọi tam giác, không có một hình cụ thể
+A 1,5
+V rd((()=>{let m=-9;for(let i=1;i<179;i++)for(let j=1;i+j<180;j++){const r=Math.PI/180;m=Math.max(m,Math.cos(i*r)+Math.cos(j*r)-Math.cos((i+j)*r))}return m})(),8)
+E Ta có $\cos A + \cos B = 2\cos \dfrac{A + B}{2}\cos \dfrac{A - B}{2} = 2\sin \dfrac{C}{2}\cos \dfrac{A - B}{2} \le 2\sin \dfrac{C}{2}$ (vì $\sin \dfrac{C}{2} > 0$ và $\cos \dfrac{A - B}{2} \le 1$). Do đó $P \le 2\sin \dfrac{C}{2} + 1 - 2\sin^2 \dfrac{C}{2} = \dfrac{3}{2} - 2\left(\sin \dfrac{C}{2} - \dfrac{1}{2}\right)^2 \le \dfrac{3}{2}$. Dấu bằng xảy ra khi $A = B$ và $\sin \dfrac{C}{2} = \dfrac{1}{2}$, tức là tam giác $ABC$ đều. Vậy giá trị lớn nhất của $P$ là $1,5$.
+#VD t3 GQ
+Q Biết rằng với mọi số thực $x$, ta có $\sin x \sin\left(\dfrac{\pi}{3} - x\right)\sin\left(\dfrac{\pi}{3} + x\right) = k\sin 3x$ với $k$ là hằng số. Tìm $k$.
+A 0,25
+V rd((x=>Math.sin(x)*Math.sin(Math.PI/3-x)*Math.sin(Math.PI/3+x)/Math.sin(3*x))(0.4),8)
+E Ta có $\sin\left(\dfrac{\pi}{3} - x\right)\sin\left(\dfrac{\pi}{3} + x\right) = \dfrac{1}{2}\left(\cos 2x - \cos \dfrac{2\pi}{3}\right) = \dfrac{1}{2}\cos 2x + \dfrac{1}{4}$. Nhân với $\sin x$: $\dfrac{1}{2}\sin x \cos 2x + \dfrac{1}{4}\sin x = \dfrac{1}{4}\left[\sin(-x) + \sin 3x\right] + \dfrac{1}{4}\sin x = \dfrac{1}{4}\sin 3x$. Vậy $k = 0,25$.
+#VD t6 MH,GQ tt
+Q Một tháp quan sát thẳng đứng có ba cửa sổ $A$, $B$, $C$ nằm trên cùng một đường thẳng đứng $HC$. Một người đứng cách tháp $18$ m, mắt ở vị trí $O$ ngang với điểm $H$ của tháp (hình bên). Người đó đo được $\widehat{HOA} = \widehat{AOB} = \widehat{BOC}$ và $HA = 6$ m. Tính độ dài đoạn $HC$ (đơn vị: mét).
+F {u:11,p:{O:[0,0,'w'],H:[18,0,'se'],A:[18,6,'e'],B:[18,13.5,'e'],C:[18,26,'e']},sg:['O H','O A','O B','O C','H C'],an:['O H C v'],dm:['O H 18_m -2','H A 6_m -2.4']}
+A 26
+V rd(18*Math.tan(3*Math.atan(6/18)),6)
+E Đặt $\widehat{HOA} = \beta$ thì $\tan \beta = \dfrac{6}{18} = \dfrac{1}{3}$. Ta có $\tan 2\beta = \dfrac{\frac{2}{3}}{1 - \frac{1}{9}} = \dfrac{3}{4}$ và $\tan 3\beta = \tan(2\beta + \beta) = \dfrac{\frac{3}{4} + \frac{1}{3}}{1 - \frac{3}{4} \cdot \frac{1}{3}} = \dfrac{13}{12} : \dfrac{3}{4} = \dfrac{13}{9}$. Vậy $HC = OH \cdot \tan 3\beta = 18 \cdot \dfrac{13}{9} = 26$ (m).

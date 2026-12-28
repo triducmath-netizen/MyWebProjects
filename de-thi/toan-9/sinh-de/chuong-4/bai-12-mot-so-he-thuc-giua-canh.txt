@@ -1,0 +1,356 @@
+@chapter Chương IV. Hệ thức lượng trong tam giác vuông
+@topic Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+@file bai-12-mot-so-he-thuc-giua-canh
+@slug bai12-mot-so-he-thuc-giua-canh-goc
+@hinh bai-12
+@t1 Hệ thức giữa cạnh huyền và cạnh góc vuông | Cạnh góc vuông bằng cạnh huyền nhân sin góc đối hoặc côsin góc kề
+@t2 Hệ thức giữa hai cạnh góc vuông | Cạnh góc vuông bằng cạnh góc vuông kia nhân tang góc đối hoặc côtang góc kề
+@t3 Giải tam giác vuông | Tìm các cạnh, các góc còn lại của tam giác vuông
+@t4 Kẻ đường cao để tính trong tam giác, tứ giác | Tạo tam giác vuông rồi dùng hệ thức cạnh và góc
+@t5 Bài toán hình học tổng hợp | Kết hợp nhiều tam giác vuông
+@t6 Bài toán thực tế | Đo chiều cao, khoảng cách, góc trong thực tế
+
+## tb BADCCADB hệ thức giữa cạnh và góc trong tam giác vuông, giải tam giác vuông và bài toán thực tế về thang, bóng nắng, máy bay, tàu ngầm.
+#NB t1 TD
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = a$, $AC = b$, $AB = c$ (hình vẽ). Hệ thức nào sau đây đúng?
+F tv(4,3,{ab:'c',ac:'b',bc:'a'})
+* $b = a · \sin B$
+- $b = a · \cos B$
+- $b = a · \tan B$
+- $b = c · \sin B$
+V ((a,b,c,B)=>[a*sn(B),a*cs(B),a*tn(B),c*sn(B)].map(v=>ok(v,b)))(5,3,4,at(3/4))
+E Cạnh góc vuông bằng cạnh huyền nhân với sin góc đối: $b = a · \sin B$. Phương án @2 là hệ thức tính $c$.
+#NB t2 TD
+Q Cho tam giác $MNP$ vuông tại $M$ (hình vẽ). Hệ thức nào sau đây đúng?
+F tv(3,4,{n:'M N P'})
+* $MN = MP · \cot N$
+- $MN = MP · \tan N$
+- $MN = MP · \cot P$
+- $MN = MP · \sin P$
+V ((x,y,N,P)=>[y/tn(N),y*tn(N),y/tn(P),y*sn(P)].map(v=>ok(v,x)))(3,4,at(4/3),at(3/4))
+E Cạnh góc vuông bằng cạnh góc vuông kia nhân với côtang góc kề. Góc $N$ kề với cạnh $MN$ nên $MN = MP · \cot N$.
+#NB t3 TD
+Q Biết trước yếu tố nào sau đây thì chưa giải được tam giác $ABC$ vuông tại $A$?
+N Câu hỏi khái niệm, không cần hình.
+* Số đo hai góc nhọn
+- Độ dài hai cạnh góc vuông
+- Độ dài cạnh huyền và số đo một góc nhọn
+- Độ dài một cạnh góc vuông và cạnh huyền
+E Muốn giải tam giác vuông cần biết hai cạnh, hoặc một cạnh và một góc nhọn. Nếu chỉ biết hai góc nhọn thì có vô số tam giác đồng dạng với nhau, không tìm được độ dài các cạnh.
+#TH t1 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 12$ cm, $\widehat{B} = 30°$ (hình vẽ). Độ dài cạnh $AC$ là
+F tv(5.2,3,{bc:'12 cm',an:['A B C 30° 1.1']})
+* $6$ cm
+- $6\sqrt{3}$ cm
+- $4\sqrt{3}$ cm
+- $24$ cm
+V [6,6*sq(3),4*sq(3),24].map(v=>ok(v,12*sn(30)))
+E Ta có $AC = BC · \sin B = 12 · \sin 30° = 6$ (cm). Phương án @2 là độ dài cạnh $AB$.
+#TH t2 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 5$ cm, $\widehat{B} = 60°$ (hình vẽ). Độ dài cạnh $AC$ là
+F tv(2.5,4.33,{ab:'5 cm',an:['A B C 60°']})
+* $5\sqrt{3}$ cm
+- $\dfrac{5\sqrt{3}}{3}$ cm
+- $\dfrac{5\sqrt{3}}{2}$ cm
+- $10$ cm
+V [5*sq(3),5*sq(3)/3,5*sq(3)/2,10].map(v=>ok(v,5*tn(60)))
+E Ta có $AC = AB · \tan B = 5 · \tan 60° = 5\sqrt{3}$ (cm). Phương án @4 là độ dài cạnh huyền $BC$.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 7$ cm, $BC = 14$ cm (hình vẽ). Số đo góc $C$ là
+F tv(2.4,4.157,{ab:'7 cm',bc:'14 cm',an:['A C B - 0.9']})
+* $30°$
+- $60°$
+- $45°$
+- $35°$
+V [30,60,45,35].map(v=>ok(v,rd(as(7/14),6)))
+E Ta có $\sin C = \dfrac{AB}{BC} = \dfrac{7}{14} = \dfrac{1}{2}$ nên $\widehat{C} = 30°$. Phương án @2 là số đo góc $B$.
+#TH t6 MH,GQ tt
+Q Một chiếc thang dài $4$ m dựa vào tường thẳng đứng. Để an toàn, thang cần tạo với mặt đất một góc $65°$ (hình vẽ). Khi đó chân thang cách tường khoảng bao nhiêu mét (làm tròn đến chữ số thập phân thứ hai)?
+F tv(1.9,4.075,{n:'H A B',bc:'4 m',an:['H A B 65°']})
+* $1,69$ m
+- $3,63$ m
+- $8,58$ m
+- $1,87$ m
+V rd(4*cs(65),2)
+E Khoảng cách từ chân thang đến tường là cạnh góc vuông kề với góc $65°$: $4 · \cos 65° ≈ 1,69$ (m). Phương án @2 là độ cao của đầu thang.
+#TH t6 MH,GQ tt
+Q Khi tia nắng tạo với mặt đất một góc $50°$, bóng của một tháp truyền hình nhỏ trên mặt đất dài $20$ m (hình vẽ). Chiều cao của tháp (làm tròn đến hàng phần mười) là
+F tv(3.4,4.052,{n:'H A B',ab:'20 m',an:['H A B 50°']})
+* $23,8$ m
+- $15,3$ m
+- $12,9$ m
+- $16,8$ m
+V rd(20*tn(50),1)
+E Chiều cao tháp là cạnh góc vuông đối diện góc $50°$: $20 · \tan 50° ≈ 23,8$ (m). Phương án @4 dùng nhầm côtang.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 20$ cm, $\widehat{C} = 30°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F tv(5.2,3,{n:'A C B',bc:'20 cm',an:['A C B 30° 1.1']})
++ $\widehat{B} = 60°$. || $\widehat{B} = 90° - \widehat{C} = 90° - 30° = 60°$.
+- $AB = 10\sqrt{3}$ cm. || $AB = BC · \sin C = 20 · \sin 30° = 10$ (cm).
++ $AC = 10\sqrt{3}$ cm. || $AC = BC · \cos C = 20 · \cos 30° = 10\sqrt{3}$ (cm).
++ Diện tích tam giác $ABC$ bằng $50\sqrt{3}$ cm$^2$. || Diện tích là $\dfrac{1}{2} · 10 · 10\sqrt{3} = 50\sqrt{3}$ (cm$^2$).
+V [ok(90-30,60),ok(20*sn(30),10*sq(3)),ok(20*cs(30),10*sq(3)),ok(20*sn(30)*20*cs(30)/2,50*sq(3))]
+#VD t6 MH,GQ tt
+Q Một máy bay cất cánh với vận tốc không đổi $300$ km/h theo đường thẳng tạo với phương nằm ngang một góc $30°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:40,p:{A:[0,0,'sw'],H:[5.2,0,'se'],B:[5.2,3,'n']},sg:['A H','H B','A B'],an:['A H B v','H A B 30° 1.1']}
++ Sau $2$ phút, máy bay bay được $10$ km. || $2$ phút $= \dfrac{1}{30}$ giờ nên quãng đường là $300 · \dfrac{1}{30} = 10$ (km).
++ Sau $2$ phút, máy bay ở độ cao $5$ km. || Độ cao là $10 · \sin 30° = 5$ (km).
+- Khi máy bay ở độ cao $5$ km, quãng đường bay tính theo phương nằm ngang là $5$ km. || Khoảng cách theo phương ngang là $10 · \cos 30° = 5\sqrt{3} ≈ 8,7$ (km).
++ Máy bay đạt độ cao $10$ km sau $4$ phút. || Quãng đường cần bay là $10 : \sin 30° = 20$ (km), thời gian là $\dfrac{20}{300}$ giờ, tức là $4$ phút.
+V [ok(300*2/60,10),ok(10*sn(30),5),ok(10*cs(30),5),ok(10/sn(30)/300*60,4)]
+#TH t2 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm và $\cot B = 0,75$ (hình vẽ). Tính độ dài cạnh $AC$ (đơn vị: cm).
+F tv(3,4,{ab:'6 cm',an:['A B C -']})
+A 8
+V 6/0.75
+E Ta có $AB = AC · \cot B$, suy ra $AC = \dfrac{AB}{\cot B} = \dfrac{6}{0,75} = 8$ (cm).
+#TH t1 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 10$ cm và $\sin B = 0,6$ (hình vẽ). Tính chu vi tam giác $ABC$ (đơn vị: cm).
+F tv(4.8,3.6,{bc:'10 cm',an:['A B C -']})
+A 24
+V rd(10+10*0.6+sq(100-36),8)
+E Ta có $AC = BC · \sin B = 10 · 0,6 = 6$ (cm). Theo định lí Pythagore, $AB = \sqrt{10^2 - 6^2} = 8$ (cm). Chu vi là $10 + 6 + 8 = 24$ (cm).
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có $AB = 8$ cm, $BC = 15$ cm, $\widehat{B} = 30°$ (hình vẽ). Tính diện tích tam giác $ABC$ (đơn vị: cm$^2$).
+F {u:24,p:{B:[0,0,'sw'],C:[15,0,'se'],A:[6.93,4,'n']},sg:['A B','B C','C A'],an:['C B A 30° 2'],tx:[[2.9,3,'8 cm'],[7.5,-0.9,'15 cm']]}
+A 30
+V rd(8*sn(30)*15/2,8)
+E Kẻ đường cao $AH$ của tam giác $ABC$. Trong tam giác $ABH$ vuông tại $H$: $AH = AB · \sin 30° = 4$ (cm). Diện tích tam giác là $\dfrac{1}{2} · 15 · 4 = 30$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Một tàu ngầm từ mặt biển lặn xuống theo đường thẳng tạo với mặt nước biển một góc $20°$ (hình vẽ). Sau khi đi được $300$ m, tàu ở độ sâu bao nhiêu mét so với mặt nước biển (làm tròn đến hàng đơn vị)?
+F {u:40,p:{A:[0,0,'nw'],B:[6.58,0,'ne'],C:[6.58,-2.394,'se']},sg:['A B','B C','A C'],an:['A B C v','B A C 20° 1.5'],tx:[[3,-1.65,'300 m'],[3.3,0.35,'mặt nước biển']]}
+A 103
+V rd(300*sn(20))
+E Độ sâu của tàu là cạnh góc vuông đối diện góc $20°$: $300 · \sin 20° ≈ 103$ (m).
+
+## kha DACBBDAC tính cạnh, góc trong tam giác vuông, kẻ đường cao trong tam giác, hình thoi, hình thang và bài toán thực tế về đò qua sông, dây cáp, đập nước, hồ nước.
+#TH t1 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = a$, $\widehat{B} = α$, đường cao $AH$ (hình vẽ). Độ dài $AH$ bằng
+F {u:44,p:{B:[0,0,'sw'],C:[6.25,0,'se'],A:[4,3,'n'],H:[4,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v','C B A α']}
+* $a · \sin α · \cos α$
+- $a · \sin α$
+- $a · \cos^2 α$
+- $a · \tan α$
+V ((a,x)=>[a*sn(x)*cs(x),a*sn(x),a*cs(x)**2,a*tn(x)].map(v=>ok(v,3)))(6.25,at(3/4))
+E Trong tam giác $ABC$: $AB = a · \cos α$. Trong tam giác $ABH$ vuông tại $H$: $AH = AB · \sin α = a · \sin α · \cos α$. Phương án @3 là độ dài $BH$.
+#TH t2 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AC = 3\sqrt{3}$ cm, $\widehat{C} = 60°$ (hình vẽ). Độ dài cạnh $AB$ là
+F tv(5.2,3,{ac:'3√3 cm',an:['A C B 60°']})
+* $9$ cm
+- $3$ cm
+- $4,5$ cm
+- $6$ cm
+V [9,3,4.5,6].map(v=>ok(v,3*sq(3)*tn(60)))
+E Ta có $AB = AC · \tan C = 3\sqrt{3} · \sqrt{3} = 9$ (cm). Phương án @2 dùng nhầm côtang, phương án @3 dùng nhầm sin.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 5$ cm, $AC = 12$ cm (hình vẽ). Số đo góc $B$ (làm tròn đến độ) là
+F tv(1.8,4.32,{ab:'5 cm',ac:'12 cm',an:['A B C -']})
+* $67°$
+- $23°$
+- $65°$
+- $25°$
+V [67,23,65,25].map(v=>v===rd(at(12/5)))
+E Ta có $\tan B = \dfrac{AC}{AB} = \dfrac{12}{5} = 2,4$, suy ra $\widehat{B} ≈ 67°$. Phương án @2 là số đo góc $C$.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có $\widehat{B} = 60°$, $\widehat{C} = 45°$, $AB = 8$ cm (hình vẽ). Độ dài cạnh $AC$ là
+F {u:44,p:{B:[0,0,'sw'],C:[5.464,0,'se'],A:[2,3.464,'n']},sg:['A B','B C','C A'],an:['C B A 60°','A C B 45°'],tx:[[0.4,1.95,'8 cm']]}
+* $4\sqrt{6}$ cm
+- $4\sqrt{3}$ cm
+- $8\sqrt{2}$ cm
+- $4\sqrt{2}$ cm
+V [4*sq(6),4*sq(3),8*sq(2),4*sq(2)].map(v=>ok(v,8*sn(60)/sn(45)))
+E Kẻ đường cao $AH$. Ta có $AH = AB · \sin 60° = 4\sqrt{3}$ (cm). Trong tam giác $AHC$ vuông tại $H$: $AC = \dfrac{AH}{\sin 45°} = 4\sqrt{3} · \sqrt{2} = 4\sqrt{6}$ (cm). Phương án @2 là đường cao $AH$.
+#VD t4 TD,GQ
+Q Cho hình thoi $ABCD$ có cạnh bằng $10$ cm và $\widehat{A} = 60°$ (hình vẽ). Diện tích hình thoi là
+F {u:44,p:{A:[0,0,'sw'],B:[4,0,'se'],C:[6,3.464,'ne'],D:[2,3.464,'nw']},sg:['A B 1','B C 1','C D 1','D A 1'],an:['B A D 60°'],tx:[[2,-0.5,'10 cm']]}
+* $50\sqrt{3}$ cm$^2$
+- $100\sqrt{3}$ cm$^2$
+- $25\sqrt{3}$ cm$^2$
+- $50$ cm$^2$
+V [50*sq(3),100*sq(3),25*sq(3),50].map(v=>ok(v,10*10*sn(60)))
+E Kẻ đường cao $DH$ xuống $AB$. Ta có $DH = AD · \sin 60° = 5\sqrt{3}$ (cm). Diện tích hình thoi là $AB · DH = 10 · 5\sqrt{3} = 50\sqrt{3}$ (cm$^2$). Phương án @3 là diện tích tam giác $ABD$.
+#TH t5 TD,GQ
+Q Một hình chữ nhật có đường chéo dài $10$ cm, đường chéo tạo với cạnh dài một góc $25°$ (hình vẽ). Chu vi hình chữ nhật (làm tròn đến hàng phần mười) là
+F {u:44,p:{A:[0,0,'sw'],B:[5.44,0,'se'],C:[5.44,2.536,'ne'],D:[0,2.536,'nw']},sg:['A B','B C','C D','D A','A C'],an:['B A C 25° 1.2'],tx:[[2.3,1.6,'10 cm']]}
+* $26,6$ cm
+- $13,3$ cm
+- $18,1$ cm
+- $38,3$ cm
+V rd(20*(sn(25)+cs(25)),1)
+E Hai cạnh của hình chữ nhật dài $10 · \cos 25°$ và $10 · \sin 25°$ (cm). Chu vi là $2(10\cos 25° + 10\sin 25°) ≈ 26,6$ (cm). Phương án @2 là nửa chu vi, phương án @4 là số đo diện tích.
+#VD t6 MH,GQ tt
+Q Một khúc sông rộng $200$ m. Một chiếc đò dự định chèo vuông góc với bờ nhưng bị dòng nước đẩy lệch đi một góc $35°$ (hình vẽ). Đò phải đi quãng đường khoảng bao nhiêu mét (làm tròn đến hàng đơn vị) để sang tới bờ bên kia?
+F {u:44,p:{A:[0,0,'s'],B:[0,4,'n'],C:[2.8,4,'n'],P:[-1.5,0],Q:[4,0],R:[-1.5,4],S:[4,4]},sg:['P Q','R S','A C'],ds:['A B'],an:['A B C v','B A C 35° 0.9'],tx:[[-0.8,2,'200 m']]}
+* $244$ m
+- $164$ m
+- $349$ m
+- $140$ m
+V rd(200/cs(35))
+E Quãng đường đò đi là cạnh huyền $AC$, chiều rộng sông là cạnh kề $AB$ của góc $35°$. Ta có $AC = \dfrac{200}{\cos 35°} ≈ 244$ (m). Phương án @2 nhân với côsin thay vì chia, phương án @4 là đoạn $BC$ đò bị trôi.
+#VD t6 MH,GQ tt
+Q Một cột ăng-ten thẳng đứng cao $9$ m được giữ bằng $4$ dây cáp căng thẳng, mỗi dây nối đỉnh cột với mặt đất và tạo với mặt đất góc $60°$ (hình vẽ minh hoạ một dây). Tổng độ dài bốn dây cáp (làm tròn đến hàng phần mười) là
+F tv(2.4,4.157,{n:'H A B',ac:'9 m',an:['H A B 60°']})
+* $41,6$ m
+- $31,2$ m
+- $72$ m
+- $10,4$ m
+V rd(4*9/sn(60),1)
+E Mỗi dây dài $\dfrac{9}{\sin 60°} = 6\sqrt{3}$ (m). Bốn dây dài $24\sqrt{3} ≈ 41,6$ (m). Phương án @4 là độ dài một dây.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có $AB = 10$ cm, $BC = 16$ cm, $\widehat{B} = 60°$, đường cao $AH$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:24,p:{B:[0,0,'sw'],C:[16,0,'se'],A:[5,8.66,'n'],H:[5,0,'s']},sg:['A B','B C','C A'],ds:['A H'],an:['A H C v','C B A 60° 1.4'],tx:[[1,4.9,'10 cm']],dm:['B C 16_cm -1.9']}
++ $BH = 5$ cm. || $BH = AB · \cos 60° = 10 · \dfrac{1}{2} = 5$ (cm).
+- $AH = 5$ cm. || $AH = AB · \sin 60° = 5\sqrt{3}$ (cm).
++ $AC = 14$ cm. || $HC = 16 - 5 = 11$ (cm) nên $AC = \sqrt{AH^2 + HC^2} = \sqrt{75 + 121} = 14$ (cm).
+- Diện tích tam giác $ABC$ bằng $80\sqrt{3}$ cm$^2$. || Diện tích là $\dfrac{1}{2} · 16 · 5\sqrt{3} = 40\sqrt{3}$ (cm$^2$).
+V ((b,h)=>[ok(b,5),ok(h,5),ok(sq(h*h+(16-b)**2),14),ok(16*h/2,80*sq(3))])(10*cs(60),10*sn(60))
+#VD t6 MH,GQ tt
+Q Mặt cắt ngang của một con đê là hình thang $ABCD$ ($AB \mathbin{/\!/} CD$) có mặt đê $AB = 4$ m, chiều cao $6$ m. Độ dốc của hai sườn đê là $\tan D = 1,2$ và $\tan C = 1,5$. Kẻ các đường cao $AH$, $BK$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:30,p:{D:[0,0,'sw'],H:[5,0,'s'],K:[9,0,'s'],C:[13,0,'se'],A:[5,6,'n'],B:[9,6,'n']},sg:['A B','B C','C D','D A'],ds:['A H','B K'],an:['A H D v','B K C v'],tx:[[7,6.6,'4 m'],[5.8,3,'6 m']]}
++ $DH = 5$ m. || $DH = \dfrac{AH}{\tan D} = \dfrac{6}{1,2} = 5$ (m).
+- Góc $C$ nhỏ hơn góc $D$. || $\tan C = 1,5 > 1,2 = \tan D$ nên $\widehat{C} > \widehat{D}$.
++ Chân đê $CD$ rộng $13$ m. || $CK = \dfrac{6}{1,5} = 4$ (m), $HK = AB = 4$ m nên $CD = 5 + 4 + 4 = 13$ (m).
++ Diện tích mặt cắt ngang của con đê là $51$ m$^2$. || Diện tích là $\dfrac{(4 + 13) · 6}{2} = 51$ (m$^2$).
+V ((d,c)=>[ok(d,5),at(1.5)<at(1.2),ok(d+4+c,13),ok((4+d+4+c)*6/2,51)])(6/1.2,6/1.5)
+#TH t2 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AC = 3,5$ cm và $\cot B = 2$ (hình vẽ). Tính độ dài cạnh $AB$ (đơn vị: cm).
+F tv(5.6,2.8,{ac:'3,5 cm',an:['A B C - 0.9']})
+A 7
+V 3.5*2
+E Cạnh $AB$ kề với góc $B$ nên $AB = AC · \cot B = 3,5 · 2 = 7$ (cm).
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 15$ cm, $\cos B = 0,6$, đường cao $AH$ (hình vẽ). Tính độ dài đoạn thẳng $HC$ (đơn vị: cm).
+F {u:16,p:{B:[0,0,'sw'],C:[25,0,'se'],A:[9,12,'n'],H:[9,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v'],tx:[[1.8,6.8,'15 cm']]}
+A 16
+V rd(15/0.6-15*0.6,8)
+E Trong tam giác $ABC$: $BC = \dfrac{AB}{\cos B} = \dfrac{15}{0,6} = 25$ (cm). Trong tam giác $ABH$ vuông tại $H$: $BH = AB · \cos B = 15 · 0,6 = 9$ (cm). Vậy $HC = 25 - 9 = 16$ (cm).
+#VD t4 TD,GQ
+Q Cho hình thang cân $ABCD$ ($AB \mathbin{/\!/} CD$) có $AB = 6$ cm, $CD = 14$ cm, $\widehat{D} = 60°$ (hình vẽ). Tính chu vi hình thang (đơn vị: cm).
+F {u:28,p:{D:[0,0,'sw'],C:[14,0,'se'],A:[4,6.928,'nw'],B:[10,6.928,'ne']},sg:['A B','B C 1','C D','D A 1'],an:['C D A 60° 1.2'],tx:[[7,7.6,'6 cm'],[7,-0.8,'14 cm']]}
+A 36
+V rd(6+14+2*((14-6)/2/cs(60)),8)
+E Kẻ đường cao $AH$ xuống $CD$. Vì hình thang cân nên $DH = \dfrac{14 - 6}{2} = 4$ (cm). Trong tam giác $AHD$ vuông tại $H$: $AD = \dfrac{DH}{\cos 60°} = 8$ (cm). Chu vi là $6 + 14 + 2 · 8 = 36$ (cm).
+#VD t6 MH,GQ tt
+Q Hai địa điểm $A$ và $B$ nằm ở hai bên một hồ nước. Từ vị trí $C$, người ta đo được $CA = 60$ m, $CB = 100$ m và $\widehat{ACB} = 120°$ (hình vẽ). Tính khoảng cách $AB$ (đơn vị: m).
+F {u:34,p:{B:[0,0,'sw'],C:[5,0,'s'],A:[6.5,2.598,'ne']},sg:['B C','C A'],ds:['A B'],an:['A C B 120° 0.6'],tx:[[2.5,-0.6,'100 m'],[6.6,1.1,'60 m']]}
+A 140
+V rd(sq((60*sn(60))**2+(100+60*cs(60))**2),8)
+E Kẻ $AH$ vuông góc với đường thẳng $BC$ tại $H$. Vì $\widehat{ACB} = 120°$ nên $C$ nằm giữa $B$ và $H$, $\widehat{ACH} = 60°$. Ta có $AH = 60 · \sin 60° = 30\sqrt{3}$ (m), $CH = 60 · \cos 60° = 30$ (m), $BH = 130$ m.
+E Vậy $AB = \sqrt{(30\sqrt{3})^2 + 130^2} = \sqrt{2700 + 16900} = \sqrt{19600} = 140$ (m).
+
+## gioi BDCAADCB lập hệ thức theo tham số, kẻ thêm đường cao, chứng minh hệ thức hình học và mô hình hoá bài toán đo chiều cao bằng hai lần ngắm, đường đèo, khinh khí cầu.
+#TH t1 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = a$, $\widehat{C} = α$, đường cao $AH$ (hình vẽ). Độ dài $BH$ bằng
+F {u:44,p:{B:[0,0,'sw'],C:[6.25,0,'se'],A:[2.25,3,'n'],H:[2.25,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v','A C B α 0.9']}
+* $a · \sin^2 α$
+- $a · \cos^2 α$
+- $a · \sin α · \cos α$
+- $a · \sin α$
+V ((a,x)=>[a*sn(x)**2,a*cs(x)**2,a*sn(x)*cs(x),a*sn(x)].map(v=>ok(v,2.25)))(6.25,at(3/4))
+E Ta có $AB = a · \sin α$. Góc $BAH$ và góc $C$ cùng phụ với góc $B$ nên $\widehat{BAH} = α$. Trong tam giác $ABH$ vuông tại $H$: $BH = AB · \sin α = a · \sin^2 α$. Phương án @2 là độ dài $CH$, phương án @3 là độ dài $AH$.
+#TH t4 TD,GQ
+Q Cho tam giác nhọn $ABC$ có $AB = c$, $AC = b$ (hình vẽ). Diện tích tam giác $ABC$ bằng
+F {u:44,p:{A:[0,0,'sw'],B:[5,0,'se'],C:[2,3.4,'n']},sg:['A B','B C','C A'],an:['B A C -'],tx:[[2.5,-0.4,'c'],[0.7,2,'b']]}
+* $\dfrac{1}{2}bc · \sin A$
+- $\dfrac{1}{2}bc · \cos A$
+- $bc · \sin A$
+- $\dfrac{1}{2}bc · \tan A$
+V ((b,c,x)=>[b*c*sn(x)/2,b*c*cs(x)/2,b*c*sn(x),b*c*tn(x)/2].map(v=>ok(v,5*3.4/2)))(sq(4+3.4**2),5,at(1.7))
+E Kẻ đường cao $CK$ xuống $AB$. Trong tam giác $ACK$ vuông tại $K$: $CK = AC · \sin A = b · \sin A$. Diện tích là $\dfrac{1}{2} · AB · CK = \dfrac{1}{2}bc · \sin A$.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có $\widehat{B} = 45°$, $\widehat{C} = 30°$ và $BC = 4 + 4\sqrt{3}$ (cm) (hình vẽ). Độ dài đường cao $AH$ là
+F {u:30,p:{B:[0,0,'sw'],C:[10.93,0,'se'],A:[4,4,'n'],H:[4,0,'s']},sg:['A B','B C','C A'],ds:['A H'],an:['A H C v','C B A 45°','A C B 30° 1.2']}
+* $4$ cm
+- $4\sqrt{3}$ cm
+- $8$ cm
+- $2$ cm
+V [4,4*sq(3),8,2].map(v=>ok(v,(4+4*sq(3))/(1/tn(45)+1/tn(30))))
+E Đặt $AH = h$. Ta có $BH = h · \cot 45° = h$, $CH = h · \cot 30° = h\sqrt{3}$. Do đó $BC = h(1 + \sqrt{3}) = 4(1 + \sqrt{3})$, suy ra $h = 4$ cm. Phương án @2 là độ dài $CH$, phương án @3 là độ dài $AC$.
+#VD t4 TD,GQ
+Q Cho hình bình hành $ABCD$ có $AB = 12$ cm, $AD = 8$ cm, $\widehat{A} = 60°$ (hình vẽ). Độ dài đường chéo $AC$ là
+F {u:26,p:{A:[0,0,'sw'],B:[12,0,'s'],C:[16,6.928,'ne'],D:[4,6.928,'nw']},sg:['A B','B C','C D','D A','A C'],an:['B A D - 1.3'],tx:[[6,-0.8,'12 cm'],[0.8,4,'8 cm'],[1.65,1.65,'60°']]}
+* $4\sqrt{19}$ cm
+- $4\sqrt{7}$ cm
+- $4\sqrt{13}$ cm
+- $20$ cm
+V [4*sq(19),4*sq(7),4*sq(13),20].map(v=>ok(v,sq((12+8*cs(60))**2+(8*sn(60))**2)))
+E Kẻ $CH$ vuông góc với đường thẳng $AB$ tại $H$. Vì $BC \mathbin{/\!/} AD$ nên $\widehat{CBH} = 60°$, $BC = 8$ cm. Ta có $CH = 8 · \sin 60° = 4\sqrt{3}$ (cm), $BH = 8 · \cos 60° = 4$ (cm), $AH = 16$ cm. Vậy $AC = \sqrt{16^2 + 48} = \sqrt{304} = 4\sqrt{19}$ (cm). Phương án @2 là độ dài đường chéo $BD$.
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 3$ cm, $\widehat{ABC} = 60°$, đường phân giác $BD$ (hình vẽ). Độ dài $BD$ là
+F {u:46,p:{A:[0,0,'sw'],B:[0,3,'n'],C:[5.196,0,'se'],D:[1.732,0,'s']},sg:['A B','B C','C A','B D'],an:['B A C v','A B D - 0.7','D B C - 0.85'],tx:[[-0.65,1.5,'3 cm']]}
+* $2\sqrt{3}$ cm
+- $3\sqrt{3}$ cm
+- $6$ cm
+- $\sqrt{3}$ cm
+V [2*sq(3),3*sq(3),6,sq(3)].map(v=>ok(v,3/cs(30)))
+E Vì $BD$ là phân giác nên $\widehat{ABD} = 30°$. Trong tam giác $ABD$ vuông tại $A$: $BD = \dfrac{AB}{\cos 30°} = 3 : \dfrac{\sqrt{3}}{2} = 2\sqrt{3}$ (cm). Phương án @2 là $AC$, phương án @3 là $BC$, phương án @4 là $AD$.
+#VD t2 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có đường cao $AH = h$ và $\tan B = 2$ (hình vẽ). Độ dài $BC$ theo $h$ là
+F {u:52,p:{B:[0,0,'sw'],C:[6.25,0,'se'],A:[1.25,2.5,'n'],H:[1.25,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v'],tx:[[1.5,1.2,'h']]}
+* $\dfrac{5h}{2}$
+- $3h$
+- $2h$
+- $\dfrac{3h}{2}$
+V [2.5,3,2,1.5].map(v=>ok(v,1/2+2))
+E Trong tam giác $ABH$: $BH = \dfrac{AH}{\tan B} = \dfrac{h}{2}$. Góc $HAC$ và góc $B$ cùng phụ với góc $C$ nên $\widehat{HAC} = \widehat{B}$, suy ra $HC = AH · \tan \widehat{HAC} = 2h$. Vậy $BC = \dfrac{h}{2} + 2h = \dfrac{5h}{2}$. Phương án @3 mới là độ dài $HC$.
+#VD t6 MH,GQ tt
+Q Để đo chiều cao một toà nhà, người ta đặt giác kế cao $1,5$ m lần lượt tại hai vị trí cách nhau $30$ m, thẳng hàng với chân toà nhà và ở cùng một phía. Góc giữa tia ngắm tới nóc nhà và phương nằm ngang đo được lần lượt là $45°$ và $30°$ (hình vẽ). Chiều cao toà nhà (làm tròn đến hàng phần mười) là
+F {u:46,p:{P:[0,3,'n'],H:[0,0,'w'],M:[3,0,'ne'],N:[5.196,0,'ne'],K:[0,-0.5],E:[3,-0.5],F:[5.196,-0.5],G:[5.9,-0.5]},sg:['P K','H N','P M','P N','M E','N F','K G'],an:['P H M v','H M P 45°','M N P 30° 0.9'],tx:[[4.1,-0.22,'30 m'],[5.75,-0.18,'1,5 m']]}
+* $42,5$ m
+- $41,0$ m
+- $39,5$ m
+- $12,5$ m
+V rd(30/(1/tn(30)-1/tn(45))+1.5,1)
+E Gọi $x$ (m) là khoảng cách từ nóc nhà đến đường thẳng nằm ngang đi qua hai vị trí đặt mắt ngắm. Khoảng cách từ hai vị trí ngắm đến toà nhà là $x · \cot 45° = x$ và $x · \cot 30° = x\sqrt{3}$.
+E Ta có $x\sqrt{3} - x = 30$ nên $x = \dfrac{30}{\sqrt{3} - 1} ≈ 41,0$ (m). Chiều cao toà nhà là $41,0 + 1,5 = 42,5$ (m). Phương án @2 quên cộng chiều cao giác kế.
+#VD t6 MH,GQ tt
+Q Từ đỉnh $A$ của một ngọn hải đăng cao $60$ m so với mặt biển, người ta nhìn thấy hai chiếc thuyền $B$ và $C$ thẳng hàng với chân $H$ của hải đăng và ở cùng một phía. Các tia ngắm $AB$, $AC$ tạo với mặt biển các góc $60°$ và $30°$ (hình vẽ). Hai thuyền cách nhau khoảng (làm tròn đến hàng phần mười)
+F {u:52,p:{H:[0,0,'sw'],A:[0,3,'n'],B:[1.732,0,'s'],C:[5.196,0,'se']},sg:['A H','H C','A B','A C'],an:['A H B v','H B A 60°','H C A 30° 0.9'],tx:[[-0.55,1.5,'60 m']]}
+* $69,3$ m
+- $138,6$ m
+- $34,6$ m
+- $103,9$ m
+V rd(60/tn(30)-60/tn(60),1)
+E Ta có $HC = 60 · \cot 30° = 60\sqrt{3}$ (m), $HB = 60 · \cot 60° = 20\sqrt{3}$ (m). Hai thuyền ở cùng phía nên $BC = 60\sqrt{3} - 20\sqrt{3} = 40\sqrt{3} ≈ 69,3$ (m). Phương án @2 cộng hai khoảng cách, đúng khi hai thuyền ở hai phía.
+#VD t5 TD,GQ
+Q Cho hình thang $ABCD$ ($AD \mathbin{/\!/} BC$) có $\widehat{A} = \widehat{B} = \widehat{ACD} = 90°$, $AD = 20$ cm, $BC = 5$ cm. Kẻ $CE$ vuông góc với $AD$ tại $E$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:20,p:{A:[0,0,'sw'],D:[20,0,'se'],B:[0,8.66,'nw'],C:[5,8.66,'ne'],E:[5,0,'s']},sg:['A B','B C','C D','D A','A C'],ds:['C E'],an:['D A B v','A B C v','A C D v','C E D v'],tx:[[2.5,9.6,'5 cm']],dm:['A D 20_cm -2']}
++ $\widehat{ADC} = \widehat{ACE}$. || Hai góc này cùng phụ với góc $CAD$.
++ $AC = 10$ cm. || $\sin \widehat{ADC} = \dfrac{AC}{AD}$, $\sin \widehat{ACE} = \dfrac{AE}{AC}$ nên $AC^2 = AE · AD$. Tứ giác $ABCE$ là hình chữ nhật nên $AE = BC = 5$ cm, do đó $AC^2 = 100$, $AC = 10$ cm.
+- $\widehat{ADC} = 60°$. || $\sin \widehat{ADC} = \dfrac{AC}{AD} = \dfrac{10}{20} = \dfrac{1}{2}$ nên $\widehat{ADC} = 30°$.
++ $CE = 5\sqrt{3}$ cm. || $CE = \sqrt{AC^2 - AE^2} = \sqrt{100 - 25} = 5\sqrt{3}$ (cm).
+V ((x)=>[ok(as(x/20),as(5/x)),ok(x,10),ok(as(x/20),60),ok(sq(x*x-25),5*sq(3))])(sq(5*20))
+#VD t6 MH,GQ tt
+Q Một con đường qua đèo gồm đoạn lên dốc $AC$ nghiêng $6°$ và đoạn xuống dốc $CB$ nghiêng $4°$ so với phương nằm ngang. Đỉnh đèo $C$ cao hơn mặt phẳng nằm ngang chứa $A$ và $B$ là $50$ m (hình minh hoạ, không đúng tỉ lệ). Một người đi xe đạp lên dốc với tốc độ $4$ m/s, xuống dốc với tốc độ $10$ m/s. Xét tính đúng sai của các khẳng định sau:
+F {u:40,p:{A:[0,0,'sw'],B:[9,0,'se'],C:[3.8,1.6,'n'],H:[3.8,0,'s']},sg:['A B','A C','C B'],ds:['C H'],an:['C H B v','H A C 6° 1.2','H B C 4° 1.5'],tx:[[4.45,0.75,'50 m']]}
++ Đoạn lên dốc $AC$ dài khoảng $478$ m. || $AC = \dfrac{50}{\sin 6°} ≈ 478$ (m).
+- Đoạn xuống dốc $CB$ ngắn hơn đoạn lên dốc $AC$. || $CB = \dfrac{50}{\sin 4°} ≈ 717$ (m) $> AC$.
+- Khoảng cách $AB$ lớn hơn $1200$ m. || $AB = 50 · \cot 6° + 50 · \cot 4° ≈ 476 + 715 = 1191$ (m).
++ Người đó đi từ $A$ qua $C$ đến $B$ hết hơn $3$ phút. || Thời gian là $\dfrac{478}{4} + \dfrac{717}{10} ≈ 191$ (giây), lớn hơn $180$ giây.
+V [rd(50/sn(6))===478,50/sn(4)<50/sn(6),50/tn(6)+50/tn(4)>1200,50/sn(6)/4+50/sn(4)/10>180]
+#VD t5 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 25$ cm, $\sin B = 0,8$, đường cao $AH$ (hình vẽ). Tính diện tích tam giác $AHC$ (đơn vị: cm$^2$).
+F {u:16,p:{B:[0,0,'sw'],C:[25,0,'se'],A:[9,12,'n'],H:[9,0,'s']},fill:['A H C'],sg:['A B','B C','C A','A H'],an:['B A C v','A H C v']}
+A 96
+V rd((25*0.8*0.6)*(25*0.8*0.8)/2,8)
+E Ta có $AC = BC · \sin B = 20$ (cm), $AB = \sqrt{25^2 - 20^2} = 15$ (cm). Khi đó $AH = AB · \sin B = 15 · 0,8 = 12$ (cm), $HC = \sqrt{20^2 - 12^2} = 16$ (cm). Diện tích tam giác $AHC$ là $\dfrac{1}{2} · 12 · 16 = 96$ (cm$^2$).
+#VD t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$, đường trung tuyến $BM$. Biết $AB = 8$ cm và $\tan \widehat{ABM} = 0,75$ (hình vẽ). Tính $\tan \widehat{ABC}$.
+F {u:30,p:{A:[0,0,'sw'],B:[0,8,'nw'],M:[6,0,'s'],C:[12,0,'se']},sg:['A B','B C','A M 1','M C 1','B M'],an:['B A C v','A B M -'],tx:[[-1,4,'8 cm']]}
+A 1,5
+V 2*8*0.75/8
+E Trong tam giác $ABM$ vuông tại $A$: $AM = AB · \tan \widehat{ABM} = 8 · 0,75 = 6$ (cm). Vì $M$ là trung điểm $AC$ nên $AC = 12$ cm. Vậy $\tan \widehat{ABC} = \dfrac{AC}{AB} = \dfrac{12}{8} = 1,5$.
+#VDC t5 TD,GQ
+Q Cho tam giác $ABC$ có $AB = 12$ cm, $AC = 4$ cm, $\widehat{BAC} = 60°$, đường phân giác $AD$ (hình vẽ). Tính $AD^2$ (đơn vị: cm$^2$).
+F {u:34,p:{A:[0,0,'sw'],B:[12,0,'se'],C:[2,3.464,'n'],D:[4.5,2.598,'ne']},sg:['A B','B C','C A','A D'],an:['B A D - 1','D A C - 1.15'],tx:[[6,-0.6,'12 cm'],[0.1,2,'4 cm']]}
+A 27
+V rd((12*4*sn(60)/((12+4)*sn(30)))**2,8)
+E Kẻ đường cao $CK$ của tam giác $ABC$: $CK = AC · \sin 60° = 2\sqrt{3}$ (cm) nên diện tích tam giác $ABC$ là $\dfrac{1}{2} · 12 · 2\sqrt{3} = 12\sqrt{3}$ (cm$^2$).
+E Đặt $AD = x$. Vì $\widehat{BAD} = \widehat{CAD} = 30°$ nên khoảng cách từ $D$ đến $AB$ và $AC$ đều bằng $x · \sin 30° = \dfrac{x}{2}$. Tổng diện tích hai tam giác $ABD$ và $ACD$ là $\dfrac{1}{2} · 12 · \dfrac{x}{2} + \dfrac{1}{2} · 4 · \dfrac{x}{2} = 4x$.
+E Suy ra $4x = 12\sqrt{3}$, $x = 3\sqrt{3}$. Vậy $AD^2 = 27$.
+#VD t6 MH,GQ tt
+Q Một khinh khí cầu bay lên theo phương thẳng đứng từ điểm $H$. Một người quan sát đứng tại $A$ cách $H$ là $100$ m thấy góc ngắm khí cầu so với mặt đất tăng từ $45°$ đến $60°$ trong $10$ giây (hình vẽ, bỏ qua chiều cao người quan sát). Tính tốc độ trung bình của khí cầu trong $10$ giây đó (đơn vị: m/s, làm tròn đến hàng phần mười).
+F {u:44,p:{H:[3,0,'se'],A:[0,0,'sw'],B:[3,3,'e'],C:[3,5.196,'ne']},sg:['A H','H C','A B','A C'],an:['A H C v','H A B 45° 0.8'],tx:[[1.5,-0.45,'100 m']]}
+A 7,3
+V rd((100*tn(60)-100*tn(45))/10,1)
+E Gọi $B$, $C$ là vị trí của khí cầu lúc đầu và lúc sau. Ta có $HB = 100 · \tan 45° = 100$ (m), $HC = 100 · \tan 60° = 100\sqrt{3}$ (m). Trong $10$ giây khí cầu bay lên $100\sqrt{3} - 100 ≈ 73,2$ (m) nên tốc độ trung bình là $73,2 : 10 ≈ 7,3$ (m/s).

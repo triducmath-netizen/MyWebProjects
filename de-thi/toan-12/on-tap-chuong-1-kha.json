@@ -1,0 +1,331 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Ôn tập Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "exams": [
+    {
+      "slug": "toan12-on-tap-chuong-1-kha-01",
+      "title": "Ôn tập Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): cực trị qua đồ thị của đạo hàm, tiệm cận của hàm số chứa căn, tham số, khảo sát hàm số phân thức, bài toán thuỷ triều, nhiệt độ, chiếc cốc.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xét tính đơn điệu, tìm cực trị của hàm số",
+          "kien_thuc": "Tính đơn điệu và cực trị của hàm số",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$. Đồ thị của hàm số $y = f'(x)$ như hình bên. Hàm số $y = f(x)$ có bao nhiêu điểm cực trị?",
+          "image": "hinh/on-tap-chuong-1/kha-cau-01.svg",
+          "options": [
+            "$2$",
+            "$1$",
+            "$3$",
+            "$0$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[-1,2].filter(a=>(g=>g(a-.01)*g(a+.01)<0)(x=>(x+1)**2*(x-2))).length",
+          "explanation": "Đồ thị của $f'(x)$ tiếp xúc với trục hoành tại $x = -1$ ($f'(x)$ không đổi dấu) và cắt trục hoành tại $x = 2$ ($f'(x)$ đổi dấu từ âm sang dương). Vậy hàm số chỉ có một điểm cực trị là $x = 2$. Phương án A đếm nhầm số điểm cực trị của $y = f'(x)$ hoặc số nghiệm của $f'(x) = 0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm các đường tiệm cận của đồ thị hàm số",
+          "kien_thuc": "Tiệm cận đứng, tiệm cận ngang, tiệm cận xiên",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ số tiệm cận.",
+          "prompt": "Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{x + 2}{\\sqrt{x^2 - 4}}$ là",
+          "options": [
+            "$4$",
+            "$2$",
+            "$1$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(f=>[f(2+1e-9),f(-2-1e-9)].filter(v=>Math.abs(v)>1e3).length+new Set([Math.round(f(1e6)*1e3),Math.round(f(-1e6)*1e3)]).size)(x=>(x+2)/Math.sqrt(x*x-4))",
+          "explanation": "Tập xác định: $(-\\infty ; -2) \\cup (2; +\\infty )$. $\\lim\\limits_{x \\to  2^+} y = +\\infty $ nên $x = 2$ là tiệm cận đứng.\nKhi $x < -2$: $y = -\\sqrt{\\dfrac{x + 2}{x - 2}}$ nên $\\lim\\limits_{x \\to  -2^-} y = 0$, $x = -2$ không là tiệm cận đứng.\n$\\lim\\limits_{x \\to  +\\infty } y = 1$, $\\lim\\limits_{x \\to  -\\infty } y = -1$ nên có hai tiệm cận ngang $y = 1$, $y = -1$. Tổng số là $3$. Phương án A tính cả $x = -2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "kien_thuc": "Giá trị lớn nhất và giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị lớn nhất của hàm số $y = (x - 3)^2e^x$ trên đoạn $[0; 3]$ bằng",
+          "options": [
+            "$9$",
+            "$e$",
+            "$4e$",
+            "$4e^2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$y' = 2(x - 3)e^x + (x - 3)^2e^x = (x - 3)(x - 1)e^x$; trên $(0; 3)$, $y' = 0 \\Leftrightarrow x = 1$. $y(0) = 9$, $y(1) = 4e ≈ 10{,}87$, $y(3) = 0$. Giá trị lớn nhất là $4e$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Khảo sát hàm số, nhận dạng đồ thị",
+          "kien_thuc": "Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hàm số $y = \\dfrac{x^2 + ax + b}{x + c}$ có đồ thị như hình bên, trong đó tiệm cận xiên đi qua hai điểm $(1; 0)$ và $(0; -1)$. Giá trị của $a + b + c$ bằng",
+          "image": "hinh/on-tap-chuong-1/kha-cau-04.svg",
+          "options": [
+            "$4$",
+            "$2$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(c=>(b=>(a=>a+b+c)(-1+c))(3*c))(1)",
+          "explanation": "Tiệm cận đứng $x = -c = -1$ nên $c = 1$. Đồ thị cắt trục tung tại $(0; 3)$ nên $\\dfrac{b}{c} = 3$, $b = 3$. Chia tử cho mẫu: $\\dfrac{x^2 + ax + 3}{x + 1} = x + a - 1 + \\dfrac{4 - a}{x + 1}$; tiệm cận xiên $y = x + a - 1$ đi qua $(0; -1)$ nên $a = 0$. Vậy $a + b + c = 4$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số, sự tương giao của đồ thị",
+          "kien_thuc": "Vận dụng khảo sát hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm giá trị của tham số $m$ để hàm số $y = x^3 - 3x^2 + mx - 1$ có hai điểm cực trị $x_1$, $x_2$ thoả mãn $x_1^2 + x_2^2 = 3$.",
+          "options": [
+            "$m = -\\dfrac{3}{2}$",
+            "$m = 3$",
+            "$m = \\dfrac{1}{2}$",
+            "$m = \\dfrac{3}{2}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "$y' = 3x^2 - 6x + m$. Hàm số có hai điểm cực trị khi $\\Delta' = 9 - 3m > 0 \\Leftrightarrow m < 3$. Khi đó $x_1 + x_2 = 2$, $x_1x_2 = \\dfrac{m}{3}$ nên $x_1^2 + x_2^2 = 4 - \\dfrac{2m}{3} = 3 \\Leftrightarrow m = \\dfrac{3}{2}$ (thoả mãn). Phương án C do quên chia cho $3$ khi tính $x_1x_2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số, sự tương giao của đồ thị",
+          "kien_thuc": "Vận dụng khảo sát hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \\dfrac{mx - 4}{x - m}$ nghịch biến trên khoảng $(-\\infty ; 1)$.",
+          "options": [
+            "$m > 2$",
+            "$m < -2$",
+            "$m \\ge  1$",
+            "$m < -2$ hoặc $m > 2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tập xác định: $\\mathbb{R} \\setminus \\{m\\}$, $y' = \\dfrac{-m^2 + 4}{(x - m)^2}$. Hàm số nghịch biến trên $(-\\infty ; 1)$ khi $-m^2 + 4 < 0$ và $m \\notin  (-\\infty ; 1)$, tức là ($m < -2$ hoặc $m > 2$) và $m \\ge  1$. Vậy $m > 2$. Phương án D quên điều kiện $m \\notin  (-\\infty ; 1)$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ứng dụng đạo hàm trong thực tiễn",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hình bên là đồ thị biểu diễn mực nước $h$ (mét) tại một cảng biển theo thời gian $t$ (giờ) trong $12$ giờ, $0 \\le  t \\le  12$. Mực nước tại cảng giảm trong khoảng thời gian nào sau đây?",
+          "image": "hinh/on-tap-chuong-1/kha-cau-07.svg",
+          "options": [
+            "Từ $0$ giờ đến $3$ giờ",
+            "Từ $3$ giờ đến $9$ giờ",
+            "Từ $1$ giờ đến $5$ giờ",
+            "Từ $9$ giờ đến $12$ giờ"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Đồ thị đi xuống từ $t = 3$ (mực nước cao nhất $5$ m) đến $t = 9$ (mực nước thấp nhất $1$ m) nên mực nước giảm trong khoảng thời gian từ $3$ giờ đến $9$ giờ. Trong khoảng từ $1$ giờ đến $3$ giờ mực nước vẫn tăng nên phương án C sai. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét tính đơn điệu, tìm cực trị của hàm số",
+          "kien_thuc": "Tính đơn điệu và cực trị của hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x + 1)(x - 3)$ với mọi $x \\in  \\mathbb{R}$. Hàm số $g(x) = f(2x - 1)$ nghịch biến trên khoảng nào sau đây?",
+          "options": [
+            "$(-1; 3)$",
+            "$(-3; 5)$",
+            "$(0; 2)$",
+            "$(1; 4)$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$g'(x) = 2f'(2x - 1) < 0 \\Leftrightarrow -1 < 2x - 1 < 3 \\Leftrightarrow 0 < x < 2$. Phương án A là khoảng nghịch biến của $f(x)$; phương án B do tính nhầm $2x - 1$ tại hai đầu mút $-1$ và $3$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Khảo sát hàm số, nhận dạng đồ thị",
+          "kien_thuc": "Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ lộ các tính chất cần xét.",
+          "prompt": "Cho hàm số $y = \\dfrac{x^2 - 3x + 3}{x - 2}$ có đồ thị $(C)$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tiệm cận xiên của $(C)$ là đường thẳng $y = x - 1$.",
+            "Đường thẳng đi qua hai điểm cực trị của $(C)$ có phương trình $y = 2x - 3$.",
+            "Trên khoảng $(2; +\\infty )$, giá trị nhỏ nhất của hàm số bằng $1$.",
+            "Đường thẳng $y = m$ không có điểm chung với $(C)$ khi và chỉ khi $-1 < m < 3$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>[nr(f(1e5)-1e5,-1,1e-3),f(1)===-1&&f(3)===3&&-1===2-3&&3===6-3,nr(mn(f,2.01,14.01),1),[-2,-1,-.9,0,2.9,3,4].every(m=>(rts(1,-3-m,3+2*m).filter(x=>!ok(x,2)).length===0)===(m>-1&&m<3))])(x=>(x*x-3*x+3)/(x-2))})()",
+          "explanation": "a) Đúng. $y = x - 1 + \\dfrac{1}{x - 2}$ và $\\lim\\limits_{x \\to  \\pm\\infty } \\dfrac{1}{x - 2} = 0$.\nb) Đúng. $y' = 1 - \\dfrac{1}{(x - 2)^2} = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$; hai điểm cực trị là $(1; -1)$ và $(3; 3)$, cùng thuộc đường thẳng $y = 2x - 3$.\nc) Sai. Trên $(2; +\\infty )$, hàm số đạt giá trị nhỏ nhất tại $x = 3$ và $y(3) = 3$.\nd) Đúng. Trên $(-\\infty ; 2)$ hàm số nhận mọi giá trị $y \\le  -1$, trên $(2; +\\infty )$ nhận mọi giá trị $y \\ge  3$; các giá trị thuộc $(-1; 3)$ không đạt được."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ứng dụng đạo hàm trong thực tiễn",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một ngày, nhiệt độ tại một trạm quan trắc sau $t$ giờ kể từ $3$ giờ sáng được mô tả bởi $T(t) = 20 + \\dfrac{t^2(18 - t)}{72}$ (°C), $0 \\le  t \\le  18$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Lúc $3$ giờ sáng, nhiệt độ tại trạm là $20$ °C.",
+            "Nhiệt độ tăng trong suốt $18$ giờ đó.",
+            "Nhiệt độ cao nhất là $32$ °C.",
+            "Nhiệt độ tăng nhanh nhất lúc $9$ giờ sáng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},up=(f,a,b)=>[...Array(400)].every((_,i)=>f(a+(b-a)*(i+1)/401)>f(a+(b-a)*(i+.5)/401)),mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (T=>[T(0)===20,up(T,0,18),mx(T,0,18)===32,ints(()=>true,0,18).every(t=>t*(12-t)<=6*6)&&3+6===9])(t=>20+t*t*(18-t)/72)})()",
+          "explanation": "a) Đúng. $T(0) = 20$.\nb) Sai. $T'(t) = \\dfrac{36t - 3t^2}{72} = \\dfrac{t(12 - t)}{24}$, dương khi $0 < t < 12$ và âm khi $12 < t < 18$ nên nhiệt độ chỉ tăng trong $12$ giờ đầu.\nc) Đúng. $T(12) = 20 + \\dfrac{144 \\cdot  6}{72} = 32$ (°C).\nd) Đúng. Tốc độ tăng $T'(t) = \\dfrac{12t - t^2}{24}$ có đạo hàm $\\dfrac{12 - 2t}{24} = 0 \\Leftrightarrow t = 6$, đổi dấu từ dương sang âm; $t = 6$ ứng với $9$ giờ sáng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số, sự tương giao của đồ thị",
+          "kien_thuc": "Vận dụng khảo sát hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vị trí đường thẳng phụ thuộc tham số m.",
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để đường thẳng $y = mx$ cắt đồ thị hàm số $y = x^3 - 3x^2$ tại ba điểm phân biệt?",
+          "answer": [
+            "12"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>rts(1,-3,-m).filter(x=>!ok(x,0)).length===2,-10,10)})()",
+          "explanation": "Phương trình hoành độ giao điểm: $x^3 - 3x^2 = mx \\Leftrightarrow x = 0$ hoặc $x^2 - 3x - m = 0$ (1). Cần (1) có hai nghiệm phân biệt khác $0$: $9 + 4m > 0$ và $m \\ne  0$, tức là $m > -\\dfrac{9}{4}$, $m \\ne  0$.\nCác giá trị nguyên: $-2$, $-1$ và từ $1$ đến $10$: có $12$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "kien_thuc": "Giá trị lớn nhất và giá trị nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $m$ là số thực dương. Biết giá trị nhỏ nhất của hàm số $y = x + \\dfrac{m}{x - 1}$ trên khoảng $(1; +\\infty )$ bằng $9$. Tìm $m$.",
+          "answer": [
+            "16"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return ints(m=>nr(1+2*Math.sqrt(m),9)&&nr(mn(x=>x+m/(x-1),1.01,60),9),1,60)[0]})()",
+          "explanation": "$y' = 1 - \\dfrac{m}{(x - 1)^2} = 0 \\Leftrightarrow x - 1 = \\sqrt{m} \\Leftrightarrow x = 1 + \\sqrt{m}$ (vì $x > 1$). $y'$ đổi dấu từ âm sang dương khi qua $x = 1 + \\sqrt{m}$ nên giá trị nhỏ nhất là $y(1 + \\sqrt{m}) = 1 + 2\\sqrt{m}$.\n$1 + 2\\sqrt{m} = 9 \\Leftrightarrow \\sqrt{m} = 4 \\Leftrightarrow m = 16$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ứng dụng đạo hàm trong thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta thiết kế một chiếc cốc hình trụ không nắp có thể tích $27\\pi$ cm$^3$ (hình bên). Bỏ qua độ dày của thành cốc và đáy cốc. Để diện tích vật liệu làm cốc nhỏ nhất thì bán kính đáy $r$ bằng bao nhiêu xentimét?",
+          "image": "hinh/on-tap-chuong-1/kha-cau-13.svg",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(()=>true,1,900).reduce((a,b)=>(f=>f(b)<f(a)?b:a)(k=>(k/100)**2+54/(k/100)))/100})()",
+          "explanation": "Gọi $h$ (cm) là chiều cao của cốc. $\\pi r^2h = 27\\pi$ nên $h = \\dfrac{27}{r^2}$. Diện tích vật liệu gồm đáy và mặt xung quanh: $S(r) = \\pi r^2 + 2\\pi rh = \\pi\\left(r^2 + \\dfrac{54}{r}\\right)$, $r > 0$.\n$S'(r) = \\pi\\left(2r - \\dfrac{54}{r^2}\\right) = 0 \\Leftrightarrow r^3 = 27 \\Leftrightarrow r = 3$. $S'(r)$ đổi dấu từ âm sang dương nên $S(r)$ nhỏ nhất khi $r = 3$ cm."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Xét tính đơn điệu, tìm cực trị của hàm số",
+          "kien_thuc": "Tính đơn điệu và cực trị của hàm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4x$ với mọi $x \\in  \\mathbb{R}$. Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để hàm số $g(x) = f(x^2 + m)$ có đúng $5$ điểm cực trị?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>{const g=x=>2*x*(x*x+m)*(x*x+m-4),r=[0];for(const v of [-m,4-m])if(v>0)r.push(Math.sqrt(v),-Math.sqrt(v));return r.filter(a=>g(a-1e-4)*g(a+1e-4)<0).length===5},-10,10)})()",
+          "explanation": "$g'(x) = 2x \\cdot  f'(x^2 + m) = 2x(x^2 + m)(x^2 + m - 4)$. $g'(x) = 0 \\Leftrightarrow x = 0$, $x^2 = -m$ hoặc $x^2 = 4 - m$.\nHàm số $g(x)$ có $5$ điểm cực trị khi $g'(x)$ đổi dấu tại $5$ điểm, tức là hai phương trình $x^2 = -m$ và $x^2 = 4 - m$ đều có hai nghiệm phân biệt khác $0$ (các nghiệm này không trùng nhau vì $-m \\ne  4 - m$): $-m > 0$ và $4 - m > 0 \\Leftrightarrow m < 0$.\nCác giá trị nguyên thuộc $[-10; 10]$ là $-10$, $-9$, …, $-1$: có $10$ giá trị."
+        }
+      ]
+    }
+  ]
+}

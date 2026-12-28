@@ -1,0 +1,331 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+  "exams": [
+    {
+      "slug": "toan12-bai2-gia-tri-lon-nhat-nho-nhat-kha-01",
+      "title": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): đọc đồ thị, hàm số hợp, hàm số chứa căn, mũ, lôgarit, lượng giác, bài toán chứa tham số, bài toán tối ưu trong thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết giá trị lớn nhất, nhỏ nhất qua định nghĩa, đồ thị, bảng biến thiên",
+          "kien_thuc": "Định nghĩa giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$. Giá trị của $M - m$ bằng",
+          "image": "hinh/bai-02/kha-cau-01.svg",
+          "options": [
+            "$2$",
+            "$4$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (f=>mx(f,0,2)-mn(f,0,2))(x=>-(x**3)+3*x+1)})()",
+          "explanation": "Trên đoạn $[0; 2]$, đồ thị có điểm cao nhất $(1; 3)$ và điểm thấp nhất $(2; -1)$ nên $M = 3$, $m = -1$ và $M - m = 4$. Phương án A là $M + m$ hoặc do lấy nhầm $m = f(0) = 1$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm tất cả các giá trị của tham số $m$ để giá trị nhỏ nhất của hàm số $y = \\dfrac{x - m^2}{x + 8}$ trên đoạn $[0; 3]$ bằng $-2$.",
+          "options": [
+            "$m = 4$",
+            "$m = 5$ hoặc $m = -5$",
+            "$m = 4$ hoặc $m = -4$",
+            "$m = 16$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$y' = \\dfrac{8 + m^2}{(x + 8)^2} > 0$ với mọi $x \\in  [0; 3]$ nên hàm số đồng biến trên $[0; 3]$, giá trị nhỏ nhất là $y(0) = -\\dfrac{m^2}{8}$. Từ $-\\dfrac{m^2}{8} = -2$ suy ra $m^2 = 16$, tức là $m = \\pm 4$. Phương án B là đáp số khi lấy nhầm giá trị tại $x = 3$: $\\dfrac{3 - m^2}{11} = -2$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định",
+          "kien_thuc": "Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = \\sqrt{x - 1} + \\sqrt{5 - x}$. Giá trị của $M^2 + m^2$ bằng",
+          "options": [
+            "$12$",
+            "$4$",
+            "$8$",
+            "$16$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k,mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (f=>rd(mx(f,1,5)**2+mn(f,1,5)**2,3))(x=>Math.sqrt(Math.max(0,x-1))+Math.sqrt(Math.max(0,5-x)))})()",
+          "explanation": "Tập xác định: $[1; 5]$. Với $x \\in  (1; 5)$: $y' = \\dfrac{1}{2\\sqrt{x - 1}} - \\dfrac{1}{2\\sqrt{5 - x}}$; $y' = 0 \\Leftrightarrow x - 1 = 5 - x \\Leftrightarrow x = 3$. Ta có $y(1) = 2$, $y(3) = 2\\sqrt{2}$, $y(5) = 2$ nên $M = 2\\sqrt{2}$, $m = 2$. Vậy $M^2 + m^2 = 8 + 4 = 12$. Phương án B là $M^2 - m^2$; phương án C chỉ là $M^2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Giá trị lớn nhất, nhỏ nhất của hàm số mũ, lôgarit, lượng giác",
+          "kien_thuc": "Đạo hàm của hàm số mũ, lôgarit, lượng giác và giá trị lớn nhất, nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị lớn nhất của hàm số $y = x + 2\\cos x$ trên đoạn $\\left[0; \\dfrac{\\pi}{2}\\right]$ được viết dưới dạng $\\sqrt{a} + \\dfrac{\\pi}{b}$ với $a$, $b$ là các số nguyên dương. Giá trị của $a + b$ bằng",
+          "options": [
+            "$6$",
+            "$7$",
+            "$4$",
+            "$9$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return nr(mx(x=>x+2*Math.cos(x),0,Math.PI/2),Math.sqrt(3)+Math.PI/6)?3+6:0})()",
+          "explanation": "$y' = 1 - 2\\sin x$; trên $\\left(0; \\dfrac{\\pi}{2}\\right)$, $y' = 0 \\Leftrightarrow \\sin x = \\dfrac{1}{2} \\Leftrightarrow x = \\dfrac{\\pi}{6}$. Ta có $y(0) = 2$, $y\\left(\\dfrac{\\pi}{6}\\right) = \\dfrac{\\pi}{6} + \\sqrt{3} \\approx 2{,}26$, $y\\left(\\dfrac{\\pi}{2}\\right) = \\dfrac{\\pi}{2} \\approx 1{,}57$. Giá trị lớn nhất là $\\sqrt{3} + \\dfrac{\\pi}{6}$ nên $a = 3$, $b = 6$ và $a + b = 9$. Phương án C do lấy nhầm nghiệm $x = \\dfrac{\\pi}{3}$ (khi đó $y = \\sqrt{1} + \\dfrac{\\pi}{3}$). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết giá trị lớn nhất, nhỏ nhất qua định nghĩa, đồ thị, bảng biến thiên",
+          "kien_thuc": "Định nghĩa giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một tập hợp",
+          "nang_luc": [
+            "GT",
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $g(x) = f(\\cos x)$ trên $\\mathbb{R}$. Giá trị của $M + m$ bằng",
+          "image": "hinh/bai-02/kha-cau-05.svg",
+          "options": [
+            "$0$",
+            "$-4$",
+            "$-6$",
+            "$-2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return (f=>mx(x=>f(Math.cos(x)),0,2*Math.PI)+mn(x=>f(Math.cos(x)),0,2*Math.PI))(t=>t**3-3*t*t+1)})()",
+          "explanation": "Đặt $t = \\cos x$ thì $t$ nhận mọi giá trị trong đoạn $[-1; 1]$. Khi đó $M$, $m$ là giá trị lớn nhất, giá trị nhỏ nhất của $f(t)$ trên $[-1; 1]$. Từ đồ thị: điểm cao nhất là $(0; 1)$, điểm thấp nhất là $(-1; -3)$ nên $M = 1$, $m = -3$ và $M + m = -2$. Phương án A do lấy nhầm $m = f(1) = -1$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Số người bị nhiễm một loại virus ở một địa phương sau $t$ tuần được mô hình hoá bằng hàm số $N(t) = -t^3 + 18t^2$ (trăm người), $0 \\le  t \\le  18$. Đạo hàm $N'(t)$ biểu thị tốc độ lây lan của virus. Virus lây lan nhanh nhất tại thời điểm",
+          "options": [
+            "$t = 6$ (tuần)",
+            "$t = 12$ (tuần)",
+            "$t = 9$ (tuần)",
+            "$t = 18$ (tuần)"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tốc độ lây lan là $N'(t) = -3t^2 + 36t$. Cần tìm $t$ để $N'(t)$ lớn nhất trên $[0; 18]$: $N''(t) = -6t + 36 = 0 \\Leftrightarrow t = 6$; $N'(0) = 0$, $N'(6) = 108$, $N'(18) = -324$. Vậy virus lây lan nhanh nhất tại $t = 6$. Phương án B là thời điểm số người nhiễm $N(t)$ lớn nhất. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định",
+          "kien_thuc": "Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trên khoảng $(1; +\\infty )$, hàm số $y = \\dfrac{x^2 - 2x + 10}{x - 1}$ đạt giá trị nhỏ nhất $y_0$ tại $x = x_0$. Giá trị của $x_0 + y_0$ bằng",
+          "options": [
+            "$9$",
+            "$6$",
+            "$10$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>(m=>m+[...Array(2000)].map((_,i)=>1.01+i/100).find(x=>nr(f(x),m,1e-9)))(mn(f,1.01,13.01)))(x=>(x*x-2*x+10)/(x-1))})()",
+          "explanation": "$y' = \\dfrac{(2x - 2)(x - 1) - (x^2 - 2x + 10)}{(x - 1)^2} = \\dfrac{x^2 - 2x - 8}{(x - 1)^2}$. Trên $(1; +\\infty )$, $y' = 0 \\Leftrightarrow x = 4$; $y' < 0$ trên $(1; 4)$ và $y' > 0$ trên $(4; +\\infty )$. Vậy $x_0 = 4$, $y_0 = y(4) = \\dfrac{18}{3} = 6$ và $x_0 + y_0 = 10$. Phương án B và D chỉ là $y_0$ hoặc $x_0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một đoạn",
+          "kien_thuc": "Các bước tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên một đoạn",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$, đồ thị của hàm số $y = f'(x)$ là parabol như hình bên. Giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[0; 3]$ bằng",
+          "image": "hinh/bai-02/kha-cau-08.svg",
+          "options": [
+            "$f(0)$",
+            "$f(1)$",
+            "$f(2)$",
+            "$f(3)$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Trên $(0; 1)$ đồ thị $f'(x)$ nằm phía trên trục hoành nên $f'(x) > 0$, $f(x)$ đồng biến; trên $(1; 3)$ đồ thị nằm phía dưới trục hoành nên $f'(x) < 0$, $f(x)$ nghịch biến. Vậy trên $[0; 3]$ hàm số $f(x)$ đạt giá trị lớn nhất tại $x = 1$, bằng $f(1)$. Phương án A nhầm $f'(x)$ với $f(x)$. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng hoặc trên tập xác định",
+          "kien_thuc": "Lập bảng biến thiên để tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x) = x\\sqrt{4 - x^2}$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Tập xác định của hàm số là $(-2; 2)$.",
+            "Phương trình $f'(x) = 0$ có đúng một nghiệm.",
+            "Giá trị lớn nhất của hàm số bằng $2$.",
+            "Bất phương trình $f(x) \\le  m$ nghiệm đúng với mọi $x \\in  [-2; 2]$ khi và chỉ khi $m \\ge  2$."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ex=(f,a,b)=>{const r=[],h=1e-3;for(let i=1;i*h<b-a-1e-3;i++){const x=a+i*h,y=f(x),l=f(x-h),k=f(x+h);if(y>l+1e-13&&y>k+1e-13)r.push([Math.round(x*100)/100+0,1]);if(y<l-1e-13&&y<k-1e-13)r.push([Math.round(x*100)/100+0,-1])}return r},mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>[Number.isNaN(f(2)),ex(f,-2,2).length===1,nr(mx(f,-2,2),2),[1.5,1.9,2,2.5].every(m=>(mx(f,-2,2)<=m+1e-5)===(m>=2))])(x=>x*Math.sqrt(4-x*x))})()",
+          "explanation": "a) Sai. Điều kiện $4 - x^2 \\ge  0 \\Leftrightarrow -2 \\le  x \\le  2$ nên tập xác định là đoạn $[-2; 2]$.\nb) Sai. Với $x \\in  (-2; 2)$: $f'(x) = \\sqrt{4 - x^2} - \\dfrac{x^2}{\\sqrt{4 - x^2}} = \\dfrac{4 - 2x^2}{\\sqrt{4 - x^2}}$; $f'(x) = 0 \\Leftrightarrow x = \\pm\\sqrt{2}$, có hai nghiệm.\nc) Đúng. $f(-2) = f(2) = 0$, $f(-\\sqrt{2}) = -2$, $f(\\sqrt{2}) = 2$ nên giá trị lớn nhất là $2$.\nd) Đúng. $f(x) \\le  m$ với mọi $x \\in  [-2; 2]$ khi và chỉ khi $m$ không nhỏ hơn giá trị lớn nhất của $f(x)$ trên $[-2; 2]$, tức là $m \\ge  2$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta xây một bể chứa nước có dạng hình hộp chữ nhật không có nắp, thể tích $32$ m$^3$, đáy là hình vuông cạnh $x$ (m), chiều cao $h$ (m) như hình bên. Chi phí xây đáy và các mặt bên đều là $500$ nghìn đồng/m$^2$ (bỏ qua độ dày thành bể). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-02/kha-cau-10.svg",
+          "options": [
+            "$h = \\dfrac{32}{x^2}$.",
+            "Tổng diện tích đáy và các mặt bên của bể là $S(x) = x^2 + \\dfrac{128}{x}$ (m$^2$).",
+            "$S(x)$ đạt giá trị nhỏ nhất khi $x = 8$.",
+            "Chi phí xây bể thấp nhất là $24$ triệu đồng."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (S=>[4*4*(32/16)===32,S(5)===25+4*5*32/25,nr(S(8),mn(S,1,13)),mn(S,1,13)*500/1000===24])(x=>x*x+128/x)})()",
+          "explanation": "a) Đúng. Thể tích bể là $x^2h = 32$ nên $h = \\dfrac{32}{x^2}$.\nb) Đúng. Bể không có nắp nên $S = x^2 + 4xh = x^2 + 4x \\cdot  \\dfrac{32}{x^2} = x^2 + \\dfrac{128}{x}$.\nc) Sai. $S'(x) = 2x - \\dfrac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$; $S'(x)$ đổi dấu từ âm sang dương khi qua $x = 4$ nên $S(x)$ nhỏ nhất khi $x = 4$.\nd) Đúng. $S(4) = 16 + 32 = 48$ (m$^2$). Chi phí thấp nhất: $48 \\cdot  500 = 24\\,000$ (nghìn đồng), tức là $24$ triệu đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để bất phương trình $x^3 - 3x + m \\le  0$ nghiệm đúng với mọi $x \\in  [0; 2]$?",
+          "answer": [
+            "9"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return cnt(m=>mx(x=>x**3-3*x+m,0,2)<=0,-10,10)})()",
+          "explanation": "Bất phương trình tương đương $m \\le  -x^3 + 3x$. Xét $g(x) = -x^3 + 3x$ trên $[0; 2]$: $g'(x) = -3x^2 + 3 = 0 \\Leftrightarrow x = 1$ (vì $x \\in  (0; 2)$). $g(0) = 0$, $g(1) = 2$, $g(2) = -2$ nên giá trị nhỏ nhất của $g(x)$ là $-2$.\nBất phương trình nghiệm đúng với mọi $x \\in  [0; 2]$ khi $m \\le  -2$. Các giá trị nguyên thuộc $[-10; 10]$ là $-10$, $-9$, …, $-2$: có $9$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Giá trị lớn nhất, nhỏ nhất của hàm số mũ, lôgarit, lượng giác",
+          "kien_thuc": "Đạo hàm của hàm số mũ, lôgarit, lượng giác và giá trị lớn nhất, nhỏ nhất",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị nhỏ nhất của hàm số $y = x - 4\\ln x$ trên khoảng $(0; +\\infty )$ được viết dưới dạng $a + b\\ln 2$ với $a$, $b$ là các số nguyên. Tính $a + b$.",
+          "answer": [
+            "-4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return nr(mn(x=>x-4*Math.log(x),1,13),4-8*Math.LN2)?4-8:0})()",
+          "explanation": "$y' = 1 - \\dfrac{4}{x} = \\dfrac{x - 4}{x}$; $y' = 0 \\Leftrightarrow x = 4$; $y'$ đổi dấu từ âm sang dương khi qua $x = 4$. Giá trị nhỏ nhất là $y(4) = 4 - 4\\ln 4 = 4 - 8\\ln 2$. Vậy $a = 4$, $b = -8$ và $a + b = -4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Lập hàm số từ tình huống thực tế và tìm giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một trường học muốn rào một khu vườn thực nghiệm hình chữ nhật có diện tích $288$ m$^2$. Một cạnh của khu vườn là bức tường có sẵn nên chỉ cần rào ba cạnh còn lại (hình bên). Cần ít nhất bao nhiêu mét rào?",
+          "image": "hinh/bai-02/kha-cau-13.svg",
+          "answer": [
+            "48"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const mn=(f,a,b)=>{let m=1e99;for(let i=0;i<=12000;i++)m=Math.min(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return mn(x=>2*x+288/x,2,50)})()",
+          "explanation": "Gọi $x$ (m) là độ dài mỗi cạnh vuông góc với tường, $x > 0$. Cạnh song song với tường dài $\\dfrac{288}{x}$ (m). Độ dài rào: $L(x) = 2x + \\dfrac{288}{x}$ (m).\n$L'(x) = 2 - \\dfrac{288}{x^2} = 0 \\Leftrightarrow x^2 = 144 \\Leftrightarrow x = 12$; $L'(x)$ đổi dấu từ âm sang dương khi qua $x = 12$. Vậy cần ít nhất $L(12) = 24 + 24 = 48$ (m) rào."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán chứa tham số về giá trị lớn nhất, nhỏ nhất",
+          "kien_thuc": "Tìm tham số thoả mãn điều kiện về giá trị lớn nhất, giá trị nhỏ nhất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tính tổng tất cả các giá trị của tham số $m$ để giá trị lớn nhất của hàm số $y = |x^2 - 2x + m|$ trên đoạn $[0; 3]$ bằng $5$.",
+          "answer": [
+            "-2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},mx=(f,a,b)=>{let m=-1e99;for(let i=0;i<=12000;i++)m=Math.max(m,f(a+(b-a)*i/12000));return Math.round(m*1e6)/1e6+0};return ints(m=>mx(x=>Math.abs(x*x-2*x+m),0,3)===5,-20,20).reduce((a,b)=>a+b,0)})()",
+          "explanation": "Xét $u = x^2 - 2x + m$ trên $[0; 3]$: $u' = 2x - 2 = 0 \\Leftrightarrow x = 1$; $u(0) = m$, $u(1) = m - 1$, $u(3) = m + 3$. Do đó $u$ nhận mọi giá trị trong đoạn $[m - 1; m + 3]$ và giá trị lớn nhất của $|u|$ là số lớn hơn trong hai số $|m - 1|$, $|m + 3|$.\nTrường hợp $|m + 3| = 5$ và $|m - 1| \\le  5$: $m = 2$ (thoả mãn), $m = -8$ (loại vì $|-9| > 5$).\nTrường hợp $|m - 1| = 5$ và $|m + 3| \\le  5$: $m = -4$ (thoả mãn), $m = 6$ (loại vì $|9| > 5$).\nTổng các giá trị của $m$ là $2 + (-4) = -2$."
+        }
+      ]
+    }
+  ]
+}

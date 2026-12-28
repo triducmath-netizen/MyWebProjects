@@ -1,0 +1,343 @@
+@chapter Chương V. Dữ liệu và biểu đồ
+@topic Bài 19. Biểu diễn dữ liệu bằng bảng, biểu đồ
+@file bai-19-bieu-dien-du-lieu-bang-bang
+@slug bai19-bieu-dien-du-lieu
+@hinh bai-19
+@t1 Đọc dữ liệu từ bảng, biểu đồ | Đọc bảng thống kê, biểu đồ tranh, cột, đoạn thẳng, hình quạt tròn
+@t2 Lựa chọn biểu đồ tranh hay biểu đồ cột | Đặc điểm của biểu đồ tranh và biểu đồ cột
+@t3 Lựa chọn biểu đồ cột hay biểu đồ đoạn thẳng | Biểu diễn sự thay đổi của một đại lượng theo thời gian
+@t4 Lựa chọn biểu đồ cột kép hay biểu đồ hình quạt tròn | So sánh hai tập dữ liệu; tỉ lệ các phần trong tổng thể
+@t5 Chuyển dữ liệu từ dạng biểu diễn này sang dạng khác | Tính số biểu tượng, tỉ lệ phần trăm, góc hình quạt, số liệu của bảng
+@t6 Bài toán thực tế | Vận dụng biểu diễn dữ liệu vào thực tế
+
+## tb BADCCABD đọc dữ liệu từ bảng, biểu đồ, chọn loại biểu đồ phù hợp và chuyển đổi dữ liệu đơn giản.
+#NB t3 TD
+Q Để biểu diễn sự thay đổi của một đại lượng theo thời gian với nhiều thời điểm quan sát, ta nên dùng
+N Câu hỏi về đặc điểm của các loại biểu đồ.
+* biểu đồ đoạn thẳng
+- biểu đồ tranh
+- biểu đồ hình quạt tròn
+- biểu đồ cột kép
+E Biểu đồ đoạn thẳng thích hợp để biểu diễn sự thay đổi của một đại lượng theo thời gian.
+#NB t4 TD
+Q Để biểu diễn tỉ lệ các phần trong tổng thể, ta nên dùng
+N Câu hỏi về đặc điểm của các loại biểu đồ.
+* biểu đồ hình quạt tròn
+- biểu đồ đoạn thẳng
+- biểu đồ tranh
+- biểu đồ cột kép
+E Biểu đồ hình quạt tròn thích hợp để biểu diễn tỉ lệ các phần trong tổng thể.
+#NB t4 TD
+Q Muốn so sánh số học sinh nam và số học sinh nữ của từng lớp trong khối 8, ta nên dùng
+N Câu hỏi về đặc điểm của các loại biểu đồ.
+* biểu đồ cột kép
+- biểu đồ đoạn thẳng
+- biểu đồ hình quạt tròn
+- biểu đồ tranh
+E Cần so sánh hai tập dữ liệu (số nam và số nữ theo từng lớp) nên dùng biểu đồ cột kép.
+#TH t1 TD,GT
+Q Biểu đồ sau cho biết số học sinh lớp 8A tham gia các câu lạc bộ. Số học sinh tham gia câu lạc bộ Võ thuật là
+F TR({x:['Tiếng Anh','Võ thuật','Nghệ thuật'],n:[3,4,2],moi:'ứng với 3 học sinh'})
+* $12$ học sinh
+- $4$ học sinh
+- $9$ học sinh
+- $15$ học sinh
+V 4*3
+E Hàng Võ thuật có $4$ biểu tượng, mỗi biểu tượng ứng với $3$ học sinh nên có $4 \cdot 3 = 12$ (học sinh).
+#TH t1 TD,GT
+Q Biểu đồ sau cho biết số sách thư viện cho mượn trong bốn ngày. Tổng số sách cho mượn trong bốn ngày là
+F COT({x:['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm'],y:[25,40,30,35],st:10,yn:'Số sách (quyển)',td:'Số sách cho mượn'})
+* $130$ quyển
+- $120$ quyển
+- $125$ quyển
+- $140$ quyển
+V 25+40+30+35
+E $25 + 40 + 30 + 35 = 130$ (quyển).
+#TH t2 TD,GT
+Q Bảng sau cho biết khối lượng giấy vụn các lớp thu gom được. Biểu đồ nào phù hợp nhất để biểu diễn bảng số liệu này?
+F BT([['Lớp','8A','8B','8C','8D'],['Khối lượng (kg)','12,7','16,8','15,5','14,3']])
+* Biểu đồ cột
+- Biểu đồ tranh
+- Biểu đồ đoạn thẳng
+- Biểu đồ cột kép
+E Các số liệu không là số nguyên nên biểu đồ tranh không phù hợp; dữ liệu thay đổi theo lớp chứ không theo thời gian nên không dùng biểu đồ đoạn thẳng; chỉ có một tập dữ liệu nên không dùng biểu đồ cột kép.
+#TH t6 MH,GT tt
+Q Cửa hàng ghi lại số cốc trà bán được theo ba cỡ trong một ngày như bảng sau. Nếu vẽ biểu đồ tranh, mỗi biểu tượng nên ứng với bao nhiêu cốc để mọi hàng đều có số biểu tượng nguyên và số biểu tượng ít nhất?
+F BT([['Cỡ cốc','Nhỏ','Vừa','Lớn'],['Số cốc','40','60','20']])
+* $20$ cốc
+- $10$ cốc
+- $5$ cốc
+- $40$ cốc
+V ((g)=>g(g(40,60),20))((a,b)=>{while(b)[a,b]=[b,a%b];return a})
+E ƯCLN$(40; 60; 20) = 20$. Khi mỗi biểu tượng ứng với $20$ cốc, ba hàng có $2$, $3$, $1$ biểu tượng.
+#TH t5 TD,GT
+Q Một lớp có $40$ học sinh, trong đó $10$ học sinh đi học bằng xe buýt. Trên biểu đồ hình quạt tròn, phần biểu diễn học sinh đi xe buýt chiếm
+N Hình vẽ làm lộ đáp án.
+* $25\%$ hình tròn
+- $10\%$ hình tròn
+- $40\%$ hình tròn
+- $30\%$ hình tròn
+V [ok(10/40,0.25),ok(10/40,0.1),ok(10/40,0.4),ok(10/40,0.3)]
+E Tỉ lệ học sinh đi xe buýt: $[10|40] = 25\%$.
+#TH t1 TD,GT
+Q Biểu đồ sau cho biết nhiệt độ tại một trạm đo trong một ngày. Xét tính đúng sai của các khẳng định sau:
+F DT({x:['6h','9h','12h','15h','18h'],y:[22,26,31,33,28],st:10,top:40,yn:'Nhiệt độ (°C)',xn:'Thời điểm',td:'Nhiệt độ trong ngày'})
++ Lúc 9 giờ nhiệt độ là $26\text{ °C}$. || Đọc từ biểu đồ.
+- Nhiệt độ cao nhất đo được là $31\text{ °C}$. || Nhiệt độ cao nhất là $33\text{ °C}$, lúc 15 giờ.
++ Từ 6 giờ đến 15 giờ, nhiệt độ tăng $11\text{ °C}$. || $33 - 22 = 11 \text{ (°C)}$.
+- Từ 12 giờ đến 18 giờ, nhiệt độ luôn giảm. || Từ 12 giờ đến 15 giờ nhiệt độ còn tăng từ $31\text{ °C}$ lên $33\text{ °C}$.
+V [26===26,Math.max(22,26,31,33,28)===31,33-22===11,31>33&&33>28]
+#TH t6 MH,GT,GQ tt
+Q Cô giáo khảo sát môn thể thao yêu thích nhất của $40$ học sinh lớp 8B (mỗi bạn chọn một môn) và thu được bảng sau. Xét tính đúng sai của các khẳng định sau:
+F BT([['Môn thể thao','Bóng đá','Cầu lông','Bơi','Bóng rổ'],['Số học sinh','16','12','8','4']])
++ Có thể dùng biểu đồ cột để biểu diễn bảng số liệu này. || Biểu đồ cột biểu diễn được số lượng của các loại đối tượng.
++ Nếu dùng biểu đồ tranh với mỗi biểu tượng ứng với $4$ học sinh thì cần $10$ biểu tượng. || $16 : 4 + 12 : 4 + 8 : 4 + 4 : 4 = 4 + 3 + 2 + 1 = 10$.
+- Dùng biểu đồ đoạn thẳng là phù hợp nhất. || Dữ liệu không thay đổi theo thời gian nên không dùng biểu đồ đoạn thẳng.
++ Tỉ lệ học sinh thích bóng đá nhất là $40\%$. || $[16|40] = 40\%$.
+V [true,(16+12+8+4)/4===10,false,ok(16/40,0.4)]
+#TH t5 TD
+Q Biểu đồ sau cho biết tỉ lệ các loại quả bán được của một cửa hàng. Biết cửa hàng bán được tất cả $200$ kg quả, số kilôgam táo bán được là bao nhiêu?
+F QT({v:[20,30,40,10],n:['Lê','Táo','Nhãn','Nho'],td:'Tỉ lệ các loại quả bán được'})
+A 60
+V 200*0.3
+E Táo chiếm $30\%$: $200 \cdot 30\% = 60$ (kg).
+#TH t1 TD
+Q Biểu đồ sau cho biết số học sinh giỏi của hai lớp 8A, 8B trong hai học kì. Tổng số học sinh giỏi của lớp 8B trong hai học kì là bao nhiêu lượt?
+F COT({x:['Học kì I','Học kì II'],y:[12,15],y2:[10,18],ten:['Lớp 8A','Lớp 8B'],st:5,yn:'Số học sinh',w:110})
+A 28
+V 10+18
+E Lớp 8B có $10$ học sinh giỏi ở học kì I và $18$ học sinh giỏi ở học kì II: $10 + 18 = 28$ (lượt).
+#VD t5 TD,GT,GQ
+Q Bảng sau cho biết kết quả xếp loại học tập của $50$ học sinh. Khi vẽ biểu đồ hình quạt tròn, góc ở tâm của hình quạt biểu diễn loại Khá bằng bao nhiêu độ?
+F BT([['Xếp loại','Tốt','Khá','Đạt'],['Số học sinh','10','25','15']])
+A 180
+V 360*25/50
+E Tỉ lệ học sinh loại Khá: $[25|50] = 50\%$. Góc ở tâm của hình quạt: $50\% \cdot 360° = 180°$.
+#VD t6 MH,GT,GQ tt
+Q Biểu đồ sau cho biết số vé bán được (nghìn vé) của một trận bóng đá theo từng loại giá vé. Số tiền bán vé loại $150$ nghìn đồng là bao nhiêu tỉ đồng?
+F COT({x:['100 nghìn đồng','150 nghìn đồng','200 nghìn đồng'],y:[10,20,5],st:5,yn:'Số vé (nghìn vé)',xn:'Loại vé',td:'Vé bán được của một trận bóng đá'})
+A 3
+V 20000*150000/1e9
+E Bán được $20$ nghìn vé loại $150$ nghìn đồng, thu được $20\,000 \cdot 150\,000 = 3\,000\,000\,000$ (đồng), tức là $3$ tỉ đồng.
+
+## kha DCABDBAC lựa chọn và chuyển đổi các dạng biểu diễn dữ liệu, tính toán từ biểu đồ và giải quyết tình huống thực tế.
+#TH t2 TD,GT
+Q Số vé bán được của ba loại trong một trận đấu lần lượt là $10\,300$, $22\,300$, $4\,100$ vé. Vì sao không nên dùng biểu đồ tranh để biểu diễn dữ liệu này?
+N Câu hỏi giải thích lựa chọn biểu đồ.
+* Vì phải vẽ rất nhiều biểu tượng
+- Vì dữ liệu thay đổi theo thời gian
+- Vì có quá nhiều loại vé
+- Vì số vé không là số nguyên
+E Mỗi biểu tượng chỉ nên ứng với $100$ vé (ƯCLN của ba số), khi đó phải vẽ $103 + 223 + 41 = 367$ biểu tượng, quá nhiều. Nên dùng biểu đồ cột.
+#TH t3 TD,GT
+Q Người ta ghi lại chiều cao trung bình của một loại cây trong $30$ tuần liên tiếp. Để thấy sự thay đổi chiều cao của cây, nên dùng
+N Câu hỏi về lựa chọn biểu đồ.
+* biểu đồ đoạn thẳng
+- biểu đồ cột
+- biểu đồ hình quạt tròn
+- biểu đồ tranh
+E Dữ liệu thay đổi theo thời gian và có nhiều thời điểm quan sát ($30$ tuần) nên dùng biểu đồ đoạn thẳng.
+#VD t5 TD,GT,GQ
+Q Bảng sau cho biết số sách một nhóm người trẻ tuổi đọc trong tháng trước. Khi vẽ biểu đồ hình quạt tròn, góc ở tâm của hình quạt biểu diễn nhóm "Trên 2 cuốn" bằng
+F BT([['Số cuốn sách','0','1 – 2','Trên 2'],['Số người','350','500','150']])
+* $54°$
+- $15°$
+- $150°$
+- $126°$
+V 360*150/1000
+E Tổng số người: $350 + 500 + 150 = 1\,000$. Tỉ lệ: $[150|1000] = 15\%$. Góc ở tâm: $15\% \cdot 360° = 54°$. Phương án @4 là góc của nhóm "0 cuốn".
+#VD t1 TD,GT,GQ
+Q Biểu đồ sau cho biết số huy chương của hai đoàn thể thao tại một giải đấu. Tổng số huy chương của đoàn A nhiều hơn của đoàn B là
+F COT({x:['Vàng','Bạc','Đồng'],y:[39,41,33],y2:[27,14,17],ten:['Đoàn A','Đoàn B'],st:10,yn:'Số huy chương'})
+* $55$ huy chương
+- $12$ huy chương
+- $58$ huy chương
+- $113$ huy chương
+V 39+41+33-27-14-17
+E Đoàn A: $39 + 41 + 33 = 113$; đoàn B: $27 + 14 + 17 = 58$. Hiệu: $113 - 58 = 55$ (huy chương).
+#TH t4 TD,GT
+Q Bảng sau cho biết số áo mỗi cỡ của học sinh nam và nữ lớp 8A. Để so sánh số lượng áo mỗi cỡ của nam và nữ, nên dùng
+F BT([['','L','M','S'],['Nam','10','8','4'],['Nữ','5','12','6']],['Giới tính','Cỡ'])
+* biểu đồ cột kép
+- biểu đồ hình quạt tròn
+- biểu đồ đoạn thẳng
+- biểu đồ tranh
+E Có hai tập dữ liệu (nam và nữ) cần so sánh nên dùng biểu đồ cột kép.
+#VD t5 TD,GT,GQ
+Q Biểu đồ hình quạt tròn biểu diễn tỉ lệ các loại sách của một thư viện. Biết thư viện có $90$ quyển truyện tranh, tổng số sách của thư viện là
+F QT({v:[45,35,20],n:['Sách tham khảo','Sách văn học','Truyện tranh'],an:[1]})
+* $450$ quyển
+- $200$ quyển
+- $180$ quyển
+- $360$ quyển
+V 90/0.2
+E Truyện tranh chiếm $20\%$ nên tổng số sách là $90 : 20\% = 450$ (quyển).
+#VD t6 MH,GT,GQ tt
+Q Một quán ăn muốn chọn biểu đồ để báo cáo với chủ quán: (I) số suất ăn bán được từng ngày trong tháng 11; (II) tỉ lệ doanh thu của từng món trong tổng doanh thu. Lựa chọn nào sau đây phù hợp nhất?
+N Câu hỏi về lựa chọn biểu đồ cho hai mục đích.
+* (I) biểu đồ đoạn thẳng, (II) biểu đồ hình quạt tròn
+- (I) biểu đồ hình quạt tròn, (II) biểu đồ đoạn thẳng
+- (I) biểu đồ tranh, (II) biểu đồ cột kép
+- (I) biểu đồ cột kép, (II) biểu đồ đoạn thẳng
+E (I) là dữ liệu thay đổi theo thời gian với $30$ thời điểm nên dùng biểu đồ đoạn thẳng. (II) là tỉ lệ các phần trong tổng thể nên dùng biểu đồ hình quạt tròn.
+#TH t5 TD,GT
+Q Biểu đồ tranh sau cho biết số cây các tổ đã trồng. Chuyển sang biểu đồ cột, cột biểu diễn tổ 2 cao ứng với số
+F TR({x:['Tổ 1','Tổ 2','Tổ 3'],n:[4,5.5,3],moi:'ứng với 6 cây'})
+* $33$
+- $30$
+- $36$
+- $5,5$
+V 5.5*6
+E Tổ 2 có $5$ biểu tượng và một nửa biểu tượng: $5 \cdot 6 + 3 = 33$ (cây).
+#VD t4 TD,GT,GQ
+Q Bảng sau cho biết số học sinh nam, nữ lớp 8C đăng kí ba môn tự chọn (mỗi bạn đăng kí một môn). Xét tính đúng sai của các khẳng định sau:
+F BT([['','Cờ vua','Đàn','Vẽ'],['Nam','12','4','6'],['Nữ','4','8','6']],['Giới tính','Môn'])
++ Lớp 8C có $40$ học sinh. || $12 + 4 + 6 + 4 + 8 + 6 = 40$.
+- Biểu đồ hình quạt tròn thích hợp để so sánh số nam và số nữ ở từng môn. || Để so sánh hai tập dữ liệu, nên dùng biểu đồ cột kép.
++ Tỉ lệ học sinh đăng kí cờ vua là $40\%$. || $[12 + 4|40] = 40\%$.
+- Trên biểu đồ hình quạt tròn biểu diễn tỉ lệ học sinh theo môn, hình quạt của môn Vẽ có góc ở tâm $90°$. || Tỉ lệ môn Vẽ: $[12|40] = 30\%$, góc ở tâm: $30\% \cdot 360° = 108°$.
+V [12+4+6+4+8+6===40,false,ok(16/40,0.4),ok(360*12/40,90)]
+#VD t6 MH,GT,GQ tt
+Q Biểu đồ sau cho biết lượng nước tiêu thụ của gia đình bạn Lan trong sáu tháng đầu năm. Xét tính đúng sai của các khẳng định sau:
+F DT({x:['1','2','3','4','5','6'],y:[14,12,15,18,21,24],st:5,yn:'Lượng nước (m³)',xn:'Tháng',td:'Lượng nước tiêu thụ'})
++ Tháng tiêu thụ ít nước nhất là tháng 2. || Tháng 2 dùng $12$ m$^3$, ít nhất trong sáu tháng.
++ Từ tháng 2 đến tháng 6, lượng nước tiêu thụ tăng gấp đôi. || $24 : 12 = 2$.
++ Tổng lượng nước tiêu thụ trong sáu tháng là $104$ m$^3$. || $14 + 12 + 15 + 18 + 21 + 24 = 104$ (m$^3$).
+- Nếu giá nước là $9$ nghìn đồng/m$^3$ thì tiền nước tháng 5 là $216$ nghìn đồng. || Tháng 5 dùng $21$ m$^3$, hết $21 \cdot 9 = 189$ (nghìn đồng).
+V [Math.min(14,12,15,18,21,24)===12,24/12===2,14+12+15+18+21+24===104,21*9===216]
+#TH t5 TD
+Q Bảng thống kê số lượng khách đánh giá một khách sạn: rất tốt $5$, tốt $20$, trung bình $10$, kém $5$. Tỉ lệ phần trăm khách đánh giá "tốt" là bao nhiêu?
+F BT([['Đánh giá','Rất tốt','Tốt','Trung bình','Kém'],['Số lượng','5','20','10','5']])
+A 50
+V 20/(5+20+10+5)*100
+E Tổng số khách: $5 + 20 + 10 + 5 = 40$. Tỉ lệ đánh giá "tốt": $[20|40] = 50\%$.
+#VD t5 TD,GT,GQ
+Q Trên biểu đồ hình quạt tròn biểu diễn phương tiện đi học của học sinh khối 8, hình quạt "Xe đạp" có góc ở tâm $144°$. Biết khối 8 có $180$ học sinh, số học sinh đi xe đạp là bao nhiêu?
+F QT({v:[40,25,35],n:['Xe đạp','Đi bộ','Phương tiện khác'],goc:{0:'144°',1:'',2:''}})
+A 72
+V 180*144/360
+E Tỉ lệ học sinh đi xe đạp: $[144|360] = 40\%$. Số học sinh: $180 \cdot 40\% = 72$.
+#VD t2 TD,GT,GQ
+Q Số học sinh tham gia ba trò chơi lần lượt là $24$, $36$, $60$. Dùng biểu đồ tranh với mỗi biểu tượng ứng với cùng một số học sinh sao cho mỗi hàng có số biểu tượng nguyên. Cần vẽ ít nhất tất cả bao nhiêu biểu tượng?
+F BT([['Trò chơi','Kéo co','Nhảy dây','Cướp cờ'],['Số học sinh','24','36','60']])
+A 10
+V (24+36+60)/12
+E Số biểu tượng ít nhất khi mỗi biểu tượng ứng với ƯCLN$(24; 36; 60) = 12$ học sinh. Số biểu tượng: $2 + 3 + 5 = 10$.
+#VD t6 MH,GT,GQ tt
+Q Biểu đồ sau cho biết số xe máy bán được của một cửa hàng trong hai năm. Số xe bán được cả năm 2025 tăng bao nhiêu phần trăm so với năm 2024?
+F COT({x:['Quý I','Quý II','Quý III','Quý IV'],y:[50,40,45,65],y2:[60,55,50,75],ten:['2024','2025'],st:20,yn:'Số xe (chiếc)'})
+A 20
+V (240-200)/200*100
+E Năm 2024: $50 + 40 + 45 + 65 = 200$ (chiếc). Năm 2025: $60 + 55 + 50 + 75 = 240$ (chiếc). Tỉ lệ tăng: $[240 - 200|200] = 20\%$.
+
+## gioi ACBDADBC phân tích, chuyển đổi dữ liệu nhiều bước giữa bảng và các loại biểu đồ, lựa chọn cách biểu diễn theo mục đích và giải bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Biểu đồ hình quạt tròn biểu diễn tỉ lệ bốn loại cây trong vườn: cam $35\%$, bưởi $25\%$, xoài $x\%$, ổi $3x\%$. Góc ở tâm của hình quạt biểu diễn cây ổi bằng
+F QT({v:[35,25,10,30],n:['Cam','Bưởi','Xoài','Ổi'],goc:{2:'x%',3:'3x%'}})
+* $108°$
+- $36°$
+- $30°$
+- $90°$
+V 360*0.3
+E $35 + 25 + x + 3x = 100$ nên $x = 10$. Cây ổi chiếm $30\%$, góc ở tâm: $30\% \cdot 360° = 108°$.
+#VD t4 TD,GT,GQ
+Q Bảng sau cho biết mật độ dân số (người/km$^2$) của ba vùng ở hai năm. Bạn Nam muốn cho thấy mật độ dân số của mỗi vùng thay đổi thế nào sau 10 năm. Cách biểu diễn phù hợp nhất là
+F BT([['','Vùng I','Vùng II','Vùng III'],['2009','930','196','424'],['2019','1 060','211','423']],['Năm','Vùng'])
+* biểu đồ cột kép, mỗi vùng gồm hai cột ứng với hai năm
+- hai biểu đồ hình quạt tròn, mỗi biểu đồ ứng với một năm
+- biểu đồ cột kép, mỗi năm gồm hai cột ứng với hai vùng
+- biểu đồ tranh, mỗi biểu tượng ứng với $1$ người/km$^2$
+E Cần so sánh hai số liệu (năm 2009 và 2019) của cùng một vùng nên hai cột của cùng một vùng đặt cạnh nhau. Mật độ dân số các vùng không phải là các phần của một tổng thể nên không dùng biểu đồ hình quạt tròn.
+#VD t5 TD,GT,GQ
+Q Trên một biểu đồ cột, số học sinh của ba lớp 8A, 8B, 8C lần lượt là $36$, $40$, $44$. Khi chuyển sang biểu đồ hình quạt tròn, góc ở tâm lớn nhất hơn góc ở tâm nhỏ nhất
+F COT({x:['8A','8B','8C'],y:[36,40,44],st:10,yn:'Số học sinh'})
+* $24°$
+- $8°$
+- $12°$
+- $132°$
+V 360*(44-36)/120
+E Tổng: $120$ học sinh, mỗi học sinh ứng với $360° : 120 = 3°$. Hiệu hai góc: $(44 - 36) \cdot 3° = 24°$.
+#VD t1 TD,GT,GQ
+Q Biểu đồ sau cho biết số cơn bão trên toàn cầu mỗi năm trong năm năm liên tiếp. Trong các năm từ năm thứ hai đến năm thứ năm, năm nào có số cơn bão thay đổi nhiều nhất so với năm liền trước?
+F DT({x:['Năm 1','Năm 2','Năm 3','Năm 4','Năm 5'],y:[99,121,86,130,94],st:20,yn:'Số cơn bão'})
+* Năm 4
+- Năm 2
+- Năm 3
+- Năm 5
+V [130-86>Math.max(22,35,36),22>44,35>44,36>44]
+E Các mức thay đổi: năm 2 tăng $22$; năm 3 giảm $35$; năm 4 tăng $44$; năm 5 giảm $36$. Thay đổi nhiều nhất là năm 4.
+#TH t2 TD,GT
+Q Trong các dữ liệu sau, dữ liệu nào phù hợp nhất để biểu diễn bằng biểu đồ tranh?
+N Câu hỏi về lựa chọn biểu đồ.
+* Số xe đạp của ba lớp: $15$; $20$; $10$ chiếc
+- Tuổi thọ trung bình của ba nước: $71,3$; $69,1$; $77,7$ năm
+- Dân số ba tỉnh: $1\,203\,417$; $985\,231$; $2\,046\,119$ người
+- Nhiệt độ đo từng giờ trong một ngày đêm
+E Ba số $15$, $20$, $10$ là số nguyên, có ƯCLN là $5$ nên chỉ cần $3 + 4 + 2 = 9$ biểu tượng. Số liệu không nguyên, số liệu quá lẻ hoặc thay đổi theo thời gian đều không hợp với biểu đồ tranh.
+#VD t5 TD,GT,GQ
+Q Biểu đồ tranh sau biểu diễn số máy tính bán được của ba cửa hàng nhưng bị mất phần chú thích. Biết cửa hàng 1 bán nhiều hơn cửa hàng 3 là $20$ máy. Tổng số máy ba cửa hàng bán được là
+F TR({x:['Cửa hàng 1','Cửa hàng 2','Cửa hàng 3'],n:[5,3.5,2.5],moi:'ứng với ? máy tính'})
+* $88$ máy
+- $80$ máy
+- $96$ máy
+- $110$ máy
+V 20/2.5*(5+3.5+2.5)
+E Hiệu số biểu tượng của cửa hàng 1 và cửa hàng 3: $5 - 2{,}5 = 2{,}5$, ứng với $20$ máy nên mỗi biểu tượng ứng với $20 : 2{,}5 = 8$ (máy). Tổng: $(5 + 3{,}5 + 2{,}5) \cdot 8 = 88$ (máy).
+#VD t6 MH,GT,GQ tt
+Q Nhà trường khảo sát $600$ học sinh về thời gian tự học mỗi ngày: dưới 1 giờ $150$ em, từ 1 đến 2 giờ $300$ em, trên 2 giờ $150$ em. Báo cáo cần làm nổi bật rằng "một nửa số học sinh tự học từ 1 đến 2 giờ". Cách biểu diễn phù hợp nhất với mục đích này là
+N Câu hỏi về lựa chọn biểu đồ theo mục đích.
+* biểu đồ hình quạt tròn, vì cho thấy tỉ lệ các phần trong tổng thể
+- biểu đồ đoạn thẳng, vì dữ liệu nói về thời gian
+- biểu đồ cột kép, vì có nhiều nhóm học sinh
+- biểu đồ tranh, vì số liệu là số nguyên
+V [ok(300/600,0.5),false,false,false]
+E Mục đích là nêu tỉ lệ của một phần trong tổng thể ($[300|600] = 50\%$, đúng nửa hình tròn) nên dùng biểu đồ hình quạt tròn. "Thời gian tự học" ở đây là tiêu chí chia nhóm, không phải sự thay đổi theo thời gian.
+#VD t1 TD,GT,GQ
+Q Biểu đồ sau cho biết số khách (nghìn lượt) đến hai khu du lịch trong bốn năm. Trong bốn năm, tổng số khách của khu A nhiều hơn khu B là
+F DT({x:['2022','2023','2024','2025'],y:[50,65,75,90],y2:[40,45,60,70],ten:['Khu A','Khu B'],st:20,top:100,yn:'Số khách (nghìn lượt)',xn:'Năm'})
+* $65$ nghìn lượt
+- $20$ nghìn lượt
+- $55$ nghìn lượt
+- $280$ nghìn lượt
+V 50+65+75+90-40-45-60-70
+E Khu A: $50 + 65 + 75 + 90 = 280$; khu B: $40 + 45 + 60 + 70 = 215$. Hiệu: $65$ (nghìn lượt).
+#VD t5 TD,GT,GQ
+Q Biểu đồ sau biểu diễn cơ cấu chi tiêu một tháng của một gia đình. Biết tiền ăn uống nhiều hơn tiền học tập $3$ triệu đồng. Xét tính đúng sai của các khẳng định sau:
+F QT({v:[40,20,15,25],n:['Ăn uống','Học tập','Đi lại','Khoản khác'],td:'Cơ cấu chi tiêu'})
+- Mỗi tháng gia đình chi tiêu $12$ triệu đồng. || Chênh lệch $40\% - 20\% = 20\%$ ứng với $3$ triệu đồng nên tổng chi tiêu là $3 : 20\% = 15$ (triệu đồng).
++ Tiền ăn uống mỗi tháng là $6$ triệu đồng. || $15 \cdot 40\% = 6$ (triệu đồng).
++ Góc ở tâm của hình quạt "Đi lại" bằng $54°$. || $15\% \cdot 360° = 54°$.
+- Tiền đi lại bằng một nửa tiền học tập. || $[15\%|20\%] = [3|4]$.
+V [ok(3/0.2,12),ok(15*0.4,6),ok(0.15*360,54),ok(15/20,0.5)]
+#VD t6 MH,GT,GQ tt
+Q Bảng sau cho biết số sản phẩm của hai ca sản xuất trong ba ngày. Quản đốc muốn lập báo cáo bằng biểu đồ. Xét tính đúng sai của các khẳng định sau:
+F BT([['','Ngày 1','Ngày 2','Ngày 3'],['Ca sáng','120','150','130'],['Ca chiều','80','100','120']],['Ca','Ngày'])
++ Để so sánh số sản phẩm của hai ca trong từng ngày, nên dùng biểu đồ cột kép. || Cần so sánh hai tập dữ liệu.
+- Trong cả ba ngày, ca chiều làm được $40\%$ tổng số sản phẩm. || Tổng ca chiều: $300$; tổng cả hai ca: $700$. Tỉ lệ: $[300|700] \approx 42{,}9\%$.
++ Riêng ngày 2, ca sáng làm được $60\%$ số sản phẩm của ngày. || $[150|250] = 60\%$.
++ Trên biểu đồ hình quạt tròn biểu diễn số sản phẩm của ca sáng theo ngày, hình quạt của ngày 2 có góc ở tâm $135°$. || Ca sáng làm $400$ sản phẩm, ngày 2 chiếm $[150|400] = 37{,}5\%$, góc: $37{,}5\% \cdot 360° = 135°$.
+V [true,ok(300/700,0.4),ok(150/250,0.6),ok(150/400*360,135)]
+#VDC t5 TD,GT,GQ
+Q Một trường có $300$ học sinh khối 8 và $200$ học sinh khối 9. Tỉ lệ học sinh học bơi của khối 8 và của cả hai khối cho trong bảng. Tỉ lệ phần trăm học sinh học bơi của khối 9 là bao nhiêu?
+F BT([['','Khối 8','Khối 9','Cả hai khối'],['Số học sinh','300','200','500'],['Tỉ lệ học bơi','40%','?','46%']])
+A 55
+V (500*0.46-300*0.4)/200*100
+E Số học sinh học bơi của cả hai khối: $500 \cdot 46\% = 230$; của khối 8: $300 \cdot 40\% = 120$. Khối 9 có $230 - 120 = 110$ học sinh học bơi, chiếm $[110|200] = 55\%$.
+#VD t1 TD,GT,GQ
+Q Biểu đồ sau cho biết số sản phẩm bán được trong bốn tháng, cột tháng 4 chưa vẽ. Biết tổng số sản phẩm bán được trong tháng 3 và tháng 4 bằng $120\%$ tổng của tháng 1 và tháng 2. Tháng 4 bán được bao nhiêu sản phẩm?
+F COT({x:['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],y:[45,55,50,null],st:20,top:80,yn:'Số sản phẩm'})
+A 70
+V 1.2*(45+55)-50
+E Tổng tháng 1 và tháng 2: $45 + 55 = 100$. Tổng tháng 3 và tháng 4: $100 \cdot 120\% = 120$. Tháng 4: $120 - 50 = 70$ (sản phẩm).
+#VD t4 TD,GT,GQ
+Q Hai biểu đồ sau biểu diễn tỉ lệ học sinh giỏi, khá, đạt của trường A (có $400$ học sinh) và trường B (có $600$ học sinh). Trường B có nhiều hơn trường A bao nhiêu học sinh giỏi?
+F HAI(QT({v:[30,50,20],n:['Giỏi','Khá','Đạt'],td:'Trường A'}),QT({v:[25,45,30],n:['Giỏi','Khá','Đạt'],td:'Trường B'}))
+A 30
+V 600*0.25-400*0.3
+E Trường A có $400 \cdot 30\% = 120$ học sinh giỏi; trường B có $600 \cdot 25\% = 150$ học sinh giỏi. Trường B có nhiều hơn $150 - 120 = 30$ học sinh giỏi.
+#VD t6 MH,GT,GQ tt
+Q Một đợt quyên góp thu được sách của ba khối như bảng sau. Ban tổ chức muốn vẽ biểu đồ tranh, mỗi biểu tượng ứng với số quyển sách như nhau, mỗi hàng có số biểu tượng nguyên và không quá $10$ biểu tượng. Mỗi biểu tượng phải ứng với bao nhiêu quyển sách?
+F BT([['Khối','6','7','8'],['Số sách (quyển)','90','150','210']])
+A 30
+V [1,2,3,5,6,10,15,30].filter(d=>90%d===0&&150%d===0&&210%d===0&&210/d<=10)[0]
+E Số sách ứng với một biểu tượng là ước chung của $90$, $150$, $210$, tức là ước của ƯCLN bằng $30$. Hàng khối 8 có không quá $10$ biểu tượng nên số này ít nhất là $210 : 10 = 21$. Vậy mỗi biểu tượng ứng với $30$ quyển.

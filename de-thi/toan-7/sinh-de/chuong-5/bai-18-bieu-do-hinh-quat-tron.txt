@@ -1,0 +1,349 @@
+@chapter Chương V. Thu thập và biểu diễn dữ liệu
+@topic Bài 18. Biểu đồ hình quạt tròn
+@file bai-18-bieu-do-hinh-quat-tron
+@slug bai18-bieu-do-hinh-quat-tron
+@hinh bai-18
+@t1 Nhận biết thành phần, đọc biểu đồ hình quạt tròn | Đọc biểu đồ hình quạt tròn
+@t2 Tìm tỉ lệ phần trăm còn thiếu | Tổng các tỉ lệ bằng 100%
+@t3 Tính số lượng từ tỉ lệ phần trăm | Tính số lượng của mỗi thành phần
+@t4 Biểu diễn dữ liệu vào biểu đồ hình quạt tròn | Biểu diễn dữ liệu vào biểu đồ
+@t5 So sánh, phân tích dữ liệu trên biểu đồ | Phân tích dữ liệu trên biểu đồ
+@t6 Bài toán thực tế với biểu đồ hình quạt tròn | Vận dụng biểu đồ hình quạt tròn vào thực tế
+
+## tb BACDDCBA đọc biểu đồ hình quạt tròn, tìm tỉ lệ còn thiếu và tính số lượng của từng thành phần ở mức cơ bản.
+#NB t1 TD
+Q Trong biểu đồ hình quạt tròn, cả hình tròn biểu diễn
+N câu hỏi lí thuyết
+* 100%
+- 50%
+- 25%
+- 10%
+E Cả hình tròn biểu diễn toàn bộ dữ liệu, tức là 100%.
+#NB t1 MH
+Q Biểu đồ dưới đây cho biết tỉ lệ các loại kem bán được trong một ngày của một cửa hàng. Loại kem nào bán được nhiều nhất?
+F {quat:{t:'Tỉ lệ các loại kem bán được',p:[['Dâu',25],['Sô-cô-la',40],['Va-ni',20],['Dừa',15]]}}
+* Sô-cô-la
+- Dâu
+- Va-ni
+- Dừa
+E Hình quạt biểu diễn kem sô-cô-la lớn nhất, ứng với 40%.
+#NB t1 TD
+Q Trong biểu đồ hình quạt tròn, một thành phần được biểu diễn bởi đúng một nửa hình tròn thì chiếm tỉ lệ
+N câu hỏi lí thuyết
+* 50%
+- 25%
+- 100%
+- 75%
+E Cả hình tròn ứng với 100% nên một nửa hình tròn ứng với $100\% : 2 = 50\%$.
+#TH t2 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ các loại sách trong tủ sách của một lớp. Tỉ lệ sách tham khảo là
+F {quat:{t:'Tỉ lệ các loại sách trong tủ sách lớp học',p:[['Truyện',45],['Khoa học',25],['Tham khảo',18,'?'],['Loại khác',12]]}}
+* 18%
+- 28%
+- 82%
+- 22%
+V [18,28,82,22].map(v=>v===100-45-25-12)
+E Tổng các tỉ lệ bằng 100% nên tỉ lệ sách tham khảo là $100\% - 45\% - 25\% - 12\% = 18\%$. Phương án @3 là tổng ba tỉ lệ đã biết.
+#TH t3 MH,GQ
+Q Kết quả hỏi $200$ học sinh về môn thể thao yêu thích được cho trong biểu đồ dưới đây. Số học sinh yêu thích bơi lội là
+F {quat:{t:'Môn thể thao yêu thích của học sinh',p:[['Bóng đá',35],['Bơi lội',30],['Cầu lông',20],['Cờ vua',15]]}}
+* $60$
+- $30$
+- $70$
+- $40$
+V 200*30/100
+E Tỉ lệ học sinh yêu thích bơi lội là 30% nên số học sinh là $200 · 30\% = 60$ (bạn). Phương án @3 là số học sinh yêu thích bóng đá.
+#TH t4 GQ
+Q Lớp có $40$ học sinh, trong đó $12$ bạn đi học bằng xe đạp. Khi vẽ biểu đồ hình quạt tròn về phương tiện đi học của lớp, hình quạt biểu diễn "Xe đạp" ứng với tỉ lệ
+N dữ kiện cho đủ bằng lời
+* 30%
+- 12%
+- 28%
+- 70%
+V [30,12,28,70].map(v=>v===12/40*100)
+E Tỉ lệ học sinh đi xe đạp là $12 : 40 = 0,3$, tức là 30%. Phương án @2 lấy luôn số học sinh làm tỉ lệ; phương án @4 là tỉ lệ các phương tiện khác.
+#TH t5 MH,TD
+Q Biểu đồ dưới đây cho biết kết quả xếp loại một bài kiểm tra. Số học sinh xếp loại Khá gấp mấy lần số học sinh xếp loại Chưa đạt?
+F {quat:{t:'Kết quả xếp loại bài kiểm tra',p:[['Tốt',25],['Khá',45],['Đạt',15],['Chưa đạt',15]]}}
+* $3$ lần
+- $30$ lần
+- $2$ lần
+- $4$ lần
+V 45/15
+E Hai tỉ lệ tính trên cùng tổng số học sinh nên số học sinh Khá gấp $45 : 15 = 3$ lần số học sinh Chưa đạt. Phương án @2 lấy hiệu hai tỉ lệ.
+#TH t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết thành phần rác thải sinh hoạt của một khu dân cư. Mỗi ngày khu dân cư thải ra $800$ kg rác. Khối lượng rác hữu cơ mỗi ngày là
+F {quat:{t:'Thành phần rác thải sinh hoạt',p:[['Rác hữu cơ',55],['Nhựa',20],['Giấy',15],['Loại khác',10]]}}
+* $440$ kg
+- $55$ kg
+- $160$ kg
+- $360$ kg
+V 800*55/100
+E Rác hữu cơ chiếm 55% nên có khối lượng $800 · 55\% = 440$ (kg). Phương án @3 là khối lượng rác nhựa; phương án @4 là khối lượng các loại rác còn lại.
+#TH t3 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ các loại sách trong một thư viện có $500$ cuốn.
+F {quat:{t:'Tỉ lệ các loại sách trong thư viện',p:[['Văn học',36],['Khoa học',28],['Lịch sử',16],['Ngoại ngữ',20]]}}
++ Sách văn học chiếm tỉ lệ cao nhất. || Sách văn học chiếm 36%, lớn hơn các tỉ lệ còn lại.
++ Thư viện có $140$ cuốn sách khoa học. || $500 · 28\% = 140$ (cuốn).
+- Thư viện có $20$ cuốn sách ngoại ngữ. || 20% là tỉ lệ; số sách ngoại ngữ là $500 · 20\% = 100$ (cuốn).
++ Sách văn học và sách lịch sử chiếm hơn một nửa số sách. || $36\% + 16\% = 52\%$, lớn hơn 50%.
+V [true,ok(500*.28,140),500*.2===20,36+16>50]
+#TH t6 MH,GQ tt
+Q Một gia đình chi tiêu $12$ triệu đồng trong một tháng, tỉ lệ các khoản chi được cho trong biểu đồ dưới đây.
+F {quat:{t:'Các khoản chi trong tháng của gia đình',p:[['Ăn uống',40],['Học tập',25],['Đi lại',10],['Khoản khác',25]]}}
+- Tiền ăn uống chiếm một nửa số tiền chi tiêu. || Tiền ăn uống chiếm 40%, nhỏ hơn 50%.
++ Tiền học tập là $3$ triệu đồng. || $12 · 25\% = 3$ (triệu đồng).
++ Tiền ăn uống gấp $4$ lần tiền đi lại. || $40 : 10 = 4$.
+- Tiền đi lại là $1$ triệu đồng. || $12 · 10\% = 1,2$ (triệu đồng).
+V [40===50,12*.25===3,40/10===4,ok(12*.1,1)]
+#TH t2 MH
+Q Biểu đồ dưới đây cho biết tỉ lệ nhóm máu của những người tham gia hiến máu. Tỉ lệ người có nhóm máu O nhiều hơn tỉ lệ người có nhóm máu A bao nhiêu phần trăm?
+F {quat:{t:'Tỉ lệ nhóm máu của người hiến máu',p:[['Nhóm A',21],['Nhóm B',30],['Nhóm AB',5],['Nhóm O',44,'?']]}}
+A 23
+V 100-21-30-5-21
+E Tỉ lệ nhóm máu O là $100\% - 21\% - 30\% - 5\% = 44\%$. Tỉ lệ này nhiều hơn tỉ lệ nhóm máu A là $44\% - 21\% = 23\%$.
+#TH t3 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ cây trồng trong vườn trường. Vườn có $60$ cây. Có bao nhiêu cây hoa hồng?
+F {quat:{t:'Tỉ lệ các loại cây trong vườn trường',p:[['Hoa hồng',35],['Hoa cúc',40],['Cây cảnh',25]]}}
+A 21
+V 60*35/100
+E Số cây hoa hồng là $60 · 35\% = 21$ (cây).
+#TH t4 MH,GQ
+Q Hình tròn dưới đây được chia thành $10$ hình quạt bằng nhau để biểu diễn kết quả bình chọn của $200$ người, trong đó có $60$ người chọn phương án "Đồng ý". Cần tô màu bao nhiêu hình quạt để biểu diễn tỉ lệ người chọn "Đồng ý"?
+F {quat:{t:'Kết quả bình chọn',p:[['Đồng ý',30],['Không đồng ý',50],['Không ý kiến',20]],chia:10,trong:1}}
+A 3
+V 60/200*10
+E Tỉ lệ người chọn "Đồng ý" là $60 : 200 = 0,3$, tức là 30%. Mỗi hình quạt nhỏ ứng với 10% nên cần tô $30 : 10 = 3$ hình quạt.
+#VD t6 MH,GQ tt
+Q Một cửa hàng bán áo đồng phục thống kê tỉ lệ cỡ áo bán được trong biểu đồ dưới đây. Biết cửa hàng đã bán $45$ áo cỡ lớn. Cửa hàng đã bán tất cả bao nhiêu áo?
+F {quat:{t:'Tỉ lệ cỡ áo bán được',p:[['Cỡ nhỏ',35],['Cỡ vừa',40],['Cỡ lớn',25]]}}
+A 180
+V 45/0.25
+E Áo cỡ lớn chiếm 25%, tức là một phần tư số áo bán được. Tổng số áo là $45 : 25\% = 45 · 4 = 180$ (áo).
+
+## kha CDABACDB phân tích biểu đồ, lập bảng thống kê, hoàn thiện biểu đồ và dự đoán số lượng.
+#NB t1 TD
+Q Khẳng định nào sau đây về biểu đồ hình quạt tròn là đúng?
+N câu hỏi lí thuyết
+* Tổng các tỉ lệ ghi trên các hình quạt bằng 100%
+- Các hình quạt luôn bằng nhau
+- Mỗi hình quạt luôn ứng với 25%
+- Số liệu ghi trên hình quạt là số lượng, không phải tỉ lệ
+E Cả hình tròn ứng với 100% nên tổng các tỉ lệ bằng 100%. Các hình quạt to, nhỏ khác nhau tuỳ theo tỉ lệ của từng thành phần.
+#TH t5 MH,TD
+Q Biểu đồ dưới đây cho biết hoạt động trong thời gian rảnh của học sinh một trường. Khẳng định nào sau đây đúng?
+F {quat:{t:'Hoạt động trong thời gian rảnh của học sinh',p:[['Đọc sách',22],['Chơi thể thao',33],['Xem ti vi',27],['Hoạt động khác',18]]}}
+* Hơn một nửa số học sinh chọn đọc sách hoặc chơi thể thao
+- Hơn một nửa số học sinh chơi thể thao
+- Số học sinh xem ti vi ít hơn số học sinh đọc sách
+- Số học sinh chọn hoạt động khác là $18$ bạn
+V [22+33>50,33>50,27<22,false]
+E $22\% + 33\% = 55\%$, lớn hơn 50% nên phương án @1 đúng. Phương án @4 sai vì 18% là tỉ lệ, chưa biết tổng số học sinh.
+#TH t4 MH,GQ
+Q Bảng dưới đây cho biết số huy chương của một đoàn thể thao. Trong biểu đồ hình quạt tròn biểu diễn dữ liệu này, tỉ lệ của huy chương vàng là
+F {tab:[['Loại huy chương','Vàng','Bạc','Đồng'],['Số lượng','18','27','30']]}
+* 24%
+- 18%
+- 36%
+- 32%
+V [24,18,36,32].map(v=>ok(v,18/75*100))
+E Tổng số huy chương là $18 + 27 + 30 = 75$. Tỉ lệ huy chương vàng là $18 : 75 = 0,24$, tức là 24%. Phương án @3 là tỉ lệ huy chương bạc.
+#TH t3 MH,GQ
+Q Biểu đồ dưới đây cho biết phương tiện đến trường của $360$ học sinh. Số học sinh đi bộ nhiều hơn số học sinh đi xe buýt là
+F {quat:{t:'Phương tiện đến trường của học sinh',p:[['Đi bộ',25],['Xe đạp',45],['Xe buýt',10],['Xe máy',20]]}}
+* $54$ bạn
+- $15$ bạn
+- $90$ bạn
+- $36$ bạn
+V 360*(25-10)/100
+E Tỉ lệ học sinh đi bộ nhiều hơn đi xe buýt là $25\% - 10\% = 15\%$, ứng với $360 · 15\% = 54$ (bạn). Phương án @2 lấy luôn hiệu hai tỉ lệ.
+#VD t2 MH,GQ
+Q Trong biểu đồ dưới đây, tỉ lệ học sinh thích nhạc trẻ gấp ba lần tỉ lệ học sinh thích nhạc dân ca. Tỉ lệ học sinh thích nhạc trẻ là
+F {quat:{t:'Thể loại nhạc yêu thích của học sinh',p:[['Nhạc trẻ',48,'?'],['Dân ca',16,'?'],['Nhạc thiếu nhi',22],['Thể loại khác',14]]}}
+* 48%
+- 16%
+- 64%
+- 36%
+V [48,16,64,36].map(v=>v===(100-22-14)/4*3)
+E Tỉ lệ của hai thể loại là $100\% - 22\% - 14\% = 64\%$. Vì tỉ lệ nhạc trẻ gấp ba lần dân ca nên tỉ lệ dân ca là $64\% : 4 = 16\%$ và tỉ lệ nhạc trẻ là 48%.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết kết quả bình chọn địa điểm tham quan của khối 7. Biết có $36$ bạn chọn bảo tàng. Số bạn chọn khu du lịch sinh thái là
+F {quat:{t:'Kết quả bình chọn địa điểm tham quan',p:[['Bảo tàng',20],['Khu sinh thái',45],['Làng nghề',35]]}}
+* $81$
+- $45$
+- $180$
+- $63$
+V 36/0.2*0.45
+E Số bạn tham gia bình chọn là $36 : 20\% = 180$. Số bạn chọn khu du lịch sinh thái là $180 · 45\% = 81$. Phương án @3 là tổng số bạn; phương án @4 là số bạn chọn làng nghề.
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết cơ cấu nguồn điện của một địa phương. Trong một tháng, địa phương dùng $50$ triệu kWh điện. Nếu lượng điện mặt trời tăng thêm $2$ triệu kWh và lượng điện từ các nguồn khác không đổi thì lượng điện mặt trời là
+F {quat:{t:'Cơ cấu nguồn điện của địa phương',p:[['Nhiệt điện',46],['Thuỷ điện',32],['Điện mặt trời',14],['Điện gió',8]]}}
+* $9$ triệu kWh
+- $7$ triệu kWh
+- $16$ triệu kWh
+- $6$ triệu kWh
+V 50*.14+2
+E Lượng điện mặt trời lúc đầu là $50 · 14\% = 7$ (triệu kWh). Sau khi tăng thêm là $7 + 2 = 9$ (triệu kWh). Phương án @3 do cộng $2$ vào tỉ lệ 14%.
+#VD t4 MH,GQ
+Q Hình tròn dưới đây được chia thành $20$ hình quạt bằng nhau để biểu diễn bảng thống kê: Trò chơi dân gian $42$ bạn, Văn nghệ $30$ bạn, Thể thao $48$ bạn. Số hình quạt cần tô để biểu diễn "Trò chơi dân gian" là
+F {quat:{t:'Hoạt động yêu thích trong ngày hội',p:[['Trò chơi dân gian',35],['Văn nghệ',25],['Thể thao',40]],chia:20,trong:1}}
+* $7$
+- $35$
+- $42$
+- $5$
+V 42/(42+30+48)*20
+E Tổng số bạn là $42 + 30 + 48 = 120$. Tỉ lệ của "Trò chơi dân gian" là $42 : 120 = 0,35$, tức là 35%. Mỗi hình quạt nhỏ ứng với $100\% : 20 = 5\%$ nên cần tô $35 : 5 = 7$ hình quạt.
+#TH t5 MH,GQ
+Q Kết quả khảo sát $400$ người về mạng điện thoại đang dùng được cho trong biểu đồ dưới đây.
+F {quat:{t:'Mạng điện thoại đang dùng',p:[['Mạng thứ nhất',42],['Mạng thứ hai',28],['Mạng thứ ba',19],['Mạng khác',11]]}}
++ Có $168$ người dùng mạng thứ nhất. || $400 · 42\% = 168$ (người).
+- Số người dùng mạng thứ hai gấp đôi số người dùng mạng thứ ba. || $19\% · 2 = 38\%$, khác 28%.
++ Số người không dùng mạng thứ nhất là $232$ người. || $400 - 168 = 232$ (người).
+- Tổng số người dùng mạng thứ hai và thứ ba ít hơn số người dùng mạng thứ nhất. || $28\% + 19\% = 47\%$, lớn hơn 42%.
+V [ok(400*.42,168),28===38,400-168===232,28+19<42]
+#VD t6 MH,GQ tt
+Q Một trường có $900$ học sinh. Nhà trường chọn ngẫu nhiên $120$ học sinh để hỏi về bữa sáng, kết quả được cho trong biểu đồ dưới đây.
+F {quat:{t:'Bữa sáng của học sinh',p:[['Ăn ở nhà',45],['Ăn ở quán',30],['Ăn ở căng tin',15],['Không ăn sáng',10]]}}
+- Có $45$ bạn trong số các bạn được hỏi ăn sáng ở nhà. || $120 · 45\% = 54$ (bạn).
+- Số bạn được hỏi không ăn sáng là $10$ bạn. || $120 · 10\% = 12$ (bạn).
++ Có thể dự đoán cả trường có khoảng $90$ học sinh không ăn sáng. || Các bạn được chọn ngẫu nhiên nên dự đoán $900 · 10\% = 90$ (học sinh).
++ Số bạn được hỏi ăn sáng ở quán gấp đôi số bạn ăn ở căng tin. || $30 : 15 = 2$.
+V [ok(120*.45,45),ok(120*.1,10),ok(900*.1,90),30/15===2]
+#TH t2 MH,GQ
+Q Trong biểu đồ dưới đây, tỉ lệ học sinh chọn màu đỏ và màu tím bằng nhau. Tỉ lệ học sinh chọn màu đỏ là bao nhiêu phần trăm?
+F {quat:{t:'Màu sắc yêu thích của học sinh',p:[['Xanh',38],['Đỏ',17,'?'],['Vàng',28],['Tím',17,'?']]}}
+A 17
+V (100-38-28)/2
+E Tổng tỉ lệ của màu đỏ và màu tím là $100\% - 38\% - 28\% = 34\%$. Vậy tỉ lệ của mỗi màu là $34\% : 2 = 17\%$.
+#TH t4 GQ
+Q Một biểu đồ hình quạt tròn biểu diễn kết quả hỏi $150$ người. Một phương án có $27$ người chọn. Phương án đó ứng với bao nhiêu phần trăm trên biểu đồ?
+N dữ kiện cho đủ bằng lời
+A 18
+V 27/150*100
+E Tỉ lệ người chọn phương án đó là $27 : 150 = 0,18$, tức là 18%.
+#VD t5 MH,GQ
+Q Biểu đồ dưới đây cho biết kết quả hỏi học sinh về ước mơ nghề nghiệp. Số bạn chọn kĩ sư nhiều hơn số bạn chọn giáo viên là $24$ bạn. Có bao nhiêu bạn tham gia trả lời?
+F {quat:{t:'Ước mơ nghề nghiệp của học sinh',p:[['Bác sĩ',26],['Giáo viên',20],['Kĩ sư',32],['Nghề khác',22]]}}
+A 200
+V 24/((32-20)/100)
+E Hiệu hai tỉ lệ là $32\% - 20\% = 12\%$, ứng với $24$ bạn. Tổng số bạn trả lời là $24 : 12\% = 200$.
+#VDC t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết tỉ lệ các loại quả bán được của một cửa hàng trong tháng đầu, tổng cộng $400$ kg. Tháng sau, khối lượng cam bán được tăng 25%, các loại quả khác không đổi. Tháng sau cửa hàng bán được tất cả bao nhiêu ki-lô-gam quả?
+F {quat:{t:'Tỉ lệ các loại quả bán được trong tháng đầu',p:[['Cam',30],['Táo',35],['Xoài',20],['Nho',15]]}}
+A 430
+V 400+400*.3*.25
+E Tháng đầu cửa hàng bán được $400 · 30\% = 120$ (kg) cam. Khối lượng cam tăng thêm là $120 · 25\% = 30$ (kg). Tháng sau cửa hàng bán được $400 + 30 = 430$ (kg) quả.
+
+## gioi DABCCBAD phân tích, so sánh nhiều biểu đồ, suy luận ngược từ tỉ lệ và dự đoán trong tình huống thực tế.
+#TH t5 MH,TD
+Q Biểu đồ dưới đây cho biết tỉ lệ các loại xe đi qua một ngã tư trong một giờ. Khẳng định nào sau đây sai?
+F {quat:{t:'Tỉ lệ các loại xe đi qua ngã tư',p:[['Xe máy',62],['Ô tô con',21],['Xe tải',9],['Xe buýt',8]]}}
+* Tổng số ô tô con, xe tải và xe buýt nhiều hơn số xe máy
+- Số xe máy nhiều hơn tổng số các loại xe còn lại
+- Số ô tô con nhiều hơn hai lần số xe tải
+- Số xe tải nhiều hơn số xe buýt
+V [38<62,!(62>38),!(21>18),!(9>8)]
+E Ba loại xe còn lại chiếm $21\% + 9\% + 8\% = 38\%$, ít hơn 62% nên phương án @1 sai. Các phương án khác đúng: $62 > 38$; $21 > 2 · 9$; $9 > 8$.
+#VD t2 MH,GQ
+Q Trong biểu đồ dưới đây, tỉ lệ học sinh chọn Toán nhiều hơn tỉ lệ học sinh chọn Tiếng Anh là 12%. Tỉ lệ học sinh chọn Toán là
+F {quat:{t:'Môn học yêu thích của học sinh',p:[['Toán',36,'?'],['Tiếng Anh',24,'?'],['Ngữ văn',23],['Môn khác',17]]}}
+* 36%
+- 24%
+- 30%
+- 48%
+V [36,24,30,48].map(v=>v===(60+12)/2)
+E Tổng tỉ lệ của hai môn là $100\% - 23\% - 17\% = 60\%$. Vì hiệu bằng 12% nên tỉ lệ chọn Toán là $(60\% + 12\%) : 2 = 36\%$. Phương án @2 là tỉ lệ chọn Tiếng Anh.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết kết quả xếp loại học tập của khối 7. Có $63$ học sinh xếp loại Khá hoặc Tốt. Số học sinh xếp loại Đạt là
+F {quat:{t:'Kết quả xếp loại học tập của khối 7',p:[['Tốt',18],['Khá',24],['Đạt',46],['Chưa đạt',12]]}}
+* $69$
+- $46$
+- $150$
+- $87$
+V 63/0.42*0.46
+E Học sinh xếp loại Tốt hoặc Khá chiếm $18\% + 24\% = 42\%$ nên khối 7 có $63 : 42\% = 150$ (học sinh). Số học sinh xếp loại Đạt là $150 · 46\% = 69$. Phương án @3 là tổng số học sinh.
+#VD t4 MH,GQ
+Q Bảng dưới đây ghi số cây trồng được của bốn lớp nhưng bị mờ một ô. Trong biểu đồ hình quạt tròn biểu diễn dữ liệu này, lớp thứ hai chiếm 25%. Số cây của lớp thứ hai là
+F {tab:[['Lớp','Thứ nhất','Thứ hai','Thứ ba','Thứ tư'],['Số cây','40','?','52','28']]}
+* $40$
+- $30$
+- $25$
+- $120$
+V (40+52+28)/3
+E Ba lớp còn lại trồng $40 + 52 + 28 = 120$ (cây), chiếm $100\% - 25\% = 75\%$. Tổng số cây là $120 : 75\% = 160$ nên lớp thứ hai trồng $160 - 120 = 40$ (cây). Phương án @2 do lấy 25% của $120$.
+#VD t5 MH,GQ
+Q Trường thứ nhất có $400$ học sinh, trường thứ hai có $600$ học sinh. Tỉ lệ học sinh biết bơi của trường thứ nhất là 45%, của trường thứ hai được cho trong biểu đồ dưới đây. Khẳng định nào sau đây đúng?
+F {quat:{t:'Tỉ lệ học sinh biết bơi của trường thứ hai',p:[['Biết bơi',35],['Đang học bơi',25],['Chưa biết bơi',40]]}}
+* Trường thứ hai có nhiều học sinh biết bơi hơn
+- Trường thứ nhất có nhiều học sinh biết bơi hơn vì $45\% > 35\%$
+- Hai trường có số học sinh biết bơi bằng nhau
+- Trường thứ hai có $35$ học sinh biết bơi
+V [600*.35>400*.45,400*.45>600*.35,false,false]
+E Trường thứ nhất có $400 · 45\% = 180$ học sinh biết bơi, trường thứ hai có $600 · 35\% = 210$ học sinh biết bơi. Không thể chỉ so sánh tỉ lệ vì tổng số học sinh hai trường khác nhau.
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết cách sử dụng đất của một xã rộng $2500$ ha. Xã dự định chuyển $125$ ha đất trồng lúa sang trồng cây ăn quả. Khi đó tỉ lệ đất trồng cây ăn quả là
+F {quat:{t:'Cơ cấu sử dụng đất của xã',p:[['Trồng lúa',52],['Cây ăn quả',18],['Đất ở',16],['Đất khác',14]]}}
+* 23%
+- 18%
+- 47%
+- 143%
+V [23,18,47,143].map(v=>ok(v,18+125/2500*100))
+E Diện tích chuyển đổi chiếm $125 : 2500 = 0,05$, tức là 5% diện tích của xã. Tỉ lệ đất trồng cây ăn quả khi đó là $18\% + 5\% = 23\%$. Phương án @3 là tỉ lệ đất trồng lúa sau khi chuyển.
+#VD t2 MH,GQ
+Q Trong biểu đồ dưới đây, tỉ lệ của "Đọc sách" gấp đôi tỉ lệ của "Vẽ tranh", tỉ lệ của "Nghe nhạc" gấp đôi tỉ lệ của "Đọc sách". Tỉ lệ của "Đọc sách" là
+F {quat:{t:'Sở thích của học sinh',p:[['Nghe nhạc',40,'?'],['Đọc sách',20,'?'],['Vẽ tranh',10,'?'],['Sở thích khác',30]]}}
+* 20%
+- 10%
+- 40%
+- 35%
+V [20,10,40,35].map(v=>v===70/7*2)
+E Gọi tỉ lệ của "Vẽ tranh" là một phần thì "Đọc sách" là hai phần, "Nghe nhạc" là bốn phần. Bảy phần ứng với $100\% - 30\% = 70\%$ nên một phần là 10%. Vậy "Đọc sách" chiếm 20%.
+#VDC t5 MH,GQ
+Q Một câu lạc bộ có 60% thành viên là nữ. Trong số thành viên nữ, tỉ lệ các môn tham gia được cho trong biểu đồ dưới đây. Trong số thành viên nam, 15% tham gia múa. Tỉ lệ thành viên tham gia múa của cả câu lạc bộ là
+F {quat:{t:'Môn tham gia của các thành viên nữ',p:[['Múa',40],['Hát',35],['Đàn',25]]}}
+* 30%
+- 55%
+- 27,5%
+- 24%
+V [30,55,27.5,24].map(v=>ok(v,60*.4+40*.15))
+E Giả sử câu lạc bộ có $100$ thành viên thì có $60$ nữ, $40$ nam. Số người tham gia múa là $60 · 40\% + 40 · 15\% = 24 + 6 = 30$ nên tỉ lệ là 30%. Phương án @2 cộng hai tỉ lệ của hai nhóm khác nhau; phương án @4 chỉ tính các bạn nữ.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ vé bán được của một rạp chiếu phim trong ngày chủ nhật. Biết rạp bán được $90$ vé buổi sáng.
+F {quat:{t:'Tỉ lệ vé bán được theo buổi',p:[['Buổi sáng',15],['Buổi chiều',35],['Buổi tối',50]]}}
++ Cả ngày rạp bán được $600$ vé. || $90 : 15\% = 600$ (vé).
+- Số vé buổi chiều nhiều hơn buổi sáng $20$ vé. || Hiệu hai tỉ lệ là 20%, ứng với $600 · 20\% = 120$ (vé).
+- Số vé buổi tối là $250$ vé. || $600 · 50\% = 300$ (vé).
++ Nếu buổi sáng bán thêm được $60$ vé, các buổi khác không đổi, thì số vé buổi tối vẫn nhiều nhất. || Khi đó buổi sáng có $150$ vé, buổi chiều $210$ vé, buổi tối $300$ vé.
+V [ok(90/.15,600),ok(600*.2,20),600*.5===250,300>Math.max(150,210)]
+#VD t6 MH,GQ tt
+Q Một cửa hàng ghi lại tỉ lệ số ti vi bán được trong quý I theo kích thước màn hình ở biểu đồ dưới đây. Tổng số ti vi bán được là $240$ chiếc.
+F {quat:{t:'Tỉ lệ ti vi bán được theo kích thước màn hình',p:[['32 inch',20],['43 inch',35],['55 inch',30],['65 inch',15]]}}
+- Có $35$ chiếc ti vi 43 inch được bán. || $240 · 35\% = 84$ (chiếc).
++ Có $108$ chiếc ti vi từ 55 inch trở lên được bán. || $240 · (30\% + 15\%) = 108$ (chiếc).
++ Số ti vi 55 inch bán được gấp đôi số ti vi 65 inch. || $30 : 15 = 2$.
++ Nếu quý II dự kiến bán $300$ chiếc với tỉ lệ như trên thì nên nhập khoảng $60$ chiếc ti vi 32 inch. || $300 · 20\% = 60$ (chiếc).
+V [ok(240*.35,35),ok(240*.45,108),30/15===2,ok(300*.2,60)]
+#TH t4 MH,GQ
+Q Bảng dưới đây ghi số lượt mượn sách trong một tuần. Trong biểu đồ hình quạt tròn biểu diễn dữ liệu này, tỉ lệ lớn nhất nhiều hơn tỉ lệ nhỏ nhất bao nhiêu phần trăm?
+F {tab:[['Loại sách','Truyện','Khoa học','Lịch sử','Loại khác'],['Số lượt mượn','36','20','14','10']]}
+A 32,5
+V (36-10)/80*100
+E Tổng số lượt mượn là $36 + 20 + 14 + 10 = 80$. Tỉ lệ lớn nhất là $36 : 80 = 45\%$, tỉ lệ nhỏ nhất là $10 : 80 = 12,5\%$. Hiệu là $45\% - 12,5\% = 32,5\%$.
+#VD t3 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ số bi trong một hộp. Biết số bi đỏ nhiều hơn số bi vàng $18$ viên. Hộp có bao nhiêu viên bi xanh?
+F {quat:{t:'Tỉ lệ các loại bi trong hộp',p:[['Xanh',40],['Đỏ',36],['Vàng',24]]}}
+A 60
+V 18/.12*.4
+E Bi đỏ nhiều hơn bi vàng $36\% - 24\% = 12\%$, ứng với $18$ viên. Hộp có $18 : 12\% = 150$ (viên) nên số bi xanh là $150 · 40\% = 60$ (viên).
+#VD t6 MH,GQ tt
+Q Biểu đồ dưới đây cho biết kế hoạch chi quỹ lớp trị giá $5$ triệu đồng. Lớp đã chi cho liên hoan $1,6$ triệu đồng. Số tiền này vượt kế hoạch chi cho liên hoan bao nhiêu nghìn đồng?
+F {quat:{t:'Kế hoạch chi quỹ lớp',p:[['Liên hoan',28],['Khen thưởng',34],['Học tập',26],['Dự phòng',12]]}}
+A 200
+V 1600-5000*28/100
+E Kế hoạch chi cho liên hoan là $5 · 28\% = 1,4$ (triệu đồng). Số tiền vượt là $1,6 - 1,4 = 0,2$ (triệu đồng), tức là $200$ nghìn đồng.
+#VDC t5 MH,GQ
+Q Biểu đồ dưới đây cho biết tỉ lệ khối lượng của ba loại hạt trong một túi nặng $500$ g. Người ta thêm vào túi một lượng hạt điều để hạt điều chiếm đúng một nửa khối lượng của túi mới. Cần thêm bao nhiêu gam hạt điều?
+F {quat:{t:'Tỉ lệ khối lượng các loại hạt trong túi',p:[['Hạt điều',30],['Hạnh nhân',45],['Óc chó',25]]}}
+A 200
+V 500*.7-500*.3
+E Lúc đầu có $500 · 30\% = 150$ (g) hạt điều và $500 - 150 = 350$ (g) các loại hạt khác. Để hạt điều chiếm một nửa thì khối lượng hạt điều phải bằng khối lượng các loại hạt khác, tức là $350$ g. Vậy cần thêm $350 - 150 = 200$ (g).

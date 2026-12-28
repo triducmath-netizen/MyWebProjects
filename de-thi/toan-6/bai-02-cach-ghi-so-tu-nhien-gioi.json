@@ -1,0 +1,331 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 2. Cách ghi số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai2-cach-ghi-so-tu-nhien-gioi-01",
+      "title": "Bài 2. Cách ghi số tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tìm số theo tính chất các chữ số, đếm số và đếm chữ số, đổi chỗ chữ số, xếp số La Mã và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có ba chữ số mà các chữ số đều là số chẵn?",
+          "options": [
+            "$125$",
+            "$64$",
+            "$80$",
+            "$100$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).filter(x=>dig(x).every(c=>c%2===0)).length})()",
+          "explanation": "Hàng trăm có $4$ cách chọn ($2; 4; 6; 8$), hàng chục có $5$ cách chọn ($0; 2; 4; 6; 8$), hàng đơn vị có $5$ cách chọn. Có $4 \\cdot 5 \\cdot 5 = 100$ số. Phương án A quên điều kiện chữ số hàng trăm khác $0$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Sự thay đổi của số khi thêm, đổi chữ số",
+          "kien_thuc": "Giá trị chữ số phụ thuộc vị trí",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khi viết thêm chữ số $1$ vào bên trái một số tự nhiên có hai chữ số ta được số mới gấp $6$ lần số ban đầu. Số ban đầu là",
+          "options": [
+            "$15$",
+            "$20$",
+            "$25$",
+            "$16$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(10,99).find(x=>100+x===6*x)})()",
+          "explanation": "Viết thêm chữ số $1$ vào bên trái số có hai chữ số $n$ được số $100 + n$. Ta có $100 + n = 6 \\cdot n$ nên $5 \\cdot n = 100$, suy ra $n = 20$. Thử lại: $120 = 6 \\cdot 20$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đọc, viết số La Mã",
+          "kien_thuc": "Số La Mã từ 1 đến 30",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Nếu đổi chỗ các chữ số của số La Mã $\\mathrm{XVI}$ để được một số La Mã khác viết đúng quy tắc thì số đó biểu diễn số",
+          "options": [
+            "$14$",
+            "$11$",
+            "$15$",
+            "$24$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "10+4",
+          "explanation": "Từ ba chữ số $\\mathrm{X}, \\mathrm{V}, \\mathrm{I}$, ngoài $\\mathrm{XVI} = 16$ chỉ viết được thêm $\\mathrm{XIV}$ đúng quy tắc, biểu diễn số $10 + 4 = 14$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Viết số thành tổng giá trị các chữ số",
+          "kien_thuc": "Biểu diễn số tự nhiên thành tổng giá trị các chữ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho số có hai chữ số $\\overline{ab}$. Biết $\\overline{ab} = 7 \\cdot (a + b)$. Có bao nhiêu số $\\overline{ab}$ thoả mãn?",
+          "options": [
+            "$1$",
+            "$3$",
+            "$4$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return rg(10,99).filter(x=>x===7*sum(dig(x))).length})()",
+          "explanation": "Ta có $10a + b = 7a + 7b$ nên $3a = 6b$, tức là $a = 2b$. Vì $a \\ne 0$ và $a$ là chữ số nên $b = 1; 2; 3; 4$. Các số cần tìm là $21; 42; 63; 84$, có $4$ số. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết hàng, lớp và giá trị của chữ số",
+          "kien_thuc": "Hệ thập phân, giá trị các chữ số của một số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Đổi chỗ chữ số hàng nghìn và chữ số hàng đơn vị của số $2\\,417$ thì được số mới lớn hơn số cũ bao nhiêu đơn vị?",
+          "options": [
+            "$5\\,000$",
+            "$4\\,005$",
+            "$4\\,950$",
+            "$4\\,995$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "7412-2417",
+          "explanation": "Số mới là $7\\,412$. Hiệu là $7\\,412 - 2\\,417 = 4\\,995$. Phương án A chỉ tính phần thay đổi ở hàng nghìn mà quên hàng đơn vị giảm $5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên nhỏ nhất có tổng các chữ số bằng $30$ là",
+          "options": [
+            "$9\\,993$",
+            "$3\\,999$",
+            "$7\\,779$",
+            "$4\\,899$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return rg(1,9999).find(x=>sum(dig(x))===30)})()",
+          "explanation": "Ba chữ số có tổng lớn nhất là $27 < 30$ nên số cần tìm có ít nhất bốn chữ số. Để số nhỏ nhất thì chữ số hàng nghìn phải nhỏ nhất: $30 - 27 = 3$, ba chữ số còn lại đều là $9$. Số cần tìm là $3\\,999$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một rạp hát kí hiệu các dãy ghế bằng số La Mã từ $\\mathrm{I}$ đến $\\mathrm{XXV}$. Bác bảo vệ cần dán lại biển cho những dãy ghế có kí hiệu chứa chữ số $\\mathrm{V}$ trong khoảng từ dãy $\\mathrm{XI}$ đến dãy $\\mathrm{XX}$. Số dãy cần dán lại là",
+          "options": [
+            "$4$",
+            "$6$",
+            "$5$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(11,20).filter(x=>x%10>=4&&x%10<=8).length})()",
+          "explanation": "Các dãy từ $11$ đến $20$ có chữ số $\\mathrm{V}$ là $\\mathrm{XIV}, \\mathrm{XV}, \\mathrm{XVI}, \\mathrm{XVII}, \\mathrm{XVIII}$, có $5$ dãy. Phương án A bỏ sót $\\mathrm{XIV}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Để đánh số trang một cuốn sách từ trang $1$ đến trang $120$, người ta cần dùng bao nhiêu chữ số?",
+          "options": [
+            "$252$",
+            "$240$",
+            "$249$",
+            "$360$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(1,120).flatMap(x=>dig(x)).length})()",
+          "explanation": "Từ trang $1$ đến $9$ dùng $9$ chữ số; từ trang $10$ đến $99$ có $90$ trang, dùng $90 \\cdot 2 = 180$ chữ số; từ trang $100$ đến $120$ có $21$ trang, dùng $21 \\cdot 3 = 63$ chữ số. Tổng cộng $9 + 180 + 63 = 252$. Phương án C đếm thiếu một trang có ba chữ số. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xét các số tự nhiên có ba chữ số khác nhau được lập từ bốn chữ số $0; 1; 3; 8$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số lớn nhất lập được là $831$.",
+            "Số nhỏ nhất lập được là $13$.",
+            "Lập được tất cả $24$ số.",
+            "Có đúng $6$ số có chữ số hàng trăm là $3$."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return (L=>[Math.max(...L)===831,Math.min(...L)===13,L.length===24,L.filter(x=>dig(x)[0]===3).length===6])(rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[0,1,3,8].includes(c))))})()",
+          "explanation": "a) Đúng. Chọn lần lượt các chữ số lớn nhất: $8; 3; 1$.\nb) Sai. Số có ba chữ số nên chữ số hàng trăm khác $0$; số nhỏ nhất là $103$.\nc) Sai. Hàng trăm có $3$ cách chọn (khác $0$), hàng chục có $3$ cách chọn, hàng đơn vị có $2$ cách chọn: $3 \\cdot 3 \\cdot 2 = 18$ số.\nd) Đúng. Hàng chục có $3$ cách chọn, hàng đơn vị có $2$ cách chọn: $301; 310; 308; 380; 318; 381$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà máy đóng $5\\,436$ quyển vở thành thùng $1\\,000$ quyển, kiện $100$ quyển và tập $10$ quyển, ưu tiên đóng thùng trước, rồi đến kiện, rồi đến tập; số còn lại để lẻ. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Đóng được $54$ thùng.",
+            "Sau khi đóng thùng và kiện còn lại $36$ quyển vở.",
+            "Tổng số thùng, kiện và tập là $12$.",
+            "Cần thêm ít nhất $64$ quyển vở nữa thì đóng được thêm đúng một thùng."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "[Math.floor(5436/1000)===54,5436%100===36,5+4+3===12,6000-5436===64]",
+          "explanation": "a) Sai. $5\\,436 = 5 \\cdot 1\\,000 + 4 \\cdot 100 + 3 \\cdot 10 + 6$ nên đóng được $5$ thùng.\nb) Đúng. $5\\,436 - 5\\,000 - 400 = 36$ (quyển).\nc) Đúng. $5 + 4 + 3 = 12$.\nd) Sai. Để có $6$ thùng cần $6\\,000$ quyển, tức là thêm $6\\,000 - 5\\,436 = 564$ (quyển); $64$ quyển chỉ đủ để có thêm một kiện."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Viết số thành tổng giá trị các chữ số",
+          "kien_thuc": "Biểu diễn số tự nhiên thành tổng giá trị các chữ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số có hai chữ số $\\overline{ab}$, biết $\\overline{ab} + a + b = 87$.",
+          "answer": [
+            "75"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return rg(10,99).find(x=>x+sum(dig(x))===87)})()",
+          "explanation": "Ta có $10a + b + a + b = 11a + 2b = 87$. Vì $2b$ chẵn và $87$ lẻ nên $a$ lẻ. Nếu $a = 7$ thì $2b = 10$, $b = 5$. Nếu $a = 5$ thì $2b = 32$ (loại); $a = 9$ thì $99 > 87$ (loại). Số cần tìm là $75$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Lập số tự nhiên theo điều kiện",
+          "kien_thuc": "Cách ghi số tự nhiên trong hệ thập phân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết liên tiếp các số tự nhiên từ $1$ đến $100$ thì chữ số $0$ xuất hiện bao nhiêu lần?",
+          "answer": [
+            "11"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(1,100).flatMap(x=>dig(x)).filter(c=>c===0).length})()",
+          "explanation": "Các số $10; 20; \\ldots; 90$ mỗi số có một chữ số $0$, được $9$ lần. Số $100$ có hai chữ số $0$. Tổng cộng $9 + 2 = 11$ lần."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Sự thay đổi của số khi thêm, đổi chữ số",
+          "kien_thuc": "Giá trị chữ số phụ thuộc vị trí",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một số có ba chữ số, chữ số hàng đơn vị là $4$. Nếu chuyển chữ số $4$ này lên đầu thì được số mới lớn hơn số ban đầu $180$ đơn vị. Tìm số ban đầu.",
+          "answer": [
+            "244"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(100,999).find(x=>x%10===4&&400+Math.floor(x/10)===x+180)})()",
+          "explanation": "Gọi số ban đầu là $\\overline{ab4} = 10n + 4$ với $n = \\overline{ab}$. Số mới là $400 + n$. Ta có $400 + n = 10n + 4 + 180$ nên $9n = 216$, suy ra $n = 24$. Số ban đầu là $244$. Thử lại: $424 - 244 = 180$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cách ghi số",
+          "kien_thuc": "Vận dụng hệ thập phân và số La Mã vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bạn An có đúng $5$ que tính và dùng hết để xếp một số La Mã không quá $30$ ($\\mathrm{I}$ cần $1$ que, $\\mathrm{V}$ cần $2$ que, $\\mathrm{X}$ cần $2$ que). Số lớn nhất bạn An xếp được biểu diễn số tự nhiên nào?",
+          "answer": [
+            "21"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(1,30).filter(n=>2*Math.floor(n/10)+[0,1,2,3,3,2,3,4,5,3][n%10]===5))})()",
+          "explanation": "Số lớn hơn $20$ phải có ít nhất hai chữ số $\\mathrm{X}$ (dùng $4$ que), còn lại $1$ que xếp được $\\mathrm{I}$, được $\\mathrm{XXI} = 21$. Số $30$ là $\\mathrm{XXX}$ cần $6$ que, các số từ $22$ đến $29$ đều cần từ $6$ que trở lên. Vậy số lớn nhất là $21$."
+        }
+      ]
+    }
+  ]
+}

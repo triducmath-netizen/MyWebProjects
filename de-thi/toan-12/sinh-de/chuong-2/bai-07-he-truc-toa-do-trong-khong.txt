@@ -1,0 +1,335 @@
+@chapter Chương II. Vectơ và hệ trục tọa độ trong không gian
+@topic Bài 7. Hệ trục tọa độ trong không gian
+@file bai-07-he-truc-toa-do-trong-khong
+@slug bai7-he-truc-toa-do
+@hinh bai-07
+@t1 Nhận biết hệ trục toạ độ, vectơ đơn vị | Hệ trục toạ độ trong không gian
+@t2 Xác định toạ độ của điểm | Toạ độ của điểm đối với hệ trục toạ độ
+@t3 Hình chiếu của điểm trên trục, mặt phẳng toạ độ | Toạ độ hình chiếu vuông góc của điểm
+@t4 Xác định toạ độ của vectơ | Toạ độ của vectơ, toạ độ của vectơ theo hai đầu mút
+@t5 Tìm đỉnh của hình bình hành, hình hộp, lăng trụ | Hai vectơ bằng nhau theo toạ độ
+@t6 Bài toán thực tế về hệ trục toạ độ | Gắn hệ trục toạ độ vào tình huống thực tiễn
+
+## tb DCBAACBD toạ độ của điểm, của vectơ, hình chiếu trên trục và mặt phẳng toạ độ, đỉnh hình hộp chữ nhật, vị trí bóng đèn, thiết bị bay.
+#NB t2 TD
+Q Trong không gian $Oxyz$, cho điểm $M$ thoả mãn $\v{OM} = 2\v{i} - 3\v{j} + 5\v{k}$. Toạ độ của điểm $M$ là
+* $(2; -3; 5)$
+- $(2; 3; 5)$
+- $(5; -3; 2)$
+- $(-2; 3; -5)$
+V [[2,-3,5],[2,3,5],[5,-3,2],[-2,3,-5]].map(v=>eq(v,va([2,0,0],[0,-3,0],[0,0,5])))
+E $\v{OM} = x\v{i} + y\v{j} + z\v{k}$ thì $M(x; y; z)$. Vậy $M(2; -3; 5)$.
+#NB t4 TD
+Q Trong không gian $Oxyz$, toạ độ của vectơ $\v{a} = \v{i} - 4\v{k}$ là
+* $(1; 0; -4)$
+- $(1; -4; 0)$
+- $(0; 1; -4)$
+- $(1; 0; 4)$
+V [[1,0,-4],[1,-4,0],[0,1,-4],[1,0,4]].map(v=>eq(v,va([1,0,0],[0,0,-4])))
+E $\v{a} = 1 · \v{i} + 0 · \v{j} + (-4) · \v{k}$ nên $\v{a} = (1; 0; -4)$. Phương án @2 nhầm hệ số của $\v{k}$ là tung độ.
+#NB t3 TD
+Q Trong không gian $Oxyz$, điểm nào sau đây thuộc trục $Oy$?
+* $P(0; -3; 0)$
+- $Q(2; 0; 0)$
+- $R(1; 0; 5)$
+- $S(0; 0; 4)$
+V [[0,-3,0],[2,0,0],[1,0,5],[0,0,4]].map(p=>p[0]===0&&p[2]===0)
+E Điểm thuộc trục $Oy$ có hoành độ và cao độ bằng $0$, tức là có dạng $(0; y; 0)$. Vậy điểm cần tìm là $P(0; -3; 0)$.
+#TH t4 TD
+Q Trong không gian $Oxyz$, cho hai điểm $A(1; -2; 3)$ và $B(4; 0; -1)$. Toạ độ của vectơ $\v{AB}$ là
+* $(3; 2; -4)$
+- $(-3; -2; 4)$
+- $(5; -2; 2)$
+- $(3; -2; -4)$
+V [[3,2,-4],[-3,-2,4],[5,-2,2],[3,-2,-4]].map(v=>eq(v,vs([1,-2,3],[4,0,-1])))
+E $\v{AB} = (4 - 1; 0 - (-2); -1 - 3) = (3; 2; -4)$. Phương án @2 là toạ độ của $\v{BA}$.
+#TH t3 TD
+Q Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3; -5; 2)$ trên mặt phẳng $(Oxz)$ có toạ độ là
+* $(3; 0; 2)$
+- $(0; -5; 0)$
+- $(3; -5; 0)$
+- $(0; -5; 2)$
+V [[3,0,2],[0,-5,0],[3,-5,0],[0,-5,2]].map(p=>p[1]===0&&p[0]===3&&p[2]===2)
+E Hình chiếu vuông góc của $M(x; y; z)$ trên mặt phẳng $(Oxz)$ là $(x; 0; z)$, tức là $(3; 0; 2)$. Phương án @2 là hình chiếu trên trục $Oy$.
+#TH t2 GT
+Q Trong không gian $Oxyz$, cho hình hộp chữ nhật $OADB.CEMF$ có $A$, $B$, $C$ lần lượt thuộc các tia $Ox$, $Oy$, $Oz$ và $OA = 3$, $OB = 4$, $OC = 2$ (hình bên). Toạ độ của điểm $M$ là
+F {u:44,ax3:[4.4,5.2,3.2],axd:[3,4,2],O:'nw',p3:{A:[3,0,0,'w'],B:[0,4,0,'ne'],C:[0,0,2,'nw'],D:[3,4,0,'se!'],E:[3,0,2,'w!'],F:[0,4,2,'ne!'],M:[3,4,2,'nw']},sg:['A D','D B','A E','D M','B F','C E','E M','M F','F C']}
+* $(3; 4; 2)$
+- $(4; 3; 2)$
+- $(3; 4; 0)$
+- $(2; 4; 3)$
+V [[3,4,2],[4,3,2],[3,4,0],[2,4,3]].map(v=>eq(v,va([3,0,0],[0,4,0],[0,0,2])))
+E Theo quy tắc hình hộp, $\v{OM} = \v{OA} + \v{OB} + \v{OC} = 3\v{i} + 4\v{j} + 2\v{k}$ nên $M(3; 4; 2)$. Phương án @3 là toạ độ của điểm $D$.
+#TH t4 GQ
+Q Trong không gian $Oxyz$, cho hai vectơ $\v{a} = (m - 1; 2; n)$ và $\v{b} = (3; 2; -5)$. Biết $\v{a} = \v{b}$, giá trị của $m + n$ bằng
+* $-1$
+- $9$
+- $-3$
+- $1$
+V (3+1)+(-5)
+E Hai vectơ bằng nhau khi các toạ độ tương ứng bằng nhau: $m - 1 = 3$ và $n = -5$. Suy ra $m = 4$, $n = -5$ nên $m + n = -1$.
+#TH t6 MH tt
+Q Trong một căn phòng, hai bức tường cạnh nhau vuông góc với nhau và cùng vuông góc với sàn nhà. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ tại góc phòng, hai bức tường nằm trong các mặt phẳng $(Oxz)$, $(Oyz)$, sàn nhà nằm trong mặt phẳng $(Oxy)$, căn phòng nằm về phía các tia $Ox$, $Oy$, $Oz$; đơn vị đo là mét. Một bóng đèn cách bức tường $(Oyz)$ $1,2$ m, cách bức tường $(Oxz)$ $2$ m và cách sàn nhà $2,5$ m. Toạ độ của bóng đèn là
+* $(1,2; 2; 2,5)$
+- $(2; 1,2; 2,5)$
+- $(2,5; 2; 1,2)$
+- $(1,2; 2,5; 2)$
+V [[1.2,2,2.5],[2,1.2,2.5],[2.5,2,1.2],[1.2,2.5,2]].map(p=>p[0]===1.2&&p[1]===2&&p[2]===2.5)
+E Điểm $M(x; y; z)$ có toạ độ dương cách các mặt phẳng $(Oyz)$, $(Oxz)$, $(Oxy)$ lần lượt là $x$, $y$, $z$. Vậy bóng đèn có toạ độ $(1,2; 2; 2,5)$. Phương án @2 nhầm khoảng cách đến hai bức tường.
+#TH t5 GT,TD
+Q Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $A$ trùng với $O$, $B(2; 0; 0)$, $D(0; 4; 0)$, $A'(0; 0; 3)$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:42,hop:[2,4,3],ax3:[3.3,5.2,4.1],axd:[2,4,3],O:'se',p3:{D:[0,4,0,'ne!'],"A'":[0,0,3,'nw!'],B:[2,0,0,'w!']}}
++ Điểm $C$ có toạ độ là $(2; 4; 0)$. || $\v{AC} = \v{AB} + \v{AD} = 2\v{i} + 4\v{j}$ nên $C(2; 4; 0)$.
++ Điểm $C'$ có toạ độ là $(2; 4; 3)$. || $\v{AC'} = \v{AB} + \v{AD} + \v{AA'} = 2\v{i} + 4\v{j} + 3\v{k}$ nên $C'(2; 4; 3)$.
+- $\v{BD'} = (2; 4; 3)$. || $D'(0; 4; 3)$ nên $\v{BD'} = (0 - 2; 4 - 0; 3 - 0) = (-2; 4; 3)$.
++ Hình chiếu vuông góc của $C'$ trên mặt phẳng $(Oyz)$ là $D'$. || Hình chiếu của $C'(2; 4; 3)$ trên $(Oyz)$ là $(0; 4; 3)$, chính là $D'$.
+V (p=>[eq(p.C,[2,4,0]),eq(p.G,[2,4,3]),eq(vs(p.B,p.H),[2,4,3]),eq([0,p.G[1],p.G[2]],p.H)])(hp(2,4,3))
+#TH t6 MH,TD tt
+Q Một thiết bị bay không người lái cất cánh từ điểm $O$ trên mặt đất. Chọn hệ trục toạ độ $Oxyz$ có tia $Ox$ hướng về phía đông, tia $Oy$ hướng về phía bắc, tia $Oz$ hướng thẳng đứng lên trời, đơn vị đo là mét. Thiết bị bay thẳng đứng lên cao $20$ m đến điểm $A$, sau đó bay về phía đông $50$ m đến điểm $B$, rồi bay về phía nam $30$ m đến điểm $C$. Xét tính đúng sai của các khẳng định sau:
++ Điểm $A$ có toạ độ là $(0; 0; 20)$. || $\v{OA} = 20\v{k}$ nên $A(0; 0; 20)$.
+- Điểm $B$ có toạ độ là $(50; 20; 0)$. || Từ $A$ bay về phía đông $50$ m, độ cao không đổi nên $B(50; 0; 20)$.
++ $\v{BC} = (0; -30; 0)$. || Hướng nam ngược với hướng của tia $Oy$ nên $\v{BC} = -30\v{j} = (0; -30; 0)$.
++ Điểm $C$ cách mặt đất $20$ m. || $C(50; -30; 20)$ có cao độ bằng $20$ nên cách mặt đất $20$ m.
+V ((A,B,C)=>[eq(A,[0,0,20]),eq(B,[50,20,0]),eq(vs(B,C),[0,-30,0]),C[2]===20])([0,0,20],va([0,0,20],[50,0,0]),va([0,0,20],[50,0,0],[0,-30,0]))
+#TH t5 GQ
+Q Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(1; 2; -1)$, $B(3; 1; 0)$, $C(4; 5; 2)$. Biết $D(a; b; c)$, tính $a + b + c$.
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+A 9
+V dt([1,1,1],va([1,2,-1],vs([3,1,0],[4,5,2])))
+E $ABCD$ là hình bình hành khi $\v{AD} = \v{BC}$. $\v{BC} = (1; 4; 2)$, $\v{AD} = (a - 1; b - 2; c + 1)$ nên $a = 2$, $b = 6$, $c = 1$. Vậy $a + b + c = 9$.
+#TH t3 GQ
+Q Trong không gian $Oxyz$, tính tổng các khoảng cách từ điểm $M(-4; 3; 6)$ đến ba mặt phẳng $(Oxy)$, $(Oyz)$, $(Oxz)$.
+A 13
+V [-4,3,6].reduce((s,x)=>s+Math.abs(x),0)
+E Khoảng cách từ $M(x; y; z)$ đến các mặt phẳng $(Oxy)$, $(Oyz)$, $(Oxz)$ lần lượt là $|z| = 6$, $|x| = 4$, $|y| = 3$. Tổng bằng $13$.
+#VD t6 MH,GQ tt
+Q Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ tại đài kiểm soát không lưu, tia $Ox$ hướng về phía tây, tia $Oy$ hướng về phía nam, tia $Oz$ hướng thẳng đứng lên trời, đơn vị đo là kilômét. Một máy bay giữ nguyên độ cao, bay thẳng về phía đông với tốc độ không đổi $800$ km/h trong $45$ phút. Vectơ biểu diễn độ dịch chuyển của máy bay trong thời gian đó có hoành độ bằng bao nhiêu?
+A -600
+V -800*45/60
+E Quãng đường bay được: $800 · 0,75 = 600$ (km). Hướng đông ngược với hướng của tia $Ox$ nên vectơ độ dịch chuyển là $-600\v{i} = (-600; 0; 0)$. Hoành độ bằng $-600$.
+#VD t4 TD,GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(2; -1; 4)$ và $B(5; 3; 2m)$. Tìm $m$ để đường thẳng $AB$ song song với mặt phẳng $(Oxy)$.
+A 2
+V ints(m=>2*m-4===0)[0]
+E $A$ và $B$ có cao độ lần lượt là $4$ và $2m$. Đường thẳng $AB$ song song với $(Oxy)$ khi $A$, $B$ nằm cùng phía và cách đều $(Oxy)$, tức là có cùng cao độ (khác $0$): $2m = 4 \Leftrightarrow m = 2$.
+
+## kha CBDACADB toạ độ điểm trong hình hộp, hình chóp, lăng trụ, điểm đối xứng, hình chiếu, phòng học, nhà kho, hành trình máy bay.
+#TH t1 GT
+Q Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $DA = 2$, $DC = 3$, $DD' = 4$ (hình bên). Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với $D$, các vectơ $\v{i}$, $\v{j}$, $\v{k}$ lần lượt cùng hướng với $\v{DA}$, $\v{DC}$, $\v{DD'}$. Toạ độ của điểm $B'$ là
+F {u:42,p3:{D:[0,0,0,'nw!'],A:[2,0,0,'sw!'],B:[2,3,0,'se!'],C:[0,3,0,'e!'],"D'":[0,0,4,'nw!'],"A'":[2,0,4,'w!'],"B'":[2,3,4,'nw!'],"C'":[0,3,4,'ne!']},sg:['A B','B C',"D' A'","A' B'","B' C'","C' D'","A A'","B B'","C C'"],ds:['D A','D C',"D D'"],tx:[[-0.75,-0.25,'2'],[0.5,-1.2,'3'],[3.25,2,'4']]}
+* $(2; 3; 4)$
+- $(3; 2; 4)$
+- $(2; 0; 4)$
+- $(0; 3; 4)$
+V [[2,3,4],[3,2,4],[2,0,4],[0,3,4]].map(v=>eq(v,va([2,0,0],[0,3,0],[0,0,4])))
+E $\v{DB'} = \v{DA} + \v{DC} + \v{DD'} = 2\v{i} + 3\v{j} + 4\v{k}$ nên $B'(2; 3; 4)$. Phương án @3 và @4 lần lượt là toạ độ của $A'$ và $C'$.
+#TH t4 TD
+Q Trong không gian $Oxyz$, toạ độ của vectơ $\v{u} = 3\v{j} - \v{k} + 2\v{i}$ là
+* $(2; 3; -1)$
+- $(3; -1; 2)$
+- $(2; -1; 3)$
+- $(3; 2; -1)$
+V [[2,3,-1],[3,-1,2],[2,-1,3],[3,2,-1]].map(v=>eq(v,va([0,3,0],[0,0,-1],[2,0,0])))
+E Viết lại theo thứ tự: $\v{u} = 2\v{i} + 3\v{j} - \v{k}$ nên $\v{u} = (2; 3; -1)$. Phương án @2 chỉ chép các hệ số theo thứ tự xuất hiện.
+#VD t5 GT,GQ
+Q Trong không gian $Oxyz$, cho hình lăng trụ $ABC.A'B'C'$ có $A(1; 0; 2)$, $B(3; 1; -1)$, $C(2; 4; 0)$, $A'(4; 2; 5)$. Toạ độ của điểm $C'$ là
+F {u:40,lt:3}
+* $(5; 6; 3)$
+- $(6; 3; 2)$
+- $(-1; 2; -3)$
+- $(3; 2; 3)$
+V [[5,6,3],[6,3,2],[-1,2,-3],[3,2,3]].map(v=>eq(v,va([2,4,0],vs([1,0,2],[4,2,5]))))
+E $\v{CC'} = \v{AA'} = (3; 2; 3)$. Gọi $C'(x; y; z)$ thì $x - 2 = 3$, $y - 4 = 2$, $z - 0 = 3$ nên $C'(5; 6; 3)$. Phương án @2 là toạ độ của $B'$, phương án @4 là toạ độ của $\v{AA'}$.
+#VD t3 TD
+Q Trong không gian $Oxyz$, điểm đối xứng với điểm $M(2; -3; 5)$ qua mặt phẳng $(Oxy)$ có toạ độ là
+* $(2; -3; -5)$
+- $(-2; 3; 5)$
+- $(-2; 3; -5)$
+- $(2; -3; 0)$
+V [[2,-3,-5],[-2,3,5],[-2,3,-5],[2,-3,0]].map(p=>p[0]===2&&p[1]===-3&&p[2]+5===0)
+E Hình chiếu của $M$ trên $(Oxy)$ là $H(2; -3; 0)$. Điểm đối xứng $M'$ thoả mãn $\v{HM'} = -\v{HM} = -5\v{k}$ nên $M'(2; -3; -5)$: chỉ cao độ đổi dấu. Phương án @4 là hình chiếu $H$.
+#TH t3 TD
+Q Trong không gian $Oxyz$, cho điểm $A$ thuộc tia đối của tia $Oz$ và $OA = 4$. Toạ độ của điểm $A$ là
+* $(0; 0; -4)$
+- $(0; 0; 4)$
+- $(0; -4; 0)$
+- $(-4; -4; -4)$
+V [[0,0,-4],[0,0,4],[0,-4,0],[-4,-4,-4]].map(p=>p[0]===0&&p[1]===0&&p[2]<0)
+E $A$ thuộc trục $Oz$ nên $A(0; 0; z)$ với $|z| = 4$. Vì $A$ thuộc tia đối của tia $Oz$ nên $z < 0$, $z = -4$. Vậy $A(0; 0; -4)$.
+#VD t5 GT,GQ
+Q Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 2; 0)$, $B(3; 1; 2)$, $D(0; 4; 1)$, $C'(5; 6; 8)$. Toạ độ của điểm $A'$ là
+F {u:42,hx:[[-1.2,-1.1],[3.4,0],[0.5,2.5]]}
+* $(4; 5; 5)$
+- $(2; 3; 3)$
+- $(3; 3; 5)$
+- $(6; 4; 7)$
+V ((A,B,D,G)=>(C=>[[4,5,5],[2,3,3],[3,3,5],[6,4,7]].map(v=>eq(v,va(A,vs(C,G)))))(va(B,vs(A,D))))([1,2,0],[3,1,2],[0,4,1],[5,6,8])
+E $ABCD$ là hình bình hành: $\v{BC} = \v{AD} = (-1; 2; 1)$ nên $C(2; 3; 3)$. $\v{AA'} = \v{CC'} = (3; 3; 5)$ nên $A'(4; 5; 5)$. Phương án @2 là toạ độ của $C$; phương án @4 là toạ độ của $B'$.
+#TH t6 MH,GT tt
+Q Một phòng học có dạng hình hộp chữ nhật với chiều rộng $6$ m, chiều dài $10$ m và chiều cao $4$ m. Chọn hệ trục toạ độ $Oxyz$ như hình bên (đơn vị: mét). Một chiếc quạt được treo tại chính giữa trần nhà. Toạ độ của điểm treo quạt là
+F {u:42,ax3:[4.2,6.2,3],axd:[3,5,2],O:'nw',p3:{A:[3,0,0],B:[0,5,0],C:[0,0,2],D:[3,5,0],E:[3,0,2],F:[0,5,2],M:[3,5,2],I:[1.5,2.5,2,'n']},sg:['A D','D B','A E','D M','B F','C E','E M','M F','F C'],ds:['C M','E F'],tx:[[-0.42,-0.92,'6 m'],[1,-1.65,'10 m'],[5.55,1,'4 m']]}
+* $(3; 5; 4)$
+- $(5; 3; 4)$
+- $(3; 5; 2)$
+- $(6; 10; 4)$
+V [[3,5,4],[5,3,4],[3,5,2],[6,10,4]].map(v=>eq(v,[6/2,10/2,4]))
+E Trần nhà ở độ cao $4$ m. Hình chiếu của điểm treo quạt trên sàn là tâm của sàn, cách $(Oyz)$ $3$ m và cách $(Oxz)$ $5$ m. Vậy toạ độ điểm treo là $(3; 5; 4)$. Phương án @2 nhầm chiều dài với chiều rộng.
+#VD t2 GT,TD
+Q Cho hình chóp tứ giác đều $S.ABCD$ có $AC = 6$ và chiều cao $SO = 4$. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ là tâm của đáy, các tia $Ox$, $Oy$, $Oz$ lần lượt chứa các điểm $A$, $B$, $S$ (hình bên). Toạ độ của vectơ $\v{SB}$ là
+F {u:40,ax3:[4.4,4.4,5.1],axd:[3,3,4],O:'nw',kx:0.55,ky:0.35,p3:{A:[3,0,0,'w'],B:[0,3,0,'ne'],C:[-3,0,0,'s'],D:[0,-3,0,'w'],S:[0,0,4,'ne']},sg:['S A','S B','S D','A B','D A'],ds:['S C','B C','C D','C A','D B']}
+* $(0; 3; -4)$
+- $(0; -3; 4)$
+- $(3; 0; -4)$
+- $(0; 6; -4)$
+V [[0,3,-4],[0,-3,4],[3,0,-4],[0,6,-4]].map(v=>eq(v,vs([0,0,4],[0,3,0])))
+E $OA = OB = OC = OD = 3$ nên $B(0; 3; 0)$; $S(0; 0; 4)$. $\v{SB} = (0 - 0; 3 - 0; 0 - 4) = (0; 3; -4)$. Phương án @2 là toạ độ của $\v{BS}$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(1; -1; 2)$, $B(3; 2; -1)$, $C(-2; 0; 4)$. Xét tính đúng sai của các khẳng định sau:
++ $\v{AB} = (2; 3; -3)$. || $\v{AB} = (3 - 1; 2 - (-1); -1 - 2) = (2; 3; -3)$.
+- Tứ giác $ABCD$ là hình bình hành khi $D(0; 3; 1)$. || Cần $\v{AD} = \v{BC} = (-5; -2; 5)$ nên $D(-4; -3; 7)$. Điểm $(0; 3; 1)$ là đỉnh thứ tư của hình bình hành $ABDC$.
++ Hình chiếu vuông góc của $B$ trên mặt phẳng $(Oyz)$ là $(0; 2; -1)$. || Giữ nguyên tung độ và cao độ, thay hoành độ bằng $0$.
++ Nếu $\v{CE} = \v{AB}$ thì điểm $E$ thuộc mặt phẳng $(Oyz)$. || $E(-2 + 2; 0 + 3; 4 - 3) = (0; 3; 1)$ có hoành độ bằng $0$ nên $E ∈ (Oyz)$.
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+V ((A,B,C)=>[eq(vs(A,B),[2,3,-3]),eq(va(A,vs(B,C)),[0,3,1]),eq([0,B[1],B[2]],[0,2,-1]),va(C,vs(A,B))[0]===0])([1,-1,2],[3,2,-1],[-2,0,4])
+#VD t6 MH,GT tt
+Q Một nhà kho gồm phần thân dạng hình hộp chữ nhật rộng $6$ m, dài $10$ m, cao $4$ m và phần mái có hai đầu hồi là hai tam giác cân bằng nhau, điểm cao nhất $I$, $K$ của mái cách mặt đất $6$ m. Chọn hệ trục toạ độ $Oxyz$ như hình bên (đơn vị: mét). Xét tính đúng sai của các khẳng định sau:
+F {u:42,ax3:[4.4,6.4,4],axd:[3,5,3],O:'nw',p3:{A:[3,0,0,'w'],B:[0,5,0,'ne'],D:[3,5,0,'se'],C:[0,0,2,'se'],E:[3,0,2,'w'],F:[0,5,2,'e'],M:[3,5,2,'se'],I:[1.5,0,3,'nw'],K:[1.5,5,3,'n']},sg:['A D','D B','A E','D M','B F','E M','M F','E I','I K','K M','K F'],ds:['C E','C F','C I'],tx:[[-0.42,-0.92,'6 m'],[1,-1.7,'10 m']]}
++ Điểm $M$ có toạ độ là $(6; 10; 4)$. || $M$ cách $(Oyz)$ $6$ m, cách $(Oxz)$ $10$ m và cách mặt đất $4$ m.
++ Điểm $I$ có toạ độ là $(3; 0; 6)$. || $I$ thuộc $(Oxz)$, tam giác $ICE$ cân tại $I$ nên hình chiếu của $I$ trên $Ox$ là trung điểm của $OA$; cao độ của $I$ bằng $6$.
+- $\v{IK} = (0; 10; 6)$. || $K(3; 10; 6)$ nên $\v{IK} = (0; 10; 0)$.
++ $\v{MK} = (-3; 0; 2)$. || $\v{MK} = (3 - 6; 10 - 10; 6 - 4) = (-3; 0; 2)$.
+V ((M,I,K)=>[eq(M,[6,10,4]),eq(I,[3,0,6]),eq(vs(I,K),[0,10,6]),eq(vs(M,K),[-3,0,2])])([6,10,4],[6/2,0,6],[6/2,10,6])
+#TH t4 GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(1; 3; -2)$, $B(4; 1; 5)$, $C(0; 2; 1)$. Điểm $D(a; b; c)$ thoả mãn $\v{CD} = \v{AB}$. Tính $a + b + c$.
+A 11
+V dt([1,1,1],va([0,2,1],vs([1,3,-2],[4,1,5])))
+E $\v{AB} = (3; -2; 7)$, $\v{CD} = (a; b - 2; c - 1)$. Suy ra $a = 3$, $b = 0$, $c = 8$ nên $a + b + c = 11$.
+#VD t3 TD,GQ
+Q Trong không gian $Oxyz$, điểm $M(a; b; c)$ có hình chiếu vuông góc trên mặt phẳng $(Oxy)$ là $H(3; -4; 0)$ và cách mặt phẳng $(Oxy)$ một khoảng bằng $9$. Biết $c > 0$, tính $a + b + c$.
+A 8
+V 3-4+9
+E Hình chiếu của $M(a; b; c)$ trên $(Oxy)$ là $(a; b; 0)$ nên $a = 3$, $b = -4$. Khoảng cách từ $M$ đến $(Oxy)$ là $|c| = 9$, mà $c > 0$ nên $c = 9$. Vậy $a + b + c = 8$.
+#VD t6 MH,GQ tt
+Q Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ tại đài kiểm soát không lưu, tia $Ox$ hướng về phía tây, tia $Oy$ hướng về phía nam, tia $Oz$ hướng thẳng đứng lên trời, đơn vị đo là kilômét. Một máy bay đang ở điểm $A(120; 80; 9)$. Sau một thời gian, máy bay ở điểm $B(a; b; c)$: so với $A$, máy bay đã dịch chuyển $240$ km về phía nam, $50$ km về phía đông và hạ độ cao $2$ km. Tính $a + b + c$.
+A 397
+V dt([1,1,1],va([120,80,9],[-50,240,-2]))
+E Hướng nam cùng hướng với tia $Oy$, hướng đông ngược hướng với tia $Ox$ nên $\v{AB} = (-50; 240; -2)$. Suy ra $a = 120 - 50 = 70$, $b = 80 + 240 = 320$, $c = 9 - 2 = 7$ và $a + b + c = 397$.
+#VDC t5 TD,GQ
+Q Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 1; 1)$, $C(2; 4; 2)$, $B'(3; 2; 6)$, $D'(0; 5; 5)$. Biết $B(a; b; c)$, tính $a + b + c$.
+F {u:42,p:{"C'":[2.8,1.4,'se!']},hx:[[-1.1,-1.2],[3.5,0],[0.4,2.6]],ds:['A C',"A B'","A D'"]}
+A 6
+V dt([1,1,1],((A,C,F,H)=>va(A,sc(.5,va(vs(A,C),vs(A,F),vs(H,A)))))([1,1,1],[2,4,2],[3,2,6],[0,5,5]))
+E $\v{AC} = \v{AB} + \v{AD}$, $\v{AB'} = \v{AB} + \v{AA'}$, $\v{AD'} = \v{AD} + \v{AA'}$ nên $\v{AC} + \v{AB'} - \v{AD'} = 2\v{AB}$.
+E $\v{AC} = \v{i} + 3\v{j} + \v{k}$, $\v{AB'} = 2\v{i} + \v{j} + 5\v{k}$, $\v{AD'} = -\v{i} + 4\v{j} + 4\v{k}$. Do đó $2\v{AB} = 4\v{i} + 0\v{j} + 2\v{k}$, $\v{AB} = 2\v{i} + \v{k} = (2; 0; 1)$.
+E Suy ra $B(3; 1; 2)$ và $a + b + c = 6$.
+
+## gioi BACDBCAD toạ độ trong hình lăng trụ, hình thang, điểm thuộc mặt phẳng toạ độ, bóng của vật dưới ánh đèn, kho hàng, bể bơi, khinh khí cầu.
+#VD t4 GT,TD
+Q Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $2$, cạnh bên bằng $3$. Gọi $O$ là trung điểm của $BC$. Chọn hệ trục toạ độ $Oxyz$ có các tia $Ox$, $Oy$ lần lượt chứa $A$, $C$ và tia $Oz$ cùng hướng với $\v{AA'}$ (hình bên). Toạ độ của vectơ $\v{AB'}$ là
+F {u:46,ax3:[4.4,3.2,4.4],axd:[2.6,1.7,3],O:'nw',p3:{A:[2.6,0,0,'w!'],B:[0,-1.7,0,'w!'],C:[0,1.7,0,'ne!'],"A'":[2.6,0,3,'se!'],"B'":[0,-1.7,3,'w!'],"C'":[0,1.7,3,'e!']},sg:['A B','A C',"A A'","B B'","C C'","A' B'","A' C'","B' C'","A B'"],ds:['B C','O1 O2'],p:{O1:[0,0],O2:[0,0.01]}}
+* $(-\sqrt{3}; -1; 3)$
+- $(\sqrt{3}; -1; 3)$
+- $(-\sqrt{3}; 1; 3)$
+- $(\sqrt{3}; 1; -3)$
+V (r=>[[-r,-1,3],[r,-1,3],[-r,1,3],[r,1,-3]].map(v=>eq(v,vs([r,0,0],[0,-1,3]))))(Math.sqrt(3))
+E $OA = \sqrt{3}$, $OB = OC = 1$ nên $A(\sqrt{3}; 0; 0)$, $B(0; -1; 0)$, $B'(0; -1; 3)$. $\v{AB'} = (-\sqrt{3}; -1; 3)$. Phương án @3 là toạ độ của $\v{AC'}$.
+#VD t3 TD
+Q Trong không gian $Oxyz$, điểm đối xứng với điểm $M(2; -3; 5)$ qua trục $Oy$ có toạ độ là
+* $(-2; -3; -5)$
+- $(2; 3; 5)$
+- $(-2; 3; -5)$
+- $(0; -3; 0)$
+V [[-2,-3,-5],[2,3,5],[-2,3,-5],[0,-3,0]].map(p=>eq(sc(.5,va(p,[2,-3,5])),[0,-3,0]))
+E Hình chiếu của $M$ trên trục $Oy$ là $H(0; -3; 0)$; $\v{MH} = (-2; 0; -5)$. Điểm đối xứng $M'$ thoả mãn $\v{HM'} = \v{MH}$ nên $M'(-2; -3; -5)$. Phương án @2 là điểm đối xứng qua mặt phẳng $(Oxz)$.
+#VD t4 TD,GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 4)$ và $B(2; 5; 2)$. Đường thẳng $AB$ cắt mặt phẳng $(Oxy)$ tại điểm có toạ độ là
+* $(3; 8; 0)$
+- $(0; -1; 6)$
+- $(1; 3; 0)$
+- $(1; 3; -2)$
+V ((A,u)=>[[3,8,0],[0,-1,6],[1,3,0],[1,3,-2]].map(M=>M[2]===0&&eq(vs(A,M),sc(M[0]-A[0],u))))([1,2,4],vs([1,2,4],[2,5,2]))
+E Gọi $M(x; y; 0)$ là giao điểm. $\v{AB} = \v{i} + 3\v{j} - 2\v{k}$, $\v{AM} = (x - 1)\v{i} + (y - 2)\v{j} - 4\v{k}$. Vì $\v{AM}$ cùng phương với $\v{AB}$ nên $\v{AM} = t\v{AB}$; so sánh hệ số của $\v{k}$: $-4 = -2t$, $t = 2$. Suy ra $x - 1 = 2$, $y - 2 = 6$, $M(3; 8; 0)$. Phương án @2 là giao điểm với $(Oyz)$.
+#TH t4 TD
+Q Trong không gian $Oxyz$, cho điểm $A(3; -1; 2)$. Điểm $B$ thoả mãn $\v{BA} = (1; 4; -2)$ có toạ độ là
+* $(2; -5; 4)$
+- $(4; 3; 0)$
+- $(-2; 5; -4)$
+- $(2; 3; 4)$
+V [[2,-5,4],[4,3,0],[-2,5,-4],[2,3,4]].map(B=>eq(vs(B,[3,-1,2]),[1,4,-2]))
+E Gọi $B(x; y; z)$: $\v{BA} = (3 - x; -1 - y; 2 - z) = (1; 4; -2)$ nên $x = 2$, $y = -5$, $z = 4$. Phương án @2 nhầm $\v{BA}$ với $\v{AB}$.
+#VD t2 GT,TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA$ vuông góc với mặt phẳng $(ABCD)$, $AB = 2$, $AD = 4$, $SA = 6$. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với $A$, các tia $Ox$, $Oy$, $Oz$ lần lượt chứa $B$, $D$, $S$ (hình bên). Toạ độ trung điểm $M$ của đoạn thẳng $SC$ là
+F {u:30,chop:[2,4,[0,0,6]],ax3:[3.8,5.6,7.4],axd:[2,4,6],O:'se',p3:{D:[0,4,0,'ne!'],S:[0,0,6,'nw!'],B:[2,0,0,'w!'],M:[1,2,3,'sw']}}
+* $(1; 2; 3)$
+- $(2; 4; 6)$
+- $(1; 2; 6)$
+- $(2; 4; 3)$
+V [[1,2,3],[2,4,6],[1,2,6],[2,4,3]].map(M=>eq(vs([0,0,6],M),vs(M,[2,4,0])))
+E $S(0; 0; 6)$, $C(2; 4; 0)$. Gọi $M(x; y; z)$. $M$ là trung điểm của $SC$ nên $\v{SM} = \v{MC}$: $x = 2 - x$, $y = 4 - y$, $z - 6 = -z$. Suy ra $M(1; 2; 3)$.
+#TH t6 MH tt
+Q Một khinh khí cầu bay lên từ một địa điểm $O$. Chọn hệ trục toạ độ $Oxyz$ có mặt phẳng $(Oxy)$ trùng với mặt đất, tia $Ox$ hướng về phía nam, tia $Oy$ hướng về phía đông, tia $Oz$ hướng thẳng đứng lên trời, đơn vị đo là kilômét. Khinh khí cầu đang ở vị trí cách $O$ $3$ km về phía bắc và $2$ km về phía tây, đồng thời cách mặt đất $0,6$ km. Toạ độ của khinh khí cầu là
+* $(-3; -2; 0,6)$
+- $(3; 2; 0,6)$
+- $(-2; -3; 0,6)$
+- $(-3; 2; 0,6)$
+V [[-3,-2,.6],[3,2,.6],[-2,-3,.6],[-3,2,.6]].map(p=>eq(p,va(sc(-3,[1,0,0]),sc(-2,[0,1,0]),[0,0,.6])))
+E Hướng bắc ngược với hướng của tia $Ox$ nên hoành độ là $-3$; hướng tây ngược với hướng của tia $Oy$ nên tung độ là $-2$; cao độ là $0,6$. Toạ độ của khinh khí cầu là $(-3; -2; 0,6)$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho hình thang $ABCD$ có $AB // CD$, $CD = 2AB$ và $A(1; 2; 0)$, $B(3; 3; 1)$, $C(6; 8; 5)$. Toạ độ của điểm $D$ là
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+* $(2; 6; 3)$
+- $(10; 10; 7)$
+- $(4; 7; 4)$
+- $(4; 2; 2)$
+V [[2,6,3],[10,10,7],[4,7,4],[4,2,2]].map(D=>eq(vs(D,[6,8,5]),sc(2,vs([1,2,0],[3,3,1]))))
+E Hình thang $ABCD$ có hai đáy $AB$, $CD$ và $CD = 2AB$ nên $\v{DC} = 2\v{AB}$. $\v{AB} = 2\v{i} + \v{j} + \v{k}$ nên $\v{DC} = 4\v{i} + 2\v{j} + 2\v{k}$. Gọi $D(x; y; z)$: $6 - x = 4$, $8 - y = 2$, $5 - z = 2$. Vậy $D(2; 6; 3)$. Phương án @2 do lấy $\v{CD} = 2\v{AB}$ (sai hướng).
+#VD t6 MH,TD tt
+Q Trong một kho hàng, người ta xếp khít các thùng giống nhau dạng hình hộp chữ nhật. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ tại một góc kho, đơn vị đo là xentimét. Kích thước mỗi thùng theo phương các trục $Ox$, $Oy$, $Oz$ lần lượt là $40$, $50$, $30$; các thùng được xếp sát các mặt phẳng toạ độ, về phía các tia $Ox$, $Oy$, $Oz$. Xét chiếc thùng thứ $3$ tính theo phương $Ox$, thứ $4$ theo phương $Oy$ và ở tầng thứ $2$ tính từ dưới lên. Đỉnh cách xa cả ba mặt phẳng toạ độ nhất của chiếc thùng đó có toạ độ là
+N Cách xếp thùng đã mô tả đủ bằng lời; vẽ hình sẽ lộ toạ độ cần tìm.
+* $(120; 200; 60)$
+- $(80; 150; 30)$
+- $(100; 175; 45)$
+- $(120; 200; 30)$
+V [[120,200,60],[80,150,30],[100,175,45],[120,200,30]].map(v=>eq(v,[3*40,4*50,2*30]))
+E Theo phương $Ox$, thùng thứ $3$ chiếm từ $80$ đến $120$; theo phương $Oy$, thùng thứ $4$ chiếm từ $150$ đến $200$; tầng thứ $2$ chiếm độ cao từ $30$ đến $60$. Đỉnh cách xa cả ba mặt phẳng toạ độ nhất là $(120; 200; 60)$. Phương án @2 là đỉnh gần gốc $O$ nhất.
+#VD t5 GT,GQ
+Q Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(0; 1; -1)$, $B(2; 2; -1)$, $D(-1; 3; 0)$, $A'(1; 1; 2)$. Xét tính đúng sai của các khẳng định sau:
+F {u:42,hx:[[-1.2,-1.1],[3.3,0],[-0.5,2.6]]}
+- Điểm $C$ có toạ độ là $(1; 4; 1)$. || $\v{BC} = \v{AD} = (-1; 2; 1)$ nên $C(2 - 1; 2 + 2; -1 + 1) = (1; 4; 0)$.
++ Điểm $C'$ có toạ độ là $(2; 4; 3)$. || $\v{CC'} = \v{AA'} = (1; 0; 3)$ nên $C'(1 + 1; 4 + 0; 0 + 3) = (2; 4; 3)$.
++ $\v{BD'} = (-2; 1; 4)$. || $\v{DD'} = \v{AA'}$ nên $D'(0; 3; 3)$; $\v{BD'} = (0 - 2; 3 - 2; 3 + 1) = (-2; 1; 4)$.
++ Hình chiếu vuông góc của $B'$ trên mặt phẳng $(Oxy)$ là $(3; 2; 0)$. || $B'(2 + 1; 2 + 0; -1 + 3) = (3; 2; 2)$ nên hình chiếu trên $(Oxy)$ là $(3; 2; 0)$.
+V ((A,B,D,E)=>((C,c)=>[eq(C,[1,4,1]),eq(va(C,c),[2,4,3]),eq(vs(B,va(D,c)),[-2,1,4]),eq(va(B,c).slice(0,2),[3,2])])(va(B,vs(A,D)),vs(A,E)))([0,1,-1],[2,2,-1],[-1,3,0],[1,1,2])
+#VD t6 MH,TD tt
+Q Một bể bơi có dạng hình hộp chữ nhật rộng $10$ m, dài $25$ m, sâu $2$ m và chứa đầy nước. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ tại một góc của mặt nước, các tia $Ox$, $Oy$ lần lượt nằm trên mép bể theo chiều rộng và chiều dài, tia $Oz$ hướng thẳng đứng lên trên, đơn vị đo là mét (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:40,ax3:[3.4,7.4,1.7],O:'nw',p3:{A:[2.3,0,0],B:[2.3,6,0],C:[0,6,0],D:[0,0,-1.3],E:[2.3,0,-1.3],F:[2.3,6,-1.3],G:[0,6,-1.3],O1:[0,0,0]},sg:['A B','B C','A E','B F','C G','E F','F G'],ds:['O1 D','D E','D G'],tx:[[1.8,-2.62,'25 m'],[-1.05,-0.25,'10 m'],[6.45,-0.65,'2 m']]}
++ Mọi điểm thuộc đáy bể đều có cao độ bằng $-2$. || Đáy bể nằm phía dưới mặt nước $(Oxy)$ và cách mặt nước $2$ m, tia $Oz$ hướng lên trên nên cao độ bằng $-2$.
+- Tâm của đáy bể có toạ độ là $(5; 12,5; 2)$. || Tâm của đáy bể có toạ độ là $(5; 12,5; -2)$.
++ Một người bơi từ điểm $M(2; 5; 0)$ đến điểm $N(4; 15; -1,5)$ thì vectơ độ dịch chuyển là $(2; 10; -1,5)$. || $\v{MN} = (4 - 2; 15 - 5; -1,5 - 0) = (2; 10; -1,5)$.
++ Từ $N(4; 15; -1,5)$, người đó bơi thẳng đứng lên mặt nước thì vectơ độ dịch chuyển là $(0; 0; 1,5)$. || Điểm trên mặt nước ngay phía trên $N$ là $H(4; 15; 0)$, $\v{NH} = (0; 0; 1,5)$.
+V [0-2===-2,eq([10/2,25/2,-2],[5,12.5,2]),eq(vs([2,5,0],[4,15,-1.5]),[2,10,-1.5]),eq(vs([4,15,-1.5],[4,15,0]),[0,0,1.5])]
+#VDC t6 MH,GQ tt
+Q Một bóng đèn nhỏ được treo tại điểm $S(0; 0; 6)$ trong không gian $Oxyz$, mặt sàn trùng với mặt phẳng $(Oxy)$, đơn vị đo là mét. Một thanh thẳng $AB$ có hai đầu là $A(2; 0; 3)$ và $B(3; 4; 4)$. Bóng của thanh trên mặt sàn là đoạn thẳng $A'B'$, trong đó $A'$, $B'$ lần lượt là giao điểm của các đường thẳng $SA$, $SB$ với mặt sàn. Tính độ dài $A'B'$ (đơn vị: mét).
+F {u:26,ax3:[10.6,13.4,7.6],O:'nw',kx:0.42,ky:0.36,p3:{S:[0,0,6,'nw'],A:[2,0,3,'w'],B:[3,4,4,'ne'],"A'":[4,0,0,'w'],"B'":[9,12,0,'se']},sg:['A B 0 #1565c0',"A' B'"],ds:["S A'","S B'"]}
+A 13
+V (f=>((a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]))(f([2,0,3]),f([3,4,4])))(p=>[p[0]*6/(6-p[2]),p[1]*6/(6-p[2])])
+E Gọi $A'(x; y; 0)$. $\v{SA} = 2\v{i} - 3\v{k}$, $\v{SA'} = x\v{i} + y\v{j} - 6\v{k}$. Vì $\v{SA'} = t\v{SA}$ nên $-6 = -3t$, $t = 2$; suy ra $x = 4$, $y = 0$, $A'(4; 0; 0)$.
+E Tương tự $\v{SB} = 3\v{i} + 4\v{j} - 2\v{k}$, $\v{SB'} = t'\v{SB}$ với $-6 = -2t'$, $t' = 3$ nên $B'(9; 12; 0)$.
+E Trong mặt phẳng $(Oxy)$, $A'(4; 0)$ và $B'(9; 12)$ nên $A'B' = \sqrt{5^2 + 12^2} = 13$ (m).
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(1; 3; 2)$, $B(4; -1; m)$, $C(6; n; 7)$ và điểm $D$ thuộc trục $Ox$. Tính $m + n$.
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+A 5
+V (m=>(n=>m+n)(ints(n=>3+n+1===0)[0]))(ints(m=>2+7-m===0)[0])
+E Gọi $D(d; 0; 0)$. $\v{AD} = (d - 1; -3; -2)$, $\v{BC} = (2; n + 1; 7 - m)$. $ABCD$ là hình bình hành nên $\v{AD} = \v{BC}$: $d = 3$, $n + 1 = -3$, $7 - m = -2$. Suy ra $n = -4$, $m = 9$ và $m + n = 5$.
+#VD t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là kilômét), ra đa phát hiện một máy bay bay với vận tốc và hướng không đổi từ điểm $A(200; 100; 8)$ đến điểm $B(290; 220; 8,5)$ trong $10$ phút. Nếu máy bay giữ nguyên vận tốc và hướng bay thì sau $20$ phút tiếp theo (tính từ lúc ở $B$), máy bay ở điểm $C(a; b; c)$. Tính $a + b$.
+A 930
+V (C=>C[0]+C[1])(va([290,220,8.5],sc(2,vs([200,100,8],[290,220,8.5]))))
+E Vận tốc và hướng không đổi, thời gian bay từ $B$ đến $C$ gấp đôi thời gian bay từ $A$ đến $B$ nên $\v{BC} = 2\v{AB}$. $\v{AB} = 90\v{i} + 120\v{j} + 0,5\v{k}$ nên $\v{BC} = 180\v{i} + 240\v{j} + \v{k}$.
+E Suy ra $a = 290 + 180 = 470$, $b = 220 + 240 = 460$, $c = 9,5$. Vậy $a + b = 930$.
+#VD t4 GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(1; -2; 3)$ và $B(4; 7; -3)$. Điểm $M(a; b; c)$ thuộc đoạn thẳng $AB$ sao cho $AM = 2MB$. Tính $a + b + c$.
+A 6
+V dt([1,1,1],va([1,-2,3],sc(2/3,vs([1,-2,3],[4,7,-3]))))
+E Vì $M$ thuộc đoạn $AB$ và $AM = 2MB$ nên $\v{AM} = 2\v{MB}$: $a - 1 = 2(4 - a)$, $b + 2 = 2(7 - b)$, $c - 3 = 2(-3 - c)$. Giải được $a = 3$, $b = 4$, $c = -1$. Vậy $a + b + c = 6$.

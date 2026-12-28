@@ -1,0 +1,316 @@
+@chapter Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@topic Ôn tập Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@file on-tap-chuong-2
+@slug on-tap-chuong-2
+@hinh on-tap-chuong-2
+@t1 Quan hệ chia hết, tính chất chia hết của tổng | Quan hệ chia hết, ước và bội, tính chất chia hết
+@t2 Dấu hiệu chia hết cho 2, 5, 3, 9 | Dấu hiệu chia hết
+@t3 Số nguyên tố, phân tích ra thừa số nguyên tố | Số nguyên tố, hợp số, phân tích ra thừa số nguyên tố
+@t4 Ước chung, ước chung lớn nhất | ƯC, ƯCLN và phân số tối giản
+@t5 Bội chung, bội chung nhỏ nhất | BC, BCNN và quy đồng mẫu phân số
+@t6 Bài toán thực tế về chia hết, ước chung, bội chung | Vận dụng tính chia hết vào thực tế
+
+## tb ADCBCABD ôn các dấu hiệu chia hết, số nguyên tố, phân tích ra thừa số nguyên tố, ƯCLN, BCNN và bài toán thực tế cơ bản.
+#NB t2 TD
+Q Số nào sau đây chia hết cho cả $2$ và $3$?
+* $1 254$
+- $1 253$
+- $1 256$
+- $1 263$
+V [1254,1253,1256,1263].map(x=>x%6===0)
+E $1 254$ có tận cùng là $4$ nên chia hết cho $2$, có tổng các chữ số là $12 ⋮ 3$. $1 253$ và $1 263$ là số lẻ; $1 256$ có tổng các chữ số là $14 ⋮̸ 3$.
+#NB t3 TD
+Q Trong các số $1; 23; 27; 35$, số nguyên tố là
+* $23$
+- $1$
+- $27$
+- $35$
+V [23,1,27,35].map(isP)
+E $23$ chỉ có hai ước là $1$ và $23$. Số $1$ không là số nguyên tố; $27 ⋮ 3$ và $35 ⋮ 5$ là hợp số.
+#NB t1 TD
+Q Tập hợp Ư$(14)$ là
+* $\{1; 2; 7; 14\}$
+- $\{2; 7\}$
+- $\{0; 14; 28; \ldots\}$
+- $\{1; 2; 7\}$
+V [[1,2,7,14],[2,7],[0,14,28],[1,2,7]].map(a=>eqs(a,dv(14)))
+E $14$ chia hết cho $1; 2; 7; 14$. Phương án @2 chỉ gồm các ước nguyên tố; phương án @3 là các bội của $14$.
+#NB t4 TD
+Q ƯCLN$(15, 45)$ bằng
+* $15$
+- $45$
+- $5$
+- $3$
+V gcd(15,45)
+E Vì $45 ⋮ 15$ nên ƯCLN$(15, 45) = 15$. Phương án @2 là BCNN của hai số.
+#TH t3 TD
+Q Phân tích số $150$ ra thừa số nguyên tố, ta được
+* $2 \cdot 3 \cdot 5^2$
+- $2 \cdot 3 \cdot 5$
+- $6 \cdot 5^2$
+- $2 \cdot 3 \cdot 25$
+V [[2,3,5,5],[2,3,5],[6,5,5],[2,3,25]].map(a=>a.every(isP)&&a.reduce((x,y)=>x*y)===150)
+E $150 = 2 \cdot 75 = 2 \cdot 3 \cdot 25 = 2 \cdot 3 \cdot 5^2$. Phương án @3, @4 còn chứa hợp số.
+#TH t1 TD
+Q Không thực hiện phép tính, tổng nào sau đây chia hết cho $7$?
+* $70 + 21 + 14$
+- $70 + 21 + 15$
+- $35 + 20 + 7$
+- $49 + 17$
+V [105,106,62,66].map(x=>x%7===0)
+E $70$, $21$, $14$ đều chia hết cho $7$ nên tổng chia hết cho $7$. Mỗi tổng còn lại có đúng một số hạng ($15$; $20$; $17$) không chia hết cho $7$.
+#TH t5 TD
+Q BCNN$(14, 21)$ bằng
+* $42$
+- $7$
+- $294$
+- $84$
+V lcm(14,21)
+E $14 = 2 \cdot 7$; $21 = 3 \cdot 7$ nên BCNN là $2 \cdot 3 \cdot 7 = 42$. Phương án @2 là ƯCLN; phương án @3 là tích hai số.
+#TH t6 MH tt
+Q Lớp 6B có $40$ học sinh, cô giáo chia thành các nhóm có số người như nhau, mỗi nhóm nhiều hơn $5$ người và ít hơn $10$ người. Mỗi nhóm có
+* $8$ người
+- $5$ người
+- $10$ người
+- $6$ người
+V dv(40).filter(x=>x>5&&x<10)[0]
+E Số người mỗi nhóm là ước của $40$: $1; 2; 4; 5; 8; 10; 20; 40$. Số lớn hơn $5$ và nhỏ hơn $10$ là $8$.
+#TH t4 TD
+Q Cho hai số $a = 20$ và $b = 50$. Xét tính đúng sai của các khẳng định sau:
+- ƯCLN$(a, b) = 5$. || $20 = 2^2 \cdot 5$; $50 = 2 \cdot 5^2$ nên ƯCLN là $2 \cdot 5 = 10$.
++ $a$ và $b$ có đúng $4$ ước chung. || Các ước chung là các ước của $10$: $1; 2; 5; 10$.
++ BCNN$(a, b) = 100$. || BCNN là $2^2 \cdot 5^2 = 100$.
+- Phân số $[20|50]$ là phân số tối giản. || ƯCLN$(20, 50) = 10 \ne 1$; rút gọn được $[2|5]$.
+V [gcd(20,50)===5,dv(gcd(20,50)).length===4,lcm(20,50)===100,gcd(20,50)===1]
+#TH t6 MH,GT tt
+Q Bảng bên ghi số quả từng loại mẹ mua. Mẹ chia đều mỗi loại quả vào các túi quà như nhau, mỗi túi có đủ ba loại quả. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Loại quả','Cam','Xoài','Bơ'],['Số quả','12','18','30']]}
++ Có thể chia thành $3$ túi. || $12$, $18$, $30$ đều chia hết cho $3$.
++ Có thể chia được nhiều nhất $6$ túi. || ƯCLN$(12, 18, 30) = 2 \cdot 3 = 6$.
+- Có thể chia thành $4$ túi. || $18 ⋮̸ 4$ và $30 ⋮̸ 4$.
++ Khi chia được nhiều túi nhất, mỗi túi có $10$ quả. || $12 : 6 + 18 : 6 + 30 : 6 = 2 + 3 + 5 = 10$ (quả).
+V (t=>[t.every(x=>x%3===0),gcd(gcd(t[0],t[1]),t[2])===6,t.every(x=>x%4===0),sum(t)/6===10])(D[1].map(Number))
+#TH t5 TD
+Q Khi quy đồng mẫu hai phân số $[4|15]$ và $[7|9]$, mẫu chung nhỏ nhất (khác $0$) là bao nhiêu?
+A 45
+V lcm(15,9)
+E $15 = 3 \cdot 5$; $9 = 3^2$ nên BCNN$(15, 9) = 3^2 \cdot 5 = 45$.
+#TH t2 TD
+Q Tìm chữ số $x$ để số $\overline{5x8}$ chia hết cho $9$.
+A 5
+V rg(0,9).filter(x=>(508+10*x)%9===0)[0]
+E Tổng các chữ số là $5 + x + 8 = 13 + x$, chia hết cho $9$ nên $13 + x = 18$, $x = 5$.
+#VD t3 TD,GQ
+Q Số $36$ có bao nhiêu ước là hợp số?
+A 6
+V dv(36).filter(x=>x>1&&!isP(x)).length
+E Các ước của $36$ là $1; 2; 3; 4; 6; 9; 12; 18; 36$. Bỏ số $1$ và hai số nguyên tố $2$, $3$ còn $4; 6; 9; 12; 18; 36$, có $6$ số.
+#VD t6 MH,GQ tt
+Q Máy A cứ $6$ tháng bảo dưỡng một lần, máy B cứ $9$ tháng bảo dưỡng một lần. Hai máy vừa được bảo dưỡng trong cùng một tháng. Sau ít nhất bao nhiêu tháng nữa hai máy lại được bảo dưỡng trong cùng một tháng?
+A 18
+V lcm(6,9)
+E Số tháng là BCNN$(6, 9)$. $6 = 2 \cdot 3$; $9 = 3^2$ nên BCNN$(6, 9) = 2 \cdot 3^2 = 18$ (tháng).
+
+## kha CBADDACB vận dụng dấu hiệu chia hết, phân tích ra thừa số nguyên tố, ƯCLN, BCNN vào tìm số, tính với phân số và bài toán thực tế.
+#TH t1 TD
+Q Tìm $x ∈ \{50; 108; 189; 2 019\}$ sao cho $x - 27$ chia hết cho $9$ và $x$ là số chẵn.
+* $108$
+- $50$
+- $189$
+- $2 019$
+V [108,50,189,2019].map(x=>(x-27)%9===0&&x%2===0)
+E Vì $27 ⋮ 9$ nên cần $x ⋮ 9$. $108$ và $189$ có tổng các chữ số là $9$ và $18$ nên chia hết cho $9$; trong đó $108$ là số chẵn.
+#TH t3 TD
+Q Kết quả phân tích số $14^2 + 5^2 + 2^2$ ra thừa số nguyên tố là
+* $3^2 \cdot 5^2$
+- $2^2 \cdot 5^2 \cdot 7^2$
+- $3 \cdot 5^2$
+- $15^2$
+V [[3,3,5,5],[2,2,5,5,7,7],[3,5,5],[15,15]].map(a=>a.every(isP)&&a.reduce((x,y)=>x*y)===196+25+4)
+E $14^2 + 5^2 + 2^2 = 196 + 25 + 4 = 225 = 3^2 \cdot 5^2$. Phương án @4 có giá trị đúng nhưng $15$ là hợp số.
+#VD t5 TD,GQ
+Q Kết quả của phép tính $[5|12] + [3|16]$ là
+* $[29|48]$
+- $[8|28]$
+- $[8|48]$
+- $[2|3]$
+M Mục tiêu là quy đồng mẫu theo BCNN, các nhiễu là lỗi quy đồng thường gặp
+V [[29,48],[8,28],[8,48],[2,3]].map(([a,b])=>a*48===b*29)
+E BCNN$(12, 16) = 48$ nên $[5|12] + [3|16] = [20|48] + [9|48] = [29|48]$. Phương án @2 cộng tử với tử, mẫu với mẫu; phương án @3 quên nhân tử.
+#VD t2 TD,GQ
+Q Có bao nhiêu số có dạng $\overline{3a5b}$ chia hết cho cả $2$, $5$ và $3$?
+* $3$
+- $4$
+- $1$
+- $6$
+V rg(0,9).flatMap(a=>rg(0,9).filter(b=>(3050+100*a+b)%30===0)).length
+E Số chia hết cho cả $2$ và $5$ nên $b = 0$. Tổng các chữ số là $8 + a$ chia hết cho $3$ nên $a ∈ \{1; 4; 7\}$. Vậy có $3$ số.
+#VD t4 TD,GQ
+Q Số học sinh của một nhóm là ước chung của $48$ và $72$, lớn hơn $8$ và nhỏ hơn $20$. Số đó là
+* $12$
+- $16$
+- $18$
+- $24$
+V dv(gcd(48,72)).filter(x=>x>8&&x<20)[0]
+E ƯCLN$(48, 72) = 24$. Các ước chung là $1; 2; 3; 4; 6; 8; 12; 24$, trong đó số lớn hơn $8$ và nhỏ hơn $20$ là $12$.
+#TH t4 TD
+Q Phân số nào sau đây **chưa** tối giản?
+* $[33|77]$
+- $[27|40]$
+- $[25|36]$
+- $[16|21]$
+V [[33,77],[27,40],[25,36],[16,21]].map(([a,b])=>gcd(a,b)>1)
+E ƯCLN$(33, 77) = 11$ nên $[33|77] = [3|7]$. Tử và mẫu của các phân số còn lại nguyên tố cùng nhau.
+#VD t6 MH,GQ tt
+Q Một sân hình chữ nhật dài $18$ m, rộng $12$ m được chia thành các ô vuông bằng nhau, cạnh là số tự nhiên mét, lớn nhất có thể. Số ô vuông chia được là
+* $6$
+- $36$
+- $5$
+- $216$
+N Chỉ cần hai kích thước đã cho; vẽ các ô vuông sẽ làm lộ đáp án
+V 18*12/gcd(18,12)**2
+E Cạnh ô vuông là ƯCLN$(18, 12) = 6$ (m). Số ô là $(18 : 6) \cdot (12 : 6) = 3 \cdot 2 = 6$. Phương án @3 lấy $3 + 2$.
+#TH t6 MH tt
+Q Một cửa hàng nhập $225$ quyển sách, muốn xếp hết vào các kệ, mỗi kệ có số sách như nhau. Số kệ **không** thể là
+* $6$
+- $3$
+- $5$
+- $9$
+V [6,3,5,9].map(n=>225%n!==0)
+E $225$ có tận cùng là $5$ và tổng các chữ số là $9$ nên chia hết cho $5$, $3$, $9$. $225$ là số lẻ nên không chia hết cho $6$.
+#VD t3 TD,GQ
+Q Cho $a = 2^2 \cdot 3 \cdot 5$ và $b = 2 \cdot 3^2 \cdot 5$. Xét tính đúng sai của các khẳng định sau:
++ $a$ và $b$ có cùng các ước nguyên tố. || Ước nguyên tố của cả hai số đều là $2; 3; 5$.
++ ƯCLN$(a, b) = 30$. || ƯCLN là $2 \cdot 3 \cdot 5 = 30$.
+- BCNN$(a, b) = 360$. || BCNN là $2^2 \cdot 3^2 \cdot 5 = 180$.
+- $b$ chia hết cho $4$. || $b = 90$, trong phân tích của $b$ chỉ có một thừa số $2$ nên $b ⋮̸ 4$.
+V [eqs(dv(60).filter(isP),dv(90).filter(isP)),gcd(60,90)===30,lcm(60,90)===360,90%4===0]
+#VD t6 MH,GQ tt
+Q Một trường có số học sinh khối 6 từ $350$ đến $400$. Khi xếp hàng $12$, hàng $15$, hàng $18$ đều vừa đủ. Xét tính đúng sai của các khẳng định sau:
++ Số học sinh khối 6 là bội chung của $12$, $15$ và $18$. || Xếp hàng nào cũng vừa đủ nên số học sinh chia hết cho $12$, $15$, $18$.
+- BCNN$(12, 15, 18) = 90$. || $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$; $18 = 2 \cdot 3^2$ nên BCNN là $2^2 \cdot 3^2 \cdot 5 = 180$.
++ Khối 6 có $360$ học sinh. || Các bội của $180$ là $0; 180; 360; 540; \ldots$, trong khoảng từ $350$ đến $400$ có $360$.
+- Khi xếp hàng $16$ thì cũng vừa đủ. || $360 = 16 \cdot 22 + 8$ nên thừa $8$ học sinh.
+V (n=>[n%12===0&&n%15===0&&n%18===0,lcm(lcm(12,15),18)===90,n===360,n%16===0])(rg(350,400).filter(x=>x%180===0)[0])
+#TH t2 TD
+Q Có bao nhiêu số tự nhiên từ $10$ đến $50$ chia hết cho $9$?
+A 4
+V rg(10,50).filter(x=>x%9===0).length
+E Các số đó là $18; 27; 36; 45$, có $4$ số.
+#TH t3 TD,GT
+Q Sơ đồ cây bên phân tích một số ra thừa số nguyên tố. Tìm số ở ô $x$.
+F {cay:['x',['2'],['y',['7'],['z',['3'],['5']]]]}
+A 210
+V 2*7*3*5
+E $z = 3 \cdot 5 = 15$; $y = 7 \cdot 15 = 105$; $x = 2 \cdot 105 = 210$.
+#VD t1 TD,GQ
+Q Tìm số tự nhiên $x$ lớn nhất có hai chữ số để tổng $45 + 60 + x$ chia hết cho $15$.
+A 90
+V Math.max(...rg(10,99).filter(x=>(105+x)%15===0))
+E $45 ⋮ 15$ và $60 ⋮ 15$ nên cần $x ⋮ 15$. Bội lớn nhất có hai chữ số của $15$ là $90$.
+#VD t6 MH,GQ tt
+Q Hai lớp 6A và 6B quyên góp sách, mỗi bạn góp số quyển như nhau và nhiều hơn $1$ quyển. Lớp 6A góp $129$ quyển, lớp 6B góp $123$ quyển. Cả hai lớp có bao nhiêu học sinh?
+A 84
+V (129+123)/gcd(129,123)
+E Số quyển mỗi bạn góp là ước chung lớn hơn $1$ của $129$ và $123$. $129 = 3 \cdot 43$; $123 = 3 \cdot 41$ nên mỗi bạn góp $3$ quyển. Số học sinh là $43 + 41 = 84$.
+
+## gioi DBCABDAC tổng hợp suy luận về chia hết, số nguyên tố, ƯCLN, BCNN và bài toán thực tế nhiều điều kiện.
+#VD t1 TD,GQ
+Q Số tự nhiên $a$ chia cho $18$ dư $12$. Khẳng định nào sau đây đúng?
+* $a ⋮ 6$ và $a ⋮̸ 9$
+- $a ⋮ 9$ và $a ⋮̸ 6$
+- $a ⋮ 6$ và $a ⋮ 9$
+- $a ⋮̸ 2$
+V (L=>[L.every(a=>a%6===0&&a%9!==0),L.every(a=>a%9===0&&a%6!==0),L.every(a=>a%6===0&&a%9===0),L.every(a=>a%2!==0)])(rg(0,20).map(q=>18*q+12))
+E $a = 18q + 12$. $18q ⋮ 6$ và $12 ⋮ 6$ nên $a ⋮ 6$ (do đó $a ⋮ 2$). $18q ⋮ 9$ nhưng $12 ⋮̸ 9$ nên $a ⋮̸ 9$.
+#VD t2 TD,GQ
+Q Từ bốn chữ số $0; 1; 3; 5$, viết được bao nhiêu số có ba chữ số khác nhau chia hết cho cả $3$ và $5$?
+* $5$
+- $4$
+- $6$
+- $3$
+V rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[0,1,3,5].includes(c))&&x%15===0).length
+E Bộ ba chữ số có tổng chia hết cho $3$: $0; 1; 5$ (tổng $6$) và $1; 3; 5$ (tổng $9$). Bộ $0; 1; 5$, tận cùng là $0$ hoặc $5$: $150; 510; 105$. Bộ $1; 3; 5$, tận cùng là $5$: $135; 315$. Vậy có $5$ số. Phương án @4 chỉ xét bộ $0; 1; 5$.
+#VD t3 TD,GQ
+Q Biết $p$ và $q$ là hai số nguyên tố thoả mãn $p \cdot q = 2 \cdot 53$ và $p < q$. Giá trị của $q - p^2$ là
+* $49$
+- $51$
+- $55$
+- $2 805$
+V 53-4
+E Vì cách phân tích $106 = 2 \cdot 53$ ra thừa số nguyên tố là duy nhất và $p < q$ nên $p = 2$, $q = 53$. Vậy $q - p^2 = 53 - 4 = 49$.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $a$ lớn nhất, biết $150$ chia cho $a$ dư $6$ và $230$ chia cho $a$ dư $14$.
+* $72$
+- $36$
+- $144$
+- $24$
+V Math.max(...rg(15,150).filter(a=>150%a===6&&230%a===14))
+E $150 - 6 = 144$ và $230 - 14 = 216$ chia hết cho $a$, $a > 14$. ƯCLN$(144, 216) = 72$ nên $a = 72$. Phương án @3: $216 ⋮̸ 144$.
+#TH t5 TD
+Q Biết $a ⋮ 8$, $a ⋮ 12$ và $a$ là số tự nhiên khác $0$. Khẳng định nào sau đây luôn đúng?
+* $a ⋮ 24$
+- $a ⋮ 96$
+- $a ⋮ 16$
+- $a = 24$
+V (L=>[L.every(a=>a%24===0),L.every(a=>a%96===0),L.every(a=>a%16===0),L.every(a=>a===24)])(rg(1,500).filter(a=>a%8===0&&a%12===0))
+E $a$ là bội chung khác $0$ của $8$ và $12$ nên $a$ là bội của BCNN$(8, 12) = 24$. Với $a = 24$ thì $a$ không chia hết cho $96$, $16$; với $a = 48$ thì phương án @4 sai.
+#VD t5 TD,GQ
+Q Hai số tự nhiên có tích bằng $540$ và BCNN bằng $90$. ƯCLN của hai số đó là
+* $6$
+- $90$
+- $450$
+- $9$
+V 540/90
+E Tích của hai số bằng tích ƯCLN và BCNN của chúng nên ƯCLN là $540 : 90 = 6$. Ví dụ hai số $18$ và $30$.
+#VD t6 MH,GQ tt
+Q Một đội y tế có $24$ bác sĩ và $108$ y tá, được chia thành các tổ sao cho số bác sĩ và số y tá được chia đều vào các tổ. Khi chia được nhiều tổ nhất, mỗi tổ có
+* $11$ người
+- $12$ người
+- $9$ người
+- $132$ người
+V (24+108)/gcd(24,108)
+E Số tổ nhiều nhất là ƯCLN$(24, 108) = 2^2 \cdot 3 = 12$. Mỗi tổ có $24 : 12 = 2$ bác sĩ và $108 : 12 = 9$ y tá, tức là $11$ người. Phương án @2 là số tổ; phương án @3 là số y tá mỗi tổ.
+#VD t6 MH,GQ tt
+Q Bác Tư mua một số cây giống. Nếu trồng mỗi hàng $8$ cây hoặc mỗi hàng $10$ cây thì đều thừa $3$ cây. Biết số cây nhiều hơn $100$ và ít hơn $150$, số cây bác Tư mua là
+* $123$
+- $120$
+- $117$
+- $143$
+V rg(101,149).filter(x=>x%8===3&&x%10===3)[0]
+E Bớt $3$ cây thì số cây là bội chung của $8$ và $10$. BCNN$(8, 10) = 40$, các bội chung là $\ldots; 80; 120; 160; \ldots$ Số cây là $120 + 3 = 123$.
+#VD t3 TD,GQ
+Q Cho $n = 2^2 \cdot 3^2 \cdot 7$. Xét tính đúng sai của các khẳng định sau:
+- $n$ có đúng hai ước nguyên tố. || Các ước nguyên tố của $n$ là $2; 3; 7$.
++ $n$ chia hết cho $36$. || $n = (2^2 \cdot 3^2) \cdot 7 = 36 \cdot 7$.
++ Số nhỏ nhất khác $0$ cần nhân với $n$ để được số chính phương là $7$. || $n \cdot 7 = 2^2 \cdot 3^2 \cdot 7^2 = (2 \cdot 3 \cdot 7)^2 = 42^2$; trong $n$ chỉ có thừa số $7$ xuất hiện một lần nên phải nhân thêm $7$.
+- ƯCLN$(n, 40) = 2$. || $40 = 2^3 \cdot 5$ nên ƯCLN là $2^2 = 4$.
+V [dv(252).filter(isP).length===2,252%36===0,rg(1,99).find(k=>Number.isInteger(Math.sqrt(252*k)))===7,gcd(252,40)===2]
+#VD t6 MH,GQ,GT tt
+Q Ba bạn cùng trực nhật vào hôm nay. Bảng bên cho biết sau bao nhiêu ngày thì mỗi bạn lại trực nhật một lần. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Bạn','Hà','Lan','Tú'],['Số ngày','10','12','15']]}
++ Sau ít nhất $60$ ngày, cả ba bạn lại trực nhật cùng ngày. || BCNN$(10, 12, 15) = 2^2 \cdot 3 \cdot 5 = 60$.
+- Hà và Tú lại trực nhật cùng ngày sau ít nhất $60$ ngày. || BCNN$(10, 15) = 30$.
++ Đến lần đầu cả ba lại trực cùng ngày, Lan đã trực thêm $5$ lần (kể cả lần đó). || $60 : 12 = 5$ (lần).
++ Trong $60$ ngày tiếp theo, có đúng một ngày Hà và Lan trực cùng ngày. || BCNN$(10, 12) = 60$ nên chỉ có ngày thứ $60$.
+V (([a,b,c])=>[lcm(lcm(a,b),c)===60,lcm(a,c)===60,60/b===5,rg(1,60).filter(x=>x%a===0&&x%b===0).length===1])(D[1].map(Number))
+#TH t4 TD
+Q Phân số $[a|b]$ tối giản và bằng phân số $[84|126]$. Tính $a \cdot b$.
+A 6
+V 84*126/gcd(84,126)**2
+E ƯCLN$(84, 126) = 42$ nên $[84|126] = [2|3]$. Vậy $a = 2$, $b = 3$ và $a \cdot b = 6$.
+#VDC t1 TD,GQ
+Q Tìm số tự nhiên $n$ lớn nhất để $3n + 14$ chia hết cho $n + 2$.
+A 6
+V Math.max(...rg(0,99).filter(n=>(3*n+14)%(n+2)===0))
+E $3n + 14 = 3 \cdot (n + 2) + 8$. Vì $3 \cdot (n + 2)$ chia hết cho $n + 2$ nên cần $8 ⋮ (n + 2)$. $n$ lớn nhất khi $n + 2 = 8$, tức là $n = 6$.
+#VD t2 TD,GQ
+Q Có bao nhiêu số tự nhiên từ $1$ đến $90$ chia hết cho $3$ nhưng **không** chia hết cho $5$?
+A 24
+V rg(1,90).filter(x=>x%3===0&&x%5!==0).length
+E Có $90 : 3 = 30$ số chia hết cho $3$. Các số chia hết cho cả $3$ và $5$ là bội của $15$: $15; 30; 45; 60; 75; 90$, có $6$ số. Vậy có $30 - 6 = 24$ số.
+#VDC t6 MH,GQ tt
+Q Một bến phà có ba tàu cùng rời bến lúc $5$ giờ. Tàu thứ nhất cứ $40$ phút, tàu thứ hai cứ $50$ phút, tàu thứ ba cứ $60$ phút lại rời bến một lần. Lần tiếp theo cả ba tàu cùng rời bến là lúc mấy giờ trong ngày?
+A 15
+V 5+lcm(lcm(40,50),60)/60
+E BCNN$(40, 50, 60) = 2^3 \cdot 3 \cdot 5^2 = 600$ (phút). $600$ phút $= 10$ giờ. Vậy lần tiếp theo là lúc $5 + 10 = 15$ (giờ).

@@ -1,0 +1,321 @@
+{
+  "grade": 11,
+  "chapter": "Chương II. Dãy số. Cấp số cộng và cấp số nhân",
+  "topic": "Bài 5. Dãy số",
+  "exams": [
+    {
+      "slug": "toan11-bai5-day-so-kha-01",
+      "title": "Bài 5. Dãy số — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): dự đoán số hạng tổng quát, dãy số truy hồi lặp lại theo chu kì, tìm tham số để dãy số tăng, tính bị chặn, bài toán trả góp, uống thuốc và xếp bàn.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Dãy số cho bằng công thức của số hạng tổng quát",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số có các số hạng đầu là $\\dfrac{1}{2}; \\dfrac{2}{3}; \\dfrac{3}{4}; \\dfrac{4}{5}; \\ldots$ (tử số và mẫu số của số hạng sau đều hơn của số hạng ngay trước $1$ đơn vị). Số hạng tổng quát của dãy số là",
+          "options": [
+            "$u_n = \\dfrac{n + 1}{n + 2}$",
+            "$u_n = \\dfrac{n - 1}{n}$",
+            "$u_n = \\dfrac{n}{n + 1}$",
+            "$u_n = \\dfrac{1}{n + 1}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số hạng thứ $n$ có tử số là $n$, mẫu số là $n + 1$ nên $u_n = \\dfrac{n}{n + 1}$. Phương án A cho $u_1 = \\dfrac{2}{3}$; phương án B cho $u_1 = 0$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Dãy số tăng, dãy số giảm",
+          "kien_thuc": "Xét tính tăng, giảm của dãy số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số $(u_n)$ nào sau đây là dãy số tăng?",
+          "options": [
+            "$u_n = \\dfrac{2n - 1}{n + 1}$",
+            "$u_n = \\dfrac{1}{n}$",
+            "$u_n = (-1)^n n$",
+            "$u_n = n^2 - 6n$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $\\dfrac{2n - 1}{n + 1} = 2 - \\dfrac{3}{n + 1}$ tăng khi $n$ tăng nên $(u_n)$ là dãy số tăng. Dãy số ở phương án B giảm; ở phương án C có $u_2 = 2 > u_3 = -3$; ở phương án D có $u_1 = -5 > u_2 = -8$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Dãy số bị chặn",
+          "kien_thuc": "Dãy số bị chặn trên, bị chặn dưới, bị chặn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = n + 4$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$(u_n)$ bị chặn trên nhưng không bị chặn dưới",
+            "$(u_n)$ bị chặn dưới nhưng không bị chặn trên",
+            "$(u_n)$ bị chặn",
+            "$(u_n)$ không bị chặn trên và không bị chặn dưới"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Vì $n \\ge 1$ nên $u_n \\ge 5$ với mọi $n \\in \\mathbb{N}^*$, dãy số bị chặn dưới. Khi $n$ tăng, $u_n$ lớn hơn mọi số cho trước nên dãy số không bị chặn trên. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Hệ thức truy hồi",
+          "kien_thuc": "Dãy số cho bằng hệ thức truy hồi",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$, $u_n = \\dfrac{1}{1 - u_{n-1}}$ với $n \\ge 2$. Số hạng $u_{2026}$ bằng",
+          "options": [
+            "$-1$",
+            "$\\dfrac{1}{2}$",
+            "$1$",
+            "$2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (()=>{let k=0;const s=[2,-1,0.5];for(let n=2;n<=2026;n++){if(!ok(1/(1-s[k]),s[(k+1)%3]))return NaN;k=(k+1)%3}return s[k]})()})()",
+          "explanation": "Ta có $u_2 = \\dfrac{1}{1 - 2} = -1$, $u_3 = \\dfrac{1}{1 + 1} = \\dfrac{1}{2}$, $u_4 = \\dfrac{1}{1 - \\frac{1}{2}} = 2 = u_1$. Các số hạng lặp lại sau mỗi $3$ số hạng. Vì $2026 = 3 \\cdot 675 + 1$ nên $u_{2026} = u_1 = 2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Dãy số tăng, dãy số giảm",
+          "kien_thuc": "Xét tính tăng, giảm của dãy số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $a$ để dãy số $(u_n)$ với $u_n = \\dfrac{an + 2}{n + 1}$ là dãy số tăng là",
+          "options": [
+            "$a > 2$",
+            "$a < 2$",
+            "$a \\ge 2$",
+            "$a > 0$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Ta có $u_n = a + \\dfrac{2 - a}{n + 1}$ nên $u_{n+1} - u_n = (2 - a)\\left(\\dfrac{1}{n + 2} - \\dfrac{1}{n + 1}\\right) = \\dfrac{a - 2}{(n + 1)(n + 2)}$. Dãy số tăng khi và chỉ khi $a - 2 > 0$, tức là $a > 2$. Với $a = 2$, dãy số không đổi nên phương án C sai. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Hệ thức truy hồi",
+          "kien_thuc": "Dãy số cho bằng hệ thức truy hồi",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ xác định bởi $u_1 = 3$, $u_n = u_{n-1} + 4$ với $n \\ge 2$. Số hạng tổng quát của dãy số là",
+          "options": [
+            "$u_n = 4n + 3$",
+            "$u_n = 3n + 4$",
+            "$u_n = 3 \\cdot 4^{n-1}$",
+            "$u_n = 4n - 1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Từ $u_1$ đến $u_n$ phải cộng thêm $4$ đúng $n - 1$ lần nên $u_n = 3 + 4(n - 1) = 4n - 1$. Phương án A cộng thêm $4$ đến $n$ lần. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Dãy số bị chặn",
+          "kien_thuc": "Dãy số bị chặn trên, bị chặn dưới, bị chặn",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = \\dfrac{3n + 1}{n + 2}$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "$u_n \\ge 3$ với mọi $n \\in \\mathbb{N}^*$",
+            "$u_n \\le \\dfrac{4}{3}$ với mọi $n \\in \\mathbb{N}^*$",
+            "$\\dfrac{4}{3} \\le u_n < 3$ với mọi $n \\in \\mathbb{N}^*$",
+            "$(u_n)$ không bị chặn trên"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Ta có $u_n = 3 - \\dfrac{5}{n + 2}$. Vì $n \\ge 1$ nên $0 < \\dfrac{5}{n + 2} \\le \\dfrac{5}{3}$, suy ra $\\dfrac{4}{3} \\le u_n < 3$. Do đó dãy số bị chặn. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dãy số",
+          "kien_thuc": "Vận dụng dãy số vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Anh Phúc vay $60$ triệu đồng, cuối mỗi tháng trả $3$ triệu đồng, lãi suất $1\\%$ mỗi tháng tính trên số tiền còn nợ. Gọi $A_n$ (triệu đồng) là số tiền anh còn nợ sau khi trả tháng thứ $n$. Giá trị của $A_2$ là",
+          "options": [
+            "$57{,}6$",
+            "$55{,}176$",
+            "$55{,}2$",
+            "$55{,}206$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return (()=>{let a=60;for(let i=0;i<2;i++)a=a*1.01-3;return rd(a,6)})()})()",
+          "explanation": "Mỗi tháng số nợ tăng thêm $1\\%$ rồi giảm $3$ triệu đồng nên $A_n = 1{,}01A_{n-1} - 3$ với $A_0 = 60$. Ta có $A_1 = 60{,}6 - 3 = 57{,}6$, $A_2 = 1{,}01 \\cdot 57{,}6 - 3 = 55{,}176$. Phương án A là $A_1$; phương án C tính lãi tháng thứ hai trên số nợ ban đầu. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Dãy số tăng, dãy số giảm",
+          "kien_thuc": "Xét tính tăng, giảm của dãy số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = n^2 - 8n + 5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$u_1 = -2$.",
+            "$(u_n)$ là dãy số tăng.",
+            "$(u_n)$ bị chặn dưới.",
+            "Dãy số có đúng một số hạng bằng $-10$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return (f=>[f(1)===-2,f(2)>f(1),[...Array(99)].every((_,i)=>f(i+1)>=-11),cnt(n=>n>=1&&f(n)===-10)===1])(n=>n*n-8*n+5)})()",
+          "explanation": "a) Đúng. $u_1 = 1 - 8 + 5 = -2$.\nb) Sai. $u_2 = -7 < u_1 = -2$ nên dãy số không tăng.\nc) Đúng. $u_n = (n - 4)^2 - 11 \\ge -11$ với mọi $n \\in \\mathbb{N}^*$.\nd) Sai. $n^2 - 8n + 5 = -10 \\Leftrightarrow n^2 - 8n + 15 = 0 \\Leftrightarrow n = 3$ hoặc $n = 5$. Có hai số hạng $u_3$, $u_5$ cùng bằng $-10$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dãy số",
+          "kien_thuc": "Vận dụng dãy số vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một bệnh nhân mỗi ngày uống một viên thuốc $100$ mg vào cùng một giờ. Sau mỗi ngày, cơ thể còn giữ lại $20\\%$ lượng thuốc có trong người. Gọi $u_n$ (mg) là lượng thuốc trong cơ thể ngay sau khi uống viên thứ $n$, trước đó trong người không có thuốc. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$u_2 = 120$.",
+            "$u_n = 0{,}2u_{n-1} + 100$ với $n \\ge 2$.",
+            "$u_n < 125$ với mọi $n \\in \\mathbb{N}^*$.",
+            "Lượng thuốc trong cơ thể không bao giờ vượt quá $124$ mg."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9;return (u=>[ok(u[1],120),u.slice(1).every((x,i)=>ok(x,0.2*u[i]+100)),u.every(x=>x<125),u.every(x=>x<=124)])((()=>{const u=[100];for(let i=1;i<9;i++)u.push(0.2*u[i-1]+100);return u})())})()",
+          "explanation": "a) Đúng. Khi uống viên thứ hai, trong cơ thể còn $20\\% \\cdot 100 = 20$ (mg) nên $u_2 = 20 + 100 = 120$.\nb) Đúng. Lượng thuốc còn lại từ ngày trước là $0{,}2u_{n-1}$, uống thêm $100$ mg.\nc) Đúng. Ta có $u_1 = 100 < 125$ và nếu $u_{n-1} < 125$ thì $u_n < 0{,}2 \\cdot 125 + 100 = 125$. Cứ như vậy, mọi số hạng đều nhỏ hơn $125$.\nd) Sai. $u_3 = 0{,}2 \\cdot 120 + 100 = 124$, $u_4 = 0{,}2 \\cdot 124 + 100 = 124{,}8 > 124$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Dãy số cho bằng công thức của số hạng tổng quát",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = \\dfrac{2n - 1}{2n + 1}$. Số $\\dfrac{19}{21}$ là số hạng thứ mấy của dãy số?",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return cnt(n=>n>=1&&ok((2*n-1)/(2*n+1),19/21))===1?ints(n=>n>=1&&ok((2*n-1)/(2*n+1),19/21))[0]:NaN})()",
+          "explanation": "Ta có $\\dfrac{2n - 1}{2n + 1} = \\dfrac{19}{21} \\Leftrightarrow 21(2n - 1) = 19(2n + 1) \\Leftrightarrow 4n = 40 \\Leftrightarrow n = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Định nghĩa dãy số",
+          "kien_thuc": "Dãy số vô hạn, dãy số hữu hạn, dãy số cho bằng cách mô tả",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Xét dãy số tăng gồm tất cả các số chính phương lẻ. Tìm số hạng thứ $8$ của dãy số.",
+          "answer": [
+            "225"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(40)].map((_,i)=>i*i).filter(x=>x%2)[7]",
+          "explanation": "Dãy số đó là $1^2; 3^2; 5^2; \\ldots$ nên số hạng tổng quát là $u_n = (2n - 1)^2$. Vậy $u_8 = 15^2 = 225$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Dãy số tăng, dãy số giảm",
+          "kien_thuc": "Xét tính tăng, giảm của dãy số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để dãy số $(u_n)$ với $u_n = n^2 - mn$ là dãy số tăng?",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>[...Array(60)].every((_,i)=>{const n=i+1;return (n+1)**2-m*(n+1)>n*n-m*n}),-10,10)})()",
+          "explanation": "Ta có $u_{n+1} - u_n = 2n + 1 - m$. Dãy số tăng khi $2n + 1 - m > 0$ với mọi $n \\in \\mathbb{N}^*$, tức là $m < 2n + 1$ với mọi $n \\in \\mathbb{N}^*$. Vì $2n + 1$ nhỏ nhất bằng $3$ (khi $n = 1$) nên $m < 3$. Các giá trị nguyên thuộc đoạn $[-10; 10]$ là $-10; -9; \\ldots; 2$, có $13$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dãy số",
+          "kien_thuc": "Vận dụng dãy số vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhà hàng có các bàn vuông, mỗi bàn đứng riêng có $4$ chỗ ngồi. Khi ghép các bàn thành một dãy dài, số chỗ ngồi thay đổi như hình bên (mỗi chấm tròn là một chỗ ngồi). Cần ghép ít nhất bao nhiêu bàn thành một dãy để có đủ chỗ cho $45$ khách?",
+          "image": "hinh/bai-05/kha-cau-14.svg",
+          "answer": [
+            "22"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(n=>n>=1&&2*n+2>=45)[0]})()",
+          "explanation": "Gọi $u_n$ là số chỗ ngồi khi ghép $n$ bàn. Từ hình vẽ, $u_1 = 4$ và mỗi khi ghép thêm một bàn, số chỗ ngồi tăng thêm $2$. Do đó $u_n = 4 + 2(n - 1) = 2n + 2$. Ta có $2n + 2 \\ge 45 \\Leftrightarrow n \\ge 21{,}5$. Vậy cần ghép ít nhất $22$ bàn."
+        }
+      ]
+    }
+  ]
+}

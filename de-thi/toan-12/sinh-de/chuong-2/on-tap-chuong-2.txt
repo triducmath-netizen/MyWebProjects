@@ -1,0 +1,342 @@
+@chapter Chương II. Vectơ và hệ trục tọa độ trong không gian
+@topic Ôn tập Chương II. Vectơ và hệ trục tọa độ trong không gian
+@file on-tap-chuong-2
+@slug on-tap-chuong-2
+@hinh on-tap-chuong-2
+@t1 Thực hiện các phép toán vectơ | Tổng, hiệu, tích của một số với một vectơ
+@t2 Biểu diễn vectơ, hệ thức trọng tâm | Phân tích vectơ, trọng tâm tam giác, tứ diện
+@t3 Tính tích vô hướng và góc | Góc giữa hai vectơ, tích vô hướng trong không gian
+@t4 Xác định toạ độ của điểm, của vectơ | Hệ trục toạ độ trong không gian
+@t5 Vận dụng biểu thức toạ độ | Biểu thức toạ độ của các phép toán vectơ
+@t6 Bài toán thực tế về vectơ và toạ độ | Vận dụng vectơ, toạ độ trong thực tiễn
+
+## tb ACBDCADB phép toán vectơ trong hình chóp, hình hộp, góc, toạ độ điểm, trọng tâm, độ dài, đèn chiếu, thang cuốn.
+#NB t1 GT
+Q Cho hình lăng trụ $ABC.A'B'C'$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:42,lt:3}
+* $\v{BC} = \v{B'C'}$
+- $\v{BC} = \v{C'B'}$
+- $\v{AB} = \v{A'C'}$
+- $\v{AA'} = \v{C'C}$
+V ((a,b,c,h)=>[eq(vs(b,c),vs(va(b,h),va(c,h))),eq(vs(b,c),vs(va(c,h),va(b,h))),eq(vs(a,b),vs(va(a,h),va(c,h))),eq(h,vs(va(c,h),c))])([0,0,0],[3,1,0],[1,4,0],[1,0,5])
+E Tứ giác $BCC'B'$ là hình bình hành nên $\v{BC} = \v{B'C'}$. Các vectơ $\v{C'B'}$, $\v{C'C}$ lần lượt ngược hướng với $\v{BC}$, $\v{AA'}$.
+#NB t4 TD
+Q Trong không gian $Oxyz$, điểm nào sau đây thuộc mặt phẳng $(Oyz)$?
+* $M(0; 3; -2)$
+- $N(3; 0; -2)$
+- $P(3; -2; 0)$
+- $Q(1; 1; 1)$
+V [[0,3,-2],[3,0,-2],[3,-2,0],[1,1,1]].map(p=>p[0]===0)
+E Điểm thuộc mặt phẳng $(Oyz)$ có hoành độ bằng $0$. Vậy điểm cần tìm là $M(0; 3; -2)$.
+#NB t5 TD
+Q Trong không gian $Oxyz$, cho $\v{a} = (3; -2; 1)$. Toạ độ của vectơ $-2\v{a}$ là
+* $(-6; 4; -2)$
+- $(-6; -4; 2)$
+- $(1; -4; -1)$
+- $(6; -4; 2)$
+V [[-6,4,-2],[-6,-4,2],[1,-4,-1],[6,-4,2]].map(v=>eq(v,sc(-2,[3,-2,1])))
+E $-2\v{a} = (-2 · 3; -2 · (-2); -2 · 1) = (-6; 4; -2)$. Phương án @4 là toạ độ của $2\v{a}$.
+#TH t3 GT,TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình vuông, $SA$ vuông góc với mặt phẳng $(ABCD)$ (hình bên). Cặp vectơ nào sau đây có tích vô hướng khác $0$?
+F {u:42,chop:[3,3,[0,0,3]]}
+* $\v{SB}$ và $\v{AB}$
+- $\v{SA}$ và $\v{CD}$
+- $\v{SB}$ và $\v{BC}$
+- $\v{SA}$ và $\v{BD}$
+V ((a,b,c,d,s)=>[dt(vs(s,b),vs(a,b)),dt(vs(s,a),vs(c,d)),dt(vs(s,b),vs(b,c)),dt(vs(s,a),vs(b,d))].map(x=>x!==0))([0,0,0],[2,0,0],[2,2,0],[0,2,0],[0,0,3])
+E $SA \perp (ABCD)$ nên $SA \perp CD$, $SA \perp BD$; $BC \perp (SAB)$ nên $SB \perp BC$. Ba tích vô hướng tương ứng bằng $0$. Còn $\v{SB} · \v{AB} = (\v{SA} + \v{AB}) · \v{AB} = AB^2 \ne 0$.
+#TH t2 GT
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$ (hình bên). Vectơ $\v{SA} + \v{SB} + \v{SC} + \v{SD}$ bằng
+F {u:42,chop:[2.6,3.6,[0.9,1.5,3.2]],ds:['A C','B D'],p3:{O:[1.3,1.8,0,'s']}}
+* $4\v{SO}$
+- $2\v{SO}$
+- $\v{SO}$
+- $\v{0}$
+V (P=>(t=>[4,2,1,0].map(k=>eq(t,sc(k,[1.5,1,-4]))))(va(...P)))([[0,0,-4],[2,-1,-4],[3,2,-4],[1,3,-4]])
+E $O$ là trung điểm của $AC$ và $BD$ nên $\v{SA} + \v{SC} = 2\v{SO}$, $\v{SB} + \v{SD} = 2\v{SO}$. Tổng bằng $4\v{SO}$. Phương án @2 chỉ tính một cặp đỉnh.
+#TH t5 GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(-1; 2; 5)$, $B(1; 5; -1)$. Độ dài đoạn thẳng $AB$ bằng
+* $7$
+- $\sqrt{41}$
+- $11$
+- $49$
+V nm(vs([-1,2,5],[1,5,-1]))
+E $\v{AB} = (2; 3; -6)$ nên $AB = \sqrt{4 + 9 + 36} = 7$. Phương án @4 quên lấy căn bậc hai.
+#TH t3 GQ
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 2$, $|\v{b}| = \sqrt{3}$ và góc giữa hai vectơ bằng $30°$. Giá trị của $|\v{a} + \v{b}|$ bằng
+* $\sqrt{13}$
+- $\sqrt{7}$
+- $1$
+- $2 + \sqrt{3}$
+V (x=>[Math.sqrt(13),Math.sqrt(7),1,2+Math.sqrt(3)].map(v=>nr(v,x)))(Math.sqrt(4+3+2*3))
+E $\v{a} · \v{b} = 2 · \sqrt{3} · \cos 30° = 3$. $|\v{a} + \v{b}|^2 = 4 + 3 + 2 · 3 = 13$ nên $|\v{a} + \v{b}| = \sqrt{13}$. Phương án @2 coi hai vectơ vuông góc; phương án @3 là $|\v{a} - \v{b}|$.
+#TH t6 MH,TD tt
+Q Trong một trung tâm thương mại, thang cuốn đi lên và thang cuốn đi xuống nối hai tầng được đặt song song, dài bằng nhau. Gọi $\v{u}$, $\v{v}$ lần lượt là vectơ độ dịch chuyển của một người đứng yên trên thang đi lên và một người đứng yên trên thang đi xuống, khi mỗi người đi hết chiều dài thang. Khẳng định nào sau đây đúng?
+N Tình huống quen thuộc; vẽ mũi tên sẽ lộ quan hệ cần xét.
+* $\v{u} + \v{v} = \v{0}$
+- $\v{u} = \v{v}$
+- $\v{u} - \v{v} = \v{0}$
+- $\v{u} · \v{v} = 0$
+V ((u,v)=>[eq(va(u,v),[0,0,0]),eq(u,v),eq(vs(v,u),[0,0,0]),dt(u,v)===0])([4,0,3],[-4,0,-3])
+E Hai thang song song, dài bằng nhau; người đi lên và người đi xuống dịch chuyển ngược hướng nên $\v{v} = -\v{u}$, tức là $\v{u} + \v{v} = \v{0}$.
+#TH t5 TD,GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(3; -1; 2)$, $B(1; 5; 4)$. Xét tính đúng sai của các khẳng định sau:
+- $\v{AB} = (2; -6; -2)$. || $\v{AB} = (1 - 3; 5 + 1; 4 - 2) = (-2; 6; 2)$.
++ Trung điểm của đoạn thẳng $AB$ là $I(2; 2; 3)$. || $\dfrac{3 + 1}{2} = 2$, $\dfrac{-1 + 5}{2} = 2$, $\dfrac{2 + 4}{2} = 3$.
++ Trọng tâm của tam giác $OAB$ là $G\left(\dfrac{4}{3}; \dfrac{4}{3}; 2\right)$. || $G\left(\dfrac{0 + 3 + 1}{3}; \dfrac{0 - 1 + 5}{3}; \dfrac{0 + 2 + 4}{3}\right)$.
++ $\widehat{AOB}$ là góc nhọn. || $\v{OA} · \v{OB} = 3 - 5 + 8 = 6 > 0$ nên $\cos\widehat{AOB} > 0$.
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+V ((A,B)=>[eq(vs(A,B),[2,-6,-2]),eq(va(A,B),[4,4,6]),eq(va(A,B),[4,4,6]),dt(A,B)>0])([3,-1,2],[1,5,4])
+#TH t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là kilômét, mặt phẳng $(Oxy)$ trùng với mặt đất), một đài quan sát đặt tại gốc toạ độ $O$. Lúc $9$ giờ, một trực thăng ở vị trí $A(6; 8; 1)$; lúc $9$ giờ $10$ phút, trực thăng ở vị trí $B(-6; 24; 1)$. Biết trực thăng bay thẳng với tốc độ không đổi. Xét tính đúng sai của các khẳng định sau:
++ Trong khoảng thời gian đó, trực thăng giữ nguyên độ cao $1$ km. || Hai vị trí có cùng cao độ $1$ và trực thăng bay thẳng nên độ cao luôn là $1$ km.
+- Vectơ độ dịch chuyển của trực thăng từ $A$ đến $B$ là $(12; -16; 0)$. || $\v{AB} = (-6 - 6; 24 - 8; 1 - 1) = (-12; 16; 0)$.
++ Tốc độ của trực thăng là $120$ km/h. || $AB = \sqrt{144 + 256} = 20$ (km), thời gian $\dfrac{1}{6}$ giờ nên tốc độ là $20 : \dfrac{1}{6} = 120$ (km/h).
+- Lúc $9$ giờ $5$ phút, trực thăng ở vị trí $(0; 32; 2)$. || Lúc đó trực thăng ở trung điểm của $AB$, có toạ độ $(0; 16; 1)$.
+V ((A,B)=>[A[2]===1&&B[2]===1,eq(vs(A,B),[12,-16,0]),nr(nm(vs(A,B))*6,120),eq(sc(.5,va(A,B)),[0,32,2])])([6,8,1],[-6,24,1])
+#TH t4 GT,GQ
+Q Trong không gian $Oxyz$, cho hình hộp chữ nhật $OABC.O'A'B'C'$ có $A(4; 0; 0)$, $C(0; 5; 0)$, $O'(0; 0; 3)$ (hình bên). Biết $\v{AC'} = (a; b; c)$, tính $a + b + c$.
+F {u:32,ax3:[5.4,6.3,4.2],axd:[4,5,3],O:'nw',p3:{A:[4,0,0,'w!'],B:[4,5,0,'se!'],C:[0,5,0,'ne!'],"O'":[0,0,3,'nw!'],"A'":[4,0,3,'w!'],"B'":[4,5,3,'nw!'],"C'":[0,5,3,'ne!']},sg:['A B','B C',"A A'","B B'","C C'","O' A'","A' B'","B' C'","C' O'"],ds:["A C'"]}
+A 4
+V dt([1,1,1],vs([4,0,0],[0,5,3]))
+E $\v{OC'} = \v{OC} + \v{OO'}$ nên $C'(0; 5; 3)$. $\v{AC'} = (-4; 5; 3)$, $a + b + c = 4$.
+#VD t5 GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 1)$, $B(2; 2; -1)$, $C(0; 3; 2)$. Tính $\v{AB} · \v{BC}$.
+A -6
+V dt(vs([1,0,1],[2,2,-1]),vs([2,2,-1],[0,3,2]))
+E $\v{AB} = (1; 2; -2)$, $\v{BC} = (-2; 1; 3)$. $\v{AB} · \v{BC} = -2 + 2 - 6 = -6$.
+#TH t2 GQ
+Q Cho tứ diện $ABCD$. Gọi $M$ là trung điểm của $AB$, $G$ là trọng tâm của tam giác $BCD$. Biết $\v{AG} = x\v{AM} + y\v{AC} + z\v{AD}$. Tính $3(x + y + z)$.
+F {u:44,td:1,mid:{M:'A B 0.5 nw'},p:{G:[1.9,-0.433,'e']},ds:['A G']}
+A 4
+V rd(3*(2/3+1/3+1/3),6)
+E $\v{AG} = \dfrac{1}{3}(\v{AB} + \v{AC} + \v{AD})$, mà $\v{AB} = 2\v{AM}$ nên $\v{AG} = \dfrac{2}{3}\v{AM} + \dfrac{1}{3}\v{AC} + \dfrac{1}{3}\v{AD}$.
+E Vậy $3(x + y + z) = 3\left(\dfrac{2}{3} + \dfrac{1}{3} + \dfrac{1}{3}\right) = 4$.
+#VD t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là mét, mặt phẳng $(Oxy)$ trùng với mặt sàn), một đèn chiếu đặt tại điểm $S(0; 0; 5)$, ba quả cầu trang trí được treo tại các điểm $A(3; 4; 5)$, $B(2; 6; 8)$, $C(4; 4; 3)$. Khoảng cách từ đèn chiếu đến quả cầu xa nó nhất là bao nhiêu mét?
+A 7
+V Math.max(...[[3,4,5],[2,6,8],[4,4,3]].map(p=>nm(vs([0,0,5],p))))
+E $SA = \sqrt{9 + 16 + 0} = 5$; $SB = \sqrt{4 + 36 + 9} = 7$; $SC = \sqrt{16 + 16 + 4} = 6$ (m). Khoảng cách lớn nhất là $SB = 7$ m.
+
+## kha CADBBCDA biểu diễn vectơ, tứ diện đều, hình lập phương, trực tâm, điểm thuộc trục thoả vuông góc, đèn trần nhà, cáp treo.
+#TH t2 GT,TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $M$ là trung điểm của $DD'$ (hình bên). Khẳng định nào sau đây đúng?
+F {u:42,hop:[3,3,3],p3:{M:[0,3,1.5,'e']},ds:['B M']}
+* $\v{BM} = -\v{AB} + \v{AD} + \dfrac{1}{2}\v{AA'}$
+- $\v{BM} = \v{AB} + \v{AD} + \dfrac{1}{2}\v{AA'}$
+- $\v{BM} = \v{AB} - \v{AD} - \dfrac{1}{2}\v{AA'}$
+- $\v{BM} = -\v{AB} + \v{AD} + \v{AA'}$
+V (m=>[[-1,1,.5],[1,1,.5],[1,-1,-.5],[-1,1,1]].map(v=>eq(v,m)))(vs([1,0,0],[0,1,.5]))
+E $\v{BM} = \v{BA} + \v{AD} + \v{DM} = -\v{AB} + \v{AD} + \dfrac{1}{2}\v{AA'}$. Phương án @3 là vectơ $\v{MB}$; phương án @4 là $\v{BD'}$.
+#VD t3 GT,GQ
+Q Cho tứ diện đều $ABCD$ có cạnh bằng $2$. Gọi $M$ là trung điểm của $CD$ (hình bên). Tích vô hướng $\v{AB} · \v{AM}$ bằng
+F {u:44,td:1,mid:{M:'C D 0.5 se'},ds:['B M'],sg:['A M']}
+* $2$
+- $4$
+- $1$
+- $2\sqrt{3}$
+V (k=>rd(k*k*dt([0,-2,-2],sc(.5,va([-2,0,-2],[-2,-2,0]))),6))(1/Math.SQRT2)
+E $\v{AM} = \dfrac{1}{2}(\v{AC} + \v{AD})$. $\v{AB} · \v{AC} = \v{AB} · \v{AD} = 2 · 2 · \cos 60° = 2$ nên $\v{AB} · \v{AM} = \dfrac{1}{2}(2 + 2) = 2$. Phương án @2 quên nhân $\dfrac{1}{2}$.
+#TH t5 TD
+Q Trong không gian $Oxyz$, cho ba điểm $A(2; 0; 0)$, $B(0; -3; 0)$, $C(0; 0; 6)$. Trọng tâm của tam giác $ABC$ là điểm
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+* $G\left(\dfrac{2}{3}; -1; 2\right)$
+- $G\left(1; -\dfrac{3}{2}; 3\right)$
+- $G(2; -3; 6)$
+- $G\left(\dfrac{2}{3}; 1; 2\right)$
+V [[2/3,-1,2],[1,-1.5,3],[2,-3,6],[2/3,1,2]].map(g=>nr(nm(vs(sc(3,g),[2,-3,6])),0))
+E $G\left(\dfrac{2 + 0 + 0}{3}; \dfrac{0 - 3 + 0}{3}; \dfrac{0 + 0 + 6}{3}\right) = \left(\dfrac{2}{3}; -1; 2\right)$. Phương án @2 chia cho $2$, phương án @3 quên chia cho $3$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 3)$, $B(2; -1; 4)$, $C(3; 3; -1)$. Điểm $M$ thuộc trục $Oz$ sao cho đường thẳng $BM$ vuông góc với đường thẳng $AC$. Toạ độ của điểm $M$ là
+* $\left(0; 0; \dfrac{15}{4}\right)$
+- $\left(0; 0; \dfrac{17}{4}\right)$
+- $(0; 0; 4)$
+- $\left(0; 0; -\dfrac{1}{4}\right)$
+V [15/4,17/4,4,-1/4].map(z=>nr(dt([-2,1,z-4],[2,3,-4]),0))
+E Gọi $M(0; 0; z)$. $\v{BM} = (-2; 1; z - 4)$, $\v{AC} = (2; 3; -4)$. $\v{BM} · \v{AC} = 0 \Leftrightarrow -4 + 3 - 4(z - 4) = 0 \Leftrightarrow z = \dfrac{15}{4}$. Phương án @4 là giá trị của $z - 4$.
+#TH t4 TD
+Q Trong không gian $Oxyz$, cho điểm $M(-2; 5; 1)$. Gọi $H$, $K$ lần lượt là hình chiếu vuông góc của $M$ trên trục $Ox$ và trên mặt phẳng $(Oyz)$. Toạ độ của vectơ $\v{HK}$ là
+* $(2; 5; 1)$
+- $(-2; 5; 1)$
+- $(-2; -5; -1)$
+- $(0; 5; 1)$
+V [[2,5,1],[-2,5,1],[-2,-5,-1],[0,5,1]].map(v=>eq(v,vs([-2,0,0],[0,5,1])))
+E $H(-2; 0; 0)$, $K(0; 5; 1)$ nên $\v{HK} = (0 + 2; 5 - 0; 1 - 0) = (2; 5; 1)$. Phương án @4 là toạ độ của $\v{OK}$.
+#VD t1 TD,GQ
+Q Trong không gian, cho hai vectơ $\v{a}$, $\v{b}$ có $|\v{a}| = 2$, $|\v{b}| = 5$ và góc giữa hai vectơ bằng $120°$. Tìm số thực $m$ để hai vectơ $m\v{a} + \v{b}$ và $\v{a} - 2\v{b}$ vuông góc với nhau.
+* $\dfrac{55}{14}$
+- $-\dfrac{15}{2}$
+- $-\dfrac{55}{14}$
+- $\dfrac{45}{14}$
+V [55/14,-15/2,-55/14,45/14].map(m=>nr(4*m+(-5)+(-2*m)*(-5)-50,0))
+E $\v{a} · \v{b} = 2 · 5 · \cos 120° = -5$. Điều kiện: $m\v{a}^2 + (1 - 2m)\v{a} · \v{b} - 2\v{b}^2 = 0 \Leftrightarrow 4m - 5(1 - 2m) - 50 = 0 \Leftrightarrow 14m = 55 \Leftrightarrow m = \dfrac{55}{14}$. Phương án @2 do lấy nhầm $\v{a} · \v{b} = 5$.
+#TH t6 MH,GQ tt
+Q Một cabin cáp treo đi từ ga dưới $A(0; 0; 0)$ đến ga trên $B(600; 200; 300)$ theo đường thẳng (không gian $Oxyz$, đơn vị đo là mét) với tốc độ không đổi $5$ m/s. Thời gian cabin đi hết quãng đường là
+* $140$ giây
+- $220$ giây
+- $700$ giây
+- $3500$ giây
+V nm([600,200,300])/5
+E $AB = \sqrt{600^2 + 200^2 + 300^2} = 700$ (m). Thời gian: $700 : 5 = 140$ (giây). Phương án @2 lấy tổng các toạ độ chia cho $5$; phương án @3 là độ dài $AB$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho hai điểm $A(2; -2; 1)$ và $B(0; 1; 2)$. Điểm $N$ thuộc mặt phẳng $(Oxy)$ sao cho $A$, $B$, $N$ thẳng hàng. Tỉ số $\dfrac{NA}{NB}$ bằng
+* $\dfrac{1}{2}$
+- $2$
+- $1$
+- $\dfrac{1}{3}$
+V (N=>[.5,2,1,1/3].map(v=>nr(v,nm(vs(N,[2,-2,1]))/nm(vs(N,[0,1,2])))))(va([2,-2,1],sc(-1,[-2,3,1])))
+E $\v{AB} = (-2; 3; 1)$. Gọi $N(x; y; 0)$, $\v{AN} = k\v{AB}$; so sánh cao độ: $-1 = k$ nên $\v{AN} = -\v{AB}$, $N(4; -5; 0)$. Khi đó $A$ là trung điểm của $NB$ nên $\dfrac{NA}{NB} = \dfrac{1}{2}$.
+#VD t3 GT,TD
+Q Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Gọi $M$ là trung điểm của $BC$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:42,kx:0.38,ky:0.5,hop:[3,3,3],p3:{M:[3,1.5,0,'s']},ds:['A M',"M D'"]}
++ $\v{AM} = \v{AB} + \dfrac{1}{2}\v{AD}$. || $\v{AM} = \v{AB} + \v{BM} = \v{AB} + \dfrac{1}{2}\v{BC}$ và $\v{BC} = \v{AD}$.
++ $\v{MD'} = -\v{AB} + \dfrac{1}{2}\v{AD} + \v{AA'}$. || $\v{MD'} = \v{MC} + \v{CD} + \v{DD'} = \dfrac{1}{2}\v{AD} - \v{AB} + \v{AA'}$.
+- $\v{AM} · \v{MD'} = \dfrac{3a^2}{4}$. || $\v{AM} · \v{MD'} = -AB^2 + \dfrac{1}{4}AD^2 = -a^2 + \dfrac{a^2}{4} = -\dfrac{3a^2}{4}$.
+- $MD' = \dfrac{\sqrt{5}a}{2}$. || $MD'^2 = a^2 + \dfrac{a^2}{4} + a^2 = \dfrac{9a^2}{4}$ nên $MD' = \dfrac{3a}{2}$.
+V ((m,d)=>[eq(m,[1,.5,0]),eq(vs(m,d),[-1,.5,1]),nr(dt(m,vs(m,d)),.75),nr(nm(vs(m,d)),Math.sqrt(5)/2)])([1,.5,0],[0,1,1])
+#VD t6 MH,GQ tt
+Q Một sân khấu có trần phẳng ở độ cao $8$ m. Chọn hệ trục toạ độ $Oxyz$ có mặt phẳng $(Oxy)$ trùng với mặt sàn sân khấu, tia $Oz$ hướng thẳng đứng lên trên, đơn vị đo là mét. Hai đèn chiếu gắn trên trần tại $A(2; 1; 8)$ và $B(8; 9; 8)$ cùng chiếu vào diễn viên đứng tại điểm $M(5; 5; 0)$ trên sàn. Xét tính đúng sai của các khẳng định sau:
+- Khoảng cách giữa hai đèn bằng $14$ m. || $\v{AB} = (6; 8; 0)$ nên $AB = 10$ (m).
++ Khoảng cách từ hai đèn đến điểm $M$ bằng nhau. || $MA = \sqrt{9 + 16 + 64} = \sqrt{89}$, $MB = \sqrt{9 + 16 + 64} = \sqrt{89}$ (m).
++ Góc giữa hai tia sáng $MA$ và $MB$ lớn hơn $60°$. || $\v{MA} = (-3; -4; 8)$, $\v{MB} = (3; 4; 8)$, $\cos\widehat{AMB} = \dfrac{-9 - 16 + 64}{89} = \dfrac{39}{89} < \dfrac{1}{2}$ nên $\widehat{AMB} > 60°$.
++ Nếu đèn thứ ba gắn trên trần, ngay phía trên $M$ thì đèn đó nằm trên đoạn thẳng $AB$. || Đèn thứ ba ở $C(5; 5; 8)$, là trung điểm của $AB$.
+V ((A,B,M)=>[nr(nm(vs(A,B)),14),nr(nm(vs(M,A)),nm(vs(M,B))),gv(vs(M,A),vs(M,B))>60,eq(va(A,B),[10,10,16])])([2,1,8],[8,9,8],[5,5,0])
+#TH t4 GQ
+Q Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 1)$, $B(2; 1; 2)$, $D(1; -1; 1)$, $C'(4; 5; -5)$. Biết $A'(a; b; c)$, tính $a + b + c$.
+N Bài toán tính theo toạ độ, hình vẽ không giúp thêm.
+A 2
+V dt([1,1,1],vs(va([1,1,1],[0,-1,0]),[4,5,-5]))
+E $\v{AB} + \v{AD} + \v{AA'} = \v{AC'}$ nên $\v{AA'} = \v{AC'} - \v{AB} - \v{AD} = (3; 5; -6) - (1; 1; 1) - (0; -1; 0) = (2; 5; -7)$.
+E Suy ra $A'(3; 5; -6)$ và $a + b + c = 2$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(1; 1; 1)$, $B(3; 2; 4)$, $C(2; 5; 0)$. Điểm $D(x; y; 0)$ thuộc mặt phẳng $(Oxy)$ sao cho $\v{AD} · \v{AB} = 0$ và $\v{AD} · \v{AC} = 0$. Tính $7(x + y)$.
+A 22
+V ((d)=>nr(dt(d,[2,1,3]),0)&&nr(dt(d,[1,4,-1]),0)?rd(7*(d[0]+d[1]+2),6):0)([13/7,-5/7,-1])
+E $\v{AB} = (2; 1; 3)$, $\v{AC} = (1; 4; -1)$, $\v{AD} = (x - 1; y - 1; -1)$. Điều kiện: $2(x - 1) + (y - 1) = 3$ và $(x - 1) + 4(y - 1) = -1$.
+E Giải hệ: $x - 1 = \dfrac{13}{7}$, $y - 1 = -\dfrac{5}{7}$. Suy ra $x + y = 2 + \dfrac{8}{7} = \dfrac{22}{7}$ và $7(x + y) = 22$.
+#VD t6 MH,GQ tt
+Q Một kiện hàng nặng $240$ N được giữ cân bằng bởi hai sợi dây cáp có lực căng bằng nhau, góc giữa hai sợi dây bằng $60°$ (hình bên). Tính lực căng của mỗi sợi dây (đơn vị: N, làm tròn kết quả đến hàng đơn vị).
+F {u:46,fill:[[[-0.8,-1.2],[0.8,-1.2],[0.8,-0.3],[-0.8,-0.3]]],p:{O:[0,0,'w'],A:[-1.5,2.598],B:[1.5,2.598],a:[-0.9,1.559],b:[0.9,1.559],P:[0,-2.4],R:[-0.8,-1.2],S:[0.8,-1.2],T:[0.8,-0.3],U:[-0.8,-0.3],V:[0,-0.3],X:[-2.2,2.598],Y:[2.2,2.598]},sg:['X Y','O A','O B','O V','R S','S T','T U','U R'],vc:['O a','O b','O P'],an:['B O A 60°'],tx:[[0.7,-2.1,'240 N']]}
+A 139
+V rd(240/Math.sqrt(3),0)
+E Gọi $T$ là độ lớn mỗi lực căng. $|\v{T_1} + \v{T_2}|^2 = T^2 + T^2 + 2T^2\cos 60° = 3T^2$ nên hợp lực có độ lớn $T\sqrt{3}$.
+E Kiện hàng cân bằng nên $T\sqrt{3} = 240$, $T = \dfrac{240}{\sqrt{3}} = 80\sqrt{3} ≈ 139$ (N).
+#VDC t5 TD,GQ
+Q Trong không gian $Oxyz$, cho ba điểm $A(3; 0; 0)$, $B(0; 3; 0)$, $C(0; 0; 3)$ và điểm $M$ thay đổi trên mặt phẳng $(Oxy)$. Tìm giá trị nhỏ nhất của $MA^2 + MB^2 + MC^2$.
+A 21
+V (f=>f(1,1))((x,y)=>(x-3)**2+y*y+x*x+(y-3)**2+x*x+y*y+9)
+E $M(x; y; 0)$. $MA^2 = (x - 3)^2 + y^2$, $MB^2 = x^2 + (y - 3)^2$, $MC^2 = x^2 + y^2 + 9$.
+E Tổng bằng $3x^2 - 6x + 3y^2 - 6y + 27 = 3(x - 1)^2 + 3(y - 1)^2 + 21 \ge 21$.
+E Dấu bằng xảy ra khi $x = y = 1$, tức là $M(1; 1; 0)$. Giá trị nhỏ nhất bằng $21$.
+
+## gioi DBCACBAD tỉ số trên cạnh tứ diện, góc trong hình chóp, điểm cách đều, tứ diện vuông, cực trị, ánh sáng, tàu ngầm và máy bay.
+#VD t2 GT,TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SC$, $N$ là điểm trên cạnh $AB$ sao cho $AB = 3AN$ (hình bên). Biết $\v{MN} = x\v{AB} + y\v{AD} + z\v{AS}$. Giá trị của $x + y + z$ bằng
+F {u:42,chop:[3,3.8,[0.8,1.4,3.4]],p3:{M:[1.9,2.6,1.7,'ne'],N:[1,0,0,'s']},ds:['M N']}
+* $-\dfrac{7}{6}$
+- $\dfrac{7}{6}$
+- $-\dfrac{5}{6}$
+- $-\dfrac{1}{6}$
+V (v=>[-7/6,7/6,-5/6,-1/6].map(k=>nr(k,v[0]+v[1]+v[2])))(vs(sc(.5,[1,1,1]),[1/3,0,0]))
+E $\v{AM} = \dfrac{1}{2}(\v{AS} + \v{AC}) = \dfrac{1}{2}\v{AS} + \dfrac{1}{2}\v{AB} + \dfrac{1}{2}\v{AD}$, $\v{AN} = \dfrac{1}{3}\v{AB}$. $\v{MN} = \v{AN} - \v{AM} = -\dfrac{1}{6}\v{AB} - \dfrac{1}{2}\v{AD} - \dfrac{1}{2}\v{AS}$.
+E Vậy $x + y + z = -\dfrac{1}{6} - \dfrac{1}{2} - \dfrac{1}{2} = -\dfrac{7}{6}$. Phương án @2 ứng với vectơ $\v{NM}$; phương án @4 chỉ là $x$.
+#VD t3 GT,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $1$, $SA \perp (ABCD)$ và $SA = 1$ (hình bên). Góc giữa hai vectơ $\v{SB}$ và $\v{AC}$ bằng
+F {u:42,chop:[3,3,[0,0,3]],ds:['A C']}
+* $60°$
+- $120°$
+- $45°$
+- $90°$
+V gv([1,0,-1],[1,1,0])
+E $\v{SB} = \v{AB} - \v{AS}$, $\v{AC} = \v{AB} + \v{AD}$; các vectơ $\v{AB}$, $\v{AD}$, $\v{AS}$ đôi một vuông góc nên $\v{SB} · \v{AC} = AB^2 = 1$. $SB = AC = \sqrt{2}$, $\cos(\v{SB}, \v{AC}) = \dfrac{1}{2}$, góc bằng $60°$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, điểm $M$ thuộc mặt phẳng $(Oxz)$ và cách đều ba điểm $A(1; 1; 1)$, $B(-1; 1; 0)$, $C(3; 1; -1)$. Toạ độ của điểm $M$ là
+* $\left(\dfrac{5}{6}; 0; -\dfrac{7}{6}\right)$
+- $\left(1; 0; 0\right)$
+- $\left(\dfrac{5}{6}; 1; -\dfrac{7}{6}\right)$
+- $\left(-\dfrac{5}{6}; 0; \dfrac{7}{6}\right)$
+V [[5/6,0,-7/6],[1,0,0],[5/6,1,-7/6],[-5/6,0,7/6]].map(M=>M[1]===0&&nr(nm(vs(M,[1,1,1])),nm(vs(M,[-1,1,0])))&&nr(nm(vs(M,[1,1,1])),nm(vs(M,[3,1,-1]))))
+E Gọi $M(x; 0; z)$. $MA^2 = MB^2$: $(x - 1)^2 + 1 + (z - 1)^2 = (x + 1)^2 + 1 + z^2 \Leftrightarrow 4x + 2z = 1$. $MA^2 = MC^2$: $(x - 1)^2 + (z - 1)^2 = (x - 3)^2 + (z + 1)^2 \Leftrightarrow 4x - 4z = 8$.
+E Giải hệ được $z = -\dfrac{7}{6}$, $x = \dfrac{5}{6}$. Phương án @3 không thuộc $(Oxz)$.
+#VD t1 TD
+Q Trong không gian, cho các vectơ $\v{a}$, $\v{b}$ khác $\v{0}$ thoả mãn $|\v{a} + \v{b}| = |\v{a} - \v{b}|$. Khẳng định nào sau đây đúng?
+* $\v{a}$ vuông góc với $\v{b}$
+- $\v{a}$ và $\v{b}$ cùng hướng
+- $\v{a}$ và $\v{b}$ ngược hướng
+- $|\v{a}| = |\v{b}|$
+V ((T)=>[T.every(([a,b])=>dt(a,b)===0),T.every(([a,b])=>dt(a,b)>0),T.every(([a,b])=>dt(a,b)<0),T.every(([a,b])=>nr(nm(a),nm(b)))])([[[1,2,2],[2,1,-2]],[[1,0,0],[0,3,4]]])
+E Bình phương hai vế: $\v{a}^2 + 2\v{a} · \v{b} + \v{b}^2 = \v{a}^2 - 2\v{a} · \v{b} + \v{b}^2 \Leftrightarrow \v{a} · \v{b} = 0$. Vậy $\v{a} \perp \v{b}$. Độ dài hai vectơ có thể khác nhau nên phương án @4 sai.
+#TH t4 TD,GQ
+Q Trong không gian $Oxyz$, cho điểm $M(3; -4; 7)$. Khoảng cách từ $M$ đến trục $Oz$ bằng
+* $5$
+- $7$
+- $\sqrt{58}$
+- $\sqrt{65}$
+V [5,7,Math.sqrt(58),Math.sqrt(65)].map(v=>nr(v,nm(vs([0,0,7],[3,-4,7]))))
+E Hình chiếu của $M$ trên trục $Oz$ là $H(0; 0; 7)$. $MH = \sqrt{3^2 + (-4)^2 + 0^2} = 5$. Phương án @2 là khoảng cách từ $M$ đến mặt phẳng $(Oxy)$.
+#VD t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là mét, mặt phẳng $(Oxy)$ trùng với mặt nước biển, tia $Oz$ hướng lên trên), một tàu ngầm lặn theo đường thẳng với tốc độ không đổi. Sau $2$ phút, tàu đi từ $A(100; 50; -20)$ đến $B(400; 450; -50)$. Khi tàu tới độ sâu $140$ m thì hoành độ của vị trí tàu là
+* $1300$
+- $1000$
+- $1200$
+- $1650$
+V (k=>100+300*k)((-140+20)/(-30))
+E $\v{AB} = (300; 400; -30)$. Gọi $C(x; y; -140)$ là vị trí của tàu ở độ sâu $140$ m, $\v{AC} = k\v{AB}$: $-120 = -30k$ nên $k = 4$. $x = 100 + 4 · 300 = 1300$. Phương án @4 là tung độ của $C$.
+#VD t3 GT,GQ
+Q Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OA = 1$, $OB = 2$, $OC = 2$. Gọi $M$ là trung điểm của $BC$ (hình bên). Côsin của góc giữa hai vectơ $\v{AM}$ và $\v{OB}$ bằng
+F {u:46,kx:0.75,ky:0.35,p3:{O:[0,0,0,'nw!'],A:[1.6,0,0,'sw!'],B:[0,3.2,0,'e!'],C:[0,0,3.2,'n!'],M:[0,1.6,1.6,'ne']},sg:['A B','A C','B C','A M'],ds:['O A','O B','O C']}
+* $\dfrac{\sqrt{3}}{3}$
+- $-\dfrac{\sqrt{3}}{3}$
+- $\dfrac{\sqrt{2}}{2}$
+- $\dfrac{1}{3}$
+V (c=>[Math.sqrt(3)/3,-Math.sqrt(3)/3,Math.SQRT1_2,1/3].map(v=>nr(v,c)))(dt([-1,1,1],[0,2,0])/2/Math.sqrt(3))
+E Chọn hệ trục toạ độ $Oxyz$ với $A(1; 0; 0)$, $B(0; 2; 0)$, $C(0; 0; 2)$. $M(0; 1; 1)$, $\v{AM} = (-1; 1; 1)$, $\v{OB} = (0; 2; 0)$. $\cos(\v{AM}, \v{OB}) = \dfrac{2}{\sqrt{3} · 2} = \dfrac{\sqrt{3}}{3}$.
+#TH t5 TD,GQ
+Q Trong không gian $Oxyz$, cho $\v{a} = (1; m; 2)$, $\v{b} = (m + 1; 2; 1)$. Số giá trị của $m$ để $|\v{a}| = |\v{b}|$ là
+* $1$
+- $0$
+- $2$
+- Vô số
+V (n=>[n===1,n===0,n===2,false])(ints(k=>(m=>1+m*m+4-(m+1)**2-4-1===0)(k/2),-200,200).length)
+E $|\v{a}|^2 = 1 + m^2 + 4 = m^2 + 5$, $|\v{b}|^2 = (m + 1)^2 + 4 + 1 = m^2 + 2m + 6$. $|\v{a}| = |\v{b}| \Leftrightarrow 5 = 2m + 6 \Leftrightarrow m = -\dfrac{1}{2}$. Có $1$ giá trị của $m$.
+#VD t5 TD,GQ
+Q Trong không gian $Oxyz$, cho bốn điểm $A(1; 0; 0)$, $B(0; 1; 0)$, $C(0; 0; 1)$, $D(1; 1; 1)$. Xét tính đúng sai của các khẳng định sau:
+N Hình tứ diện sẽ gợi ngay kết luận cần xét ở ý đầu.
++ $ABCD$ là tứ diện đều. || Các cạnh $AB$, $AC$, $BC$, $AD$, $BD$, $CD$ đều bằng $\sqrt{2}$.
+- $\v{AB} · \v{CD} = 1$. || $\v{AB} = (-1; 1; 0)$, $\v{CD} = (1; 1; 0)$ nên $\v{AB} · \v{CD} = -1 + 1 = 0$.
+- Trọng tâm của tam giác $ABC$ là trung điểm của đoạn thẳng $OD$. || Trọng tâm $G\left(\dfrac{1}{3}; \dfrac{1}{3}; \dfrac{1}{3}\right)$, trung điểm của $OD$ là $\left(\dfrac{1}{2}; \dfrac{1}{2}; \dfrac{1}{2}\right)$.
+- Điểm $M$ thoả mãn $\v{MA} + \v{MB} + \v{MC} + \v{MD} = \v{0}$ có toạ độ là $(1; 1; 1)$. || $\v{OM} = \dfrac{1}{4}(\v{OA} + \v{OB} + \v{OC} + \v{OD}) = \left(\dfrac{1}{2}; \dfrac{1}{2}; \dfrac{1}{2}\right)$.
+V ((A,B,C,D)=>[[[A,B],[A,C],[B,C],[A,D],[B,D],[C,D]].every(([p,q])=>nr(nm(vs(p,q)),Math.SQRT2)),dt(vs(A,B),vs(C,D))===1,eq(sc(1/3,va(A,B,C)),sc(.5,D)),eq(sc(.25,va(A,B,C,D)),[1,1,1])])([1,0,0],[0,1,0],[0,0,1],[1,1,1])
+#VD t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là kilômét, mặt phẳng $(Oxy)$ trùng với mặt đất), một trạm kiểm soát đặt tại $O$ theo dõi được các mục tiêu cách trạm không quá $50$ km. Lúc $10$ giờ, một máy bay ở vị trí $B(-60; 30; 10)$ và bay thẳng với vận tốc không đổi, mỗi phút có vectơ độ dịch chuyển là $\v{u} = (10; 0; 0)$. Xét tính đúng sai của các khẳng định sau:
++ Tốc độ của máy bay là $600$ km/h. || Mỗi phút bay $10$ km nên mỗi giờ bay $600$ km.
+- Tại $B$, máy bay đã nằm trong vùng theo dõi của trạm. || $OB = \sqrt{3600 + 900 + 100} = \sqrt{4600} > 50$ (km).
++ Sau $6$ phút kể từ $B$, máy bay cách trạm $10\sqrt{10}$ km. || Vị trí khi đó là $(0; 30; 10)$, cách $O$ $\sqrt{900 + 100} = 10\sqrt{10}$ (km).
++ Thời gian máy bay ở trong vùng theo dõi ít hơn $8$ phút. || Sau $t$ phút, khoảng cách bình phương là $(10t - 60)^2 + 1000 \le 2500 \Leftrightarrow |t - 6| \le \dfrac{\sqrt{1500}}{10} ≈ 3,87$; thời gian khoảng $7,75$ phút.
+V ((B)=>[10*60===600,nm(B)<=50,nr(nm(va(B,[60,0,0])),10*Math.sqrt(10)),2*Math.sqrt(1500)/10<8])([-60,30,10])
+#VDC t6 MH,GQ tt
+Q Trong không gian $Oxyz$ (đơn vị đo là mét), hai trạm quan sát đặt tại $A(0; 0; 20)$ và $B(90; 120; 60)$. Người ta đặt một gương phẳng nhỏ tại điểm $M$ trên mặt đất, trùng với mặt phẳng $(Oxy)$, để tia sáng phát ra từ $A$ phản xạ tại $M$ rồi đến $B$. Biết tia sáng đi theo đường gấp khúc $AMB$ có độ dài nhỏ nhất. Tính độ dài đường đi đó (đơn vị: mét).
+A 170
+V rd(nm(vs([0,0,-20],[90,120,60])),6)
+E Gọi $A'(0; 0; -20)$ là điểm đối xứng của $A$ qua mặt phẳng $(Oxy)$. Với mọi $M ∈ (Oxy)$, $MA = MA'$ nên $MA + MB = MA' + MB \ge A'B$.
+E $A'$ và $B$ nằm khác phía đối với $(Oxy)$ nên dấu bằng xảy ra khi $M$ là giao điểm của đoạn $A'B$ với $(Oxy)$.
+E $\v{A'B} = (90; 120; 80)$, $A'B = \sqrt{8100 + 14400 + 6400} = \sqrt{28900} = 170$ (m).
+#VD t2 TD,GQ
+Q Cho tứ diện $ABCD$. Các điểm $M$, $N$ thoả mãn $\v{AM} = 2\v{MB}$, $\v{DN} = k\v{NC}$. Biết $\v{MN} = \dfrac{1}{4}\v{AD} + \dfrac{3}{4}\v{AC} - \dfrac{2}{3}\v{AB}$. Tìm số thực $k$.
+N Vị trí điểm N phụ thuộc k cần tìm, vẽ hình sẽ lộ đáp án.
+A 3
+V ints(k=>k!==-1&&nr(k/(k+1),.75)&&nr(1/(k+1),.25),-20,20)[0]
+E $\v{AM} = \dfrac{2}{3}\v{AB}$. Từ $\v{DN} = k\v{NC}$: $\v{AN} - \v{AD} = k(\v{AC} - \v{AN})$ nên $\v{AN} = \dfrac{1}{k + 1}\v{AD} + \dfrac{k}{k + 1}\v{AC}$.
+E $\v{MN} = \v{AN} - \v{AM} = \dfrac{1}{k + 1}\v{AD} + \dfrac{k}{k + 1}\v{AC} - \dfrac{2}{3}\v{AB}$. So sánh: $\dfrac{1}{k + 1} = \dfrac{1}{4}$ nên $k = 3$.
+#VD t5 GQ
+Q Trong không gian $Oxyz$, cho $\v{a} = (2; -1; 2)$ và vectơ $\v{b}$ có $|\v{b}| = 6$, $|2\v{a} - \v{b}| = 4$. Tính $\v{a} · \v{b}$.
+A 14
+V rd((4*dt([2,-1,2],[2,-1,2])+36-16)/4,6)
+E $|\v{a}|^2 = 4 + 1 + 4 = 9$. $|2\v{a} - \v{b}|^2 = 4 · 9 - 4\v{a} · \v{b} + 36 = 16$ nên $4\v{a} · \v{b} = 56$, $\v{a} · \v{b} = 14$.
+#VD t6 MH,GQ tt
+Q Một khay hình tròn đặt nằm ngang được treo bởi ba sợi dây bằng nhau $SA$, $SB$, $SC$, trong đó $A$, $B$, $C$ chia đường tròn mép khay thành ba cung bằng nhau. Khay và đồ vật trên khay nặng $36$ N, lực căng ba sợi dây bằng nhau. Biết góc giữa mỗi sợi dây và phương thẳng đứng là $α$ với $\cos α = 0,8$. Tính lực căng của mỗi sợi dây (đơn vị: N).
+F {u:46,cv:[{x:'2*Math.cos(t)',y:'0.6*Math.sin(t)',a:0,b:6.2832}],p:{S:[0,2.9,'ne'],A:[-1.732,-0.3,'sw'],B:[0.518,-0.58,'s'],C:[1.2,0.48,'ne'],K:[0,3.5],H:[0,0]},sg:['S A','S B','S C','S K'],ds:['S H'],tx:[[-0.32,2.05,'α',{it:1}]]}
+A 15
+V rd(36/3/.8,6)
+E Gọi $T$ là độ lớn lực căng của mỗi sợi dây. Do tính đối xứng, tổng ba lực căng có phương thẳng đứng và có độ lớn $3T\cos α = 3T · 0,8 = 2,4T$.
+E Khay cân bằng nên $2,4T = 36$, suy ra $T = 15$ (N).

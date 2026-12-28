@@ -1,0 +1,340 @@
+{
+  "grade": 12,
+  "chapter": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+  "topic": "Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+  "exams": [
+    {
+      "slug": "toan12-bai4-khao-sat-va-ve-do-thi-gioi-01",
+      "title": "Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tương giao của đồ thị, số nghiệm của phương trình chứa hàm số cho bởi đồ thị, tính chất tiếp tuyến và tiệm cận của đồ thị hàm số phân thức, bài toán quản lí đàn cá, chuyến tham quan, đặt hàng.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số bậc ba",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số đa thức bậc ba",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Số nghiệm của phương trình $|f(x)| = 2$ là",
+          "image": "hinh/bai-04/gioi-cau-01.svg",
+          "options": [
+            "$3$",
+            "$4$",
+            "$6$",
+            "$2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(f=>{let n=0;for(let x=-5.0003;x<7;x+=.01)for(const c of [2,-2])if((f(x)-c)*(f(x+.01)-c)<0)n++;return n})(x=>-(x**3)+3*x*x-1)",
+          "explanation": "$|f(x)| = 2 \\Leftrightarrow f(x) = 2$ hoặc $f(x) = -2$. Giá trị cực tiểu là $-1$, giá trị cực đại là $3$. Vì $-1 < 2 < 3$ nên $f(x) = 2$ có $3$ nghiệm; vì $-2 < -1$ nên $f(x) = -2$ có $1$ nghiệm. Tổng cộng có $4$ nghiệm. Phương án A chỉ xét $f(x) = 2$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tâm đối xứng, giao điểm của đồ thị, số nghiệm của phương trình",
+          "kien_thuc": "Khai thác đồ thị hàm số: tính đối xứng, sự tương giao",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Tìm giá trị của tham số $m$ để đồ thị hàm số $y = x^3 - 3x^2 - x + m$ cắt trục hoành tại ba điểm phân biệt có hoành độ lập thành một cấp số cộng.",
+          "options": [
+            "$m = -3$",
+            "$m = 1$",
+            "$m = 0$",
+            "$m = 3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi ba hoành độ là $x_1 < x_2 < x_3$ với $x_1 + x_3 = 2x_2$. Vì $x_1 + x_2 + x_3 = 3$ (hệ số của $x^2$ trong $(x - x_1)(x - x_2)(x - x_3)$) nên $3x_2 = 3$, $x_2 = 1$. Thay $x = 1$: $1 - 3 - 1 + m = 0 \\Leftrightarrow m = 3$.\nThử lại: $x^3 - 3x^2 - x + 3 = (x - 1)(x^2 - 2x - 3) = 0$ có ba nghiệm $-1$, $1$, $3$ lập thành cấp số cộng (thoả mãn). Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc nhất trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vị trí đường thẳng phụ thuộc tham số m.",
+          "prompt": "Đường thẳng $y = x + m$ luôn cắt đồ thị hàm số $y = \\dfrac{2x - 1}{x - 1}$ tại hai điểm phân biệt $A$, $B$. Độ dài nhỏ nhất của đoạn thẳng $AB$ bằng",
+          "options": [
+            "$2$",
+            "$4$",
+            "$2\\sqrt{2}$",
+            "$\\sqrt{10}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Phương trình hoành độ giao điểm: $x^2 + (m - 3)x + 1 - m = 0$ ($x \\ne  1$; thay $x = 1$ được $-1 \\ne  0$). $\\Delta = (m - 3)^2 - 4(1 - m) = m^2 - 2m + 5 = (m - 1)^2 + 4 > 0$ với mọi $m$.\nVì $A$, $B$ thuộc đường thẳng $y = x + m$ nên $AB = \\sqrt{2}|x_A - x_B| = \\sqrt{2\\Delta} = \\sqrt{2(m - 1)^2 + 8} \\ge  2\\sqrt{2}$, dấu bằng khi $m = 1$. Phương án A quên nhân $\\sqrt{2}$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc hai trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax^2 + bx + c}{px + q}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Biết đồ thị hàm số $y = \\dfrac{x^2 - mx + 5}{x - 1}$ có hai điểm cực trị và đường thẳng đi qua hai điểm đó đi qua điểm $A(3; 2)$. Giá trị của tham số $m$ bằng",
+          "options": [
+            "$4$",
+            "$8$",
+            "$-4$",
+            "$2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return ints(m=>{const r=rts(1,-2,m-5);if(r.length<2)return false;const f=x=>(x*x-m*x+5)/(x-1),k=(f(r[1])-f(r[0]))/(r[1]-r[0]);return nr(f(r[0])+k*(3-r[0]),2)},-20,20)[0]})()",
+          "explanation": "$y' = \\dfrac{(2x - m)(x - 1) - (x^2 - mx + 5)}{(x - 1)^2}$. Tại điểm cực trị $x_0$: $(2x_0 - m)(x_0 - 1) = x_0^2 - mx_0 + 5$ nên $y(x_0) = 2x_0 - m$. Do đó đường thẳng đi qua hai điểm cực trị là $y = 2x - m$. Đường thẳng này đi qua $A(3; 2)$ khi $2 = 6 - m \\Leftrightarrow m = 4$.\nKiểm tra: với $m = 4$, tử của $y'$ là $x^2 - 2x - 1$ có hai nghiệm phân biệt khác $1$ (thoả mãn). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tâm đối xứng, giao điểm của đồ thị, số nghiệm của phương trình",
+          "kien_thuc": "Khai thác đồ thị hàm số: tính đối xứng, sự tương giao",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $f(x) = x^3 - 3x^2 + 1$. Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $f(x) = f(m)$ có ba nghiệm phân biệt?",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$5$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>rts(1,m-3,m*m-3*m).filter(x=>!ok(x,m)).length===2,-20,20)})()",
+          "explanation": "$f'(x) = 3x^2 - 6x$; giá trị cực đại $f(0) = 1$, giá trị cực tiểu $f(2) = -3$. Phương trình có ba nghiệm phân biệt khi $-3 < f(m) < 1$.\n$f(m) < 1 \\Leftrightarrow m^2(m - 3) < 0 \\Leftrightarrow m < 3$ và $m \\ne  0$. $f(m) > -3 \\Leftrightarrow m^3 - 3m^2 + 4 > 0 \\Leftrightarrow (m + 1)(m - 2)^2 > 0 \\Leftrightarrow m > -1$ và $m \\ne  2$. Vậy $-1 < m < 3$, $m \\ne  0$, $m \\ne  2$; giá trị nguyên duy nhất là $m = 1$. Phương án B quên loại $m = 0$ và $m = 2$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về khảo sát hàm số",
+          "kien_thuc": "Vận dụng khảo sát hàm số vào các tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "TD"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta thả cá vào một hồ. Số cá trong hồ sau $t$ tháng được ước tính bởi $P(t) = \\dfrac{600t + 200}{t + 2}$ (con), $t \\ge  0$. Khẳng định nào sau đây đúng?",
+          "options": [
+            "Ban đầu có $200$ con cá, số cá tăng dần nhưng không vượt quá $600$ con",
+            "Ban đầu có $100$ con cá, số cá tăng dần nhưng không vượt quá $600$ con",
+            "Ban đầu có $100$ con cá, số cá tăng dần và sẽ vượt quá $600$ con",
+            "Ban đầu có $100$ con cá, số cá tăng đến $600$ con rồi giảm dần"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "$P(0) = \\dfrac{200}{2} = 100$. $P'(t) = \\dfrac{600(t + 2) - (600t + 200)}{(t + 2)^2} = \\dfrac{1000}{(t + 2)^2} > 0$ nên số cá luôn tăng. $P(t) = 600 - \\dfrac{1000}{t + 2} < 600$ với mọi $t \\ge  0$. Phương án A quên chia cho $2$ khi thay $t = 0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc nhất trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ đồ thị sẽ gợi ngay vị trí hai điểm cần tìm.",
+          "prompt": "Gọi $A$, $B$ là hai điểm thay đổi, lần lượt thuộc hai nhánh khác nhau của đồ thị hàm số $y = \\dfrac{x + 1}{x - 1}$. Độ dài nhỏ nhất của đoạn thẳng $AB$ bằng",
+          "options": [
+            "$2\\sqrt{2}$",
+            "$2$",
+            "$8$",
+            "$4$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(m=>Math.round(m*1e4)/1e4)([...Array(300)].map((_,i)=>.1+i*.02).concat([Math.SQRT2]).reduce((s,a,_,L)=>Math.min(s,...L.map(b=>Math.hypot(a+b,2/a+2/b))),1e9))",
+          "explanation": "$y = 1 + \\dfrac{2}{x - 1}$, tiệm cận đứng $x = 1$. Lấy $A\\left(1 + a; 1 + \\dfrac{2}{a}\\right)$, $B\\left(1 - b; 1 - \\dfrac{2}{b}\\right)$ với $a, b > 0$. Khi đó $AB^2 = (a + b)^2 + \\left(\\dfrac{2}{a} + \\dfrac{2}{b}\\right)^2 = (a + b)^2\\left(1 + \\dfrac{4}{a^2b^2}\\right)$.\nVì $(a + b)^2 \\ge  4ab$ nên $AB^2 \\ge  4ab + \\dfrac{16}{ab} \\ge  2\\sqrt{4ab \\cdot  \\dfrac{16}{ab}} = 16$. Dấu bằng xảy ra khi $a = b$ và $ab = 2$, tức là $a = b = \\sqrt{2}$. Vậy $AB$ nhỏ nhất bằng $4$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập, đọc bảng biến thiên của hàm số",
+          "kien_thuc": "Sơ đồ khảo sát sự biến thiên của hàm số",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Phương trình $2f(x) - 7 = 0$ có bao nhiêu nghiệm thuộc khoảng $(-\\infty ; 3)$?",
+          "image": "hinh/bai-04/gioi-cau-08.svg",
+          "options": [
+            "$3$",
+            "$1$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[[-1/0,5],[5,1]].filter(p=>(p[0]-3.5)*(p[1]-3.5)<0).length",
+          "explanation": "$2f(x) - 7 = 0 \\Leftrightarrow f(x) = \\dfrac{7}{2}$. Vì $1 < \\dfrac{7}{2} < 5$ nên trên $(-\\infty ; -1)$ phương trình có một nghiệm (hàm số tăng từ $-\\infty $ đến $5$), trên $(-1; 3)$ có một nghiệm (hàm số giảm từ $5$ đến $1$), nghiệm thứ ba thuộc $(3; +\\infty )$. Vậy có $2$ nghiệm thuộc $(-\\infty ; 3)$. Phương án A đếm cả nghiệm lớn hơn $3$. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc nhất trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hàm số $y = f(x) = \\dfrac{ax + b}{x + c}$ có đồ thị $(C)$ như hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-04/gioi-cau-09.svg",
+          "options": [
+            "$a = 1$.",
+            "$b + c = -3$.",
+            "Đường thẳng $y = -x + 2$ là một trục đối xứng của $(C)$.",
+            "Phương trình $|f(x)| = m$ có hai nghiệm phân biệt khi và chỉ khi $m > 0$."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return (f=>[nr(f(1e6),1),f(2)===0&&-2-1===-3,[-2,0,3,5].every(x=>nr(f(2-f(x)),2-x)),[.5,1,2].every(m=>[m,-m].filter(k=>k!==1).length===2)])(x=>(x-2)/(x-1))})()",
+          "explanation": "a) Đúng. Tiệm cận ngang của $(C)$ là $y = a$; trên hình, tiệm cận ngang là $y = 1$ nên $a = 1$.\nb) Đúng. Tiệm cận đứng $x = -c = 1$ nên $c = -1$; $(C)$ cắt trục hoành tại $(2; 0)$ nên $2a + b = 0$, $b = -2$. Do đó $b + c = -3$.\nc) Đúng. Hai trục đối xứng của $(C)$ là hai đường phân giác của các góc tạo bởi hai tiệm cận, đi qua $I(1; 1)$ với hệ số góc $1$ hoặc $-1$: $y = x$ và $y = -x + 2$.\nd) Sai. $f(x) = m$ có một nghiệm nếu $m \\ne  1$, vô nghiệm nếu $m = 1$. Khi $m = 1$, $|f(x)| = 1$ chỉ có nghiệm của $f(x) = -1$, tức là một nghiệm. Vậy điều kiện đúng là $m > 0$ và $m \\ne  1$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về khảo sát hàm số",
+          "kien_thuc": "Vận dụng khảo sát hàm số vào các tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một lớp học tổ chức đi tham quan. Tiền thuê xe trọn gói là $3600$ nghìn đồng, chia đều cho các học sinh tham gia; ngoài ra mỗi học sinh trả $150$ nghìn đồng tiền vé. Gọi $x$ là số học sinh tham gia ($20 \\le  x \\le  45$), $f(x)$ (nghìn đồng) là số tiền mỗi học sinh phải đóng. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$f(x) = \\dfrac{150x + 3600}{x}$.",
+            "Khi số học sinh tham gia tăng từ $20$ lên $40$ thì số tiền mỗi học sinh phải đóng giảm đi một nửa.",
+            "Để mỗi học sinh đóng không quá $250$ nghìn đồng thì cần ít nhất $36$ học sinh tham gia.",
+            "Số tiền ít nhất mà mỗi học sinh có thể phải đóng là $230$ nghìn đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return (f=>[f(24)===(150*24+3600)/24,f(40)===f(20)/2,ints(x=>f(x)<=250,20,45)[0]===36,Math.min(...ints(()=>true,20,45).map(f))===230])(x=>150+3600/x)})()",
+          "explanation": "a) Đúng. Mỗi học sinh đóng $150 + \\dfrac{3600}{x} = \\dfrac{150x + 3600}{x}$ (nghìn đồng).\nb) Sai. $f(20) = 150 + 180 = 330$, $f(40) = 150 + 90 = 240$ (nghìn đồng); $240 > \\dfrac{330}{2} = 165$ nên không giảm đi một nửa.\nc) Đúng. $150 + \\dfrac{3600}{x} \\le  250 \\Leftrightarrow \\dfrac{3600}{x} \\le  100 \\Leftrightarrow x \\ge  36$.\nd) Đúng. $f'(x) = -\\dfrac{3600}{x^2} < 0$ nên $f(x)$ nghịch biến trên $[20; 45]$, giá trị nhỏ nhất là $f(45) = 150 + 80 = 230$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tâm đối xứng, giao điểm của đồ thị, số nghiệm của phương trình",
+          "kien_thuc": "Khai thác đồ thị hàm số: tính đối xứng, sự tương giao",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để đồ thị hàm số $y = (x - 1)(x^2 - 2mx + m + 6)$ cắt trục hoành tại ba điểm phân biệt?",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,rts=(a,b,c)=>{const D=b*b-4*a*c;if(D<-1e-12)return[];if(Math.abs(D)<1e-12)return[-b/2/a];const s=Math.sqrt(D);return[(-b-s)/2/a,(-b+s)/2/a].sort((x,y)=>x-y)},cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(m=>rts(1,-2*m,m+6).filter(x=>!ok(x,1)).length===2,-10,10)})()",
+          "explanation": "Đồ thị cắt trục hoành tại ba điểm phân biệt khi $g(x) = x^2 - 2mx + m + 6$ có hai nghiệm phân biệt khác $1$: $\\Delta' = m^2 - m - 6 > 0$ và $g(1) = 7 - m \\ne  0$, tức là ($m < -2$ hoặc $m > 3$) và $m \\ne  7$.\nCác giá trị nguyên thuộc $[-10; 10]$: từ $-10$ đến $-3$ có $8$ giá trị; từ $4$ đến $10$ có $7$ giá trị, bỏ $m = 7$ còn $6$ giá trị. Tổng cộng $14$ giá trị."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc nhất trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đồ thị phụ thuộc tham số m.",
+          "prompt": "Cho hàm số $y = \\dfrac{2x + m}{x - 1}$ ($m$ là tham số dương) có đồ thị $(C)$. Tiếp tuyến tại một điểm bất kì của $(C)$ cắt hai đường tiệm cận của $(C)$ tại $A$ và $B$. Gọi $I$ là giao điểm của hai đường tiệm cận. Biết tam giác $IAB$ có diện tích bằng $12$, tìm $m$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},nr=(a,b,e=1e-4)=>Math.abs(a-b)<e;return ints(m=>m>0&&[2,3,-4].every(x0=>{const k=-(m+2)/(x0-1)**2,y0=(2*x0+m)/(x0-1),yA=y0+k*(1-x0),xB=x0+(2-y0)/k;return nr(.5*Math.abs(yA-2)*Math.abs(xB-1),12)}),1,30)[0]})()",
+          "explanation": "$y = 2 + \\dfrac{m + 2}{x - 1}$, $y' = -\\dfrac{m + 2}{(x - 1)^2}$; tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$, $I(1; 2)$. Tiếp tuyến tại $M\\left(x_0; 2 + \\dfrac{m + 2}{x_0 - 1}\\right)$: $y = -\\dfrac{m + 2}{(x_0 - 1)^2}(x - x_0) + 2 + \\dfrac{m + 2}{x_0 - 1}$.\nGiao với $x = 1$: $A\\left(1; 2 + \\dfrac{2(m + 2)}{x_0 - 1}\\right)$ nên $IA = \\dfrac{2(m + 2)}{|x_0 - 1|}$ (vì $m > 0$). Giao với $y = 2$: $B(2x_0 - 1; 2)$ nên $IB = 2|x_0 - 1|$.\nDiện tích tam giác vuông $IAB$: $\\dfrac{1}{2} \\cdot  IA \\cdot  IB = 2(m + 2) = 12 \\Leftrightarrow m = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về khảo sát hàm số",
+          "kien_thuc": "Vận dụng khảo sát hàm số vào các tình huống thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng nhập hàng nhiều lần trong năm, mỗi lần nhập $x$ sản phẩm. Tổng chi phí lưu kho và chi phí đặt hàng trong năm được ước tính là $T(x) = 2x + \\dfrac{7200}{x}$ (nghìn đồng), $x > 0$. Mỗi lần nên nhập bao nhiêu sản phẩm để tổng chi phí này thấp nhất?",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(500)].map((_,i)=>i+1).reduce((a,b)=>2*b+7200/b<2*a+7200/a?b:a)",
+          "explanation": "$T'(x) = 2 - \\dfrac{7200}{x^2} = 0 \\Leftrightarrow x^2 = 3600 \\Leftrightarrow x = 60$ (vì $x > 0$). $T'(x) < 0$ trên $(0; 60)$, $T'(x) > 0$ trên $(60; +\\infty )$ nên $T(x)$ nhỏ nhất tại $x = 60$. Vậy mỗi lần nên nhập $60$ sản phẩm (tổng chi phí khi đó là $240$ nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Nhận dạng và khai thác đồ thị hàm số phân thức bậc hai trên bậc nhất",
+          "kien_thuc": "Khảo sát và vẽ đồ thị hàm số $y = \\dfrac{ax^2 + bx + c}{px + q}$",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Câu hỏi về tính chia hết, hình vẽ không giúp giải.",
+          "prompt": "Trên đồ thị hàm số $y = \\dfrac{x^2 + x + 4}{x + 1}$ có bao nhiêu điểm có cả hoành độ và tung độ đều là số nguyên?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return cnt(x=>x!==-1&&(x*x+x+4)%(x+1)===0)})()",
+          "explanation": "$y = x + \\dfrac{4}{x + 1}$. Với $x$ nguyên, $y$ nguyên khi $x + 1$ là ước của $4$: $x + 1 \\in  \\{1; -1; 2; -2; 4; -4\\}$, tức là $x \\in  \\{0; -2; 1; -3; 3; -5\\}$. Vậy có $6$ điểm."
+        }
+      ]
+    }
+  ]
+}

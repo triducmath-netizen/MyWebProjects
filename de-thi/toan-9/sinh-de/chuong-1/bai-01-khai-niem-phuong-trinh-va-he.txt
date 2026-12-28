@@ -1,0 +1,325 @@
+@chapter Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn
+@topic Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn
+@file bai-01-khai-niem-phuong-trinh-va-he
+@slug bai01-khai-niem-phuong-trinh-va-he
+@hinh bai-01
+@t1 Nhận biết phương trình bậc nhất hai ẩn | Dạng ax + by = c với a, b không đồng thời bằng 0
+@t2 Nghiệm của phương trình bậc nhất hai ẩn | Kiểm tra và tìm cặp số là nghiệm của phương trình
+@t3 Nghiệm tổng quát và biểu diễn hình học | Viết nghiệm tổng quát, đường thẳng biểu diễn tất cả các nghiệm
+@t4 Hệ hai phương trình bậc nhất hai ẩn và nghiệm của hệ | Nghiệm chung của hai phương trình, giao điểm của hai đường thẳng
+@t5 Phương trình, hệ phương trình có tham số | Tìm tham số khi biết nghiệm hoặc điểm đi qua
+@t6 Bài toán thực tế | Viết phương trình, hệ phương trình biểu thị tình huống thực tế
+
+## tb BADCACDB nhận biết phương trình và hệ hai phương trình bậc nhất hai ẩn, kiểm tra nghiệm, nghiệm tổng quát, đường thẳng biểu diễn nghiệm và tình huống thực tế.
+#NB t1 TD
+Q Phương trình nào sau đây là phương trình bậc nhất hai ẩn $x$ và $y$?
+* $3x - 2y = 5$
+- $2x^2 + y = 1$
+- $0x + 0y = 4$
+- $xy + x = 3$
+E Phương trình bậc nhất hai ẩn có dạng $ax + by = c$ với $a ≠ 0$ hoặc $b ≠ 0$. Phương trình $3x - 2y = 5$ có $a = 3$, $b = -2$ nên thoả mãn. Phương án @2 chứa $x^2$, phương án @4 chứa tích $xy$; phương án @3 có $a = b = 0$.
+#NB t2 TD bm
+Q Cặp số nào sau đây là một nghiệm của phương trình $3x + 2y = 4$?
+* $(2; -1)$
+- $(-1; 2)$
+- $(1; 1)$
+- $(0; 4)$
+V [[2,-1],[-1,2],[1,1],[0,4]].map(p=>3*p[0]+2*p[1]===4)
+E Thay $x = 2$, $y = -1$: $3 · 2 + 2 · (-1) = 4$ là khẳng định đúng nên $(2; -1)$ là nghiệm. Phương án @2 đổi chỗ $x$ và $y$: $3 · (-1) + 2 · 2 = 1 ≠ 4$.
+#NB t3 TD
+Q Trong mặt phẳng toạ độ Oxy, tất cả các nghiệm của phương trình $0x + 2y = 6$ được biểu diễn bởi
+* đường thẳng $y = 3$
+- đường thẳng $x = 3$
+- đường thẳng $y = 2x + 6$
+- đường thẳng $y = -3$
+N Vẽ hình sẽ lộ đáp án.
+M Câu hỏi nhận biết đường thẳng, không có nghiệm số để bấm.
+E Phương trình $0x + 2y = 6$ viết gọn thành $y = 3$. Các nghiệm $(x; 3)$ với $x ∈ ℝ$ tuỳ ý được biểu diễn bởi đường thẳng $y = 3$, song song với trục hoành và cắt trục tung tại điểm $(0; 3)$.
+#NB t4 TD
+Q Hệ phương trình nào sau đây không phải là hệ hai phương trình bậc nhất hai ẩn?
+* $\begin{cases} x + 2y = 3 \\ 0x + 0y = 5 \end{cases}$
+- $\begin{cases} x + 2y = 3 \\ 0x + y = 5 \end{cases}$
+- $\begin{cases} 2x = -6 \\ x + 4y = 1 \end{cases}$
+- $\begin{cases} x - y = 1 \\ 3x + y = 0 \end{cases}$
+E Hệ ở phương án @1 có phương trình thứ hai $0x + 0y = 5$ với $a = b = 0$ nên không phải là phương trình bậc nhất hai ẩn. Các hệ còn lại đều gồm hai phương trình bậc nhất hai ẩn (phương trình $2x = -6$ chính là $2x + 0y = -6$).
+#TH t3 TD,GT
+Q Đường thẳng $d$ trong hình vẽ biểu diễn tất cả các nghiệm của phương trình nào sau đây?
+F {u:42,ax:[-1.6,6.4,-1.4,3.4],xt:[1,2,3,4],yt:[1,2],lw:['1 2 -4 d'],p:{M:[4,0,'.'],N:[0,2,'.']}}
+* $x + 2y = 4$
+- $2x + y = 4$
+- $x - 2y = 4$
+- $x + 2y = 2$
+V [[1,2,4],[2,1,4],[1,-2,4],[1,2,2]].map(c=>c[0]*4===c[2]&&c[1]*2===c[2])
+E Đường thẳng $d$ đi qua hai điểm $(4; 0)$ và $(0; 2)$. Cả hai cặp số này đều là nghiệm của phương trình $x + 2y = 4$ vì $4 + 2 · 0 = 4$ và $0 + 2 · 2 = 4$. Phương án @2 nhận $(0; 4)$ và $(2; 0)$ làm nghiệm, tức là đọc nhầm hai trục.
+#TH t3 TD,GQ
+Q Nghiệm tổng quát của phương trình $3x - y = 5$ là
+* $(x; 3x - 5)$ với $x ∈ ℝ$ tuỳ ý
+- $(x; 5 - 3x)$ với $x ∈ ℝ$ tuỳ ý
+- $(x; 3x + 5)$ với $x ∈ ℝ$ tuỳ ý
+- $(3x - 5; x)$ với $x ∈ ℝ$ tuỳ ý
+V [x=>[x,3*x-5],x=>[x,5-3*x],x=>[x,3*x+5],x=>[3*x-5,x]].map(f=>[1.3,-2,4].every(x=>ok(3*f(x)[0]-f(x)[1],5)))
+E Từ $3x - y = 5$ suy ra $y = 3x - 5$. Vậy phương trình có nghiệm tổng quát là $(x; 3x - 5)$ với $x ∈ ℝ$ tuỳ ý. Phương án @2 đổi dấu sai khi chuyển vế; phương án @4 đổi chỗ hai thành phần.
+#TH t4 GT,TD
+Q Trong hình vẽ, đường thẳng $d_1$ biểu diễn các nghiệm của phương trình $(1)$, đường thẳng $d_2$ biểu diễn các nghiệm của phương trình $(2)$. Nghiệm của hệ gồm hai phương trình $(1)$ và $(2)$ là
+F {u:42,ax:[-3.6,3.6,-1.6,4.4],g:[-3,-1,3,4],xt:[-3,-2,-1,1,2,3],yt:[1,2,3],lw:['1 1 -1','2 -1 4'],p:{M:[-1,2,'w']},tx:[[-2.4,3.8,'d_1',{it:true}],[-1.9,-0.7,'d_2',{it:true}]]}
+* $(-1; 2)$
+- $(2; -1)$
+- $(1; 0)$
+- $(-2; 0)$
+V [[-1,2],[2,-1],[1,0],[-2,0]].map(p=>p[0]+p[1]===1&&2*p[0]-p[1]===-4)
+E Nghiệm của hệ là nghiệm chung của hai phương trình, ứng với giao điểm $M(-1; 2)$ của $d_1$ và $d_2$. Vậy hệ có nghiệm $(-1; 2)$. Phương án @3 và @4 chỉ thuộc một trong hai đường thẳng.
+#TH t6 MH tt
+Q Bạn An mua $x$ quyển vở giá $8$ nghìn đồng một quyển và $y$ chiếc bút giá $5$ nghìn đồng một chiếc, hết tất cả $62$ nghìn đồng. Phương trình biểu thị tình huống trên là
+* $8x + 5y = 62$
+- $5x + 8y = 62$
+- $13(x + y) = 62$
+- $8x - 5y = 62$
+E Tiền mua vở là $8x$ (nghìn đồng), tiền mua bút là $5y$ (nghìn đồng). Tổng số tiền là $62$ nghìn đồng nên $8x + 5y = 62$. Phương án @2 nhầm giá của vở và bút.
+#TH t2 TD,GQ
+Q Cho phương trình $2x + 3y = 12$. Xét tính đúng sai của các khẳng định sau:
++ Đây là phương trình bậc nhất hai ẩn với $a = 2$, $b = 3$, $c = 12$. || Phương trình có dạng $ax + by = c$ với $a = 2 ≠ 0$, $b = 3 ≠ 0$, $c = 12$.
++ Cặp số $(3; 2)$ là một nghiệm của phương trình. || $2 · 3 + 3 · 2 = 12$ là khẳng định đúng.
++ Phương trình có nghiệm tổng quát là $\left(x; 4 - \dfrac{2}{3}x\right)$ với $x ∈ ℝ$ tuỳ ý. || Từ $3y = 12 - 2x$ suy ra $y = 4 - \dfrac{2}{3}x$.
+- Phương trình chỉ có hai nghiệm là $(0; 4)$ và $(6; 0)$. || Mỗi giá trị $x$ cho một giá trị $y$ tương ứng nên phương trình có vô số nghiệm; $(0; 4)$ và $(6; 0)$ chỉ là hai trong số đó.
+M Các ý cần hiểu khái niệm nghiệm và nghiệm tổng quát.
+V [true,2*3+3*2===12,[1,2.5,-4].every(x=>ok(2*x+3*(4-2*x/3),12)),2*3+3*2!==12]
+#TH t6 MH,GQ tt
+Q Một đoàn du lịch gồm $40$ khách đi trên $8$ xe điện vừa hết chỗ, gồm $x$ xe loại $4$ chỗ và $y$ xe loại $6$ chỗ (số chỗ chỉ tính cho khách). Xét tính đúng sai của các khẳng định sau:
++ Tổng số xe được biểu thị bởi phương trình $x + y = 8$. || Có $x$ xe loại $4$ chỗ và $y$ xe loại $6$ chỗ, tổng cộng $8$ xe.
+- Tổng số khách được biểu thị bởi phương trình $6x + 4y = 40$. || $x$ xe loại $4$ chỗ chở $4x$ khách, $y$ xe loại $6$ chỗ chở $6y$ khách nên phương trình đúng là $4x + 6y = 40$.
++ Cặp số $(5; 3)$ là nghiệm của phương trình về tổng số xe nhưng không là nghiệm của phương trình về tổng số khách. || $5 + 3 = 8$ nhưng $4 · 5 + 6 · 3 = 38 ≠ 40$.
++ Trường hợp đoàn đi $4$ xe loại $4$ chỗ và $4$ xe loại $6$ chỗ thoả mãn cả hai điều kiện của bài toán. || $4 + 4 = 8$ và $4 · 4 + 6 · 4 = 40$ nên $(4; 4)$ là nghiệm của cả hai phương trình.
+M Học sinh phải tự lập phương trình từ tình huống.
+V [true,6*4+4*4===40&&6*1+4*7===4*1+6*7,5+3===8&&4*5+6*3!==40,4+4===8&&4*4+6*4===40]
+#TH t5 TD,GQ
+Q Biết cặp số $(m; m + 1)$ là một nghiệm của phương trình $5x - 2y = 4$. Tìm giá trị của $m$.
+A 2
+V (4+2)/(5-2)
+E Thay $x = m$, $y = m + 1$ vào phương trình: $5m - 2(m + 1) = 4$, hay $3m - 2 = 4$, suy ra $m = 2$.
+#TH t5 TD,GQ
+Q Trong mặt phẳng toạ độ Oxy, đường thẳng $ax + 2y = 10$ đi qua điểm $A(-2; 8)$. Tìm giá trị của $a$.
+N Bài toán thay toạ độ, không cần hình.
+A 3
+V (10-2*8)/(-2)
+E Điểm $A(-2; 8)$ thuộc đường thẳng nên $a · (-2) + 2 · 8 = 10$, hay $-2a = -6$, suy ra $a = 3$.
+#VD t5 TD,GQ
+Q Biết hệ phương trình $\begin{cases} ax + y = 5 \\ x - by = 6 \end{cases}$ (ẩn $x$, $y$) có nghiệm là $(2; -1)$. Tính giá trị của $a + b$.
+A 7
+V (5+1)/2+(6-2)
+E Thay $x = 2$, $y = -1$ vào từng phương trình: $2a - 1 = 5$ nên $a = 3$; $2 + b = 6$ nên $b = 4$. Vậy $a + b = 7$.
+#VD t6 MH,GQ tt
+Q Một phong bì có $90$ nghìn đồng gồm $x$ tờ $10$ nghìn đồng và $y$ tờ $20$ nghìn đồng, mỗi loại có ít nhất một tờ. Có bao nhiêu cặp số $(x; y)$ thoả mãn?
+A 4
+V dem(day(1,9),day(1,9),(x,y)=>10*x+20*y===90)
+E Ta có $10x + 20y = 90$, hay $x + 2y = 9$, suy ra $x = 9 - 2y$ với $x$, $y$ là số nguyên dương. Vì $x ≥ 1$ nên $y ≤ 4$. Với $y = 1; 2; 3; 4$ ta được $x = 7; 5; 3; 1$. Vậy có $4$ cặp số.
+
+## kha CDABDBAC nhận biết phương trình qua hệ số, đọc đường thẳng biểu diễn nghiệm, tìm tham số khi biết nghiệm, viết hệ phương trình cho bài toán trộn dung dịch, bán vé, đổi tiền.
+#NB t1 TD
+Q Trong năm hệ thức $x - 2y = 0$; $0x + 3y = 1$; $0x + 0y = 0$; $x^2 - y = 2$; $5x + 0y = -1$, có bao nhiêu hệ thức là phương trình bậc nhất hai ẩn $x$ và $y$?
+* $3$
+- $2$
+- $4$
+- $1$
+V [[1,-2],[0,3],[0,0],[5,0]].filter(c=>c[0]!==0||c[1]!==0).length
+E Các hệ thức $x - 2y = 0$; $0x + 3y = 1$; $5x + 0y = -1$ có dạng $ax + by = c$ với $a ≠ 0$ hoặc $b ≠ 0$. Hệ thức $0x + 0y = 0$ có $a = b = 0$; hệ thức $x^2 - y = 2$ chứa $x^2$. Vậy có $3$ hệ thức. Phương án @3 tính cả $0x + 0y = 0$.
+#TH t5 TD,GQ
+Q Biết cặp số $(2; -3)$ là một nghiệm của phương trình $ax - y = 7$. Giá trị của $a$ là
+* $2$
+- $5$
+- $-2$
+- $4$
+V (7-3)/2
+E Thay $x = 2$, $y = -3$: $2a - (-3) = 7$, hay $2a = 4$, suy ra $a = 2$. Phương án @2 do tính $2a - 3 = 7$ (sai dấu); phương án @4 quên chia cho $2$.
+#TH t3 GT,TD
+Q Đường thẳng $d$ trong hình vẽ biểu diễn tất cả các nghiệm của phương trình nào sau đây?
+F {u:42,ax:[-3.6,2.6,-2.4,2.6],xt:[-3,-2,-1,1,2],yt:[-2,-1,1,2],lw:['1 0 2 d']}
+* $3x + 0y = -6$
+- $0x + 3y = -6$
+- $3x + 0y = 6$
+- $0x - 3y = 6$
+V [[3,0,-6],[0,3,-6],[3,0,6],[0,-3,6]].map(c=>[-1,0,2].every(y=>c[0]*-2+c[1]*y===c[2]))
+E Đường thẳng $d$ song song với trục tung và cắt trục hoành tại điểm $(-2; 0)$ nên là đường thẳng $x = -2$, tức là $3x + 0y = -6$. Phương án @2 là đường thẳng $y = -2$; phương án @3 là đường thẳng $x = 2$.
+#TH t3 TD,GQ
+Q Phương trình nào sau đây có nghiệm tổng quát là $\left(x; \dfrac{3x - 1}{2}\right)$ với $x ∈ ℝ$ tuỳ ý?
+* $3x - 2y = 1$
+- $3x - 2y = -1$
+- $2x - 3y = 1$
+- $3x + 2y = 1$
+V [[3,-2,1],[3,-2,-1],[2,-3,1],[3,2,1]].map(c=>[0,1,2.5].every(x=>ok(c[0]*x+c[1]*(3*x-1)/2,c[2])))
+E Từ $y = \dfrac{3x - 1}{2}$ suy ra $2y = 3x - 1$, hay $3x - 2y = 1$. Phương án @2 sai dấu của $1$ khi chuyển vế.
+#VD t3 GT,GQ
+Q Đường thẳng $d$ trong hình vẽ biểu diễn tất cả các nghiệm của một phương trình bậc nhất hai ẩn. Cặp số nào sau đây cũng là một nghiệm của phương trình đó?
+F {u:38,ax:[-2.6,3.6,-3.6,4.4],g:[-2,-3,3,4],xt:[-2,-1,1,2,3],yt:[-3,-2,-1,1,2,3],lw:['2 1 -1 d'],p:{A:[-1,3,'w'],B:[2,-3,'e']}}
+* $(5; -9)$
+- $(4; -9)$
+- $(-3; 5)$
+- $(6; -13)$
+V [[5,-9],[4,-9],[-3,5],[6,-13]].map(p=>p[1]===3+(p[0]+1)*(-3-3)/(2+1))
+E Đường thẳng $d$ đi qua $A(-1; 3)$, $(0; 1)$ và $B(2; -3)$: cứ $x$ tăng $1$ thì $y$ giảm $2$, nên $d$ là đường thẳng $y = -2x + 1$, tức là $2x + y = 1$. Thay $(5; -9)$: $2 · 5 + (-9) = 1$, thoả mãn. Với các cặp số còn lại, $2x + y$ đều bằng $-1$.
+#TH t4 GT,TD
+Q Hai đường thẳng trong hình vẽ biểu diễn các nghiệm của hai phương trình trong một hệ hai phương trình bậc nhất hai ẩn. Đó là hệ phương trình nào?
+F {u:40,ax:[-3.6,2.6,-2.4,4.4],g:[-3,-2,2,4],xt:[-3,-2,-1,1,2],yt:[-2,-1,1,2,3],lw:['2 1 0','1 -1 3'],p:{M:[-1,2,'w']},O:'ne'}
+* $\begin{cases} 2x + y = 0 \\ x - y = -3 \end{cases}$
+- $\begin{cases} 2x + y = 0 \\ x - y = 3 \end{cases}$
+- $\begin{cases} 2x - y = 0 \\ x - y = -3 \end{cases}$
+- $\begin{cases} x + 2y = 0 \\ x + y = 3 \end{cases}$
+V [[2,1,0,1,-1,-3],[2,1,0,1,-1,3],[2,-1,0,1,-1,-3],[1,2,0,1,1,3]].map(c=>-c[0]+2*c[1]===c[2]&&-3*c[3]===c[5]&&3*c[4]===c[5])
+E Một đường thẳng đi qua gốc toạ độ và $M(-1; 2)$ nên là đường thẳng $2x + y = 0$. Đường thẳng còn lại đi qua $(-3; 0)$ và $(0; 3)$ nên là đường thẳng $x - y = -3$. Hai đường thẳng cắt nhau tại $M(-1; 2)$, là nghiệm chung của hai phương trình.
+#VD t5 TD,GQ
+Q Giá trị của $m$ để cặp số $(m; 2m - 1)$ là một nghiệm của phương trình $3x - y = 4$ là
+* $3$
+- $5$
+- $1$
+- $-3$
+V (4-1)/(3-2)
+E Thay $x = m$, $y = 2m - 1$: $3m - (2m - 1) = 4$, hay $m + 1 = 4$, suy ra $m = 3$. Phương án @2 do bỏ dấu ngoặc sai: $3m - 2m - 1 = 4$.
+#TH t6 MH tt
+Q Người ta trộn $x$ gam dung dịch muối nồng độ $10\%$ với $y$ gam dung dịch muối nồng độ $25\%$ để được $300$ gam dung dịch muối nồng độ $15\%$. Hệ phương trình biểu thị tình huống này là
+* $\begin{cases} x + y = 300 \\ 0,1x + 0,25y = 45 \end{cases}$
+- $\begin{cases} x + y = 300 \\ 0,1x + 0,25y = 15 \end{cases}$
+- $\begin{cases} x + y = 300 \\ 0,25x + 0,1y = 45 \end{cases}$
+- $\begin{cases} x + y = 45 \\ 0,1x + 0,25y = 300 \end{cases}$
+V [[300,0.1,0.25,45],[300,0.1,0.25,15],[300,0.25,0.1,45],[45,0.1,0.25,300]].map(c=>c[0]===300&&c[1]===0.1&&ok(c[3],0.15*300))
+E Khối lượng dung dịch: $x + y = 300$. Khối lượng muối: $10\%$ của $x$ là $0,1x$, $25\%$ của $y$ là $0,25y$, tổng bằng $15\%$ của $300$ gam, tức là $45$ gam. Vậy $0,1x + 0,25y = 45$. Phương án @2 nhầm nồng độ $15\%$ với khối lượng muối.
+#VD t5 TD,GQ
+Q Cho phương trình $(m - 1)x + 2y = m + 3$ với $x$, $y$ là ẩn, $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
+- Khi $m = 1$, phương trình đã cho không phải là phương trình bậc nhất hai ẩn. || Khi $m = 1$ ta có $0x + 2y = 4$ với $b = 2 ≠ 0$ nên vẫn là phương trình bậc nhất hai ẩn.
++ Khi $m = 3$, cặp số $(-1; 4)$ là một nghiệm của phương trình. || Khi $m = 3$, phương trình là $2x + 2y = 6$; ta có $2 · (-1) + 2 · 4 = 6$.
++ Khi $m = 3$, phương trình có nghiệm tổng quát là $(x; 3 - x)$ với $x ∈ ℝ$ tuỳ ý. || Từ $2x + 2y = 6$ suy ra $y = 3 - x$.
++ Cặp số $(1; 2)$ là nghiệm của phương trình với mọi giá trị của $m$. || $(m - 1) · 1 + 2 · 2 = m + 3$ đúng với mọi $m$.
+V [2===0,(3-1)*-1+2*4===3+3,[0,1,5].every(x=>2*x+2*(3-x)===6),[-3,0,1,2.5,7].every(m=>ok((m-1)*1+4,m+3))]
+#VD t6 MH,GQ tt
+Q Một buổi chiếu phim cho học sinh và phụ huynh bán được $x$ vé người lớn giá $80$ nghìn đồng và $y$ vé trẻ em giá $50$ nghìn đồng. Tổng số vé là $20$ vé, tổng số tiền thu được là $1300$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
++ Phương trình biểu thị tổng số tiền có thể viết gọn thành $8x + 5y = 130$. || Từ $80x + 50y = 1300$, chia hai vế cho $10$ ta được $8x + 5y = 130$.
++ Nếu chỉ biết tổng số tiền thì có thể xảy ra trường hợp bán được $5$ vé người lớn và $18$ vé trẻ em. || $8 · 5 + 5 · 18 = 130$ nên $(5; 18)$ là một nghiệm của phương trình tổng số tiền.
+- Cặp số $(5; 18)$ là nghiệm của hệ gồm hai phương trình biểu thị tổng số vé và tổng số tiền. || $5 + 18 = 23 ≠ 20$ nên cặp số này không là nghiệm của phương trình $x + y = 20$, do đó không là nghiệm của hệ.
+- Cặp số $(10; 10)$ không là nghiệm của hệ gồm hai phương trình biểu thị tổng số vé và tổng số tiền. || $10 + 10 = 20$ và $8 · 10 + 5 · 10 = 130$ nên $(10; 10)$ là nghiệm của hệ.
+V [80/10===8&&50/10===5&&1300/10===130,80*5+50*18===1300,5+18===20&&80*5+50*18===1300,!(10+10===20&&80*10+50*10===1300)]
+#TH t2 GT,TD
+Q Bảng trong hình vẽ ghi một số nghiệm $(x; y)$ của phương trình $3x + 2y = 12$, trong đó có hai ô bị mờ (đánh dấu "?"). Tính tổng của hai số ở hai ô bị mờ.
+F {tab:[['x','−2','0','?'],['y','?','6','3']]}
+A 11
+V (12-3*(-2))/2+(12-2*3)/3
+E Với $x = -2$: $3 · (-2) + 2y = 12$ nên $2y = 18$, $y = 9$. Với $y = 3$: $3x + 6 = 12$ nên $x = 2$. Tổng cần tìm là $9 + 2 = 11$.
+#VD t3 GT,GQ
+Q Đường thẳng $3x + 4y = 12$ cắt trục hoành tại $A$ và cắt trục tung tại $B$ (hình vẽ). Tính diện tích tam giác $OAB$ (đơn vị diện tích trên mặt phẳng toạ độ).
+F {u:42,ax:[-1.4,5.4,-1.2,4.2],fill:[[[0,0],[4,0],[0,3]]],lw:['3 4 -12'],p:{A:[4,0,'ne'],B:[0,3,'ne']}}
+A 6
+V 12/3*(12/4)/2
+E Cho $y = 0$ được $x = 4$ nên $A(4; 0)$, $OA = 4$. Cho $x = 0$ được $y = 3$ nên $B(0; 3)$, $OB = 3$. Tam giác $OAB$ vuông tại $O$ có diện tích $\dfrac{1}{2} · 4 · 3 = 6$.
+#VD t5 TD,GQ
+Q Biết hệ phương trình $\begin{cases} 2x + y = a \\ bx - 3y = 12 \end{cases}$ (ẩn $x$, $y$) nhận $(3; -1)$ làm nghiệm. Tính giá trị của tích $ab$.
+A 15
+V (2*3-1)*((12-3)/3)
+E Thay $x = 3$, $y = -1$: $a = 2 · 3 + (-1) = 5$; $3b + 3 = 12$ nên $b = 3$. Vậy $ab = 15$.
+#VDC t6 MH,GQ tt
+Q Bác Lan đổi tờ $200$ nghìn đồng lấy $x$ tờ $10$ nghìn đồng và $y$ tờ $20$ nghìn đồng, mỗi loại có ít nhất một tờ và số tờ $10$ nghìn đồng nhiều hơn số tờ $20$ nghìn đồng. Có bao nhiêu cách đổi tiền như vậy?
+A 6
+V dem(day(1,20),day(1,20),(x,y)=>10*x+20*y===200&&x>y)
+E Ta có $10x + 20y = 200$, hay $x = 20 - 2y$ với $x$, $y$ nguyên dương. Điều kiện $x > y$ là $20 - 2y > y$, tức là $3y < 20$ nên $y ≤ 6$. Với mỗi $y = 1; 2; 3; 4; 5; 6$ ta được $x = 18; 16; 14; 12; 10; 8$, đều lớn hơn $y$. Vậy có $6$ cách.
+
+## gioi DBCADCBA điều kiện của tham số, điểm mà đường thẳng luôn đi qua, nghiệm nguyên của phương trình, nghiệm của hệ đọc từ hình vẽ và các bài toán thực tế cần suy luận.
+#TH t1 TD
+Q Tất cả các giá trị của tham số $m$ để $(m - 2)x + (m^2 - 4)y = 5$ là phương trình bậc nhất hai ẩn $x$, $y$ là
+* $m ≠ 2$
+- $m ≠ 2$ và $m ≠ -2$
+- $m ≠ -2$
+- mọi số thực $m$
+V [m=>m!==2,m=>m!==2&&m!==-2,m=>m!==-2,m=>true].map(f=>[-3,-2,0,2,5].every(m=>f(m)===(m-2!==0||m*m-4!==0)))
+E Phương trình là bậc nhất hai ẩn khi $m - 2 ≠ 0$ hoặc $m^2 - 4 ≠ 0$. Hai hệ số cùng bằng $0$ chỉ khi $m = 2$. Với $m = -2$ ta có $-4x + 0y = 5$ vẫn là phương trình bậc nhất hai ẩn, nên phương án @2 loại thừa giá trị $-2$. Vậy $m ≠ 2$.
+#TH t3 GT,TD
+Q Đường thẳng $d$ trong hình vẽ biểu diễn tất cả các nghiệm của phương trình nào sau đây?
+F {u:42,ax:[-3.6,2.6,-1.4,4.4],xt:[-3,-2,-1,1,2],yt:[1,2,3],lw:['-3 2 -6 d'],p:{M:[-2,0,'.'],N:[0,3,'.']},O:'se'}
+* $-3x + 2y = 6$
+- $3x + 2y = 6$
+- $-2x + 3y = 6$
+- $2x - 3y = 6$
+V [[-3,2],[3,2],[-2,3],[2,-3]].map(c=>c[0]*-2===6&&c[1]*3===6)
+E Đường thẳng $d$ đi qua $(-2; 0)$ và $(0; 3)$. Thay vào $-3x + 2y$: $-3 · (-2) + 0 = 6$ và $0 + 2 · 3 = 6$, đều đúng. Phương án @2 là đường thẳng đi qua $(2; 0)$ và $(0; 3)$.
+#VD t5 TD,GQ
+Q Giá trị của $m$ để đường thẳng $(2m - 1)x + 3y = m + 4$ đi qua điểm $A(-1; 2)$ là
+* $1$
+- $3$
+- $-1$
+- $-3$
+N Bài toán thay toạ độ, không cần hình.
+V (1+6-4)/3
+E Thay $x = -1$, $y = 2$: $-(2m - 1) + 6 = m + 4$, hay $7 - 2m = m + 4$, suy ra $3m = 3$, $m = 1$. Phương án @2 quên chia cho $3$.
+#VD t5 TD,GQ
+Q Với mọi giá trị của $m$, đường thẳng $(m + 1)x - y = 2m + 5$ luôn đi qua điểm nào sau đây?
+* $(2; -3)$
+- $(2; 3)$
+- $(-2; -7)$
+- $(-2; 3)$
+N Hình vẽ làm lộ đáp án.
+V [[2,-3],[2,3],[-2,-7],[-2,3]].map(p=>[-2,0,1,4].every(m=>(m+1)*p[0]-p[1]===2*m+5))
+E Viết phương trình thành $m(x - 2) + (x - y - 5) = 0$. Đẳng thức đúng với mọi $m$ khi $x - 2 = 0$ và $x - y - 5 = 0$, tức là $x = 2$, $y = -3$. Thử lại: $(m + 1) · 2 + 3 = 2m + 5$ đúng với mọi $m$. Phương án @3 chỉ đúng khi $m = 0$.
+#VD t2 TD,GQ
+Q Phương trình $4x + 7y = 90$ có bao nhiêu nghiệm $(x; y)$ với $x$, $y$ đều là số nguyên dương?
+* $3$
+- $2$
+- $4$
+- $12$
+V dem(day(1,30),day(1,30),(x,y)=>4*x+7*y===90)
+E Ta có $x = \dfrac{90 - 7y}{4}$. Vì $90 - 7y ≥ 4$ nên $y ≤ 12$; vì $4x$ và $90$ là số chẵn nên $y$ chẵn. Thử $y = 2; 4; 6; 8; 10; 12$: $x$ nguyên khi $y = 2$ ($x = 19$), $y = 6$ ($x = 12$), $y = 10$ ($x = 5$). Vậy có $3$ nghiệm. Phương án @4 đếm mọi giá trị $y$ từ $1$ đến $12$.
+#VD t4 GT,GQ
+Q Hai đường thẳng $d_1$: $ax + y = 5$ và $d_2$: $x - by = -1$ cắt nhau tại điểm $M$ như hình vẽ. Giá trị của $a + b$ là
+F {u:42,ax:[-1.6,4.6,-1.4,3.5],g:[-1,-1,4,3],xt:[1,2,3,4],yt:[1,2,3],lw:['2 1 -5','1 -3 1 d_2'],p:{M:[2,1,'ne']},tx:[[1.55,2.65,'d_1',{it:true}]]}
+* $5$
+- $4$
+- $1$
+- $6$
+V (5-1)/2+(2+1)/1
+E Từ hình vẽ, $M(2; 1)$. Vì $M ∈ d_1$ nên $2a + 1 = 5$, $a = 2$. Vì $M ∈ d_2$ nên $2 - b = -1$, $b = 3$. Vậy $a + b = 5$. Phương án @4 lấy tích $ab$.
+#TH t6 MH tt
+Q Hai người đi xe đạp trên cùng một con đường, lúc đầu cách nhau $30$ km. Nếu đi ngược chiều (tiến lại gần nhau) thì họ gặp nhau sau $1$ giờ $15$ phút. Nếu đi cùng chiều thì người đi nhanh đuổi kịp người đi chậm sau $5$ giờ. Gọi $x$, $y$ (km/h) lần lượt là vận tốc của người đi nhanh và người đi chậm. Hệ phương trình biểu thị tình huống này là
+* $\begin{cases} x + y = 24 \\ x - y = 6 \end{cases}$
+- $\begin{cases} x + y = 24 \\ x - y = 25 \end{cases}$
+- $\begin{cases} x + y = 30 \\ x - y = 30 \end{cases}$
+- $\begin{cases} x + y = 37,5 \\ x - y = 150 \end{cases}$
+V [[24,6],[24,25],[30,30],[37.5,150]].map(c=>ok(1.25*c[0],30)&&ok(5*c[1],30))
+E Đổi $1$ giờ $15$ phút $= 1,25$ giờ. Đi ngược chiều: $1,25x + 1,25y = 30$, hay $x + y = 24$. Đi cùng chiều, sau $5$ giờ người đi nhanh đi được nhiều hơn $30$ km: $5x - 5y = 30$, hay $x - y = 6$. Phương án @4 nhân thay vì chia cho thời gian.
+#VD t3 TD,GQ
+Q Trên đường thẳng $2x - 3y = 12$, điểm có hoành độ gấp ba lần tung độ là
+* $(12; 4)$
+- $(4; 12)$
+- $(-12; -4)$
+- $(3; 1)$
+N Bài toán thay toạ độ, không cần hình.
+V [[12,4],[4,12],[-12,-4],[3,1]].map(p=>2*p[0]-3*p[1]===12&&p[0]===3*p[1])
+E Hoành độ gấp ba lần tung độ nên $x = 3y$. Thay vào: $2 · 3y - 3y = 12$, hay $3y = 12$, suy ra $y = 4$, $x = 12$. Phương án @4 có $x = 3y$ nhưng $2 · 3 - 3 · 1 = 3 ≠ 12$ nên không thuộc đường thẳng.
+#VD t5 TD,GQ
+Q Cho hệ phương trình $\begin{cases} mx - y = 2 \\ x + y = 4 \end{cases}$ với $x$, $y$ là ẩn, $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Với mọi $m$, cặp số $(0; -2)$ là một nghiệm của phương trình thứ nhất. || $m · 0 - (-2) = 2$ đúng với mọi $m$.
+- Cặp số $(3; 1)$ là nghiệm của hệ khi $m = -1$. || Thay $(3; 1)$ vào phương trình thứ nhất: $3m - 1 = 2$ nên $m = 1$. Với $m = -1$ thì $-3 - 1 = -4 ≠ 2$.
++ Không có giá trị nào của $m$ để hệ nhận $(0; 4)$ làm nghiệm. || Thay vào phương trình thứ nhất: $m · 0 - 4 = -4 ≠ 2$ với mọi $m$.
++ Nếu hệ có nghiệm dạng $(2; y_0)$ thì $m = 2$. || Từ phương trình thứ hai: $2 + y_0 = 4$ nên $y_0 = 2$. Thay vào phương trình thứ nhất: $2m - 2 = 2$, suy ra $m = 2$.
+V [[-1,0,3].every(m=>m*0+2===2),-1*3-1===2&&3+1===4,[-9,0,9].every(m=>m*0-4!==2),(2+(4-2))/2===2]
+#VD t6 MH,GQ tt
+Q Một cuộn dây thép dài $47$ m được cắt hết thành $x$ đoạn dài $3$ m và $y$ đoạn dài $5$ m, không thừa, mỗi loại có ít nhất một đoạn. Xét tính đúng sai của các khẳng định sau:
++ Các số $x$, $y$ thoả mãn phương trình $3x + 5y = 47$. || Tổng độ dài các đoạn dây là $3x + 5y$, bằng $47$ m.
++ Nếu cắt được $7$ đoạn dài $5$ m thì số đoạn dài $3$ m là $4$. || $3x = 47 - 5 · 7 = 12$ nên $x = 4$.
+- Có đúng $4$ cách cắt thoả mãn yêu cầu. || $x = \dfrac{47 - 5y}{3}$ với $1 ≤ y ≤ 8$; $x$ nguyên khi $y = 1; 4; 7$, ứng với $x = 14; 9; 4$. Có $3$ cách cắt.
++ Số đoạn dây cắt được nhiều nhất là $15$ đoạn. || Ba cách cắt cho $14 + 1 = 15$, $9 + 4 = 13$, $4 + 7 = 11$ đoạn. Nhiều nhất là $15$ đoạn.
+V [true,(47-35)/3===4,dem(day(1,15),day(1,9),(x,y)=>3*x+5*y===47)===4,Math.max(...day(1,9).filter(y=>47-5*y>0&&(47-5*y)%3===0).map(y=>y+(47-5*y)/3))===15]
+#VD t3 GT,GQ
+Q Đường thẳng $3x + 2y = c$ (với $c > 0$) cắt hai trục toạ độ tại $A$ và $B$ như hình vẽ. Tìm $c$, biết diện tích tam giác $OAB$ bằng $12$ (đơn vị diện tích trên mặt phẳng toạ độ).
+F {u:30,ax:[-1.6,5.6,-1.6,7.6],fill:[[[0,0],[4,0],[0,6]]],lw:['3 2 -12'],p:{A:[4,0,'ne'],B:[0,6,'ne']}}
+A 12
+V Math.sqrt(12*12)
+E Ta có $A\left(\dfrac{c}{3}; 0\right)$, $B\left(0; \dfrac{c}{2}\right)$. Diện tích tam giác $OAB$ là $\dfrac{1}{2} · \dfrac{c}{3} · \dfrac{c}{2} = \dfrac{c^2}{12}$. Từ $\dfrac{c^2}{12} = 12$ suy ra $c^2 = 144$, mà $c > 0$ nên $c = 12$.
+#VD t2 TD,GQ
+Q Xét các nghiệm $(x; y)$ của phương trình $5x - 3y = 2$ với $x$, $y$ là số nguyên và $x < 20$. Tìm $y$ khi $x$ nhận giá trị lớn nhất.
+A 31
+V (5*Math.max(...ints(x=>x<20&&(5*x-2)%3===0))-2)/3
+E Ta có $y = \dfrac{5x - 2}{3}$. Thử lần lượt $x = 19$: $5 · 19 - 2 = 93$ chia hết cho $3$ nên $y = 31$ là số nguyên. Vì $19$ là số nguyên lớn nhất nhỏ hơn $20$ nên $x$ lớn nhất bằng $19$ và $y = 31$.
+#VD t4 TD,GQ
+Q Biết hệ phương trình $\begin{cases} ax - y = 3 \\ x + by = a + 11 \end{cases}$ (ẩn $x$, $y$) có nghiệm là $(2; 3)$. Tính giá trị của tích $ab$.
+A 12
+V 3*((3+11-2)/3)
+E Thay $(2; 3)$ vào phương trình thứ nhất: $2a - 3 = 3$ nên $a = 3$. Thay vào phương trình thứ hai: $2 + 3b = 3 + 11$, hay $3b = 12$, $b = 4$. Vậy $ab = 12$.
+#VDC t6 MH,GQ tt
+Q Lớp 9A dùng hết $100$ nghìn đồng để mua hai loại bút làm phần thưởng: bút giá $7$ nghìn đồng và bút giá $4$ nghìn đồng, mỗi loại có ít nhất một chiếc. Biết tổng số bút mua được là số lẻ, hỏi lớp đã mua tất cả bao nhiêu chiếc bút?
+A 19
+V tong(day(1,14).filter(x=>100-7*x>0&&(100-7*x)%4===0&&(x+(100-7*x)/4)%2===1).map(x=>x+(100-7*x)/4))
+E Gọi $x$, $y$ là số bút loại $7$ nghìn đồng và loại $4$ nghìn đồng ($x$, $y$ nguyên dương). Ta có $7x + 4y = 100$ nên $y = \dfrac{100 - 7x}{4}$. Vì $100$ và $4y$ chia hết cho $4$ nên $x$ chia hết cho $4$, mà $7x < 100$ nên $x ∈ \{4; 8; 12\}$, ứng với $y = 18; 11; 4$. Tổng số bút lần lượt là $22; 19; 16$. Tổng là số lẻ nên lớp đã mua $19$ chiếc bút ($8$ chiếc loại $7$ nghìn đồng và $11$ chiếc loại $4$ nghìn đồng).

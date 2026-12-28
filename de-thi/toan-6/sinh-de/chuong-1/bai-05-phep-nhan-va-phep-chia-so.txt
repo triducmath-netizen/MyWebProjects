@@ -1,0 +1,315 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 5. Phép nhân và phép chia số tự nhiên
+@file bai-05-phep-nhan-va-phep-chia-so
+@slug bai5-phep-nhan-va-phep-chia-so-tu-nhien
+@hinh bai-05
+@t1 Nhận biết phép nhân, phép chia và thuật ngữ | Phép nhân, phép chia số tự nhiên
+@t2 Tính nhẩm, tính hợp lí | Tính chất giao hoán, kết hợp, phân phối của phép nhân
+@t3 Phép chia hết và phép chia có dư | Quan hệ giữa số bị chia, số chia, thương và số dư
+@t4 Tìm số chưa biết | Quan hệ giữa các thành phần của phép nhân, phép chia
+@t5 Suy luận về tích, thương | Sự thay đổi của tích, thương; lập luận với phép nhân, phép chia
+@t6 Bài toán thực tế về nhân, chia | Vận dụng phép nhân, phép chia vào thực tế
+
+## tb CDABACDB tính chất của phép nhân, phép chia hết, phép chia có dư, tính nhẩm và bài toán thực tế đơn giản.
+#NB t2 TD
+Q Tính chất phân phối của phép nhân đối với phép cộng được viết là
+* $a(b + c) = ab + ac$
+- $a(b + c) = ab + c$
+- $a(bc) = (ab)c$
+- $ab = ba$
+V [[2,3,5],[4,7,9]].reduce((r,[a,b,c])=>r.map((v,i)=>v&&[a*(b+c)===a*b+a*c,a*(b+c)===a*b+c,false,false][i]),[true,true,true,true])
+E Muốn nhân một số với một tổng, ta nhân số đó với từng số hạng rồi cộng các kết quả. Phương án @3 là tính chất kết hợp, phương án @4 là tính chất giao hoán.
+#NB t3 TD
+Q Trong phép chia có dư $a = bq + r$ ($b \ne 0$), số dư $r$ phải thoả mãn điều kiện
+* $0 < r < b$
+- $r > b$
+- $r = b$
+- $r < q$
+E Trong phép chia có dư, số dư khác $0$ và luôn nhỏ hơn số chia: $0 < r < b$. Phương án @4 so sánh nhầm số dư với thương.
+#NB t1 TD bm
+Q Kết quả của phép tính $125 \cdot 8$ là
+* $1 000$
+- $100$
+- $800$
+- $1 200$
+V 125*8
+E $125 \cdot 8 = 1 000$, đây là kết quả hay dùng khi tính nhẩm.
+#NB t1 TD
+Q Tổng $7 + 7 + 7 + 7 + 7$ viết dưới dạng tích là
+* $7 \cdot 5$
+- $7 + 5$
+- $5 + 5$
+- $7 \cdot 7$
+V [7*5===35,7+5===35,5+5===35,7*7===35]
+E Tổng có $5$ số hạng, mỗi số hạng bằng $7$ nên bằng $7 \cdot 5$. Phương án @4 đếm nhầm số số hạng.
+#TH t2 TD
+Q Để tính nhẩm $36 \cdot 25$, cách làm nào sau đây đúng?
+* $9 \cdot (4 \cdot 25)$
+- $9 \cdot (4 + 25)$
+- $(30 \cdot 25) + 6$
+- $(40 \cdot 25) - 4$
+V [9*4*25,9*29,30*25+6,40*25-4].map(x=>x===36*25)
+E $36 \cdot 25 = (9 \cdot 4) \cdot 25 = 9 \cdot (4 \cdot 25) = 9 \cdot 100 = 900$. Phương án @3 phải là $30 \cdot 25 + 6 \cdot 25$; phương án @4 phải là $40 \cdot 25 - 4 \cdot 25$.
+#TH t3 TD
+Q Phép chia nào sau đây là phép chia có dư?
+* $127 : 6$
+- $126 : 6$
+- $135 : 9$
+- $144 : 12$
+V [[127,6],[126,6],[135,9],[144,12]].map(([a,b])=>a%b!==0)
+E $127 = 6 \cdot 21 + 1$ nên $127 : 6$ dư $1$. Các phép chia còn lại đều hết: $126 : 6 = 21$; $135 : 9 = 15$; $144 : 12 = 12$.
+#TH t6 MH tt
+Q Mẹ mua một túi gạo $10$ kg, giá mỗi kilôgam gạo là $25$ nghìn đồng. Mẹ trả bằng các tờ $50$ nghìn đồng thì cần đưa cho người bán
+* $5$ tờ
+- $2$ tờ
+- $4$ tờ
+- $10$ tờ
+V 10*25/50
+E Số tiền mua gạo là $10 \cdot 25 = 250$ (nghìn đồng). Số tờ $50$ nghìn đồng là $250 : 50 = 5$ (tờ).
+#TH t4 TD
+Q Số tự nhiên $x$ mà khi nhân với $15$ được $180$ là
+* $12$
+- $165$
+- $2 700$
+- $13$
+V 180/15
+E $x \cdot 15 = 180$ nên $x = 180 : 15 = 12$. Phương án @2 lấy $180 - 15$; phương án @3 lấy $180 \cdot 15$.
+#TH t3 TD
+Q Cho phép chia $215 : 18 = 11$ (dư $17$). Xét tính đúng sai của các khẳng định sau:
++ Số chia là $18$. || Trong phép chia $215 : 18$, số $215$ là số bị chia, $18$ là số chia.
+- Thương là $17$. || Thương là $11$, còn $17$ là số dư.
+- $215 = 18 \cdot 17 + 11$. || Số bị chia bằng số chia nhân thương cộng số dư: $215 = 18 \cdot 11 + 17$.
++ Nếu số bị chia tăng thêm $1$ thì ta được phép chia hết. || $216 = 18 \cdot 12$ nên $216 : 18$ là phép chia hết.
+V [215===18*11+17,Math.floor(215/18)===17,215===18*17+11,216%18===0]
+#TH t6 MH,GT tt
+Q Bảng bên ghi giá và số lượng đồ dùng cô Hạnh mua làm phần thưởng. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Đồ dùng','Vở','Bút','Hộp màu'],['Giá (nghìn đồng)','12','5','35'],['Số lượng','20','40','4']]}
++ Tiền mua vở là $240$ nghìn đồng. || $12 \cdot 20 = 240$ (nghìn đồng).
+- Tiền mua bút nhiều hơn tiền mua vở. || Tiền mua bút là $5 \cdot 40 = 200$ (nghìn đồng), ít hơn $240$ nghìn đồng.
++ Tiền mua hộp màu là $140$ nghìn đồng. || $35 \cdot 4 = 140$ (nghìn đồng).
+- Cô Hạnh trả tất cả $540$ nghìn đồng. || $240 + 200 + 140 = 580$ (nghìn đồng).
+V (t=>[t[0]===240,t[1]>t[0],t[2]===140,sum(t)===540])(D[1].map((p,i)=>p*D[2][i]))
+#TH t2 TD
+Q Cho $a + b = 40$. Tính $25 \cdot a + 25 \cdot b$.
+A 1000
+V 25*40
+E Áp dụng tính chất phân phối: $25 \cdot a + 25 \cdot b = 25 \cdot (a + b) = 25 \cdot 40 = 1 000$.
+#TH t3 TD
+Q Một số tự nhiên chia cho $9$ được thương là $14$ và số dư là $5$. Tìm số đó.
+A 131
+V 9*14+5
+E Số đó bằng $9 \cdot 14 + 5 = 126 + 5 = 131$.
+#VD t6 MH,GQ tt
+Q Một trường tổ chức cho $320$ học sinh đi tham quan. Phải thuê ít nhất bao nhiêu xe ô tô $45$ chỗ ngồi cho học sinh để tất cả học sinh đều có chỗ?
+A 8
+V Math.ceil(320/45)
+E $320 : 45 = 7$ (dư $5$). Xếp đủ $7$ xe thì còn thừa $5$ học sinh nên phải dùng thêm $1$ xe. Vậy cần ít nhất $7 + 1 = 8$ xe.
+#VD t5 TD,GQ
+Q Tích của hai số tự nhiên bằng $240$. Nếu một thừa số gấp lên $3$ lần và thừa số kia giảm đi $2$ lần (chia hết) thì tích mới bằng bao nhiêu?
+A 360
+V 240*3/2
+E Một thừa số gấp $3$ lần thì tích gấp $3$ lần; thừa số kia giảm $2$ lần thì tích giảm $2$ lần. Tích mới là $240 \cdot 3 : 2 = 360$.
+
+## kha DCABBADC tính hợp lí bằng tính chất phân phối, bài toán về số dư, tìm số chưa biết và bài toán thực tế nhiều bước.
+#TH t2 TD
+Q Giá trị của biểu thức $m \cdot 37 + m \cdot 63$ khi $m = 48$ là
+* $4 800$
+- $480$
+- $4 848$
+- $1 776$
+V 48*(37+63)
+E $m \cdot 37 + m \cdot 63 = m \cdot (37 + 63) = m \cdot 100$. Với $m = 48$ ta được $4 800$. Phương án @4 chỉ tính $48 \cdot 37$.
+#TH t3 TD
+Q Khi chia các số tự nhiên cho $7$, số dư có thể nhận bao nhiêu giá trị khác nhau (kể cả $0$)?
+* $7$
+- $6$
+- $8$
+- $1$
+V new Set(rg(0,99).map(x=>x%7)).size
+E Số dư $r$ thoả mãn $0 ≤ r < 7$ nên $r ∈ \{0; 1; 2; 3; 4; 5; 6\}$, có $7$ giá trị. Phương án @2 bỏ sót số dư $0$.
+#VD t3 TD,GQ
+Q Có bao nhiêu số tự nhiên có hai chữ số chia cho $15$ dư $4$?
+* $6$
+- $7$
+- $5$
+- $4$
+V rg(10,99).filter(x=>x%15===4).length
+E Các số đó có dạng $15q + 4$ với $q = 1; 2; 3; 4; 5; 6$: $19; 34; 49; 64; 79; 94$, có $6$ số. Phương án @2 tính cả $q = 0$ (số $4$ chỉ có một chữ số).
+#VD t4 TD,GQ
+Q Biết $(x - 12) \cdot 6 = 90$. Giá trị của $x$ là
+* $27$
+- $15$
+- $3$
+- $17$
+V 90/6+12
+M Phải biến đổi ngược hai bước theo quan hệ giữa các thành phần của phép tính
+E $x - 12 = 90 : 6 = 15$ nên $x = 15 + 12 = 27$. Phương án @2 là giá trị của $x - 12$; phương án @3 lấy $15 - 12$.
+#TH t2 TD
+Q Để tính hợp lí $45 \cdot 99$, bạn Hà viết $45 \cdot 99 = 45 \cdot 100 - \square$. Số cần điền vào ô trống là
+* $45$
+- $1$
+- $99$
+- $100$
+V 45*100-45*99
+E $45 \cdot 99 = 45 \cdot (100 - 1) = 45 \cdot 100 - 45 \cdot 1 = 4 500 - 45$. Phương án @2 quên nhân $1$ với $45$.
+#VD t6 MH,GQ tt
+Q Nhà trường thay bóng đèn cho $24$ phòng học, mỗi phòng $8$ bóng. Bóng đèn được bán theo thùng, mỗi thùng $25$ bóng, không bán lẻ. Nhà trường phải mua ít nhất
+* $8$ thùng
+- $7$ thùng
+- $192$ thùng
+- $9$ thùng
+V Math.ceil(24*8/25)
+E Số bóng cần dùng là $24 \cdot 8 = 192$ (bóng). $192 : 25 = 7$ (dư $17$) nên phải mua ít nhất $7 + 1 = 8$ thùng. Phương án @2 còn thiếu $17$ bóng.
+#VD t5 TD,GQ
+Q Trong một phép chia, nếu gấp cả số bị chia và số chia lên $4$ lần thì phép chia mới có thương và số dư thay đổi thế nào?
+* Thương không đổi, số dư gấp $4$ lần
+- Thương gấp $4$ lần, số dư không đổi
+- Thương và số dư đều không đổi
+- Thương và số dư đều gấp $4$ lần
+V [[17,5],[100,7],[59,12]].reduce((r,[a,b])=>{const q=Math.floor(a/b),s=a%b,q2=Math.floor(4*a/(4*b)),s2=(4*a)%(4*b);return r.map((v,i)=>v&&[q2===q&&s2===4*s,q2===4*q&&s2===s,q2===q&&s2===s,q2===4*q&&s2===4*s][i])},[true,true,true,true])
+E Từ $a = bq + r$ suy ra $4a = (4b)q + 4r$ và $4r < 4b$. Vậy thương vẫn là $q$, số dư là $4r$. Ví dụ $17 : 5 = 3$ (dư $2$), còn $68 : 20 = 3$ (dư $8$).
+#TH t6 MH,GT tt
+Q Sơ đồ bên cho biết số cây hai khối lớp đã trồng: khối 7 ứng với phần tô màu, khối 6 ứng với phần còn lại, các ô bằng nhau. Biết khối 7 trồng được $180$ cây, khối 6 trồng được
+F {tape:{n:7,k:4,t:'Khối 7: 180 cây',all:'Tổng số cây của hai khối'}}
+* $135$ cây
+- $45$ cây
+- $315$ cây
+- $240$ cây
+V 180/D.k*(D.n-D.k)
+E Mỗi ô ứng với $180 : 4 = 45$ (cây). Khối 6 ứng với $3$ ô nên trồng được $45 \cdot 3 = 135$ (cây). Phương án @3 là tổng số cây của hai khối.
+#VD t3 TD,GQ
+Q Số tự nhiên $n$ chia cho $12$ được thương là $q$ và số dư là $7$. Xét tính đúng sai của các khẳng định sau:
++ $n = 12q + 7$. || Số bị chia bằng số chia nhân thương rồi cộng số dư.
+- Khi $q = 5$ thì $n = 60$. || $n = 12 \cdot 5 + 7 = 67$.
++ $n + 5$ chia hết cho $12$. || $n + 5 = 12q + 12 = 12 \cdot (q + 1)$.
++ $n$ chia cho $6$ dư $1$. || $n = 12q + 7 = 6 \cdot (2q + 1) + 1$.
+V (L=>[L.every(n=>n===12*Math.floor(n/12)+7),12*5+7===60,L.every(n=>(n+5)%12===0),L.every(n=>n%6===1)])(rg(0,20).map(q=>12*q+7))
+#VD t6 MH,GQ tt
+Q Một xưởng may có $18$ công nhân, mỗi công nhân may được $25$ cái áo trong một ngày. Số áo được đóng vào thùng, mỗi thùng $40$ cái. Xét tính đúng sai của các khẳng định sau:
+- Mỗi ngày xưởng may được $43$ cái áo. || $18 \cdot 25 = 450$ (cái áo).
++ Số áo may trong một ngày đóng được nhiều nhất $11$ thùng đầy. || $450 : 40 = 11$ (dư $10$).
++ Sau $4$ ngày, tất cả số áo may được đóng vừa đủ vào các thùng, không thừa cái nào. || $450 \cdot 4 = 1 800$ và $1 800 : 40 = 45$ (thùng).
+- Để hoàn thành $2 000$ cái áo, xưởng cần ít nhất $4$ ngày. || $2 000 : 450 = 4$ (dư $200$) nên cần ít nhất $5$ ngày.
+V (a=>[a===43,Math.floor(a/40)===11,a*4%40===0,Math.ceil(2000/a)===4])(18*25)
+#TH t2 TD
+Q Tính nhẩm: $a \cdot b \cdot c$, biết $a \cdot c = 100$ và $b = 87$.
+A 8700
+V 100*87
+E Áp dụng tính chất giao hoán và kết hợp: $a \cdot b \cdot c = (a \cdot c) \cdot b = 100 \cdot 87 = 8 700$.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $x$, biết $200 - x \cdot 7 = 88$.
+A 16
+M Phải biến đổi ngược hai bước theo quan hệ giữa các thành phần của phép tính
+V (200-88)/7
+E $x \cdot 7 = 200 - 88 = 112$ nên $x = 112 : 7 = 16$.
+#TH t3 TD
+Q Tìm số tự nhiên lớn nhất có hai chữ số chia cho $8$ dư $5$.
+A 93
+V Math.max(...rg(10,99).filter(x=>x%8===5))
+E $99 = 8 \cdot 12 + 3$. Số cần tìm có dạng $8q + 5$. Với $q = 11$ được $93$; với $q = 12$ được $101 > 99$. Vậy số cần tìm là $93$.
+#VD t6 MH,GQ tt
+Q Trong tháng, gia đình cô Mai dùng hết $32$ m$^3$ nước. Giá tiền: $20$ m$^3$ đầu tiên là $6$ nghìn đồng mỗi mét khối, từ mét khối thứ $21$ trở đi là $8$ nghìn đồng mỗi mét khối. Cô Mai phải trả bao nhiêu nghìn đồng?
+A 216
+V 20*6+12*8
+E $20$ m$^3$ đầu: $20 \cdot 6 = 120$ (nghìn đồng). $32 - 20 = 12$ m$^3$ tiếp theo: $12 \cdot 8 = 96$ (nghìn đồng). Tổng cộng $120 + 96 = 216$ (nghìn đồng).
+
+## gioi ABDCCDBA lập luận về số dư, tính nhanh tổng các tích, tìm số theo điều kiện chia và bài toán thực tế nhiều ràng buộc.
+#VD t2 TD,GQ
+Q Giá trị của biểu thức $A = 28 \cdot 64 + 28 \cdot 37 - 28$ là
+* $2 800$
+- $2 828$
+- $2 772$
+- $2 856$
+M Cần nhìn ra thừa số chung và viết 28 = 28 · 1 để tính nhanh
+V 28*(64+37-1)
+E $A = 28 \cdot (64 + 37 - 1) = 28 \cdot 100 = 2 800$. Phương án @2 quên trừ $28$ (lấy $28 \cdot 101$).
+#VD t3 TD,GQ
+Q Trong phép chia một số tự nhiên cho $13$, thương gấp đôi số dư. Số bị chia lớn nhất có thể là
+* $324$
+- $312$
+- $351$
+- $325$
+V Math.max(...rg(0,12).map(r=>13*2*r+r))
+E Số dư lớn nhất là $12$, khi đó thương là $24$. Số bị chia là $13 \cdot 24 + 12 = 324$. Phương án @2 quên cộng số dư; phương án @3 lấy số dư bằng $13$.
+#VD t5 TD,GQ
+Q Tích $1 \cdot 2 \cdot 3 \cdot 4 \cdot \ldots \cdot 24 \cdot 25$ có tận cùng bằng bao nhiêu chữ số $0$?
+* $6$
+- $5$
+- $2$
+- $7$
+V Math.floor(25/5)+Math.floor(25/25)
+E Mỗi cặp thừa số $2$ và $5$ cho một chữ số $0$ tận cùng; số thừa số $2$ nhiều hơn số thừa số $5$. Các số $5; 10; 15; 20$ mỗi số cho một thừa số $5$, số $25 = 5 \cdot 5$ cho hai thừa số $5$. Có $4 + 2 = 6$ chữ số $0$. Phương án @2 quên rằng $25$ có hai thừa số $5$.
+#VD t3 TD,GQ
+Q Một số tự nhiên chia cho $5$ dư $3$, chia cho $4$ dư $2$ và lớn hơn $30$. Số nhỏ nhất thoả mãn là
+* $38$
+- $33$
+- $34$
+- $58$
+V rg(31,200).find(x=>x%5===3&&x%4===2)
+E Các số lớn hơn $30$ chia cho $5$ dư $3$ là $33; 38; 43; \ldots$. Trong đó $33 : 4$ dư $1$ (loại), $38 : 4 = 9$ (dư $2$) thoả mãn. Vậy số nhỏ nhất là $38$.
+#TH t4 TD
+Q Tìm số tự nhiên $x$, biết $x \cdot (x + 1) = 156$.
+* $12$
+- $13$
+- $78$
+- $11$
+V rg(0,99).find(x=>x*(x+1)===156)
+E $x$ và $x + 1$ là hai số tự nhiên liên tiếp có tích $156$. Ta có $12 \cdot 13 = 156$ nên $x = 12$. Phương án @2 là giá trị của $x + 1$.
+#VD t5 TD,GQ
+Q Khi nhân một số với $25$, bạn Lan viết nhầm thừa số $25$ thành $52$ nên được tích lớn hơn tích đúng $405$ đơn vị. Tích đúng là
+* $375$
+- $780$
+- $15$
+- $405$
+V 405/(52-25)*25
+E Gọi số đó là $n$. Tích tăng thêm $n \cdot 52 - n \cdot 25 = n \cdot 27 = 405$ nên $n = 15$. Tích đúng là $15 \cdot 25 = 375$. Phương án @2 là tích sai, phương án @3 là số $n$.
+#VD t6 MH,GQ tt
+Q Một nhóm bạn chia nhau một số kẹo. Nếu mỗi bạn nhận $6$ cái thì thừa $5$ cái, nếu mỗi bạn nhận $7$ cái thì thiếu $4$ cái. Số kẹo của nhóm là
+* $59$
+- $54$
+- $63$
+- $9$
+V rg(1,50).map(n=>[n,6*n+5]).find(([n,k])=>k===7*n-4)[1]
+E Mỗi bạn nhận thêm $1$ cái thì cần thêm $5 + 4 = 9$ cái nên nhóm có $9$ bạn. Số kẹo là $9 \cdot 6 + 5 = 59$ (cái). Phương án @4 là số bạn.
+#TH t6 MH tt
+Q Bể cá có $360$ lít nước. Mỗi phút người ta vừa bơm vào $15$ lít vừa xả ra $27$ lít. Sau bao lâu thì bể hết nước?
+* $30$ phút
+- $24$ phút
+- $40$ phút
+- $13$ phút
+V 360/(27-15)
+E Mỗi phút lượng nước trong bể giảm $27 - 15 = 12$ (lít). Thời gian để bể hết nước là $360 : 12 = 30$ (phút). Phương án @2 chỉ tính lượng bơm vào: $360 : 15$.
+#VD t3 TD,GQ
+Q Hai số tự nhiên $a$ và $b$ khi chia cho $9$ có số dư lần lượt là $7$ và $5$. Xét tính đúng sai của các khẳng định sau:
+- $a + b$ chia cho $9$ dư $12$. || Số dư phải nhỏ hơn số chia: $7 + 5 = 12 = 9 + 3$ nên $a + b$ chia cho $9$ dư $3$.
++ $a + b + 6$ chia hết cho $9$. || $a + b$ chia cho $9$ dư $3$, thêm $6$ được số chia hết cho $9$.
++ Nếu $a > b$ thì $a - b$ chia cho $9$ dư $2$. || $a = 9q + 7$, $b = 9p + 5$ nên $a - b = 9 \cdot (q - p) + 2$.
+- $2a$ chia cho $9$ dư $14$. || $2a = 18q + 14 = 9 \cdot (2q + 1) + 5$ nên số dư là $5$.
+V ((A,B)=>[A.every(a=>B.every(b=>(a+b)%9===12)),A.every(a=>B.every(b=>(a+b+6)%9===0)),A.every(a=>B.every(b=>a<=b||(a-b)%9===2)),A.every(a=>2*a%9===14)])(rg(0,9).map(q=>9*q+7),rg(0,9).map(q=>9*q+5))
+#VD t6 MH,GQ tt
+Q Một rạp chiếu phim có $18$ hàng ghế, mỗi hàng $20$ ghế. Giá vé là $50$ nghìn đồng một vé. Xét tính đúng sai của các khẳng định sau:
++ Bán hết vé, rạp thu được $18$ triệu đồng. || $18 \cdot 20 = 360$ (ghế); $360 \cdot 50 = 18 000$ (nghìn đồng), tức là $18$ triệu đồng.
++ Nếu thu được $15$ triệu đồng thì còn $60$ vé không bán được. || Số vé đã bán là $15 000 : 50 = 300$; còn $360 - 300 = 60$ (vé).
+- Nếu có $41$ ghế trống thì tiền vé thu được là $15 900$ nghìn đồng. || Số vé bán được là $360 - 41 = 319$; tiền thu được là $319 \cdot 50 = 15 950$ (nghìn đồng).
+- Muốn thu ít nhất $10$ triệu đồng thì chỉ cần bán đầy $9$ hàng ghế. || $9$ hàng có $180$ ghế, thu được $180 \cdot 50 = 9 000$ (nghìn đồng), chưa đủ $10$ triệu đồng.
+V [18*20*50===18000,360-15000/50===60,(360-41)*50===15900,9*20*50>=10000]
+#VD t5 TD,GQ
+Q Tổng của hai số tự nhiên bằng $195$. Nếu chia số lớn cho số bé thì được thương là $4$ và số dư là $15$. Tìm số lớn.
+A 159
+V rg(1,194).map(b=>[b,195-b]).find(([b,a])=>a>b&&Math.floor(a/b)===4&&a%b===15)[1]
+E Gọi số bé là $b$, số lớn là $4b + 15$. Tổng là $5b + 15 = 195$ nên $5b = 180$, $b = 36$. Số lớn là $195 - 36 = 159$.
+#VDC t2 TD,GQ
+Q Cho $B = 1 \cdot 2 + 2 \cdot 3 + 3 \cdot 4 + \ldots + 9 \cdot 10$. Tính $B$.
+A 330
+V sum(rg(1,9).map(n=>n*(n+1)))
+E Nhân cả hai vế với $3$ và viết $3 = (n + 2) - (n - 1)$: $3B = 1 \cdot 2 \cdot 3 + 2 \cdot 3 \cdot (4 - 1) + 3 \cdot 4 \cdot (5 - 2) + \ldots + 9 \cdot 10 \cdot (11 - 8) = 9 \cdot 10 \cdot 11 = 990$. Vậy $B = 990 : 3 = 330$. Cũng có thể cộng trực tiếp: $2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 = 330$.
+#VDC t3 TD,GQ
+Q Có bao nhiêu số tự nhiên khác $0$ mà khi chia cho $8$ thì được thương bằng số dư?
+A 7
+V rg(1,200).filter(x=>Math.floor(x/8)===x%8).length
+E Gọi số dư là $r$ thì $0 ≤ r < 8$ và số bị chia là $8r + r = 9r$. Số bị chia khác $0$ nên $r ∈ \{1; 2; 3; 4; 5; 6; 7\}$, có $7$ số: $9; 18; 27; 36; 45; 54; 63$.
+#VD t6 MH,GQ tt
+Q Đoàn du lịch có $50$ người cần thuê thuyền. Thuyền lớn chở được $8$ người, thuyền nhỏ chở được $5$ người, các thuyền đều phải ngồi đủ chỗ. Đoàn cần thuê bao nhiêu thuyền, biết có dùng cả hai loại thuyền?
+A 7
+V rg(1,9).filter(a=>(50-8*a)>0&&(50-8*a)%5===0).map(a=>a+(50-8*a)/5)[0]
+E Gọi số thuyền lớn là $a$, số thuyền nhỏ là $b$: $8a + 5b = 50$. Vì $5b$ và $50$ chia hết cho $5$ nên $8a$ chia hết cho $5$, suy ra $a = 5$ (vì $a ≥ 1$ và $8a < 50$). Khi đó $b = (50 - 40) : 5 = 2$. Đoàn cần $5 + 2 = 7$ thuyền.

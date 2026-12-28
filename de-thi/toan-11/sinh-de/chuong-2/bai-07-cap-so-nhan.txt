@@ -1,0 +1,314 @@
+@chapter Chương II. Dãy số. Cấp số cộng và cấp số nhân
+@topic Bài 7. Cấp số nhân
+@file bai-07-cap-so-nhan
+@slug bai7-cap-so-nhan
+@hinh bai-07
+@t1 Nhận biết cấp số nhân | Định nghĩa cấp số nhân, hệ thức truy hồi của cấp số nhân
+@t2 Tìm số hạng đầu, công bội | Xác định số hạng đầu và công bội của cấp số nhân
+@t3 Số hạng tổng quát | Công thức số hạng tổng quát của cấp số nhân
+@t4 Tổng của n số hạng đầu | Công thức tính tổng của n số hạng đầu của cấp số nhân
+@t5 Tính chất của cấp số nhân | Quan hệ giữa các số hạng của cấp số nhân
+@t6 Bài toán thực tế về cấp số nhân | Vận dụng cấp số nhân vào thực tiễn
+
+## tb ACDBADBC nhận biết cấp số nhân, công bội, số hạng tổng quát, tổng của n số hạng đầu, bài toán vi khuẩn, giá trị máy móc và hình vuông lồng nhau.
+#NB t1 TD
+Q Dãy số hữu hạn nào sau đây là một cấp số nhân?
+* $2; 6; 18; 54$
+- $2; 4; 6; 8$
+- $1; 2; 4; 7$
+- $1; 4; 9; 16$
+V [[2,6,18,54],[2,4,6,8],[1,2,4,7],[1,4,9,16]].map(a=>a.every((x,i)=>!i||ok(x/a[i-1],a[1]/a[0])))
+E Dãy $2; 6; 18; 54$ có mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng ngay trước nhân với $3$ nên là cấp số nhân với công bội $q = 3$. Dãy ở phương án @2 là cấp số cộng.
+#NB t3 TD
+Q Cấp số nhân $(u_n)$ có số hạng đầu $u_1$ và công bội $q$. Với $n \ge 2$, công thức nào sau đây đúng?
+* $u_n = u_1 \cdot q^{n-1}$
+- $u_n = u_1 \cdot q^n$
+- $u_n = u_1 + (n - 1)q$
+- $u_n = u_1 \cdot (n - 1)q$
+V [(a,q,n)=>a*q**(n-1),(a,q,n)=>a*q**n,(a,q,n)=>a+(n-1)*q,(a,q,n)=>a*(n-1)*q].map(f=>f(3,2,3)===12&&f(3,2,4)===24)
+E Số hạng tổng quát của cấp số nhân là $u_n = u_1 \cdot q^{n-1}$ với $n \ge 2$. Phương án @3 có dạng công thức của cấp số cộng.
+#NB t2 GQ bm
+Q Cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = -2$. Số hạng $u_5$ bằng
+* $48$
+- $-48$
+- $-96$
+- $-5$
+V 3*(-2)**4
+E Ta có $u_5 = u_1 \cdot q^4 = 3 \cdot (-2)^4 = 48$. Phương án @3 lấy $u_1 \cdot q^5$; phương án @4 lấy $u_1 + 4q$.
+#TH t2 GQ
+Q Cấp số nhân $(u_n)$ có $u_2 = 6$ và $u_5 = 162$. Công bội của cấp số nhân bằng
+* $3$
+- $27$
+- $52$
+- $9$
+V [3,27,52,9].find(q=>ok(6*q**3,162))
+E Ta có $\dfrac{u_5}{u_2} = \dfrac{u_1q^4}{u_1q} = q^3$. Do đó $q^3 = \dfrac{162}{6} = 27$, $q = 3$. Phương án @2 quên lấy căn bậc ba; phương án @3 tính như cấp số cộng.
+#TH t4 GQ
+Q Cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Tổng $8$ số hạng đầu của cấp số nhân bằng
+* $765$
+- $768$
+- $381$
+- $1533$
+V [...Array(8)].reduce((s,_,i)=>s+3*2**i,0)
+E Ta có $S_8 = \dfrac{u_1(1 - q^8)}{1 - q} = \dfrac{3(1 - 2^8)}{1 - 2} = 3 \cdot 255 = 765$. Phương án @3 là $S_7$, phương án @4 là $S_9$; phương án @2 là $u_9$.
+#TH t5 GQ
+Q Giá trị dương của $x$ để ba số $4; x; 9$ theo thứ tự đó lập thành một cấp số nhân là
+* $6$
+- $6,5$
+- $36$
+- $18$
+V [6,6.5,36,18].find(x=>ok(x*x,36))
+E Ba số lập thành cấp số nhân khi $\dfrac{x}{4} = \dfrac{9}{x}$, hay $x^2 = 36$. Vì $x > 0$ nên $x = 6$. Phương án @2 là giá trị để ba số lập thành cấp số cộng.
+#TH t1 TD
+Q Dãy số $(u_n)$ nào sau đây là một cấp số nhân?
+* $u_n = 5 \cdot 2^n$
+- $u_n = 5n$
+- $u_n = n^2$
+- $u_n = 2^n + 1$
+V [n=>5*2**n,n=>5*n,n=>n*n,n=>2**n+1].map(f=>[2,3,4].every(n=>ok(f(n+1)/f(n),f(2)/f(1))))
+E Với $u_n = 5 \cdot 2^n$, $\dfrac{u_n}{u_{n-1}} = \dfrac{5 \cdot 2^n}{5 \cdot 2^{n-1}} = 2$ không đổi với mọi $n \ge 2$ nên $(u_n)$ là cấp số nhân có $u_1 = 10$, $q = 2$. Ở phương án @4, $u_1 = 3$, $u_2 = 5$, $u_3 = 9$ và $\dfrac{5}{3} \ne \dfrac{9}{5}$.
+#TH t6 MH tt
+Q Trong điều kiện nuôi cấy thích hợp, một loại vi khuẩn cứ $20$ phút lại nhân đôi số lượng. Ban đầu có $100$ vi khuẩn. Sau $2$ giờ, số vi khuẩn là
+* $6400$
+- $1200$
+- $3200$
+- $12\,800$
+V [6400,1200,3200,12800].find(v=>v===100*2**6)
+E Trong $2$ giờ có $120 : 20 = 6$ lần nhân đôi. Số vi khuẩn sau mỗi lần lập thành cấp số nhân có $u_1 = 200$, $q = 2$. Sau $6$ lần, số vi khuẩn là $u_6 = 200 \cdot 2^5 = 6400$. Phương án @3 tính thiếu một lần nhân đôi; phương án @2 nhân $100$ với $2 \cdot 6$.
+#TH t3 TD,GQ
+Q Cho dãy số $(u_n)$ với $u_n = 2 \cdot 3^{n-1}$. Xét tính đúng sai của các khẳng định sau:
++ $u_1 = 2$. || $u_1 = 2 \cdot 3^0 = 2$.
+- $(u_n)$ là cấp số nhân với công bội $q = 2$. || $\dfrac{u_n}{u_{n-1}} = \dfrac{2 \cdot 3^{n-1}}{2 \cdot 3^{n-2}} = 3$ nên công bội là $q = 3$.
++ Số $162$ là số hạng thứ $5$ của dãy số. || $2 \cdot 3^{n-1} = 162 \Leftrightarrow 3^{n-1} = 81 = 3^4 \Leftrightarrow n = 5$.
++ Tổng $5$ số hạng đầu của dãy số bằng $242$. || $S_5 = \dfrac{2(1 - 3^5)}{1 - 3} = 3^5 - 1 = 242$.
+V (f=>[f(1)===2,f(2)/f(1)===2,f(5)===162,[1,2,3,4,5].reduce((s,n)=>s+f(n),0)===242])(n=>2*3**(n-1))
+#TH t6 MH,GQ tt
+Q Một chiếc máy có giá mua là $800$ triệu đồng. Cứ sau mỗi năm sử dụng, giá trị của máy giảm $20\%$ so với năm liền trước. Gọi $u_n$ (triệu đồng) là giá trị của máy sau $n$ năm sử dụng. Xét tính đúng sai của các khẳng định sau:
++ $u_1 = 640$. || $u_1 = 800 - 20\% \cdot 800 = 640$ (triệu đồng).
+- $(u_n)$ là cấp số nhân với công bội $q = 0,2$. || Mỗi năm giá trị còn $80\%$ năm trước nên $u_n = 0,8u_{n-1}$, công bội là $q = 0,8$.
++ $u_3 = 409,6$. || $u_3 = 640 \cdot 0,8^2 = 409,6$ (triệu đồng).
+- Sau $3$ năm sử dụng, máy mất hơn một nửa giá trị ban đầu. || Sau $3$ năm máy còn $409,6$ triệu đồng, lớn hơn $400$ triệu đồng nên phần giá trị mất đi chưa đến một nửa.
+V (u=>[ok(u(1),640),ok(u(2)/u(1),0.2),ok(u(3),409.6),800-u(3)>400])(n=>800*0.8**n)
+#TH t2 GQ
+Q Cấp số nhân $(u_n)$ có $u_3 = 12$ và $u_6 = 96$. Tìm $u_8$.
+A 384
+V 96*2**2
+E Ta có $q^3 = \dfrac{u_6}{u_3} = 8$ nên $q = 2$. Vậy $u_8 = u_6 \cdot q^2 = 96 \cdot 4 = 384$.
+#TH t3 GQ
+Q Cấp số nhân hữu hạn $5; 10; 20; \ldots; 640$ có bao nhiêu số hạng?
+A 8
+V ints(n=>n>0&&5*2**(n-1)===640)[0]
+E Cấp số nhân có $u_1 = 5$, $q = 2$ nên $u_n = 5 \cdot 2^{n-1}$. Ta có $5 \cdot 2^{n-1} = 640 \Leftrightarrow 2^{n-1} = 128 = 2^7 \Leftrightarrow n = 8$.
+#VD t4 GQ
+Q Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $3; 6; 12; \ldots$ để được kết quả bằng $3069$?
+A 10
+V ints(n=>n>0&&3*(2**n-1)===3069)[0]
+E Cấp số nhân có $u_1 = 3$, $q = 2$ nên $S_n = \dfrac{3(1 - 2^n)}{1 - 2} = 3(2^n - 1)$. Ta có $3(2^n - 1) = 3069 \Leftrightarrow 2^n = 1024 = 2^{10} \Leftrightarrow n = 10$.
+#VD t6 MH,GQ tt
+Q Một nghệ nhân vẽ các hình vuông lồng nhau lên mặt bàn: hình vuông thứ nhất có cạnh $8$ dm, mỗi hình vuông tiếp theo có bốn đỉnh là trung điểm bốn cạnh của hình vuông liền trước (hình bên). Tính diện tích của hình vuông thứ $5$ (đơn vị: dm²).
+F {u:40,...(()=>{let P=[[-3,-3],[3,-3],[3,3],[-3,3]];const p={},sg=[];for(let k=0;k<5;k++){P.forEach((v,i)=>p['a'+k+i]=v);for(let i=0;i<4;i++)sg.push('a'+k+i+' a'+k+(i+1)%4+(k%2?' 0 #1565c0':''));P=P.map((v,i)=>[(v[0]+P[(i+1)%4][0])/2,(v[1]+P[(i+1)%4][1])/2])}return {p,sg}})(),tx:[[0,-3.4,'8 dm']]}
+A 4
+V 64/2**4
+E Hình vuông có đỉnh là trung điểm các cạnh của hình vuông cạnh $a$ có cạnh $\dfrac{a\sqrt{2}}{2}$ nên diện tích bằng $\dfrac{a^2}{2}$, tức là một nửa diện tích hình vuông liền trước. Diện tích các hình vuông lập thành cấp số nhân có $u_1 = 64$, $q = \dfrac{1}{2}$. Vậy $u_5 = 64 \cdot \left(\dfrac{1}{2}\right)^4 = 4$ (dm²).
+
+## kha DBCABDCA tính chất các số hạng, tìm số hạng từ công thức tổng, ba số lập thành cấp số nhân, bài toán quả bóng nảy, hai phương án lương và lan truyền tin nhắn.
+#TH t3 TD
+Q Cấp số nhân $(u_n)$ có $u_1 = 3$ và $u_2 = -6$. Số hạng tổng quát của cấp số nhân là
+* $u_n = 3 \cdot (-2)^{n-1}$
+- $u_n = 3 \cdot (-2)^n$
+- $u_n = -3 \cdot 2^{n-1}$
+- $u_n = 12 - 9n$
+V [n=>3*(-2)**(n-1),n=>3*(-2)**n,n=>-3*2**(n-1),n=>12-9*n].map(f=>[3,-6,12,-24].every((v,i)=>f(i+1)===v))
+E Công bội là $q = \dfrac{u_2}{u_1} = -2$ nên $u_n = 3 \cdot (-2)^{n-1}$. Phương án @4 là số hạng tổng quát của cấp số cộng có cùng hai số hạng đầu.
+#TH t5 TD,GQ
+Q Cấp số nhân $(u_n)$ gồm các số hạng dương có $u_2 \cdot u_6 = 36$. Số hạng $u_4$ bằng
+* $6$
+- $18$
+- $9$
+- $12$
+V Math.sqrt(36)
+E Ta có $u_2 \cdot u_6 = u_1q \cdot u_1q^5 = \left(u_1q^3\right)^2 = u_4^2$. Vì $u_4 > 0$ nên $u_4 = \sqrt{36} = 6$. Phương án @2 chia đôi như với cấp số cộng.
+#NB t5 TD
+Q Trong một cấp số nhân $(u_n)$, khẳng định nào sau đây đúng với mọi $k \ge 2$?
+* $u_k^2 = u_{k-1} \cdot u_{k+1}$
+- $u_k = \dfrac{u_{k-1} + u_{k+1}}{2}$
+- $u_k = u_{k-1} \cdot u_{k+1}$
+- $u_k^2 = u_{k-1} + u_{k+1}$
+V [(a,b,c)=>b*b===a*c,(a,b,c)=>2*b===a+c,(a,b,c)=>b===a*c,(a,b,c)=>b*b===a+c].map(g=>g(2,6,18)&&g(3,-6,12))
+E Ta có $u_k = u_{k-1} \cdot q$ và $u_{k+1} = u_k \cdot q$ nên $u_{k-1} \cdot u_{k+1} = u_{k-1} \cdot u_k \cdot q = u_k^2$. Phương án @2 là tính chất của cấp số cộng.
+#VD t4 TD,GQ
+Q Cấp số nhân $(u_n)$ có $S_n = 3^n - 1$ với mọi $n \in \mathbb{N}^*$. Số hạng $u_5$ bằng
+* $162$
+- $242$
+- $80$
+- $486$
+V 3**5-3**4
+E Ta có $u_5 = S_5 - S_4 = (3^5 - 1) - (3^4 - 1) = 243 - 81 = 162$. Phương án @2 là $S_5$, phương án @3 là $S_4$, phương án @4 là $u_6$.
+#VD t5 GQ
+Q Ba số dương lập thành một cấp số nhân có tổng bằng $26$ và tích bằng $216$. Số lớn nhất trong ba số đó là
+* $18$
+- $6$
+- $12$
+- $24$
+V ints(q=>q>1&&6/q+6+6*q===26).map(q=>6*q)[0]
+E Gọi ba số là $\dfrac{a}{q}$, $a$, $aq$. Từ tích bằng $216$ suy ra $a^3 = 216$, $a = 6$. Khi đó $\dfrac{6}{q} + 6 + 6q = 26 \Leftrightarrow 3q^2 - 10q + 3 = 0$, suy ra $q = 3$ hoặc $q = \dfrac{1}{3}$. Ba số là $2; 6; 18$ (hoặc theo thứ tự ngược lại), số lớn nhất là $18$.
+#TH t3 GQ
+Q Cấp số nhân $(u_n)$ có $u_1 = 256$ và công bội $q = \dfrac{1}{2}$. Số hạng đầu tiên nhỏ hơn $1$ của cấp số nhân là số hạng thứ mấy?
+* Thứ $10$
+- Thứ $9$
+- Thứ $8$
+- Thứ $11$
+V (N=>[10,9,8,11].map(n=>n===N))(ints(n=>n>0&&256/2**(n-1)<1)[0])
+E Ta có $u_n = 256 \cdot \left(\dfrac{1}{2}\right)^{n-1} = \dfrac{2^8}{2^{n-1}}$. Khi đó $u_n < 1 \Leftrightarrow 2^{n-1} > 2^8 \Leftrightarrow n - 1 > 8 \Leftrightarrow n > 9$. Vậy đó là số hạng thứ $10$. Phương án @2 ứng với $u_9 = 1$, chưa nhỏ hơn $1$.
+#VD t4 TD,GQ
+Q Cấp số nhân $(u_n)$ có công bội $q \ne 1$, $S_3 \ne 0$ và $S_6 = 9S_3$. Công bội $q$ bằng
+* $2$
+- $3$
+- $8$
+- $9$
+V [2,3,8,9].find(q=>ok((1-q**6)/(1-q),9*(1-q**3)/(1-q)))
+E Ta có $\dfrac{S_6}{S_3} = \dfrac{1 - q^6}{1 - q^3} = 1 + q^3$. Do đó $1 + q^3 = 9$, $q^3 = 8$, $q = 2$. Phương án @3 quên lấy căn bậc ba.
+#VD t6 MH,GQ tt
+Q Một quả bóng được thả rơi từ độ cao $10$ m. Mỗi lần chạm đất, bóng nảy lên thẳng đứng đến độ cao bằng một nửa độ cao mà nó vừa rơi xuống. Tổng quãng đường bóng đã đi từ lúc thả đến lúc chạm đất lần thứ $5$ là
+* $28,75$ m
+- $19,375$ m
+- $29,375$ m
+- $38,75$ m
+V [28.75,19.375,29.375,38.75].map(v=>ok(v,10+2*(5+2.5+1.25+0.625)))
+E Từ lần chạm đất thứ nhất đến lần thứ $5$, bóng nảy lên $4$ lần với các độ cao lập thành cấp số nhân có $u_1 = 5$, $q = \dfrac{1}{2}$, mỗi lần bóng đi lên rồi đi xuống. Tổng quãng đường là $10 + 2S_4 = 10 + 2 \cdot \dfrac{5\left(1 - \frac{1}{2^4}\right)}{1 - \frac{1}{2}} = 10 + 2 \cdot 9,375 = 28,75$ (m). Phương án @2 chỉ tính quãng đường đi xuống; phương án @4 tính lần rơi đầu hai lượt.
+#VD t2 TD,GQ
+Q Cấp số nhân $(u_n)$ có $u_2 = 6$ và $u_5 = -48$. Xét tính đúng sai của các khẳng định sau:
++ Công bội của cấp số nhân là $q = -2$. || $q^3 = \dfrac{u_5}{u_2} = -8$ nên $q = -2$.
+- Số hạng đầu của cấp số nhân là $u_1 = 3$. || $u_1 = \dfrac{u_2}{q} = \dfrac{6}{-2} = -3$.
++ $(u_n)$ không phải là dãy số tăng, cũng không phải là dãy số giảm. || Các số hạng là $-3; 6; -12; 24; \ldots$, ta có $u_1 < u_2$ nhưng $u_2 > u_3$.
++ Tổng $6$ số hạng đầu của cấp số nhân bằng $63$. || $S_6 = \dfrac{-3[1 - (-2)^6]}{1 - (-2)} = \dfrac{-3 \cdot (-63)}{3} = 63$.
+V (f=>[f(2)===6&&f(5)===-48,f(1)===3,f(1)<f(2)&&f(2)>f(3),[1,2,3,4,5,6].reduce((s,n)=>s+f(n),0)===63])(n=>-3*(-2)**(n-1))
+#VD t6 MH,GQ tt
+Q Một công ty đưa ra hai phương án trả lương cho nhân viên mới, cùng mức lương năm đầu là $100$ triệu đồng. Phương án 1: mỗi năm sau tăng thêm $10$ triệu đồng so với năm liền trước. Phương án 2: mỗi năm sau tăng $8\%$ so với năm liền trước. Xét tính đúng sai của các khẳng định sau:
++ Theo phương án 1, lương năm thứ ba là $120$ triệu đồng. || Lương các năm lập thành cấp số cộng $100; 110; 120; \ldots$
++ Theo phương án 2, lương năm thứ ba là $116,64$ triệu đồng. || Lương các năm lập thành cấp số nhân có công bội $1,08$ nên lương năm thứ ba là $100 \cdot 1,08^2 = 116,64$ (triệu đồng).
+- Tổng lương ba năm đầu theo phương án 2 lớn hơn theo phương án 1. || Phương án 1: $100 + 110 + 120 = 330$; phương án 2: $100 + 108 + 116,64 = 324,64 < 330$ (triệu đồng).
++ Năm đầu tiên mà lương theo phương án 2 cao hơn lương theo phương án 1 là năm thứ $8$. || Năm thứ $7$: $100 \cdot 1,08^6 \approx 158,7 < 160$. Năm thứ $8$: $100 \cdot 1,08^7 \approx 171,4 > 170$. Từ năm thứ $2$ đến năm thứ $6$, phương án 2 cũng thấp hơn ($108 < 110$; $116,6 < 120$; $126,0 < 130$; $136,0 < 140$; $146,9 < 150$).
+V ((a,b)=>[a(3)===120,ok(b(3),116.64),b(1)+b(2)+b(3)>a(1)+a(2)+a(3),ints(n=>n>0&&b(n)>a(n)+1e-9)[0]===8])(n=>100+10*(n-1),n=>100*1.08**(n-1))
+#TH t2 GQ
+Q Viết thêm ba số dương vào giữa hai số $2$ và $162$ để được một cấp số nhân có $5$ số hạng. Tính tổng của ba số viết thêm.
+A 78
+V 6+18+54
+E Cấp số nhân có $u_1 = 2$, $u_5 = 162$ nên $q^4 = 81$. Vì các số viết thêm đều dương nên $q = 3$. Ba số viết thêm là $6; 18; 54$, có tổng bằng $78$.
+#VD t5 GQ
+Q Với $x \ne -1$, ba số $x$; $2x + 2$; $3x + 3$ theo thứ tự đó lập thành một cấp số nhân. Tìm công bội của cấp số nhân đó.
+A 1,5
+V ints(x=>x!==-1&&(2*x+2)**2===x*(3*x+3)).map(x=>(2*x+2)/x)[0]
+E Ta có $(2x + 2)^2 = x(3x + 3) \Leftrightarrow 4(x + 1)^2 - 3x(x + 1) = 0 \Leftrightarrow (x + 1)(x + 4) = 0$. Vì $x \ne -1$ nên $x = -4$. Ba số là $-4; -6; -9$, công bội $q = \dfrac{-6}{-4} = 1,5$.
+#VD t1 TD,GQ
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 1$, $u_n = 3u_{n-1} + 4$ với $n \ge 2$. Biết dãy số $(v_n)$ với $v_n = u_n + 2$ là một cấp số nhân. Tìm $u_6$.
+A 727
+V (()=>{let u=1;for(let n=2;n<=6;n++)u=3*u+4;return u})()
+E Ta có $v_n = u_n + 2 = 3u_{n-1} + 6 = 3(u_{n-1} + 2) = 3v_{n-1}$ nên $(v_n)$ là cấp số nhân có $v_1 = 3$, $q = 3$, $v_n = 3^n$. Do đó $u_n = 3^n - 2$ và $u_6 = 729 - 2 = 727$.
+#VD t6 MH,GQ tt
+Q Một người biết một thông tin và nhắn cho $3$ người khác (vòng 1). Ở mỗi vòng sau, mỗi người vừa nhận tin ở vòng trước lại nhắn cho $3$ người mới chưa biết tin. Sau ít nhất bao nhiêu vòng thì có từ $1000$ người trở lên biết thông tin (kể cả người đầu tiên)?
+A 6
+V ints(n=>n>=0&&(3**(n+1)-1)/2>=1000,0,20)[0]
+E Số người biết tin sau $n$ vòng là $1 + 3 + 3^2 + \ldots + 3^n = \dfrac{1 - 3^{n+1}}{1 - 3} = \dfrac{3^{n+1} - 1}{2}$. Với $n = 5$ có $\dfrac{729 - 1}{2} = 364 < 1000$; với $n = 6$ có $\dfrac{2187 - 1}{2} = 1093 \ge 1000$. Vậy cần ít nhất $6$ vòng.
+
+## gioi BACDBCAD tổng rút gọn về cấp số nhân, giá trị nhỏ nhất, nghiệm của phương trình lập thành cấp số nhân, đặt dãy phụ, bài toán gửi tiết kiệm hằng tháng, tam giác lồng nhau và lọc nước.
+#TH t1 TD
+Q Cho dãy số $(u_n)$ với $u_n = 5 \cdot 3^{2n-1}$. Khẳng định nào sau đây đúng?
+* $(u_n)$ là cấp số nhân với công bội $q = 9$
+- $(u_n)$ là cấp số nhân với công bội $q = 3$
+- $(u_n)$ là cấp số nhân với công bội $q = 6$
+- $(u_n)$ là cấp số nhân với số hạng đầu $u_1 = 5$
+V (f=>[ok(f(2)/f(1),9)&&ok(f(5)/f(4),9),ok(f(2)/f(1),3),ok(f(2)/f(1),6),f(1)===5])(n=>5*3**(2*n-1))
+E Ta có $\dfrac{u_n}{u_{n-1}} = \dfrac{5 \cdot 3^{2n-1}}{5 \cdot 3^{2n-3}} = 3^2 = 9$ với mọi $n \ge 2$ nên $(u_n)$ là cấp số nhân với công bội $q = 9$, số hạng đầu $u_1 = 5 \cdot 3 = 15$.
+#VD t4 GQ
+Q Cấp số nhân $(u_n)$ có $u_1 + u_2 + u_3 = 14$ và $u_4 + u_5 + u_6 = 112$. Tổng $8$ số hạng đầu của cấp số nhân bằng
+* $510$
+- $254$
+- $512$
+- $1022$
+V (q=>ok(14*q**3,112)?14/(1+q+q*q)*(2**8-1):NaN)(2)
+E Ta có $u_4 + u_5 + u_6 = q^3(u_1 + u_2 + u_3)$ nên $q^3 = \dfrac{112}{14} = 8$, $q = 2$. Khi đó $u_1(1 + 2 + 4) = 14$, $u_1 = 2$. Vậy $S_8 = \dfrac{2(1 - 2^8)}{1 - 2} = 510$. Phương án @2 là $S_7$; phương án @3 là $u_9$.
+#VD t4 TD,GQ
+Q Tổng $S = 9 + 99 + 999 + \ldots + 9\,999\,999\,999$ (gồm $10$ số hạng, số hạng thứ $k$ được viết bởi $k$ chữ số $9$) bằng
+* $\dfrac{10^{11} - 100}{9}$
+- $\dfrac{10^{11} - 10}{9}$
+- $\dfrac{10^{10} - 100}{9}$
+- $10^{11} - 10$
+V (S=>[(1e11-100)/9,(1e11-10)/9,(1e10-100)/9,1e11-10].map(v=>Math.abs(v-S)<0.5))([...Array(10)].reduce((s,_,i)=>s+10**(i+1)-1,0))
+E Mỗi số hạng có dạng $10^k - 1$ nên $S = \left(10 + 10^2 + \ldots + 10^{10}\right) - 10 = \dfrac{10(1 - 10^{10})}{1 - 10} - 10 = \dfrac{10^{11} - 10}{9} - 10 = \dfrac{10^{11} - 100}{9}$. Phương án @2 quên trừ $10$.
+#TH t5 TD,GQ
+Q Xét các cấp số nhân $(u_n)$ gồm các số hạng dương có $u_2 = 4$. Giá trị nhỏ nhất của $u_1 + u_3$ bằng
+* $8$
+- $4$
+- $16$
+- $2$
+V rd(Math.min(...[...Array(500)].map((_,i)=>{const q=(i+1)/100;return 4/q+4*q})),6)
+E Ta có $u_1 \cdot u_3 = u_2^2 = 16$ và $u_1, u_3 > 0$ nên theo bất đẳng thức Cauchy, $u_1 + u_3 \ge 2\sqrt{u_1u_3} = 8$. Dấu bằng xảy ra khi $u_1 = u_3 = 4$ (công bội $q = 1$). Vậy giá trị nhỏ nhất là $8$.
+#VD t5 TD,GQ
+Q Biết phương trình $x^3 - 7x^2 + mx - 8 = 0$ có ba nghiệm phân biệt lập thành một cấp số nhân. Giá trị của $m$ bằng
+* $14$
+- $7$
+- $-14$
+- $16$
+V [14,7,-14,16].find(m=>[1,2,4].every(x=>x**3-7*x*x+m*x-8===0))
+E Gọi ba nghiệm là $\dfrac{a}{q}$, $a$, $aq$. Khi đó $x^3 - 7x^2 + mx - 8 = \left(x - \dfrac{a}{q}\right)(x - a)(x - aq)$. So sánh hệ số tự do, tích ba nghiệm $a^3 = 8$ nên $a = 2$ là nghiệm. Thay $x = 2$: $8 - 28 + 2m - 8 = 0$, suy ra $m = 14$. Thử lại, phương trình có ba nghiệm $1; 2; 4$ lập thành cấp số nhân.
+#VD t4 TD,GQ
+Q Cấp số nhân $(u_n)$ có công bội $q \ne 1$, $S_5 \ne 0$ và $\dfrac{S_{10}}{S_5} = 33$. Tỉ số $\dfrac{u_7}{u_4}$ bằng
+* $8$
+- $2$
+- $32$
+- $4$
+V (q=>ok((1-q**10)/(1-q**5),33)?q**3:NaN)(2)
+E Ta có $\dfrac{S_{10}}{S_5} = \dfrac{1 - q^{10}}{1 - q^5} = 1 + q^5 = 33$ nên $q^5 = 32$, $q = 2$. Vậy $\dfrac{u_7}{u_4} = q^3 = 8$. Phương án @3 là $q^5$.
+#VD t6 MH,GQ tt
+Q Đầu mỗi tháng, chị Hạnh gửi vào ngân hàng $5$ triệu đồng theo hình thức lãi kép với lãi suất không đổi $0,5\%$ mỗi tháng. Số tiền (triệu đồng) cả gốc và lãi chị có vào cuối tháng thứ $12$ (kể từ khi gửi khoản đầu tiên) là
+* $5 \cdot 1,005 \cdot \dfrac{1,005^{12} - 1}{0,005}$
+- $5 \cdot \dfrac{1,005^{12} - 1}{0,005}$
+- $60 \cdot 1,005^{12}$
+- $5 \cdot 1,005 \cdot \dfrac{1,005^{11} - 1}{0,005}$
+V (S=>[5*1.005*(1.005**12-1)/0.005,5*(1.005**12-1)/0.005,60*1.005**12,5*1.005*(1.005**11-1)/0.005].map(v=>Math.abs(v-S)<1e-6))((()=>{let s=0;for(let i=0;i<12;i++)s=(s+5)*1.005;return s})())
+E Khoản gửi đầu tháng thứ nhất được tính lãi $12$ tháng, thành $5 \cdot 1,005^{12}$; …; khoản gửi đầu tháng thứ $12$ được tính lãi $1$ tháng, thành $5 \cdot 1,005$. Tổng là $5\left(1,005 + 1,005^2 + \ldots + 1,005^{12}\right) = 5 \cdot 1,005 \cdot \dfrac{1,005^{12} - 1}{0,005}$. Phương án @2 thiếu một tháng lãi của mọi khoản; phương án @3 coi cả $60$ triệu đồng được gửi từ đầu.
+#TH t3 TD
+Q Cấp số nhân $(u_n)$ có $u_1 = 1$ và công bội $q = 2$. Tích của $10$ số hạng đầu bằng
+* $2^{45}$
+- $2^{55}$
+- $2^{10} - 1$
+- $2^{50}$
+V [45,55,NaN,50].map(k=>k===[...Array(10)].reduce((s,_,i)=>s+i,0))
+E Ta có $u_n = 2^{n-1}$ nên tích bằng $2^0 \cdot 2^1 \cdot \ldots \cdot 2^9 = 2^{0 + 1 + \ldots + 9} = 2^{45}$. Phương án @3 là tổng của $10$ số hạng đầu; phương án @2 lấy các số mũ từ $1$ đến $10$.
+#VD t1 TD,GQ
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$, $u_n = 2u_{n-1} + 3$ với $n \ge 2$. Đặt $v_n = u_n + 3$. Xét tính đúng sai của các khẳng định sau:
++ $v_n = 2v_{n-1}$ với mọi $n \ge 2$. || $v_n = u_n + 3 = 2u_{n-1} + 6 = 2(u_{n-1} + 3) = 2v_{n-1}$.
++ $(v_n)$ là cấp số nhân với số hạng đầu $v_1 = 5$. || $v_1 = u_1 + 3 = 5$ và theo ý a, $(v_n)$ là cấp số nhân có công bội $2$.
+- $u_n = 5 \cdot 2^n - 3$ với mọi $n \in \mathbb{N}^*$. || $v_n = 5 \cdot 2^{n-1}$ nên $u_n = 5 \cdot 2^{n-1} - 3$. Công thức đã cho sai ngay với $n = 1$: $5 \cdot 2 - 3 = 7 \ne 2$.
++ Tổng $10$ số hạng đầu của dãy số $(u_n)$ bằng $5085$. || Tổng bằng $5\left(1 + 2 + \ldots + 2^9\right) - 3 \cdot 10 = 5 \cdot 1023 - 30 = 5085$.
+V (u=>[u.every((x,i)=>!i||x+3===2*(u[i-1]+3)),u[0]+3===5,u.every((x,i)=>x===5*2**(i+1)-3),u.reduce((a,b)=>a+b)===5085])((()=>{const u=[2];for(let i=1;i<10;i++)u.push(2*u[i-1]+3);return u})())
+#VD t6 MH,GQ tt
+Q Một mẫu hoạ tiết trang trí gồm các tam giác đều lồng nhau: tam giác $T_1$ có cạnh $16$ cm; với mỗi $n \ge 2$, tam giác $T_n$ có ba đỉnh là trung điểm ba cạnh của tam giác $T_{n-1}$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {u:40,...(()=>{let P=[[-3.4,0],[3.4,0],[0,5.889]];const p={},sg=[];for(let k=0;k<4;k++){P.forEach((v,i)=>p['a'+k+i]=v);for(let i=0;i<3;i++)sg.push('a'+k+i+' a'+k+(i+1)%3+(k%2?' 0 #1565c0':''));P=P.map((v,i)=>[(v[0]+P[(i+1)%3][0])/2,(v[1]+P[(i+1)%3][1])/2])}return {p,sg}})(),tx:[[0,-0.4,'16 cm']]}
++ Tam giác $T_3$ có cạnh $4$ cm. || Cạnh của mỗi tam giác bằng một nửa cạnh của tam giác liền trước (đường trung bình) nên các cạnh là $16; 8; 4; \ldots$ (cm).
+- Diện tích các tam giác lập thành cấp số nhân có công bội $\dfrac{1}{2}$. || Cạnh giảm một nửa nên diện tích bằng $\left(\dfrac{1}{2}\right)^2 = \dfrac{1}{4}$ diện tích tam giác liền trước, công bội là $\dfrac{1}{4}$.
++ Tổng chu vi của $5$ tam giác đầu tiên là $93$ cm. || Chu vi các tam giác lập thành cấp số nhân có $u_1 = 48$, $q = \dfrac{1}{2}$ nên $S_5 = \dfrac{48\left(1 - \frac{1}{32}\right)}{1 - \frac{1}{2}} = 93$ (cm).
++ $T_5$ là tam giác đầu tiên có diện tích nhỏ hơn $1$ cm². || Diện tích $T_1$ là $\dfrac{16^2\sqrt{3}}{4} = 64\sqrt{3}$ (cm²). Diện tích $T_4$ là $\dfrac{64\sqrt{3}}{4^3} = \sqrt{3} > 1$, diện tích $T_5$ là $\dfrac{\sqrt{3}}{4} \approx 0,43 < 1$.
+V (c=>[c(3)===4,ok(c(2)**2/c(1)**2,0.5),[1,2,3,4,5].reduce((s,n)=>s+3*c(n),0)===93,ints(n=>n>0&&c(n)**2*Math.sqrt(3)/4<1)[0]===5])(n=>16/2**(n-1))
+#VD t4 TD,GQ
+Q Tính tổng $S = 1 + 2 \cdot 2 + 3 \cdot 2^2 + 4 \cdot 2^3 + \ldots + 8 \cdot 2^7$.
+M phải nhân hai vế với 2 rồi trừ để đưa về tổng của cấp số nhân
+A 1793
+V [...Array(8)].reduce((s,_,i)=>s+(i+1)*2**i,0)
+E Ta có $2S = 1 \cdot 2 + 2 \cdot 2^2 + \ldots + 7 \cdot 2^7 + 8 \cdot 2^8$. Trừ từng vế: $S - 2S = 1 + 2 + 2^2 + \ldots + 2^7 - 8 \cdot 2^8 = (2^8 - 1) - 8 \cdot 2^8$. Do đó $S = 7 \cdot 2^8 + 1 = 1793$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu cấp số nhân gồm ba số hạng là các số nguyên dương, có số hạng thứ hai bằng $12$ và số hạng thứ nhất nhỏ hơn số hạng thứ hai?
+A 7
+V cnt(a=>a>0&&a<12&&144%a===0)
+E Gọi ba số hạng là $a; 12; c$ với $a$, $c$ nguyên dương, $a < 12$. Ta có $ac = 12^2 = 144$ nên $a$ là ước của $144$ và $a < 12$. Ngược lại, với mỗi ước $a$ như vậy, $c = \dfrac{144}{a}$ nguyên dương và $a; 12; c$ lập thành cấp số nhân (công bội $\dfrac{12}{a}$ không cần nguyên). Các ước của $144$ nhỏ hơn $12$ là $1; 2; 3; 4; 6; 8; 9$. Vậy có $7$ cấp số nhân.
+#VD t5 TD,GQ
+Q Ba số dương lập thành một cấp số nhân tăng, có tổng bằng $21$ và tổng các bình phương bằng $189$. Tìm số lớn nhất trong ba số đó.
+A 12
+V ints(c=>[1,2,3,4,5,6,7].some(a=>{const b=21-a-c;return a<b&&b<c&&b*b===a*c&&a*a+b*b+c*c===189}))[0]
+E Gọi ba số là $a < b < c$ với $b^2 = ac$. Ta có $a^2 + b^2 + c^2 = (a + b + c)^2 - 2(ab + bc + ca) = 21^2 - 2(ab + bc + b^2) = 441 - 2b(a + b + c) = 441 - 42b$. Từ $441 - 42b = 189$ suy ra $b = 6$. Khi đó $a + c = 15$, $ac = 36$ nên $a = 3$, $c = 12$. Số lớn nhất là $12$.
+#VD t6 MH,GQ tt
+Q Nước được cho chảy qua các lớp lọc giống nhau. Mỗi lớp lọc giữ lại $40\%$ lượng tạp chất có trong nước đi vào lớp đó. Cần ít nhất bao nhiêu lớp lọc để lượng tạp chất còn lại nhỏ hơn $5\%$ lượng tạp chất ban đầu?
+A 6
+V ints(n=>n>0&&0.6**n<0.05)[0]
+E Sau mỗi lớp lọc, lượng tạp chất còn $60\%$ so với trước lớp đó. Coi lượng tạp chất ban đầu là $1$, lượng còn lại sau $n$ lớp là $0,6^n$, lập thành cấp số nhân với công bội $0,6$. Ta có $0,6^5 = 0,07776 > 0,05$ và $0,6^6 = 0,046656 < 0,05$. Vậy cần ít nhất $6$ lớp lọc.

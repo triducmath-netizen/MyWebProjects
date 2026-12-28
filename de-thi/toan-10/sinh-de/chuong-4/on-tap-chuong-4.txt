@@ -1,0 +1,337 @@
+@chapter Chương IV. Vectơ
+@topic Ôn tập Chương IV. Vectơ
+@file on-tap-chuong-4
+@slug on-tap-chuong4-vecto
+@hinh on-tap-chuong-4
+@t1 Tính tổng, hiệu của các vectơ | Tổng và hiệu của hai vectơ
+@t2 Phân tích vectơ, xác định điểm | Tích của một vectơ với một số
+@t3 Tính toán bằng toạ độ | Vectơ trong mặt phẳng toạ độ
+@t4 Tính tích vô hướng, góc, độ dài | Tích vô hướng của hai vectơ
+@t5 Bài toán hình học tổng hợp | Kết hợp các phép toán vectơ và toạ độ
+@t6 Bài toán lực, vận tốc, vị trí | Vận dụng vectơ trong thực tế
+
+## tb BACDDCAB ôn các phép toán vectơ, toạ độ của vectơ, tích vô hướng và bài toán lực, vận tốc.
+#NB t1 TD
+N quy tắc cơ bản, hình không giúp thêm
+Q Cho hình bình hành ABCD. Khẳng định nào sau đây đúng?
+* $«CB» + «CD» = «CA»$
+- $«CB» + «CD» = «AC»$
+- $«CB» + «CD» = «BD»$
+- $«CB» + «CD» = «DB»$
+V ((A,B,C,D)=>[vv(C,A),vv(A,C),vv(B,D),vv(D,B)].map(v=>bn(v,cg(vv(C,B),vv(C,D)))))([0,0],[1,2],[5,2],[4,0])
+E Hai vectơ $«CB»$, $«CD»$ có chung điểm đầu C và là hai cạnh của hình bình hành nên $«CB» + «CD» = «CA»$.
+#NB t3 TD
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(2; -1)$, $B(5; 3)$. Toạ độ của vectơ $«AB»$ là
+* $(3; 4)$
+- $(-3; -4)$
+- $(7; 2)$
+- $(3; 2)$
+V [[3,4],[-3,-4],[7,2],[3,2]].map(v=>bn(v,vv([2,-1],[5,3])))
+E $«AB» = (5 - 2; 3 - (-1)) = (3; 4)$. Phương án @4 tính nhầm $3 - (-1) = 2$.
+#NB t3 TD
+Q Trong mặt phẳng toạ độ $Oxy$, cho $M(1; 4)$, $N(3; -2)$. Trung điểm của đoạn thẳng MN có toạ độ là
+* $(2; 1)$
+- $(4; 2)$
+- $(1; -3)$
+- $(2; 3)$
+V [[2,1],[4,2],[1,-3],[2,3]].map(v=>bn(v,[2,1]))
+E Toạ độ trung điểm là $\left(\dfrac{1 + 3}{2}; \dfrac{4 + (-2)}{2}\right) = (2; 1)$. Phương án @2 quên chia cho $2$.
+#TH t4 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, vectơ nào sau đây vuông góc với vectơ $«u» = (2; 3)$?
+* $(-6; 4)$
+- $(4; 6)$
+- $(3; 2)$
+- $(-2; -3)$
+V [[-6,4],[4,6],[3,2],[-2,-3]].map(v=>tvh(v,[2,3])===0)
+E $2 · (-6) + 3 · 4 = 0$ nên $(-6; 4)$ vuông góc với $«u»$. Hai vectơ $(4; 6)$, $(-2; -3)$ cùng phương với $«u»$.
+#TH t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $«a» = (1; 2)$, $«b» = (3; -1)$. Vectơ $2«a» - «b»$ có toạ độ là
+* $(-1; 5)$
+- $(-1; 3)$
+- $(5; 3)$
+- $(-2; 3)$
+V [[-1,5],[-1,3],[5,3],[-2,3]].map(v=>bn(v,cg([2,4],[-3,1])))
+E $2«a» = (2; 4)$ nên $2«a» - «b» = (2 - 3; 4 + 1) = (-1; 5)$. Phương án @3 là $2«a» + «b»$; phương án @4 là $«a» - «b»$.
+#TH t2 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, vectơ nào sau đây cùng phương với vectơ $«u» = (4; -6)$?
+* $(-2; 3)$
+- $(2; 3)$
+- $(6; 4)$
+- $(-6; 4)$
+V [[-2,3],[2,3],[6,4],[-6,4]].map(v=>cp(v,[4,-6]))
+E $(-2; 3) = -\dfrac{1}{2}(4; -6)$ nên cùng phương với $«u»$. Vectơ $(6; 4)$ vuông góc với $«u»$.
+#TH t1 GQ
+N chỉ cần dùng quy tắc hình bình hành
+Q Cho tam giác đều ABC có cạnh bằng $2$. Độ dài của vectơ $«AB» + «AC»$ bằng
+* $2√{3}$
+- $4$
+- $√{3}$
+- $2$
+V [2*Math.sqrt(3),4,Math.sqrt(3),2].map(x=>ok(x,dd(cg([2,0],[1,Math.sqrt(3)]))))
+E Gọi M là trung điểm của BC thì $«AB» + «AC» = 2«AM»$. AM là đường cao của tam giác đều cạnh $2$ nên $AM = √{3}$. Vậy độ dài cần tìm là $2√{3}$.
+#TH t6 MH,GQ tt
+Q Một máy bay không người lái khởi hành từ vị trí $A(2; 1)$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là kilômét), chuyển động thẳng đều với vận tốc (tính theo giờ) biểu thị bởi vectơ $«v» = (4; 3)$. Sau $2$ giờ, máy bay ở vị trí có toạ độ là
+* $(10; 7)$
+- $(6; 4)$
+- $(8; 6)$
+- $(12; 8)$
+V [[10,7],[6,4],[8,6],[12,8]].map(v=>bn(v,cg([2,1],nh(2,[4,3]))))
+E Gọi B là vị trí sau $2$ giờ, $«AB» = 2«v» = (8; 6)$. Do đó $B(2 + 8; 1 + 6)$, tức là $B(10; 7)$. Phương án @3 quên cộng toạ độ điểm xuất phát.
+#TH t5 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(-1; 2)$, $B(3; 4)$, $C(1; -3)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.2,4.4,-3.8,5],p:{A:[-1,2,'nw'],B:[3,4,'ne'],C:[1,-3,'se']},sg:['A B','B C','C A'],xt:[-1,3],yt:[2,4,-3],u:32}
++ $«AB» = (4; 2)$. || $«AB» = (3 + 1; 4 - 2) = (4; 2)$.
++ Trọng tâm của tam giác ABC là $G(1; 1)$. || $\left(\dfrac{-1 + 3 + 1}{3}; \dfrac{2 + 4 - 3}{3}\right) = (1; 1)$.
+- Tam giác ABC vuông tại A. || $«AC» = (2; -5)$ nên $«AB» · «AC» = 8 - 10 = -2 ≠ 0$.
++ Tứ giác ABCD là hình bình hành khi $D(-3; -5)$. || $«AD» = «BC» = (-2; -7)$ nên $D(-1 - 2; 2 - 7)$, tức là $D(-3; -5)$.
+V ((A,B,C)=>[bn(vv(A,B),[4,2]),bn(nh(1/3,cg(A,B,C)),[1,1]),tvh(vv(A,B),vv(A,C))===0,bn(cg(A,C,nh(-1,B)),[-3,-5])])([-1,2],[3,4],[1,-3])
+#VD t6 MH,GQ tt
+Q Một chiếc hộp trên sàn nhẵn chịu tác dụng đồng thời của hai lực không đổi: $\vec{F_1}$ hướng về phía đông có độ lớn $30$ N và $\vec{F_2}$ hướng về phía bắc có độ lớn $40$ N. Hộp được giữ trong một rãnh thẳng nên chỉ di chuyển về phía đông một đoạn dài $5$ m. Xét tính đúng sai của các khẳng định sau:
+- Hợp lực $\vec{F_1} + \vec{F_2}$ có độ lớn $70$ N. || Hai lực vuông góc với nhau nên độ lớn của hợp lực là $√{30^2 + 40^2} = 50$ (N).
++ Công của lực $\vec{F_2}$ bằng $0$. || $\vec{F_2}$ vuông góc với hướng di chuyển.
++ Công của lực $\vec{F_1}$ bằng $150$ J. || $30 · 5 · cos 0° = 150$ (J).
+- Công của hợp lực $\vec{F_1} + \vec{F_2}$ bằng $250$ J. || Công của hợp lực bằng tổng công của hai lực: $150 + 0 = 150$ (J).
+V ((p,q,s)=>[ok(dd(cg(p,q)),70),ok(tvh(q,s),0),ok(tvh(p,s),150),ok(tvh(cg(p,q),s),250)])([30,0],[0,40],[5,0])
+#TH t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 2)$, $B(7; 10)$. Tính độ dài đoạn thẳng AB.
+A 10
+V dist(1,2,7,10)
+E $«AB» = (6; 8)$ nên $AB = √{6^2 + 8^2} = 10$.
+#TH t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = 2$, $|«b»| = 5$ và $«a» · «b» = -5$. Góc giữa hai vectơ $«a»$ và $«b»$ bằng bao nhiêu độ?
+A 120
+V rd(Math.acos(-5/10)*180/Math.PI,6)
+E $cos(«a», «b») = \dfrac{-5}{2 · 5} = -\dfrac{1}{2}$ nên góc giữa hai vectơ bằng $120°$.
+#TH t2 GQ
+Q Cho đoạn thẳng AB dài $8$ và điểm M thoả mãn $«MA» + 3«MB» = «0»$. Tính độ dài đoạn thẳng MA.
+A 6
+V rd(3*8/4,9)
+E $«MA» = -3«MB»$ nên M nằm giữa A và B, $MA = 3MB$. Mà $MA + MB = 8$ nên $MB = 2$, $MA = 6$.
+#VD t6 MH,GQ tt
+Q Trên mặt phẳng toạ độ (đơn vị trên mỗi trục là kilômét), một tàu cá xuất phát từ vị trí $A(2; 3)$, chuyển động thẳng đều với vận tốc (tính theo giờ) biểu thị bởi vectơ $«v» = (5; 12)$. Sau bao nhiêu giờ thì tàu đến vị trí $B(14,5; 33)$?
+A 2,5
+V ((d,v)=>cp(d,v)?rd(d[0]/v[0],9):NaN)(vv([2,3],[14.5,33]),[5,12])
+E $«AB» = (12,5; 30) = 2,5(5; 12) = 2,5«v»$. Vậy sau $2,5$ giờ thì tàu đến B.
+
+## kha CDBAACDB phân tích vectơ, toạ độ, tích vô hướng và các bài toán tổng hợp của Chương IV.
+#TH t1 TD
+Q Với bốn điểm bất kì M, N, P, Q, biểu thức $«MN» - «PN» + «PQ»$ bằng
+* $«MQ»$
+- $«QM»$
+- $«NQ»$
+- $«MP»$
+V ((M,N,P,Q)=>[vv(M,Q),vv(Q,M),vv(N,Q),vv(M,P)].map(v=>bn(v,cg(vv(M,N),nh(-1,vv(P,N)),vv(P,Q)))))([0,1],[3,5],[7,-2],[4,4])
+E $«MN» - «PN» + «PQ» = «MN» + «NP» + «PQ» = «MQ»$.
+#TH t2 GQ
+N vẽ hình không cho thêm dữ kiện
+Q Cho tam giác ABC và điểm M thuộc cạnh BC sao cho $MB = 4MC$. Khẳng định nào sau đây đúng?
+* $«AM» = \dfrac{1}{5}«AB» + \dfrac{4}{5}«AC»$
+- $«AM» = \dfrac{4}{5}«AB» + \dfrac{1}{5}«AC»$
+- $«AM» = \dfrac{1}{4}«AB» + \dfrac{3}{4}«AC»$
+- $«AM» = «AB» + \dfrac{4}{5}«AC»$
+V ((b,c)=>[[.2,.8],[.8,.2],[.25,.75],[1,.8]].map(([x,y])=>bn(cg(nh(x,b),nh(y,c)),cg(b,nh(.8,vv(b,c))))))([-1,-6],[4,-5])
+E $«BM» = \dfrac{4}{5}«BC»$ nên $«AM» = «AB» + \dfrac{4}{5}(«AC» - «AB») = \dfrac{1}{5}«AB» + \dfrac{4}{5}«AC»$. Phương án @2 ứng với $MC = 4MB$.
+#TH t3 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 2)$, $B(3; 5)$, $C(7; m)$. Ba điểm A, B, C thẳng hàng khi $m$ bằng
+* $11$
+- $9$
+- $8$
+- $-2$
+V ints(m=>cp([2,3],[6,m-2]),-30,30)[0]
+E $«AB» = (2; 3)$, $«AC» = (6; m - 2)$. Hai vectơ cùng phương khi $«AC» = 3«AB»$, tức là $m - 2 = 9$, $m = 11$. Phương án @4 ứng với $«AB» ⊥ «AC»$.
+#VD t4 GQ
+N vẽ hình đúng tỉ lệ sẽ lộ số đo góc
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(1; 1)$, $B(3; 2)$, $C(2; 4)$. Số đo góc BAC bằng
+* $45°$
+- $60°$
+- $135°$
+- $30°$
+V rd(Math.acos(tvh([2,1],[1,3])/dd([2,1])/dd([1,3]))*180/Math.PI,6)
+E $«AB» = (2; 1)$, $«AC» = (1; 3)$. $cos A = \dfrac{2 + 3}{√{5} · √{10}} = \dfrac{5}{5√{2}} = \dfrac{√{2}}{2}$ nên $<BAC> = 45°$.
+#VD t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ vuông góc với nhau, $|«a»| = 3$, $|«b»| = 4$. Độ dài của vectơ $2«a» - «b»$ bằng
+* $2√{13}$
+- $2√{5}$
+- $2$
+- $10$
+V [2*Math.sqrt(13),2*Math.sqrt(5),2,10].map(x=>ok(x,dd(cg([6,0],[0,-4]))))
+E $|2«a» - «b»|^2 = 4«a»^2 - 4«a» · «b» + «b»^2 = 36 - 0 + 16 = 52$ nên độ dài bằng $√{52} = 2√{13}$. Phương án @3 lấy $2 · 3 - 4$; phương án @4 lấy $2 · 3 + 4$.
+#VD t5 GQ
+N hình vẽ sẽ lộ vị trí điểm M
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 2)$, $B(5; 4)$. Điểm M thuộc trục tung và cách đều hai điểm A, B có toạ độ là
+* $(0; 9)$
+- $(9; 0)$
+- $(0; 3)$
+- $(0; -9)$
+V [[0,9],[9,0],[0,3],[0,-9]].map(M=>M[0]===0&&ok(dist(...M,1,2),dist(...M,5,4)))
+E Gọi $M(0; m)$. $MA^2 = MB^2$ khi $1 + (m - 2)^2 = 25 + (m - 4)^2$, tức là $5 - 4m = 41 - 8m$, $m = 9$. Vậy $M(0; 9)$.
+#TH t6 MH,GQ tt
+Q Một vật đứng yên dưới tác dụng của ba lực $\vec{F_1}$, $\vec{F_2}$, $\vec{F_3}$. Trong mặt phẳng toạ độ $Oxy$ (các toạ độ tính theo niutơn), $\vec{F_1} = (3; 4)$, $\vec{F_2} = (-8; 8)$. Độ lớn của lực $\vec{F_3}$ bằng
+* $13$ N
+- $17$ N
+- $7$ N
+- $12$ N
+V dd(cg([3,4],[-8,8]))
+E Vật đứng yên nên $\vec{F_1} + \vec{F_2} + \vec{F_3} = «0»$. Suy ra $\vec{F_3} = -(\vec{F_1} + \vec{F_2}) = -(-5; 12) = (5; -12)$. Độ lớn là $√{5^2 + 12^2} = 13$ (N).
+#VD t1 GQ
+Q Cho hình vuông ABCD có cạnh bằng $2$ như hình bên. Độ dài của vectơ $2«AC» - «AB»$ bằng
+F {p:{A:[0,0,'sw'],B:[0,2.4,'nw'],C:[2.4,2.4,'ne'],D:[2.4,0,'se']},sg:['B C','C D','D A'],vc:['A B','A C'],tx:[[1.2,-0.27,'2']],u:52}
+* $2√{5}$
+- $4√{2} - 2$
+- $2$
+- $4$
+V [2*Math.sqrt(5),4*Math.sqrt(2)-2,2,4].map(x=>ok(x,dd(cg([4,4],[0,-2]))))
+E $2«AC» - «AB» = 2(«AB» + «AD») - «AB» = «AB» + 2«AD»$. Vì $«AB» ⊥ «AD»$ nên $|«AB» + 2«AD»|^2 = AB^2 + 4AD^2 = 4 + 16 = 20$. Vậy độ dài bằng $2√{5}$.
+#VD t5 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(2; 5)$, $B(-1; -1)$, $C(6; 3)$ như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.2,7.4,-1.9,6.2],O:'ne',p:{A:[2,5,'n'],B:[-1,-1,'sw'],C:[6,3,'e']},sg:['A B','B C','C A'],xt:[2,6],yt:[3,5],u:32}
++ Tam giác ABC vuông tại A. || $«AB» = (-3; -6)$, $«AC» = (4; -2)$ nên $«AB» · «AC» = -12 + 12 = 0$.
++ Tâm đường tròn ngoại tiếp tam giác ABC là $I\left(\dfrac{5}{2}; 1\right)$. || Tam giác vuông tại A nên tâm là trung điểm của BC: $\left(\dfrac{-1 + 6}{2}; \dfrac{-1 + 3}{2}\right)$.
++ Diện tích tam giác ABC bằng $15$. || $AB = 3√{5}$, $AC = 2√{5}$ nên $S = \dfrac{1}{2} · 3√{5} · 2√{5} = 15$.
+- Tứ giác ABDC là hình chữ nhật khi $D(3; 3)$. || $«CD» = «AB» = (-3; -6)$ nên $D(6 - 3; 3 - 6)$, tức là $D(3; -3)$.
+V ((A,B,C)=>[tvh(vv(A,B),vv(A,C))===0,[A,B,C].every(P=>ok(dist(...P,2.5,1),dist(...A,2.5,1))),ok(dt([A,B,C]),15),bn(cg(B,C,nh(-1,A)),[3,3])])([2,5],[-1,-1],[6,3])
+#VD t6 MH,GQ tt
+Q Trên mặt phẳng toạ độ $Oxy$ (đơn vị trên mỗi trục là kilômét), tàu thứ nhất xuất phát từ $O(0; 0)$ với vận tốc $\vec{v_1} = (3; 4)$, cùng lúc đó tàu thứ hai xuất phát từ $B(10; 0)$ với vận tốc $\vec{v_2} = (-2; 4)$ (vận tốc tính theo giờ). Hai tàu chuyển động thẳng đều. Xét tính đúng sai của các khẳng định sau:
++ Tốc độ của tàu thứ nhất là $5$ km/h. || $|\vec{v_1}| = √{3^2 + 4^2} = 5$ (km/h).
+- Tốc độ của tàu thứ hai là $2$ km/h. || $|\vec{v_2}| = √{(-2)^2 + 4^2} = 2√{5}$ (km/h).
++ Hai tàu gặp nhau sau $2$ giờ. || Sau $t$ giờ, tàu thứ nhất ở $(3t; 4t)$, tàu thứ hai ở $(10 - 2t; 4t)$. Hai tàu gặp nhau khi $3t = 10 - 2t$, $t = 2$.
++ Đến lúc hai tàu gặp nhau, tàu thứ nhất đã đi được $10$ km. || $5 · 2 = 10$ (km).
+V ((p,q)=>[ok(dd(p),5),ok(dd(q),2),bn(nh(2,p),cg([10,0],nh(2,q))),ok(2*dd(p),10)])([3,4],[-2,4])
+#VD t2 GQ
+Q Trong mặt phẳng toạ độ $Oxy$, cho $«a» = (2; 1)$, $«b» = (1; -3)$, $«c» = (8; -3)$. Biết $«c» = x«a» + y«b»$. Tính $x + y$.
+A 5
+V ((T)=>T[0])(ints(x=>x,-10,10).concat(0).flatMap(x=>ints(y=>2*x+y===8&&x-3*y===-3,-10,10).map(y=>x+y)))
+E Ta có hệ ${{2x + y = 8 | x - 3y = -3}}$. Giải hệ được $x = 3$, $y = 2$. Vậy $x + y = 5$.
+#TH t4 GQ
+N chỉ cần thay số vào định nghĩa
+Q Tam giác ABC có $AB = 6$, $AC = 5$, $<A> = 120°$. Tính $«AB» · «AC»$.
+A -15
+V rd(30*cd(120),6)
+E $«AB» · «AC» = 6 · 5 · cos 120° = 30 · \left(-\dfrac{1}{2}\right) = -15$.
+#VD t5 GQ
+N hình vẽ sẽ lộ vị trí trực tâm
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(2; 4)$, $B(0; 0)$, $C(6; 0)$. Tính tung độ của trực tâm H của tam giác ABC.
+A 2
+V ints(y=>tvh([2,y],[4,-4])===0,-20,20)[0]
+E BC nằm trên trục hoành nên $AH ⊥ BC$ khi H có hoành độ bằng $2$. Gọi $H(2; y)$. $«BH» = (2; y)$, $«AC» = (4; -4)$.
+E $«BH» · «AC» = 8 - 4y = 0$ nên $y = 2$.
+#VD t6 MH,GQ tt
+Q Một máy kéo tác dụng lực không đổi có độ lớn $500$ N lên một khúc gỗ, làm khúc gỗ chuyển động thẳng một đoạn dài $8$ m. Biết công của lực kéo bằng $2000$ J. Hỏi lực kéo tạo với hướng chuyển động của khúc gỗ một góc bao nhiêu độ?
+A 60
+V rd(Math.acos(2000/500/8)*180/Math.PI,6)
+E Gọi $α$ là góc cần tìm. $500 · 8 · cos α = 2000$ nên $cos α = \dfrac{1}{2}$. Vậy $α = 60°$.
+
+## gioi DACBBDCA bài toán tổng hợp nâng cao về vectơ, tập hợp điểm, cực trị và vận dụng thực tế.
+#TH t1 TD
+N đúng với mọi vị trí của bốn điểm
+Q Cho bốn điểm A, B, C, D phân biệt. Đẳng thức $«AB» = «CD»$ tương đương với khẳng định nào sau đây?
+* Hai đoạn thẳng AD và BC có trung điểm trùng nhau.
+- Hai đoạn thẳng AC và BD có trung điểm trùng nhau.
+- Hai đoạn thẳng AB và CD có trung điểm trùng nhau.
+- Hai đoạn thẳng AB và CD có độ dài bằng nhau.
+V ((T)=>[(a,b,c,d)=>bn(cg(a,d),cg(b,c)),(a,b,c,d)=>bn(cg(a,c),cg(b,d)),(a,b,c,d)=>bn(cg(a,b),cg(c,d)),(a,b,c,d)=>ok(dist(...a,...b),dist(...c,...d))].map(f=>T.every(q=>f(...q)===bn(vv(q[0],q[1]),vv(q[2],q[3])))))([[[0,0],[4,1],[1,3],[5,4]],[[0,0],[4,1],[5,4],[1,3]],[[0,0],[4,0],[2,2],[2,-2]],[[0,0],[1,0],[2,0],[3,0]]])
+E Gọi I là trung điểm của AD, J là trung điểm của BC. $«AB» = «AI» + «IJ» + «JB»$ và $«CD» = «CJ» + «JI» + «ID»$. Vì $«AI» = «ID»$, $«JB» = «CJ»$ nên $«AB» - «CD» = 2«IJ»$. Vậy $«AB» = «CD»$ khi và chỉ khi I trùng J.
+#VD t5 GQ,TD
+N hình vẽ sẽ lộ vị trí điểm M
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 2)$, $B(4; -1)$. Điểm M thuộc trục hoành sao cho $MA + MB$ nhỏ nhất có toạ độ là
+* $(3; 0)$
+- $(2; 0)$
+- $(7; 0)$
+- $\left(\dfrac{5}{2}; 0\right)$
+V ((f)=>[3,2,7,2.5].map(x=>[...Array(401).keys()].every(i=>f(x)<=f(i/20-10)+1e-9)))(x=>dist(x,0,1,2)+dist(x,0,4,-1))
+E A và B nằm khác phía đối với trục hoành nên $MA + MB ≥ AB$, dấu bằng xảy ra khi M thuộc đoạn AB. Gọi $M(x; 0)$, $«AM» = (x - 1; -2)$, $«AB» = (3; -3)$ cùng phương nên $x - 1 = 2$, $x = 3$.
+#VD t2 GQ,TD
+Q Cho tam giác ABC. Gọi M là trung điểm của AB, N là điểm thuộc cạnh AC sao cho $NC = 2NA$, K là trung điểm của MN (hình bên). Khẳng định nào sau đây đúng?
+F ((A,B,C)=>{const M=[(A[0]+B[0])/2,A[1]/2],N=[A[0]+(C[0]-A[0])/3,A[1]*2/3];return {p:{A:[...A,'n'],B:[...B,'sw'],C:[...C,'se'],M:[...M,'nw'],N:[...N,'ne'],K:[(M[0]+N[0])/2,(M[1]+N[1])/2,'s']},sg:['A B','B C','C A','M N'],vc:['A K'],u:58}})([1.5,2.9],[0,0],[4.8,0])
+* $«AK» = \dfrac{1}{4}«AB» + \dfrac{1}{6}«AC»$
+- $«AK» = \dfrac{1}{2}«AB» + \dfrac{1}{3}«AC»$
+- $«AK» = \dfrac{1}{4}«AB» + \dfrac{1}{3}«AC»$
+- $«AK» = \dfrac{1}{4}«AB» - \dfrac{1}{6}«AC»$
+V ((b,c)=>[[1/4,1/6],[1/2,1/3],[1/4,1/3],[1/4,-1/6]].map(([x,y])=>bn(cg(nh(x,b),nh(y,c)),nh(.5,cg(nh(.5,b),nh(1/3,c))))))([-1,-6],[4,-5])
+E K là trung điểm của MN nên $«AK» = \dfrac{1}{2}(«AM» + «AN»)$. Mà $«AM» = \dfrac{1}{2}«AB»$, $«AN» = \dfrac{1}{3}«AC»$. Vậy $«AK» = \dfrac{1}{4}«AB» + \dfrac{1}{6}«AC»$.
+#VD t4 GQ
+Q Cho hai vectơ $«a»$, $«b»$ có $|«a»| = |«b»| = 1$ và $|«a» + «b»| = √{3}$. Độ dài của vectơ $3«a» - 4«b»$ bằng
+* $√{13}$
+- $√{37}$
+- $5$
+- $13$
+V ((t)=>[Math.sqrt(13),Math.sqrt(37),5,13].map(x=>ok(x,Math.sqrt(9+16-24*t))))((3-2)/2)
+E $|«a» + «b»|^2 = 2 + 2«a» · «b» = 3$ nên $«a» · «b» = \dfrac{1}{2}$. Do đó $|3«a» - 4«b»|^2 = 9 - 24 · \dfrac{1}{2} + 16 = 13$, độ dài bằng $√{13}$. Phương án @2 sai dấu của tích vô hướng.
+#VD t5 GQ,TD
+N mô tả tập hợp điểm, vẽ hình sẽ lộ đáp án
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(-2; 0)$, $B(2; 0)$. Tập hợp các điểm M thoả mãn $«MA» · «MB» = 5$ là
+* đường tròn tâm O, bán kính $3$.
+- đường tròn tâm O, bán kính $9$.
+- đường tròn tâm O, bán kính $1$.
+- đường tròn đường kính AB.
+V [3,9,1,2].map(r=>[10,77,200].every(d=>ok(tvh(vv([r*cd(d),r*sd(d)],[-2,0]),vv([r*cd(d),r*sd(d)],[2,0])),5)))
+E O là trung điểm của AB nên $«MA» · «MB» = («MO» + «OA») · («MO» - «OA») = MO^2 - OA^2 = MO^2 - 4$. Do đó $MO^2 = 9$, $MO = 3$. Vậy M thuộc đường tròn tâm O, bán kính $3$.
+#VD t6 MH,GQ tt
+Q Trên một tấm ván mỏng (coi như không có trọng lượng) có hệ trục toạ độ $Oxy$ (đơn vị trên mỗi trục là đềximét), người ta đặt ba vật khối lượng $1$ kg, $2$ kg, $3$ kg lần lượt tại $A(0; 0)$, $B(6; 0)$, $C(0; 9)$. Khối tâm M của hệ được xác định bởi $«MA» + 2«MB» + 3«MC» = «0»$. Toạ độ của M là
+* $(2; 4,5)$
+- $(2; 3)$
+- $(12; 27)$
+- $(1; 4,5)$
+V [[2,4.5],[2,3],[12,27],[1,4.5]].map(M=>bn(cg(vv(M,[0,0]),nh(2,vv(M,[6,0])),nh(3,vv(M,[0,9]))),[0,0]))
+E Gọi $M(x; y)$. $«MA» + 2«MB» + 3«MC» = (12 - 6x; 27 - 6y) = (0; 0)$ nên $x = 2$, $y = 4,5$. Phương án @2 là trọng tâm của tam giác ABC.
+#TH t3 GQ
+N vẽ hình sẽ lộ toạ độ điểm D
+Q Trong mặt phẳng toạ độ $Oxy$, cho hình bình hành ABCD có $A(1; 3)$, $B(4; 5)$ và tâm $I(3; 2)$. Toạ độ của điểm D là
+* $(2; -1)$
+- $(5; 1)$
+- $(-1; -3)$
+- $(2; 1)$
+V [[2,-1],[5,1],[-1,-3],[2,1]].map(D=>bn(cg(D,[4,5]),[6,4]))
+E I là trung điểm của BD nên $D(2 · 3 - 4; 2 · 2 - 5)$, tức là $D(2; -1)$. Phương án @2 là toạ độ của điểm C.
+#VD t4 GQ
+N vẽ hình sẽ lộ toạ độ điểm H
+Q Trong mặt phẳng toạ độ $Oxy$, cho tam giác ABC có $A(-1; 7)$, $B(-3; -4)$, $C(5; 0)$. Chân đường cao H kẻ từ A của tam giác ABC có toạ độ là
+* $(3; -1)$
+- $(1; -2)$
+- $(-1; -3)$
+- $(-1; 0)$
+V ((A,B,C)=>[[3,-1],[1,-2],[-1,-3],[-1,0]].map(H=>cp(vv(B,H),vv(B,C))&&tvh(vv(A,H),vv(B,C))===0))([-1,7],[-3,-4],[5,0])
+E $«BC» = (8; 4) = 4(2; 1)$. H thuộc đường thẳng BC nên $«BH» = t(2; 1)$, $H(-3 + 2t; -4 + t)$ và $«AH» = (2t - 2; t - 11)$.
+E $AH ⊥ BC$ khi $2(2t - 2) + (t - 11) = 0$, tức là $5t = 15$, $t = 3$. Vậy $H(3; -1)$. Phương án @2 là trung điểm của BC.
+#VD t5 GQ
+Q Cho tam giác đều ABC có cạnh bằng $6$. Lấy điểm M thuộc cạnh BC, N thuộc cạnh CA, P thuộc cạnh AB sao cho $BM = 2$, $CN = 4$ và $AM ⊥ PN$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F ((s)=>{const h=3*Math.sqrt(3),A=[3,h],f=p=>[p[0]*s,p[1]*s],t=(a,b)=>[a[0]+b[0],a[1]+b[1]],k=1.6/6,P=[3-3*k,h-h*k],N=[4,h*2/3],M=[2,0],d=[M[0]-3,-h],u=((P[0]-3)*d[0]+(P[1]-h)*d[1])/(d[0]**2+d[1]**2);return {p:{A:[...f(A),'n'],B:[0,0,'sw'],C:[...f([6,0]),'se'],M:[...f(M),'s'],N:[...f(N),'ne'],P:[...f(P),'nw'],K:f([3+u*d[0],h+u*d[1]])},sg:['A B','B C','C A','A M','P N'],an:['N K M v'],u:60}})(0.62)
++ $«AM» = \dfrac{2}{3}«AB» + \dfrac{1}{3}«AC»$. || $«AM» = «AB» + \dfrac{1}{3}«BC» = «AB» + \dfrac{1}{3}(«AC» - «AB»)$.
++ $«AB» · «AC» = 18$. || $6 · 6 · cos 60° = 18$.
++ $AM = 2√{7}$. || $AM^2 = \dfrac{4}{9} · 36 + \dfrac{4}{9} · 18 + \dfrac{1}{9} · 36 = 16 + 8 + 4 = 28$.
+- $AP = 2$. || Đặt $«AP» = k«AB»$, $«PN» = \dfrac{1}{3}«AC» - k«AB»$. Từ $«AM» · «PN» = 4 - 24k + 4 - 6k = 0$ được $k = \dfrac{4}{15}$ nên $AP = 1,6$.
+V ((b,c)=>{const m=cg(nh(2/3,b),nh(1/3,c)),n=nh(1/3,c),k=tvh(m,n)/tvh(m,b);return [bn(m,cg(b,nh(1/3,vv(b,c)))),ok(tvh(b,c),18),ok(dd(m),2*Math.sqrt(7)),ok(6*k,2)]})([-3,-3*Math.sqrt(3)],[3,-3*Math.sqrt(3)])
+#VD t6 MH,GQ tt
+Q Trên mặt phẳng toạ độ $Oxy$ (đơn vị trên mỗi trục là kilômét), tàu thứ nhất xuất phát từ $O(0; 0)$ với vận tốc $\vec{v_1} = (6; 8)$, cùng lúc đó tàu thứ hai xuất phát từ $B(10; 5)$ với vận tốc $\vec{v_2} = (3; 4)$ (vận tốc tính theo giờ). Hai tàu chuyển động thẳng đều. Xét tính đúng sai của các khẳng định sau:
++ Hai tàu chuyển động cùng hướng. || $\vec{v_1} = 2\vec{v_2}$ và $2 > 0$ nên hai vectơ vận tốc cùng hướng.
++ Tốc độ của tàu thứ nhất gấp đôi tốc độ của tàu thứ hai. || $|\vec{v_1}| = 10$, $|\vec{v_2}| = 5$ (km/h).
+- Sau $1$ giờ, hai tàu cách nhau $5$ km. || Hai tàu ở $(6; 8)$ và $(13; 9)$, cách nhau $√{7^2 + 1^2} = 5√{2}$ (km).
++ Khoảng cách nhỏ nhất giữa hai tàu là $5$ km. || Sau $t$ giờ, bình phương khoảng cách là $(10 - 3t)^2 + (5 - 4t)^2 = 25t^2 - 100t + 125 = 25(t - 2)^2 + 25 ≥ 25$; dấu bằng xảy ra khi $t = 2$.
+V ((p,q)=>{const d=t=>dd(vv(nh(t,p),cg([10,5],nh(t,q))));return [cp(p,q)&&tvh(p,q)>0,ok(dd(p),2*dd(q)),ok(d(1),5),ok(Math.min(...[...Array(1001).keys()].map(i=>d(i/100))),5)]})([6,8],[3,4])
+#VD t2 GQ,TD
+N điểm M thay đổi trên trục hoành, hình không giúp thêm
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 2)$, $B(3; 4)$, $C(6; 5)$. Điểm M thay đổi trên trục hoành. Tìm giá trị nhỏ nhất của $|«MA» + «MB» + 2«MC»|$.
+A 16
+V Math.min(...[...Array(401).keys()].map(i=>rd(dd(cg(...[[1,2],[3,4],[6,5],[6,5]].map(p=>vv([i/20-10,0],p)))),6)))
+E Gọi $M(t; 0)$. $«MA» + «MB» + 2«MC» = (1 - t + 3 - t + 12 - 2t; 2 + 4 + 10) = (16 - 4t; 16)$.
+E Độ dài bằng $√{(16 - 4t)^2 + 16^2} ≥ 16$, dấu bằng xảy ra khi $t = 4$. Vậy giá trị nhỏ nhất là $16$.
+#VD t4 GQ
+N hình vẽ không cho thêm dữ kiện
+Q Tam giác ABC có $AB = 4$, $AC = 6$ và trung tuyến $AM = 4$. Tính $«AB» · «AC»$.
+A 6
+V (4*16-16-36)/2
+E $2«AM» = «AB» + «AC»$ nên $4AM^2 = AB^2 + AC^2 + 2«AB» · «AC»$, tức là $64 = 16 + 36 + 2«AB» · «AC»$. Vậy $«AB» · «AC» = 6$.
+#TH t3 GQ
+N hình vẽ sẽ lộ vị trí điểm C
+Q Trong mặt phẳng toạ độ $Oxy$, cho $A(1; 1)$, $B(5; 3)$. Điểm C thuộc trục tung sao cho tam giác ABC vuông tại A. Tính tung độ của điểm C.
+A 3
+V ints(c=>tvh([4,2],[-1,c-1])===0,-20,20)[0]
+E Gọi $C(0; c)$. $«AB» = (4; 2)$, $«AC» = (-1; c - 1)$. Tam giác vuông tại A khi $-4 + 2(c - 1) = 0$, tức là $c = 3$.
+#VDC t6 MH,GQ tt
+Q Trên bản đồ có hệ trục toạ độ $Oxy$ (đơn vị trên mỗi trục là kilômét), trục hoành là bờ biển, hai khu nghỉ dưỡng ở $A(0; 2)$ và $B(11; 4)$. Người ta làm một con đường từ A thẳng đến điểm M trên bờ biển, đi dọc bờ biển theo đoạn MN dài $3$ km (N ở phía bên phải M) rồi đi thẳng từ N đến B như hình bên. Độ dài ngắn nhất của con đường AMNB là bao nhiêu kilômét?
+F {ax:[-0.9,12.3,-1,5],p:{A:[0,2,'w'],B:[11,4,'n'],M:[2,0,'s'],N:[5,0,'s']},sg:['A M','N B'],vc:['M N'],yt:[4],xt:[11],u:26}
+A 13
+V rd(Math.min(...[...Array(1601).keys()].map(i=>3+dist(0,2,i/200,0)+dist(i/200+3,0,11,4))),4)
+E Lấy $A'(3; 2)$ sao cho $\overrightarrow{AA'} = «MN» = (3; 0)$ thì $AMNA'$ là hình bình hành nên $AM = A'N$. Gọi $B'(11; -4)$ là điểm đối xứng với B qua trục hoành, $NB = NB'$.
+E Độ dài con đường là $AM + MN + NB = 3 + A'N + NB' ≥ 3 + A'B'$. Ta có $\overrightarrow{A'B'} = (8; -6)$ nên $A'B' = 10$.
+E Dấu bằng xảy ra khi N là giao điểm của $A'B'$ với trục hoành. Vậy độ dài ngắn nhất là $3 + 10 = 13$ (km).

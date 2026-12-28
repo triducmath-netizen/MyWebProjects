@@ -1,0 +1,332 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 7. Thứ tự thực hiện các phép tính",
+  "exams": [
+    {
+      "slug": "toan6-bai7-thu-tu-thuc-hien-cac-phep-tinh-gioi-01",
+      "title": "Bài 7. Thứ tự thực hiện các phép tính — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): biểu thức nhiều dấu ngoặc có chữ, đặt dấu ngoặc để đạt giá trị cho trước, tìm số chưa biết ở số mũ và bài toán chi phí.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị biểu thức số",
+          "kien_thuc": "Biểu thức có luỹ thừa và các dấu ngoặc",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Kí hiệu $a \\ast b = a^2 - 2 \\cdot b$ với $a$, $b$ là các số tự nhiên và $a^2 \\ge  2b$. Giá trị của $(5 \\ast 8) \\ast 10$ là",
+          "options": [
+            "$9$",
+            "$81$",
+            "$61$",
+            "$5$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "((o)=>o(o(5,8),10))((a,b)=>a*a-2*b)",
+          "explanation": "$5 \\ast 8 = 5^2 - 2 \\cdot 8 = 25 - 16 = 9$. Sau đó $9 \\ast 10 = 9^2 - 2 \\cdot 10 = 81 - 20 = 61$. Phương án A dừng ở bước thứ nhất. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số chưa biết trong biểu thức",
+          "kien_thuc": "Biến đổi ngược theo thứ tự thực hiện phép tính",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải biến đổi ngược nhiều bước rồi viết số thành bình phương",
+          "prompt": "Số tự nhiên $x$ thoả mãn $2 \\cdot [70 - (x - 3)^2] = 90$ và $x > 3$ là",
+          "options": [
+            "$8$",
+            "$5$",
+            "$28$",
+            "$10$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(4,99).find(x=>2*(70-(x-3)**2)===90)})()",
+          "explanation": "$70 - (x - 3)^2 = 45$ nên $(x - 3)^2 = 25 = 5^2$. Suy ra $x - 3 = 5$, $x = 8$. Phương án B là giá trị của $x - 3$; phương án C quên bình phương. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đặt dấu ngoặc, so sánh biểu thức",
+          "kien_thuc": "Vai trò của dấu ngoặc trong biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có thể đặt thêm dấu ngoặc vào biểu thức $60 : 2 + 4 \\cdot 3$ để được giá trị nào sau đây?",
+          "options": [
+            "$90$",
+            "$102$",
+            "$36$",
+            "$54$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[102,90,36,54][([102,90,36,54].map(v=>[(60/2+4)*3,60/(2+4)*3,60/(2+4*3),60/((2+4)*3),60/2+4*3].includes(v))).indexOf(true)]",
+          "explanation": "$(60 : 2 + 4) \\cdot 3 = 34 \\cdot 3 = 102$. Các cách khác: $60 : (2 + 4) \\cdot 3 = 30$; $60 : 2 + 4 \\cdot 3 = 42$; $60 : (2 + 4 \\cdot 3)$ và $60 : [(2 + 4) \\cdot 3]$ không chia hết. Vậy chỉ có $102$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính giá trị biểu thức chứa chữ",
+          "kien_thuc": "Thay giá trị của chữ vào biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $a \\cdot b = 24$ và $a \\cdot c = 16$. Giá trị của biểu thức $[a \\cdot (b + c) - 4] : 6^2$ là",
+          "options": [
+            "$6$",
+            "$3$",
+            "$36$",
+            "$1$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(24+16-4)/36",
+          "explanation": "$a \\cdot (b + c) = a \\cdot b + a \\cdot c = 24 + 16 = 40$. Giá trị biểu thức là $(40 - 4) : 36 = 1$. Phương án A lấy $36 : 6$, quên bình phương. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Đặt dấu ngoặc, so sánh biểu thức",
+          "kien_thuc": "Vai trò của dấu ngoặc trong biểu thức",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $A = 100 - 5 \\cdot 2^3$; $B = (100 - 5) \\cdot 2^3$; $C = 100 - (5 \\cdot 2)^3 : 100$. Sắp xếp $A$, $B$, $C$ theo thứ tự từ bé đến lớn, ta được",
+          "options": [
+            "$A; C; B$",
+            "$C; A; B$",
+            "$A; B; C$",
+            "$B; C; A$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$A = 100 - 40 = 60$; $B = 95 \\cdot 8 = 760$; $C = 100 - 1\\,000 : 100 = 90$. Vậy $A < C < B$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết thứ tự thực hiện các phép tính",
+          "kien_thuc": "Quy ước thứ tự thực hiện các phép tính",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết giá trị của biểu thức $N = 84 - [6 \\cdot (2^3 + x) - 18]$ bằng $36$. Phép tính cuối cùng khi tính $N$ là phép trừ, số trừ của phép trừ đó và giá trị của $x$ lần lượt là",
+          "options": [
+            "$48$ và $11$",
+            "$66$ và $3$",
+            "$48$ và $3$",
+            "$36$ và $1$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$N = 84 - [\\ldots] = 36$ nên số trừ là $84 - 36 = 48$. Do đó $6 \\cdot (8 + x) = 48 + 18 = 66$, $8 + x = 11$, $x = 3$. Phương án A dừng ở $8 + x = 11$; phương án B lấy nhầm giá trị $66$ của tích. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập biểu thức cho bài toán thực tế",
+          "kien_thuc": "Viết và tính biểu thức từ tình huống thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một hội trường có $20$ hàng ghế, mỗi hàng $24$ ghế. Buổi họp có $15$ hàng kín chỗ, mỗi hàng còn lại trống $n$ ghế ($n$ như nhau). Biết có $440$ người dự họp, mỗi người ngồi một ghế. Giá trị của $n$ là",
+          "options": [
+            "$16$",
+            "$40$",
+            "$4$",
+            "$8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "24-(440-15*24)/5",
+          "explanation": "Số hàng còn lại là $20 - 15 = 5$ (hàng). Số người ngồi ở mỗi hàng đó là $(440 - 15 \\cdot 24) : 5 = 80 : 5 = 16$ (người). Mỗi hàng trống $24 - 16 = 8$ (ghế). Phương án A là số người ngồi mỗi hàng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Lập biểu thức cho bài toán thực tế",
+          "kien_thuc": "Viết và tính biểu thức từ tình huống thực tế",
+          "nang_luc": [
+            "MH",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một mảnh vườn hình chữ nhật có hai cạnh dài $a$ (m) và $12$ m, ở giữa có bể nước hình vuông cạnh $3$ m (hình vẽ bên). Biểu thức tính diện tích phần đất trồng cây (m$^2$) là",
+          "image": "hinh/bai-07/gioi-cau-08.svg",
+          "options": [
+            "$12 \\cdot (a - 3^2)$",
+            "$12 \\cdot a - 3^2$",
+            "$12 \\cdot a - 4 \\cdot 3$",
+            "$2 \\cdot (12 + a) - 3^2$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Diện tích mảnh vườn là $12 \\cdot a$ (m$^2$), diện tích bể nước là $3^2$ (m$^2$) nên phần đất trồng cây rộng $12 \\cdot a - 3^2$ (m$^2$). Phương án C trừ chu vi của bể. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính giá trị biểu thức chứa chữ",
+          "kien_thuc": "Thay giá trị của chữ vào biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho biểu thức $T = 5 \\cdot [(m - 2)^2 + 3] - 10$ với $m$ là số tự nhiên, $m \\ge  2$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Khi $m = 4$ thì $T = 45$.",
+            "Giá trị nhỏ nhất của $T$ là $5$.",
+            "$T = 85$ khi $m = 6$.",
+            "$T$ luôn chia hết cho $5$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (t=>[t(4)===45,Math.min(...rg(2,40).map(t))===5,t(6)===85,rg(2,40).every(m=>t(m)%5===0)])(m=>5*((m-2)**2+3)-10)})()",
+          "explanation": "a) Sai. $T = 5 \\cdot (2^2 + 3) - 10 = 35 - 10 = 25$.\nb) Đúng. $(m - 2)^2 \\ge  0$, bằng $0$ khi $m = 2$; khi đó $T = 5 \\cdot 3 - 10 = 5$.\nc) Đúng. $T = 5 \\cdot (4^2 + 3) - 10 = 95 - 10 = 85$.\nd) Đúng. $5 \\cdot [\\ldots]$ và $10$ đều chia hết cho $5$ nên hiệu chia hết cho $5$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lập biểu thức cho bài toán thực tế",
+          "kien_thuc": "Viết và tính biểu thức từ tình huống thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Cước taxi được tính như sau: $1$ km đầu tiên $20$ nghìn đồng; từ sau km thứ $1$ đến km thứ $10$ giá $14$ nghìn đồng/km; từ sau km thứ $10$ giá $12$ nghìn đồng/km. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Đi $6$ km phải trả $90$ nghìn đồng.",
+            "Đi $15$ km phải trả $20 + 14 \\cdot 15$ (nghìn đồng).",
+            "Người trả $182$ nghìn đồng đã đi $13$ km.",
+            "Đi hai chuyến, mỗi chuyến $5$ km, trả ít tiền hơn đi một chuyến $10$ km."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(f=>[f(6)===90,f(15)===20+14*15,f(13)===182,2*f(5)<f(10)])(k=>k<=10?20+(k-1)*14:20+126+(k-10)*12)",
+          "explanation": "a) Đúng. $20 + (6 - 1) \\cdot 14 = 90$ (nghìn đồng).\nb) Sai. Phải trả $20 + 9 \\cdot 14 + (15 - 10) \\cdot 12 = 206$ (nghìn đồng), khác $20 + 14 \\cdot 15 = 230$.\nc) Đúng. $10$ km đầu hết $20 + 9 \\cdot 14 = 146$; $(182 - 146) : 12 = 3$ nên đã đi $10 + 3 = 13$ (km).\nd) Sai. Hai chuyến $5$ km: $2 \\cdot (20 + 4 \\cdot 14) = 152$; một chuyến $10$ km: $146$ (nghìn đồng)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm số chưa biết trong biểu thức",
+          "kien_thuc": "Biến đổi ngược theo thứ tự thực hiện phép tính",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải biến đổi ngược nhiều bước rồi viết số thành luỹ thừa của 2",
+          "prompt": "Tìm số tự nhiên $n$, biết $\\{5 \\cdot [2^n - 6] + 10\\} : 4 = 15$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,12).find(n=>(5*(2**n-6)+10)/4===15)})()",
+          "explanation": "$5 \\cdot [2^n - 6] + 10 = 60$; $5 \\cdot [2^n - 6] = 50$; $2^n - 6 = 10$; $2^n = 16 = 2^4$. Vậy $n = 4$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Đặt dấu ngoặc, so sánh biểu thức",
+          "kien_thuc": "Vai trò của dấu ngoặc trong biểu thức",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy phép tính $1 \\; \\square \\; 2 \\; \\square \\; 3 \\; \\square \\; 4 = n$, mỗi ô trống điền dấu $+$ hoặc dấu $\\cdot$ (không dùng dấu ngoặc). Giá trị lớn nhất của $n$ bằng bao nhiêu?",
+          "answer": [
+            "25"
+          ],
+          "points": 0.5,
+          "verify": "Math.max(...['+','*'].flatMap(a=>['+','*'].flatMap(b=>['+','*'].map(c=>eval('1'+a+'2'+b+'3'+c+'4')))))",
+          "explanation": "Nhân với $1$ không làm tăng giá trị nên giữa $1$ và $2$ đặt dấu $+$. Với $2; 3; 4$: $2 \\cdot 3 \\cdot 4 = 24$ là lớn nhất. Khi đó $n = 1 + 2 \\cdot 3 \\cdot 4 = 25$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính giá trị biểu thức số",
+          "kien_thuc": "Biểu thức có luỹ thừa và các dấu ngoặc",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của biểu thức $(1^2 + 2^2 + 3^2 + \\ldots + 10^2) \\cdot (3^5 - 9^2 \\cdot 3) + 5^2 \\cdot 2$ bằng bao nhiêu?",
+          "answer": [
+            "50"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(1,10).map(k=>k*k))*(3**5-81*3)+50})()",
+          "explanation": "$9^2 \\cdot 3 = 81 \\cdot 3 = 243 = 3^5$ nên $3^5 - 9^2 \\cdot 3 = 0$. Tích thứ nhất bằng $0$, giá trị biểu thức là $5^2 \\cdot 2 = 50$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Lập biểu thức cho bài toán thực tế",
+          "kien_thuc": "Viết và tính biểu thức từ tình huống thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhóm bạn góp tiền mua quà. Nếu mỗi bạn góp $30$ nghìn đồng thì thừa $40$ nghìn đồng, nếu mỗi bạn góp $25$ nghìn đồng thì vừa đủ. Món quà có giá bao nhiêu nghìn đồng?",
+          "answer": [
+            "200"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,60).find(n=>30*n-40===25*n)*25})()",
+          "explanation": "Mỗi bạn góp bớt đi $5$ nghìn đồng thì tổng số tiền giảm $40$ nghìn đồng nên nhóm có $40 : (30 - 25) = 8$ (bạn). Món quà có giá $25 \\cdot 8 = 200$ (nghìn đồng)."
+        }
+      ]
+    }
+  ]
+}

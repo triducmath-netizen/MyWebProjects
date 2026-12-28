@@ -1,0 +1,351 @@
+@chapter Chương IV. Hệ thức lượng trong tam giác vuông
+@topic Ôn tập Chương IV. Hệ thức lượng trong tam giác vuông
+@file on-tap-chuong-4
+@slug on-tap-chuong-4
+@hinh on-tap-chuong-4
+@t1 Tỉ số lượng giác của góc nhọn | Định nghĩa sin, côsin, tang, côtang và cách tính
+@t2 Góc đặc biệt, hai góc phụ nhau | Bảng giá trị của góc 30°, 45°, 60°; quan hệ hai góc phụ nhau
+@t3 Hệ thức giữa cạnh và góc trong tam giác vuông | Tính cạnh theo cạnh huyền hoặc cạnh góc vuông kia
+@t4 Giải tam giác vuông, kẻ đường cao | Tính cạnh, góc, diện tích của tam giác và tứ giác
+@t5 Đẳng thức lượng giác và bài toán tổng hợp | Vận dụng bình phương sin cộng bình phương côsin bằng 1 và các hệ thức
+@t6 Bài toán thực tế | Đo chiều cao, khoảng cách, góc trong thực tế
+
+## tb CDABBCAD tỉ số lượng giác, góc đặc biệt, hai góc phụ nhau, hệ thức giữa cạnh và góc và các bài toán thực tế về túp lều, đoạn dốc, cây gãy, bóng nắng.
+#NB t1 TD
+Q Cho tam giác $DEF$ vuông tại $D$ (hình vẽ). Tỉ số $\cos F$ bằng
+F tv(4.5,3,{n:'D F E',an:['D F E -']})
+* $\dfrac{DF}{EF}$
+- $\dfrac{DE}{EF}$
+- $\dfrac{DE}{DF}$
+- $\dfrac{EF}{DF}$
+E Góc $F$ có cạnh kề $DF$, cạnh huyền $EF$ nên $\cos F = \dfrac{DF}{EF}$. Phương án @2 là $\sin F$, phương án @3 là $\tan F$.
+#NB t2 TD
+Q Với mọi góc nhọn $α$, khẳng định nào sau đây đúng?
+* $\tan(90° - α) = \cot α$
+- $\sin(90° - α) = \sin α$
+- $\cos(90° - α) = 1 - \cos α$
+- $\cot(90° - α) = \cot α$
+V [ok(tn(65),1/tn(25)),ok(sn(65),sn(25)),ok(cs(65),1-cs(25)),ok(1/tn(65),1/tn(25))]
+E Hai góc $α$ và $90° - α$ phụ nhau nên tang góc này bằng côtang góc kia: $\tan(90° - α) = \cot α$.
+#NB t2 TD bm
+Q Giá trị của $\cos 45°$ là
+* $\dfrac{\sqrt{2}}{2}$
+- $\dfrac{\sqrt{3}}{2}$
+- $\dfrac{1}{2}$
+- $1$
+V [sq(2)/2,sq(3)/2,1/2,1].map(v=>ok(v,cs(45)))
+E Theo bảng giá trị lượng giác, $\cos 45° = \dfrac{\sqrt{2}}{2}$. Phương án @2 là $\cos 30°$, phương án @3 là $\cos 60°$, phương án @4 là $\tan 45°$.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 9$ cm, $\widehat{C} = 30°$ (hình vẽ). Độ dài cạnh $BC$ là
+F tv(5.2,3,{n:'A C B',ac:'9 cm',an:['A C B 30° 1.1']})
+* $18$ cm
+- $9\sqrt{3}$ cm
+- $4,5$ cm
+- $6\sqrt{3}$ cm
+V [18,9*sq(3),4.5,6*sq(3)].map(v=>ok(v,9/sn(30)))
+E Ta có $AB = BC · \sin C$ nên $BC = \dfrac{9}{\sin 30°} = 18$ (cm). Phương án @2 là độ dài $AC$.
+#TH t1 TD,GQ
+Q Một tam giác vuông có độ dài ba cạnh là $7$ cm, $24$ cm, $25$ cm. Tang của góc nhọn nhỏ nhất bằng
+N Bài cho đủ ba cạnh, học sinh tự vẽ.
+* $\dfrac{7}{24}$
+- $\dfrac{24}{7}$
+- $\dfrac{7}{25}$
+- $\dfrac{24}{25}$
+V 7/24
+E Cạnh huyền dài $25$ cm. Góc nhọn nhỏ nhất đối diện cạnh ngắn nhất $7$ cm và kề với cạnh $24$ cm nên tang của nó bằng $\dfrac{7}{24}$. Phương án @3 là sin của góc đó.
+#TH t5 TD,GQ
+Q Biết rằng $\sin^2 α + \cos^2 α = 1$ với mọi góc nhọn $α$. Nếu $\sin α = 0,8$ thì $\cos α$ bằng
+* $0,6$
+- $0,2$
+- $0,36$
+- $0,4$
+V sq(1-0.64)
+M Phải biến đổi từ đẳng thức đã cho.
+E Ta có $\cos^2 α = 1 - 0,8^2 = 0,36$. Vì $\cos α > 0$ nên $\cos α = 0,6$. Phương án @3 quên lấy căn bậc hai.
+#TH t6 MH,GQ tt
+Q Mặt trước của một túp lều có dạng tam giác cân, chiều cao $1,6$ m, cạnh đáy trên mặt đất dài $4$ m (hình vẽ). Góc $α$ giữa cạnh mái lều và mặt đất (làm tròn đến độ) là
+F {u:80,p:{A:[0,0,'sw'],B:[4,0,'se'],C:[2,1.6,'n'],H:[2,0,'s']},sg:['A B','B C 1','C A 1'],ds:['C H'],an:['C H B v','A B C α'],tx:[[2.33,0.6,'1,6 m']],dm:['A B 4_m -0.55']}
+* $39°$
+- $22°$
+- $53°$
+- $51°$
+V [39,22,53,51].map(v=>v===rd(at(1.6/2)))
+E Đường cao của tam giác cân chia đôi cạnh đáy nên $\tan α = \dfrac{1,6}{2} = 0,8$, suy ra $α ≈ 39°$. Phương án @2 quên chia đôi cạnh đáy.
+#TH t6 MH,GQ tt
+Q Một đoạn đường dốc thẳng dài $120$ m, nghiêng $8°$ so với phương nằm ngang. Đi hết đoạn dốc, người đi xe đạp đã lên cao thêm khoảng (làm tròn đến hàng phần mười)
+N Mô hình một tam giác vuông, học sinh tự vẽ.
+* $16,7$ m
+- $118,8$ m
+- $16,9$ m
+- $15,0$ m
+V rd(120*sn(8),1)
+E Chiều dài dốc là cạnh huyền, độ cao là cạnh đối diện góc $8°$: $120 · \sin 8° ≈ 16,7$ (m). Phương án @2 dùng nhầm côsin, phương án @3 dùng nhầm tang.
+#TH t4 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm, $\widehat{B} = 60°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F tv(2.5,4.33,{ab:'6 cm',an:['A B C 60°']})
++ $\widehat{C} = 30°$. || $\widehat{C} = 90° - 60° = 30°$.
++ $BC = 12$ cm. || $BC = \dfrac{AB}{\cos B} = \dfrac{6}{\cos 60°} = 12$ (cm).
+- $AC = 6\sqrt{2}$ cm. || $AC = AB · \tan B = 6 · \tan 60° = 6\sqrt{3}$ (cm).
+- $\sin C > \sin B$. || $\sin C = \dfrac{1}{2} < \dfrac{\sqrt{3}}{2} = \sin B$.
+V [ok(90-60,30),ok(6/cs(60),12),ok(6*tn(60),6*sq(2)),sn(30)>sn(60)]
+#VD t6 MH,GQ tt
+Q Một cây mọc thẳng đứng bị gió bão làm gãy ngang thân, ngọn cây chạm đất cách gốc $6$ m, phần thân gãy tạo với mặt đất góc $30°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F tv(5.2,3,{n:'G N P',ab:'6 m',an:['G N P 30° 1.1']})
++ Phần thân còn đứng cao $2\sqrt{3}$ m. || $GP = 6 · \tan 30° = 2\sqrt{3}$ (m).
+- Phần thân bị gãy dài $12$ m. || $NP = \dfrac{6}{\cos 30°} = 4\sqrt{3} ≈ 6,9$ (m).
++ Phần thân bị gãy dài gấp đôi phần thân còn đứng. || $\sin 30° = \dfrac{GP}{NP} = \dfrac{1}{2}$ nên $NP = 2GP$.
++ Trước khi gãy, cây cao hơn $10$ m. || Chiều cao cây là $2\sqrt{3} + 4\sqrt{3} = 6\sqrt{3} ≈ 10,4$ (m).
+V [ok(6*tn(30),2*sq(3)),ok(6/cs(30),12),ok(6/cs(30),2*6*tn(30)),6*tn(30)+6/cs(30)>10]
+#TH t2 TD,GQ
+Q Cho tam giác $ABC$ vuông cân tại $A$ (hình vẽ). Tính giá trị của biểu thức $\tan B + \cot C + 2\sin^2 B$.
+F tv(3.4,3.4,{an:['A B C -','B C A -']})
+A 3
+V rd(tn(45)+1/tn(45)+2*sn(45)**2,8)
+E Tam giác vuông cân có $\widehat{B} = \widehat{C} = 45°$. Biểu thức bằng $1 + 1 + 2 · \left(\dfrac{\sqrt{2}}{2}\right)^2 = 3$.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = 12$ cm, $\tan B = \dfrac{5}{12}$ (hình vẽ). Tính độ dài cạnh $BC$ (đơn vị: cm).
+F tv(6,2.5,{ab:'12 cm',an:['A B C - 0.9']})
+A 13
+V sq(144+(12*5/12)**2)
+E Ta có $AC = AB · \tan B = 12 · \dfrac{5}{12} = 5$ (cm). Vậy $BC = \sqrt{12^2 + 5^2} = 13$ (cm).
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ cân tại $A$ có $AB = 10$ cm, $\widehat{BAC} = 120°$ (hình vẽ). Tính khoảng cách từ $A$ đến đường thẳng $BC$ (đơn vị: cm).
+F {u:44,p:{B:[0,0,'sw'],C:[6.928,0,'se'],A:[3.464,2,'n']},sg:['A B 1','B C','C A 1'],an:['B A C 120° 0.4'],tx:[[0.95,1.4,'10 cm']]}
+A 5
+V rd(10*sn(30),8)
+E Vì tam giác cân tại $A$ nên $\widehat{B} = \dfrac{180° - 120°}{2} = 30°$. Kẻ đường cao $AH$, ta có $AH = AB · \sin 30° = 5$ (cm).
+#VD t6 MH,GQ tt
+Q Cùng một thời điểm, một bạn cao $1,6$ m đứng thẳng có bóng trên mặt đất dài $2$ m, còn một cột đèn có bóng dài $15$ m (hình vẽ minh hoạ cột đèn). Cột đèn cao bao nhiêu mét?
+F tv(5,4,{n:'H A B',ab:'15 m',an:['H A B α']})
+A 12
+V rd(15*1.6/2,8)
+E Gọi $α$ là góc giữa tia nắng và mặt đất. Từ bóng của bạn học sinh: $\tan α = \dfrac{1,6}{2} = 0,8$. Chiều cao cột đèn là $15 · 0,8 = 12$ (m).
+
+## kha ACDBCABD biến đổi tỉ số lượng giác, đẳng thức giữa sin và côsin, kẻ đường cao, tính diện tích và bài toán thực tế về tháp nghiêng, bề rộng sông, đài quan sát, chu vi Trái Đất.
+#TH t1 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$ (hình vẽ). Tỉ số nào sau đây bằng $\tan C$?
+F {u:44,p:{B:[0,0,'sw'],C:[6.25,0,'se'],A:[2.25,3,'n'],H:[2.25,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v']}
+* $\dfrac{BH}{AH}$
+- $\dfrac{AH}{BH}$
+- $\dfrac{BH}{AB}$
+- $\dfrac{HC}{AH}$
+V [2.25/3,3/2.25,2.25/3.75,4/3].map(v=>ok(v,3.75/5))
+E Góc $BAH$ và góc $C$ cùng phụ với góc $B$ nên $\widehat{BAH} = \widehat{C}$. Trong tam giác $ABH$ vuông tại $H$: $\tan \widehat{BAH} = \dfrac{BH}{AH}$, vậy $\tan C = \dfrac{BH}{AH}$. Phương án @3 là $\sin C$, phương án @4 là $\cot C$.
+#TH t5 TD,GQ
+Q Biết $\sin^2 α + \cos^2 α = 1$ với mọi góc nhọn $α$. Giá trị của biểu thức $\sin^2 35° + \sin^2 55° + \tan 20° · \tan 70°$ là
+* $2$
+- $1$
+- $0$
+- $3$
+V rd(sn(35)**2+sn(55)**2+tn(20)*tn(70),8)
+M Yêu cầu dùng góc phụ nhau và đẳng thức đã cho.
+E Ta có $\sin 55° = \cos 35°$ nên $\sin^2 35° + \sin^2 55° = 1$. Lại có $\tan 70° = \cot 20°$ nên $\tan 20° · \tan 70° = 1$. Biểu thức bằng $2$.
+#TH t3 TD,GQ
+Q Cho hình chữ nhật $ABCD$ có $AB = 12$ cm, hai đường chéo cắt nhau tại $O$ và $\widehat{AOB} = 120°$ (hình vẽ). Độ dài cạnh $BC$ là
+F {u:42,p:{A:[0,0,'sw'],B:[6,0,'se'],C:[6,3.464,'ne'],D:[0,3.464,'nw'],O:[3,1.732,'n']},sg:['A B','B C','C D','D A','A C','B D'],an:['A O B 120° 0.45'],tx:[[3,-0.5,'12 cm']]}
+* $4\sqrt{3}$ cm
+- $12\sqrt{3}$ cm
+- $6$ cm
+- $8\sqrt{3}$ cm
+V [4*sq(3),12*sq(3),6,8*sq(3)].map(v=>ok(v,12*tn(30)))
+E Tam giác $AOB$ cân tại $O$ nên $\widehat{OAB} = \dfrac{180° - 120°}{2} = 30°$. Trong tam giác $ABC$ vuông tại $B$: $BC = AB · \tan 30° = 12 · \dfrac{\sqrt{3}}{3} = 4\sqrt{3}$ (cm). Phương án @4 là độ dài đường chéo.
+#VD t5 TD,GQ
+Q Cho góc nhọn $α$ có $\cos α = \dfrac{5}{13}$. Giá trị của biểu thức $13\sin α + 5\tan α$ là
+* $24$
+- $17$
+- $12$
+- $29$
+V rd(13*sn(ac(5/13))+5*tn(ac(5/13)),8)
+M Góc ẩn, phải dựng tam giác vuông có cạnh 5, 12, 13.
+E Xét tam giác vuông có góc nhọn $α$, cạnh kề $5$, cạnh huyền $13$ thì cạnh đối là $\sqrt{13^2 - 5^2} = 12$. Do đó $\sin α = \dfrac{12}{13}$, $\tan α = \dfrac{12}{5}$ và biểu thức bằng $12 + 12 = 24$.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có đường cao $AH$ ($H$ nằm giữa $B$ và $C$), $HB = 3$ cm, $HC = 6\sqrt{3}$ cm, $\widehat{HAC} = 60°$ (hình vẽ). Độ dài cạnh $AB$ là
+F {u:30,p:{B:[0,0,'sw'],C:[13.392,0,'se'],A:[3,6,'n'],H:[3,0,'s']},sg:['A B','B C','C A','A H'],an:['A H C v','H A C 60° 0.9'],tx:[[1.4,-0.8,'3 cm'],[8,-0.8,'6√3 cm']]}
+* $3\sqrt{5}$ cm
+- $9$ cm
+- $6$ cm
+- $3\sqrt{37}$ cm
+V [3*sq(5),9,6,3*sq(37)].map(v=>ok(v,sq(9+(6*sq(3)/tn(60))**2)))
+E Trong tam giác $AHC$ vuông tại $H$: $AH = HC · \cot 60° = 6\sqrt{3} · \dfrac{\sqrt{3}}{3} = 6$ (cm). Trong tam giác $AHB$: $AB = \sqrt{3^2 + 6^2} = 3\sqrt{5}$ (cm). Phương án @3 là độ dài $AH$; phương án @4 do lấy nhầm $AH = HC · \tan 60°$.
+#TH t4 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 10$ cm, $AC = 7$ cm (hình vẽ). Số đo góc $B$ (làm tròn đến độ) là
+F tv(4.285,4.2,{ac:'7 cm',bc:'10 cm',an:['A B C -']})
+* $44°$
+- $46°$
+- $35°$
+- $55°$
+V [44,46,35,55].map(v=>v===rd(as(0.7)))
+E Ta có $\sin B = \dfrac{AC}{BC} = 0,7$, suy ra $\widehat{B} ≈ 44°$. Phương án @2 là số đo góc $C$, phương án @3 dùng nhầm tang.
+#VD t6 MH,GQ tt
+Q Một toà tháp cổ bị nghiêng. Thân tháp dài $55$ m, đỉnh tháp lệch $4$ m theo phương ngang so với đường thẳng đứng đi qua chân tháp. Thân tháp nghiêng so với phương thẳng đứng một góc khoảng (làm tròn đến độ)
+N Mô hình tam giác vuông có góc rất nhỏ, học sinh tự vẽ.
+* $4°$
+- $86°$
+- $7°$
+- $14°$
+V [4,86,7,14].map(v=>v===rd(as(4/55)))
+E Thân tháp là cạnh huyền $55$ m, độ lệch $4$ m là cạnh đối diện góc nghiêng $α$ nên $\sin α = \dfrac{4}{55}$, suy ra $α ≈ 4°$. Phương án @2 là góc giữa thân tháp và mặt đất.
+#VD t6 MH,GQ tt
+Q Để đo bề rộng một con sông, người ta chọn hai điểm $B$, $C$ trên một bờ cách nhau $50$ m và ngắm một gốc cây $A$ sát bờ bên kia, đo được $\widehat{ABC} = 60°$, $\widehat{ACB} = 45°$ (hình vẽ). Bề rộng của sông (làm tròn đến hàng phần mười) là
+F {u:52,p:{B:[0,0,'s'],C:[4.732,0,'s'],A:[1.732,3,'n'],P:[-0.8,0],Q:[5.6,0],R:[-0.8,3],S:[5.6,3]},sg:['P Q','R S','A B','A C'],an:['C B A 60°','A C B 45°'],tx:[[2.4,-0.4,'50 m']]}
+* $31,7$ m
+- $68,3$ m
+- $18,3$ m
+- $50,0$ m
+V rd(50/(1/tn(60)+1/tn(45)),1)
+E Kẻ $AH$ vuông góc với $BC$, đặt $AH = d$. Ta có $BH = d · \cot 60° = \dfrac{d\sqrt{3}}{3}$, $CH = d · \cot 45° = d$. Từ $BH + CH = 50$ suy ra $d = 50 : \left(1 + \dfrac{\sqrt{3}}{3}\right) ≈ 31,7$ (m).
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$, đường cao $AH = 12$ cm, $BH = 9$ cm (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:16,p:{B:[0,0,'sw'],C:[25,0,'se'],A:[9,12,'n'],H:[9,0,'s']},sg:['A B','B C','C A','A H'],an:['B A C v','A H C v'],tx:[[4.5,-1.4,'9 cm'],[11.4,5,'12 cm']]}
++ $\tan B = \dfrac{4}{3}$. || $\tan B = \dfrac{AH}{BH} = \dfrac{12}{9} = \dfrac{4}{3}$.
++ $AC = 20$ cm. || $AB = \sqrt{12^2 + 9^2} = 15$ (cm), $AC = AB · \tan B = 15 · \dfrac{4}{3} = 20$ (cm).
+- $\widehat{C} > 45°$. || $\tan C = \cot B = \dfrac{3}{4} < 1$ nên $\widehat{C} < 45°$.
+- $BC = 24$ cm. || $BC = \sqrt{15^2 + 20^2} = 25$ (cm).
+V ((x)=>[ok(12/9,4/3),ok(x*4/3,20),at(3/4)>45,ok(sq(x*x+(x*4/3)**2),24)])(sq(144+81))
+#VD t6 MH,GQ tt
+Q Từ đỉnh $A$ của một đài quan sát cao $45$ m, người ta nhìn thấy hai ngôi nhà $B$ và $C$ ở hai phía của chân đài $H$; ba điểm $B$, $H$, $C$ thẳng hàng trên mặt đất. Các tia $BA$, $CA$ tạo với mặt đất các góc $45°$ và $30°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:46,p:{B:[0,0,'sw'],H:[3,0,'s'],C:[8.196,0,'se'],A:[3,3,'n']},sg:['B C','A H','A B','A C'],an:['A H C v','C B A 45°','A C B 30° 0.9'],tx:[[3.55,1.1,'45 m']]}
++ $HB = 45$ m. || Tam giác $AHB$ vuông tại $H$ có góc $45°$ nên $HB = AH = 45$ m.
+- $HC = 15\sqrt{3}$ m. || $HC = 45 · \cot 30° = 45\sqrt{3}$ (m).
++ Hai ngôi nhà cách nhau hơn $120$ m. || $BC = 45 + 45\sqrt{3} ≈ 122,9$ (m).
++ $AC = 90$ m. || $AC = \dfrac{45}{\sin 30°} = 90$ (m).
+V [ok(45/tn(45),45),ok(45/tn(30),15*sq(3)),45+45/tn(30)>120,ok(45/sn(30),90)]
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AC = 7$ cm và $\sin B = 0,28$ (hình vẽ). Tính độ dài cạnh $BC$ (đơn vị: cm).
+F tv(6.4,1.867,{ac:'7 cm',an:['A B C - 1.2']})
+A 25
+V rd(7/0.28,8)
+E Từ $AC = BC · \sin B$ suy ra $BC = \dfrac{7}{0,28} = 25$ (cm).
+#VD t4 TD,GQ
+Q Cho hình thang vuông $ABCD$ có $\widehat{A} = \widehat{D} = 90°$, $AB = 5$ cm, $CD = 9$ cm, $\widehat{C} = 45°$ (hình vẽ). Tính diện tích hình thang (đơn vị: cm$^2$).
+F {u:36,p:{D:[0,0,'sw'],C:[9,0,'se'],A:[0,4,'nw'],B:[5,4,'ne']},sg:['A B','B C','C D','D A'],an:['B A D v','A D C v','B C D 45°'],tx:[[2.5,4.5,'5 cm'],[4.5,-0.6,'9 cm']]}
+A 28
+V rd((5+9)*(4*tn(45))/2,8)
+E Kẻ $BH$ vuông góc với $CD$ tại $H$. Khi đó $DH = AB = 5$ cm, $HC = 9 - 5 = 4$ (cm), $BH = HC · \tan 45° = 4$ (cm). Diện tích là $\dfrac{(5 + 9) · 4}{2} = 28$ (cm$^2$).
+#VD t5 TD,GQ
+Q Biết $\sin^2 α + \cos^2 α = 1$ với mọi góc nhọn $α$. Cho góc nhọn $α$ thoả mãn $\sin α + \cos α = 1,2$. Tính $\sin α · \cos α$.
+A 0,22
+V rd((1.2**2-1)/2,8)
+E Bình phương hai vế: $\sin^2 α + 2\sin α · \cos α + \cos^2 α = 1,44$. Vì $\sin^2 α + \cos^2 α = 1$ nên $2\sin α · \cos α = 0,44$, suy ra $\sin α · \cos α = 0,22$.
+#VD t6 MH,GQ tt
+Q Vào trưa một ngày Hạ chí, tia nắng chiếu thẳng đứng xuống thành phố $S$. Cùng lúc đó ở thành phố $A$ cách $S$ $800$ km dọc theo mặt đất, một tháp cao $25$ m có bóng dài $3,16$ m. Coi Trái Đất là hình cầu và các tia nắng song song thì góc giữa tia nắng và tháp bằng góc ở tâm Trái Đất ứng với cung $AS$ (hình vẽ, không đúng tỉ lệ). Làm tròn góc này đến hàng phần mười của độ rồi tính chu vi Trái Đất (đơn vị: nghìn km).
+F {u:52,p:{O:[0,0,'sw'],S:[3,0,'se'],A:[2.598,1.5,'s'],T:[3.291,1.9],X:[4.9,0],Y:[4.9,1.9]},ci:[[0,0,3]],sg:['O X','O T','T Y'],an:['S O A α 0.8'],tx:[[3.75,2.2,'tia nắng'],[4.1,0.3,'tia nắng']]}
+A 40
+V rd(800*360/rd(at(3.16/25),1)/1000,8)
+E Gọi $α$ là góc giữa tia nắng và tháp. Ta có $\tan α = \dfrac{3,16}{25} = 0,1264$, suy ra $α ≈ 7,2°$.
+E Cung $AS$ dài $800$ km ứng với góc $7,2°$ ở tâm, cả vòng tròn ứng với $360°$. Chu vi Trái Đất khoảng $800 · \dfrac{360}{7,2} = 800 · 50$ (km), tức là $40$ nghìn km.
+
+## gioi BADCDBCA biến đổi đẳng thức lượng giác, tam giác có góc đặc biệt không vuông, bài toán lớn nhất và mô hình hoá tình huống thực tế.
+#TH t5 TD,GQ
+Q Biết $\sin^2 α + \cos^2 α = 1$ với mọi góc nhọn $α$. Giá trị của biểu thức $(\sin α + \cos α)^2 + (\sin α - \cos α)^2$ là
+* $2$
+- $1$
+- $4$
+- $4\sin α · \cos α$
+V rd((sn(37)+cs(37))**2+(sn(37)-cs(37))**2,8)
+E Khai triển: $\sin^2 α + 2\sin α · \cos α + \cos^2 α + \sin^2 α - 2\sin α · \cos α + \cos^2 α = 2(\sin^2 α + \cos^2 α) = 2$.
+#TH t3 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $AB = c$, $\widehat{C} = α$, đường trung tuyến $AM$ (hình vẽ). Độ dài $AM$ bằng
+F {u:44,p:{A:[0,0,'sw'],B:[0,3,'n'],C:[4.8,0,'se'],M:[2.4,1.5,'ne']},sg:['A B','A C','B M 1','M C 1','A M'],an:['B A C v','A C B α 0.9'],tx:[[-0.35,1.5,'c']]}
+* $\dfrac{c}{2\sin α}$
+- $\dfrac{c}{2\cos α}$
+- $\dfrac{c · \sin α}{2}$
+- $\dfrac{c}{\sin α}$
+V ((c,x)=>[c/2/sn(x),c/2/cs(x),c*sn(x)/2,c/sn(x)].map(v=>ok(v,sq(2.4**2+1.5**2))))(3,at(3/4.8))
+E Ta có $BC = \dfrac{AB}{\sin C} = \dfrac{c}{\sin α}$. Đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền nên $AM = \dfrac{c}{2\sin α}$. Phương án @4 là độ dài $BC$.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ có $AB = 8$ cm, $AC = 5$ cm, $\widehat{A} = 60°$ (hình vẽ). Độ dài cạnh $BC$ là
+F {u:40,p:{A:[0,0,'sw'],B:[8,0,'se'],C:[2.5,4.33,'n']},sg:['A B','B C','C A'],an:['B A C 60°'],tx:[[4,-0.5,'8 cm'],[0.5,2.4,'5 cm']]}
+* $7$ cm
+- $\sqrt{89}$ cm
+- $\sqrt{129}$ cm
+- $\sqrt{39}$ cm
+V [7,sq(89),sq(129),sq(39)].map(v=>ok(v,sq((5*sn(60))**2+(8-5*cs(60))**2)))
+E Kẻ đường cao $CH$. Ta có $CH = 5 · \sin 60° = \dfrac{5\sqrt{3}}{2}$ (cm), $AH = 5 · \cos 60° = 2,5$ (cm), $HB = 5,5$ cm. Vậy $BC = \sqrt{\dfrac{75}{4} + \dfrac{121}{4}} = \sqrt{49} = 7$ (cm). Phương án @2 dùng định lí Pythagore như thể góc $A$ vuông.
+#VD t2 TD,GQ
+Q Biết $\sin^2 α + \cos^2 α = 1$ với mọi góc nhọn $α$. Giá trị của tổng $\cos^2 10° + \cos^2 20° + \cos^2 30° + \ldots + \cos^2 80°$ là
+* $4$
+- $8$
+- $3$
+- $4,5$
+V rd([1,2,3,4,5,6,7,8].reduce((s,k)=>s+cs(10*k)**2,0),8)
+M Yêu cầu ghép cặp góc phụ nhau.
+E Tổng có $8$ số hạng. Vì $\cos 80° = \sin 10°$ nên $\cos^2 10° + \cos^2 80° = 1$. Tương tự với các cặp $20°$ và $70°$, $30°$ và $60°$, $40°$ và $50°$. Tổng bằng $4$.
+#VD t4 TD,GQ
+Q Cho tam giác đều $ABC$ cạnh $6$ cm. Điểm $D$ thuộc cạnh $BC$ sao cho $BD = 2$ cm (hình vẽ). Giá trị của $\tan \widehat{ADC}$ là
+F {u:44,p:{B:[0,0,'sw'],C:[6,0,'se'],A:[3,5.196,'n'],D:[2,0,'s']},sg:['A B','B C','C A','A D'],an:['C D A -'],tx:[[1,-0.45,'2 cm'],[5.2,2.8,'6 cm']]}
+* $3\sqrt{3}$
+- $\sqrt{3}$
+- $\dfrac{3\sqrt{3}}{2}$
+- $\dfrac{\sqrt{3}}{9}$
+V [3*sq(3),sq(3),1.5*sq(3),sq(3)/9].map(v=>ok(v,6*sn(60)/(3-2)))
+E Kẻ đường cao $AH$, $H$ là trung điểm $BC$ nên $BH = 3$ cm, $DH = 3 - 2 = 1$ (cm). Ta có $AH = 6 · \sin 60° = 3\sqrt{3}$ (cm). Vậy $\tan \widehat{ADC} = \dfrac{AH}{DH} = 3\sqrt{3}$. Phương án @4 là côtang của góc đó.
+#VD t3 TD,GQ
+Q Cho tứ giác $ABCD$ có hai đường chéo $AC = 10$ cm, $BD = 12$ cm cắt nhau tại $O$ và tạo với nhau một góc $30°$ (hình vẽ). Diện tích tứ giác $ABCD$ là
+F {u:40,p:{A:[-4,0,'w'],C:[6,0,'e'],O:[0,0,'n'],B:[-4.33,-2.5,'sw'],D:[6.062,3.5,'ne']},sg:['A B','B C','C D','D A','A C','B D'],an:['C O D 30° 1.2']}
+* $30$ cm$^2$
+- $60$ cm$^2$
+- $120$ cm$^2$
+- $52$ cm$^2$
+V rd(10*12*sn(30)/2,8)
+E Kẻ $BH$, $DK$ vuông góc với $AC$. Ta có $BH = OB · \sin 30°$, $DK = OD · \sin 30°$. Diện tích tứ giác là $\dfrac{1}{2} · AC · (BH + DK) = \dfrac{1}{2} · AC · BD · \sin 30° = \dfrac{1}{2} · 10 · 12 · \dfrac{1}{2} = 30$ (cm$^2$).
+#VD t6 MH,GQ tt
+Q Một tàu thuỷ đi thẳng từ $A$ đến $B$ được $10$ km rồi đi tiếp theo hướng cũ. Ngọn hải đăng $C$ được nhìn từ $A$ và từ $B$ dưới các góc $30°$ và $60°$ so với hướng đi của tàu (hình vẽ). Khoảng cách ngắn nhất từ hải đăng đến đường đi của tàu (làm tròn đến hàng phần mười) là
+F {u:52,p:{A:[0,0,'sw'],B:[3.464,0,'s'],C:[5.196,3,'n'],X:[6.6,0]},sg:['A X','A C','B C'],an:['X A C 30° 1','X B C 60°'],tx:[[1.8,-0.35,'10 km'],[6.6,-0.02,'▶']]}
+* $8,7$ km
+- $10,0$ km
+- $5,0$ km
+- $4,3$ km
+V rd(10/(1/tn(30)-1/tn(60)),1)
+E Góc ngoài tại $B$ của tam giác $ABC$ bằng $60°$ nên $\widehat{ACB} = 60° - 30° = 30°$, tam giác $ABC$ cân tại $B$ và $BC = AB = 10$ km. Kẻ $CH$ vuông góc với đường đi của tàu, $CH = 10 · \sin 60° = 5\sqrt{3} ≈ 8,7$ (km).
+#VD t6 MH,GQ tt
+Q Một chiếc thang dài $5$ m dựa vào tường thẳng đứng, tạo với mặt đất góc $60°$. Chân thang bị trượt ra xa tường nên góc này chỉ còn $50°$. Đầu trên của thang đã hạ xuống khoảng (làm tròn đến chữ số thập phân thứ hai)
+N Hai vị trí của thang, học sinh tự vẽ hình.
+* $0,50$ m
+- $0,87$ m
+- $0,71$ m
+- $0,83$ m
+V rd(5*sn(60)-5*sn(50),2)
+E Độ cao đầu thang lúc đầu là $5 · \sin 60° ≈ 4,33$ (m), lúc sau là $5 · \sin 50° ≈ 3,83$ (m). Đầu thang hạ xuống khoảng $0,50$ m. Phương án @2 lấy $5 · \sin 10°$, phương án @3 là đoạn chân thang trượt ra.
+#VD t5 TD,GQ
+Q Cho hình vuông $ABCD$ cạnh $12$ cm. Điểm $E$ thuộc cạnh $BC$ sao cho $\tan \widehat{BAE} = \dfrac{1}{3}$, điểm $F$ thuộc cạnh $CD$ sao cho $\widehat{EAF} = 45°$. Trên tia đối của tia $BC$ lấy điểm $G$ sao cho $BG = DF$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:24,p:{A:[0,0,'w'],B:[12,0,'e'],C:[12,12,'ne'],D:[0,12,'nw'],E:[12,4,'e'],F:[6,12,'n'],G:[12,-6,'se']},sg:['A B','B C','C D','D A','A E','A F','E F'],ds:['A G','B G'],an:['E A F 45° 1.5']}
++ $BE = 4$ cm. || $BE = AB · \tan \widehat{BAE} = 12 · \dfrac{1}{3} = 4$ (cm).
++ $\triangle AEF = \triangle AEG$. || $\triangle ADF = \triangle ABG$ (hai cạnh góc vuông) nên $AF = AG$, $\widehat{DAF} = \widehat{BAG}$. Do đó $\widehat{EAG} = \widehat{BAE} + \widehat{DAF} = 90° - 45° = 45° = \widehat{EAF}$. Hai tam giác có cạnh $AE$ chung nên bằng nhau (c.g.c).
+- $DF = 5$ cm. || Đặt $DF = x$ thì $EF = EG = 4 + x$, $CF = 12 - x$, $CE = 8$. Từ $(4 + x)^2 = (12 - x)^2 + 64$ suy ra $32x = 192$, $x = 6$. Vậy $DF = 6$ cm.
++ Diện tích tam giác $AEF$ bằng $60$ cm$^2$. || Diện tích tam giác $AEF$ bằng diện tích tam giác $AEG$, tức là $\dfrac{1}{2} · EG · AB = \dfrac{1}{2} · 10 · 12 = 60$ (cm$^2$).
+V ((e,f)=>[ok(e,4),ok(dist(12,e,f,12),e+f),ok(f,5),ok(12*(e+f)/2,60)])(12/3,12*tn(45-at(1/3)))
+#VD t6 MH,GQ tt
+Q Một máng dẫn nước có mặt cắt ngang là hình thang cân, đáy nhỏ rộng $2$ m, hai cạnh bên dài $2$ m và cùng nghiêng góc $α$ so với phương nằm ngang (hình vẽ ứng với $α = 60°$). Xét tính đúng sai của các khẳng định sau:
+F {u:60,p:{A:[0,0,'sw'],B:[2,0,'se'],C:[3,1.732,'ne'],D:[-1,1.732,'nw'],K:[3.2,0]},sg:['D A','A B','B C'],ds:['B K','D C'],an:['K B C α 0.5'],tx:[[1,-0.28,'2 m'],[-0.95,0.75,'2 m']]}
++ Khi $α = 60°$, máng sâu $\sqrt{3}$ m. || Độ sâu là $2 · \sin 60° = \sqrt{3}$ (m).
++ Khi $α = 60°$, miệng máng rộng $4$ m. || Miệng máng rộng $2 + 2 · 2 · \cos 60° = 4$ (m).
++ Khi $α = 60°$, diện tích mặt cắt ngang là $3\sqrt{3}$ m$^2$. || Diện tích là $\dfrac{(2 + 4) · \sqrt{3}}{2} = 3\sqrt{3}$ (m$^2$).
+- Khi $α = 45°$, diện tích mặt cắt ngang lớn hơn khi $α = 60°$. || Khi $α = 45°$, máng sâu $\sqrt{2}$ m, miệng rộng $2 + 2\sqrt{2}$ (m), diện tích là $\dfrac{(4 + 2\sqrt{2})\sqrt{2}}{2} = 2 + 2\sqrt{2} ≈ 4,8$ (m$^2$), nhỏ hơn $3\sqrt{3} ≈ 5,2$ (m$^2$).
+V [ok(2*sn(60),sq(3)),ok(2+4*cs(60),4),ok((2+2*cs(60))*2*sn(60),3*sq(3)),(2+2*cs(45))*2*sn(45)>(2+2*cs(60))*2*sn(60)]
+#VD t5 TD,GQ
+Q Cho góc nhọn $α < 45°$ thoả mãn $\sin α · \cos α = 0,48$. Biết $\sin^2 α + \cos^2 α = 1$, tính $\tan α$.
+A 0,75
+V [0.75,4/3].find(t=>t<1&&Math.abs(sn(at(t))*cs(at(t))-0.48)<1e-9)
+E Ta có $(\sin α + \cos α)^2 = 1 + 0,96 = 1,96$ nên $\sin α + \cos α = 1,4$. Lại có $(\cos α - \sin α)^2 = 1 - 0,96 = 0,04$; vì $α < 45°$ nên $\cos α > \sin α$, do đó $\cos α - \sin α = 0,2$.
+E Suy ra $\cos α = 0,8$, $\sin α = 0,6$ và $\tan α = \dfrac{0,6}{0,8} = 0,75$.
+#VD t4 TD,GQ
+Q Cho tam giác $ABC$ vuông tại $A$ có $BC = 20$ cm, $\widehat{C} = 15°$, đường cao $AH$, đường trung tuyến $AM$ (hình vẽ). Tính độ dài $AH$ (đơn vị: cm).
+F {u:20,p:{B:[0,0,'sw'],C:[20,0,'se'],M:[10,0,'s'],H:[1.34,0,'s'],A:[1.34,5,'n']},sg:['A B','B C','C A','A H','A M'],an:['A H C v','A C B 15° 3.4']}
+A 5
+V rd(20*cs(15)*sn(15),8)
+E Vì $AM = MB = MC = 10$ cm nên tam giác $AMC$ cân tại $M$, $\widehat{AMH} = 2 · 15° = 30°$ (góc ngoài). Trong tam giác $AHM$ vuông tại $H$: $AH = AM · \sin 30° = 5$ (cm).
+#VDC t4 TD,GQ
+Q Xét các tam giác $ABC$ có $\widehat{A} = 60°$ và $AB + AC = 8$ cm. Gọi $S$ (cm$^2$) là diện tích lớn nhất của tam giác $ABC$. Tính $S^2$.
+N Tam giác thay đổi, học sinh tự vẽ hình.
+A 48
+V rd(Math.max(...Array.from({length:79},(_,i)=>(i+1)/10).map(x=>x*(8-x)*sn(60)/2))**2,6)
+E Đặt $AB = x$ (cm), $0 < x < 8$ thì $AC = 8 - x$. Kẻ đường cao $CH$, ta có $CH = AC · \sin 60°$ nên diện tích tam giác là $\dfrac{1}{2}x(8 - x) · \dfrac{\sqrt{3}}{2} = \dfrac{\sqrt{3}}{4}x(8 - x)$.
+E Vì $x(8 - x) = 16 - (x - 4)^2 ≤ 16$, dấu bằng xảy ra khi $x = 4$ (tam giác đều), nên $S = 4\sqrt{3}$. Vậy $S^2 = 48$.
+#VD t6 MH,GQ tt
+Q Từ điểm $A$ trên nóc một toà nhà cao $20$ m, người ta nhìn thấy đỉnh $C$ của một tháp truyền hình theo tia tạo với phương nằm ngang góc $45°$ (hướng lên) và nhìn thấy chân tháp $D$ theo tia tạo với phương nằm ngang góc $30°$ (hướng xuống) (hình vẽ). Toà nhà và tháp cùng đứng trên mặt đất phẳng. Tháp cao bao nhiêu mét (làm tròn đến hàng phần mười)?
+F {u:50,p:{B:[0,0,'sw'],A:[0,2,'nw'],D:[3.464,0,'se'],C:[3.464,5.464,'n'],H:[3.464,2,'e']},sg:['A B','B D','D C','A C','A D'],ds:['A H'],an:['H A C 45°','H A D 30° 0.95','A B D v','A H C v'],tx:[[-0.5,1,'20 m']]}
+A 54,6
+V rd(20+20/tn(30)*tn(45),1)
+E Kẻ $AH$ vuông góc với $CD$ tại $H$. Ta có $HD = AB = 20$ m. Trong tam giác $AHD$: $AH = 20 · \cot 30° = 20\sqrt{3}$ (m). Trong tam giác $AHC$: $HC = AH · \tan 45° = 20\sqrt{3}$ (m).
+E Chiều cao tháp là $20 + 20\sqrt{3} ≈ 54,6$ (m).

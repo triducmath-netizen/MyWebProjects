@@ -1,0 +1,348 @@
+@chapter Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+@topic Ôn tập Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+@file on-tap-chuong-3
+@slug on-tap-chuong-3
+@hinh on-tap-chuong-3
+@t1 Tính khoảng biến thiên | Khoảng biến thiên của mẫu số liệu ghép nhóm
+@t2 Tính tứ phân vị, khoảng tứ phân vị | Tứ phân vị, khoảng tứ phân vị của mẫu số liệu ghép nhóm
+@t3 Tính số trung bình, phương sai, độ lệch chuẩn | Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm
+@t4 Tìm tần số, nhóm chưa biết | Vận dụng công thức các số đặc trưng
+@t5 Ý nghĩa, tính chất các số đặc trưng | Ý nghĩa, tính chất của các số đo mức độ phân tán
+@t6 Bài toán thực tế về mức độ phân tán | Vận dụng các số đặc trưng vào thực tiễn
+
+## tb DCABBADC khoảng biến thiên, số trung bình, tứ phân vị, phương sai, độ lệch chuẩn, vôn kế, pin điện thoại, tuổi thọ của hổ.
+#NB t1 GT
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khoảng biến thiên của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[2; 5)','[5; 8)','[8; 11)','[11; 14)'],['Tần số','3','7','9','6']]}}
+* $12$
+- $9$
+- $3$
+- $14$
+V 14-2
+E $R = 14 - 2 = 12$. Phương án @3 là độ dài của một nhóm; phương án @4 chỉ là đầu mút phải của nhóm cuối.
+#NB t5 TD
+Q Số đặc trưng nào sau đây không dùng để đo mức độ phân tán của mẫu số liệu ghép nhóm?
+* Số trung bình
+- Khoảng biến thiên
+- Khoảng tứ phân vị
+- Độ lệch chuẩn
+E Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn đo mức độ phân tán; số trung bình đo xu thế trung tâm của mẫu số liệu.
+#NB t3 TD
+Q Một mẫu số liệu ghép nhóm có độ lệch chuẩn bằng $1,5$. Phương sai của mẫu số liệu đó bằng
+* $2,25$
+- $3$
+- $1,5$
+- $0,75$
+V 1.5**2
+E $s^2 = 1,5^2 = 2,25$. Phương án @2 nhân đôi thay vì bình phương.
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tứ phân vị thứ nhất của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 6)','[6; 12)','[12; 18)','[18; 24)'],['Tần số','7','12','14','7']]}}
+* $7,5$
+- $9$
+- $6$
+- $11$
+V rd(qt([0,6,12,18,24],[7,12,14,7],1),6)
+E $n = 40$, $\dfrac{n}{4} = 10$, nhóm chứa $Q_1$ là $[6; 12)$. $Q_1 = 6 + \dfrac{10 - 7}{12} · 6 = 7,5$. Phương án @4 quên trừ tần số tích luỹ của nhóm đầu.
+#TH t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Số trung bình của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[1; 3)','[3; 5)','[5; 7)','[7; 9)'],['Tần số','3','5','8','4']]}}
+* $5,3$
+- $5$
+- $4,3$
+- $6,3$
+V rd(me([1,3,5,7,9],[3,5,8,4]),6)
+E Giá trị đại diện: $2$; $4$; $6$; $8$; $n = 20$. $\overline{x} = \dfrac{3 · 2 + 5 · 4 + 8 · 6 + 4 · 8}{20} = \dfrac{106}{20} = 5,3$. Phương án @2 chỉ lấy trung bình cộng các giá trị đại diện.
+#TH t5 GT,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khi tính số đặc trưng nào sau đây, ta không cần dùng đến đầu mút của nhóm đầu tiên và nhóm cuối cùng?
+F {bs:{w0:90,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','4','15','16','5']]}}
+* Khoảng tứ phân vị
+- Khoảng biến thiên
+- Phương sai
+- Độ lệch chuẩn
+V ((a,b,m)=>[eq([1,3].map(r=>qt(a,m,r)),[1,3].map(r=>qt(b,m,r))),b[4]-b[0]===a[4]-a[0],nr(ps(a,m),ps(b,m)),nr(Math.sqrt(ps(a,m)),Math.sqrt(ps(b,m)))])([0,5,10,15,20],[-3,5,10,15,27],[4,15,16,5])
+E $n = 40$; $Q_1$ thuộc nhóm $[5; 10)$, $Q_3$ thuộc nhóm $[10; 15)$ nên $Δ_Q$ chỉ dùng đầu mút của hai nhóm ở giữa. Khoảng biến thiên, phương sai, độ lệch chuẩn đều dùng đến nhóm đầu và nhóm cuối.
+#TH t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Phương sai của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)'],['Tần số','4','12','4']]}}
+* $40$
+- $20$
+- $265$
+- $100$
+V rd(ps([0,10,20,30],[4,12,4]),6)
+E Giá trị đại diện: $5$; $15$; $25$; $n = 20$, $\overline{x} = 15$. $s^2 = \dfrac{4 · 100 + 12 · 0 + 4 · 100}{20} = 40$. Phương án @3 quên trừ $(\overline{x})^2 = 225$.
+#TH t6 MH,TD tt
+Q Dùng hai vôn kế $A$, $B$ đo nhiều lần cùng một nguồn điện có hiệu điện thế $220$ V. Hai mẫu số liệu ghép nhóm thu được đều có số trung bình $220$ V; độ lệch chuẩn của mẫu số liệu vôn kế $A$ là $1,2$ V, của vôn kế $B$ là $0,5$ V. Kết luận nào sau đây đúng?
+* Kết quả đo của vôn kế $B$ ổn định hơn
+- Kết quả đo của vôn kế $A$ ổn định hơn
+- Hai vôn kế cho kết quả ổn định như nhau
+- Vôn kế $A$ luôn cho kết quả lớn hơn vôn kế $B$
+E Hai mẫu có cùng số trung bình, $s_B = 0,5 < s_A = 1,2$ nên kết quả đo của vôn kế $B$ tập trung quanh giá trị $220$ V hơn, tức là ổn định hơn.
+#TH t3 GQ,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:90,r:[['Nhóm','[0; 6)','[6; 12)','[12; 18)','[18; 24)'],['Tần số','5','15','15','5']]}}
++ Khoảng biến thiên của mẫu số liệu là $24$. || $R = 24 - 0 = 24$.
+- Khoảng tứ phân vị của mẫu số liệu là $10$. || $Q_1 = 6 + \dfrac{10 - 5}{15} · 6 = 8$; $Q_3 = 12 + \dfrac{30 - 20}{15} · 6 = 16$; $Δ_Q = 8$.
++ Phương sai của mẫu số liệu là $27$. || Giá trị đại diện: $3$; $9$; $15$; $21$; $\overline{x} = 12$; $s^2 = \dfrac{5 · 81 + 15 · 9 + 15 · 9 + 5 · 81}{40} = 27$.
++ Độ lệch chuẩn của mẫu số liệu là $3\sqrt{3}$. || $s = \sqrt{27} = 3\sqrt{3}$.
+V ((a,m)=>[a[4]-a[0]===24,nr(qt(a,m,3)-qt(a,m,1),10),nr(ps(a,m),27),nr(Math.sqrt(ps(a,m)),3*Math.sqrt(3))])([0,6,12,18,24],[5,15,15,5])
+#TH t6 MH,GQ tt
+Q Bảng bên thống kê thời gian sử dụng pin (giờ) của $40$ điện thoại hãng $A$ và $40$ điện thoại hãng $B$ từ lúc pin đầy đến lúc hết pin. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:130,r:[['Thời gian (giờ)','[4; 5)','[5; 6)','[6; 7)','[7; 8)','[8; 9)'],['Hãng A','2','9','18','9','2'],['Hãng B','6','9','10','9','6']]}}
++ Thời gian sử dụng pin trung bình của hai hãng bằng nhau. || Tần số của cả hai mẫu đối xứng qua nhóm $[6; 7)$ nên đều có $\overline{x} = 6,5$ (giờ).
+- Khoảng biến thiên của mẫu số liệu hãng $A$ nhỏ hơn của hãng $B$. || Cả hai mẫu đều có $R = 9 - 4 = 5$ (giờ).
++ Phương sai của mẫu số liệu hãng $A$ là $0,85$. || $s_A^2 = \dfrac{2 · 4 + 9 · 1 + 18 · 0 + 9 · 1 + 2 · 4}{40} = \dfrac{34}{40} = 0,85$.
+- Theo độ lệch chuẩn, thời gian sử dụng pin của hãng $B$ đồng đều hơn. || $s_B^2 = \dfrac{6 · 4 + 9 + 0 + 9 + 6 · 4}{40} = 1,65 > 0,85$ nên hãng $A$ đồng đều hơn.
+V ((a,A,B)=>[nr(me(a,A),me(a,B)),A.filter(k=>k>0).length<B.filter(k=>k>0).length,nr(ps(a,A),.85),ps(a,B)<ps(a,A)])([4,5,6,7,8,9],[2,9,18,9,2],[6,9,10,9,6])
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tính khoảng tứ phân vị của mẫu số liệu.
+F {bs:{w0:90,r:[['Nhóm','[20; 25)','[25; 30)','[30; 35)','[35; 40)'],['Tần số','5','10','20','5']]}}
+A 6,25
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([5,10,20,5]))([20,25,30,35,40]),6)
+E $n = 40$. $Q_1 = 25 + \dfrac{10 - 5}{10} · 5 = 27,5$; $Q_3 = 30 + \dfrac{30 - 15}{20} · 5 = 33,75$. $Δ_Q = 6,25$.
+#TH t3 GQ
+Q Một mẫu số liệu ghép nhóm có cỡ mẫu $n = 25$ và $m_1(x_1 - \overline{x})^2 + … + m_k(x_k - \overline{x})^2 = 144$, trong đó $x_i$, $m_i$ là giá trị đại diện và tần số của nhóm thứ $i$, $\overline{x}$ là số trung bình. Tính độ lệch chuẩn của mẫu số liệu.
+A 2,4
+V Math.sqrt(144/25)
+E $s^2 = \dfrac{144}{25} = 5,76$ nên $s = \sqrt{5,76} = 2,4$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê tuổi thọ (năm) của $40$ con hổ sống tại một khu bảo tồn. Tính độ lệch chuẩn của mẫu số liệu ghép nhóm đó (đơn vị: năm, làm tròn kết quả đến hàng phần trăm).
+F {bs:{w0:130,r:[['Tuổi thọ (năm)','[14; 15)','[15; 16)','[16; 17)','[17; 18)','[18; 19)'],['Số con hổ','3','8','15','10','4']]}}
+A 1,07
+V rd(Math.sqrt(ps([14,15,16,17,18,19],[3,8,15,10,4])),2)
+E Giá trị đại diện: $14,5$; $15,5$; $16,5$; $17,5$; $18,5$. $\overline{x} = \dfrac{3 · 14,5 + 8 · 15,5 + 15 · 16,5 + 10 · 17,5 + 4 · 18,5}{40} = 16,6$.
+E $s^2 = \dfrac{3 · 2,1^2 + 8 · 1,1^2 + 15 · 0,1^2 + 10 · 0,9^2 + 4 · 1,9^2}{40} = 1,14$ nên $s ≈ 1,07$ (năm).
+#VD t4 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên, $m$ là số nguyên dương. Biết tứ phân vị thứ ba $Q_3 = 13,5$. Tìm $m$.
+F {bs:{w0:90,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','6','10','m','4']]}}
+A 20
+V ints(m=>nr(qt([0,5,10,15,20],[6,10,m,4],3),13.5),1,90)[0]
+E $n = 20 + m$, $Q_3 = 13,5$ thuộc nhóm $[10; 15)$. $Q_3 = 10 + \dfrac{\dfrac{3(20 + m)}{4} - 16}{m} · 5 = 10 + \dfrac{0,75m - 1}{m} · 5 = 13,75 - \dfrac{5}{m}$.
+E $13,75 - \dfrac{5}{m} = 13,5 \Leftrightarrow m = 20$.
+
+## kha ABDCDCBA tần số tích luỹ, tìm tần số, tính chất các số đặc trưng, nhảy cao, cân lệch, doanh thu cửa hàng, thời gian làm bài.
+#TH t1 TD
+Q Một mẫu số liệu được ghép thành $6$ nhóm liên tiếp có độ dài bằng nhau và bằng $3$, các tần số đều khác $0$. Biết đầu mút phải của nhóm cuối cùng là $30$. Đầu mút trái của nhóm đầu tiên là
+* $12$
+- $15$
+- $18$
+- $27$
+V 30-6*3
+E $R = 6 · 3 = 18$ nên đầu mút trái của nhóm đầu là $30 - 18 = 12$. Phương án @3 là khoảng biến thiên; phương án @4 là đầu mút trái của nhóm cuối.
+#TH t2 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[1; 3)','[3; 5)','[5; 7)','[7; 9)'],['Tần số','6','16','10','8']]}}
+* $3,1$
+- $3,5$
+- $6,6$
+- $8$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([6,16,10,8]))([1,3,5,7,9]),6)
+E $n = 40$. $Q_1 = 3 + \dfrac{10 - 6}{16} · 2 = 3,5$; $Q_3 = 5 + \dfrac{30 - 22}{10} · 2 = 6,6$. $Δ_Q = 3,1$. Phương án @2, @3 lần lượt là $Q_1$, $Q_3$.
+#TH t5 TD
+Q Khi mẫu số liệu có một vài giá trị bất thường rất lớn, số đặc trưng nào sau đây thích hợp nhất để đo mức độ phân tán của mẫu số liệu?
+* Khoảng tứ phân vị
+- Khoảng biến thiên
+- Phương sai
+- Độ lệch chuẩn
+E Khoảng tứ phân vị chỉ phụ thuộc vào nửa giữa của mẫu số liệu nên không bị ảnh hưởng bởi giá trị bất thường. Khoảng biến thiên, phương sai và độ lệch chuẩn đều thay đổi nhiều khi có giá trị bất thường.
+#VD t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Độ lệch chuẩn của mẫu số liệu này bằng
+F {bs:{w0:90,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)'],['Tần số','8','9','8']]}}
+* $4$
+- $16$
+- $5$
+- $7,5$
+V rd(Math.sqrt(ps([0,5,10,15],[8,9,8])),6)
+E Giá trị đại diện: $2,5$; $7,5$; $12,5$; $n = 25$, $\overline{x} = 7,5$. $s^2 = \dfrac{8 · 25 + 9 · 0 + 8 · 25}{25} = 16$ nên $s = 4$. Phương án @2 là phương sai, phương án @4 là số trung bình.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên ($m$ là số nguyên dương). Biết phương sai của mẫu số liệu bằng $4,2$. Giá trị của $m$ là
+F {bs:{w0:90,r:[['Nhóm','[0; 2)','[2; 4)','[4; 6)','[6; 8)'],['Tần số','m','6','6','m']]}}
+* $4$
+- $6$
+- $3$
+- $5$
+V ints(m=>nr(ps([0,2,4,6,8],[m,6,6,m]),4.2),1,90)[0]
+E Giá trị đại diện: $1$; $3$; $5$; $7$; $\overline{x} = 4$. $s^2 = \dfrac{9m + 6 + 6 + 9m}{2m + 12} = 4,2 \Leftrightarrow 18m + 12 = 8,4m + 50,4 \Leftrightarrow m = 4$.
+#VD t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm được cho bởi tần số tích luỹ ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng
+F {bs:{w0:160,r:[['Nhóm','[0; 8)','[8; 16)','[16; 24)','[24; 32)'],['Tần số tích luỹ','5','15','35','40']]}}
+* $10$
+- $16$
+- $12$
+- $22$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([5,10,20,5]))([0,8,16,24,32]),6)
+E Tần số của các nhóm: $5$; $10$; $20$; $5$; $n = 40$. $Q_1 = 8 + \dfrac{10 - 5}{10} · 8 = 12$; $Q_3 = 16 + \dfrac{30 - 15}{20} · 8 = 22$. $Δ_Q = 10$. Phương án @3, @4 lần lượt là $Q_1$, $Q_3$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thành tích (cm) trong $20$ lần nhảy cao của mỗi vận động viên Dũng và Huy. Khẳng định nào sau đây đúng?
+F {bs:{w0:140,cw:104,r:[['Thành tích (cm)','[150; 155)','[155; 160)','[160; 165)','[165; 170)','[170; 175)'],['Dũng','1','4','10','4','1'],['Huy','3','4','6','4','3']]}}
+* Thành tích trung bình bằng nhau, thành tích của Dũng ổn định hơn
+- Thành tích trung bình bằng nhau, thành tích của Huy ổn định hơn
+- Thành tích trung bình của Dũng cao hơn, thành tích của Huy ổn định hơn
+- Thành tích trung bình của Huy cao hơn, thành tích của Dũng ổn định hơn
+V ((a,A,B)=>((d,r)=>[nr(d,0)&&r>0,nr(d,0)&&r<0,d>1e-6,d<-1e-6])(me(a,A)-me(a,B),ps(a,B)-ps(a,A)))([150,155,160,165,170,175],[1,4,10,4,1],[3,4,6,4,3])
+E Cả hai vận động viên có $\overline{x} = 162,5$ (cm). $s_D^2 = \dfrac{2 · 10^2 + 8 · 5^2}{20} = 20$; $s_H^2 = \dfrac{6 · 10^2 + 8 · 5^2}{20} = 40$. Độ lệch chuẩn của Dũng nhỏ hơn nên thành tích của Dũng ổn định hơn.
+#TH t5 MH,TD tt
+Q Một chiếc cân luôn hiển thị nặng hơn khối lượng thật $0,2$ kg. Dùng cân này cân $50$ bao hàng rồi lập mẫu số liệu ghép nhóm thì được số trung bình $10,3$ kg và độ lệch chuẩn $0,4$ kg. Nếu trừ $0,2$ kg ở mỗi đầu mút của các nhóm để có mẫu số liệu theo khối lượng thật thì số trung bình và độ lệch chuẩn (kg) lần lượt là
+* $10,1$ và $0,4$
+- $10,1$ và $0,2$
+- $10,3$ và $0,2$
+- $10,3$ và $0,4$
+V [[10.1,.4],[10.1,.2],[10.3,.2],[10.3,.4]].map(v=>nr(v[0],10.3-.2)&&nr(v[1],.4))
+E Mỗi giá trị đại diện giảm $0,2$ nên số trung bình giảm $0,2$, còn $10,1$ kg; các độ lệch so với số trung bình không đổi nên độ lệch chuẩn vẫn là $0,4$ kg.
+#VD t4 GQ,TD
+Q Cho mẫu số liệu ghép nhóm ở bảng bên, $m$ là số nguyên dương. Biết $Q_1 = 6,875$ và thuộc nhóm $[5; 10)$. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:90,r:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','4','m','12','8']]}}
++ $m = 16$. || $Q_1 = 5 + \dfrac{\dfrac{24 + m}{4} - 4}{m} · 5 = 6,25 + \dfrac{10}{m} = 6,875 \Leftrightarrow m = 16$.
++ Số trung bình của mẫu số liệu là $10,5$. || $\overline{x} = \dfrac{4 · 2,5 + 16 · 7,5 + 12 · 12,5 + 8 · 17,5}{40} = 10,5$.
++ Phương sai của mẫu số liệu là $21$. || $s^2 = \dfrac{4 · 8^2 + 16 · 3^2 + 12 · 2^2 + 8 · 7^2}{40} = \dfrac{840}{40} = 21$.
+- Khoảng tứ phân vị của mẫu số liệu nhỏ hơn $7$. || $Q_3 = 10 + \dfrac{30 - 20}{12} · 5 ≈ 14,17$ nên $Δ_Q ≈ 7,29 > 7$.
+V (a=>(m=>[m===16,nr(me(a,[4,m,12,8]),10.5),nr(ps(a,[4,m,12,8]),21),qt(a,[4,m,12,8],3)-qt(a,[4,m,12,8],1)<7])(ints(m=>nr(qt(a,[4,m,12,8],1),6.875),1,90)[0]))([0,5,10,15,20])
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê doanh thu một ngày (triệu đồng) của hai cửa hàng trong $40$ ngày. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:200,r:[['Doanh thu (triệu đồng)','[10; 14)','[14; 18)','[18; 22)','[22; 26)'],['Cửa hàng 1','2','14','20','4'],['Cửa hàng 2','8','8','16','8']]}}
++ Doanh thu trung bình một ngày của cửa hàng $1$ cao hơn của cửa hàng $2$ là $0,2$ triệu đồng. || Giá trị đại diện: $12$; $16$; $20$; $24$. $\overline{x}_1 = \dfrac{24 + 224 + 400 + 96}{40} = 18,6$; $\overline{x}_2 = \dfrac{96 + 128 + 320 + 192}{40} = 18,4$.
++ Tứ phân vị thứ ba của mẫu số liệu cửa hàng $1$ là $20,8$ triệu đồng. || $Q_3 = 18 + \dfrac{30 - 16}{20} · 4 = 20,8$.
+- Dựa vào độ lệch chuẩn, doanh thu của cửa hàng $2$ ổn định hơn. || $s_1^2 = 8,44$, $s_1 ≈ 2,9$; $s_2^2 = 16,64$, $s_2 ≈ 4,1$. Doanh thu của cửa hàng $1$ ổn định hơn.
++ Hai mẫu số liệu có cùng khoảng biến thiên. || Cả hai mẫu đều có $R = 26 - 10 = 16$ (triệu đồng).
+V ((a,A,B)=>[nr(me(a,A)-me(a,B),.2),nr(qt(a,A,3),20.8),ps(a,B)<ps(a,A),A[0]*A[3]*B[0]*B[3]>0])([10,14,18,22,26],[2,14,20,4],[8,8,16,8])
+#TH t3 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên. Tính phương sai của mẫu số liệu.
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','2','3','3','2']]}}
+A 16,8
+V rd(ps([0,4,8,12,16],[2,3,3,2]),6)
+E Giá trị đại diện: $2$; $6$; $10$; $14$; $n = 10$, $\overline{x} = 8$. $s^2 = \dfrac{2 · 36 + 3 · 4 + 3 · 4 + 2 · 36}{10} = 16,8$.
+#VD t5 TD,GQ
+Q Một mẫu số liệu ghép nhóm có số trung bình $10$ và độ lệch chuẩn $2$. Thay mỗi đầu mút $x$ của các nhóm bởi $ax + b$ ($a > 0$) và giữ nguyên tần số thì được mẫu số liệu mới có số trung bình $30$ và độ lệch chuẩn $5$. Tìm $b$.
+A 5
+V 30-10*(5/2)
+E Độ lệch chuẩn mới là $a · 2 = 5$ nên $a = 2,5$. Số trung bình mới là $10a + b = 30$ nên $b = 30 - 25 = 5$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thời gian (phút) làm một bài kiểm tra trực tuyến của $40$ học sinh. Hệ thống đánh dấu các bài làm nhanh bất thường, tức là có thời gian nhỏ hơn $Q_1 - 1,5Δ_Q$. Tính giá trị $Q_1 - 1,5Δ_Q$ (đơn vị: phút) của mẫu số liệu ghép nhóm này.
+F {bs:{w0:140,r:[['Thời gian (phút)','[40; 45)','[45; 50)','[50; 55)','[55; 60)'],['Số học sinh','4','10','20','6']]}}
+A 39
+V rd((a=>(m=>qt(a,m,1)-1.5*(qt(a,m,3)-qt(a,m,1)))([4,10,20,6]))([40,45,50,55,60]),6)
+E $Q_1 = 45 + \dfrac{10 - 4}{10} · 5 = 48$; $Q_3 = 50 + \dfrac{30 - 14}{20} · 5 = 54$; $Δ_Q = 6$.
+E $Q_1 - 1,5Δ_Q = 48 - 9 = 39$ (phút).
+#VDC t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 30$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương thay đổi. Tìm giá trị lớn nhất của phương sai của mẫu số liệu.
+F {bs:{w0:90,r:[['Nhóm','[0; 6)','[6; 12)','[12; 18)'],['Tần số','x','10','y']]}}
+A 24
+V rd(Math.max(...Array.from({length:19},(_,i)=>ps([0,6,12,18],[i+1,10,19-i]))),6)
+E $x + y = 20$ nên $x = 20 - y$. Giá trị đại diện: $3$; $9$; $15$. $\overline{x} = \dfrac{3(20 - y) + 90 + 15y}{30} = 5 + 0,4y$.
+E $\dfrac{9(20 - y) + 810 + 225y}{30} = 33 + 7,2y$. $s^2 = 33 + 7,2y - (5 + 0,4y)^2 = -0,16y^2 + 3,2y + 8 = 24 - 0,16(y - 10)^2$.
+E Vậy $s^2 \le 24$, dấu bằng xảy ra khi $y = 10$, $x = 10$. Giá trị lớn nhất của phương sai bằng $24$.
+
+## gioi BADCDCBA tần số tương đối, gộp mẫu, tìm tần số và độ dài nhóm, giống lúa, tuyển chọn vận động viên, bóng đèn, cước taxi, hai ca sản xuất.
+#TH t5 TD
+Q Một mẫu số liệu ghép nhóm có khoảng tứ phân vị bằng $5$ và độ lệch chuẩn bằng $3$. Thay mỗi số liệu $x$ của mẫu bởi $50 - 2x$ (các nhóm được đổi tương ứng) thì mẫu số liệu mới có khoảng tứ phân vị và độ lệch chuẩn lần lượt là
+* $10$ và $6$
+- $40$ và $44$
+- $-10$ và $-6$
+- $10$ và $12$
+V [[10,6],[40,44],[-10,-6],[10,12]].map(v=>eq(v,[2*5,2*3]))
+E Độ dài mỗi nhóm được gấp đôi, thứ tự các nhóm đảo ngược. $Q'_1 = 50 - 2Q_3$, $Q'_3 = 50 - 2Q_1$ nên $Δ'_Q = 2Δ_Q = 10$; các độ lệch so với số trung bình được nhân với $-2$ nên $s' = 2s = 6$. Các số đo mức độ phân tán không thể âm nên phương án @3 sai.
+#VD t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm được cho bởi tần số tương đối ở bảng bên. Khoảng tứ phân vị của mẫu số liệu này bằng
+F {bs:{w0:170,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số tương đối','15%','25%','40%','20%']]}}
+* $14,75$
+- $14$
+- $28,75$
+- $20$
+V rd((a=>(m=>qt(a,m,3)-qt(a,m,1))([15,25,40,20]))([0,10,20,30,40]),6)
+E $Q_1 = 10 + \dfrac{25 - 15}{25} · 10 = 14$; $Q_3 = 20 + \dfrac{75 - 40}{40} · 10 = 28,75$ (tính theo phần trăm của cỡ mẫu). $Δ_Q = 14,75$. Phương án @2, @3 lần lượt là $Q_1$, $Q_3$.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên ($m$ là số nguyên dương). Biết độ lệch chuẩn của mẫu số liệu bằng $2$. Giá trị của $m$ là
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)'],['Tần số','3','m','3']]}}
+* $18$
+- $42$
+- $24$
+- $12$
+V ints(m=>nr(ps([0,4,8,12],[3,m,3]),4),1,90)[0]
+E Giá trị đại diện: $2$; $6$; $10$; $\overline{x} = 6$. $s^2 = \dfrac{3 · 16 + 3 · 16}{6 + m} = 4 \Leftrightarrow 6 + m = 24 \Leftrightarrow m = 18$. Phương án @2 lấy nhầm $s^2 = 2$; phương án @3 là cỡ mẫu.
+#VD t3 TD,GQ
+Q Hai mẫu số liệu ghép nhóm có các nhóm như nhau: mẫu thứ nhất có cỡ mẫu $15$, số trung bình $4$, phương sai $2$; mẫu thứ hai có cỡ mẫu $5$, số trung bình $8$, phương sai $6$. Phương sai của mẫu số liệu gộp từ hai mẫu trên bằng
+* $6$
+- $3$
+- $4$
+- $31$
+V (15*(2+16)+5*(6+64))/20-((15*4+5*8)/20)**2
+E Mẫu gộp có $\overline{x} = \dfrac{15 · 4 + 5 · 8}{20} = 5$; trung bình của các bình phương: $\dfrac{15(2 + 16) + 5(6 + 64)}{20} = \dfrac{620}{20} = 31$. $s^2 = 31 - 25 = 6$. Phương án @2 chỉ lấy trung bình của hai phương sai theo cỡ mẫu.
+#VD t6 MH,GQ tt
+Q Người ta trồng thử bốn giống lúa $G_1$, $G_2$, $G_3$, $G_4$, mỗi giống trên $20$ thửa ruộng, năng suất (tấn/ha) ở bảng bên. Cần chọn giống có năng suất trung bình không dưới $6,5$ tấn/ha và trong số đó có độ lệch chuẩn nhỏ nhất. Giống được chọn là
+F {bs:{w0:190,r:[['Năng suất (tấn/ha)','[5; 6)','[6; 7)','[7; 8)'],['Giống G₁','5','10','5'],['Giống G₂','2','16','2'],['Giống G₃','17','3','0'],['Giống G₄','3','12','5']]}}
+* $G_2$
+- $G_1$
+- $G_3$
+- $G_4$
+V (T=>(s=>T.map(([t,v])=>t>=6.5-1e-9&&nr(v,s)))(Math.min(...T.filter(x=>x[0]>=6.5-1e-9).map(x=>x[1]))))([[2,16,2],[5,10,5],[17,3,0],[3,12,5]].map(m=>[me([5,6,7,8],m),ps([5,6,7,8],m)]))
+E Giá trị đại diện: $5,5$; $6,5$; $7,5$. Số trung bình của $G_1$, $G_2$, $G_3$, $G_4$ lần lượt là $6,5$; $6,5$; $5,65$; $6,6$ nên loại $G_3$.
+E Phương sai: $s_1^2 = \dfrac{10}{20} = 0,5$; $s_2^2 = \dfrac{4}{20} = 0,2$; $s_4^2 = \dfrac{3 · 1,1^2 + 12 · 0,1^2 + 5 · 0,9^2}{20} = 0,39$. Giống $G_2$ có độ lệch chuẩn nhỏ nhất. ($G_3$ có phương sai $0,1275$ nhưng năng suất trung bình không đạt.)
+#VD t4 TD,GQ
+Q Một mẫu số liệu được ghép thành $3$ nhóm liên tiếp có độ dài bằng nhau và tần số bằng nhau. Biết độ lệch chuẩn của mẫu số liệu bằng $2\sqrt{6}$. Khoảng biến thiên của mẫu số liệu bằng
+* $18$
+- $6$
+- $12$
+- $36$
+V rd(3*2*Math.sqrt(6)/Math.sqrt(ps([0,1,2,3],[1,1,1])),6)
+E Gọi $h$ là độ dài mỗi nhóm; ba giá trị đại diện lệch so với số trung bình là $-h$; $0$; $h$ nên $s^2 = \dfrac{2h^2}{3} = 24$, $h = 6$. Vậy $R = 3h = 18$. Phương án @2 là độ dài một nhóm.
+#TH t3 TD,GQ
+Q Một mẫu số liệu ghép nhóm gồm $k$ nhóm có độ lệch chuẩn $s = 1,5$ và $m_1(x_1 - \overline{x})^2 + … + m_k(x_k - \overline{x})^2 = 180$, trong đó $x_i$, $m_i$ là giá trị đại diện và tần số của nhóm thứ $i$. Cỡ mẫu của mẫu số liệu là
+* $80$
+- $120$
+- $60$
+- $270$
+V 180/1.5**2
+E $s^2 = \dfrac{180}{n} = 1,5^2 = 2,25$ nên $n = \dfrac{180}{2,25} = 80$. Phương án @2 chia cho $s$ thay vì $s^2$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê thành tích nhảy cao (cm) của $40$ học sinh dự tuyển. Nhà trường chọn khoảng $25\%$ số học sinh có thành tích cao nhất vào đội tuyển. Dựa vào tứ phân vị của mẫu số liệu ghép nhóm, học sinh cần đạt ít nhất khoảng bao nhiêu xentimét để được chọn?
+F {bs:{w0:140,cw:104,r:[['Thành tích (cm)','[150; 155)','[155; 160)','[160; 165)','[165; 170)'],['Số học sinh','5','10','20','5']]}}
+* $163,75$
+- $157,5$
+- $161,25$
+- $165$
+V rd(qt([150,155,160,165,170],[5,10,20,5],3),6)
+E $25\%$ số học sinh có thành tích cao nhất ứng với các giá trị từ $Q_3$ trở lên. $Q_3 = 160 + \dfrac{30 - 15}{20} · 5 = 163,75$ (cm). Phương án @2 là $Q_1$, phương án @3 là trung vị.
+#VD t4 GQ,TD
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên, trong đó $x$, $y$ là các số nguyên dương. Biết số trung bình của mẫu số liệu bằng $7,6$. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:90,r:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','x','14','y','6']]}}
++ $x = 8$. || $x + y = 20$ và $2x + 84 + 10y + 84 = 304$, tức là $2x + 10y = 136$. Giải hệ được $x = 8$, $y = 12$.
+- $y = 10$. || $y = 20 - 8 = 12$.
++ Phương sai của mẫu số liệu bằng $15,04$. || $s^2 = \dfrac{8 · 2^2 + 14 · 6^2 + 12 · 10^2 + 6 · 14^2}{40} - 7,6^2 = 72,8 - 57,76 = 15,04$.
++ Nhóm chứa tứ phân vị thứ ba là $[8; 12)$. || $\dfrac{3n}{4} = 30$; tần số tích luỹ của hai nhóm đầu là $22$, của ba nhóm đầu là $34$.
+V (a=>(x=>[x===8,20-x===10,nr(ps(a,[x,14,20-x,6]),15.04),(q=>q>=8&&q<12)(qt(a,[x,14,20-x,6],3))])(ints(x=>nr(me(a,[x,14,20-x,6]),7.6),1,19)[0]))([0,4,8,12,16])
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê tuổi thọ (nghìn giờ) của $40$ bóng đèn được sản xuất trước và $40$ bóng đèn được sản xuất sau khi cải tiến công nghệ. Xét tính đúng sai của các khẳng định sau:
+F {bs:{w0:190,r:[['Tuổi thọ (nghìn giờ)','[4; 6)','[6; 8)','[8; 10)','[10; 12)'],['Trước cải tiến','6','14','14','6'],['Sau cải tiến','2','10','20','8']]}}
+- Sau cải tiến, tuổi thọ trung bình của bóng đèn tăng thêm $1$ nghìn giờ. || Giá trị đại diện: $5$; $7$; $9$; $11$. Trước: $\overline{x} = 8$; sau: $\overline{x} = \dfrac{10 + 70 + 180 + 88}{40} = 8,7$. Chỉ tăng $0,7$ nghìn giờ.
++ Phương sai của mẫu số liệu trước cải tiến là $3,4$. || $s^2 = \dfrac{6 · 9 + 14 · 1 + 14 · 1 + 6 · 9}{40} = \dfrac{136}{40} = 3,4$.
+- Theo độ lệch chuẩn, tuổi thọ của bóng đèn sau cải tiến phân tán hơn. || Sau cải tiến: $s^2 = \dfrac{2 · 25 + 10 · 49 + 20 · 81 + 8 · 121}{40} - 8,7^2 = 78,2 - 75,69 = 2,51 < 3,4$ nên ít phân tán hơn.
++ Tứ phân vị thứ ba của mẫu số liệu sau cải tiến là $9,8$ nghìn giờ. || $Q_3 = 8 + \dfrac{30 - 12}{20} · 2 = 9,8$.
+V ((a,A,B)=>[nr(me(a,B)-me(a,A),1),nr(ps(a,A),3.4),ps(a,B)>ps(a,A),nr(qt(a,B,3),9.8)])([4,6,8,10,12],[6,14,14,6],[2,10,20,8])
+#VDC t3 TD,GQ
+Q Cho mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ ở bảng bên; $x_1$, $x_2$, $x_3$, $x_4$ là các giá trị đại diện và $m_1$, $m_2$, $m_3$, $m_4$ là các tần số tương ứng. Tìm giá trị nhỏ nhất của biểu thức $f(a) = \dfrac{1}{n}\left[m_1(x_1 - a)^2 + m_2(x_2 - a)^2 + m_3(x_3 - a)^2 + m_4(x_4 - a)^2\right]$ khi $a$ thay đổi trên $ℝ$.
+F {bs:{w0:90,r:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','4','12','16','8']]}}
+A 81
+V rd(ps([0,10,20,30,40],[4,12,16,8]),6)
+E Khai triển: $f(a) = a^2 - 2a\overline{x} + \dfrac{1}{n}\left(m_1x_1^2 + … + m_4x_4^2\right) = (a - \overline{x})^2 + s^2$. Do đó $f(a) \ge s^2$, dấu bằng xảy ra khi $a = \overline{x}$.
+E Giá trị đại diện: $5$; $15$; $25$; $35$. $\overline{x} = \dfrac{4 · 5 + 12 · 15 + 16 · 25 + 8 · 35}{40} = 22$.
+E $s^2 = \dfrac{4 · 17^2 + 12 · 7^2 + 16 · 3^2 + 8 · 13^2}{40} = \dfrac{3240}{40} = 81$. Giá trị nhỏ nhất của $f(a)$ bằng $81$.
+#VD t4 GQ
+Q Cho mẫu số liệu ghép nhóm ở bảng bên, $m$ là số nguyên dương. Biết tứ phân vị thứ ba $Q_3 = 37,5$. Tìm $m$.
+F {bs:{w0:90,r:[['Nhóm','[10; 20)','[20; 30)','[30; 40)','[40; 50)'],['Tần số','5','m','14','6']]}}
+A 13
+V ints(m=>nr(qt([10,20,30,40,50],[5,m,14,6],3),37.5),1,90)[0]
+E $n = 25 + m$, $Q_3 = 37,5$ thuộc nhóm $[30; 40)$: $Q_3 = 30 + \dfrac{\dfrac{3(25 + m)}{4} - (5 + m)}{14} · 10 = 30 + \dfrac{13,75 - 0,25m}{14} · 10$.
+E $Q_3 = 37,5 \Leftrightarrow 13,75 - 0,25m = 10,5 \Leftrightarrow m = 13$.
+#VD t6 MH,GQ tt
+Q Bảng bên thống kê quãng đường (km) của $25$ chuyến taxi. Cước của mỗi chuyến gồm $10$ nghìn đồng phí mở cửa và $12$ nghìn đồng cho mỗi kilômét. Đổi các đầu mút của mỗi nhóm từ quãng đường sang tiền cước và giữ nguyên tần số, tính độ lệch chuẩn (đơn vị: nghìn đồng) của mẫu số liệu tiền cước.
+F {bs:{w0:170,r:[['Quãng đường (km)','[0; 4)','[4; 8)','[8; 12)'],['Số chuyến','8','9','8']]}}
+A 38,4
+V rd(Math.sqrt(ps([10,58,106,154],[8,9,8])),6)
+E Mẫu số liệu quãng đường: giá trị đại diện $2$; $6$; $10$; $\overline{x} = 6$; $s^2 = \dfrac{8 · 16 + 8 · 16}{25} = 10,24$ nên $s = 3,2$ (km).
+E Cước $y = 12x + 10$ nên độ lệch chuẩn của tiền cước là $12 · 3,2 = 38,4$ (nghìn đồng).
+#VD t6 MH,GQ tt
+Q Một xưởng có hai ca sản xuất. Khối lượng (g) các sản phẩm của mỗi ca được ghép nhóm theo cùng một cách chia nhóm. Mẫu số liệu của ca $1$ gồm $60$ sản phẩm có số trung bình $50$ và độ lệch chuẩn $2$; của ca $2$ gồm $40$ sản phẩm có số trung bình $50$ và độ lệch chuẩn $3$. Tính độ lệch chuẩn của mẫu số liệu ghép nhóm gồm cả $100$ sản phẩm (đơn vị: g, làm tròn kết quả đến hàng phần mười).
+A 2,4
+V rd(Math.sqrt((60*4+40*9)/100),1)
+E Hai mẫu có cùng số trung bình $50$ nên mẫu gộp cũng có số trung bình $50$. Tổng các bình phương độ lệch của mẫu gộp là $60 · 2^2 + 40 · 3^2 = 600$.
+E $s^2 = \dfrac{600}{100} = 6$ nên $s = \sqrt{6} ≈ 2,4$ (g).

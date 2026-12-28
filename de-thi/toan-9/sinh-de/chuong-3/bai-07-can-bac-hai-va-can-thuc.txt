@@ -1,0 +1,326 @@
+@chapter Chương III. Căn bậc hai và căn bậc ba
+@topic Bài 7. Căn bậc hai và căn thức bậc hai
+@file bai-07-can-bac-hai-va-can-thuc
+@slug bai07-can-bac-hai-va-can-thuc
+@hinh bai-07
+@t1 Căn bậc hai của một số | Định nghĩa căn bậc hai, số âm không có căn bậc hai
+@t2 Tính chất của căn bậc hai | Căn bậc hai của a bình phương bằng giá trị tuyệt đối của a, so sánh
+@t3 Điều kiện xác định của căn thức | Biểu thức dưới dấu căn không âm
+@t4 Giá trị của căn thức | Thay giá trị của biến vào căn thức
+@t5 Rút gọn căn thức | Hằng đẳng thức căn bậc hai của một bình phương
+@t6 Bài toán thực tế | Dùng căn bậc hai để tính độ dài, thời gian, vận tốc
+
+## tb BADCBCDA khái niệm căn bậc hai, điều kiện xác định và giá trị của căn thức bậc hai, rút gọn đơn giản và các tình huống thực tế.
+#NB t1 TD
+Q Căn bậc hai của $49$ là
+* $7$ và $-7$
+- $7$
+- $-7$
+- $2401$
+E Vì $7^2 = (-7)^2 = 49$ nên $49$ có hai căn bậc hai là $7$ và $-7$. Phương án @2 chỉ là căn bậc hai số học.
+#NB t1 TD
+Q Khẳng định nào sau đây sai?
+* Số $-16$ có hai căn bậc hai là $4$ và $-4$
+- Số $0$ có đúng một căn bậc hai là $0$
+- Số dương luôn có hai căn bậc hai đối nhau
+- Số âm không có căn bậc hai
+E Bình phương của mọi số thực đều không âm nên số âm không có căn bậc hai. Do đó $-16$ không có căn bậc hai.
+#NB t3 TD
+Q Điều kiện xác định của căn thức $\sqrt{x - 5}$ là
+* $x ≥ 5$
+- $x > 5$
+- $x ≤ 5$
+- $x ≥ -5$
+V sol(x=>x-5>=0,[x=>x>=5,x=>x>5,x=>x<=5,x=>x>=-5])
+E Căn thức xác định khi $x - 5 ≥ 0$, tức là $x ≥ 5$. Phương án @2 sai vì $\sqrt{0} = 0$ vẫn xác định.
+#NB t2 TD
+Q Với mọi số thực $a$, $\sqrt{a^2}$ bằng
+* $|a|$
+- $a$
+- $-a$
+- $a^2$
+V rg(x=>sq(x*x),[x=>Math.abs(x),x=>x,x=>-x,x=>x*x],[-3,2,5])
+E Theo tính chất của căn bậc hai, $\sqrt{a^2} = |a|$ với mọi số thực $a$. Với $a = -3$ thì $\sqrt{(-3)^2} = 3 ≠ -3$ nên phương án @2 sai.
+#TH t5 TD,GQ
+Q Với $x < 0$, biểu thức $\sqrt{x^2} + 4x$ được rút gọn thành
+* $3x$
+- $5x$
+- $-3x$
+- $-5x$
+V rg(x=>sq(x*x)+4*x,[x=>3*x,x=>5*x,x=>-3*x,x=>-5*x],[-3,-1,-7])
+E Ta có $\sqrt{x^2} = |x| = -x$ vì $x < 0$. Do đó biểu thức bằng $-x + 4x = 3x$. Phương án @2 quên rằng $x < 0$.
+#TH t4 TD,GQ
+Q Tại giá trị nào của $x$ dưới đây căn thức $\sqrt{3x + 4}$ có giá trị bằng $5$?
+* $x = 7$
+- $x = 3$
+- $x = 25$
+- $x = \dfrac{1}{3}$
+V [7,3,25,1/3].map(x=>ok(sq(3*x+4),5))
+E Thay $x = 7$: $\sqrt{3 · 7 + 4} = \sqrt{25} = 5$. Với $x = 3$ căn thức bằng $\sqrt{13}$, với $x = 25$ bằng $\sqrt{79}$, với $x = \dfrac{1}{3}$ bằng $\sqrt{5}$, đều khác $5$.
+#TH t2 TD,GQ
+Q Sắp xếp ba số $4$; $\sqrt{15}$; $\sqrt{17}$ theo thứ tự từ bé đến lớn, ta được
+* $\sqrt{15}$; $4$; $\sqrt{17}$
+- $4$; $\sqrt{15}$; $\sqrt{17}$
+- $\sqrt{17}$; $4$; $\sqrt{15}$
+- $\sqrt{15}$; $\sqrt{17}$; $4$
+V [sq(15)<4&&4<sq(17),4<sq(15),sq(17)<4,sq(17)<4]
+M Chỉ cần so sánh các số dưới dấu căn.
+E Ta có $4 = \sqrt{16}$. Vì $15 < 16 < 17$ nên $\sqrt{15} < \sqrt{16} < \sqrt{17}$, tức là $\sqrt{15} < 4 < \sqrt{17}$.
+#TH t6 MH,GQ tt
+Q Một mảnh vườn hình vuông có diện tích $169$ m$^2$ (hình vẽ). Người ta rào xung quanh vườn, chừa lại lối vào rộng $2$ m. Độ dài hàng rào là
+F {u:22,p:{A:[0,0],B:[8,0],C:[8,8],D:[0,8],E:[3,0],F:[4.25,0]},fill:['A B C D'],sg:['A E','F B','B C','C D','D A'],tx:[[4,4.2,'169 m²'],[3.6,-0.7,'2 m']]}
+* $50$ m
+- $52$ m
+- $24$ m
+- $54$ m
+V 4*sq(169)-2
+E Cạnh của vườn là $\sqrt{169} = 13$ (m). Chu vi vườn là $4 · 13 = 52$ (m). Độ dài hàng rào là $52 - 2 = 50$ (m). Phương án @2 quên trừ lối vào.
+#TH t3 TD,GQ
+Q Cho căn thức $A = \sqrt{8 - 2x}$. Xét tính đúng sai của các khẳng định sau:
+- Điều kiện xác định của $A$ là $x ≥ 4$. || $8 - 2x ≥ 0$ khi $-2x ≥ -8$, tức là $x ≤ 4$.
++ Tại $x = 2$, giá trị của $A$ là $2$. || $\sqrt{8 - 4} = \sqrt{4} = 2$.
+- Tại $x = 6$, giá trị của $A$ là $-2$. || $8 - 12 = -4 < 0$ nên $A$ không xác định tại $x = 6$.
++ Tại $x = -4$, giá trị của $A$ là $4$. || $\sqrt{8 + 8} = \sqrt{16} = 4$.
+V [sol(x=>8-2*x>=0,[x=>x>=4])[0],ok(sq(8-4),2),8-12>=0,ok(sq(8+8),4)]
+M Các ý hỏi điều kiện xác định và giá trị tại nhiều điểm.
+#TH t6 MH,GQ tt
+Q Quãng đường $S$ (m) của một vật rơi tự do sau $t$ giây được tính bởi công thức $S = 5t^2$. Xét tính đúng sai của các khẳng định sau:
++ Sau $3$ giây vật rơi được $45$ m. || $S = 5 · 3^2 = 45$ (m).
++ Công thức tính thời gian rơi là $t = \sqrt{\dfrac{S}{5}}$. || Từ $S = 5t^2$ được $t^2 = \dfrac{S}{5}$; vì $t ≥ 0$ nên $t = \sqrt{\dfrac{S}{5}}$.
+- Vật rơi từ độ cao $80$ m chạm đất sau $16$ giây. || $t = \sqrt{\dfrac{80}{5}} = \sqrt{16} = 4$ (giây).
+- Thời gian rơi từ độ cao $20$ m bằng nửa thời gian rơi từ độ cao $40$ m. || $20$ m cần $\sqrt{4} = 2$ giây, còn $40$ m cần $\sqrt{8} < \sqrt{16} = 4$ giây nên không gấp đôi.
+V (t=>[ok(5*9,45),ok(5*t(37)**2,37),ok(t(80),16),ok(2*t(20),t(40))])(S=>sq(S/5))
+#TH t4 TD,GQ
+Q Cho căn thức $B = \sqrt{x^2 + 9}$. Tổng các giá trị của $B$ tại $x = 4$ và tại $x = -4$ bằng bao nhiêu?
+A 10
+V sq(25)+sq(25)
+M Phải thay hai giá trị của biến rồi tính tổng.
+E Tại $x = 4$ và tại $x = -4$ đều có $x^2 + 9 = 16 + 9 = 25$ nên $B = \sqrt{25} = 5$. Tổng là $5 + 5 = 10$.
+#TH t3 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ để căn thức $\sqrt{7 - 2x}$ xác định?
+A 4
+V cnt(x=>x>=0&&7-2*x>=0)
+M Phải giải điều kiện rồi đếm số tự nhiên.
+E Điều kiện: $7 - 2x ≥ 0$, suy ra $x ≤ 3,5$. Các số tự nhiên thoả mãn là $0; 1; 2; 3$. Có $4$ số.
+#VD t5 TD,GQ
+Q Biết $x > 3$ và $\sqrt{x^2 - 6x + 9} = 4$. Tìm $x$.
+A 7
+V ints(x=>x>3&&ok(sq(x*x-6*x+9),4))[0]
+E Ta có $\sqrt{x^2 - 6x + 9} = \sqrt{(x - 3)^2} = |x - 3| = x - 3$ vì $x > 3$. Do đó $x - 3 = 4$, suy ra $x = 7$.
+#VD t6 MH,GQ tt
+Q Một chiếc thang dài $5$ m dựa vào tường, chân thang cách tường $1,4$ m (hình vẽ). Đầu trên của thang ở độ cao bao nhiêu mét so với mặt đất?
+F {u:46,p:{A:[0,0],B:[1.4,0],C:[0,4.8]},sg:['A B','A C','B C'],an:['B A C v'],dm:['A B 1,4_m -0.5'],tx:[[1.2,2.7,'5 m'],[-0.35,2.4,'?']]}
+A 4,8
+V sq(25-1.4**2)
+E Theo định lí Pythagore, bình phương độ cao là $5^2 - 1,4^2 = 25 - 1,96 = 23,04$. Độ cao là $\sqrt{23,04} = 4,8$ (m).
+
+## kha CDABADBC rút gọn căn thức nhờ hằng đẳng thức, điều kiện xác định phức hợp, so sánh, bài toán ngược về giá trị của căn thức và các tình huống thực tế.
+#NB t2 TD
+Q Khẳng định nào sau đây đúng với mọi số thực $x$?
+* $\sqrt{(x - 1)^2} = |x - 1|$
+- $\sqrt{(x - 1)^2} = x - 1$
+- $\sqrt{(x - 1)^2} = 1 - x$
+- $\sqrt{(x - 1)^2} = |x| - 1$
+V rg(x=>sq((x-1)**2),[x=>Math.abs(x-1),x=>x-1,x=>1-x,x=>Math.abs(x)-1],[-3,0,2,5])
+E Theo hằng đẳng thức $\sqrt{A^2} = |A|$ với $A = x - 1$. Phương án @2 chỉ đúng khi $x ≥ 1$, phương án @3 chỉ đúng khi $x ≤ 1$.
+#TH t3 TD,GQ
+Q Điều kiện xác định của căn thức $\sqrt{\dfrac{-3}{x - 2}}$ là
+* $x < 2$
+- $x ≤ 2$
+- $x > 2$
+- $x ≠ 2$
+V [x=>x<2,x=>x<=2,x=>x>2,x=>x!==2].map(f=>day(-9,9).every(x=>f(x)===(x!==2&&-3/(x-2)>=0)))
+E Cần $x - 2 ≠ 0$ và $\dfrac{-3}{x - 2} ≥ 0$. Vì $-3 < 0$ nên $x - 2 < 0$, tức là $x < 2$. Phương án @2 lấy cả $x = 2$ làm mẫu bằng $0$.
+#TH t5 TD,GQ
+Q Với $a < 2$, biểu thức $\sqrt{a^2 - 4a + 4} + a$ được rút gọn thành
+* $2$
+- $2a - 2$
+- $-2$
+- $2a + 2$
+V rg(x=>sq(x*x-4*x+4)+x,[x=>2,x=>2*x-2,x=>-2,x=>2*x+2],[1,0,-3])
+E Ta có $\sqrt{a^2 - 4a + 4} = \sqrt{(a - 2)^2} = |a - 2| = 2 - a$ vì $a < 2$. Biểu thức bằng $2 - a + a = 2$. Phương án @2 viết nhầm $|a - 2| = a - 2$.
+#TH t2 TD,GQ
+Q Có bao nhiêu số nguyên $n$ thoả mãn $3 < \sqrt{n} < 4$?
+* $6$
+- $5$
+- $7$
+- $8$
+V cnt(n=>n>9&&n<16)
+E Ta có $3 = \sqrt{9}$, $4 = \sqrt{16}$ nên $9 < n < 16$. Các số nguyên $n$ là $10; 11; 12; 13; 14; 15$, có $6$ số. Phương án @4 lấy cả $9$ và $16$.
+#VD t5 TD,GQ
+Q Cho $-1 < x < 3$. Biểu thức $\sqrt{(x + 1)^2} + \sqrt{(x - 3)^2}$ bằng
+* $4$
+- $2x - 2$
+- $-4$
+- $2$
+V rg(x=>sq((x+1)**2)+sq((x-3)**2),[x=>4,x=>2*x-2,x=>-4,x=>2],[0,1,2.5,-0.5])
+E Vì $x > -1$ nên $|x + 1| = x + 1$; vì $x < 3$ nên $|x - 3| = 3 - x$. Biểu thức bằng $x + 1 + 3 - x = 4$. Phương án @2 bỏ dấu giá trị tuyệt đối mà không xét dấu.
+#VD t1 TD,GQ
+Q Hai căn bậc hai của số dương $a$ là $2m + 1$ và $m - 7$. Giá trị của $a$ là
+* $25$
+- $2$
+- $5$
+- $225$
+V (m=>(2*m+1)**2)(ints(m=>2*m+1+m-7===0)[0])
+E Hai căn bậc hai của một số dương là hai số đối nhau nên $2m + 1 + m - 7 = 0$, suy ra $m = 2$. Hai căn bậc hai là $5$ và $-5$, do đó $a = 25$. Phương án @2 là giá trị của $m$.
+#TH t6 MH,GQ tt
+Q Tốc độ gần đúng của một ô tô ngay trước khi phanh gấp là $v = \sqrt{200d}$ (km/h), trong đó $d$ (m) là chiều dài vết trượt của bánh xe trên mặt đường. Đoạn đường có tốc độ tối đa cho phép $60$ km/h, vết trượt đo được dài $24,5$ m. Kết luận nào đúng?
+* Xe đã chạy khoảng $70$ km/h, vượt quá tốc độ cho phép
+- Xe đã chạy khoảng $49$ km/h, đúng quy định
+- Xe đã chạy khoảng $60$ km/h, đúng quy định
+- Xe đã chạy khoảng $80$ km/h, vượt quá tốc độ cho phép
+V [70,49,60,80].map(v=>ok(sq(200*24.5),v))
+E Tốc độ của xe là $v = \sqrt{200 · 24,5} = \sqrt{4900} = 70$ (km/h). Vì $70 > 60$ nên xe đã vượt quá tốc độ cho phép.
+#VD t6 MH,GQ tt
+Q Từ một tấm bìa hình vuông có diện tích $225$ cm$^2$, người ta cắt ra một hình vuông nhỏ ở góc có diện tích $81$ cm$^2$ (hình vẽ). Chu vi của phần bìa còn lại là
+F {u:16,p:{A:[0,0],B:[15,0],C:[15,6],D:[6,6],E:[6,15],F:[0,15],G:[15,15]},fill:['A B C D E F'],sg:['A B','B C','C D','D E','E F','F A'],ds:['E G','G C'],tx:[[10.5,10.7,'81 cm²'],[5.6,3,'Phần còn lại']]}
+* $60$ cm
+- $48$ cm
+- $96$ cm
+- $42$ cm
+V 4*sq(225)
+E Cạnh tấm bìa là $\sqrt{225} = 15$ (cm), cạnh hình vuông nhỏ là $\sqrt{81} = 9$ (cm). Phần còn lại có các cạnh $15; 15; 6; 9; 9; 6$ (cm). Chu vi là $15 + 15 + 6 + 9 + 9 + 6 = 60$ (cm), bằng chu vi tấm bìa ban đầu. Phương án @2 lấy $4 · \sqrt{225 - 81}$ là sai.
+#VD t5 TD,GQ
+Q Cho biểu thức $P = \sqrt{x^2 + 10x + 25} - x$. Xét tính đúng sai của các khẳng định sau:
++ $P$ xác định với mọi số thực $x$. || $x^2 + 10x + 25 = (x + 5)^2 ≥ 0$ với mọi $x$.
++ Khi $x ≥ -5$ thì $P = 5$. || $P = |x + 5| - x = x + 5 - x = 5$.
+- Khi $x < -5$ thì $P = -5$. || $|x + 5| = -x - 5$ nên $P = -2x - 5$.
+- Có đúng một giá trị của $x$ để $P = 5$. || Mọi $x ≥ -5$ đều cho $P = 5$ nên có vô số giá trị.
+V (P=>[day(-20,20).every(x=>x*x+10*x+25>=0),day(-5,20).every(x=>ok(P(x),5)),day(-20,-6).every(x=>ok(P(x),-5)),cnt(x=>ok(P(x),5))===1])(x=>sq(x*x+10*x+25)-x)
+#VD t6 MH,GQ tt
+Q Từ tầng trên của một ngọn hải đăng ở độ cao $h$ (m) so với mặt biển, người quan sát nhìn thấy được vật trên mặt biển cách xa tối đa $d = \sqrt{13h}$ (km), theo công thức gần đúng. Xét tính đúng sai của các khẳng định sau:
++ Ở độ cao $52$ m, tầm nhìn xa tối đa là $26$ km. || $\sqrt{13 · 52} = \sqrt{676} = 26$.
+- Ở độ cao $13$ m, tầm nhìn xa tối đa là $169$ km. || $\sqrt{13 · 13} = 13$ (km).
++ Muốn nhìn xa $39$ km thì phải ở độ cao $117$ m. || $13h = 39^2 = 1521$, suy ra $h = 117$.
++ Càng lên cao thì tầm nhìn càng xa. || Nếu $h_1 < h_2$ thì $13h_1 < 13h_2$ nên $\sqrt{13h_1} < \sqrt{13h_2}$.
+V (d=>[ok(d(52),26),ok(d(13),169),ok(d(117),39),day(1,50).every(h=>d(h)<d(h+1))])(h=>sq(13*h))
+#TH t4 TD,GQ
+Q Cho căn thức $\sqrt{ax + 1}$ (với $a$ là hằng số) có giá trị bằng $4$ tại $x = 3$. Tính giá trị của căn thức đó tại $x = 7$.
+A 6
+V (a=>sq(7*a+1))((16-1)/3)
+E Tại $x = 3$: $\sqrt{3a + 1} = 4$ nên $3a + 1 = 16$, $a = 5$. Tại $x = 7$ căn thức bằng $\sqrt{5 · 7 + 1} = \sqrt{36} = 6$.
+#VD t3 TD,GQ
+Q Có bao nhiêu số nguyên $x$ để biểu thức $\sqrt{x + 3} + \sqrt{8 - 2x}$ xác định?
+A 8
+V cnt(x=>x+3>=0&&8-2*x>=0)
+E Biểu thức xác định khi $x + 3 ≥ 0$ và $8 - 2x ≥ 0$, tức là $-3 ≤ x ≤ 4$. Các số nguyên từ $-3$ đến $4$, có $8$ số.
+#VD t5 TD,GQ
+Q Tính tổng các giá trị của $x$ thoả mãn $\sqrt{4x^2 - 12x + 9} = 7$.
+A 3
+V tong(ints(x=>ok(sq(4*x*x-12*x+9),7)))
+M Phải đưa về giá trị tuyệt đối để tìm đủ hai giá trị rồi tính tổng.
+E Ta có $\sqrt{(2x - 3)^2} = |2x - 3| = 7$. Suy ra $2x - 3 = 7$ hoặc $2x - 3 = -7$, tức là $x = 5$ hoặc $x = -2$. Tổng là $3$.
+#VD t6 MH,GQ tt
+Q Một công viên hình chữ nhật dài $240$ m, rộng $100$ m. Bạn Minh đi theo đường chéo từ $A$ đến $C$, bạn Nam đi dọc hai cạnh từ $A$ qua $B$ đến $C$ (hình vẽ). Nam đi nhiều hơn Minh bao nhiêu mét?
+F {u:20,p:{A:[0,0,'sw'],B:[12,0,'se'],C:[12,5,'ne'],D:[0,5,'nw']},fill:['A B C D'],sg:['A B','B C','C D','D A','A C'],an:['A B C v'],dm:['A B 240_m -1.4','B C 100_m -1.3']}
+A 80
+V 240+100-sq(240**2+100**2)
+E Tam giác $ABC$ vuông tại $B$ nên $AC = \sqrt{240^2 + 100^2} = \sqrt{67600} = 260$ (m). Nam đi $240 + 100 = 340$ (m). Nam đi nhiều hơn $340 - 260 = 80$ (m).
+
+## gioi DBCAACDB rút gọn căn thức nhiều lớp nhờ hằng đẳng thức, điều kiện xác định của biểu thức tích, giá trị nhỏ nhất, tham số và mô hình hoá bằng căn bậc hai.
+#TH t3 TD,GQ
+Q Điều kiện xác định của biểu thức $\sqrt{x^2 + 2x + 3}$ là
+* mọi số thực $x$
+- $x ≥ -1$
+- $x ≠ -1$
+- $x ≥ 0$
+V [day(-40,40).every(x=>x*x+2*x+3>=0),false,false,false]
+E Ta có $x^2 + 2x + 3 = (x + 1)^2 + 2 ≥ 2 > 0$ với mọi $x$. Vậy căn thức xác định với mọi số thực $x$.
+#TH t5 TD,GQ
+Q Với $x > 1$, biểu thức $\dfrac{\sqrt{x^2 - 2x + 1}}{1 - x}$ có giá trị bằng
+* $-1$
+- $1$
+- $x - 1$
+- $0$
+V sq(16)/(1-5)
+M Có biến $x$, phải rút gọn.
+E Ta có $\sqrt{x^2 - 2x + 1} = |x - 1| = x - 1$ vì $x > 1$. Do đó biểu thức bằng $\dfrac{x - 1}{1 - x} = -1$.
+#VD t5 TD,GQ
+Q Với $1 ≤ x ≤ 2$, biểu thức $\sqrt{x + 2\sqrt{x - 1}} + \sqrt{x - 2\sqrt{x - 1}}$ được rút gọn thành
+* $2$
+- $2\sqrt{x - 1}$
+- $2\sqrt{x}$
+- $2x$
+V rg(x=>sq(x+2*sq(x-1))+sq(x-2*sq(x-1)),[x=>2,x=>2*sq(x-1),x=>2*sq(x),x=>2*x],[1,1.3,1.7])
+E Ta có $x + 2\sqrt{x - 1} = (x - 1) + 2\sqrt{x - 1} + 1 = (\sqrt{x - 1} + 1)^2$, tương tự $x - 2\sqrt{x - 1} = (\sqrt{x - 1} - 1)^2$.
+E Biểu thức bằng $\sqrt{x - 1} + 1 + |\sqrt{x - 1} - 1|$. Vì $x ≤ 2$ nên $\sqrt{x - 1} ≤ 1$, do đó biểu thức bằng $\sqrt{x - 1} + 1 + 1 - \sqrt{x - 1} = 2$. Phương án @2 đúng khi $x ≥ 2$.
+#VD t2 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để $\sqrt{n^2} ≤ \sqrt{30}$?
+* $11$
+- $5$
+- $6$
+- $10$
+V cnt(n=>n*n<=30)
+E Ta có $\sqrt{n^2} = |n|$. Vì $\sqrt{25} < \sqrt{30} < \sqrt{36}$ nên $5 < \sqrt{30} < 6$. Do đó $|n| ≤ 5$, $n$ nhận các giá trị từ $-5$ đến $5$, có $11$ số. Phương án @2 chỉ đếm các số dương.
+#VD t3 TD,GQ
+Q Điều kiện xác định của biểu thức $\sqrt{(x - 1)(x - 4)}$ là
+* $x ≤ 1$ hoặc $x ≥ 4$
+- $1 ≤ x ≤ 4$
+- $x ≥ 4$
+- $x ≥ 1$
+V sol(x=>(x-1)*(x-4)>=0,[x=>x<=1||x>=4,x=>x>=1&&x<=4,x=>x>=4,x=>x>=1])
+E Cần $(x - 1)(x - 4) ≥ 0$, tức là hai thừa số cùng không âm hoặc cùng không dương. Nếu $x - 1 ≥ 0$ và $x - 4 ≥ 0$ thì $x ≥ 4$. Nếu $x - 1 ≤ 0$ và $x - 4 ≤ 0$ thì $x ≤ 1$. Phương án @3 bỏ sót trường hợp thứ hai.
+#VD t5 TD,GQ
+Q Giá trị nhỏ nhất của biểu thức $M = \sqrt{x^2 - 8x + 25}$ là
+* $3$
+- $5$
+- $9$
+- $4$
+V Math.min(...day(-20,20).map(x=>sq(x*x-8*x+25)))
+E Ta có $x^2 - 8x + 25 = (x - 4)^2 + 9 ≥ 9$ nên $M ≥ \sqrt{9} = 3$. Dấu bằng xảy ra khi $x = 4$. Phương án @3 quên lấy căn.
+#VD t6 MH,GQ tt
+Q Một nông trại hình vuông có diện tích $S$ (m$^2$). Người ta mở rộng mỗi cạnh thêm $10$ m thì được nông trại mới cũng là hình vuông có diện tích $4900$ m$^2$ (hình vẽ). Giá trị của $S$ là
+F {u:18,p:{A:[0,0],B:[10,0],C:[10,10],D:[0,10],E:[8.57,0],F:[8.57,8.57],G:[0,8.57]},fill:['A E F G'],sg:['A B','B C','C D','D A','E F','F G'],dm:['E B 10_m -0.9'],tx:[[4.3,4.3,'S']]}
+* $3600$
+- $4800$
+- $4890$
+- $6400$
+V (sq(4900)-10)**2
+E Cạnh nông trại mới là $\sqrt{4900} = 70$ (m), cạnh ban đầu là $70 - 10 = 60$ (m). Vậy $S = 60^2 = 3600$. Phương án @2 trừ $10^2$ vào diện tích là sai.
+#VD t6 MH,GQ tt
+Q Thời gian $T$ (giây) một con lắc đơn dài $l$ (m) thực hiện một dao động được tính gần đúng bởi công thức $T = 2\sqrt{l}$. Muốn $T$ tăng từ $1,2$ giây lên $2$ giây thì phải tăng chiều dài con lắc thêm
+* $0,64$ m
+- $0,8$ m
+- $0,4$ m
+- $0,16$ m
+V (2/2)**2-(1.2/2)**2
+E Từ $T = 2\sqrt{l}$ suy ra $l = \left(\dfrac{T}{2}\right)^2$. Khi $T = 1,2$ thì $l = 0,6^2 = 0,36$ (m); khi $T = 2$ thì $l = 1$ (m). Phải tăng thêm $1 - 0,36 = 0,64$ (m). Phương án @4 lấy $(1 - 0,6)^2$ là sai.
+#VD t5 TD,GQ
+Q Cho biểu thức $Q = \sqrt{(x - 2)^2} + \sqrt{(x + 4)^2}$. Xét tính đúng sai của các khẳng định sau:
++ Khi $x ≥ 2$ thì $Q = 2x + 2$. || $Q = x - 2 + x + 4 = 2x + 2$.
+- Khi $x < -4$ thì $Q = 2x + 2$. || $Q = 2 - x - x - 4 = -2x - 2$.
++ Giá trị nhỏ nhất của $Q$ là $6$. || Khi $-4 ≤ x ≤ 2$ thì $Q = 2 - x + x + 4 = 6$; ngoài khoảng đó $Q > 6$.
++ Có đúng $7$ số nguyên $x$ để $Q = 6$. || $Q = 6$ khi $-4 ≤ x ≤ 2$, gồm $-4; -3; -2; -1; 0; 1; 2$.
+V (Q=>[day(2,30).every(x=>ok(Q(x),2*x+2)),day(-30,-5).every(x=>ok(Q(x),2*x+2)),ok(Math.min(...day(-30,30).map(Q)),6),cnt(x=>ok(Q(x),6))===7])(x=>sq((x-2)**2)+sq((x+4)**2))
+#VD t6 MH,GQ tt
+Q Một người thả viên bi từ tầng thượng toà nhà. Quãng đường rơi là $S = 4,9t^2$ (m) sau $t$ giây. Bi chạm đất sau $5$ giây. Xét tính đúng sai của các khẳng định sau:
++ Tầng thượng cao $122,5$ m. || $S = 4,9 · 5^2 = 122,5$ (m).
+- Sau nửa thời gian rơi, bi rơi được một nửa quãng đường. || Sau $2,5$ giây bi rơi được $4,9 · 6,25 = 30,625$ (m), chỉ bằng $\dfrac{1}{4}$ quãng đường.
++ Khi còn cách mặt đất $44,1$ m thì bi đã rơi được $4$ giây. || Bi đã rơi $122,5 - 44,1 = 78,4$ (m), $t = \sqrt{\dfrac{78,4}{4,9}} = \sqrt{16} = 4$.
+- Để thời gian rơi gấp đôi thì độ cao phải gấp đôi. || Khi $t$ gấp đôi thì $t^2$ gấp $4$ lần nên độ cao phải gấp $4$ lần.
+V (S=>[ok(S(5),122.5),ok(S(2.5),S(5)/2),ok(122.5-S(4),44.1),ok(S(10),2*S(5))])(t=>4.9*t*t)
+#VD t4 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ để giá trị của căn thức $\sqrt{40 - 3x}$ là một số tự nhiên?
+A 4
+V cnt(x=>x>=0&&40-3*x>=0&&Number.isInteger(sq(40-3*x)))
+M Phải tìm mọi số tự nhiên $x$ rồi đếm.
+E Điều kiện: $40 - 3x ≥ 0$ và $x ≥ 0$ nên $40 - 3x$ nhận giá trị từ $1$ đến $40$. Đặt $40 - 3x = k^2$ thì $k^2 ≤ 40$, $k ∈ \{0; 1; 2; 3; 4; 5; 6\}$ và $40 - k^2$ chia hết cho $3$.
+E Thử các giá trị: $k = 1$ ($x = 13$), $k = 2$ ($x = 12$), $k = 4$ ($x = 8$), $k = 5$ ($x = 5$) thoả mãn; $k = 0; 3; 6$ không thoả mãn. Có $4$ số.
+#VD t5 TD,GQ
+Q Cho $x$ thoả mãn $\sqrt{x^2 - 10x + 25} = 5 - x$. Tìm số nguyên $x$ lớn nhất thoả mãn đẳng thức đó.
+A 5
+V Math.max(...ints(x=>ok(sq(x*x-10*x+25),5-x)))
+E Ta có $|x - 5| = 5 - x$, đẳng thức này đúng khi $x - 5 ≤ 0$, tức là $x ≤ 5$. Số nguyên lớn nhất là $5$.
+#VDC t5 TD,GQ
+Q Cho các số thực $x, y$ thoả mãn $\sqrt{x^2 - 6x + 9} + \sqrt{y^2 + 4y + 4} = 0$. Tính giá trị của biểu thức $x^2 + y^2$.
+A 13
+V 3*3+2*2
+E Ta có $\sqrt{(x - 3)^2} + \sqrt{(y + 2)^2} = |x - 3| + |y + 2| = 0$.
+E Vì $|x - 3| ≥ 0$ và $|y + 2| ≥ 0$ nên tổng bằng $0$ chỉ khi cả hai cùng bằng $0$: $x = 3$ và $y = -2$.
+E Vậy $x^2 + y^2 = 9 + 4 = 13$.
+#VD t6 MH,GQ tt
+Q Một sợi cáp được căng từ đỉnh cột đèn $A$ cao $9$ m đến đỉnh cột $C$ cao $4$ m, hai chân cột cách nhau $12$ m (hình vẽ). Chiều dài sợi cáp là bao nhiêu mét?
+F {u:26,p:{A:[0,9,'nw'],B:[0,0,'sw'],C:[12,4,'ne'],D:[12,0,'se'],H:[0,4,'w']},sg:['A B','C D','B D','A C'],ds:['H C'],an:['A H C v'],dm:['B D 12_m -1','D C 4_m -0.8','B A 9_m 1.5']}
+A 13
+V sq(12**2+(9-4)**2)
+E Kẻ $CH$ vuông góc với $AB$ tại $H$. Ta có $CH = 12$ m, $AH = 9 - 4 = 5$ (m). Tam giác $AHC$ vuông tại $H$ nên $AC = \sqrt{5^2 + 12^2} = \sqrt{169} = 13$ (m).

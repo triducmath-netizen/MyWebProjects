@@ -1,0 +1,349 @@
+@chapter Chương III. Tứ giác
+@topic Bài 10. Tứ giác
+@file bai-10-tu-giac
+@slug bai10-tu-giac
+@hinh bai-10
+@t1 Nhận biết tứ giác lồi và các yếu tố của tứ giác | Tứ giác, tứ giác lồi, đỉnh, cạnh, góc, đường chéo
+@t2 Tính góc khi biết ba góc còn lại | Định lí tổng các góc của một tứ giác
+@t3 Tính góc khi biết quan hệ giữa các góc | Vận dụng tổng các góc với tỉ lệ, góc ngoài, tia phân giác
+@t4 Tứ giác có các cặp cạnh bằng nhau | Tam giác bằng nhau, tam giác cân trong tứ giác
+@t5 Suy luận về góc nhọn, góc tù, độ dài đường chéo | Lập luận từ tổng các góc và bất đẳng thức tam giác
+@t6 Bài toán thực tế | Vận dụng tổng các góc của tứ giác vào thực tế
+
+## tb CADBACBD nhận biết tứ giác lồi và các yếu tố của tứ giác, vận dụng tổng các góc của một tứ giác để tính góc.
+#NB t1 TD
+Q Cho tứ giác MNPQ như hình vẽ. Cạnh đối của cạnh MN là
+F PP({M:[0.6,2.6],N:[3.6,3],P:[4.4,0.4],Q:[0,0]}).F('M nw,N ne,P se,Q sw',{tg:'MNPQ'})
+* PQ
+- NP
+- MQ
+- MP
+E Hai cạnh MN và PQ không có đỉnh chung nên là hai cạnh đối. NP và MQ là các cạnh kề với MN; MP là đường chéo.
+#NB t2 TD
+Q Tổng số đo bốn góc của một tứ giác bằng
+N Câu hỏi lí thuyết về định lí.
+* $360°$
+- $180°$
+- $270°$
+- $540°$
+V 2*180
+E Kẻ một đường chéo, tứ giác được chia thành hai tam giác nên tổng các góc bằng $2 \cdot 180° = 360°$.
+#NB t1 TD
+Q Tứ giác lồi ABCD có các đường chéo là
+N Hình vẽ làm lộ đáp án.
+* AC và BD
+- AB và CD
+- AD và BC
+- AB và BD
+E Đường chéo là đoạn thẳng nối hai đỉnh đối nhau: A và C; B và D.
+#NB t1 TD,GT
+Q Trong bốn hình dưới đây, hình nào là tứ giác lồi?
+F JN(PP({A:[0,0.4],B:[1.2,1.8],C:[2,0.9],D:[1.5,0]}).F('A w',{tg:'ABCD',tx:[[1,-0.7,'Hình 1']]}),PP({E:[3,0.9],F:[5,1.8],G:[4,0.9],H:[5,0]}).F('E w',{tg:'EFGH',tx:[[4,-0.7,'Hình 2']]}),PP({I:[6,1.8],J:[7.6,1.8],K:[6,0],L:[7.6,0]}).F('I w',{sg:'I J,J K,K L,L I',tx:[[6.8,-0.7,'Hình 3']]}),PP({M:[9.4,1.8],N:[8.6,0],P:[10.2,0]}).F('M n',{tg:'MNP',tx:[[9.4,-0.7,'Hình 4']]}),{p:{A:[0,0.4],E:[3,0.9],I:[6,1.8],M:[9.4,1.8]},u:40})
+* Hình 1
+- Hình 2
+- Hình 3
+- Hình 4
+E Ở Hình 1, hai đỉnh thuộc một cạnh bất kì luôn nằm về một phía của đường thẳng đi qua hai đỉnh còn lại nên đó là tứ giác lồi. Hình 2 bị lõm, Hình 3 có hai cạnh cắt nhau, Hình 4 là tam giác.
+#TH t2 TD,GT
+Q Cho tứ giác ABCD như hình vẽ. Số đo góc D bằng
+F Q4(110,75,3,2.6,3.0757).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'D A B 110°,A B C 75°,B C D 85°'})
+* $90°$
+- $80°$
+- $100°$
+- $95°$
+V 360-110-75-85
+E $<D> = 360° - (110° + 75° + 85°) = 360° - 270° = 90°$.
+#TH t3 TD,GT
+Q Cho tứ giác ABCD như hình vẽ, tia Cx là tia đối của tia CB. Biết $<A> = 95°$; $<B> = 80°$; $<D> = 110°$. Số đo góc DCx bằng
+F T4(95,80,110,3,2.2).on('X','B','C',1.45).F('A nw,B ne,C e,D sw',{tg:'ABCD',sg:'C X',an:'D A B 95°,A B C 80°,A D C 110°,D C X ?',tx:[[2.6,-4.4,'x']]})
+* $105°$
+- $75°$
+- $85°$
+- $115°$
+V 180-(360-95-80-110)
+E $<BCD> = 360° - (95° + 80° + 110°) = 75°$. Góc DCx kề bù với góc BCD nên $<DCx> = 180° - 75° = 105°$. Phương án @2 là số đo góc BCD.
+#TH t5 TD
+Q Khẳng định nào sau đây đúng?
+N Hình vẽ gợi ý trực tiếp đáp án.
+* Một tứ giác có nhiều nhất ba góc tù
+- Một tứ giác có thể có bốn góc tù
+- Một tứ giác có thể có bốn góc nhọn
+- Tứ giác nào cũng có ít nhất một góc tù
+E Nếu cả bốn góc đều tù thì tổng lớn hơn $360°$; nếu cả bốn góc đều nhọn thì tổng nhỏ hơn $360°$, đều không thể xảy ra. Tứ giác có bốn góc vuông không có góc tù nào. Tứ giác có ba góc $100°$ và một góc $60°$ có đúng ba góc tù.
+#TH t6 MH,GT tt
+Q Một mảnh đất có dạng tứ giác như hình vẽ. Người đo đạc xác định được ba góc của mảnh đất. Góc còn lại tại cọc mốc số 4 có số đo là
+F JN(T4(120,70,90,3.2,2.2).F('A nw',{tg:'ABCD',fl:[['A B C D','#e3f1dc']],an:'D A B 120°,A B C 70°,C D A v'}),{p:{A:[0,0]},tx:[[-0.45,0.35,'cọc 1'],[3.5,0.35,'cọc 2'],[2.0,-4.0,'cọc 4'],[-1.7,-2,'cọc 3']]})
+* $80°$
+- $90°$
+- $100°$
+- $70°$
+V 360-120-70-90
+E Tổng bốn góc của mảnh đất là $360°$ nên góc tại cọc mốc số 4 bằng $360° - (120° + 70° + 90°) = 80°$.
+#TH t4 TD,GT
+Q Cho tứ giác ABCD có $AB = AD$, $CB = CD$, $<BAD> = 100°$, $<BCD> = 60°$ (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F TH(1.5*Math.tan(40*Math.PI/180),1.5,1.5*Math.tan(60*Math.PI/180)).F('A n,B e,C s,D w',{sg:'A B 1,A D 1,B C 2,C D 2,A C',an:['B C D 60°']})
++ $ΔABC = ΔADC$. || Hai tam giác có $AB = AD$, $CB = CD$, cạnh AC chung nên bằng nhau (c.c.c).
+- Tam giác BCD vuông cân tại C. || Tam giác BCD cân tại C và có $<BCD> = 60°$ nên là tam giác đều.
++ $<ABC> = 100°$. || Từ $ΔABC = ΔADC$ suy ra $<ABC> = <ADC>$. Do đó $2<ABC> = 360° - 100° - 60° = 200°$, $<ABC> = 100°$.
+- Đường thẳng BD là đường trung trực của đoạn thẳng AC. || Vì $AB = AD$, $CB = CD$ nên AC là đường trung trực của BD. Điều ngược lại không đúng vì $BA$ khác $BC$.
+V [ok(d(A,B),d(A,D))&&ok(d(C,B),d(C,D)),ang(B,C,D)===90,ang(A,B,C)===100,ok(d(B,A),d(B,C))]
+#TH t6 MH,GT,GQ tt
+Q Một người thợ dùng các viên gạch hình tứ giác như nhau, mỗi viên có ba góc bằng $70°$; $85°$; $95°$, để lát kín một nền nhà. Tại mỗi điểm chung của bốn viên gạch, thợ xếp đủ bốn góc khác nhau của viên gạch. Xét tính đúng sai của các khẳng định sau:
+F T4(70,85,110,2.8,2.2).F('',{tg:'ABCD',fl:[['A B C D','#f5e6cc']],an:'D A B 70°,A B C 85°,B C D 95°'})
++ Góc còn lại của viên gạch bằng $110°$. || $360° - (70° + 85° + 95°) = 110°$.
++ Tổng bốn góc xếp tại mỗi điểm chung bằng $360°$ nên các viên gạch khít nhau. || Bốn góc xếp tại điểm chung chính là bốn góc của một tứ giác nên có tổng $360°$.
+- Mỗi viên gạch có đúng một góc nhọn. || Các góc $70°$ và $85°$ đều nhọn nên có hai góc nhọn.
++ Hai góc nhọn của viên gạch có tổng bằng $155°$. || $70° + 85° = 155°$.
+V [360-70-85-95===110,70+85+95+110===360,[70,85,95,110].filter(x=>x<90).length===1,70+85===155]
+#TH t2 TD
+Q Tứ giác EFGH có $<E> = 90°$; $<G> = 90°$; $<F> = 125°$. Số đo góc H bằng bao nhiêu độ?
+F (q=>PP({E:q.A,F:q.B,G:q.C,H:q.D}).F('E nw,F ne,G e,H sw',{tg:'EFGH',an:'H E F v,F G H v,E F G 125°'}))(T4(90,125,55,1.7,3.4).F('',{}).p)
+A 55
+V 360-90-90-125
+E $<H> = 360° - (90° + 90° + 125°) = 55°$.
+#TH t3 TD
+Q Tứ giác ABCD có $<A> = <B> = <C>$ và $<D> = 75°$. Số đo góc A bằng bao nhiêu độ?
+N Vẽ hình làm lộ số đo góc cần tìm.
+A 95
+V (360-75)/3
+E $3<A> = 360° - 75° = 285°$ nên $<A> = 95°$.
+#VD t3 TD,GQ
+Q Tứ giác ABCD có số đo các góc A, B, C, D lần lượt tỉ lệ với $1$; $2$; $4$; $5$. Số đo góc lớn nhất của tứ giác bằng bao nhiêu độ?
+N Vẽ hình làm lộ số đo góc cần tìm.
+A 150
+V 360/(1+2+4+5)*5
+E Ta có $[<A>|1] = [<B>|2] = [<C>|4] = [<D>|5] = [360°|12] = 30°$. Góc lớn nhất là $<D> = 5 \cdot 30° = 150°$.
+#VD t6 MH,GT,GQ tt
+Q Một rô bốt đi dọc theo bốn cạnh của một sân hình tứ giác ABCD theo chiều $A \to B \to C \to D \to A$. Tới mỗi đỉnh, rô bốt phải quay một góc rồi mới đi tiếp dọc cạnh sau (hình vẽ minh hoạ góc quay tại B). Biết rô bốt quay $80°$ tại B; $110°$ tại C; $95°$ tại D. Hỏi khi về tới A, rô bốt phải quay bao nhiêu độ để lại hướng về phía B?
+F T4(105,100,85,3,2.6).on('X','A','B',1.4).F('A nw,B n,C se,D sw',{tg:'ABCD',ds:'B X',an:'X B C 80°'})
+A 75
+V 180-(360-(180-80)-(180-110)-(180-95))
+E Góc của tứ giác tại B, C, D lần lượt là $180° - 80° = 100°$; $180° - 110° = 70°$; $180° - 95° = 85°$. Do đó $<A> = 360° - (100° + 70° + 85°) = 105°$. Góc quay tại A là $180° - 105° = 75°$.
+
+## kha BDACCABD vận dụng tổng các góc của tứ giác với góc ngoài, tia phân giác, tỉ lệ và tứ giác có các cặp cạnh bằng nhau.
+#TH t3 TD,GT
+Q Cho tứ giác ABCD như hình vẽ với $<A> = 100°$, góc ngoài tại đỉnh B bằng $65°$ và góc ngoài tại đỉnh D bằng $70°$. Số đo góc C bằng
+F T4(100,115,110,2.4,2.4).on('X','A','B',1.5).on('Y','C','D',1.22).F('A nw,B n,C se,D s',{tg:'ABCD',sg:'B X,D Y',an:'D A B 100°,X B C 65°,A D Y 70°'})
+* $35°$
+- $125°$
+- $45°$
+- $55°$
+V 360-100-(180-65)-(180-70)
+E $<ABC> = 180° - 65° = 115°$; $<ADC> = 180° - 70° = 110°$. Suy ra $<C> = 360° - (100° + 115° + 110°) = 35°$. Phương án @2 dùng nhầm $360° - 100° - 65° - 70°$.
+#TH t5 TD
+Q Có thể vẽ được một tứ giác có số đo bốn góc là
+N Vẽ hình làm lộ đáp án.
+* $60°$; $100°$; $115°$; $85°$
+- $70°$; $80°$; $85°$; $88°$
+- $95°$; $100°$; $91°$; $92°$
+- $90°$; $90°$; $90°$; $80°$
+V [[60,100,115,85],[70,80,85,88],[95,100,91,92],[90,90,90,80]].map(a=>a.reduce((x,y)=>x+y)===360)
+E Tổng bốn góc phải bằng $360°$: chỉ có $60° + 100° + 115° + 85° = 360°$. Phương án @2 có bốn góc nhọn, phương án @3 có bốn góc tù nên không thể xảy ra.
+#VD t3 TD,GQ
+Q Tứ giác ABCD có $<A> = <B> + 20°$; $<B> = <C> + 20°$; $<C> = <D> + 20°$. Số đo góc A bằng
+N Vẽ hình làm lộ số đo góc cần tìm.
+* $120°$
+- $60°$
+- $100°$
+- $110°$
+V (360-120)/4+60
+E Gọi $<D> = x$. Khi đó $<C> = x + 20°$; $<B> = x + 40°$; $<A> = x + 60°$. Tổng: $4x + 120° = 360°$ nên $x = 60°$, $<A> = 120°$. Phương án @2 là số đo góc D.
+#VD t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $<C> = 80°$; $<D> = 70°$. Hai tia phân giác của góc A và góc B cắt nhau tại I (hình vẽ). Số đo góc AIB bằng
+F T4(110,100,70,2.8,3).bis('P','D','A','B').bis('Q','A','B','C').X('I','A','P','B','Q').F('A nw,B ne,C se,D sw,I s',{tg:'ABCD',sg:'A I,B I',an:'B C D 80°,C D A 70°,D A I - 0.5,I A B - 0.5,A B I - 0.6,I B C - 0.6'})
+* $75°$
+- $105°$
+- $150°$
+- $65°$
+V 180-(360-80-70)/2
+E $<A> + <B> = 360° - (80° + 70°) = 210°$. Trong tam giác AIB: $<AIB> = 180° - [<A> + <B>|2] = 180° - 105° = 75°$. Phương án @2 là nửa tổng hai góc A, B.
+#VD t4 TD,GT,GQ
+Q Cho tứ giác ABCD có $AB = AD$, $CB = CD$, $<ABD> = 25°$, $<CBD> = 55°$. Số đo góc BCD bằng
+F TH(1.8*Math.tan(25*Math.PI/180),1.8,1.8*Math.tan(55*Math.PI/180)).F('A n,B e,C s,D w',{sg:'A B 1,A D 1,B C 2,C D 2,B D',an:'A B D 25° 0.95,D B C 55°'})
+* $70°$
+- $55°$
+- $130°$
+- $80°$
+V 180-2*55
+E Vì $CB = CD$ nên tam giác BCD cân tại C, $<CDB> = <CBD> = 55°$. Do đó $<BCD> = 180° - 2 \cdot 55° = 70°$. Phương án @3 là số đo góc BAD.
+#VD t5 TD,GQ
+Q Tứ giác ABCD có hai đường chéo cắt nhau tại O. Khẳng định nào sau đây đúng?
+F PP({A:[0.7,2.6],B:[3.4,3],C:[4.6,0.3],D:[0,0]}).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O s',{tg:'ABCD',sg:'A C,B D'})
+* $AC + BD > AB + CD$
+- $AC + BD < AB + CD$
+- $AC + BD = AB + CD$
+- $AC + BD < AB$
+V [d(A,C)+d(B,D)>d(A,B)+d(C,D),d(A,C)+d(B,D)<d(A,B)+d(C,D),ok(d(A,C)+d(B,D),d(A,B)+d(C,D)),d(A,C)+d(B,D)<d(A,B)]
+E Trong tam giác OAB: $OA + OB > AB$. Trong tam giác OCD: $OC + OD > CD$. Cộng theo vế: $(OA + OC) + (OB + OD) > AB + CD$, tức là $AC + BD > AB + CD$.
+#TH t6 MH,GT tt
+Q Một cánh diều có dạng tứ giác ABCD với $AB = AD$, $CB = CD$ như hình vẽ. Người làm diều cần góc ở đỉnh A bằng $110°$ và góc ở đỉnh C bằng $50°$. Góc ở đỉnh B phải bằng
+F JN(TH(1.6*Math.tan(35*Math.PI/180),1.6,1.6*Math.tan(65*Math.PI/180)).F('A n,B e,C s,D w',{fl:[['A B C D','#ffe0b2']],sg:'A B 1,A D 1,B C 2,C D 2',ds:'A C,B D',an:'D C B 50°'}))
+* $100°$
+- $200°$
+- $80°$
+- $110°$
+V (360-110-50)/2
+E $ΔABC = ΔADC$ (c.c.c) nên $<B> = <D>$. Do đó $<B> = [360° - 110° - 50°|2] = 100°$. Phương án @2 quên chia cho $2$.
+#TH t1 TD,GT
+Q Trên hình vẽ có bao nhiêu tứ giác lồi có các cạnh nằm trên các đoạn thẳng đã vẽ?
+F PP({A:[0.5,2.8],B:[4,2.8],C:[4.6,0],D:[0,0]}).on('M','A','B',0.45).on('N','D','C',0.4).F('A nw,B ne,C se,D sw,M n,N s',{tg:'ABCD',sg:'M N'})
+* $3$
+- $2$
+- $4$
+- $1$
+V 3
+E Có ba tứ giác lồi: AMND, MBCN và ABCD. Phương án @2 bỏ sót tứ giác lớn ABCD.
+#VD t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $<A> = 90°$; $<C> = 90°$; $<B> = 60°$ (hình vẽ). Tia phân giác của góc B cắt cạnh AD tại E. Xét tính đúng sai của các khẳng định sau:
+F T4(90,60,120,3,2.6).bis('P','A','B','C').X('E','B','P','A','D').F('A nw,B ne,C se,D sw,E w',{tg:'ABCD',sg:'B E',an:'D A B v,B C D v,A B E - 0.9,E B C - 0.8'})
++ $<ADC> = 120°$. || $<ADC> = 360° - (90° + 90° + 60°) = 120°$.
+- $<ABE> = 45°$. || BE là tia phân giác của góc B nên $<ABE> = 60° : 2 = 30°$.
++ $<AEB> = 60°$. || Tam giác ABE vuông tại A nên $<AEB> = 90° - 30° = 60°$.
+- $<BED> = 100°$. || $<BED> = 180° - <AEB> = 120°$.
+V [ang(A,D,C)===120,ang(A,B,E)===45,ang(A,E,B)===60,ang(B,E,D)===100]
+#VD t6 MH,GT,GQ tt
+Q Bốn trạm quan sát A, B, C, D của một khu bảo tồn tạo thành một tứ giác lồi. Biết $AB = 5$ km, $BC = 4$ km, $CD = 6$ km và $DA = 3$ km. Xét tính đúng sai của các khẳng định sau:
+F PP({A:[0.4,2],B:[3.5,2.9],C:[4.3,0.2],D:[0.2,0]}).F('A nw.,B ne.,C se.,D sw.',{tg:'ABCD',tx:[[1.8,2.8,'5 km'],[4.5,1.6,'4 km'],[2.3,-0.3,'6 km'],[-0.4,1,'3 km']]})
++ Đi một vòng qua cả bốn trạm dọc theo các cạnh hết $18$ km. || $5 + 4 + 6 + 3 = 18$ (km).
++ Đoạn thẳng nối A với C ngắn hơn $9$ km. || Trong tam giác ABC: $AC < AB + BC = 5 + 4 = 9$ (km).
++ Đoạn thẳng nối B với D ngắn hơn $8$ km. || Trong tam giác ABD: $BD < AB + AD = 5 + 3 = 8$ (km).
+- Khoảng cách từ A đến C có thể bằng $10$ km. || $AC < 9$ km nên không thể bằng $10$ km.
+V [5+4+6+3===18,5+4<=9,5+3<=8,10<5+4]
+#TH t2 TD
+Q Tứ giác ABCD có $<A> + <C> = 170°$ và $<B> = 105°$. Số đo góc D bằng bao nhiêu độ?
+N Vẽ hình làm lộ số đo góc cần tìm.
+A 85
+V 360-170-105
+E $<D> = 360° - (<A> + <C>) - <B> = 360° - 170° - 105° = 85°$.
+#VD t4 TD,GT,GQ
+Q Cho tứ giác ABCD có $AB = BC = CD$, $<ABC> = 100°$; $<BCD> = 120°$ (hình vẽ). Số đo góc ACD bằng bao nhiêu độ?
+F PP({B:[0,0],C:[2.6,0]}).ray('A','B','C',-100+200,2.6).ray('D','C','B',-120,2.6).F('B sw,C se,A n,D ne',{sg:'A B 1,B C 1,C D 1,D A,A C',an:'A B C 100°'})
+A 80
+V 120-(180-100)/2
+E Tam giác ABC cân tại B nên $<BCA> = [180° - 100°|2] = 40°$. Do đó $<ACD> = <BCD> - <BCA> = 120° - 40° = 80°$.
+#VD t5 TD,GQ
+Q Một tứ giác có số đo bốn góc (tính bằng độ) là bốn số tự nhiên khác nhau, trong đó góc lớn nhất bằng $93°$. Góc nhỏ nhất có thể có số đo lớn nhất bằng bao nhiêu độ?
+N Câu suy luận trên số đo, hình vẽ không giúp gì.
+A 88
+V (()=>{let b=0;for(let x=1;x<93;x++)for(let y=x+1;y<93;y++){const z=360-93-x-y;if(z>y&&z<93)b=Math.max(b,x)}return b})()
+E Ba góc còn lại có tổng $360° - 93° = 267°$ và là ba số khác nhau, nhỏ hơn $93$. Nếu góc nhỏ nhất từ $89°$ trở lên thì tổng ba góc ít nhất là $89° + 90° + 91° = 270° > 267°$, vô lí. Với góc nhỏ nhất $88°$ ta có $88° + 89° + 90° = 267°$, thoả mãn. Vậy đáp số là $88°$.
+#VD t6 MH,GT,GQ tt
+Q Để đo góc tạo bởi hai bức tường AB và CD kéo dài gặp nhau ở phía sau một ngôi nhà (không tới được giao điểm S), một nhóm học sinh căng dây nối B với C rồi đo được $<ABC> = 125°$ và $<BCD> = 110°$ (hình vẽ). Góc giữa hai bức tường tại S bằng bao nhiêu độ?
+F PP({B:[0,0],C:[3,0]}).ray('A','B','C',-125,1.9).ray('D','C','B',110,1.9).X('S','A','B','D','C').F('A sw,B w,C e,D se,S n',{sg:'A B,C D,B C',ds:'B S,C S',an:'A B C 125°,B C D 110°'})
+A 55
+V 180-(180-125)-(180-110)
+E Trong tam giác SBC: $<SBC> = 180° - 125° = 55°$; $<SCB> = 180° - 110° = 70°$. Do đó $<BSC> = 180° - (55° + 70°) = 55°$.
+
+## gioi DACBBCAD vận dụng tổng các góc của tứ giác để chứng minh, tính góc giữa các tia phân giác, so sánh độ dài và giải bài toán thực tế.
+#VD t3 TD,GT,GQ
+Q Tứ giác ABCD có $<A> = 120°$; $<B> = 90°$. Hai tia phân giác của góc C và góc D cắt nhau tại K. Số đo góc CKD bằng
+F T4(120,90,80,2.4,2.4).bis('P','B','C','D').bis('Q','C','D','A').X('K','C','P','D','Q').F('A nw,B ne,C se,D sw,K e',{tg:'ABCD',sg:'C K,D K',an:'D A B 120°,A B C v,B C K - 0.6,K C D - 0.6,C D K - 0.5,K D A - 0.5'})
+* $105°$
+- $75°$
+- $150°$
+- $95°$
+V 180-(360-120-90)/2
+E $<C> + <D> = 360° - 120° - 90° = 150°$. Trong tam giác CKD: $<CKD> = 180° - [150°|2] = 105°$. Phương án @2 là nửa tổng hai góc C, D.
+#VD t5 TD,GQ
+Q Tứ giác ABCD có chu vi $40$ cm. Khẳng định nào sau đây đúng về đường chéo AC?
+N Câu suy luận bằng bất đẳng thức tam giác, hình vẽ không cho thêm dữ kiện.
+* $AC < 20$ cm
+- $AC > 20$ cm
+- $AC = 20$ cm
+- $AC > 40$ cm
+V [true,false,false,false]
+E Ta có $AC < AB + BC$ và $AC < AD + DC$. Cộng theo vế: $2AC < AB + BC + CD + DA = 40$ (cm), suy ra $AC < 20$ cm.
+#VD t3 TD,GQ
+Q Tứ giác ABCD có $<A> - <B> = 20°$; $<C> = 2<B>$ và $<D> = 100°$. Số đo góc lớn nhất của tứ giác là
+N Vẽ hình làm lộ số đo góc cần tìm.
+* $120°$
+- $100°$
+- $80°$
+- $130°$
+V Math.max((360-100-20)/4+20,2*(360-100-20)/4,100)
+E Gọi $<B> = x$. Ta có $(x + 20°) + x + 2x + 100° = 360°$ nên $4x = 240°$, $x = 60°$. Các góc là $80°$; $60°$; $120°$; $100°$. Góc lớn nhất là $<C> = 120°$.
+#VD t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $<A> = 60°$; $<C> = 100°$. Tổng số đo hai góc ngoài tại đỉnh B và đỉnh D (mỗi đỉnh lấy một góc ngoài) bằng
+N Vẽ hình phải chọn trước góc B, D, dễ làm học sinh hiểu nhầm là dữ kiện.
+* $160°$
+- $200°$
+- $180°$
+- $80°$
+V 360-(360-60-100)
+E $<B> + <D> = 360° - (60° + 100°) = 200°$. Tổng hai góc ngoài: $(180° - <B>) + (180° - <D>) = 360° - 200° = 160°$. Kết quả này bằng đúng $<A> + <C>$.
+#TH t5 TD
+Q Trong một tứ giác, nếu có đúng một góc nhọn thì khẳng định nào sau đây chắc chắn đúng?
+N Hình vẽ một trường hợp riêng dễ gây hiểu nhầm.
+* Tứ giác có ít nhất một góc tù
+- Tứ giác có ba góc tù
+- Tứ giác có hai góc vuông
+- Tứ giác không có góc vuông
+E Nếu không có góc tù thì ba góc còn lại đều vuông, khi đó góc thứ tư bằng $90°$, không nhọn: vô lí. Vậy có ít nhất một góc tù. Các khẳng định khác không chắc chắn: tứ giác có các góc $80°$; $90°$; $90°$; $100°$ và tứ giác có các góc $60°$; $100°$; $100°$; $100°$ đều có đúng một góc nhọn.
+#VD t4 TD,GT,GQ
+Q Cho tứ giác ABCD có $AB = AC = AD$, $<BAC> = 40°$; $<CAD> = 70°$ (hình vẽ). Số đo góc BCD bằng
+F PP({A:[0,0],B:[0.4,-2.9]}).ray('C','A','B',40,2.927).ray('D','A','B',110,2.927).F('A w,B s,C se,D ne',{sg:'A B 1,A C 1,A D 1,B C,C D',an:'B A C 40°,C A D 70° 0.5'})
+* $125°$
+- $110°$
+- $55°$
+- $135°$
+V (180-40)/2+(180-70)/2
+E Tam giác ABC cân tại A: $<ACB> = [180° - 40°|2] = 70°$. Tam giác ACD cân tại A: $<ACD> = [180° - 70°|2] = 55°$. Vậy $<BCD> = 70° + 55° = 125°$.
+#VD t6 MH,GQ tt
+Q Bốn ngôi nhà nằm ở bốn đỉnh A, B, C, D của một tứ giác lồi. Người ta muốn đào một giếng chung ở điểm M sao cho tổng khoảng cách $MA + MB + MC + MD$ nhỏ nhất. Vị trí của M là
+N Hình vẽ có hai đường chéo làm lộ đáp án.
+* giao điểm của AC và BD
+- trung điểm của AC
+- trung điểm của BD
+- giao điểm của AB và CD
+V [true,false,false,false]
+E Với mọi điểm M: $MA + MC \ge AC$ và $MB + MD \ge BD$ nên tổng không nhỏ hơn $AC + BD$. Dấu bằng xảy ra khi M thuộc cả hai đoạn AC và BD, tức M là giao điểm của hai đường chéo.
+#VD t2 TD,GT,GQ
+Q Cho tam giác ABC có $<A> = 70°$. Các đường cao BD và CE cắt nhau tại H (hình vẽ). Số đo góc BHC bằng
+F ((t,h)=>PP({B:[0,0],C:[3.6,0],A:[h/t(60),h]}).H('D','B','A','C').H('E','C','A','B').X('H','B','D','C','E').F('A n,B sw,C se,D ne,E nw,H s',{tg:'ABC',sg:'B D,C E',an:'B D A v,C E A v,E A D 70° 0.35',u:84}))(x=>Math.tan(x*Math.PI/180),3.6/(1/Math.tan(Math.PI/3)+1/Math.tan(Math.PI*5/18)))
+* $110°$
+- $70°$
+- $140°$
+- $120°$
+V ang(B,H,C)
+E Tứ giác ADHE có $<ADH> = <AEH> = 90°$ nên $<DHE> = 360° - (90° + 90° + 70°) = 110°$. Góc BHC đối đỉnh với góc DHE nên $<BHC> = 110°$.
+#VD t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $<B> = <D> = 90°$, $<A> = 60°$. Tia phân giác của góc A cắt cạnh BC tại E, tia phân giác của góc C cắt cạnh AD tại F (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F T4(60,90,90,2.9,3.4).bis('P','B','A','D').X('E','A','P','B','C').bis('Q','B','C','D').X('F','C','Q','A','D').F('A nw,B ne,C se,D s,E e,F w',{tg:'ABCD',sg:'A E,C F',an:'A B C v,C D A v,B A E - 0.8,E A D - 0.7,B C F - 0.4,F C D - 0.5'})
++ $<BCD> = 120°$. || $<BCD> = 360° - (90° + 90° + 60°) = 120°$.
++ $<AEB> = 60°$. || Tam giác ABE vuông tại B, $<BAE> = 30°$ nên $<AEB> = 60°$.
++ $<BCF> = <AEB>$ nên $AE // CF$. || CF là tia phân giác của góc C nên $<BCF> = 60° = <AEB>$; hai góc này ở vị trí đồng vị nên $AE // CF$.
+- $<AFC> = 120°$. || Tam giác CDF vuông tại D có $<DCF> = 60°$ nên $<DFC> = 30°$, suy ra $<AFC> = 180° - 30° = 150°$.
+V [ang(B,C,D)===120,ang(A,E,B)===60,ang(B,C,F)===ang(A,E,B)&&par(A,E,C,F),ang(A,F,C)===120]
+#VD t6 MH,GT,GQ tt
+Q Một công viên có dạng tứ giác ABCD (hình vẽ). Biết $AB = AD$, $CB = CD$, $<A> = 80°$ và góc B lớn hơn góc C là $50°$. Ban quản lí làm lối đi thẳng AC. Xét tính đúng sai của các khẳng định sau:
+F TH(2*Math.tan(50*Math.PI/180),2,2*Math.tan(60*Math.PI/180)).F('A n,B e,C s,D w',{fl:[['A B C D','#e3f1dc']],sg:'A B 1,A D 1,B C 2,C D 2,A C',an:'D A C -,C A B - 0.72'})
+- $<C> = 80°$. || $<B> = <D> = <C> + 50°$ nên $80° + 2(<C> + 50°) + <C> = 360°$, $3<C> = 180°$, $<C> = 60°$.
++ $<B> = 110°$. || $<B> = 60° + 50° = 110°$.
++ Lối đi AC chia góc A thành hai góc bằng nhau. || $ΔABC = ΔADC$ (c.c.c) nên $<BAC> = <DAC>$.
+- Lối đi AC dài hơn tổng độ dài hai cạnh AB và BC. || Trong tam giác ABC luôn có $AC < AB + BC$.
+V [ang(B,C,D)===80,ang(A,B,C)===110,ang(B,A,C)===ang(D,A,C),d(A,C)>d(A,B)+d(B,C)]
+#VDC t3 TD,GT,GQ
+Q Cho tứ giác ABCD có $<A> = 70°$; $<C> = 110°$. Hai tia AD và BC cắt nhau tại E, hai tia AB và DC cắt nhau tại F. Hai tia phân giác của góc AEB và góc AFD cắt nhau tại I (hình vẽ). Số đo góc EIF bằng bao nhiêu độ?
+F T4(70,85,95,1.9,1.2).X('E','A','D','B','C').X('F','A','B','D','C').bis('P','A','E','B').bis('Q','A','F','D').X('I','E','P','F','Q').F('A nw,B n,C se,D w,E s,F ne,I w',{sg:'A E,A F,E B,F D,E I,F I',an:'E A F 70° 0.25',u:84})
+A 90
+V ang(E,I,F)
+E Đặt $<ABC> = \beta$, $<ADC> = \delta$ thì $\beta + \delta = 360° - 70° - 110° = 180°$. Tam giác ABE: $<AEB> = 110° - \beta$. Tam giác ADF: $<AFD> = 110° - \delta$. Do đó $<AEI> + <AFI> = [220° - 180°|2] = 20°$.
+E Trong tam giác AEF: $<AEF> + <AFE> = 180° - 70° = 110°$ nên $<IEF> + <IFE> = 110° - 20° = 90°$. Vậy $<EIF> = 180° - 90° = 90°$.
+#VD t4 TD,GT,GQ
+Q Cho tứ giác ABCD có $AB = AD$, $CB = CD$, $<ABC> = 90°$ và $<BAD> = 2<BCD>$ (hình vẽ). Số đo góc BCD bằng bao nhiêu độ?
+F TH(1.7*Math.tan(30*Math.PI/180),1.7,1.7*Math.tan(60*Math.PI/180)).F('A n,B e,C s,D w',{sg:'A B 1,A D 1,B C 2,C D 2',an:'A B C v'})
+A 60
+V 180/3
+E $ΔABC = ΔADC$ (c.c.c) nên $<ADC> = <ABC> = 90°$. Do đó $<BAD> + <BCD> = 360° - 180° = 180°$. Vì $<BAD> = 2<BCD>$ nên $3<BCD> = 180°$, $<BCD> = 60°$.
+#VD t5 TD,GQ
+Q Một tứ giác có một góc nhọn số đo $a$ độ và ba góc còn lại bằng nhau. Biết số đo (tính bằng độ) của cả bốn góc đều là số tự nhiên. Tìm giá trị lớn nhất của $a$.
+N Câu suy luận trên số đo, hình vẽ không giúp gì.
+A 87
+V (()=>{let b=0;for(let a=1;a<90;a++)if((360-a)%3===0)b=a;return b})()
+E Ba góc bằng nhau có số đo $[360 - a|3]$ là số tự nhiên nên $a$ chia hết cho $3$. Góc nhọn nên $a < 90$. Số lớn nhất là $a = 87$, khi đó ba góc còn lại bằng $91°$.
+#VD t6 MH,GT,GQ tt
+Q Một tấm ván hình tứ giác ABCD có $<A> = 90°$; $<B> = 90°$; $<C> = 64°$. Người thợ cưa bỏ góc D bằng đường cưa thẳng EF với E thuộc cạnh AD, F thuộc cạnh CD sao cho $DE = DF$ (hình vẽ). Góc $<AEF>$ của tấm ván mới bằng bao nhiêu độ?
+F ((k,L,p)=>k.on('E','D','A',0.7/L(p.D,p.A)).on('F','D','C',0.7/L(p.D,p.C)).F('A nw,B ne,C se,D sw,E w,F s',{sg:'A B,B C,C F,E A,E F',ds:'E D,D F',fl:[['A B C F E','#ead2ac']],an:'D A B v,A B C v,B C D 64°'}))(...[T4(90,90,116,3.6,1.6)].flatMap(k=>[k,(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),k.F('',{}).p]))
+A 148
+V 180-(180-(360-90-90-64))/2
+E $<D> = 360° - (90° + 90° + 64°) = 116°$. Tam giác DEF cân tại D nên $<DEF> = [180° - 116°|2] = 32°$. Vậy $<AEF> = 180° - 32° = 148°$.

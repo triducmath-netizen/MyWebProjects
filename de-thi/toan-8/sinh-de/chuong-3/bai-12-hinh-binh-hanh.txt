@@ -1,0 +1,348 @@
+@chapter Chương III. Tứ giác
+@topic Bài 12. Hình bình hành
+@file bai-12-hinh-binh-hanh
+@slug bai12-hinh-binh-hanh
+@hinh bai-12
+@t1 Nhận biết khái niệm, tính chất hình bình hành | Định nghĩa và tính chất hình bình hành
+@t2 Tính góc của hình bình hành | Góc đối bằng nhau, hai góc kề một cạnh bù nhau
+@t3 Tính độ dài cạnh, đường chéo, chu vi, diện tích | Cạnh đối bằng nhau, hai đường chéo cắt nhau tại trung điểm
+@t4 Nhận biết tứ giác là hình bình hành | Dấu hiệu nhận biết hình bình hành
+@t5 Suy luận tổng hợp trên hình bình hành | Kết hợp tia phân giác, trung điểm, tam giác bằng nhau
+@t6 Bài toán thực tế | Vận dụng hình bình hành vào thực tế
+
+## tb ACDBDBCA nhận biết hình bình hành, tính chất về cạnh, góc, đường chéo và dấu hiệu nhận biết hình bình hành.
+#NB t1 TD
+Q Hình bình hành là tứ giác có
+N Câu hỏi về định nghĩa.
+* các cạnh đối song song
+- hai cạnh kề bằng nhau
+- hai đường chéo bằng nhau
+- bốn góc bằng nhau
+E Theo định nghĩa, hình bình hành là tứ giác có các cạnh đối song song.
+#NB t1 TD
+Q Cho hình bình hành ABCD có O là giao điểm của hai đường chéo (hình vẽ). Khẳng định nào sau đây sai?
+F BH(3.4,2.4,62).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O s',{tg:'ABCD',sg:'A C,B D'})
+* $AC = BD$
+- $AB = CD$
+- $OA = OC$
+- $<ABC> = <CDA>$
+V [!ok(d(A,C),d(B,D)),!ok(d(A,B),d(C,D)),!ok(d(O,A),d(O,C)),!ok(ang(A,B,C),ang(C,D,A))]
+E Hình bình hành có các cạnh đối bằng nhau, các góc đối bằng nhau, hai đường chéo cắt nhau tại trung điểm của mỗi đường; hai đường chéo nói chung không bằng nhau.
+#NB t4 TD
+Q Tứ giác nào sau đây luôn là hình bình hành?
+N Hình vẽ làm lộ đáp án.
+* Tứ giác có một cặp cạnh đối song song và bằng nhau
+- Tứ giác có một cặp cạnh đối song song
+- Tứ giác có hai đường chéo bằng nhau
+- Tứ giác có hai cạnh kề bằng nhau
+E Theo dấu hiệu nhận biết, tứ giác có một cặp cạnh đối song song và bằng nhau là hình bình hành.
+#TH t2 TD,GT
+Q Cho hình bình hành ABCD có $<A> = 108°$ (hình vẽ). Số đo góc B bằng
+F BH(3,2.3,72).F('A nw,B ne,C se,D sw',{tg:'ABCD',an:'D A B 108°'})
+* $72°$
+- $108°$
+- $82°$
+- $252°$
+V ang(A,B,C)
+E Hai góc A và B kề cạnh AB nên bù nhau: $<B> = 180° - 108° = 72°$. Phương án @2 là số đo góc C.
+#TH t3 TD
+Q Hình bình hành ABCD có $AB = 9$ cm, $BC = 6$ cm. Chu vi của hình bình hành bằng
+F BH(3.6,2.4,65).F('A nw,B ne,C se,D sw',{tg:'ABCD',tx:[[2.8,2.5,'9 cm'],[4.65,1,'6 cm']]})
+* $30$ cm
+- $15$ cm
+- $54$ cm
+- $24$ cm
+V 2*(9+6)
+E $CD = AB = 9$ cm, $AD = BC = 6$ cm nên chu vi bằng $2 \cdot (9 + 6) = 30$ (cm). Phương án @3 lấy tích hai cạnh.
+#TH t3 TD,GT
+Q Cho hình bình hành MNPQ có hai đường chéo cắt nhau tại O. Biết $OM = 5$ cm, $NQ = 14$ cm (hình vẽ). Khẳng định nào sau đây đúng?
+F (q=>PP({M:q.A,N:q.B,P:q.C,Q:q.D}).X('O','M','P','N','Q').F('M nw,N ne,P se,Q sw,O s',{tg:'MNPQ',sg:'M P,N Q'}))(BH(2.95,2.075,62).F('',{}).p)
+* $MP = 10$ cm và $ON = 7$ cm
+- $MP = 5$ cm và $ON = 7$ cm
+- $MP = 10$ cm và $ON = 14$ cm
+- $MP = 14$ cm và $ON = 5$ cm
+V [2*5===10&&14/2===7,5===2*5,14===14/2,14===2*5]
+E O là trung điểm của MP và NQ nên $MP = 2OM = 10$ cm, $ON = NQ : 2 = 7$ cm.
+#TH t6 MH,GT tt
+Q Một sợi dây xích được chia thành bốn đoạn: hai đoạn dài $30$ cm, hai đoạn dài $20$ cm, xếp xen kẽ nhau. Móc hai đầu sợi dây lại và kéo căng để được tứ giác có các đỉnh tại điểm chia (hình vẽ). Tứ giác đó chắc chắn là
+F BH(3,2,68).F('',{tg:'ABCD',dt:'A B C D',tx:[[2.2,2.15,'30 cm'],[1.5,-0.35,'30 cm'],[-0.25,1.05,'20 cm'],[4.0,0.8,'20 cm']]})
+* hình bình hành
+- hình thang cân
+- tứ giác có bốn góc bằng nhau
+- tứ giác có hai đường chéo bằng nhau
+E Tứ giác có các cạnh đối bằng nhau ($30$ cm và $30$ cm; $20$ cm và $20$ cm) nên là hình bình hành.
+#TH t4 TD,GT
+Q Tứ giác ABCD có AB // CD. Cần thêm điều kiện nào để ABCD là hình bình hành?
+N Hình vẽ một trường hợp riêng dễ gây hiểu nhầm.
+* AD // BC
+- $AD = BC$
+- $AC = BD$
+- $<A> = <B>$
+E Khi AB // CD và AD // BC thì tứ giác có các cạnh đối song song nên là hình bình hành. Với ba điều kiện còn lại, ABCD có thể là hình thang cân.
+#TH t5 TD,GT
+Q Cho hình bình hành ABCD. Gọi E, F lần lượt là trung điểm của AB và CD (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F BH(3.8,2.3,63).on('E','A','B').on('F','D','C').F('A nw,B ne,C se,D sw,E n,F s',{tg:'ABCD',sg:'D E,B F,E F'})
++ $EB = DF$. || $EB = [1|2]AB$; $DF = [1|2]CD$ mà $AB = CD$ nên $EB = DF$.
++ Tứ giác EBFD là hình bình hành. || $EB = DF$ và EB // DF nên EBFD là hình bình hành.
+- $DE = EF$. || DE và EF không bằng nhau trong trường hợp tổng quát: $DE = BF$, còn $EF = AD$.
++ $EF = AD$. || $AE = DF$ và AE // DF nên AEFD là hình bình hành, suy ra $EF = AD$.
+V [ok(d(E,B),d(D,F)),ok(d(E,B),d(D,F))&&par(E,B,D,F),ok(d(D,E),d(E,F)),ok(d(E,F),d(A,D))]
+#TH t6 MH,GT,GQ tt
+Q Một mảnh đất hình bình hành ABCD có $AB = 25$ m, $AD = 14$ m, chiều cao ứng với cạnh CD là $AH = 12$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({D:[0,0],C:[4,0],A:[1.154,1.92],B:[5.154,1.92]}).H('H','A','C','D').F('A nw,B ne,C se,D sw,H s',{tg:'ABCD',sg:'A H',an:'A H C v',fl:[['A B C D','#e3f1dc']]})
++ Cạnh CD của mảnh đất dài $25$ m. || Hai cạnh đối của hình bình hành bằng nhau nên $CD = AB = 25$ m.
+- Chu vi mảnh đất là $39$ m. || Chu vi là $2 \cdot (25 + 14) = 78$ (m).
+- Diện tích mảnh đất là $350$ m$^2$. || Diện tích bằng đáy nhân chiều cao: $25 \cdot 12 = 300$ (m$^2$); $350 = 25 \cdot 14$ là tích hai cạnh.
++ Nếu $<ADC> = 59°$ thì $<BCD> = 121°$. || Hai góc kề cạnh CD bù nhau: $<BCD> = 180° - 59° = 121°$.
+V [true,2*(25+14)===39,25*12===350,180-59===121]
+#TH t2 TD
+Q Hình bình hành ABCD có $<A> + <C> = 230°$. Số đo góc D bằng bao nhiêu độ?
+N Vẽ hình làm lộ số đo góc cần tìm.
+A 65
+V 180-230/2
+E $<A> = <C> = 230° : 2 = 115°$. Hai góc A, D bù nhau nên $<D> = 180° - 115° = 65°$.
+#TH t3 TD
+Q Hình bình hành ABCD có chu vi $48$ cm và $AB = 2BC$ (hình vẽ). Độ dài cạnh AB bằng bao nhiêu xentimét?
+F BH(3.8,1.9,65).F('A nw,B ne,C se,D sw',{tg:'ABCD'})
+A 16
+V 48/2/3*2
+E $AB + BC = 24$ cm và $AB = 2BC$ nên $3BC = 24$, $BC = 8$ cm, $AB = 16$ cm.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB = 8$ cm, $AD = 5$ cm. Tia phân giác của góc D cắt cạnh AB tại E (hình vẽ). Độ dài đoạn EB bằng bao nhiêu xentimét?
+F BH(4,2.5,64).bis('P','A','D','C').X('E','D','P','A','B').F('A nw,B ne,C se,D sw,E n',{tg:'ABCD',sg:'D E',an:'A D E - 0.75,E D C - 0.6'})
+A 3
+V 8*d(E,B)/d(A,B)
+E AB // CD nên $<AED> = <EDC>$ (so le trong). Mà $<EDC> = <ADE>$ nên tam giác ADE cân tại A: $AE = AD = 5$ cm. Vậy $EB = 8 - 5 = 3$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Giá treo tường kiểu xếp có các thanh tạo thành hình bình hành ABCD, hai thanh AC và BD bắt chéo, được ghim với nhau tại O (hình vẽ). Khi mở giá, người ta đo được chu vi tam giác OAB là $44$ cm, $AC = 30$ cm, $BD = 26$ cm. Thanh CD dài bao nhiêu xentimét?
+F PP({A:[-1.118,1.597],C:[1.118,-1.597],B:[0.952,1.396],D:[-0.952,-1.396],O:[0,0]}).F('A nw,B ne,C se,D sw,O e.',{tg:'ABCD',sg:'A C,B D'})
+A 16
+V 44-30/2-26/2
+E $OA = 15$ cm, $OB = 13$ cm nên $AB = 44 - 15 - 13 = 16$ (cm). Vì ABCD là hình bình hành nên $CD = AB = 16$ cm.
+
+## kha CDBAACBD vận dụng tính chất, dấu hiệu nhận biết hình bình hành để tính góc, độ dài, chứng minh và giải bài toán thực tế.
+#TH t2 TD,GQ
+Q Hình bình hành ABCD có $<A> - <B> = 36°$. Số đo góc C bằng
+N Vẽ hình làm lộ số đo góc cần tìm.
+* $108°$
+- $72°$
+- $144°$
+- $98°$
+V (180+36)/2
+E $<A> + <B> = 180°$ và $<A> - <B> = 36°$ nên $<A> = 108°$. Do đó $<C> = <A> = 108°$. Phương án @2 là số đo góc B.
+#TH t4 TD,GT
+Q Cho tứ giác ABCD có O là giao điểm hai đường chéo. Điều kiện nào sau đây không đủ để kết luận ABCD là hình bình hành?
+N Hình vẽ một trường hợp riêng dễ gây hiểu nhầm.
+* AB // CD và $AD = BC$
+- $AB = CD$ và $AD = BC$
+- $OA = OC$ và $OB = OD$
+- $<A> = <C>$ và $<B> = <D>$
+E Tứ giác có AB // CD và $AD = BC$ có thể là hình thang cân. Ba điều kiện còn lại đều là dấu hiệu nhận biết hình bình hành.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB = 12$ cm, $AD = 7$ cm. Tia phân giác của góc A cắt cạnh CD tại M, tia phân giác của góc B cắt cạnh CD tại N (hình vẽ). Độ dài đoạn MN bằng
+F BH(4.8,2.8,68).bis('P','D','A','B').bis('Q','A','B','C').X('M','A','P','C','D').X('N','B','Q','C','D').F('A nw,B ne,C se,D sw,M s,N s',{tg:'ABCD',sg:'A M,B N',an:'D A M - 0.45,M A B - 0.55,A B N - 0.65,N B C - 0.5'})
+* $2$ cm
+- $5$ cm
+- $3$ cm
+- $4$ cm
+V 12*d(M,N)/d(A,B)
+E $<DMA> = <MAB> = <DAM>$ nên $DM = AD = 7$ cm; tương tự $CN = BC = 7$ cm. Khi đó $DM + CN - MN = CD$ nên $MN = 14 - 12 = 2$ (cm).
+#VD t3 TD,GT,GQ
+Q Cho hình bình hành ABCD có đường chéo AC vuông góc với cạnh AD, $AC = 8$ cm, $AD = 6$ cm (hình vẽ). Diện tích hình bình hành bằng
+F PP({A:[0,0],C:[3.2,0],D:[0,-2.4],B:[3.2,2.4]}).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'A C',an:'D A C v,A C B v',tx:[[1.3,0.3,'8 cm'],[-0.55,-1.2,'6 cm']]})
+* $48$ cm$^2$
+- $24$ cm$^2$
+- $28$ cm$^2$
+- $96$ cm$^2$
+V 2*6*8/2
+E Đường chéo AC chia hình bình hành thành hai tam giác vuông bằng nhau, mỗi tam giác có diện tích $[1|2] \cdot 8 \cdot 6 = 24$ (cm$^2$). Diện tích hình bình hành là $48$ cm$^2$.
+#TH t1 TD,GT
+Q Cho hình bình hành ABCD có O là giao điểm hai đường chéo. Một đường thẳng qua O cắt hai cạnh AB, CD lần lượt tại M, N (hình vẽ). Khẳng định nào sau đây sai?
+F BH(3.8,2.4,64).X('O','A','C','B','D').on('M','A','B',0.3).X('N','M','O','C','D').F('A nw,B ne,C se,D sw,O e,M n,N s',{tg:'ABCD',sg:'A C,M N,B D'})
+* $AM = DN$
+- $OM = ON$
+- $AM = CN$
+- $BM = DN$
+V [!ok(d(A,M),d(D,N)),!ok(d(O,M),d(O,N)),!ok(d(A,M),d(C,N)),!ok(d(B,M),d(D,N))]
+E $ΔOAM = ΔOCN$ (g.c.g) vì $OA = OC$, $<OAM> = <OCN>$ (so le trong), $<AOM> = <CON>$ (đối đỉnh). Do đó $OM = ON$, $AM = CN$, suy ra $BM = DN$. Còn $AM = DN$ chỉ đúng khi M là trung điểm của AB.
+#VD t2 TD,GT,GQ
+Q Cho hình bình hành ABCD có $<A> = 110°$. Trên cạnh CD lấy điểm E sao cho $AE = AD$ (hình vẽ). Số đo góc BAE bằng
+F BH(4,2.4,70).pt('E',2*2.4*Math.cos(70*Math.PI/180),0).F('A nw,B ne,C se,D sw,E s',{sg:'A B,B C,C D,A D 1,A E 1',an:'D A B 110° 0.6'})
+* $70°$
+- $40°$
+- $55°$
+- $80°$
+V ang(B,A,E)
+E $<D> = 180° - 110° = 70°$. Tam giác ADE cân tại A nên $<AED> = <D> = 70°$. Vì AB // CD nên $<BAE> = <AED> = 70°$ (so le trong). Phương án @2 là số đo góc DAE.
+#VD t6 MH,GT,GQ tt
+Q Bên trong góc tạo bởi hai con đường thẳng a và b cắt nhau tại S có một khu dân cư ở điểm O. Người ta mở con đường thẳng qua O, cắt a tại A, cắt b tại B sao cho $OA = OB$ (hình vẽ). Để xác định A và B, có thể lấy điểm T sao cho O là trung điểm của ST rồi
+F PP({S:[0,0],B:[4.4,0],A:[1.7,2.6]}).on('O','A','B').on('X','S','A',1.3).on('Y','S','B',1.25).F('S sw,A nw,B s,O ne.',{sg:'S X,S Y',ds:'A B',tx:[[2.35,3.4,'a'],[5.4,0.3,'b']]})
+* kẻ TA // b (A thuộc a) và TB // a (B thuộc b)
+- kẻ TA vuông góc với a và TB vuông góc với b
+- lấy A, B sao cho $SA = SB$
+- lấy A, B sao cho $TA = TB$
+E Khi TA // SB và TB // SA thì SATB là hình bình hành. Hai đường chéo ST và AB cắt nhau tại trung điểm của mỗi đường, mà O là trung điểm của ST nên O là trung điểm của AB, tức là $OA = OB$. Các cách còn lại không bảo đảm AB đi qua O và $OA = OB$.
+#TH t4 TD,GT
+Q Trên hình vẽ, ABCD là hình bình hành, E và F lần lượt là trung điểm của AB và CD. Kể cả ABCD, có bao nhiêu hình bình hành có bốn đỉnh lấy trong sáu điểm A, B, C, D, E, F?
+F BH(4,2.4,66).on('E','A','B').on('F','D','C').F('A nw,B ne,C se,D sw,E n,F s',{sg:'A E 1,E B 1,D F 1,F C 1,A D,B C,E F,A F,C E,D E,B F'})
+* $5$
+- $3$
+- $4$
+- $2$
+V 5
+E Các hình bình hành: ABCD, AEFD, EBCF, AECF, EBFD. Mỗi hình có một cặp cạnh nằm trên AB, CD song song và bằng nhau. Có $5$ hình. Phương án @2 bỏ sót AECF và EBFD.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD. Kẻ AH và CK cùng vuông góc với đường chéo BD (H, K thuộc BD) như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F BH(4.2,2.7,58).H('H','A','B','D').H('K','C','B','D').F('A nw,B ne,C se,D sw,H se,K nw',{tg:'ABCD',sg:'B D,A H,C K',an:'A H D v,C K B v'})
++ $ΔAHD = ΔCKB$. || $AD = CB$, $<ADH> = <CBK>$ (so le trong) nên hai tam giác vuông bằng nhau (cạnh huyền – góc nhọn).
++ Tứ giác AHCK là hình bình hành. || $AH = CK$ và AH // CK (cùng vuông góc với BD).
+- $AH = HB$. || Tam giác AHB vuông tại H, chỉ có $AH = HB$ khi $<ABD> = 45°$; giả thiết không cho điều này.
+- $DH = HK$. || Từ $ΔAHD = ΔCKB$ chỉ suy ra $DH = BK$, chưa có $DH = HK$.
+V [ok(d(A,H),d(C,K))&&ok(d(D,H),d(B,K)),ok(d(A,H),d(C,K))&&par(A,H,C,K),ok(d(A,H),d(H,B)),ok(d(D,H),d(H,K))]
+#VD t6 MH,GT,GQ tt
+Q Một cánh cổng xếp gồm các ô hình bình hành giống nhau, mỗi ô có hai cạnh dài $20$ cm và $35$ cm. Hình vẽ minh hoạ một ô ABCD với $AB = 35$ cm, $AD = 20$ cm. Khi kéo cổng, các góc của ô thay đổi nhưng độ dài các cạnh không đổi. Xét tính đúng sai của các khẳng định sau:
+F BH(3.5,2,58).F('A nw.,B ne.,C se.,D sw.',{tg:'ABCD',tx:[[2.8,2,'35 cm'],[-0.12,1,'20 cm']]})
++ Khi góc A thay đổi, ABCD luôn là hình bình hành. || Các cạnh đối luôn bằng nhau: $AB = CD = 35$ cm, $AD = BC = 20$ cm.
++ Khi góc A tăng thêm $15°$ thì góc B giảm đi $15°$. || $<A> + <B> = 180°$ không đổi.
++ Chu vi của mỗi ô luôn bằng $110$ cm. || $2 \cdot (35 + 20) = 110$ (cm).
+- Có thể kéo để đường chéo AC dài $60$ cm. || Trong tam giác ABC: $AC < AB + BC = 35 + 20 = 55$ (cm).
+V [true,true,2*(35+20)===110,60<35+20]
+#TH t3 TD
+Q Hình bình hành ABCD có hai đường chéo cắt nhau tại O. Biết $AC + BD = 34$ cm và $CD = 9$ cm (hình vẽ). Chu vi tam giác OCD bằng bao nhiêu xentimét?
+F BH(3.2,2.7,66).X('O','A','C','B','D').F('A nw,B ne,C se,D sw,O n',{tg:'ABCD',sg:'A C,B D'})
+A 26
+V 34/2+9
+E $OC + OD = [AC|2] + [BD|2] = 17$ (cm). Chu vi tam giác OCD: $17 + 9 = 26$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, M là một điểm trên cạnh BC. Kẻ MN // AB (N thuộc AC), MP // AC (P thuộc AB) như hình vẽ. Biết tam giác ABC cân tại A và $AB = 11$ cm. Chu vi tứ giác APMN bằng bao nhiêu xentimét?
+F PP({B:[0,0],C:[3.8,0],A:[1.9,3]}).on('M','B','C',0.37).on('N','A','C',0.37).on('P','A','B',0.63).F('A n,B sw,C se,M s,N e,P w',{sg:'A B 1,A C 1,B C,M N,M P'})
+A 22
+V 11*(d(A,P)+d(P,M)+d(M,N)+d(N,A))/d(A,B)
+E APMN là hình bình hành (các cạnh đối song song) nên chu vi bằng $2(AP + PM)$. Vì MP // AC nên $<PMB> = <C> = <B>$, tam giác PBM cân tại P: $PM = PB$. Do đó chu vi bằng $2(AP + PB) = 2AB = 22$ (cm).
+#VD t2 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB = 2AD$, E là trung điểm của AB (hình vẽ). Số đo góc DEC bằng bao nhiêu độ?
+F BH(4.4,2.2,64).on('E','A','B').F('A nw,B ne,C se,D sw,E n',{sg:'A E 1,E B 1,A D 1,B C 1,C D,D E,C E'})
+A 90
+V ang(D,E,C)
+E $AE = AD$ nên $<AED> = [180° - <A>|2]$; $BE = BC$ nên $<BEC> = [180° - <B>|2]$. Tổng hai góc này là $[360° - 180°|2] = 90°$. Vậy $<DEC> = 180° - 90° = 90°$.
+#VD t6 MH,GT,GQ tt
+Q Để đo khoảng cách giữa hai điểm A, B ở hai bên một cái hồ, bạn An chọn điểm O trên bờ sao cho đi được thẳng từ A và từ B tới O. Từ A bạn đi thẳng tới O rồi đi tiếp đoạn $OC = OA$; từ B đi thẳng tới O rồi đi tiếp đoạn $OD = OB$ (hình vẽ). Bạn đo được $CD = 46$ m. Khoảng cách AB bằng bao nhiêu mét?
+F PP({A:[0.2,2.9],B:[4,3.1],O:[2.3,1.3],X:[2.1,3]}).on('C','A','O',2).on('D','B','O',2).F('A nw.,B ne.,O e.,C se.,D sw.',{sg:'A C,B D,C D',ds:'A B',ci:[[2.1,2.95,0.75,'#cfe3ff']],tx:[[2.1,2.6,'hồ']]})
+A 46
+V 46*d(A,B)/d(C,D)
+E Tứ giác ABCD có hai đường chéo AC, BD cắt nhau tại trung điểm O của mỗi đường nên là hình bình hành. Do đó $AB = CD = 46$ m.
+
+## gioi DBACCABD vận dụng tổng hợp tính chất, dấu hiệu nhận biết hình bình hành để chứng minh, tính toán, xét vị trí điểm và giải bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có $<A> = 60°$ và tia phân giác của góc D đi qua trung điểm M của AB (hình vẽ). Số đo góc BMC bằng
+F PP({A:[0,0],B:[4,0],D:[1,Math.sqrt(3)],C:[5,Math.sqrt(3)]}).on('M','A','B').F('A w,B se,C ne,D nw,M s',{tg:'ABCD',sg:'D M,C M',an:'D A B 60° 0.45,A D M - 0.5,M D C - 0.6'})
+* $30°$
+- $60°$
+- $45°$
+- $90°$
+V ang(B,M,C)
+E $<ADC> = 120°$ nên $<ADM> = 60°$, tam giác ADM đều, $AM = AD$. Vì M là trung điểm của AB nên $BM = AM = AD = BC$. Tam giác BMC cân tại B có $<B> = 120°$ nên $<BMC> = 30°$. Phương án @4 là số đo góc DMC.
+#VD t3 TD,GT,GQ
+Q Cho hình bình hành ABCD có diện tích $60$ cm$^2$. Gọi M là trung điểm của AB, hai đường chéo cắt nhau tại O (hình vẽ). Diện tích tam giác AOM bằng
+F BH(4,2.5,64).X('O','A','C','B','D').on('M','A','B').F('A nw,B ne,C se,D sw,O s,M n',{fl:[['A O M','#cfe3ff']],tg:'ABCD',sg:'A C,B D,O M'})
+* $7,5$ cm$^2$
+- $15$ cm$^2$
+- $10$ cm$^2$
+- $12$ cm$^2$
+V 60/4/2
+E Hai đường chéo chia hình bình hành thành bốn tam giác có diện tích bằng nhau (các cặp tam giác chung đường cao, đáy bằng nhau) nên $S_{OAB} = 15$ cm$^2$. OM là trung tuyến của tam giác OAB nên $S_{AOM} = 7{,}5$ cm$^2$.
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC có hai đường trung tuyến BD, CE cắt nhau tại G. Gọi M, N lần lượt là trung điểm của BG, CG (hình vẽ). Tứ giác MNDE là
+F PP({B:[0,0],C:[4.4,0],A:[1.5,3.2]}).on('D','A','C').on('E','A','B').X('G','B','D','C','E').on('M','B','G').on('N','C','G').F('A n,B sw,C se,D ne,E nw,G n,M s,N s',{tg:'ABC',sg:'B D,C E,M N,N D,D E,E M',u:76})
+* hình bình hành
+- hình thang cân
+- tứ giác có bốn cạnh bằng nhau
+- tứ giác có bốn góc bằng nhau
+V [ok(d(M,G),d(G,D))&&ok(d(N,G),d(G,E)),ok(d(M,D),d(N,E)),ok(d(M,N),d(N,D)),ok(ang(E,M,N),90)]
+E G là trọng tâm nên $GD = [1|2]GB = GM$ và $GE = [1|2]GC = GN$. Tứ giác MNDE có hai đường chéo MD, NE cắt nhau tại trung điểm G của mỗi đường nên là hình bình hành.
+#VD t4 TD,GQ
+Q Cho ba điểm A, B, C không thẳng hàng. Có bao nhiêu điểm D sao cho bốn điểm A, B, C, D là bốn đỉnh của một hình bình hành (không kể thứ tự các đỉnh)?
+N Hình vẽ làm lộ đáp án.
+* $3$
+- $1$
+- $2$
+- $4$
+V 3
+E Trong ba điểm A, B, C, đoạn thẳng AB, BC hoặc CA là một đường chéo của hình bình hành. Mỗi trường hợp có đúng một điểm D (đối xứng với đỉnh còn lại qua trung điểm của đường chéo đó). Có $3$ điểm D.
+#TH t2 TD,GT
+Q Cho hình bình hành ABCD có $<ADB> = 40°$, $<BDC> = 28°$ (hình vẽ). Số đo góc ABC và góc BCD lần lượt là
+F (h=>PP({D:[0,0],C:[4.2,0],B:[h/tan(28),h],A:[h/tan(28)-4.2,h]}).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'B D',an:'A D B 40° 0.5,B D C 28° 0.9'}))(4.2/(1/tan(28)-1/tan(68)))
+* $68°$ và $112°$
+- $112°$ và $68°$
+- $68°$ và $68°$
+- $40°$ và $28°$
+V [ang(A,B,C)===68&&ang(B,C,D)===112,ang(A,B,C)===112,ang(B,C,D)===68,ang(A,B,C)===40]
+E $<ADC> = 40° + 28° = 68°$ nên $<ABC> = <ADC> = 68°$ và $<BCD> = 180° - 68° = 112°$.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD có chu vi $36$ cm, chu vi tam giác ABD là $28$ cm. Độ dài đường chéo BD bằng
+F BH(3,2,70).F('A nw,B ne,C se,D sw',{tg:'ABCD',sg:'B D'})
+* $10$ cm
+- $8$ cm
+- $18$ cm
+- $14$ cm
+V 28-36/2
+E $AB + AD = 36 : 2 = 18$ (cm). $BD = 28 - 18 = 10$ (cm). Phương án @2 lấy $36 - 28$.
+#VD t6 MH,GT,GQ tt
+Q Hai khu dân cư A và B nằm về hai phía của một con sông có hai bờ song song. Người ta xây cầu MN vuông góc với hai bờ sao cho quãng đường AM + MN + NB ngắn nhất. Từ A, vẽ đoạn thẳng AC vuông góc với bờ sông, hướng về phía sông và có độ dài bằng chiều rộng con sông (hình vẽ). Khi đó N là giao điểm của bờ sông phía B với đoạn thẳng nào?
+F PP({A:[0.8,3.9],P:[-0.2,2.6],Q:[5.2,2.6],R:[-0.2,1.6],S:[5.2,1.6],B:[4.4,0.2],C:[0.8,2.9]}).F('A w.,B e.,C w.',{fl:[['P Q S R','#cfe3ff']],sg:'P Q,R S',ds:'A C',tx:[[4.6,2.1,'sông']]})
+* BC
+- AB
+- AC
+- đoạn thẳng qua B vuông góc với bờ
+V [true,false,false,false]
+E Với mọi vị trí cầu MN, ta có MN // AC và $MN = AC$ nên AMNC là hình bình hành, $AM = CN$. Quãng đường bằng $AC + CN + NB \ge AC + CB$, dấu bằng xảy ra khi N thuộc đoạn BC.
+#VD t3 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB = 10$ cm, $AD = 6$ cm. Kẻ AH vuông góc với đường thẳng CD tại H, AK vuông góc với đường thẳng BC tại K. Biết $AH = 5,4$ cm (hình vẽ), độ dài AK bằng
+F ((x)=>PP({D:[0,0],C:[4,0],A:[x,2.16],B:[4+x,2.16]}).H('H','A','C','D').H('K','A','B','C').F('A nw,B ne,C se,D sw,H s,K e',{tg:'ABCD',sg:'A H,A K',an:'A H D v,A K C v'}))(Math.sqrt(2.4*2.4-2.16*2.16))
+* $9$ cm
+- $3,24$ cm
+- $5,4$ cm
+- $6$ cm
+V 10*5.4/6
+E Diện tích hình bình hành: $CD \cdot AH = 10 \cdot 5{,}4 = 54$ (cm$^2$). Mặt khác diện tích bằng $BC \cdot AK = 6AK$ nên $AK = 54 : 6 = 9$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD. Lấy điểm E sao cho B là trung điểm của AE, lấy điểm F sao cho C là trung điểm của DF (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F BH(2.3,2.1,66).on('E','A','B',2).on('F','D','C',2).F('A nw,B n,C s,D sw,E ne,F se',{sg:'A E,D F,A D,B C,E F,A F,D E'})
++ Tứ giác AEFD là hình bình hành. || $AE = 2AB = 2CD = DF$ và AE // DF.
++ Tứ giác ABFC là hình bình hành. || $AB = CD = CF$ và AB // CF.
+- $AF = DE$. || AF và DE là hai đường chéo của hình bình hành AEFD, nói chung không bằng nhau.
++ Trung điểm của ba đoạn thẳng AF, DE, BC trùng nhau. || AF và DE có chung trung điểm (hai đường chéo của AEFD); AF và BC có chung trung điểm (hai đường chéo của ABFC).
+V [ok(d(A,E),d(D,F))&&par(A,E,D,F),ok(d(A,B),d(C,F))&&par(A,B,C,F),ok(d(A,F),d(D,E)),ok(A[0]+F[0],B[0]+C[0])&&ok(A[1]+F[1],D[1]+E[1])&&ok(d(A,D),d(E,F))]
+#VD t6 MH,GT,GQ tt
+Q Một kiến trúc sư vẽ khung mái nghiêng hình bình hành ABCD có $AB = 10$ m, $AD = 5$ m, $<D> = 60°$. Gọi M là trung điểm của CD, người ta lắp thêm hai thanh AM và BM (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F BH(4,2,60).on('M','D','C').F('A nw,B ne,C se,D sw,M s',{tg:'ABCD',sg:'A M,B M',an:'A D C 60° 0.45'})
++ Thanh AM dài $5$ m. || $DM = 5$ m $= AD$ và $<D> = 60°$ nên tam giác ADM đều, $AM = 5$ m.
+- $<AMB> = 100°$. || $<C> = 120°$, tam giác BCM cân tại C ($CM = CB = 5$ m) nên $<BMC> = 30°$. Do đó $<AMB> = 180° - 60° - 30° = 90°$.
+- Thanh BM ngắn hơn thanh AM. || Tam giác ABM vuông tại M có $<ABM> = 30° < <MAB> = 60°$ nên $BM > AM$.
++ BM là tia phân giác của góc ABC. || $<ABC> = <D> = 60°$ và $<MBC> = 30°$ nên $<ABM> = 30° = <MBC>$.
+V [ok(d(A,M),d(A,D)),ang(A,M,B)===100,d(B,M)<d(A,M),ok(ang(A,B,M),ang(M,B,C))]
+#VDC t5 TD,GT,GQ
+Q Cho tam giác ABC có $<A> = 75°$. Về phía ngoài tam giác, vẽ các tam giác đều ABD và ACE. Dựng hình bình hành ADFE (hình vẽ). Số đo góc BFC bằng bao nhiêu độ?
+F PP({A:[0,0]}).ray('B','A',[1,0],-127.5,3).ray('C','A',[1,0],-52.5,1.7).ray('D','A','B',-60,3).ray('E','A','C',60,1.7).on('O','D','E').on('F','A','O',2).F('A s,B sw,C se,D w,E e,F n',{tg:'ABC',sg:'A D,B D,A E,C E,D F,E F,F B,F C',an:'B A C 75° 0.5',u:84})
+A 60
+V ang(B,F,C)
+E $<DAE> = 360° - 60° - 60° - 75° = 165°$ nên $<ADF> = <AEF> = 180° - 165° = 15°$. Suy ra $<BDF> = 60° + 15° = 75°$, $<FEC> = 75°$, bằng $<BAC>$.
+E Các tam giác BDF, BAC, FEC có $BD = BA = FE$, $DF = AC = EC$ và các góc xen giữa cùng bằng $75°$ nên bằng nhau (c.g.c). Do đó $BF = BC = FC$, tam giác BFC đều, $<BFC> = 60°$.
+#VD t3 TD,GT,GQ
+Q Cho hình bình hành ABCD có $AB > AD$. Tia phân giác của góc A cắt cạnh CD tại E. Biết chu vi hình bình hành là $50$ cm và $CE = 7$ cm (hình vẽ). Độ dài cạnh AB bằng bao nhiêu xentimét?
+F BH(4.8,2.7,66).bis('P','D','A','B').X('E','A','P','C','D').F('A nw,B ne,C se,D sw,E s',{tg:'ABCD',sg:'A E',an:'D A E - 0.5,E A B - 0.62'})
+A 16
+V (25+7)/2
+E $<DEA> = <EAB> = <DAE>$ nên $DE = AD$. Do đó $CD - AD = CE = 7$ cm. Mà $CD + AD = 25$ cm nên $CD = 16$ cm, tức là $AB = 16$ cm.
+#VD t2 TD,GT,GQ
+Q Cho hình bình hành ABCD có $<A> = 70°$ và $BA = BD$. Tia phân giác của góc BCD cắt đường chéo BD tại E (hình vẽ). Số đo góc BEC bằng bao nhiêu độ?
+F BH(3.2,6.4*Math.cos(70*Math.PI/180),110).bis('P','B','C','D').X('E','C','P','B','D').F('A nw,B ne,C se,D sw,E n',{sg:'A B 1,B D 1,B C,C D,D A,C E',an:'D A B 70° 0.45,B C E - 0.6,E C D - 0.5'})
+A 75
+V ang(B,E,C)
+E Tam giác ABD cân tại B nên $<ADB> = <A> = 70°$. AD // BC nên $<DBC> = <ADB> = 70°$ (so le trong). $<BCD> = <A> = 70°$ nên $<BCE> = 35°$. Trong tam giác BEC: $<BEC> = 180° - 70° - 35° = 75°$.
+#VD t6 MH,GT,GQ tt
+Q Một mảnh vườn hình bình hành ABCD có $AB = 30$ m. Bác Năm làm lối đi thẳng từ đỉnh A tới điểm M trên cạnh CD với $DM = 12$ m. Bác muốn làm lối đi thứ hai từ C tới điểm N trên cạnh AB, song song với lối đi thứ nhất (hình vẽ). Điểm N phải cách đỉnh B bao nhiêu mét?
+F BH(4.5,2.4,66).on('M','D','C',0.4).on('N','A','B',0.6).F('A nw,B ne,C se,D sw,M s,N n',{tg:'ABCD',sg:'A M,C N',fl:[['A B C D','#e3f1dc']]})
+A 12
+V 30*d(N,B)/d(A,B)
+E AN // CM và AM // CN nên AMCN là hình bình hành, $AN = CM = 30 - 12 = 18$ (m). Vậy $NB = 30 - 18 = 12$ (m).

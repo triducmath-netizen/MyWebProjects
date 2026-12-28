@@ -1,0 +1,317 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 7. Thứ tự thực hiện các phép tính
+@file bai-07-thu-tu-thuc-hien-cac-phep
+@slug bai7-thu-tu-thuc-hien-cac-phep-tinh
+@hinh bai-07
+@t1 Nhận biết thứ tự thực hiện các phép tính | Quy ước thứ tự thực hiện các phép tính
+@t2 Tính giá trị biểu thức số | Biểu thức có luỹ thừa và các dấu ngoặc
+@t3 Tính giá trị biểu thức chứa chữ | Thay giá trị của chữ vào biểu thức
+@t4 Tìm số chưa biết trong biểu thức | Biến đổi ngược theo thứ tự thực hiện phép tính
+@t5 Đặt dấu ngoặc, so sánh biểu thức | Vai trò của dấu ngoặc trong biểu thức
+@t6 Lập biểu thức cho bài toán thực tế | Viết và tính biểu thức từ tình huống thực tế
+
+## tb BCADDBAC thứ tự thực hiện các phép tính trong biểu thức không có và có dấu ngoặc, tính giá trị biểu thức, lập biểu thức đơn giản.
+#NB t1 TD
+Q Đối với biểu thức không có dấu ngoặc, thứ tự thực hiện các phép tính là
+* Luỹ thừa → Nhân và chia → Cộng và trừ
+- Nhân và chia → Luỹ thừa → Cộng và trừ
+- Cộng và trừ → Nhân và chia → Luỹ thừa
+- Luỹ thừa → Cộng và trừ → Nhân và chia
+E Theo quy ước: nâng lên luỹ thừa trước, rồi đến nhân và chia, cuối cùng là cộng và trừ.
+#NB t1 TD
+Q Đối với biểu thức có các dấu ngoặc tròn, vuông, nhọn, ta thực hiện phép tính theo thứ tự
+* $( \; ) → [ \; ] → \{ \; \}$
+- $[ \; ] → ( \; ) → \{ \; \}$
+- $\{ \; \} → [ \; ] → ( \; )$
+- $( \; ) → \{ \; \} → [ \; ]$
+E Thực hiện trong ngoặc tròn trước, rồi đến ngoặc vuông, cuối cùng là ngoặc nhọn.
+#NB t1 TD
+Q Trong biểu thức $20 - 2 \cdot 3^2$, phép tính được thực hiện đầu tiên là
+* nâng lên luỹ thừa $3^2$
+- phép nhân $2 \cdot 3$
+- phép trừ $20 - 2$
+- phép nhân $20 \cdot 2$
+E Biểu thức không có dấu ngoặc nên thực hiện luỹ thừa $3^2$ trước, rồi nhân với $2$, cuối cùng là phép trừ.
+#NB t2 TD bm
+Q Giá trị của biểu thức $5 + 3 \cdot 2$ là
+* $11$
+- $16$
+- $10$
+- $13$
+V 5+3*2
+E Nhân trước, cộng sau: $5 + 3 \cdot 2 = 5 + 6 = 11$. Phương án @2 cộng trước rồi mới nhân.
+#TH t1 TD
+Q Bạn Lan tính $48 : 4 \cdot 3$ theo các cách sau. Cách làm nào đúng?
+* $48 : 4 \cdot 3 = 12 \cdot 3 = 36$
+- $48 : 4 \cdot 3 = 48 : 12 = 4$
+- $48 : 4 \cdot 3 = 48 : 7$
+- $48 : 4 \cdot 3 = 48 \cdot 3 = 144$
+V [36,4,48/7,144].map(x=>x===48/4*3)
+E Biểu thức chỉ có phép nhân và phép chia nên thực hiện từ trái sang phải: $48 : 4 = 12$, $12 \cdot 3 = 36$. Phương án @2 nhân trước là sai quy ước.
+#TH t3 TD
+Q Giá trị của biểu thức $2(a + b) - 3^2$ khi $a = 15$, $b = 5$ là
+* $31$
+- $34$
+- $26$
+- $49$
+V 2*(15+5)-9
+E Thay $a = 15$, $b = 5$: $2 \cdot (15 + 5) - 3^2 = 2 \cdot 20 - 9 = 40 - 9 = 31$. Phương án @2 tính $3^2$ bằng $6$; phương án @3 chỉ nhân $2$ với $15$.
+#TH t6 MH tt
+Q Một người đi xe đạp trong $3$ giờ đầu với vận tốc $14$ km/h, $2$ giờ sau với vận tốc $9$ km/h. Biểu thức tính quãng đường người đó đi được (đơn vị: km) là
+* $14 \cdot 3 + 9 \cdot 2$
+- $(14 + 9) \cdot (3 + 2)$
+- $14 + 3 \cdot 9 + 2$
+- $14 \cdot 3 \cdot 9 \cdot 2$
+V [14*3+9*2,(14+9)*(3+2),14+3*9+2,14*3*9*2].map(x=>x===42+18)
+E Quãng đường đi trong $3$ giờ đầu là $14 \cdot 3$ (km), trong $2$ giờ sau là $9 \cdot 2$ (km). Cả hai đoạn là $14 \cdot 3 + 9 \cdot 2 = 60$ (km).
+#TH t3 TD,GT
+Q Hình chữ nhật $ABCD$ được ghép từ hai hình vuông cạnh $a$ và một hình chữ nhật có các kích thước như hình vẽ bên. Biểu thức tính diện tích hình chữ nhật $ABCD$ là
+F {p:{A:[0,2.4,'nw!'],B:[6.2,2.4,'ne!'],C:[6.2,0,'se!'],D:[0,0,'sw!'],E:[2.4,2.4],F:[2.4,0],G:[4.8,2.4],H:[4.8,0]},sg:['A B','B C','C D','D A','E F','G H'],dm:['A E a 0.4','E G a 0.4','G B 2 0.4','A D a -0.45']}
+* $a \cdot (2a + 2)$
+- $a \cdot (a + 2)$
+- $2a + 2$
+- $2 \cdot (a + 2a + 2)$
+V [same(a=>a*a+a*a+2*a,a=>a*(2*a+2)),same(a=>a*a+a*a+2*a,a=>a*(a+2)),same(a=>a*a+a*a+2*a,a=>2*a+2),same(a=>a*a+a*a+2*a,a=>2*(a+2*a+2))]
+E Chiều rộng là $a$, chiều dài là $a + a + 2 = 2a + 2$ nên diện tích là $a \cdot (2a + 2)$. Phương án @3 là chiều dài, phương án @4 là chu vi.
+#TH t2 TD
+Q Cho biểu thức $P = 120 - [50 - (12 - 2)] \cdot 2$. Xét tính đúng sai của các khẳng định sau:
++ Phép tính được thực hiện đầu tiên là $12 - 2$. || Phép tính trong ngoặc tròn được thực hiện trước.
+- Giá trị trong dấu ngoặc vuông là $36$. || $50 - (12 - 2) = 50 - 10 = 40$; kết quả $36$ có được khi tính sai $50 - 12 - 2$.
+- Sau khi tính trong ngoặc, ta thực hiện phép trừ trước, phép nhân sau. || $P = 120 - 40 \cdot 2$, phải nhân trước, trừ sau.
++ $P = 40$. || $P = 120 - 40 \cdot 2 = 120 - 80 = 40$.
+V [true,50-(12-2)===36,(120-40)*2===120-(50-(12-2))*2,120-(50-(12-2))*2===40]
+#TH t6 MH,GQ tt
+Q Bạn Bình mua $5$ quyển vở giá $12$ nghìn đồng một quyển và $3$ cái bút giá $6$ nghìn đồng một cái. Bình đưa cô bán hàng $100$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
++ Số tiền mua vở và bút là $5 \cdot 12 + 3 \cdot 6$ (nghìn đồng). || Tiền vở là $5 \cdot 12$, tiền bút là $3 \cdot 6$.
+- Bình phải trả $70$ nghìn đồng. || $5 \cdot 12 + 3 \cdot 6 = 60 + 18 = 78$ (nghìn đồng).
++ Số tiền được trả lại là $100 - (5 \cdot 12 + 3 \cdot 6)$ (nghìn đồng). || Lấy số tiền đưa trừ đi số tiền phải trả.
+- Bình được trả lại $58$ nghìn đồng. || $100 - 78 = 22$ (nghìn đồng); $58$ là kết quả khi bỏ quên dấu ngoặc: $100 - 60 + 18$.
+V [5*12+3*6===78,5*12+3*6===70,100-(5*12+3*6)===22,100-(5*12+3*6)===58]
+#TH t3 TD
+Q Tính giá trị của biểu thức $x^2 + 4 \cdot y$ khi $x = 6$, $y = 5$.
+A 56
+V 36+20
+E Thay $x = 6$, $y = 5$: $6^2 + 4 \cdot 5 = 36 + 20 = 56$.
+#TH t4 TD
+Q Tìm số tự nhiên $x$, biết $3 \cdot x + 2^3 = 50$.
+A 14
+M Phải tính luỹ thừa rồi biến đổi ngược hai bước theo thứ tự thực hiện phép tính
+V (50-8)/3
+E $2^3 = 8$ nên $3 \cdot x = 50 - 8 = 42$. Suy ra $x = 42 : 3 = 14$.
+#VD t5 TD
+Q Thêm một cặp dấu ngoặc tròn vào biểu thức $8 + 12 : 4 - 1$ để được biểu thức có giá trị lớn nhất. Giá trị lớn nhất đó bằng bao nhiêu?
+A 12
+V Math.max((8+12)/4-1,8+12/(4-1),(8+12/4)-1,8+(12/4-1),(8+12/4-1))
+E Các cách đặt làm thay đổi giá trị: $(8 + 12) : 4 - 1 = 4$; $8 + 12 : (4 - 1) = 8 + 4 = 12$. Các cách đặt khác vẫn cho giá trị $8 + 3 - 1 = 10$. Giá trị lớn nhất là $12$.
+#VD t6 MH,GQ tt
+Q Trong $4$ tháng đầu, mỗi tháng cửa hàng bán được $35$ chiếc quạt; trong $2$ tháng tiếp theo bán được tất cả $100$ chiếc. Trung bình mỗi tháng trong $6$ tháng đó, cửa hàng bán được bao nhiêu chiếc quạt?
+A 40
+V (4*35+100)/6
+E Số quạt bán trung bình mỗi tháng là $(4 \cdot 35 + 100) : 6 = (140 + 100) : 6 = 240 : 6 = 40$ (chiếc).
+
+## kha ADBCCABD tính giá trị biểu thức nhiều dấu ngoặc, tìm số chưa biết, đặt dấu ngoặc thích hợp và lập biểu thức cho bài toán thực tế.
+#TH t5 TD
+Q Biểu thức nào sau đây có giá trị bằng $24 : (4 \cdot 2)$?
+* $24 : 4 : 2$
+- $24 : 4 \cdot 2$
+- $24 \cdot 2 : 4$
+- $24 : (4 + 2)$
+V [24/4/2,24/4*2,24*2/4,24/6].map(x=>x===24/(4*2))
+E $24 : (4 \cdot 2) = 24 : 8 = 3$ và $24 : 4 : 2 = 6 : 2 = 3$. Phương án @2 và @3 có giá trị $12$; phương án @4 có giá trị $4$.
+#TH t2 TD
+Q Bạn Nam tính: $2 \cdot 3^2 + 14 = 6^2 + 14 = 36 + 14 = 50$. Kết quả đúng của biểu thức là
+* $32$
+- $50$
+- $26$
+- $46$
+V 2*9+14
+E Nam sai vì nhân $2 \cdot 3$ trước khi nâng lên luỹ thừa. Tính đúng: $2 \cdot 3^2 + 14 = 2 \cdot 9 + 14 = 18 + 14 = 32$. Phương án @3 lấy $3^2 = 6$.
+#VD t4 TD,GQ
+Q Biết $[(x + 5) \cdot 4 - 12] : 3 = 16$. Giá trị của $x$ là
+* $10$
+- $15$
+- $20$
+- $4$
+M Phải biến đổi ngược bốn bước theo thứ tự thực hiện phép tính
+V (16*3+12)/4-5
+E $(x + 5) \cdot 4 - 12 = 16 \cdot 3 = 48$; $(x + 5) \cdot 4 = 60$; $x + 5 = 15$; $x = 10$. Phương án @2 là giá trị của $x + 5$.
+#VD t3 TD
+Q Biết $a + b = 12$. Giá trị của biểu thức $\{100 - [2 \cdot (a + b) + 6]\} : 7$ là
+* $10$
+- $12$
+- $70$
+- $4$
+V (100-(2*12+6))/7
+E Thay $a + b = 12$: $\{100 - [2 \cdot 12 + 6]\} : 7 = \{100 - 30\} : 7 = 70 : 7 = 10$. Phương án @3 quên chia cho $7$.
+#VD t5 TD
+Q Đặt một cặp dấu ngoặc vào biểu thức $3 \cdot 10 - 8 : 2 + 4$ để được giá trị bằng $15$. Cách đặt đúng là
+* $(3 \cdot 10 - 8) : 2 + 4$
+- $3 \cdot (10 - 8) : 2 + 4$
+- $3 \cdot (10 - 8 : 2) + 4$
+- $3 \cdot 10 - 8 : (2 + 4)$
+V [(30-8)/2+4,3*2/2+4,3*6+4,30-8/6].map(x=>x===15)
+E $(3 \cdot 10 - 8) : 2 + 4 = 22 : 2 + 4 = 11 + 4 = 15$. Phương án @2 có giá trị $7$; phương án @3 có giá trị $22$; phương án @4 có phép chia $8 : 6$ không hết.
+#VD t6 MH,GQ tt
+Q Bác Cường lát sàn căn phòng $45$ m$^2$: $18$ m$^2$ dùng gỗ giá $350$ nghìn đồng mỗi mét vuông, phần còn lại dùng gỗ giá $200$ nghìn đồng mỗi mét vuông, công lát là $30$ nghìn đồng mỗi mét vuông. Biểu thức tính tổng chi phí (nghìn đồng) là
+* $18 \cdot 350 + (45 - 18) \cdot 200 + 45 \cdot 30$
+- $18 \cdot 350 + 45 - 18 \cdot 200 + 45 \cdot 30$
+- $18 \cdot 350 + 45 \cdot 200 + 45 \cdot 30$
+- $18 \cdot 350 + (45 - 18) \cdot (200 + 30)$
+V [18*350+27*200+45*30,18*350+45-18*200+45*30,18*350+45*200+45*30,18*350+27*230].map(x=>x===6300+5400+1350)
+E Tiền gỗ loại một là $18 \cdot 350$; phần còn lại rộng $45 - 18$ (m$^2$) nên tiền gỗ loại hai là $(45 - 18) \cdot 200$; công lát cả phòng là $45 \cdot 30$. Phương án @2 thiếu dấu ngoặc; phương án @4 chỉ tính công lát cho phần gỗ loại hai.
+#TH t2 TD
+Q Giá trị của biểu thức $5 \cdot 4^2 - (3^3 - 7) : 2^2$ là
+* $75$
+- $15$
+- $395$
+- $79$
+M Biểu thức nhiều bước, yêu cầu vận dụng đúng thứ tự thực hiện phép tính
+V 5*16-(27-7)/4
+E $5 \cdot 16 - (27 - 7) : 4 = 80 - 20 : 4 = 80 - 5 = 75$. Phương án @2 lấy $(80 - 20) : 4$; phương án @3 lấy $(5 \cdot 4)^2 - 5$.
+#TH t6 MH,GT tt
+Q Bảng bên là giá vé vào công viên. Một đoàn có $2$ người lớn và $n$ trẻ em. Biểu thức tính tổng tiền vé (nghìn đồng) của đoàn là
+F {tab:[['Loại vé','Người lớn','Trẻ em'],['Giá (nghìn đồng)','80','45']]}
+* $2 \cdot 80 + 45 \cdot n$
+- $(80 + 45) \cdot (2 + n)$
+- $2 \cdot 80 + 45 + n$
+- $2 \cdot 45 + 80 \cdot n$
+V [same(n=>160+45*n,n=>2*80+45*n),same(n=>160+45*n,n=>125*(2+n)),same(n=>160+45*n,n=>205+n),same(n=>160+45*n,n=>90+80*n)]
+E Tiền vé người lớn là $2 \cdot 80$, tiền vé trẻ em là $45 \cdot n$. Phương án @4 đổi nhầm giá của hai loại vé.
+#VD t3 TD,GQ
+Q Cho biểu thức $M = [(n + 3)^2 - 9] : n$ với $n$ là số tự nhiên khác $0$. Xét tính đúng sai của các khẳng định sau:
++ Khi $n = 1$ thì $M = 7$. || $M = (4^2 - 9) : 1 = 7$.
+- Khi $n = 2$ thì $M = 16$. || $M = (5^2 - 9) : 2 = 16 : 2 = 8$; kết quả $16$ là khi quên chia cho $n$.
+- Giá trị của $M$ khi $n = 5$ gấp $5$ lần giá trị của $M$ khi $n = 1$. || Khi $n = 5$: $M = (64 - 9) : 5 = 11$, không gấp $5$ lần $7$.
++ Khi $n$ lần lượt bằng $1; 2; 3; 4$ thì giá trị của $M$ tăng dần, mỗi lần tăng $1$ đơn vị. || Lần lượt là $7$; $8$; $(36 - 9) : 3 = 9$; $(49 - 9) : 4 = 10$.
+V (m=>[m(1)===7,m(2)===16,m(5)===5*m(1),[7,8,9,10].every((x,i)=>m(i+1)===x)])(n=>((n+3)**2-9)/n)
+#VD t6 MH,GQ tt
+Q Cô Thu mở quán bán bánh mì. Mỗi ngày cô mua nguyên liệu hết $600$ nghìn đồng, làm được $80$ chiếc bánh, bán mỗi chiếc $15$ nghìn đồng. Sau $18$ giờ, số bánh còn lại được bán giảm giá còn $10$ nghìn đồng mỗi chiếc. Hôm nay cô bán được $65$ chiếc trước $18$ giờ và bán hết số bánh còn lại sau $18$ giờ. Xét tính đúng sai của các khẳng định sau:
+- Số tiền thu được tính bằng biểu thức $65 \cdot 15 + 80 \cdot 10$ (nghìn đồng). || Số bánh bán giảm giá là $80 - 65$ nên biểu thức đúng là $65 \cdot 15 + (80 - 65) \cdot 10$.
++ Số tiền thu được là $1 125$ nghìn đồng. || $65 \cdot 15 + 15 \cdot 10 = 975 + 150 = 1 125$ (nghìn đồng).
++ Sau khi trừ tiền nguyên liệu, cô Thu lãi $525$ nghìn đồng. || $1 125 - 600 = 525$ (nghìn đồng).
+- Nếu bán hết $80$ chiếc trước $18$ giờ thì cô lãi thêm $150$ nghìn đồng so với hôm nay. || $15$ chiếc bán đúng giá thu thêm $15 \cdot (15 - 10) = 75$ (nghìn đồng).
+V [65*15+80*10===65*15+15*10,65*15+15*10===1125,65*15+15*10-600===525,80*15-(65*15+15*10)===150]
+#TH t2 TD
+Q Tính giá trị của biểu thức $A = 7 \cdot b - (b + 6) : 3$, biết $b = 3^2$.
+A 58
+V 7*9-15/3
+E $b = 9$ nên $A = 7 \cdot 9 - (9 + 6) : 3 = 63 - 5 = 58$.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $x$, biết $75 - 5 \cdot (x - 3) = 2^4 \cdot 2 + 3$.
+A 11
+M Phải tính vế phải rồi biến đổi ngược ba bước
+V rg(3,99).find(x=>75-5*(x-3)===16*2+3)
+E Vế phải: $16 \cdot 2 + 3 = 35$. Do đó $5 \cdot (x - 3) = 75 - 35 = 40$, $x - 3 = 8$, $x = 11$.
+#TH t1 TD
+Q Để tính $\{[(9 - 2^2) \cdot 3 + 5] : 4\} + 1$ phải thực hiện tất cả bao nhiêu phép tính (kể cả phép nâng lên luỹ thừa)?
+A 6
+V 6*(((9-4)*3+5)/4+1===6)
+E Lần lượt: $2^2 = 4$; $9 - 4 = 5$; $5 \cdot 3 = 15$; $15 + 5 = 20$; $20 : 4 = 5$; $5 + 1 = 6$. Có $6$ phép tính.
+#VD t6 MH,GQ tt
+Q Một ô tô chở $25$ bao gạo và một số bao ngô. Mỗi bao gạo nặng $50$ kg, mỗi bao ngô nặng $60$ kg. Tổng khối lượng hàng là $2 450$ kg. Hỏi ô tô chở bao nhiêu bao ngô?
+A 20
+V (2450-25*50)/60
+E Số bao ngô là $(2 450 - 25 \cdot 50) : 60 = (2 450 - 1 250) : 60 = 1 200 : 60 = 20$ (bao).
+
+## gioi CABDACDB biểu thức nhiều dấu ngoặc có chữ, đặt dấu ngoặc để đạt giá trị cho trước, tìm số chưa biết ở số mũ và bài toán chi phí.
+#VD t2 TD,GQ
+Q Kí hiệu $a \ast b = a^2 - 2 \cdot b$ với $a$, $b$ là các số tự nhiên và $a^2 ≥ 2b$. Giá trị của $(5 \ast 8) \ast 10$ là
+* $61$
+- $9$
+- $81$
+- $5$
+V ((o)=>o(o(5,8),10))((a,b)=>a*a-2*b)
+E $5 \ast 8 = 5^2 - 2 \cdot 8 = 25 - 16 = 9$. Sau đó $9 \ast 10 = 9^2 - 2 \cdot 10 = 81 - 20 = 61$. Phương án @2 dừng ở bước thứ nhất.
+#VD t4 TD,GQ
+Q Số tự nhiên $x$ thoả mãn $2 \cdot [70 - (x - 3)^2] = 90$ và $x > 3$ là
+* $8$
+- $5$
+- $28$
+- $10$
+M Phải biến đổi ngược nhiều bước rồi viết số thành bình phương
+V rg(4,99).find(x=>2*(70-(x-3)**2)===90)
+E $70 - (x - 3)^2 = 45$ nên $(x - 3)^2 = 25 = 5^2$. Suy ra $x - 3 = 5$, $x = 8$. Phương án @2 là giá trị của $x - 3$; phương án @3 quên bình phương.
+#VD t5 TD,GQ
+Q Có thể đặt thêm dấu ngoặc vào biểu thức $60 : 2 + 4 \cdot 3$ để được giá trị nào sau đây?
+* $102$
+- $90$
+- $36$
+- $54$
+V [102,90,36,54].map(v=>[(60/2+4)*3,60/(2+4)*3,60/(2+4*3),60/((2+4)*3),60/2+4*3].includes(v))
+E $(60 : 2 + 4) \cdot 3 = 34 \cdot 3 = 102$. Các cách khác: $60 : (2 + 4) \cdot 3 = 30$; $60 : 2 + 4 \cdot 3 = 42$; $60 : (2 + 4 \cdot 3)$ và $60 : [(2 + 4) \cdot 3]$ không chia hết. Vậy chỉ có $102$.
+#VD t3 TD,GQ
+Q Biết $a \cdot b = 24$ và $a \cdot c = 16$. Giá trị của biểu thức $[a \cdot (b + c) - 4] : 6^2$ là
+* $1$
+- $6$
+- $3$
+- $36$
+V (24+16-4)/36
+E $a \cdot (b + c) = a \cdot b + a \cdot c = 24 + 16 = 40$. Giá trị biểu thức là $(40 - 4) : 36 = 1$. Phương án @2 lấy $36 : 6$, quên bình phương.
+#TH t5 TD
+Q Cho $A = 100 - 5 \cdot 2^3$; $B = (100 - 5) \cdot 2^3$; $C = 100 - (5 \cdot 2)^3 : 100$. Sắp xếp $A$, $B$, $C$ theo thứ tự từ bé đến lớn, ta được
+* $A; C; B$
+- $C; A; B$
+- $A; B; C$
+- $B; C; A$
+V (([a,b,c])=>[a<c&&c<b,c<a&&a<b,a<b&&b<c,b<c&&c<a])([100-40,95*8,100-1000/100])
+E $A = 100 - 40 = 60$; $B = 95 \cdot 8 = 760$; $C = 100 - 1 000 : 100 = 90$. Vậy $A < C < B$.
+#VD t1 TD,GQ
+Q Biết giá trị của biểu thức $N = 84 - [6 \cdot (2^3 + x) - 18]$ bằng $36$. Phép tính cuối cùng khi tính $N$ là phép trừ, số trừ của phép trừ đó và giá trị của $x$ lần lượt là
+* $48$ và $3$
+- $48$ và $11$
+- $66$ và $3$
+- $36$ và $1$
+V [[48,3],[48,11],[66,3],[36,1]].map(([t,x])=>84-t===36&&6*(8+x)-18===t)
+E $N = 84 - [\ldots] = 36$ nên số trừ là $84 - 36 = 48$. Do đó $6 \cdot (8 + x) = 48 + 18 = 66$, $8 + x = 11$, $x = 3$. Phương án @2 dừng ở $8 + x = 11$; phương án @3 lấy nhầm giá trị $66$ của tích.
+#VD t6 MH,GQ tt
+Q Một hội trường có $20$ hàng ghế, mỗi hàng $24$ ghế. Buổi họp có $15$ hàng kín chỗ, mỗi hàng còn lại trống $n$ ghế ($n$ như nhau). Biết có $440$ người dự họp, mỗi người ngồi một ghế. Giá trị của $n$ là
+* $8$
+- $16$
+- $40$
+- $4$
+V 24-(440-15*24)/5
+E Số hàng còn lại là $20 - 15 = 5$ (hàng). Số người ngồi ở mỗi hàng đó là $(440 - 15 \cdot 24) : 5 = 80 : 5 = 16$ (người). Mỗi hàng trống $24 - 16 = 8$ (ghế). Phương án @2 là số người ngồi mỗi hàng.
+#TH t6 MH,GT tt
+Q Một mảnh vườn hình chữ nhật có hai cạnh dài $a$ (m) và $12$ m, ở giữa có bể nước hình vuông cạnh $3$ m (hình vẽ bên). Biểu thức tính diện tích phần đất trồng cây (m$^2$) là
+F {p:{A:[0,3],B:[5,3],C:[5,0],D:[0,0],E:[2.12,1.87],F:[2.87,1.87],G:[2.87,1.12],H:[2.12,1.12]},fill:['E F G H'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],dm:['A B a 0.45','B C 12_m 0.45'],tx:[[2.5,0.8,'3 m']]}
+* $12 \cdot a - 3^2$
+- $12 \cdot (a - 3^2)$
+- $12 \cdot a - 4 \cdot 3$
+- $2 \cdot (12 + a) - 3^2$
+V [same(a=>12*a-9,a=>12*a-3**2),same(a=>12*a-9,a=>12*(a-9)),same(a=>12*a-9,a=>12*a-12),same(a=>12*a-9,a=>2*(12+a)-9)]
+E Diện tích mảnh vườn là $12 \cdot a$ (m$^2$), diện tích bể nước là $3^2$ (m$^2$) nên phần đất trồng cây rộng $12 \cdot a - 3^2$ (m$^2$). Phương án @3 trừ chu vi của bể.
+#VD t3 TD,GQ
+Q Cho biểu thức $T = 5 \cdot [(m - 2)^2 + 3] - 10$ với $m$ là số tự nhiên, $m ≥ 2$. Xét tính đúng sai của các khẳng định sau:
+- Khi $m = 4$ thì $T = 45$. || $T = 5 \cdot (2^2 + 3) - 10 = 35 - 10 = 25$.
++ Giá trị nhỏ nhất của $T$ là $5$. || $(m - 2)^2 ≥ 0$, bằng $0$ khi $m = 2$; khi đó $T = 5 \cdot 3 - 10 = 5$.
++ $T = 85$ khi $m = 6$. || $T = 5 \cdot (4^2 + 3) - 10 = 95 - 10 = 85$.
++ $T$ luôn chia hết cho $5$. || $5 \cdot [\ldots]$ và $10$ đều chia hết cho $5$ nên hiệu chia hết cho $5$.
+V (t=>[t(4)===45,Math.min(...rg(2,40).map(t))===5,t(6)===85,rg(2,40).every(m=>t(m)%5===0)])(m=>5*((m-2)**2+3)-10)
+#VD t6 MH,GQ tt
+Q Cước taxi được tính như sau: $1$ km đầu tiên $20$ nghìn đồng; từ sau km thứ $1$ đến km thứ $10$ giá $14$ nghìn đồng/km; từ sau km thứ $10$ giá $12$ nghìn đồng/km. Xét tính đúng sai của các khẳng định sau:
++ Đi $6$ km phải trả $90$ nghìn đồng. || $20 + (6 - 1) \cdot 14 = 90$ (nghìn đồng).
+- Đi $15$ km phải trả $20 + 14 \cdot 15$ (nghìn đồng). || Phải trả $20 + 9 \cdot 14 + (15 - 10) \cdot 12 = 206$ (nghìn đồng), khác $20 + 14 \cdot 15 = 230$.
++ Người trả $182$ nghìn đồng đã đi $13$ km. || $10$ km đầu hết $20 + 9 \cdot 14 = 146$; $(182 - 146) : 12 = 3$ nên đã đi $10 + 3 = 13$ (km).
+- Đi hai chuyến, mỗi chuyến $5$ km, trả ít tiền hơn đi một chuyến $10$ km. || Hai chuyến $5$ km: $2 \cdot (20 + 4 \cdot 14) = 152$; một chuyến $10$ km: $146$ (nghìn đồng).
+V (f=>[f(6)===90,f(15)===20+14*15,f(13)===182,2*f(5)<f(10)])(k=>k<=10?20+(k-1)*14:20+126+(k-10)*12)
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $n$, biết $\{5 \cdot [2^n - 6] + 10\} : 4 = 15$.
+A 4
+M Phải biến đổi ngược nhiều bước rồi viết số thành luỹ thừa của 2
+V rg(1,12).find(n=>(5*(2**n-6)+10)/4===15)
+E $5 \cdot [2^n - 6] + 10 = 60$; $5 \cdot [2^n - 6] = 50$; $2^n - 6 = 10$; $2^n = 16 = 2^4$. Vậy $n = 4$.
+#VDC t5 TD,GQ
+Q Cho dãy phép tính $1 \; \square \; 2 \; \square \; 3 \; \square \; 4 = n$, mỗi ô trống điền dấu $+$ hoặc dấu $\cdot$ (không dùng dấu ngoặc). Giá trị lớn nhất của $n$ bằng bao nhiêu?
+A 25
+V Math.max(...['+','*'].flatMap(a=>['+','*'].flatMap(b=>['+','*'].map(c=>eval('1'+a+'2'+b+'3'+c+'4')))))
+E Nhân với $1$ không làm tăng giá trị nên giữa $1$ và $2$ đặt dấu $+$. Với $2; 3; 4$: $2 \cdot 3 \cdot 4 = 24$ là lớn nhất. Khi đó $n = 1 + 2 \cdot 3 \cdot 4 = 25$.
+#VDC t2 TD,GQ
+Q Giá trị của biểu thức $(1^2 + 2^2 + 3^2 + \ldots + 10^2) \cdot (3^5 - 9^2 \cdot 3) + 5^2 \cdot 2$ bằng bao nhiêu?
+A 50
+V sum(rg(1,10).map(k=>k*k))*(3**5-81*3)+50
+E $9^2 \cdot 3 = 81 \cdot 3 = 243 = 3^5$ nên $3^5 - 9^2 \cdot 3 = 0$. Tích thứ nhất bằng $0$, giá trị biểu thức là $5^2 \cdot 2 = 50$.
+#VD t6 MH,GQ tt
+Q Một nhóm bạn góp tiền mua quà. Nếu mỗi bạn góp $30$ nghìn đồng thì thừa $40$ nghìn đồng, nếu mỗi bạn góp $25$ nghìn đồng thì vừa đủ. Món quà có giá bao nhiêu nghìn đồng?
+A 200
+V rg(1,60).find(n=>30*n-40===25*n)*25
+E Mỗi bạn góp bớt đi $5$ nghìn đồng thì tổng số tiền giảm $40$ nghìn đồng nên nhóm có $40 : (30 - 25) = 8$ (bạn). Món quà có giá $25 \cdot 8 = 200$ (nghìn đồng).

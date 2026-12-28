@@ -1,0 +1,317 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 3. Thứ tự trong tập hợp các số tự nhiên
+@file bai-03-thu-tu-trong-tap-hop-cac
+@slug bai3-thu-tu-trong-tap-hop-cac-so-tu-nhien
+@hinh bai-03
+@t1 So sánh, sắp xếp các số tự nhiên | Thứ tự trong tập hợp các số tự nhiên
+@t2 Số liền trước, số liền sau, số liên tiếp | Hai số tự nhiên liên tiếp
+@t3 Biểu diễn số tự nhiên trên tia số | Tia số và thứ tự của các điểm
+@t4 Dùng kí hiệu nhỏ hơn hoặc bằng, lớn hơn hoặc bằng | Liệt kê phần tử của tập hợp cho bởi điều kiện so sánh
+@t5 Vận dụng tính chất bắc cầu | Tính chất bắc cầu của quan hệ thứ tự
+@t6 Bài toán thực tế về thứ tự | So sánh số liệu trong thực tế
+
+## tb ACBDDBCA so sánh hai số tự nhiên, số liền trước, số liền sau, tia số và các kí hiệu so sánh.
+#NB t2 TD
+Q Số liền trước của số $1 000$ là
+* $999$
+- $1 001$
+- $990$
+- $900$
+V 1000-1
+E Số liền trước của $1 000$ là $1 000 - 1 = 999$. Phương án @2 là số liền sau.
+#NB t3 TD,GT
+Q Trên tia số ở hình vẽ bên, điểm $A$ biểu diễn số tự nhiên nào?
+F {nl:{a:0,b:10,n:10,lab:[0,1,2],p:{A:7}}}
+* $7$
+- $6$
+- $8$
+- $5$
+V D.A
+E Mỗi khoảng trên tia số ứng với $1$ đơn vị. Từ gốc $0$ đến điểm $A$ có $7$ khoảng nên $A$ biểu diễn số $7$.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng?
+* $3 529 < 3 532$
+- $3 529 > 3 532$
+- $4 001 < 3 999$
+- $998 > 1 002$
+V [3529<3532,3529>3532,4001<3999,998>1002]
+E Hai số $3 529$ và $3 532$ có chữ số hàng nghìn, hàng trăm giống nhau, hàng chục $2 < 3$ nên $3 529 < 3 532$.
+#NB t4 TD
+Q Tập hợp $\{x ∈ ℕ \mid x ≤ 3\}$ viết bằng cách liệt kê các phần tử là
+* $\{0; 1; 2; 3\}$
+- $\{0; 1; 2\}$
+- $\{1; 2; 3\}$
+- $\{1; 2\}$
+V (a=>[eqs(a,[0,1,2,3]),eqs(a,[0,1,2]),eqs(a,[1,2,3]),eqs(a,[1,2])])(rg(0,20).filter(x=>x<=3))
+E $x ≤ 3$ nghĩa là $x < 3$ hoặc $x = 3$, mà $x ∈ ℕ$ nên $x ∈ \{0; 1; 2; 3\}$. Phương án @2 thiếu số $3$; phương án @3 thiếu số $0$.
+#TH t1 TD
+Q Dãy số nào sau đây được sắp xếp theo thứ tự từ lớn đến bé?
+* $2 105; 2 051; 1 250; 1 205$
+- $2 051; 2 105; 1 250; 1 205$
+- $2 105; 2 051; 1 205; 1 250$
+- $1 205; 1 250; 2 051; 2 105$
+V [[2105,2051,1250,1205],[2051,2105,1250,1205],[2105,2051,1205,1250],[1205,1250,2051,2105]].map(a=>a.every((x,i)=>!i||a[i-1]>x))
+E So sánh từ hàng cao nhất: $2 105 > 2 051 > 1 250 > 1 205$. Phương án @4 sắp xếp từ bé đến lớn.
+#TH t2 TD
+Q Ba số nào sau đây là ba số tự nhiên liên tiếp tăng dần ($n$ là số tự nhiên khác $0$)?
+* $n - 1; \; n; \; n + 1$
+- $n; \; n + 1; \; n + 3$
+- $n + 1; \; n; \; n - 1$
+- $n; \; 2n; \; 3n$
+V [[-1,0,1],[0,1,3],[1,0,-1],null].map(a=>!!a&&a[1]-a[0]===1&&a[2]-a[1]===1)
+E Hai số tự nhiên liên tiếp hơn kém nhau $1$ đơn vị. Dãy $n - 1; n; n + 1$ tăng dần, mỗi số hơn số trước $1$ đơn vị. Phương án @3 là dãy giảm dần.
+#TH t6 MH tt
+Q Bốn bạn chạy thi $100$ m với thời gian: An $17$ giây, Bình $15$ giây, Chi $19$ giây, Dũng $16$ giây. Bạn về đích đầu tiên là
+* Bình
+- Chi
+- Dũng
+- An
+V [15,19,16,17].map((x,i,a)=>x===Math.min(...a))
+E Bạn về đích đầu tiên có thời gian chạy ít nhất. Vì $15 < 16 < 17 < 19$ nên Bình về đích đầu tiên. Phương án @2 nhầm thời gian lớn nhất là nhanh nhất.
+#TH t5 TD
+Q Cho ba số tự nhiên $a$, $b$, $c$ thoả mãn $a < b$ và $b < c$. Khẳng định nào sau đây đúng?
+* $a < c$
+- $a > c$
+- $a = c$
+- $c < b$
+V [[1,2,3],[0,5,9],[4,5,6]].reduce((r,[a,b,c])=>r.map((v,i)=>v&&[a<c,a>c,a===c,c<b][i]),[true,true,true,true])
+E Theo tính chất bắc cầu: nếu $a < b$ và $b < c$ thì $a < c$.
+#TH t3 TD
+Q Trên tia số nằm ngang (gốc $O$ ở bên trái), lấy các điểm biểu diễn các số $4$; $9$ và $n$, trong đó $n$ là số tự nhiên lớn hơn $9$. Xét tính đúng sai của các khẳng định sau:
+N Yêu cầu của câu là học sinh tự hình dung tia số, hình vẽ sẽ làm lộ đáp án
++ Điểm $4$ nằm bên trái điểm $9$. || Vì $4 < 9$ nên điểm $4$ nằm bên trái điểm $9$.
+- Điểm $n$ nằm giữa điểm $4$ và điểm $9$. || $n > 9$ nên điểm $n$ nằm bên phải điểm $9$.
+- Có $5$ số tự nhiên lớn hơn $4$ và nhỏ hơn $9$. || Đó là $5; 6; 7; 8$, có $4$ số.
++ $4 < n$. || $4 < 9$ và $9 < n$ nên $4 < n$ theo tính chất bắc cầu.
+V [4<9,false,rg(5,8).length===5,rg(10,40).every(n=>4<n)]
+#TH t6 MH,GT tt
+Q Bảng bên ghi số học sinh của bốn trường tham gia ngày hội STEM. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Trường','A','B','C','D'],['Số học sinh','1 208','1 280','1 028','1 199']]}
+- Trường $A$ có số học sinh tham gia nhiều nhất. || Trường $B$ có số học sinh tham gia nhiều nhất vì $1 280$ là số lớn nhất.
++ Trường $C$ có số học sinh tham gia ít nhất. || $1 028$ là số nhỏ nhất trong bốn số.
++ Số học sinh tham gia của trường $D$ ít hơn trường $A$. || $1 199 < 1 208$ (so sánh hàng trăm: $1 < 2$).
+- Thứ tự các trường theo số học sinh từ ít đến nhiều là $C, A, D, B$. || Vì $1 028 < 1 199 < 1 208 < 1 280$ nên thứ tự đúng là $C, D, A, B$.
+V (([a,b,c,e])=>[a===Math.max(a,b,c,e),c===Math.min(a,b,c,e),e<a,c<a&&a<e&&e<b])(D[1].map(s=>Number(String(s).replace(' ',''))))
+#TH t4 TD
+Q Tập hợp $M = \{x ∈ ℕ \mid 12 ≤ x < 20\}$ có bao nhiêu phần tử?
+A 8
+V rg(0,50).filter(x=>12<=x&&x<20).length
+E $M = \{12; 13; 14; 15; 16; 17; 18; 19\}$ nên $M$ có $8$ phần tử.
+#TH t2 TD
+Q Số tự nhiên $a$ có số liền sau là $2 030$. Tìm số liền trước của $a$.
+A 2028
+V 2030-1-1
+E Số liền sau của $a$ là $2 030$ nên $a = 2 029$. Số liền trước của $a$ là $2 028$.
+#VD t1 TD
+Q Tìm chữ số $a$ lớn nhất, biết $\overline{7a5} < 762$.
+A 5
+V Math.max(...rg(0,9).filter(a=>700+10*a+5<762))
+E Hàng trăm giống nhau nên so sánh hàng chục. Nếu $a = 6$ thì $765 > 762$ (loại). Nếu $a = 5$ thì $755 < 762$. Vậy chữ số $a$ lớn nhất là $5$.
+#VD t6 MH tt
+Q Thang máy của một toà nhà chở được tối đa $12$ người, đã có $7$ người trong thang. Gọi $x$ là số người có thể vào thêm mà thang vẫn không quá tải ($x ∈ ℕ$). Có bao nhiêu giá trị của $x$?
+A 6
+V rg(0,30).filter(x=>7+x<=12).length
+E Số người trong thang không vượt quá $12$ nên $x ≤ 5$. Vì $x ∈ ℕ$ nên $x ∈ \{0; 1; 2; 3; 4; 5\}$, có $6$ giá trị.
+
+## kha BDACACDB liệt kê tập hợp theo điều kiện so sánh, tìm chữ số chưa biết, vận dụng tính chất bắc cầu và so sánh trong thực tế.
+#TH t4 TD
+Q Tập hợp nào sau đây bằng tập hợp $\{x ∈ ℕ \mid 5 ≤ x ≤ 8\}$?
+* $\{x ∈ ℕ \mid 4 < x < 9\}$
+- $\{x ∈ ℕ \mid 5 < x < 8\}$
+- $\{x ∈ ℕ \mid 4 ≤ x < 9\}$
+- $\{x ∈ ℕ \mid 5 < x ≤ 8\}$
+V (a=>[rg(0,30).filter(x=>4<x&&x<9),rg(0,30).filter(x=>5<x&&x<8),rg(0,30).filter(x=>4<=x&&x<9),rg(0,30).filter(x=>5<x&&x<=8)].map(b=>eqs(a,b)))([5,6,7,8])
+E Cả hai tập hợp đều gồm các số $5; 6; 7; 8$. Phương án @2 chỉ có $6; 7$; phương án @3 có thêm số $4$; phương án @4 thiếu số $5$.
+#TH t1 TD
+Q Có bao nhiêu chữ số $a$ thoả mãn $\overline{45a7} < 4 552$?
+* $5$
+- $6$
+- $4$
+- $7$
+V rg(0,9).filter(a=>4507+10*a<4552).length
+E Hàng nghìn, hàng trăm giống nhau. Nếu $a = 5$ thì $4 557 > 4 552$ (loại). Vậy $a < 5$, tức là $a ∈ \{0; 1; 2; 3; 4\}$, có $5$ chữ số. Phương án @2 lấy cả $a = 5$.
+#VD t3 TD,GT
+Q Trên tia số ở hình vẽ bên, các vạch chia cách đều nhau. Điểm $B$ biểu diễn số
+F {nl:{a:0,b:60,n:12,lab:[0,20,40],p:{B:55}}}
+* $55$
+- $51$
+- $53$
+- $43$
+V D.B
+E Từ $0$ đến $20$ có $4$ khoảng bằng nhau nên mỗi khoảng ứng với $20 : 4 = 5$ đơn vị. Điểm $B$ cách vạch $40$ ba khoảng về bên phải nên biểu diễn số $40 + 3 \cdot 5 = 55$. Phương án @4 coi mỗi khoảng là $1$ đơn vị.
+#TH t2 TD
+Q Biết $a$, $b$, $c$ là ba số tự nhiên liên tiếp tăng dần và $b = 2 100$. Tổng $a + c$ bằng
+* $4 200$
+- $4 201$
+- $4 199$
+- $4 202$
+V 2099+2101
+E $a = 2 099$, $c = 2 101$ nên $a + c = 4 200$.
+#VD t5 TD
+Q Cho bốn số tự nhiên $a$, $b$, $c$, $d$ thoả mãn $a < b$; $c < a$; $b < d$. Sắp xếp bốn số theo thứ tự từ bé đến lớn, ta được
+* $c; a; b; d$
+- $a; c; b; d$
+- $c; a; d; b$
+- $d; b; a; c$
+V (o=>[o('cabd'),o('acbd'),o('cadb'),o('dbac')])(s=>{const v={a:2,b:3,c:1,d:4};return [...s].every((k,i)=>!i||v[s[i-1]]<v[k])})
+E Từ $c < a$, $a < b$, $b < d$ suy ra $c < a < b < d$.
+#VD t1 TD,GQ
+Q Từ các chữ số $2; 0; 7; 5$, lập số lớn nhất và số nhỏ nhất có bốn chữ số khác nhau. Hai số đó lần lượt là
+* $7 520$ và $2 057$
+- $7 520$ và $2 075$
+- $7 520$ và $0 257$
+- $7 502$ và $2 057$
+V (L=>[[7520,2057],[7520,2075],[7520,257],[7502,2057]].map(([x,y])=>x===Math.max(...L)&&y===Math.min(...L)))(rg(1000,9999).filter(x=>eqs(dig(x),[0,2,5,7])))
+E Số lớn nhất xếp các chữ số giảm dần: $7 520$. Số nhỏ nhất có chữ số hàng nghìn khác $0$ và nhỏ nhất là $2$, rồi đến $0; 5; 7$: $2 057$. Phương án @3 có chữ số hàng nghìn là $0$.
+#TH t6 MH tt
+Q Một cửa hàng ghi lại: số tiền thu buổi sáng nhiều hơn buổi chiều, số tiền thu buổi tối ít hơn buổi chiều. Khẳng định nào sau đây đúng?
+* Buổi tối thu được ít tiền nhất
+- Buổi chiều thu được ít tiền nhất
+- Buổi tối thu được nhiều tiền hơn buổi sáng
+- Không so sánh được số tiền thu buổi sáng và buổi tối
+V [[3,2,1],[9,5,0]].reduce((r,[s,c,t])=>r.map((v,i)=>v&&[t<c&&t<s,c<s&&c<t,t>s,false][i]),[true,true,true,true])
+E Gọi số tiền thu buổi sáng, chiều, tối là $s$, $c$, $t$. Ta có $t < c$ và $c < s$ nên $t < s$. Buổi tối thu được ít tiền nhất, buổi sáng thu được nhiều tiền nhất.
+#VD t6 MH,GT tt
+Q Bảng bên ghi độ cao của bốn ngọn núi. Bạn Lan muốn lần lượt giới thiệu các ngọn núi từ thấp đến cao. Ngọn núi được giới thiệu thứ hai là
+F {tab:[['Ngọn núi','M','N','P','Q'],['Độ cao (m)','2 419','2 914','2 491','2 194']]}
+* Núi $M$
+- Núi $P$
+- Núi $N$
+- Núi $Q$
+V [2419,2491,2914,2194].map(x=>[2419,2914,2491,2194].filter(y=>y<x).length===1)
+E Vì $2 194 < 2 419 < 2 491 < 2 914$ nên thứ tự giới thiệu là $Q, M, P, N$. Ngọn núi thứ hai là $M$.
+#VD t4 TD,GQ
+Q Cho hai tập hợp $A = \{x ∈ ℕ \mid x ≥ 6\}$ và $B = \{x ∈ ℕ^* \mid x ≤ 9\}$. Xét tính đúng sai của các khẳng định sau:
++ $6 ∈ A$ và $6 ∈ B$. || $6 ≥ 6$ nên $6 ∈ A$; $6 ≤ 9$ và $6 \ne 0$ nên $6 ∈ B$.
+- Tập hợp $B$ có $10$ phần tử. || $B = \{1; 2; \ldots; 9\}$ có $9$ phần tử, vì $0 ∉ ℕ^*$.
++ Có đúng $4$ số tự nhiên vừa thuộc $A$ vừa thuộc $B$. || Các số đó thoả mãn $6 ≤ x ≤ 9$: $6; 7; 8; 9$.
+- Tập hợp $A$ có phần tử lớn nhất. || Với mỗi số $n ∈ A$, số liền sau $n + 1$ cũng thuộc $A$ và lớn hơn $n$ nên $A$ không có phần tử lớn nhất.
+V [6>=6&&6<=9,rg(1,9).length===10,rg(1,99).filter(x=>x>=6&&x<=9).length===4,false]
+#VD t6 MH,GQ tt
+Q Bốn bạn Hà, Khoa, Vân, Phúc so sánh chiều cao (tính theo xăng-ti-mét, đều là số tự nhiên khác nhau). Biết Hà cao hơn Khoa, Vân thấp hơn Khoa, Phúc cao hơn Hà. Xét tính đúng sai của các khẳng định sau:
++ Hà cao hơn Vân. || Hà cao hơn Khoa, Khoa cao hơn Vân nên Hà cao hơn Vân (tính chất bắc cầu).
++ Phúc là bạn cao nhất. || Phúc cao hơn Hà, Hà cao hơn Khoa, Khoa cao hơn Vân.
+- Khoa là bạn thấp nhất. || Vân thấp hơn Khoa nên Vân là bạn thấp nhất.
+- Nếu Phúc cao $155$ cm và Vân cao $152$ cm thì Hà cao $153$ cm. || Thứ tự từ thấp đến cao là Vân, Khoa, Hà, Phúc và các số đo là số tự nhiên khác nhau nên Khoa cao $153$ cm, Hà cao $154$ cm.
+V (([p,h,k,m])=>[h>m,p>h&&p>k&&p>m,k<m,rg(153,154).filter(x=>x>153)[0]===153])([155,154,153,152])
+#TH t2 TD
+Q Có bao nhiêu số tự nhiên lớn hơn $98$ và nhỏ hơn số liền trước của $120$?
+A 20
+V rg(99,118).length
+E Số liền trước của $120$ là $119$. Các số cần đếm là $99; 100; \ldots; 118$, có $118 - 99 + 1 = 20$ số.
+#TH t4 TD
+Q Tính tổng các phần tử của tập hợp $\{x ∈ ℕ \mid 7 < x ≤ 11\}$.
+A 38
+V sum(rg(0,30).filter(x=>7<x&&x<=11))
+E Tập hợp đó là $\{8; 9; 10; 11\}$. Tổng các phần tử là $8 + 9 + 10 + 11 = 38$.
+#VD t5 TD,GQ
+Q Số tự nhiên $n$ thoả mãn cả ba điều kiện: $n > 25$; $n ≤ 40$; chữ số hàng đơn vị của $n$ lớn hơn chữ số hàng chục. Có bao nhiêu số $n$ như vậy?
+A 10
+V rg(26,40).filter(n=>dig(n)[1]>dig(n)[0]).length
+E Ta có $26 ≤ n ≤ 40$. Từ $26$ đến $29$: cả $4$ số thoả mãn. Từ $30$ đến $39$: các số $34; 35; 36; 37; 38; 39$, có $6$ số. Số $40$ không thoả mãn. Tổng cộng $4 + 6 = 10$ số.
+#VD t6 MH,GQ tt
+Q Trong hàng người xếp hàng mua vé, bạn Tâm đứng thứ $18$ tính từ đầu hàng và đứng thứ $25$ tính từ cuối hàng. Hỏi hàng đó có bao nhiêu người?
+A 42
+V 18+25-1
+E Từ đầu hàng đến Tâm có $18$ người, từ Tâm đến cuối hàng có $25$ người. Tâm được tính hai lần nên số người là $18 + 25 - 1 = 42$.
+
+## gioi CBDADABC tìm số thoả mãn nhiều điều kiện so sánh, suy luận thứ tự, đọc tia số chia khoảng và bài toán xếp thứ tự trong thực tế.
+#VD t1 TD,GQ
+Q Có bao nhiêu cặp chữ số $(a; b)$ để $\overline{3a7} > \overline{38b}$?
+* $17$
+- $10$
+- $7$
+- $20$
+V rg(0,9).flatMap(a=>rg(0,9).filter(b=>300+10*a+7>380+b)).length
+E Hàng trăm giống nhau nên xét chữ số hàng chục. Nếu $a = 9$ thì $397 > \overline{38b}$ với mọi $b$: có $10$ cặp. Nếu $a = 8$ thì cần $7 > b$ nên $b ∈ \{0; 1; \ldots; 6\}$: có $7$ cặp. Nếu $a < 8$ thì không thoả mãn. Vậy có $10 + 7 = 17$ cặp.
+#VD t4 TD,GQ
+Q Biết tập hợp $\{x ∈ ℕ \mid a ≤ x ≤ 45\}$ có đúng $20$ phần tử, với $a$ là số tự nhiên. Giá trị của $a$ là
+* $26$
+- $25$
+- $27$
+- $24$
+V rg(0,45).find(a=>rg(a,45).length===20)
+E Các số tự nhiên từ $a$ đến $45$ có $45 - a + 1 = 20$ số, suy ra $46 - a = 20$ và $a = 26$. Phương án @2 lấy $45 - 20$, quên cộng $1$.
+#VD t3 TD,GT
+Q Trên tia số ở hình vẽ bên, các vạch chia cách đều nhau. Số mà điểm $C$ biểu diễn lớn hơn số mà điểm $A$ biểu diễn là
+F {nl:{a:100,b:460,n:12,lab:[100,220],p:{A:160,C:400}}}
+* $240$
+- $8$
+- $200$
+- $80$
+V D.C-D.A
+E Từ $100$ đến $220$ có $4$ khoảng nên mỗi khoảng ứng với $(220 - 100) : 4 = 30$ đơn vị. Từ $A$ đến $C$ có $8$ khoảng nên hiệu hai số là $8 \cdot 30 = 240$. Phương án @2 chỉ đếm số khoảng; phương án @4 coi mỗi khoảng là $10$ đơn vị.
+#VD t5 TD
+Q Cho các số tự nhiên $a$, $b$, $c$ thoả mãn $a < b < c$, $a ≥ 10$ và $c ≤ 13$. Có bao nhiêu cách chọn bộ ba số $a$, $b$, $c$?
+* $4$
+- $3$
+- $6$
+- $2$
+V rg(10,13).flatMap(a=>rg(a+1,13).flatMap(b=>rg(b+1,13))).length
+E Ba số thuộc tập hợp $\{10; 11; 12; 13\}$. Mỗi cách chọn bỏ đi một số: $(10; 11; 12)$, $(10; 11; 13)$, $(10; 12; 13)$, $(11; 12; 13)$, có $4$ cách.
+#TH t2 TD
+Q Tổng của số liền trước và số liền sau của số tự nhiên $n$ ($n \ne 0$) bằng $86$. Số $n$ là
+* $43$
+- $42$
+- $44$
+- $86$
+V rg(1,99).find(n=>n-1+n+1===86)
+E Tổng đó là $(n - 1) + (n + 1) = n + n = 86$ nên $n = 43$.
+#VD t1 TD,GQ
+Q Viết thêm một chữ số $5$ vào số $4 163$ (có thể viết vào đầu, cuối hoặc giữa hai chữ số bất kì, giữ nguyên thứ tự các chữ số đã có). Số lớn nhất nhận được là
+* $54 163$
+- $41 635$
+- $45 163$
+- $41 653$
+V Math.max(...rg(0,4).map(i=>Number('4163'.slice(0,i)+'5'+'4163'.slice(i))))
+E Các số nhận được là $54 163; 45 163; 41 563; 41 653; 41 635$. Đều là số có năm chữ số nên so sánh hàng chục nghìn trước: $5 > 4$. Số lớn nhất là $54 163$.
+#VD t6 MH,TD tt
+Q Năm vận động viên $A$, $B$, $C$, $D$, $E$ thi chạy, không có ai về đích cùng lúc. Biết $B$ về trước $D$; $A$ về sau $C$ nhưng trước $B$; $E$ về sau $D$. Người về đích thứ ba là
+* $B$
+- $A$
+- $C$
+- $D$
+V ['B','A','C','D'].map(x=>['C','A','B','D','E'][2]===x)
+E Từ các dữ kiện: $C$ về trước $A$, $A$ về trước $B$, $B$ về trước $D$, $D$ về trước $E$. Thứ tự về đích là $C, A, B, D, E$ nên người về thứ ba là $B$.
+#TH t6 MH tt
+Q Để đi tàu lượn, trẻ em phải cao ít nhất $120$ cm và nặng không quá $75$ kg. Bạn nào sau đây được đi tàu lượn?
+* Bạn Sơn cao $120$ cm, nặng $75$ kg
+- Bạn Vy cao $119$ cm, nặng $30$ kg
+- Bạn Kiên cao $165$ cm, nặng $76$ kg
+- Bạn Bảo cao $118$ cm, nặng $75$ kg
+V [[120,75],[119,30],[165,76],[118,75]].map(([h,m])=>h>=120&&m<=75)
+E Điều kiện là chiều cao $h ≥ 120$ và cân nặng $m ≤ 75$. Sơn có $h = 120$, $m = 75$ nên thoả mãn cả hai. Vy và Bảo chưa đủ chiều cao, Kiên vượt quá cân nặng.
+#VD t4 TD,GQ
+Q Cho tập hợp $T = \{x ∈ ℕ \mid x$ là số lẻ và $n ≤ x ≤ 30\}$ với $n$ là số tự nhiên, $n ≤ 30$. Xét tính đúng sai của các khẳng định sau:
+- Phần tử lớn nhất của $T$ là $30$ khi $n = 20$. || $30$ là số chẵn nên $30 ∉ T$; phần tử lớn nhất là $29$.
++ Với $n = 20$ thì $T$ có $5$ phần tử. || $T = \{21; 23; 25; 27; 29\}$.
++ Hai số $n = 10$ và $n = 11$ cho cùng một tập hợp $T$. || $10$ là số chẵn nên phần tử nhỏ nhất của $T$ trong cả hai trường hợp là $11$.
++ $T$ có đúng $1$ phần tử khi và chỉ khi $n = 28$ hoặc $n = 29$. || $T = \{29\}$ khi số lẻ $27$ bị loại, còn $29$ vẫn thuộc $T$, tức là $27 < n ≤ 29$.
+V (t=>[Math.max(...t(20))===30,t(20).length===5,eqs(t(10),t(11)),eqs(rg(0,30).filter(n=>t(n).length===1),[28,29])])(n=>rg(n,30).filter(x=>x%2===1))
+#VD t6 MH,GQ tt
+Q Một toà nhà có các tầng đánh số liên tiếp từ $1$ đến $36$, bỏ qua số $13$ (không có tầng ghi số $13$). Xét tính đúng sai của các khẳng định sau:
+- Toà nhà có $36$ tầng. || Các số từ $1$ đến $36$ có $36$ số, bỏ đi số $13$ còn $35$ tầng.
++ Tầng ngay trên tầng ghi số $12$ là tầng ghi số $14$. || Không có tầng ghi số $13$ nên ngay sau $12$ là $14$.
+- Tầng ghi số $20$ thực tế là tầng thứ $20$ tính từ dưới lên. || Từ $1$ đến $20$ có $20$ số nhưng thiếu số $13$ nên đó là tầng thứ $19$.
++ Đi từ tầng ghi số $9$ lên tầng ghi số $17$ phải lên $7$ tầng. || $17 - 9 = 8$ nhưng bỏ qua số $13$ nên chỉ lên $7$ tầng.
+V (L=>[L.length===36,L[L.indexOf(12)+1]===14,L.indexOf(20)+1===20,L.indexOf(17)-L.indexOf(9)===7])(rg(1,36).filter(x=>x!==13))
+#VD t2 TD,GQ
+Q Tổng của ba số tự nhiên liên tiếp là $156$. Tìm số lớn nhất trong ba số đó.
+A 53
+V rg(1,156).find(n=>n-2+n-1+n===156)
+E Gọi số ở giữa là $n$, tổng ba số là $(n - 1) + n + (n + 1) = 3 \cdot n = 156$ nên $n = 52$. Số lớn nhất là $53$.
+#VDC t1 TD,GQ
+Q Có bao nhiêu số tự nhiên có ba chữ số $\overline{abc}$ thoả mãn $a < b < c$ và $c ≤ 5$?
+A 10
+V rg(100,999).filter(x=>{const [a,b,c]=dig(x);return a<b&&b<c&&c<=5}).length
+E Vì $a ≥ 1$ nên ba chữ số được chọn trong $\{1; 2; 3; 4; 5\}$. Với $a = 1$: $123; 124; 125; 134; 135; 145$ ($6$ số). Với $a = 2$: $234; 235; 245$ ($3$ số). Với $a = 3$: $345$ ($1$ số). Có tất cả $10$ số.
+#VDC t5 TD,GQ
+Q Năm số tự nhiên khác nhau được sắp xếp theo thứ tự từ bé đến lớn. Số bé nhất là $12$, số lớn nhất là $30$. Biết số đứng giữa là số lớn nhất có thể. Tính tổng của số đứng giữa và hai số lớn hơn nó.
+A 87
+V 28+29+30
+E Gọi năm số là $12 < a < b < c < 30$. Vì $b < c < 30$ nên $c ≤ 29$ và $b ≤ 28$. Số đứng giữa $b$ lớn nhất là $28$, khi đó $c = 29$. Tổng cần tìm là $28 + 29 + 30 = 87$.
+#VD t6 MH,GQ tt
+Q Một lớp có $35$ học sinh xếp thành một hàng dọc. Bạn Huy đứng thứ $12$ từ đầu hàng, bạn Thư đứng thứ $9$ từ cuối hàng. Hỏi có bao nhiêu bạn đứng giữa Huy và Thư?
+A 14
+V rg(13,35-9).length
+E Bạn Thư đứng thứ $35 - 9 + 1 = 27$ tính từ đầu hàng. Giữa vị trí thứ $12$ và thứ $27$ có $27 - 12 - 1 = 14$ bạn.

@@ -1,0 +1,331 @@
+{
+  "grade": 10,
+  "chapter": "Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+  "topic": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+  "exams": [
+    {
+      "slug": "toan10-bai04-he-bat-phuong-trinh-bac-nhat-hai-an-gioi-01",
+      "title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): tham số, diện tích miền nghiệm, đếm điểm nguyên và bài toán tối ưu với số nguyên.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để điểm $A(m; 2m)$ thuộc miền nghiệm của hệ bất phương trình $\\begin{cases} x + y \\ge  -3 \\\\ 5x - 3y \\ge  -4 \\end{cases}$ là",
+          "options": [
+            "$-1 \\le  m \\le  4$",
+            "$m \\ge  -1$",
+            "$-4 \\le  m \\le  1$",
+            "$m \\le  4$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Thay toạ độ của $A$: $m + 2m \\ge  -3$ và $5m - 6m \\ge  -4$, tức là $m \\ge  -1$ và $-m \\ge  -4$ hay $m \\le  4$. Vậy $-1 \\le  m \\le  4$. Phương án B và D chỉ thoả mãn một bất phương trình của hệ. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Miền tam giác được tô màu (kể cả các cạnh) ở hình bên là miền nghiệm của hệ bất phương trình nào sau đây?",
+          "image": "hinh/bai-04/gioi-cau-02.svg",
+          "options": [
+            "$\\begin{cases} y \\le  2 \\\\ x - y \\ge  1 \\\\ x + y \\ge  -1 \\end{cases}$",
+            "$\\begin{cases} y \\le  2 \\\\ x - y \\le  1 \\\\ x + y \\le  -1 \\end{cases}$",
+            "$\\begin{cases} y \\le  2 \\\\ x - y \\le  1 \\\\ x + y \\ge  -1 \\end{cases}$",
+            "$\\begin{cases} x \\le  2 \\\\ x - y \\le  1 \\\\ x + y \\ge  -1 \\end{cases}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Đường nằm ngang là $y = 2$ và phần tô màu ở phía dưới nên $y \\le  2$. Đường thẳng qua $(1; 0)$, $(0; -1)$ là $x - y = 1$; đường thẳng qua $(-1; 0)$, $(0; -1)$ là $x + y = -1$. Gốc toạ độ thuộc phần tô màu, mà $0 - 0 \\le  1$ và $0 + 0 \\ge  -1$, nên ta có $x - y \\le  1$ và $x + y \\ge  -1$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Bài toán hai ẩn trên miền đa giác, học sinh phải tự tìm miền nghiệm và các đỉnh",
+          "prompt": "Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $F(x; y) = 2x - 3y$ trên miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ x - 2y \\le  2 \\\\ x + y \\le  5 \\end{cases}$. Giá trị của $M + m$ bằng",
+          "options": [
+            "$20$",
+            "$5$",
+            "$-11$",
+            "$-10$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)};return (r=>r[0]+r[1])(lp([[-1,0,0],[0,-1,0],[1,-2,2],[1,1,5]],(x,y)=>2*x-3*y))})()",
+          "explanation": "Miền nghiệm là miền tứ giác có các đỉnh $(0; 0)$, $(2; 0)$, $(4; 1)$, $(0; 5)$. Giá trị của $F$ tại các đỉnh lần lượt là $0; 4; 5; -15$. Do đó $M = 5$, $m = -15$ và $M + m = -10$. Phương án A là hiệu $M - m$; phương án C lấy nhầm $M = 4$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tất cả các giá trị của tham số $m$ để hệ bất phương trình $\\begin{cases} x + y \\ge  3 \\\\ 2x + 2y \\le  m \\end{cases}$ có nghiệm là",
+          "options": [
+            "$m > 6$",
+            "$m \\ge  6$",
+            "$m \\ge  3$",
+            "$m \\le  6$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Bất phương trình thứ hai tương đương với $x + y \\le  \\dfrac{m}{2}$. Hệ có nghiệm khi và chỉ khi có số $x + y$ thoả mãn $3 \\le  x + y \\le  \\dfrac{m}{2}$, tức là $\\dfrac{m}{2} \\ge  3$ hay $m \\ge  6$. Khi $m = 6$, hệ có nghiệm là mọi cặp số thoả mãn $x + y = 3$ nên phương án A sai. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ x + 2y \\le  m \\end{cases}$ (với $m > 0$) có diện tích bằng $9$. Giá trị của $m$ là",
+          "options": [
+            "$3$",
+            "$6$",
+            "$18$",
+            "$9$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},dt=v=>{const g=v.reduce((s,p)=>[s[0]+p[0]/v.length,s[1]+p[1]/v.length],[0,0]);const w=[...v].sort((a,b)=>Math.atan2(a[1]-g[1],a[0]-g[0])-Math.atan2(b[1]-g[1],b[0]-g[0]));return Math.round(1e9*Math.abs(w.reduce((s,p,i)=>{const q=w[(i+1)%w.length];return s+p[0]*q[1]-p[1]*q[0]},0))/2)/1e9},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(m=>dt(dn([[-1,0,0],[0,-1,0],[1,2,m]]))===9,1,60)[0]})()",
+          "explanation": "Miền nghiệm là miền tam giác vuông có các đỉnh $(0; 0)$, $(m; 0)$, $\\left(0; \\dfrac{m}{2}\\right)$. Diện tích là $\\dfrac{1}{2} \\cdot  m \\cdot  \\dfrac{m}{2} = \\dfrac{m^2}{4} = 9$ nên $m^2 = 36$. Vì $m > 0$ nên $m = 6$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "bài toán thực tế về kế hoạch sản xuất, không có hình",
+          "prompt": "Một xưởng sản xuất hai loại sản phẩm $M$ và $N$ trên hai máy. Mỗi sản phẩm $M$ cần $2$ giờ chạy máy $I$ và $1$ giờ chạy máy $II$, lãi $4$ triệu đồng; mỗi sản phẩm $N$ cần $1$ giờ chạy máy $I$ và $3$ giờ chạy máy $II$, lãi $5$ triệu đồng. Mỗi tuần máy $I$ chạy không quá $10$ giờ, máy $II$ chạy không quá $15$ giờ. Số tiền lãi lớn nhất mỗi tuần là",
+          "options": [
+            "$25$ triệu đồng",
+            "$20$ triệu đồng",
+            "$45$ triệu đồng",
+            "$32$ triệu đồng"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Gọi $x$, $y$ là số sản phẩm $M$, $N$ làm trong tuần. Ta có hệ $\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ 2x + y \\le  10 \\\\ x + 3y \\le  15 \\end{cases}$, miền nghiệm là miền tứ giác có các đỉnh $(0; 0)$, $(5; 0)$, $(3; 4)$, $(0; 5)$.\nTiền lãi $F = 4x + 5y$ (triệu đồng) tại các đỉnh lần lượt là $0; 20; 32; 25$. Vậy lãi lớn nhất là $32$ triệu đồng, khi làm $3$ sản phẩm $M$ và $4$ sản phẩm $N$. Phương án C ghép $x = 5$ với $y = 5$, không thoả mãn hệ. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "hỏi nhận dạng miền nghiệm từ hệ, vẽ hình sẽ lộ đáp án",
+          "prompt": "Hệ bất phương trình nào sau đây có miền nghiệm là một miền tam giác?",
+          "options": [
+            "$\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ x + y \\ge  2 \\end{cases}$",
+            "$\\begin{cases} x \\ge  0 \\\\ y \\le  0 \\\\ x + y \\le  2 \\end{cases}$",
+            "$\\begin{cases} x \\ge  0 \\\\ y \\ge  0 \\\\ x + y \\le  2 \\end{cases}$",
+            "$\\begin{cases} x \\le  0 \\\\ y \\ge  0 \\\\ x + y \\le  2 \\end{cases}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Hệ ở phương án C có miền nghiệm là miền tam giác với các đỉnh $(0; 0)$, $(2; 0)$, $(0; 2)$. Miền nghiệm của ba hệ còn lại không bị giới hạn: chúng chứa các điểm ở xa tuỳ ý, chẳng hạn $(100; 100)$, $(1; -100)$, $(-100; 1)$ tương ứng. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Hệ bất phương trình hai ẩn, máy tính không giải được; học sinh phải tự liệt kê",
+          "prompt": "Số cặp số nguyên $(x; y)$ là nghiệm của hệ bất phương trình $\\begin{cases} y \\ge  0 \\\\ x - y \\ge  -3 \\\\ x + y \\le  3 \\end{cases}$ là",
+          "options": [
+            "$16$",
+            "$9$",
+            "$4$",
+            "$15$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const dc=f=>{let n=0;for(let x=-40;x<=40;x++)for(let y=-40;y<=40;y++)if(f(x,y))n++;return n};return dc((x,y)=>y>=0&&x-y>=-3&&x+y<=3)})()",
+          "explanation": "Với mỗi $y$, ta có $y - 3 \\le  x \\le  3 - y$. Với $y = 0$: $x$ từ $-3$ đến $3$, có $7$ cặp; $y = 1$: $5$ cặp; $y = 2$: $3$ cặp; $y = 3$: $1$ cặp; $y \\ge  4$: không có. Vậy có $7 + 5 + 3 + 1 = 16$ cặp số. Phương án B là diện tích của miền nghiệm. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "GT",
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Miền nghiệm của hệ bất phương trình $\\begin{cases} 0 \\le  x \\le  4 \\\\ 0 \\le  y \\le  3 \\\\ x + y \\le  6 \\end{cases}$ là miền ngũ giác OABCD (kể cả các cạnh) ở hình bên. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-04/gioi-cau-09.svg",
+          "options": [
+            "Diện tích của miền ngũ giác OABCD bằng $11{,}5$.",
+            "Hệ bất phương trình có đúng $19$ nghiệm $(x; y)$ với $x$, $y$ là các số nguyên.",
+            "Giá trị lớn nhất của $F(x; y) = 2x + 3y$ trên miền ngũ giác bằng $14$.",
+            "Biểu thức $G(x; y) = mx + y$ đạt giá trị lớn nhất tại $B$ khi và chỉ khi $m \\ge  1$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)},dt=v=>{const g=v.reduce((s,p)=>[s[0]+p[0]/v.length,s[1]+p[1]/v.length],[0,0]);const w=[...v].sort((a,b)=>Math.atan2(a[1]-g[1],a[0]-g[0])-Math.atan2(b[1]-g[1],b[0]-g[0]));return Math.round(1e9*Math.abs(w.reduce((s,p,i)=>{const q=w[(i+1)%w.length];return s+p[0]*q[1]-p[1]*q[0]},0))/2)/1e9},dc=f=>{let n=0;for(let x=-40;x<=40;x++)for(let y=-40;y<=40;y++)if(f(x,y))n++;return n},ok=(a,b)=>Math.abs(a-b)<1e-9;return (K=>[dt(dn(K))===11.5,dc((x,y)=>K.every(k=>k[0]*x+k[1]*y<=k[2]))===19,lp(K,(x,y)=>2*x+3*y)[1]===14,[...Array(81).keys()].map(i=>(i-40)/8).every(m=>ok(lp(K,(x,y)=>m*x+y)[1],4*m+2)===(m>=1))])([[-1,0,0],[0,-1,0],[1,0,4],[0,1,3],[1,1,6]])})()",
+          "explanation": "a) Đúng. Hình chữ nhật có hai cạnh $4$ và $3$ có diện tích $12$; bỏ đi tam giác vuông ở góc với các đỉnh $(4; 2)$, $(4; 3)$, $(3; 3)$ có diện tích $0{,}5$, còn $11{,}5$.\nb) Đúng. Có $5 \\cdot  4 = 20$ cặp số nguyên thoả mãn $0 \\le  x \\le  4$, $0 \\le  y \\le  3$; chỉ cặp $(4; 3)$ có tổng $7 > 6$ bị loại, còn $19$ cặp.\nc) Sai. Giá trị của $F$ tại $O$, $A(4; 0)$, $B(4; 2)$, $C(3; 3)$, $D(0; 3)$ lần lượt là $0; 8; 14; 15; 9$, lớn nhất là $15$.\nd) Đúng. Tại $O, A, B, C, D$, giá trị của $G$ lần lượt là $0; 4m; 4m + 2; 3m + 3; 3$. Cần $4m + 2 \\ge  3m + 3$, tức là $m \\ge  1$; khi đó $4m + 2$ cũng lớn hơn $0$, $4m$ và $3$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng hoa có $100$ bông hồng và $90$ bông cúc để cắm hai loại lẵng hoa. Mỗi lẵng loại $I$ cần $4$ bông hồng và $2$ bông cúc, bán giá $90$ nghìn đồng; mỗi lẵng loại $II$ cần $2$ bông hồng và $3$ bông cúc, bán giá $70$ nghìn đồng. Gọi $x$, $y$ lần lượt là số lẵng loại $I$, loại $II$ được cắm. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$x$, $y$ thoả mãn đồng thời $2x + y \\le  50$ và $2x + 3y \\le  90$.",
+            "Cửa hàng có thể cắm $10$ lẵng loại $I$ và $25$ lẵng loại $II$.",
+            "Nếu cắm $12$ lẵng loại $I$ thì cửa hàng cắm được nhiều nhất $22$ lẵng loại $II$.",
+            "Nếu bán hết số lẵng cắm được thì số tiền thu về nhiều nhất là $2500$ nghìn đồng."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},lp=(K,f)=>{const v=dn(K).map(p=>f(p[0],p[1]));return [Math.min(...v),Math.max(...v)].map(x=>Math.round(x*1e9)/1e9)},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return (f=>[4/2===2&&100/2===50,f(10,25),Math.max(...ints(y=>f(12,y),0,60))===22,lp([[-1,0,0],[0,-1,0],[4,2,100],[2,3,90]],(x,y)=>90*x+70*y)[1]===2500])((x,y)=>4*x+2*y<=100&&2*x+3*y<=90)})()",
+          "explanation": "a) Đúng. Số bông hồng: $4x + 2y \\le  100$ hay $2x + y \\le  50$. Số bông cúc: $2x + 3y \\le  90$.\nb) Sai. Số bông cúc cần dùng là $2 \\cdot  10 + 3 \\cdot  25 = 95 > 90$.\nc) Đúng. Theo số hồng: $y \\le  26$. Theo số cúc: $24 + 3y \\le  90$ hay $y \\le  22$. Vậy nhiều nhất $22$ lẵng.\nd) Sai. Miền nghiệm có các đỉnh $(0; 0)$, $(25; 0)$, $(15; 20)$, $(0; 30)$. Số tiền $F = 90x + 70y$ tại các đỉnh là $0; 2250; 2750; 2100$, lớn nhất là $2750$ nghìn đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm nghiệm nguyên, tìm tham số",
+          "kien_thuc": "Điều kiện để cặp số là nghiệm của hệ",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số nguyên $m$ để điểm $A(m; 1)$ thuộc miền nghiệm của hệ bất phương trình $\\begin{cases} x + 2y \\le  9 \\\\ x - y \\ge  -4 \\end{cases}$ còn điểm $B(1; m)$ thì không thuộc miền nghiệm đó?",
+          "answer": [
+            "3"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const cnt=(f,a=-60,b=60)=>{let n=0;for(let x=a;x<=b;x++)if(f(x))n++;return n};return (f=>cnt(m=>f(m,1)&&!f(1,m)))((x,y)=>x+2*y<=9&&x-y>=-4)})()",
+          "explanation": "Điểm $A$ thuộc miền nghiệm khi $m + 2 \\le  9$ và $m - 1 \\ge  -4$, tức là $-3 \\le  m \\le  7$.\nĐiểm $B$ thuộc miền nghiệm khi $1 + 2m \\le  9$ và $1 - m \\ge  -4$, tức là $m \\le  4$ và $m \\le  5$, hay $m \\le  4$. Do đó $B$ không thuộc miền nghiệm khi $m > 4$.\nVậy $4 < m \\le  7$, các số nguyên thoả mãn là $5; 6; 7$, có $3$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm giá trị lớn nhất, nhỏ nhất của F(x; y) trên miền đa giác",
+          "kien_thuc": "Giá trị của biểu thức bậc nhất tại các đỉnh của miền đa giác",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "đề đã cho toạ độ các đỉnh, chỉ cần thay số",
+          "prompt": "Miền nghiệm của một hệ bất phương trình là miền tam giác có ba đỉnh $A(1; 1)$, $B(4; 2)$, $C(2; 5)$. Biết giá trị lớn nhất của biểu thức $F(x; y) = 3x + my$ (với $m > 0$) trên miền tam giác đó bằng $26$. Tìm $m$.",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(k=>Math.max(3+k/10,12+k/5,6+k/2)===26,1,600)[0]/10})()",
+          "explanation": "Giá trị của $F$ tại $A$, $B$, $C$ lần lượt là $3 + m$, $12 + 2m$, $6 + 5m$. Vì $m > 0$ nên $3 + m < 12 + 2m$, giá trị lớn nhất đạt tại $B$ hoặc $C$.\nNếu $m \\le  2$ thì $6 + 5m \\le  12 + 2m$ và giá trị lớn nhất là $12 + 2m \\le  16$, không thể bằng $26$. Nếu $m > 2$ thì giá trị lớn nhất là $6 + 5m = 26$, suy ra $m = 4$ (thoả mãn $m > 2$)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Xác định miền nghiệm của hệ",
+          "kien_thuc": "Biểu diễn miền nghiệm của hệ trên mặt phẳng toạ độ",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "yêu cầu học sinh tự biểu diễn miền nghiệm rồi tính diện tích",
+          "prompt": "Tính diện tích của miền nghiệm của hệ bất phương trình $\\begin{cases} x - 2y \\ge  -4 \\\\ 2x - y \\le  4 \\\\ x + y \\ge  -1 \\end{cases}$ trên mặt phẳng toạ độ (đơn vị trên mỗi trục là $1$).",
+          "answer": [
+            "13,5",
+            "13.5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const dn=K=>{const r=[];K.forEach((p,i)=>K.forEach((q,j)=>{if(j<=i)return;const D=p[0]*q[1]-p[1]*q[0];if(Math.abs(D)<1e-9)return;const x=(p[2]*q[1]-p[1]*q[2])/D,y=(p[0]*q[2]-p[2]*q[0])/D;if(K.every(k=>k[0]*x+k[1]*y<=k[2]+1e-9)&&!r.some(v=>Math.abs(v[0]-x)+Math.abs(v[1]-y)<1e-7))r.push([x,y])}));return r},dt=v=>{const g=v.reduce((s,p)=>[s[0]+p[0]/v.length,s[1]+p[1]/v.length],[0,0]);const w=[...v].sort((a,b)=>Math.atan2(a[1]-g[1],a[0]-g[0])-Math.atan2(b[1]-g[1],b[0]-g[0]));return Math.round(1e9*Math.abs(w.reduce((s,p,i)=>{const q=w[(i+1)%w.length];return s+p[0]*q[1]-p[1]*q[0]},0))/2)/1e9};return dt(dn([[-1,2,4],[2,-1,4],[-1,-1,1]]))})()",
+          "explanation": "Miền nghiệm là miền tam giác có ba đỉnh $A(4; 4)$ (giao của $x - 2y = -4$ và $2x - y = 4$), $B(-2; 1)$ (giao của $x - 2y = -4$ và $x + y = -1$), $C(1; -2)$ (giao của $2x - y = 4$ và $x + y = -1$).\nHình vuông có các cạnh nằm trên các đường thẳng $x = -2$, $x = 4$, $y = -2$, $y = 4$ có diện tích $36$ và chứa tam giác $ABC$. Phần nằm ngoài tam giác gồm ba tam giác vuông có diện tích $\\dfrac{1}{2} \\cdot  6 \\cdot  3 = 9$, $\\dfrac{1}{2} \\cdot  3 \\cdot  6 = 9$ và $\\dfrac{1}{2} \\cdot  3 \\cdot  3 = 4{,}5$.\nDiện tích cần tìm là $36 - 9 - 9 - 4{,}5 = 13{,}5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Lập hệ và chọn phương án tối ưu trong thực tế",
+          "kien_thuc": "Vận dụng hệ bất phương trình bậc nhất hai ẩn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trong một đợt sản xuất, xưởng mộc có $25$ ngày công và $11$ m³ gỗ để đóng bàn và tủ. Mỗi bộ bàn cần $3$ ngày công, $2$ m³ gỗ và cho lãi $5$ triệu đồng; mỗi chiếc tủ cần $4$ ngày công, $1$ m³ gỗ và cho lãi $4$ triệu đồng. Số bộ bàn và số tủ phải là số nguyên. Hỏi xưởng thu được số tiền lãi nhiều nhất là bao nhiêu triệu đồng?",
+          "answer": [
+            "32"
+          ],
+          "points": 0.5,
+          "verify": "Math.max(...[...Array(100).keys()].map(i=>[i%10,Math.floor(i/10)]).filter(([x,y])=>3*x+4*y<=25&&2*x+y<=11).map(([x,y])=>5*x+4*y))",
+          "explanation": "Gọi $x$, $y$ là số bộ bàn, số tủ $(x, y \\in  \\mathbb{N})$. Ta có $3x + 4y \\le  25$ và $2x + y \\le  11$, tiền lãi là $F = 5x + 4y$ (triệu đồng). Hai đường thẳng $3x + 4y = 25$ và $2x + y = 11$ cắt nhau tại $(3{,}8; 3{,}4)$, không có toạ độ nguyên, nên không thể chỉ xét các đỉnh.\nTừ $2x \\le  11$ suy ra $x \\le  5$. Với mỗi $x$, chọn $y$ lớn nhất: $x = 0$: $y = 6$, $F = 24$; $x = 1$: $y = 5$, $F = 25$; $x = 2$: $y = 4$, $F = 26$; $x = 3$: $y = 4$, $F = 31$; $x = 4$: $y = 3$, $F = 32$; $x = 5$: $y = 1$, $F = 29$.\nVậy xưởng thu lãi nhiều nhất $32$ triệu đồng khi đóng $4$ bộ bàn và $3$ chiếc tủ."
+        }
+      ]
+    }
+  ]
+}

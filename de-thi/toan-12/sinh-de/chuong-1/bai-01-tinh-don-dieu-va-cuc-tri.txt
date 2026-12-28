@@ -1,0 +1,324 @@
+@chapter Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số
+@topic Bài 1. Tính đơn điệu và cực trị của hàm số
+@file bai-01-tinh-don-dieu-va-cuc-tri
+@slug bai1-tinh-don-dieu-va-cuc-tri
+@hinh bai-01
+@t1 Liên hệ giữa dấu của đạo hàm và tính đơn điệu | Định lí về tính đơn điệu và dấu của đạo hàm cấp một
+@t2 Tìm khoảng đồng biến, nghịch biến của hàm số | Xét tính đơn điệu bằng đạo hàm và bảng biến thiên
+@t3 Đọc bảng biến thiên, đồ thị để xét đơn điệu và cực trị | Nhận biết tính đơn điệu, cực trị qua bảng biến thiên và đồ thị
+@t4 Tìm cực trị của hàm số | Điểm cực trị, giá trị cực trị; dấu đạo hàm khi qua điểm cực trị
+@t5 Tìm tham số để hàm số đơn điệu hoặc có cực trị thoả mãn điều kiện | Điều kiện của tham số về tính đơn điệu và cực trị
+@t6 Bài toán thực tế về tính đơn điệu và cực trị | Vận dụng dấu của đạo hàm vào chuyển động, sinh học, kinh tế
+
+## tb BDACCADB dấu của đạo hàm và tính đơn điệu, đọc bảng biến thiên và đồ thị, tìm cực trị của hàm số, bài toán thực tế.
+#NB t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Khẳng định nào sau đây đúng?
+* Nếu $f'(x) > 0$ với mọi $x ∈ K$ thì hàm số đồng biến trên $K$
+- Nếu $f'(x) < 0$ với mọi $x ∈ K$ thì hàm số đồng biến trên $K$
+- Nếu $f'(x) ≥ 0$ với mọi $x ∈ K$ thì hàm số đồng biến trên $K$
+- Nếu hàm số đồng biến trên $K$ thì $f'(x) > 0$ với mọi $x ∈ K$
+E Theo định lí về tính đơn điệu, $f'(x) > 0$ với mọi $x ∈ K$ thì hàm số đồng biến trên $K$. Phương án @3 sai vì hàm hằng có $f'(x) = 0 ≥ 0$ nhưng không đồng biến. Phương án @4 sai, chẳng hạn $y = x^3$ đồng biến trên $ℝ$ nhưng $y'(0) = 0$.
+#NB t3 GT
+Q Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Hàm số nghịch biến trên khoảng nào sau đây?
+F {bbt:{x:['−∞','−1','2','+∞'],d:['+','0','−','0','+'],y:[['−∞','l'],['4','h'],['−3','l'],['+∞','h']]}}
+* $(-1; 2)$
+- $(-3; 4)$
+- $(-∞; 2)$
+- $(-1; +∞)$
+E Trên bảng biến thiên, $f'(x) < 0$ (mũi tên đi xuống) khi $x$ thuộc khoảng $(-1; 2)$ nên hàm số nghịch biến trên $(-1; 2)$. Phương án @2 lấy nhầm các giá trị của hàm số thay vì các giá trị của $x$.
+#NB t3 GT
+Q Cho hàm số $y = f(x)$ có đồ thị như hình bên. Giá trị cực đại của hàm số là
+F {ax:[-2.9,2.9,-2.6,4.4],u:42,xt:[1],yt:[-1,3],tx:[[-1,-0.42,'−1',{size:16}]],fn:['x*x*x-3*x+1'],p:{M:[-1,3],Mx:[-1,0],My:[0,3],N:[1,-1],Nx:[1,0],Ny:[0,-1]},ds:['M Mx','M My','N Nx','N Ny']}
+* $3$
+- $-1$
+- $1$
+- $0$
+V mx(x=>x**3-3*x+1,-2,0)
+E Đồ thị chuyển từ đi lên sang đi xuống tại điểm có toạ độ $(-1; 3)$ nên hàm số đạt cực đại tại $x = -1$, giá trị cực đại là $y = 3$. Phương án @2 là điểm cực đại (đồng thời cũng là giá trị cực tiểu), không phải giá trị cực đại.
+#TH t2 TD
+Q Hàm số $y = x^3 - 3x^2 - 9x + 5$ nghịch biến trên khoảng nào sau đây?
+* $(-1; 3)$
+- $(-3; 1)$
+- $(-∞; -1)$
+- $(3; +∞)$
+V (f=>[dn(f,-1,3),dn(f,-3,1),dn(f,-9,-1),dn(f,3,20)])(x=>x**3-3*x*x-9*x+5)
+E $y' = 3x^2 - 6x - 9 = 3(x + 1)(x - 3)$; $y' = 0 \Leftrightarrow x = -1$ hoặc $x = 3$. Ta có $y' < 0$ khi $-1 < x < 3$ nên hàm số nghịch biến trên $(-1; 3)$. Phương án @2 do sai dấu các nghiệm của $y'$.
+#TH t1 TD
+Q Hàm số nào sau đây đồng biến trên $ℝ$?
+* $y = x^3 + 2x - 1$
+- $y = x^3 - 3x$
+- $y = x^4 + x^2$
+- $y = \dfrac{x - 1}{x + 2}$
+V [x=>x**3+2*x-1,x=>x**3-3*x,x=>x**4+x*x,x=>x===-2?NaN:(x-1)/(x+2)].map(f=>[-9,-5,-3,-1,-.5,0,.5,1,3,5].every((x,i,a)=>i===0||f(x)>f(a[i-1])))
+E Hàm số $y = x^3 + 2x - 1$ có $y' = 3x^2 + 2 > 0$ với mọi $x ∈ ℝ$ nên đồng biến trên $ℝ$. Hàm số ở phương án @4 có $y' = \dfrac{3}{(x + 2)^2} > 0$ nhưng không xác định tại $x = -2$, chỉ đồng biến trên từng khoảng $(-∞; -2)$ và $(-2; +∞)$. Hai hàm số còn lại có đạo hàm đổi dấu.
+#TH t4 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x(x - 1)^2(x + 3)$ với mọi $x ∈ ℝ$. Số điểm cực trị của hàm số đã cho là
+* $2$
+- $3$
+- $1$
+- $4$
+V (f=>[-3,0,1].filter(a=>f(a-.01)*f(a+.01)<0).length)(x=>x*(x-1)**2*(x+3))
+E $f'(x) = 0 \Leftrightarrow x = 0$, $x = 1$ hoặc $x = -3$. Vì $(x - 1)^2 ≥ 0$ nên $f'(x)$ không đổi dấu khi qua $x = 1$; $f'(x)$ đổi dấu khi qua $x = -3$ và $x = 0$. Vậy hàm số có $2$ điểm cực trị. Phương án @2 đếm cả $x = 1$.
+#TH t4 TD
+Q Giá trị cực tiểu của hàm số $y = \dfrac{x^2 + 3}{x + 1}$ là
+* $2$
+- $-6$
+- $1$
+- $-3$
+V (f=>ex(f,0,5).filter(e=>e[1]<0).map(e=>f(e[0]))[0])(x=>(x*x+3)/(x+1))
+E Tập xác định: $ℝ \setminus \{-1\}$. $y' = \dfrac{2x(x + 1) - (x^2 + 3)}{(x + 1)^2} = \dfrac{x^2 + 2x - 3}{(x + 1)^2}$; $y' = 0 \Leftrightarrow x = 1$ hoặc $x = -3$. $y'$ đổi dấu từ âm sang dương khi qua $x = 1$ nên hàm số đạt cực tiểu tại $x = 1$, giá trị cực tiểu $y(1) = 2$. Phương án @2 là giá trị cực đại $y(-3)$; phương án @3 là điểm cực tiểu.
+#TH t6 MH tt
+Q Một chất điểm chuyển động trên một trục số nằm ngang, chiều dương từ trái sang phải. Vị trí của chất điểm tại thời điểm $t$ (giây) là $s(t) = t^3 - 9t^2 + 24t$ (mét), $t ≥ 0$. Chất điểm chuyển động sang trái trong khoảng thời gian nào?
+* Từ giây thứ $2$ đến giây thứ $4$
+- Từ giây thứ $0$ đến giây thứ $2$
+- Từ giây thứ $4$ trở đi
+- Từ giây thứ $0$ đến giây thứ $3$
+V (s=>[dn(s,2,4),dn(s,0,2),dn(s,4,9),dn(s,0,3)])(t=>t**3-9*t*t+24*t)
+E Vận tốc $v(t) = s'(t) = 3t^2 - 18t + 24 = 3(t - 2)(t - 4)$. Chất điểm chuyển động sang trái khi $v(t) < 0$, tức là $2 < t < 4$. Khi $0 < t < 2$ hoặc $t > 4$ thì $v(t) > 0$, chất điểm chuyển động sang phải.
+#TH t3 GT,TD
+Q Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-1.9,3.9,-3.2,3.6],u:42,xt:[[1,''],2],yt:[-2,2],fn:['-x*x*x+3*x*x-2'],p:{M:[2,2],Mx:[2,0],My:[0,2]},ds:['M Mx','M My']}
++ Hàm số đồng biến trên khoảng $(0; 2)$. || Trên khoảng $(0; 2)$ đồ thị đi lên từ trái sang phải nên hàm số đồng biến.
+- Điểm cực tiểu của hàm số là $x = -2$. || Đồ thị chuyển từ đi xuống sang đi lên tại điểm $(0; -2)$ nên điểm cực tiểu của hàm số là $x = 0$; số $-2$ là giá trị cực tiểu.
++ $f'(x) < 0$ với mọi $x > 2$. || Hàm số bậc ba có $f'(x)$ là tam thức bậc hai với hai nghiệm $x = 0$, $x = 2$; trên $(2; +∞)$ đồ thị đi xuống nên $f'(x) < 0$ với mọi $x > 2$.
++ Hàm số $g(x) = f(x) + 5$ có giá trị cực đại bằng $7$. || $g'(x) = f'(x)$ nên $g(x)$ cũng đạt cực đại tại $x = 2$, giá trị cực đại $g(2) = f(2) + 5 = 2 + 5 = 7$.
+V (f=>[up(f,0,2),eq(ex(f,-5,1),[[-2,-1]]),dn(f,2,20),ex(x=>f(x)+5,-3,5).some(e=>e[1]>0&&f(e[0])+5===7)])(x=>-(x**3)+3*x*x-2)
+#TH t6 MH,TD tt
+Q Giả sử số dân của một thị trấn sau $t$ năm kể từ năm $2010$ được mô tả bởi hàm số $N(t) = \dfrac{30t + 20}{t + 4}$, $t ≥ 0$, trong đó $N(t)$ được tính bằng nghìn người. Xét tính đúng sai của các khẳng định sau:
++ Năm $2010$, thị trấn có $5$ nghìn người. || Năm $2010$ ứng với $t = 0$: $N(0) = \dfrac{20}{4} = 5$ (nghìn người).
++ $N'(t) = \dfrac{100}{(t + 4)^2}$. || $N'(t) = \dfrac{30(t + 4) - (30t + 20)}{(t + 4)^2} = \dfrac{100}{(t + 4)^2}$.
+- Số dân của thị trấn giảm dần theo thời gian. || $N'(t) = \dfrac{100}{(t + 4)^2} > 0$ với mọi $t ≥ 0$ nên hàm số $N(t)$ đồng biến, tức là số dân luôn tăng.
+- Đến một lúc nào đó, số dân của thị trấn sẽ vượt quá $30$ nghìn người. || $N(t) = \dfrac{30(t + 4) - 100}{t + 4} = 30 - \dfrac{100}{t + 4} < 30$ với mọi $t ≥ 0$ nên số dân không bao giờ đạt $30$ nghìn người.
+V (N=>[N(0)===5,[0,1,6].every(t=>nr(df(N,t),100/(t+4)**2)),dn(N,0,50),[10,100,1e4,1e6].some(t=>N(t)>30)])(t=>(30*t+20)/(t+4))
+#VD t5 GQ
+Q Biết hàm số $y = x^3 + ax^2 + bx + 1$ ($a$, $b$ là các số thực) đạt cực trị tại $x = 1$ và $x = 3$. Tính $a + b$.
+A 3
+V ((a,b)=>eq(ex(x=>x**3+a*x*x+b*x+1,0,5),[[1,1],[3,-1]])?a+b:NaN)(-3*(1+3)/2,3*1*3)
+E $y' = 3x^2 + 2ax + b$. Hàm số đạt cực trị tại $x = 1$ và $x = 3$ nên $1$ và $3$ là hai nghiệm của $y' = 0$. Theo định lí Viète: $1 + 3 = -\dfrac{2a}{3}$ và $1 · 3 = \dfrac{b}{3}$, suy ra $a = -6$, $b = 9$. Khi đó $y' = 3(x - 1)(x - 3)$ đổi dấu qua cả hai điểm (thoả mãn). Vậy $a + b = 3$.
+#TH t2 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4x - 5$ với mọi $x ∈ ℝ$. Hàm số nghịch biến trên khoảng $(a; b)$ và không nghịch biến trên khoảng nào rộng hơn chứa $(a; b)$. Tính $b - a$.
+A 6
+V (r=>r[1]-r[0])(rts(1,-4,-5))
+E $f'(x) = 0 \Leftrightarrow x = -1$ hoặc $x = 5$; $f'(x) < 0 \Leftrightarrow -1 < x < 5$. Khoảng nghịch biến lớn nhất của hàm số là $(-1; 5)$ nên $a = -1$, $b = 5$ và $b - a = 6$.
+#VD t6 MH tt
+Q Một quả bóng được ném thẳng đứng lên trên từ độ cao $1$ m với vận tốc ban đầu $19,6$ m/s. Bỏ qua sức cản của không khí, độ cao (mét) của quả bóng sau $t$ giây là $h(t) = 1 + 19,6t - 4,9t^2$. Quả bóng bay lên trong bao nhiêu giây thì bắt đầu rơi xuống?
+A 2
+V ex(t=>1+19.6*t-4.9*t*t,0,4)[0][0]
+E $h'(t) = 19,6 - 9,8t$; $h'(t) = 0 \Leftrightarrow t = 2$. Ta có $h'(t) > 0$ khi $0 < t < 2$ (bóng bay lên) và $h'(t) < 0$ khi $t > 2$ (bóng rơi xuống). Vậy quả bóng bay lên trong $2$ giây rồi bắt đầu rơi xuống.
+#TH t4 GT,TD
+Q Cho hàm số $y = f(x)$ liên tục trên $ℝ$ và có bảng xét dấu đạo hàm như hình bên (đạo hàm không tồn tại tại $x = 3$). Tính tổng tất cả các điểm cực trị của hàm số.
+F {bxd:{x:['−∞','−2','1','3','5','+∞'],r:[["f'(x)",'+','0','−','0','−','||','+','0','−']]}}
+A 6
+V [[-2,1,-1],[1,-1,-1],[3,-1,1],[5,1,-1]].filter(r=>r[1]*r[2]<0).reduce((s,r)=>s+r[0],0)
+E Hàm số liên tục trên $ℝ$ nên điểm cực trị là điểm mà $f'(x)$ đổi dấu khi $x$ đi qua, kể cả điểm không có đạo hàm. $f'(x)$ đổi dấu khi qua $x = -2$ (cực đại), $x = 3$ (cực tiểu), $x = 5$ (cực đại) và không đổi dấu khi qua $x = 1$. Tổng các điểm cực trị là $-2 + 3 + 5 = 6$.
+
+## kha CABDDBAC tính đơn điệu và cực trị của hàm phân thức, hàm chứa căn, đọc đồ thị của đạo hàm, tham số, bài toán chuyển động và sản xuất.
+#TH t2 TD
+Q Cho hàm số $y = \dfrac{x^2 - 3x + 6}{x - 2}$. Khẳng định nào sau đây đúng?
+* Hàm số nghịch biến trên các khoảng $(0; 2)$ và $(2; 4)$
+- Hàm số nghịch biến trên khoảng $(0; 4)$
+- Hàm số nghịch biến trên các khoảng $(-∞; 0)$ và $(4; +∞)$
+- Hàm số đồng biến trên các khoảng $(-∞; 2)$ và $(2; +∞)$
+V (f=>[dn(f,0,2)&&dn(f,2,4),false,dn(f,-9,0)&&dn(f,4,19),up(f,-9,2)&&up(f,2,9)])(x=>(x*x-3*x+6)/(x-2))
+E Tập xác định: $ℝ \setminus \{2\}$. $y' = \dfrac{(2x - 3)(x - 2) - (x^2 - 3x + 6)}{(x - 2)^2} = \dfrac{x^2 - 4x}{(x - 2)^2}$; $y' < 0 \Leftrightarrow 0 < x < 4$ và $x ≠ 2$. Vậy hàm số nghịch biến trên $(0; 2)$ và $(2; 4)$. Phương án @2 sai vì hàm số không xác định tại $x = 2$.
+#TH t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x + 1)^2(3 - x)$ với mọi $x ∈ ℝ$. Khẳng định nào sau đây đúng?
+* $f(0) < f(2)$
+- $f(-2) > f(0)$
+- $f(4) < f(5)$
+- $f(3) < f(4)$
+V (f=>[f(0)<f(2),f(-2)>f(0),f(4)<f(5),f(3)<f(4)])(x=>-(x**4)/4+x**3/3+5*x*x/2+3*x)
+E $f'(x) ≥ 0$ khi $x ≤ 3$ và chỉ bằng $0$ tại $x = -1$, $x = 3$ nên hàm số đồng biến trên $(-∞; 3)$; $f'(x) < 0$ khi $x > 3$ nên hàm số nghịch biến trên $(3; +∞)$. Vì $0 < 2 < 3$ nên $f(0) < f(2)$. Các phương án còn lại trái với chiều biến thiên: $f(-2) < f(0)$, $f(4) > f(5)$, $f(3) > f(4)$.
+#VD t3 GT,TD
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$. Đồ thị của hàm số $y = f'(x)$ như hình bên. Khẳng định nào sau đây đúng?
+F {ax:[-3.2,2.9,-2.2,4.2],u:44,xt:[-2,1],yt:[1],tx:[[1.35,2.6,"y = f'(x)",{c:'#1565c0'}]],fn:['0.5*(x+2)*(x-1)*(x-1)']}
+* Hàm số $f(x)$ có đúng một điểm cực trị, đó là điểm cực tiểu
+- Hàm số $f(x)$ có hai điểm cực trị
+- Hàm số $f(x)$ có đúng một điểm cực trị, đó là điểm cực đại
+- Hàm số $f(x)$ có ba điểm cực trị
+V (g=>{const s=[-2,1].map(a=>[Math.sign(g(a-.1)),Math.sign(g(a+.1))]),n=s.filter(r=>r[0]!==r[1]);return [n.length===1&&n[0][0]<0,n.length===2,n.length===1&&n[0][0]>0,n.length===3]})(x=>.5*(x+2)*(x-1)**2)
+E Đồ thị của $f'(x)$ cắt trục hoành tại $x = -2$ và tiếp xúc với trục hoành tại $x = 1$. Khi qua $x = -2$, $f'(x)$ đổi dấu từ âm sang dương nên $x = -2$ là điểm cực tiểu của $f(x)$. Khi qua $x = 1$, $f'(x)$ không đổi dấu nên $x = 1$ không phải là điểm cực trị. Phương án @2 đếm số điểm cực trị của đồ thị $f'(x)$ hoặc đếm cả $x = 1$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của tham số $m$ để hàm số $y = x^3 - 3x^2 + mx + 1$ đồng biến trên $ℝ$ là
+* $m ≥ 3$
+- $m > 3$
+- $m ≤ 3$
+- $m ≥ 0$
+V (g=>[2.9,3,3.1].map(g).join()==='false,true,true'?[true,false,false,false]:[])(m=>36-12*m<=1e-9)
+E $y' = 3x^2 - 6x + m$. Hàm số bậc ba đồng biến trên $ℝ$ khi và chỉ khi $y' ≥ 0$ với mọi $x ∈ ℝ$, tức là $\Delta' = 9 - 3m ≤ 0 \Leftrightarrow m ≥ 3$. Phương án @2 bỏ sót $m = 3$: khi đó $y' = 3(x - 1)^2 ≥ 0$, chỉ bằng $0$ tại $x = 1$ nên hàm số vẫn đồng biến trên $ℝ$.
+#TH t2 TD
+Q Hàm số $y = \sqrt{6x - x^2}$ đồng biến trên khoảng nào sau đây?
+* $(0; 3)$
+- $(-∞; 3)$
+- $(3; 6)$
+- $(0; 6)$
+V (f=>[up(f,0,3),up(f,-9,3),up(f,3,6),up(f,0,6)])(x=>Math.sqrt(6*x-x*x))
+E Tập xác định: $6x - x^2 ≥ 0 \Leftrightarrow 0 ≤ x ≤ 6$. Với $x ∈ (0; 6)$: $y' = \dfrac{6 - 2x}{2\sqrt{6x - x^2}} = \dfrac{3 - x}{\sqrt{6x - x^2}}$; $y' > 0 \Leftrightarrow 0 < x < 3$. Vậy hàm số đồng biến trên $(0; 3)$. Phương án @2 quên tập xác định của hàm số.
+#VD t4 GQ
+Q Khoảng cách giữa hai điểm cực trị của đồ thị hàm số $y = x^3 - 3x^2 + 2$ bằng
+* $2\sqrt{5}$
+- $2$
+- $4$
+- $20$
+N Hình vẽ đồ thị sẽ làm lộ toạ độ hai điểm cực trị cần tìm.
+V (f=>(e=>Math.hypot(e[0][0]-e[1][0],f(e[0][0])-f(e[1][0])))(ex(f,-3,5)))(x=>x**3-3*x*x+2)>0?[2*Math.sqrt(5),2,4,20].map(v=>Math.abs(v-Math.hypot(2,4))<1e-9):[]
+E $y' = 3x^2 - 6x$; $y' = 0 \Leftrightarrow x = 0$ hoặc $x = 2$. Hai điểm cực trị của đồ thị là $A(0; 2)$ và $B(2; -2)$. Khoảng cách $AB = \sqrt{(2 - 0)^2 + (-2 - 2)^2} = \sqrt{20} = 2\sqrt{5}$. Phương án @2 và @3 chỉ tính hiệu hoành độ hoặc hiệu tung độ; phương án @4 quên lấy căn.
+#VD t5 GQ
+Q Tìm tất cả các giá trị của tham số $m$ để hàm số $y = x^3 - 3mx^2 + 3(m^2 - 1)x + 2$ đạt cực đại tại $x = 2$.
+* $m = 3$
+- $m = 1$
+- $m = 1$ hoặc $m = 3$
+- $m = 2$
+V [[3],[1],[1,3],[2]].map(s=>eq(s,[0,1,2,3,4].filter(m=>ex(x=>x**3-3*m*x*x+3*(m*m-1)*x+2,-3,7).some(e=>e[0]===2&&e[1]===1))))
+E $y' = 3x^2 - 6mx + 3(m^2 - 1) = 3(x - m + 1)(x - m - 1)$, có hai nghiệm $x = m - 1 < x = m + 1$. Vì hệ số của $x^2$ trong $y'$ dương nên $y'$ đổi dấu từ dương sang âm khi qua nghiệm nhỏ, hàm số đạt cực đại tại $x = m - 1$. Do đó $m - 1 = 2$, tức là $m = 3$. Phương án @3 chỉ giải $y'(2) = 0$ mà không kiểm tra; với $m = 1$ thì $x = 2$ là điểm cực tiểu.
+#TH t6 MH,TD tt
+Q Sau khi một bệnh nhân uống thuốc, nồng độ thuốc trong máu sau $t$ giờ được cho bởi $C(t) = \dfrac{5t}{t^2 + 4}$ (mg/lít), $t ≥ 0$. Nồng độ thuốc trong máu bắt đầu giảm sau khi uống bao lâu?
+* $2$ giờ
+- $4$ giờ
+- $5$ giờ
+- $1$ giờ
+V ex(t=>5*t/(t*t+4),0,20)[0][0]
+E $C'(t) = \dfrac{5(t^2 + 4) - 5t · 2t}{(t^2 + 4)^2} = \dfrac{5(4 - t^2)}{(t^2 + 4)^2}$. Với $t ≥ 0$: $C'(t) > 0$ khi $0 ≤ t < 2$, $C'(t) < 0$ khi $t > 2$. Vậy nồng độ thuốc tăng trong $2$ giờ đầu và bắt đầu giảm sau $2$ giờ.
+#VD t3 GT,TD
+Q Cho hàm số $y = f(x)$ xác định trên $ℝ \setminus \{0\}$, có bảng biến thiên như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {bbt:{x:['−∞','−2','0','2','+∞'],d:['+','0','−','||','−','0','+'],y:[['−∞','l'],['−4','h'],['||','−∞','l','+∞','h'],['4','l'],['+∞','h']]}}
+- Hàm số nghịch biến trên khoảng $(-2; 2)$. || Hàm số không xác định tại $x = 0$ nên không thể nghịch biến trên $(-2; 2)$; hàm số nghịch biến trên từng khoảng $(-2; 0)$ và $(0; 2)$.
+- Giá trị cực đại của hàm số lớn hơn giá trị cực tiểu của hàm số. || Giá trị cực đại là $f(-2) = -4$, giá trị cực tiểu là $f(2) = 4$; ở đây giá trị cực đại nhỏ hơn giá trị cực tiểu.
++ $f(1) > f(2)$. || Hàm số nghịch biến trên $(0; 2)$ và liên tục tại $x = 2$ nên $f(1) > f(2)$.
++ Hàm số $g(x) = -2f(x) + 1$ có giá trị cực tiểu bằng $9$. || $g'(x) = -2f'(x)$ nên $g'(x)$ trái dấu với $f'(x)$; $g(x)$ đạt cực tiểu tại $x = -2$ với $g(-2) = -2 · (-4) + 1 = 9$.
+V (f=>[f(-1)>f(1),f(-2)>f(2),f(1)>f(2),ex(x=>1-2*f(x),-5,-0.5).some(e=>e[1]<0&&1-2*f(e[0])===9)])(x=>x+4/x)
+#VD t6 MH,GQ tt
+Q Trong $10$ giờ xả lũ và mưa xen kẽ, mực nước tại một trạm đo trên sông sau $t$ giờ ($0 ≤ t ≤ 10$) được mô tả bởi hàm số $h(t) = t^3 - 15t^2 + 63t + 100$ (cm). Xét tính đúng sai của các khẳng định sau:
++ $h'(t) = 3t^2 - 30t + 63$. || $h'(t) = \left(t^3 - 15t^2 + 63t + 100\right)' = 3t^2 - 30t + 63$.
++ Mực nước giảm trong khoảng thời gian từ $t = 3$ đến $t = 7$. || $h'(t) = 3(t - 3)(t - 7) < 0 \Leftrightarrow 3 < t < 7$ nên mực nước giảm trong khoảng thời gian này.
+- Mực nước tại thời điểm $t = 3$ cao hơn mực nước tại mọi thời điểm khác trong $10$ giờ đó. || $h(3) = 181$ chỉ là giá trị cực đại; tại cuối đợt theo dõi $h(10) = 1000 - 1500 + 630 + 100 = 230 > 181$.
++ Trong khoảng thời gian từ $t = 3$ đến $t = 7$, mực nước giảm nhanh nhất tại thời điểm $t = 5$. || Tốc độ thay đổi của mực nước là $h'(t) = 3(t - 5)^2 - 12 ≥ -12$, dấu bằng xảy ra khi $t = 5$. Vậy mực nước giảm nhanh nhất (12 cm/giờ) tại $t = 5$.
+V (h=>[[1,4,8].every(t=>nr(df(h,t),3*t*t-30*t+63,1e-3)),dn(h,3,7),[0,1,2,4,6,8,10].every(t=>h(t)<h(3)),ex(t=>3*t*t-30*t+63,3,7)[0][0]===5])(t=>t**3-15*t*t+63*t+100)
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \dfrac{mx + 9}{x + m}$ nghịch biến trên từng khoảng xác định?
+A 5
+V cnt(m=>m*m-9<0)
+E Tập xác định: $ℝ \setminus \{-m\}$. $y' = \dfrac{m^2 - 9}{(x + m)^2}$. Hàm số nghịch biến trên từng khoảng xác định khi $m^2 - 9 < 0 \Leftrightarrow -3 < m < 3$ (khi $m = \pm 3$ hàm số là hàm hằng). Các giá trị nguyên là $-2$, $-1$, $0$, $1$, $2$: có $5$ giá trị.
+#TH t4 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x^2 - 1)(x - 2)^2(x - 5)^3$ với mọi $x ∈ ℝ$. Tính tổng các điểm cực tiểu của hàm số.
+A 4
+V (g=>[-1,1,2,5].filter(a=>g(a-.01)<0&&g(a+.01)>0).reduce((s,a)=>s+a,0))(x=>(x*x-1)*(x-2)**2*(x-5)**3)
+E $f'(x) = 0$ khi $x = -1$, $x = 1$, $x = 2$, $x = 5$. Dấu của $f'(x)$ trên các khoảng $(-∞; -1)$, $(-1; 1)$, $(1; 2)$, $(2; 5)$, $(5; +∞)$ lần lượt là $-$, $+$, $-$, $-$, $+$. Do đó $f'(x)$ đổi dấu từ âm sang dương khi qua $x = -1$ và $x = 5$. Tổng các điểm cực tiểu là $-1 + 5 = 4$.
+#VD t6 MH,GQ tt
+Q Một xưởng sản xuất ước tính: nếu mỗi tháng làm ra $x$ tấn sản phẩm ($0 ≤ x ≤ 30$) thì lợi nhuận thu được là $P(x) = -x^3 + 24x^2 + 240x - 500$ (triệu đồng). Khi tăng dần sản lượng từ $0$ tấn, lợi nhuận tăng cho tới mức sản lượng bao nhiêu tấn rồi bắt đầu giảm?
+A 20
+V ex(x=>-(x**3)+24*x*x+240*x-500,0,30)[0][0]
+E $P'(x) = -3x^2 + 48x + 240 = -3(x^2 - 16x - 80) = -3(x - 20)(x + 4)$. Trên $(0; 30)$, $P'(x) = 0 \Leftrightarrow x = 20$; $P'(x) > 0$ khi $0 < x < 20$ và $P'(x) < 0$ khi $20 < x < 30$. Vậy lợi nhuận tăng cho tới mức $20$ tấn rồi bắt đầu giảm.
+#VDC t4 TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x - 4)$ với mọi $x ∈ ℝ$. Hàm số $g(x) = f(x^2)$ có bao nhiêu điểm cực trị?
+A 5
+V ex(x=>(u=>u**3/3-5*u*u/2+4*u)(x*x),-4,4.0005).length
+E $g'(x) = 2x · f'(x^2) = 2x(x^2 - 1)(x^2 - 4)$. $g'(x) = 0 \Leftrightarrow x = 0$, $x = \pm 1$, $x = \pm 2$. Đây đều là nghiệm đơn nên $g'(x)$ đổi dấu khi qua từng nghiệm. Vậy hàm số $g(x)$ có $5$ điểm cực trị.
+
+## gioi DBCABDCA hàm số hợp và hàm số cho bởi đồ thị của đạo hàm, biện luận theo tham số, cực trị của hàm số chứa dấu giá trị tuyệt đối, bài toán chuyển động, kinh doanh, nuôi trồng.
+#VD t1 TD
+Q Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 2x$ với mọi $x ∈ ℝ$. Hàm số $g(x) = f(x) - 3x$ đồng biến trên khoảng nào sau đây?
+* $(3; +∞)$
+- $(2; +∞)$
+- $(-1; 3)$
+- $(-∞; 0)$
+V (g=>[up(g,3,30),up(g,2,30),up(g,-1,3),up(g,-30,0)])(x=>x**3/3-x*x-3*x)
+E $g'(x) = f'(x) - 3 = x^2 - 2x - 3 = (x + 1)(x - 3)$; $g'(x) > 0 \Leftrightarrow x < -1$ hoặc $x > 3$. Vậy $g(x)$ đồng biến trên $(-∞; -1)$ và $(3; +∞)$. Phương án @2 là khoảng đồng biến của $f(x)$; phương án @4 chứa khoảng $(-1; 0)$ mà trên đó $g(x)$ nghịch biến.
+#VD t3 GT,TD,GQ
+Q Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $ℝ$. Đồ thị của hàm số $y = f'(x)$ và đường thẳng $y = x$ cắt nhau tại đúng ba điểm như hình bên. Hàm số $g(x) = f(x) - \dfrac{x^2}{2}$ đạt cực đại tại điểm nào sau đây?
+F {ax:[-3.2,3.2,-3.2,3.4],u:44,O:[-12,31],yn:'y',xt:[2],yt:[2],tx:[[-2,0.4,'−2',{size:16}],[0.42,-2,'−2',{size:16}],[1.72,-1.0,"y = f'(x)",{c:'#1565c0'}],[3.1,2.55,'y = x']],fn:['0.5*x*x*x-x',{f:'x',c:'#000',w:1.8}],p:{A:[2,2,'nw!'],Ax:[2,0],Ay:[0,2],B:[-2,-2,'se!'],Bx:[-2,0],By:[0,-2]},ds:['A Ax','A Ay','B Bx','B By']}
+* $x = 0$
+- $x = 2$
+- $x = -2$
+- $x = 1$
+V (g=>[0,2,-2,1].map(a=>g(a-.05)>0&&g(a+.05)<0))(x=>.5*x**3-x-x)
+E $g'(x) = f'(x) - x$; $g'(x) = 0$ tại hoành độ các giao điểm: $x = -2$, $x = 0$, $x = 2$. Trên $(-2; 0)$ đồ thị $f'(x)$ nằm phía trên đường thẳng $y = x$ nên $g'(x) > 0$; trên $(0; 2)$ đồ thị nằm phía dưới nên $g'(x) < 0$. Vậy $g'(x)$ đổi dấu từ dương sang âm khi qua $x = 0$, tức là $g(x)$ đạt cực đại tại $x = 0$. Tại $x = \pm 2$ hàm số $g(x)$ đạt cực tiểu.
+#VD t5 TD,GQ
+Q Tìm tất cả các giá trị của tham số $m$ để hàm số $y = \dfrac{x^3}{3} - mx^2 + (m + 6)x + 1$ có hai điểm cực trị.
+* $m < -2$ hoặc $m > 3$
+- $-2 < m < 3$
+- $m ≤ -2$ hoặc $m ≥ 3$
+- $m < -3$ hoặc $m > 2$
+V (h=>[m=>m<-2||m>3,m=>m>-2&&m<3,m=>m<=-2||m>=3,m=>m<-3||m>2].map(p=>[-4,-3,-2.5,-2,0,2.5,3,3.5,5].every(m=>p(m)===h(m))))(m=>rts(1,-2*m,m+6).length===2)
+E $y' = x^2 - 2mx + m + 6$. Hàm số có hai điểm cực trị khi $y' = 0$ có hai nghiệm phân biệt: $\Delta' = m^2 - m - 6 > 0 \Leftrightarrow m < -2$ hoặc $m > 3$. Phương án @3 lấy cả $\Delta' = 0$, khi đó $y'$ có nghiệm kép và không đổi dấu nên hàm số không có cực trị.
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \dfrac{x + 1}{x - m}$ nghịch biến trên khoảng $(2; +∞)$?
+* $3$
+- $4$
+- $2$
+- $1$
+V cnt(m=>-m-1<0&&!(m>2))
+E Tập xác định: $ℝ \setminus \{m\}$; $y' = \dfrac{-m - 1}{(x - m)^2}$. Hàm số nghịch biến trên $(2; +∞)$ khi $-m - 1 < 0$ và $m \notin (2; +∞)$, tức là $-1 < m ≤ 2$. Các giá trị nguyên là $0$, $1$, $2$: có $3$ giá trị. Phương án @2 tính cả $m = -1$ (hàm hằng); phương án @3 loại nhầm $m = 2$.
+#VD t5 GQ
+Q Tìm giá trị của tham số $m$ để đồ thị hàm số $y = x^4 - 2mx^2 + 1$ có ba điểm cực trị là ba đỉnh của một tam giác vuông.
+* $m = 1$
+- $m = 0$ hoặc $m = 1$
+- $m = -1$
+- $m = 2$
+N Dạng đồ thị phụ thuộc tham số m; vẽ hình sẽ gợi luôn giá trị của m.
+V [[1],[0,1],[-1],[2]].map(s=>eq(s,[-1,0,1,2,3].filter(m=>m>0&&ok(-m+(m*m)**2,0))))
+E $y' = 4x(x^2 - m)$. Hàm số có ba điểm cực trị khi $m > 0$. Ba điểm cực trị của đồ thị là $A(0; 1)$, $B(-\sqrt{m}; 1 - m^2)$, $C(\sqrt{m}; 1 - m^2)$. Tam giác $ABC$ cân tại $A$ nên chỉ có thể vuông tại $A$: $\overrightarrow{AB} · \overrightarrow{AC} = -m + m^4 = 0 \Leftrightarrow m = 0$ hoặc $m = 1$. Kết hợp $m > 0$, ta được $m = 1$. Phương án @2 quên điều kiện có ba điểm cực trị.
+#TH t2 TD
+Q Hàm số $y = (x^2 - 3)e^x$ nghịch biến trên khoảng nào sau đây?
+* $(-3; 1)$
+- $(-1; 3)$
+- $(-∞; -3)$
+- $(-\sqrt{3}; \sqrt{3})$
+V (f=>[dn(f,-3,1),dn(f,-1,3),dn(f,-9,-3),dn(f,-Math.sqrt(3),Math.sqrt(3))])(x=>(x*x-3)*Math.exp(x))
+E $y' = 2xe^x + (x^2 - 3)e^x = (x^2 + 2x - 3)e^x$. Vì $e^x > 0$ nên $y' < 0 \Leftrightarrow x^2 + 2x - 3 < 0 \Leftrightarrow -3 < x < 1$. Phương án @4 nhầm khoảng mà $y < 0$ với khoảng mà $y' < 0$.
+#VD t3 GT,GQ
+Q Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình bên. Hàm số $y = |f(x)|$ có bao nhiêu điểm cực trị?
+F {ax:[-2.9,2.9,-3.2,2.6],u:44,O:'ne',xt:[],yt:[1,-3],tx:[[-1,-0.4,'−1',{size:16}],[1.05,0.38,'1',{size:16}]],fn:['x*x*x-3*x-1'],p:{M:[-1,1],Mx:[-1,0],My:[0,1],N:[1,-3],Nx:[1,0],Ny:[0,-3]},ds:['M Mx','M My','N Nx','N Ny']}
+* $5$
+- $2$
+- $3$
+- $4$
+V ex(x=>Math.abs(x**3-3*x-1),-3.0004,3).length
+E Hàm số $f(x)$ có $2$ điểm cực trị ($x = -1$, $x = 1$) với các giá trị cực trị $1 > 0$ và $-3 < 0$, nên đồ thị cắt trục hoành tại $3$ điểm phân biệt. Đồ thị $y = |f(x)|$ có được bằng cách lấy đối xứng phần phía dưới trục hoành qua trục hoành: hai điểm $x = \pm 1$ vẫn là điểm cực trị, và mỗi giao điểm với trục hoành trở thành một điểm cực tiểu. Tổng cộng có $2 + 3 = 5$ điểm cực trị. Phương án @2 và @3 chỉ đếm một trong hai loại điểm.
+#VD t6 MH,GQ tt
+Q Doanh số (tính bằng số sản phẩm) của một loại bút mới sau $t$ năm phát hành được mô hình hoá bằng hàm số $f(t) = \dfrac{1200}{1 + 8e^{-t}}$, $t ≥ 0$. Đạo hàm $f'(t)$ biểu thị tốc độ bán hàng. Tốc độ bán hàng tăng trong khoảng thời gian nào kể từ khi phát hành?
+* Từ lúc phát hành đến thời điểm $t = \ln 8$ (năm)
+- Từ thời điểm $t = \ln 8$ (năm) trở đi
+- Từ lúc phát hành đến thời điểm $t = 8$ (năm)
+- Trong suốt thời gian kể từ khi phát hành
+V (g=>[up(g,0,Math.log(8)),up(g,Math.log(8),9),up(g,0,8),up(g,0,9)])(t=>9600*Math.exp(-t)/(1+8*Math.exp(-t))**2)
+E $f'(t) = \dfrac{9600e^{-t}}{(1 + 8e^{-t})^2}$. Đạo hàm của $f'(t)$ là $f''(t) = \dfrac{9600e^{-t}(8e^{-t} - 1)}{(1 + 8e^{-t})^3}$. $f''(t) > 0 \Leftrightarrow 8e^{-t} > 1 \Leftrightarrow t < \ln 8$. Vậy tốc độ bán hàng tăng từ lúc phát hành đến $t = \ln 8$ rồi giảm dần. Phương án @4 nhầm với tính đồng biến của doanh số $f(t)$.
+#VD t3 GT,TD
+Q Cho hàm số $y = f(x)$ có đạo hàm trên $ℝ$. Hàm số $y = f'(x)$ là hàm số bậc ba có đồ thị như hình bên. Xét tính đúng sai của các khẳng định sau:
+F {ax:[-2.2,4.2,-2.6,2.8],u:46,xt:[1],tx:[[2.25,2.2,"y = f'(x)",{c:'#1565c0'}],[-1.32,-0.36,'−1',{size:16}],[3.32,-0.36,'3',{size:16}]],fn:['0.5*(x+1)*(x-1)*(x-3)']}
++ Hàm số $f(x)$ đồng biến trên khoảng $(-1; 1)$. || Trên khoảng $(-1; 1)$ đồ thị $f'(x)$ nằm phía trên trục hoành, tức là $f'(x) > 0$, nên $f(x)$ đồng biến.
+- Hàm số $f(x)$ có hai điểm cực đại. || $f'(x)$ chỉ đổi dấu từ dương sang âm khi qua $x = 1$ nên $f(x)$ có một điểm cực đại; $x = -1$ và $x = 3$ là hai điểm cực tiểu.
++ $f(1)$ lớn hơn cả $f(0)$ và $f(2)$. || $f(x)$ đồng biến trên $(-1; 1)$ nên $f(0) < f(1)$; $f(x)$ nghịch biến trên $(1; 3)$ nên $f(1) > f(2)$.
+- Hàm số $g(x) = f(x + 2)$ đạt cực đại tại $x = 3$. || $g'(x) = f'(x + 2)$ đổi dấu từ dương sang âm khi $x + 2 = 1$, tức là $x = -1$. Vậy $g(x)$ đạt cực đại tại $x = -1$.
+V (f=>[up(f,-1,1),ex(f,-3,5).filter(e=>e[1]>0).length===2,f(1)>f(0)&&f(1)>f(2),ex(x=>f(x+2),-4,4).some(e=>e[0]===3&&e[1]>0)])(x=>.5*(x**4/4-x**3-x*x/2+3*x))
+#VD t6 MH,GQ tt
+Q Một robot giao hàng chạy trên một đường ray thẳng. Vị trí của robot so với kho tại thời điểm $t$ (phút) là $s(t) = t^3 - 6t^2 + 9t + 1$ (mét), $0 ≤ t ≤ 5$. Xét tính đúng sai của các khẳng định sau:
++ Vận tốc của robot tại thời điểm $t$ là $v(t) = 3t^2 - 12t + 9$ (m/phút). || $v(t) = s'(t) = 3t^2 - 12t + 9$.
+- Trong $5$ phút, robot đổi chiều chuyển động đúng một lần. || $v(t) = 3(t - 1)(t - 3)$ đổi dấu khi qua $t = 1$ và $t = 3$ nên robot đổi chiều hai lần.
+- Quãng đường robot đi được trong $4$ phút đầu là $4$ m. || $s(0) = 1$, $s(1) = 5$, $s(3) = 1$, $s(4) = 5$. Quãng đường là $|5 - 1| + |1 - 5| + |5 - 1| = 12$ (m); $4$ m chỉ là độ dời $s(4) - s(0)$.
++ Vận tốc của robot tăng trong khoảng thời gian từ $t = 2$ đến $t = 5$. || $v'(t) = 6t - 12 > 0$ khi $t > 2$ nên $v(t)$ đồng biến trên $(2; 5)$.
+V (s=>[[0.5,2,4].every(t=>nr(df(s,t),3*t*t-12*t+9)),ex(s,0,5).length===1,Math.abs(s(1)-s(0))+Math.abs(s(3)-s(1))+Math.abs(s(4)-s(3))===4,up(t=>3*t*t-12*t+9,2,5)])(t=>t**3-6*t*t+9*t+1)
+#VD t5 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để hàm số $y = x^3 - 3x^2 - mx + 2$ đồng biến trên khoảng $(0; +∞)$?
+A 8
+V cnt(m=>[...Array(1001)].every((_,i)=>{const x=i/100;return 3*x*x-6*x-m>=-1e-9}),-10,10)
+E $y' = 3x^2 - 6x - m$. Hàm số đồng biến trên $(0; +∞)$ khi $y' ≥ 0$ với mọi $x > 0$, tức là $m ≤ 3x^2 - 6x$ với mọi $x > 0$. Ta có $3x^2 - 6x = 3(x - 1)^2 - 3 ≥ -3$, dấu bằng xảy ra khi $x = 1 > 0$. Vậy $m ≤ -3$. Các giá trị nguyên thuộc $[-10; 10]$ là $-10$, $-9$, …, $-3$: có $8$ giá trị.
+#VDC t5 TD,GQ
+Q Biết đồ thị hàm số $y = x^3 - 3mx^2 + 4m^3$ ($m$ là tham số dương) có hai điểm cực trị $A$, $B$ và tam giác $OAB$ có diện tích bằng $64$, với $O$ là gốc toạ độ. Tìm $m$.
+N Dạng đồ thị phụ thuộc tham số m nên không vẽ hình.
+A 2
+V ints(m=>m>0&&.5*4*m**3*2*m===64)[0]
+E $y' = 3x^2 - 6mx = 3x(x - 2m)$; $y' = 0 \Leftrightarrow x = 0$ hoặc $x = 2m$. Với $m > 0$, hai điểm cực trị của đồ thị là $A(0; 4m^3)$ và $B(2m; 0)$ (vì $8m^3 - 12m^3 + 4m^3 = 0$).
+E Tam giác $OAB$ vuông tại $O$ có diện tích $\dfrac{1}{2} · 4m^3 · 2m = 4m^4$. Từ $4m^4 = 64$ suy ra $m^4 = 16$, mà $m > 0$ nên $m = 2$.
+#VD t6 MH,GQ tt
+Q Khi thả $n$ con cá trên mỗi mét vuông mặt nước của một ao nuôi thì sau một vụ, trung bình mỗi con cá nặng $P(n) = 480 - 20n$ (gam). Nếu tăng dần mật độ thả cá thì tổng khối lượng cá thu được trên mỗi mét vuông mặt nước tăng cho tới khi thả bao nhiêu con cá trên một mét vuông rồi bắt đầu giảm?
+A 12
+V ex(n=>n*(480-20*n),0,24)[0][0]
+E Tổng khối lượng cá trên mỗi mét vuông là $F(n) = n · P(n) = 480n - 20n^2$ (gam). Xét hàm số $F(x) = 480x - 20x^2$ trên $(0; 24)$: $F'(x) = 480 - 40x$; $F'(x) > 0$ khi $x < 12$ và $F'(x) < 0$ khi $x > 12$. Vậy tổng khối lượng tăng cho tới khi thả $12$ con trên một mét vuông rồi bắt đầu giảm.
+#VDC t4 TD,GQ
+Q Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = |x^3 - 3x + m|$ có $5$ điểm cực trị?
+A 3
+V cnt(m=>ex(x=>Math.abs(x**3-3*x+m),-4.0004,4).length===5,-6,6)
+E Xét $h(x) = x^3 - 3x + m$, $h'(x) = 3x^2 - 3$ nên $h(x)$ có hai điểm cực trị $x = -1$, $x = 1$ với $h(-1) = m + 2$, $h(1) = m - 2$.
+E Số điểm cực trị của $|h(x)|$ bằng số điểm cực trị của $h(x)$ cộng với số nghiệm mà $h(x)$ đổi dấu khi đi qua (không trùng điểm cực trị). Để có $5$ điểm cực trị thì $h(x) = 0$ phải có ba nghiệm phân biệt, tức là $h(-1) > 0 > h(1)$: $m + 2 > 0$ và $m - 2 < 0$, hay $-2 < m < 2$.
+E Các giá trị nguyên là $-1$, $0$, $1$: có $3$ giá trị.

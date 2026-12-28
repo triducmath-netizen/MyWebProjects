@@ -1,0 +1,333 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 12. Bội chung. Bội chung nhỏ nhất",
+  "exams": [
+    {
+      "slug": "toan6-bai12-boi-chung-boi-chung-nho-nhat-gioi-01",
+      "title": "Bài 12. Bội chung. Bội chung nhỏ nhất — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): suy luận với BCNN và ƯCLN, tìm số theo số dư, phân số khác mẫu và bài toán thực tế nhiều điều kiện.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai số tự nhiên có ƯCLN bằng $6$, BCNN bằng $120$. Biết một số là $24$, số còn lại là",
+          "options": [
+            "$60$",
+            "$30$",
+            "$20$",
+            "$36$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return rg(1,200).filter(x=>gcd(x,24)===6&&lcm(x,24)===120)[0]})()",
+          "explanation": "Tích của hai số bằng tích ƯCLN và BCNN: $6 \\cdot 120 = 720$. Số còn lại là $720 : 24 = 30$. Kiểm tra: ƯCLN$(24, 30) = 6$; BCNN$(24, 30) = 120$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm bội chung từ bội chung nhỏ nhất",
+          "kien_thuc": "Tìm bội chung thông qua BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên $x$ thoả mãn $x$ là bội chung của $15$ và $35$, $x$ chia hết cho $2$ và $300 < x < 500$ là",
+          "options": [
+            "$315$",
+            "$350$",
+            "$450$",
+            "$420$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(301,499).filter(x=>x%15===0&&x%35===0&&x%2===0)[0]})()",
+          "explanation": "BCNN$(15, 35) = 105$. Các bội của $105$ từ $300$ đến $500$ là $315$ và $420$. Vì $x \\ \\vdots\\  2$ nên $x = 420$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Quy đồng mẫu, cộng trừ phân số",
+          "kien_thuc": "Vận dụng BCNN để quy đồng mẫu các phân số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Yêu cầu dạng tối giản, có phương án bằng kết quả nhưng chưa tối giản",
+          "prompt": "Kết quả của phép tính $\\dfrac{5}{12} + \\dfrac{3}{16} - \\dfrac{1}{24}$ ở dạng phân số tối giản là",
+          "options": [
+            "$\\dfrac{27}{48}$",
+            "$\\dfrac{7}{4}$",
+            "$\\dfrac{7}{48}$",
+            "$\\dfrac{9}{16}$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "BCNN$(12, 16, 24) = 48$: $\\dfrac{20}{48} + \\dfrac{9}{48} - \\dfrac{2}{48} = \\dfrac{27}{48}$. ƯCLN$(27, 48) = 3$ nên $\\dfrac{27}{48} = \\dfrac{9}{16}$. Phương án A chưa tối giản; phương án C quên nhân tử khi quy đồng. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số tự nhiên nhỏ nhất chia cho $5$ dư $3$, chia cho $6$ dư $4$, chia cho $8$ dư $6$ là",
+          "options": [
+            "$118$",
+            "$122$",
+            "$238$",
+            "$120$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,999).find(x=>x%5===3&&x%6===4&&x%8===6)})()",
+          "explanation": "Số dư đều kém số chia $2$ đơn vị nên thêm $2$ vào số cần tìm ta được bội chung khác $0$ của $5$, $6$, $8$. BCNN$(5, 6, 8) = 120$. Số cần tìm là $120 - 2 = 118$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm bội chung nhỏ nhất",
+          "kien_thuc": "Tìm BCNN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết BCNN$(a, 45) = 45$ với $a$ là số tự nhiên khác $0$. Có bao nhiêu giá trị của $a$?",
+          "options": [
+            "$5$",
+            "$1$",
+            "$6$",
+            "$45$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return rg(1,200).filter(a=>lcm(a,45)===45).length})()",
+          "explanation": "BCNN$(a, 45) = 45$ khi $45 \\ \\vdots\\  a$, tức là $a$ là ước của $45$: $1; 3; 5; 9; 15; 45$. Có $6$ giá trị. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết hai số $2^a \\cdot 5^2$ và $2^3 \\cdot 5^b$ có ƯCLN là $2^2 \\cdot 5^2$ và BCNN là $2^3 \\cdot 5^4$. Khi đó $a + b$ bằng",
+          "options": [
+            "$5$",
+            "$6$",
+            "$7$",
+            "$8$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return rg(0,6).flatMap(a=>rg(0,6).filter(b=>gcd(2**a*25,8*5**b)===100&&lcm(2**a*25,8*5**b)===5000).map(b=>a+b))[0]})()",
+          "explanation": "Thừa số $2$: số mũ nhỏ nhất của $a$ và $3$ là $2$ nên $a = 2$. Thừa số $5$: số mũ lớn nhất của $2$ và $b$ là $4$ nên $b = 4$. Vậy $a + b = 6$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khối 6 có số học sinh từ $200$ đến $300$. Khi xếp hàng $10$, hàng $12$, hàng $15$ đều thừa $5$ học sinh. Số học sinh khối 6 là",
+          "options": [
+            "$245$",
+            "$240$",
+            "$235$",
+            "$185$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(200,300).filter(x=>x%10===5&&x%12===5&&x%15===5)[0]})()",
+          "explanation": "Bớt đi $5$ học sinh thì số còn lại là bội chung của $10$, $12$, $15$. BCNN$(10, 12, 15) = 60$, các bội chung là $\\ldots; 180; 240; 300; \\ldots$ Số học sinh từ $200$ đến $300$ là $240 + 5 = 245$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai vận động viên chạy quanh sân, xuất phát cùng lúc, cùng chỗ và chạy cùng chiều. Người thứ nhất chạy một vòng hết $6$ phút, người thứ hai hết $8$ phút. Khi hai người gặp lại nhau lần đầu tiên tại chỗ xuất phát, người thứ nhất đã chạy được",
+          "options": [
+            "$3$ vòng",
+            "$24$ vòng",
+            "$4$ vòng",
+            "$8$ vòng"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Thời gian để cả hai cùng về chỗ xuất phát lần đầu là BCNN$(6, 8) = 24$ (phút). Người thứ nhất chạy được $24 : 6 = 4$ (vòng). Phương án A là số vòng của người thứ hai. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Gọi $M$ là tập hợp các bội chung có ba chữ số của $20$ và $30$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Số nhỏ nhất của $M$ là $120$.",
+            "$M$ có $16$ phần tử.",
+            "Mọi phần tử của $M$ đều chia hết cho $12$.",
+            "Có đúng $4$ phần tử của $M$ chia hết cho $9$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (m=>[Math.min(...m)===120,m.length===16,m.every(x=>x%12===0),m.filter(x=>x%9===0).length===4])(rg(100,999).filter(x=>x%60===0))})()",
+          "explanation": "a) Đúng. BCNN$(20, 30) = 60$; bội nhỏ nhất có ba chữ số của $60$ là $120$.\nb) Sai. Các số là $60 \\cdot 2; 60 \\cdot 3; \\ldots; 60 \\cdot 16$, có $16 - 2 + 1 = 15$ phần tử.\nc) Đúng. $60 \\ \\vdots\\  12$ nên mọi bội của $60$ đều chia hết cho $12$.\nd) Sai. Bội của cả $60$ và $9$ là bội của BCNN$(60, 9) = 180$: $180; 360; 540; 720; 900$, có $5$ số."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Dọc một con đường thẳng, từ cùng một vị trí $O$, người ta trồng cây cứ $8$ m một cây và đặt cột đèn cứ $12$ m một cột (hình vẽ bên minh hoạ đoạn đầu). Tại $O$ có cả cây và cột đèn. Con đường dài $120$ m, tính từ $O$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-12/gioi-cau-10.svg",
+          "options": [
+            "Vị trí đầu tiên sau $O$ có cả cây và cột đèn cách $O$ là $20$ m.",
+            "Tính cả $O$ và cuối đường, có $15$ cây được trồng.",
+            "Tính cả $O$ và cuối đường, có $6$ vị trí có cả cây và cột đèn.",
+            "Nếu tại vị trí có cả hai thì bỏ cột đèn, số cột đèn còn lại là $6$."
+          ],
+          "answer": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return (P=>[lcm(8,12)===20,P.filter(x=>x%8===0).length===15,P.filter(x=>x%24===0).length===6,P.filter(x=>x%12===0&&x%24!==0).length===6])(rg(0,120))})()",
+          "explanation": "a) Sai. Khoảng cách đó là BCNN$(8, 12) = 24$ (m).\nb) Sai. $120 : 8 = 15$ khoảng cách nên có $15 + 1 = 16$ cây.\nc) Đúng. $120 : 24 = 5$ khoảng cách nên có $5 + 1 = 6$ vị trí.\nd) Sai. Có $120 : 12 + 1 = 11$ cột đèn, bỏ $6$ cột còn $5$ cột."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm bội chung từ bội chung nhỏ nhất",
+          "kien_thuc": "Tìm bội chung thông qua BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tính tổng các bội chung nhỏ hơn $200$ của $9$ và $15$.",
+          "answer": [
+            "450"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(0,199).filter(x=>x%9===0&&x%15===0))})()",
+          "explanation": "BCNN$(9, 15) = 45$. Các bội chung nhỏ hơn $200$ là $0; 45; 90; 135; 180$. Tổng của chúng là $450$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp số tự nhiên $(a; b)$ với $a < b$, ƯCLN$(a, b) = 5$ và BCNN$(a, b) = 150$?",
+          "answer": [
+            "4"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return rg(1,150).flatMap(a=>rg(a+1,150).filter(b=>gcd(a,b)===5&&lcm(a,b)===150)).length})()",
+          "explanation": "Đặt $a = 5m$, $b = 5n$ với $m < n$ và $m$, $n$ nguyên tố cùng nhau. Khi đó $5 \\cdot m \\cdot n = 150$ nên $m \\cdot n = 30$. Các cặp $(m; n)$ là $(1; 30)$, $(2; 15)$, $(3; 10)$, $(5; 6)$, đều nguyên tố cùng nhau. Vậy có $4$ cặp."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Quy đồng mẫu, cộng trừ phân số",
+          "kien_thuc": "Vận dụng BCNN để quy đồng mẫu các phân số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $x$, biết $\\dfrac{x}{18} = \\dfrac{1}{6} + \\dfrac{5}{9}$.",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(1/6+5/9)*18",
+          "explanation": "BCNN$(6, 9) = 18$ nên $\\dfrac{1}{6} + \\dfrac{5}{9} = \\dfrac{3}{18} + \\dfrac{10}{18} = \\dfrac{13}{18}$. Vậy $x = 13$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một đàn vịt xếp hàng $3$, hàng $4$, hàng $5$ đều thừa $1$ con, xếp hàng $7$ thì vừa đủ. Biết đàn vịt chưa đến $400$ con. Đàn vịt có bao nhiêu con?",
+          "answer": [
+            "301"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (L=>L.length===1?L[0]:L)(rg(1,399).filter(x=>x%3===1&&x%4===1&&x%5===1&&x%7===0))})()",
+          "explanation": "Bớt $1$ con thì số vịt là bội chung của $3$, $4$, $5$. BCNN$(3, 4, 5) = 60$ nên số vịt có thể là $1; 61; 121; 181; 241; 301; 361$. Trong các số này chỉ có $301 = 7 \\cdot 43$ chia hết cho $7$. Vậy đàn vịt có $301$ con."
+        }
+      ]
+    }
+  ]
+}

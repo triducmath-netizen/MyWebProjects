@@ -1,0 +1,332 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 9. Dấu hiệu chia hết",
+  "exams": [
+    {
+      "slug": "toan6-bai9-dau-hieu-chia-het-gioi-01",
+      "title": "Bài 9. Dấu hiệu chia hết — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): lập và đếm số theo nhiều điều kiện chia hết, tìm chữ số, suy luận về số dư và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm chữ số chưa biết",
+          "kien_thuc": "Thay chữ số để được số chia hết cho 2, 3, 5, 9",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu cặp chữ số $(a; b)$ để số $\\overline{2a5b}$ chia hết cho cả $5$ và $9$?",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).flatMap(a=>rg(0,9).filter(b=>(2050+100*a+b)%45===0)).length})()",
+          "explanation": "$b = 0$ hoặc $b = 5$. Với $b = 0$: tổng các chữ số là $7 + a$ chia hết cho $9$ nên $a = 2$. Với $b = 5$: tổng là $12 + a$ chia hết cho $9$ nên $a = 6$. Có $2$ cặp: $(2; 0)$ và $(6; 5)$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Lập số thoả mãn điều kiện chia hết",
+          "kien_thuc": "Lập số từ các chữ số cho trước, đếm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Từ các chữ số $5; 0; 4; 2$, viết được bao nhiêu số có ba chữ số khác nhau chia hết cho $3$?",
+          "options": [
+            "$4$",
+            "$8$",
+            "$6$",
+            "$10$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).filter(x=>new Set(dig(x)).size===3&&dig(x).every(c=>[5,0,4,2].includes(c))&&x%3===0).length})()",
+          "explanation": "Các bộ ba chữ số khác nhau là $5; 0; 4$ (tổng $9$), $0; 4; 2$ (tổng $6$), $5; 0; 2$ (tổng $7$), $5; 4; 2$ (tổng $11$). Chỉ hai bộ đầu có tổng chia hết cho $3$, mỗi bộ lập được $4$ số: $450; 405; 540; 504$ và $420; 402; 240; 204$. Vậy có $8$ số. Phương án A chỉ xét một bộ. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Xét tính chia hết của tổng, hiệu và số dư",
+          "kien_thuc": "Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số $11\\ldots1$ (gồm $20$ chữ số $1$) chia cho $9$ có số dư là",
+          "options": [
+            "$1$",
+            "$0$",
+            "$8$",
+            "$2$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "20%9",
+          "explanation": "Tổng các chữ số của số đó là $20$. Số đó bằng tổng các chữ số cộng với một số chia hết cho $9$ nên chia cho $9$ có cùng số dư với $20$, tức là dư $2$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết số chia hết cho 2, cho 5",
+          "kien_thuc": "Dấu hiệu chia hết cho 2, cho 5",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên từ $1$ đến $100$ chia hết cho $2$ hoặc chia hết cho $5$?",
+          "options": [
+            "$60$",
+            "$70$",
+            "$50$",
+            "$10$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,100).filter(x=>x%2===0||x%5===0).length})()",
+          "explanation": "Có $50$ số chia hết cho $2$, $20$ số chia hết cho $5$, $10$ số chia hết cho cả $2$ và $5$ (tận cùng là $0$) được tính hai lần. Vậy có $50 + 20 - 10 = 60$ số. Phương án B quên trừ $10$ số tính hai lần. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết số chia hết cho 3, cho 9",
+          "kien_thuc": "Dấu hiệu chia hết cho 9, cho 3",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khẳng định nào sau đây đúng với mọi số có ba chữ số $\\overline{abc}$ chia hết cho $9$?",
+          "options": [
+            "Số $\\overline{abc}$ có chữ số tận cùng là $9$",
+            "Tổng $a + b + c$ luôn bằng $9$",
+            "Số $\\overline{abc}$ chia hết cho $2$",
+            "Số $\\overline{cba}$ cũng chia hết cho $9$ (với $c \\ne 0$)"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Đổi thứ tự các chữ số thì tổng các chữ số không đổi nên số $\\overline{cba}$ vẫn chia hết cho $9$. Ví dụ $495 \\ \\vdots\\  9$ có tổng các chữ số là $18$, tận cùng là $5$ và là số lẻ nên các phương án còn lại sai. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm chữ số chưa biết",
+          "kien_thuc": "Thay chữ số để được số chia hết cho 2, 3, 5, 9",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết số $\\overline{7a4}$ chia hết cho $3$ nhưng không chia hết cho $9$. Có bao nhiêu chữ số $a$ thoả mãn?",
+          "options": [
+            "$2$",
+            "$3$",
+            "$4$",
+            "$1$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,9).filter(a=>(704+10*a)%3===0&&(704+10*a)%9!==0).length})()",
+          "explanation": "Tổng các chữ số là $11 + a$. $11 + a \\ \\vdots\\  3$ khi $a \\in  \\{1; 4; 7\\}$, tổng là $12; 15; 18$. Loại $a = 7$ vì $18 \\ \\vdots\\  9$. Còn $2$ chữ số là $1$ và $4$. Phương án B quên loại $a = 7$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Mã mở khoá tủ là số có bốn chữ số $\\overline{x35y}$, chia hết cho cả $2$, $5$ và $3$. Số mã khác nhau có thể có là",
+          "options": [
+            "$4$",
+            "$6$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,9).flatMap(x=>rg(0,9).filter(y=>(1000*x+350+y)%30===0)).length})()",
+          "explanation": "$y = 0$ vì số chia hết cho cả $2$ và $5$. Tổng các chữ số là $x + 8$ chia hết cho $3$, với $x$ từ $1$ đến $9$ thì $x \\in  \\{1; 4; 7\\}$. Vậy có $3$ mã: $1\\,350; 4\\,350; 7\\,350$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Trên một bàn cờ số (hình vẽ bên), quân cờ bắt đầu ở ô số $24$, mỗi bước đi sang một ô chung cạnh có số chia hết cho $3$ và không quay lại ô cũ. Quân cờ có thể đi đến ô nào sau đây?",
+          "image": "hinh/bai-09/gioi-cau-08.svg",
+          "options": [
+            "Ô số $222$",
+            "Ô số $207$",
+            "Ô số $88$",
+            "Ô số $46$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Các số chia hết cho $3$ là $24; 51; 132; 207; 405; 222$. Đường đi là $24 → 51 → 132 → 405 → 207$. Ô $222$ chỉ kề với các ô $53$ và $91$, đều không chia hết cho $3$ nên không đến được. Chọn B."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Xét tính chia hết của tổng, hiệu và số dư",
+          "kien_thuc": "Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $A = 10^{15} + 8$ và $B = 10^{15} + 5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$A \\ \\vdots\\  9$.",
+            "$B \\ \\vdots\\  5$.",
+            "$B \\ \\vdots\\  9$.",
+            "$(A + B) \\ \\vdots\\  3$."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const A=10n**15n+8n,B=10n**15n+5n;return [A%9n===0n,B%5n===0n,B%9n===0n,(A+B)%3n===0n]})()",
+          "explanation": "a) Đúng. $A$ có tổng các chữ số là $1 + 8 = 9 \\ \\vdots\\  9$.\nb) Đúng. $B$ có chữ số tận cùng là $5$.\nc) Sai. Tổng các chữ số của $B$ là $1 + 5 = 6 \\not\\vdots\\  9$.\nd) Đúng. $A \\ \\vdots\\  9$ nên $A \\ \\vdots\\  3$; $B$ có tổng các chữ số là $6 \\ \\vdots\\  3$ nên $B \\ \\vdots\\  3$. Vậy $(A + B) \\ \\vdots\\  3$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Sân vận động có $\\overline{4a8b}$ ghế ($a, b$ là các chữ số). Người ta chia đều số ghế vào $5$ khu; số ghế cũng chia đều được vào $9$ khu. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$b$ chỉ có thể là $0$.",
+            "Nếu $b = 0$ thì $a = 6$.",
+            "Chỉ có một số ghế thoả mãn các điều kiện trên.",
+            "Nếu số ghế là số chẵn thì sân có $4\\,860$ ghế."
+          ],
+          "answer": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return (L=>[L.every(x=>x%10===0),L.filter(x=>x%10===0).every(x=>x===4680),L.length===1,L.filter(x=>x%2===0)[0]===4860])(rg(0,9).flatMap(a=>rg(0,9).map(b=>4080+100*a+b)).filter(x=>x%45===0))})()",
+          "explanation": "a) Sai. $\\overline{4a8b} \\ \\vdots\\  5$ nên $b = 0$ hoặc $b = 5$.\nb) Đúng. $4 + a + 8 + 0 = 12 + a$ chia hết cho $9$ nên $a = 6$.\nc) Sai. Nếu $b = 0$ thì số ghế là $4\\,680$; nếu $b = 5$ thì $17 + a$ chia hết cho $9$ nên $a = 1$, số ghế là $4\\,185$. Vậy có hai số.\nd) Sai. Số ghế chẵn thì $b = 0$, $a = 6$, số ghế là $4\\,680$ chứ không phải $4\\,860$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Lập số thoả mãn điều kiện chia hết",
+          "kien_thuc": "Lập số từ các chữ số cho trước, đếm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên nhỏ nhất có ba chữ số khác nhau chia hết cho cả $2$ và $9$.",
+          "answer": [
+            "108"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(100,999).find(x=>new Set(dig(x)).size===3&&x%18===0)})()",
+          "explanation": "Chọn chữ số hàng trăm là $1$, hàng chục là $0$: số $\\overline{10c}$ có tổng các chữ số $1 + c \\ \\vdots\\  9$ nên $c = 8$. Số $108$ có tận cùng là $8$ nên chia hết cho $2$. Vậy số cần tìm là $108$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Lập số thoả mãn điều kiện chia hết",
+          "kien_thuc": "Lập số từ các chữ số cho trước, đếm số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số có ba chữ số chia hết cho cả $2$ và $5$ nhưng **không** chia hết cho $3$?",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(100,999).filter(x=>x%10===0&&x%3!==0).length})()",
+          "explanation": "Các số có ba chữ số chia hết cho cả $2$ và $5$ là $100; 110; \\ldots; 990$, có $90$ số, dạng $\\overline{ab0}$. Số $\\overline{ab0} \\ \\vdots\\  3$ khi $\\overline{ab} \\ \\vdots\\  3$: các số có hai chữ số chia hết cho $3$ là $12; 15; \\ldots; 99$, có $30$ số. Vậy còn $90 - 30 = 60$ số."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Xét tính chia hết của tổng, hiệu và số dư",
+          "kien_thuc": "Kết hợp dấu hiệu chia hết với tính chất chia hết của tổng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Viết liên tiếp các số từ $1$ đến $30$ ta được số $M = 123\\ldots 2930$. Tìm số dư khi chia $M$ cho $9$.",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(1,30).flatMap(x=>dig(x)))%9})()",
+          "explanation": "Tính tổng các chữ số của $M$. Các số từ $1$ đến $9$ có tổng chữ số $45$. Các số từ $10$ đến $19$: $10 \\cdot 1 + 45 = 55$. Các số từ $20$ đến $29$: $10 \\cdot 2 + 45 = 65$. Số $30$ có tổng $3$. Tổng cộng $45 + 55 + 65 + 3 = 168$, và $168 = 9 \\cdot 18 + 6$ nên $M$ chia cho $9$ dư $6$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về dấu hiệu chia hết",
+          "kien_thuc": "Vận dụng dấu hiệu chia hết vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Số học sinh một trường là số có ba chữ số, chữ số hàng trăm là $7$. Nếu xếp hàng $2$, hàng $5$, hàng $9$ thì đều vừa đủ hàng. Trường có bao nhiêu học sinh?",
+          "answer": [
+            "720"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(700,799).filter(x=>x%2===0&&x%5===0&&x%9===0)[0]})()",
+          "explanation": "Số học sinh chia hết cho cả $2$ và $5$ nên tận cùng là $0$, có dạng $\\overline{7a0}$. Tổng các chữ số $7 + a$ chia hết cho $9$ nên $a = 2$. Trường có $720$ học sinh."
+        }
+      ]
+    }
+  ]
+}

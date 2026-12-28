@@ -1,0 +1,331 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Bài 5. Phép nhân và phép chia số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-bai5-phep-nhan-va-phep-chia-so-tu-nhien-gioi-01",
+      "title": "Bài 5. Phép nhân và phép chia số tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): lập luận về số dư, tính nhanh tổng các tích, tìm số theo điều kiện chia và bài toán thực tế nhiều ràng buộc.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính nhẩm, tính hợp lí",
+          "kien_thuc": "Tính chất giao hoán, kết hợp, phân phối của phép nhân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Cần nhìn ra thừa số chung và viết 28 = 28 · 1 để tính nhanh",
+          "prompt": "Giá trị của biểu thức $A = 28 \\cdot 64 + 28 \\cdot 37 - 28$ là",
+          "options": [
+            "$2\\,800$",
+            "$2\\,828$",
+            "$2\\,772$",
+            "$2\\,856$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "28*(64+37-1)",
+          "explanation": "$A = 28 \\cdot (64 + 37 - 1) = 28 \\cdot 100 = 2\\,800$. Phương án B quên trừ $28$ (lấy $28 \\cdot 101$). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phép chia hết và phép chia có dư",
+          "kien_thuc": "Quan hệ giữa số bị chia, số chia, thương và số dư",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong phép chia một số tự nhiên cho $13$, thương gấp đôi số dư. Số bị chia lớn nhất có thể là",
+          "options": [
+            "$312$",
+            "$324$",
+            "$351$",
+            "$325$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(0,12).map(r=>13*2*r+r))})()",
+          "explanation": "Số dư lớn nhất là $12$, khi đó thương là $24$. Số bị chia là $13 \\cdot 24 + 12 = 324$. Phương án A quên cộng số dư; phương án C lấy số dư bằng $13$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Suy luận về tích, thương",
+          "kien_thuc": "Sự thay đổi của tích, thương; lập luận với phép nhân, phép chia",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tích $1 \\cdot 2 \\cdot 3 \\cdot 4 \\cdot \\ldots \\cdot 24 \\cdot 25$ có tận cùng bằng bao nhiêu chữ số $0$?",
+          "options": [
+            "$5$",
+            "$2$",
+            "$7$",
+            "$6$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "Math.floor(25/5)+Math.floor(25/25)",
+          "explanation": "Mỗi cặp thừa số $2$ và $5$ cho một chữ số $0$ tận cùng; số thừa số $2$ nhiều hơn số thừa số $5$. Các số $5; 10; 15; 20$ mỗi số cho một thừa số $5$, số $25 = 5 \\cdot 5$ cho hai thừa số $5$. Có $4 + 2 = 6$ chữ số $0$. Phương án A quên rằng $25$ có hai thừa số $5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phép chia hết và phép chia có dư",
+          "kien_thuc": "Quan hệ giữa số bị chia, số chia, thương và số dư",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một số tự nhiên chia cho $5$ dư $3$, chia cho $4$ dư $2$ và lớn hơn $30$. Số nhỏ nhất thoả mãn là",
+          "options": [
+            "$33$",
+            "$34$",
+            "$38$",
+            "$58$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(31,200).find(x=>x%5===3&&x%4===2)})()",
+          "explanation": "Các số lớn hơn $30$ chia cho $5$ dư $3$ là $33; 38; 43; \\ldots$. Trong đó $33 : 4$ dư $1$ (loại), $38 : 4 = 9$ (dư $2$) thoả mãn. Vậy số nhỏ nhất là $38$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm số chưa biết",
+          "kien_thuc": "Quan hệ giữa các thành phần của phép nhân, phép chia",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên $x$, biết $x \\cdot (x + 1) = 156$.",
+          "options": [
+            "$13$",
+            "$78$",
+            "$12$",
+            "$11$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,99).find(x=>x*(x+1)===156)})()",
+          "explanation": "$x$ và $x + 1$ là hai số tự nhiên liên tiếp có tích $156$. Ta có $12 \\cdot 13 = 156$ nên $x = 12$. Phương án A là giá trị của $x + 1$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Suy luận về tích, thương",
+          "kien_thuc": "Sự thay đổi của tích, thương; lập luận với phép nhân, phép chia",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khi nhân một số với $25$, bạn Lan viết nhầm thừa số $25$ thành $52$ nên được tích lớn hơn tích đúng $405$ đơn vị. Tích đúng là",
+          "options": [
+            "$780$",
+            "$15$",
+            "$405$",
+            "$375$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "405/(52-25)*25",
+          "explanation": "Gọi số đó là $n$. Tích tăng thêm $n \\cdot 52 - n \\cdot 25 = n \\cdot 27 = 405$ nên $n = 15$. Tích đúng là $15 \\cdot 25 = 375$. Phương án A là tích sai, phương án B là số $n$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nhân, chia",
+          "kien_thuc": "Vận dụng phép nhân, phép chia vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một nhóm bạn chia nhau một số kẹo. Nếu mỗi bạn nhận $6$ cái thì thừa $5$ cái, nếu mỗi bạn nhận $7$ cái thì thiếu $4$ cái. Số kẹo của nhóm là",
+          "options": [
+            "$54$",
+            "$59$",
+            "$63$",
+            "$9$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,50).map(n=>[n,6*n+5]).find(([n,k])=>k===7*n-4)[1]})()",
+          "explanation": "Mỗi bạn nhận thêm $1$ cái thì cần thêm $5 + 4 = 9$ cái nên nhóm có $9$ bạn. Số kẹo là $9 \\cdot 6 + 5 = 59$ (cái). Phương án D là số bạn. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về nhân, chia",
+          "kien_thuc": "Vận dụng phép nhân, phép chia vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bể cá có $360$ lít nước. Mỗi phút người ta vừa bơm vào $15$ lít vừa xả ra $27$ lít. Sau bao lâu thì bể hết nước?",
+          "options": [
+            "$30$ phút",
+            "$24$ phút",
+            "$40$ phút",
+            "$13$ phút"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Mỗi phút lượng nước trong bể giảm $27 - 15 = 12$ (lít). Thời gian để bể hết nước là $360 : 12 = 30$ (phút). Phương án B chỉ tính lượng bơm vào: $360 : 15$. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phép chia hết và phép chia có dư",
+          "kien_thuc": "Quan hệ giữa số bị chia, số chia, thương và số dư",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai số tự nhiên $a$ và $b$ khi chia cho $9$ có số dư lần lượt là $7$ và $5$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$a + b$ chia cho $9$ dư $12$.",
+            "$a + b + 6$ chia hết cho $9$.",
+            "Nếu $a > b$ thì $a - b$ chia cho $9$ dư $2$.",
+            "$2a$ chia cho $9$ dư $14$."
+          ],
+          "answer": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return ((A,B)=>[A.every(a=>B.every(b=>(a+b)%9===12)),A.every(a=>B.every(b=>(a+b+6)%9===0)),A.every(a=>B.every(b=>a<=b||(a-b)%9===2)),A.every(a=>2*a%9===14)])(rg(0,9).map(q=>9*q+7),rg(0,9).map(q=>9*q+5))})()",
+          "explanation": "a) Sai. Số dư phải nhỏ hơn số chia: $7 + 5 = 12 = 9 + 3$ nên $a + b$ chia cho $9$ dư $3$.\nb) Đúng. $a + b$ chia cho $9$ dư $3$, thêm $6$ được số chia hết cho $9$.\nc) Đúng. $a = 9q + 7$, $b = 9p + 5$ nên $a - b = 9 \\cdot (q - p) + 2$.\nd) Sai. $2a = 18q + 14 = 9 \\cdot (2q + 1) + 5$ nên số dư là $5$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nhân, chia",
+          "kien_thuc": "Vận dụng phép nhân, phép chia vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một rạp chiếu phim có $18$ hàng ghế, mỗi hàng $20$ ghế. Giá vé là $50$ nghìn đồng một vé. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Bán hết vé, rạp thu được $18$ triệu đồng.",
+            "Nếu thu được $15$ triệu đồng thì còn $60$ vé không bán được.",
+            "Nếu có $41$ ghế trống thì tiền vé thu được là $15\\,900$ nghìn đồng.",
+            "Muốn thu ít nhất $10$ triệu đồng thì chỉ cần bán đầy $9$ hàng ghế."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "[18*20*50===18000,360-15000/50===60,(360-41)*50===15900,9*20*50>=10000]",
+          "explanation": "a) Đúng. $18 \\cdot 20 = 360$ (ghế); $360 \\cdot 50 = 18\\,000$ (nghìn đồng), tức là $18$ triệu đồng.\nb) Đúng. Số vé đã bán là $15\\,000 : 50 = 300$; còn $360 - 300 = 60$ (vé).\nc) Sai. Số vé bán được là $360 - 41 = 319$; tiền thu được là $319 \\cdot 50 = 15\\,950$ (nghìn đồng).\nd) Sai. $9$ hàng có $180$ ghế, thu được $180 \\cdot 50 = 9\\,000$ (nghìn đồng), chưa đủ $10$ triệu đồng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Suy luận về tích, thương",
+          "kien_thuc": "Sự thay đổi của tích, thương; lập luận với phép nhân, phép chia",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tổng của hai số tự nhiên bằng $195$. Nếu chia số lớn cho số bé thì được thương là $4$ và số dư là $15$. Tìm số lớn.",
+          "answer": [
+            "159"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,194).map(b=>[b,195-b]).find(([b,a])=>a>b&&Math.floor(a/b)===4&&a%b===15)[1]})()",
+          "explanation": "Gọi số bé là $b$, số lớn là $4b + 15$. Tổng là $5b + 15 = 195$ nên $5b = 180$, $b = 36$. Số lớn là $195 - 36 = 159$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Tính nhẩm, tính hợp lí",
+          "kien_thuc": "Tính chất giao hoán, kết hợp, phân phối của phép nhân",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $B = 1 \\cdot 2 + 2 \\cdot 3 + 3 \\cdot 4 + \\ldots + 9 \\cdot 10$. Tính $B$.",
+          "answer": [
+            "330"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);return sum(rg(1,9).map(n=>n*(n+1)))})()",
+          "explanation": "Nhân cả hai vế với $3$ và viết $3 = (n + 2) - (n - 1)$: $3B = 1 \\cdot 2 \\cdot 3 + 2 \\cdot 3 \\cdot (4 - 1) + 3 \\cdot 4 \\cdot (5 - 2) + \\ldots + 9 \\cdot 10 \\cdot (11 - 8) = 9 \\cdot 10 \\cdot 11 = 990$. Vậy $B = 990 : 3 = 330$. Cũng có thể cộng trực tiếp: $2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 = 330$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Phép chia hết và phép chia có dư",
+          "kien_thuc": "Quan hệ giữa số bị chia, số chia, thương và số dư",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên khác $0$ mà khi chia cho $8$ thì được thương bằng số dư?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,200).filter(x=>Math.floor(x/8)===x%8).length})()",
+          "explanation": "Gọi số dư là $r$ thì $0 \\le  r < 8$ và số bị chia là $8r + r = 9r$. Số bị chia khác $0$ nên $r \\in  \\{1; 2; 3; 4; 5; 6; 7\\}$, có $7$ số: $9; 18; 27; 36; 45; 54; 63$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về nhân, chia",
+          "kien_thuc": "Vận dụng phép nhân, phép chia vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Đoàn du lịch có $50$ người cần thuê thuyền. Thuyền lớn chở được $8$ người, thuyền nhỏ chở được $5$ người, các thuyền đều phải ngồi đủ chỗ. Đoàn cần thuê bao nhiêu thuyền, biết có dùng cả hai loại thuyền?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,9).filter(a=>(50-8*a)>0&&(50-8*a)%5===0).map(a=>a+(50-8*a)/5)[0]})()",
+          "explanation": "Gọi số thuyền lớn là $a$, số thuyền nhỏ là $b$: $8a + 5b = 50$. Vì $5b$ và $50$ chia hết cho $5$ nên $8a$ chia hết cho $5$, suy ra $a = 5$ (vì $a \\ge  1$ và $8a < 50$). Khi đó $b = (50 - 40) : 5 = 2$. Đoàn cần $5 + 2 = 7$ thuyền."
+        }
+      ]
+    }
+  ]
+}

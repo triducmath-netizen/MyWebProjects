@@ -1,0 +1,315 @@
+@chapter Chương II. Số thực
+@topic Bài 6. Số vô tỉ. Căn bậc hai số học
+@file bai-06-so-vo-ti-can-bac-hai
+@slug bai06-so-vo-ti-can-bac-hai
+@hinh bai-06
+@t1 Nhận biết số vô tỉ, số hữu tỉ | Số vô tỉ
+@t2 Tính căn bậc hai số học | Căn bậc hai số học
+@t3 Tìm số khi biết căn bậc hai số học hoặc bình phương | Định nghĩa căn bậc hai số học
+@t4 Biểu thức chứa căn bậc hai số học | Tính toán với căn bậc hai số học
+@t5 Làm tròn căn bậc hai số học | Làm tròn số vô tỉ
+@t6 Bài toán thực tế về cạnh hình vuông, đường chéo | Vận dụng căn bậc hai số học
+
+## tb DBACBDCA nhận biết số vô tỉ, định nghĩa và cách tính căn bậc hai số học, bài toán tìm cạnh hình vuông.
+#NB t1 TD
+Q Số nào sau đây là số vô tỉ?
+* $\sqrt{7}$
+- $\sqrt{9}$
+- $0,(3)$
+- $-[5|2]$
+V [7,9,1/9,25/4].map(a=>!Number.isInteger(Math.sqrt(a*36)))
+E Số $7$ không là bình phương của một số tự nhiên nên $\sqrt{7}$ là số vô tỉ. Các số $\sqrt{9} = 3$; $0,(3) = [1|3]$; $-[5|2]$ là số hữu tỉ.
+#NB t3 TD
+Q Căn bậc hai số học của số $a$ không âm là
+* số $x$ không âm sao cho $x^2 = a$
+- số $x$ bất kì sao cho $x^2 = a$
+- số $x$ không âm sao cho $x = a^2$
+- số $x$ sao cho $2 · x = a$
+E Theo định nghĩa, căn bậc hai số học của số $a$ không âm, kí hiệu $\sqrt{a}$, là số $x$ không âm sao cho $x^2 = a$. Phương án @2 thiếu điều kiện $x$ không âm.
+#NB t2 TD
+Q Căn bậc hai số học của $0,49$ là
+* $0,7$
+- $-0,7$
+- $0,07$
+- $0,245$
+V 0.7*(Math.abs(0.7*0.7-0.49)<1e-9)
+E Vì $0,7 > 0$ và $0,7^2 = 0,49$ nên $\sqrt{0,49} = 0,7$. Phương án @2 là số âm nên không phải căn bậc hai số học.
+#TH t2 TD
+Q Cách viết nào sau đây đúng?
+* $\sqrt{[4|25]} = [2|5]$
+- $\sqrt{16} = -4$
+- $\sqrt{0,9} = 0,3$
+- $\sqrt{8} = 4$
+V [[4/25,2/5],[16,-4],[0.9,0.3],[8,4]].map(([a,x])=>x>=0&&ok(x*x,a))
+E Vì $[2|5] > 0$ và $(([2|5]))^2 = [4|25]$ nên phương án @1 đúng. Các phương án khác sai vì $\sqrt{16} = 4$; $0,3^2 = 0,09$; $4^2 = 16$.
+#TH t3 TD
+Q Số $x$ không âm thoả mãn $\sqrt{x} = 6$ là
+* $36$
+- $12$
+- $3$
+- $6$
+V 6*6
+E Theo định nghĩa căn bậc hai số học, $x = 6^2 = 36$. Phương án @2 do nhầm $6^2 = 6 · 2$.
+#TH t4 TD
+Q Cho $a = 25$ và $b = 9$. Giá trị của biểu thức $2 · \sqrt{a} - \sqrt{b}$ là
+* $7$
+- $41$
+- $4$
+- $13$
+V 2*Math.sqrt(25)-Math.sqrt(9)
+E Ta có $\sqrt{a} = 5$; $\sqrt{b} = 3$ nên biểu thức bằng $2 · 5 - 3 = 7$. Phương án @2 do lấy $2 · 25 - 9$, quên tính căn.
+#TH t1 TD
+Q Khẳng định nào sau đây sai?
+* Căn bậc hai số học của mọi số tự nhiên đều là số vô tỉ.
+- Số vô tỉ viết được dưới dạng số thập phân vô hạn không tuần hoàn.
+- Số $\sqrt{2}$ là số vô tỉ.
+- Số $\sqrt{0}$ là số hữu tỉ.
+E Phương án @1 sai, chẳng hạn $\sqrt{4} = 2$ là số hữu tỉ. Các phương án còn lại đúng; $\sqrt{0} = 0$ là số hữu tỉ.
+#TH t6 MH,TD tt
+Q Một sân chơi hình vuông có diện tích $196$ m². Độ dài mỗi cạnh của sân là
+N hình vuông đơn giản, không cần hình vẽ
+* $14$ m
+- $49$ m
+- $98$ m
+- $28$ m
+V Math.sqrt(196)
+E Độ dài cạnh hình vuông bằng căn bậc hai số học của diện tích: $\sqrt{196} = 14$ (m) vì $14^2 = 196$. Phương án @2 do chia diện tích cho $4$.
+#TH t4 TD
+Q Cho $a = \sqrt{36}$ và $b = \sqrt{[1|4]}$.
+- $a$ là số vô tỉ. || Ta có $a = \sqrt{36} = 6$ là số hữu tỉ.
++ $b = [1|2]$. || Vì $[1|2] > 0$ và $(([1|2]))^2 = [1|4]$.
++ $a · b = 3$. || Ta có $a · b = 6 · [1|2] = 3$.
+- $a + b = \sqrt{36 + [1|4]}$. || Ta có $a + b = 6,5$ mà $6,5^2 = 42,25$, khác $36,25$.
+V [!Number.isInteger(Math.sqrt(36)),Math.sqrt(1/4)===1/2,Math.sqrt(36)*Math.sqrt(1/4)===3,ok(6.5,Math.sqrt(36.25))]
+#TH t6 MH,GQ tt
+Q Một tấm thảm hình vuông có diện tích $6,25$ m².
++ Cạnh của tấm thảm dài $2,5$ m. || Vì $2,5^2 = 6,25$ nên cạnh dài $\sqrt{6,25} = 2,5$ (m).
++ Chu vi của tấm thảm là $10$ m. || Chu vi bằng $4 · 2,5 = 10$ (m).
+- Căn phòng hình vuông có diện tích gấp $4$ lần diện tích tấm thảm thì có cạnh dài gấp $4$ lần cạnh tấm thảm. || Diện tích phòng là $4 · 6,25 = 25$ (m²), cạnh phòng dài $\sqrt{25} = 5$ (m), chỉ gấp $2$ lần cạnh tấm thảm.
++ Một tấm thảm hình vuông khác có diện tích $5$ m² thì số đo cạnh (tính bằng mét) là số vô tỉ. || Cạnh dài $\sqrt{5}$ m; $5$ không là bình phương của một số tự nhiên nên $\sqrt{5}$ là số vô tỉ.
+V [Math.sqrt(6.25)===2.5,4*Math.sqrt(6.25)===10,Math.sqrt(25)===4*2.5,!Number.isInteger(Math.sqrt(5))]
+#TH t3 TD
+Q Tìm số dương $x$ biết $x^2 = 1,44$.
+A 1,2
+V Math.round(Math.sqrt(1.44)*1e9)/1e9
+E Vì $x > 0$ nên $x = \sqrt{1,44} = 1,2$ (do $1,2^2 = 1,44$).
+#TH t5 TD
+Q Biết $\sqrt{20} = 4,4721…$. Làm tròn $\sqrt{20}$ đến hàng phần mười.
+A 4,5
+V Math.round(Math.sqrt(20)*10)/10
+E Chữ số hàng phần trăm của $4,4721…$ là $7 > 5$ nên $\sqrt{20} ≈ 4,5$.
+#TH t1 TD
+Q Trong các số $\sqrt{4}$; $\sqrt{5}$; $\sqrt{[1|9]}$; $\sqrt{12}$; $\sqrt{1}$; $\sqrt{0,16}$, có bao nhiêu số vô tỉ?
+A 2
+V [4,5,1/9,12,1,0.16].filter(a=>{const t=Math.sqrt(a)*30;return Math.abs(t-Math.round(t))>1e-9}).length
+E Ta có $\sqrt{4} = 2$; $\sqrt{[1|9]} = [1|3]$; $\sqrt{1} = 1$; $\sqrt{0,16} = 0,4$ là số hữu tỉ. Hai số $5$ và $12$ không là bình phương của số tự nhiên nên $\sqrt{5}$; $\sqrt{12}$ là số vô tỉ. Vậy có $2$ số.
+#VD t6 MH,GQ tt
+Q Người ta lát kín nền một căn phòng có diện tích $15$ m² bằng đúng $60$ viên gạch hình vuông như nhau (coi mạch vữa không đáng kể). Cạnh của mỗi viên gạch dài bao nhiêu xăng-ti-mét?
+N chỉ cần diện tích, không cần hình vẽ
+A 50
+V Math.round(Math.sqrt(15/60)*100)
+E Diện tích mỗi viên gạch là $15 : 60 = 0,25$ (m²). Cạnh mỗi viên dài $\sqrt{0,25} = 0,5$ (m), tức là $50$ cm.
+
+## kha BCADDBAC vận dụng định nghĩa căn bậc hai số học để tìm số, tính biểu thức; bài toán về diện tích, đường chéo và chuyển động rơi.
+#NB t1 TD
+Q Số nào sau đây là số hữu tỉ?
+* $\sqrt{0,25}$
+- $\sqrt{10}$
+- $-\sqrt{3}$
+- $\sqrt{15}$
+V [0.25,10,3,15].map(a=>Number.isInteger(Math.sqrt(a)*2))
+E Ta có $\sqrt{0,25} = 0,5$ là số hữu tỉ. Các số $10$; $3$; $15$ không là bình phương của số tự nhiên nên căn bậc hai số học của chúng là số vô tỉ, do đó $-\sqrt{3}$ cũng là số vô tỉ.
+#TH t2 TD
+Q Cho $a = 5$ và $b = 3$. Số $\sqrt{a^2 - b^2}$ bằng
+* $4$
+- $2$
+- $16$
+- $8$
+V Math.sqrt(25-9)
+E Ta có $\sqrt{5^2 - 3^2} = \sqrt{25 - 9} = \sqrt{16} = 4$. Phương án @2 do lấy $5 - 3$.
+#TH t3 TD
+Q Số $x$ thoả mãn $\sqrt{x + 1} = 4$ là
+* $15$
+- $17$
+- $3$
+- $7$
+V 4*4-1
+E Theo định nghĩa, $x + 1 = 4^2 = 16$ nên $x = 15$. Phương án @3 do quên bình phương; phương án @4 do lấy $4 · 2 - 1$.
+#TH t4 TD
+Q Cho $a = 49$; $b = [4|9]$. Giá trị của biểu thức $\sqrt{a} - 3 · \sqrt{b}$ là
+* $5$
+- $6$
+- $1$
+- $9$
+V Math.round((7-3*2/3)*1e9)/1e9
+E Ta có $\sqrt{a} = 7$; $\sqrt{b} = [2|3]$ nên biểu thức bằng $7 - 3 · [2|3] = 7 - 2 = 5$.
+#VD t3 TD,GQ
+Q Số nguyên dương $n$ nhỏ nhất để $\sqrt{12 · n}$ là số tự nhiên là
+* $3$
+- $12$
+- $2$
+- $6$
+V [...Array(50).keys()].slice(1).find(n=>Number.isInteger(Math.sqrt(12*n)))
+E Ta có $12 · n = 2^2 · 3 · n$. Để $12 · n$ là bình phương của một số tự nhiên thì $n$ phải có thừa số $3$. Với $n = 3$: $\sqrt{36} = 6$. Phương án @2 cũng cho số tự nhiên nhưng không phải số nhỏ nhất.
+#VD t1 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ không vượt quá $30$ để $\sqrt{n}$ là số hữu tỉ?
+* $6$
+- $5$
+- $24$
+- $25$
+V [...Array(31).keys()].filter(n=>Number.isInteger(Math.sqrt(n))).length
+E $\sqrt{n}$ là số hữu tỉ khi $n$ là bình phương của một số tự nhiên: $n ∈ \{0; 1; 4; 9; 16; 25\}$. Vậy có $6$ số. Phương án @2 quên số $0$.
+#VD t6 MH,GQ tt
+Q Bác Sáu có hai mảnh ruộng hình vuông liền nhau như hình vẽ. Bác đổi hai mảnh đó lấy một mảnh ruộng hình vuông có diện tích bằng tổng diện tích của hai mảnh. Cạnh của mảnh ruộng mới dài
+F {u:16,p:{B:[8,0],C:[8,8],D:[0,8],E:[14,0],F:[14,6],G:[8,6],m:[0,0]},fill:['m B C D','B E F G'],sg:['m B','B C','C D','D m','B E','E F','F G'],dm:['m B 8_m -1.6','B E 6_m -1.6']}
+* $10$ m
+- $14$ m
+- $100$ m
+- $50$ m
+V Math.sqrt(64+36)
+E Tổng diện tích hai mảnh là $8^2 + 6^2 = 100$ (m²). Cạnh mảnh ruộng mới dài $\sqrt{100} = 10$ (m). Phương án @2 do cộng hai cạnh.
+#VD t4 TD,GQ
+Q Giá trị nhỏ nhất của biểu thức $A = \sqrt{x} + 3$ với $x$ là số không âm là
+* $3$
+- $0$
+- $4$
+- $9$
+V Math.min(...[0,0.25,1,4,9].map(x=>Math.sqrt(x)+3))
+E Vì $\sqrt{x} ≥ 0$ với mọi $x$ không âm nên $A ≥ 3$. Dấu bằng xảy ra khi $x = 0$. Vậy giá trị nhỏ nhất của $A$ là $3$.
+#TH t2 TD
+Q Cho $x = \sqrt{1[7|9]}$.
+- $x$ là số vô tỉ. || Ta có $1[7|9] = [16|9]$ nên $x = \sqrt{[16|9]} = [4|3]$ là số hữu tỉ.
++ $x = 1,(3)$. || Vì $x = [4|3] = 1,333… = 1,(3)$.
++ $x^2 = [16|9]$. || Theo định nghĩa, $x^2 = 1[7|9] = [16|9]$.
+- $x = 1 + \sqrt{[7|9]}$. || Nếu $x = [4|3]$ thì $x - 1 = [1|3]$, mà $(([1|3]))^2 = [1|9]$ khác $[7|9]$.
+V (()=>{const x=Math.sqrt(1+7/9);return [!ok(x*3,Math.round(x*3)),ok(x,1+3/9),ok(x*x,16/9),ok(x,1+Math.sqrt(7/9))]})()
+#VD t6 MH,GQ tt
+Q Màn hình của một chiếc ti vi có dạng hình chữ nhật dài $12$ dm, rộng $5$ dm. Biết rằng bình phương độ dài đường chéo của hình chữ nhật bằng tổng các bình phương độ dài hai cạnh kề nhau.
+F {u:26,p:{A:[0,0],B:[12,0],C:[12,5],D:[0,5]},sg:['A B','B C','C D','D A','A C'],dm:['A B 12_dm -1','B C 5_dm -1']}
++ Bình phương độ dài đường chéo (tính theo dm) của màn hình là $169$. || Ta có $12^2 + 5^2 = 144 + 25 = 169$.
+- Đường chéo của màn hình dài $17$ dm. || Đường chéo dài $\sqrt{169} = 13$ (dm). Số $17$ là tổng của hai cạnh.
+- Một màn hình hình vuông cạnh $1$ dm có độ dài đường chéo (tính theo dm) là số hữu tỉ. || Bình phương đường chéo là $1^2 + 1^2 = 2$ nên đường chéo dài $\sqrt{2}$ dm, là số vô tỉ.
++ Một màn hình dài $8$ dm, rộng $6$ dm có đường chéo ngắn hơn đường chéo của ti vi trên $3$ dm. || Đường chéo dài $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ (dm), ngắn hơn $13 - 10 = 3$ (dm).
+V [144+25===169,Math.sqrt(169)===17,Number.isInteger(Math.sqrt(2)),13-Math.sqrt(100)===3]
+#TH t2 TD
+Q Biết $a = 2^4 · 3^2$. Tính $\sqrt{a}$.
+A 12
+V Math.sqrt(16*9)
+E Ta có $a = (2^2 · 3)^2 = 12^2$ và $12 > 0$ nên $\sqrt{a} = 12$.
+#TH t3 TD
+Q Tìm số $x$ không âm biết $2 · \sqrt{x} - 5 = 3$.
+A 16
+V ((3+5)/2)**2
+E Ta có $2 · \sqrt{x} = 8$ nên $\sqrt{x} = 4$. Suy ra $x = 4^2 = 16$.
+#VD t6 MH,GQ tt
+Q Một vật rơi tự do, sau $t$ giây kể từ lúc bắt đầu rơi, vật rơi được khoảng $5 · t^2$ mét. Vật rơi từ độ cao $80$ m thì sau khoảng bao nhiêu giây sẽ chạm đất?
+A 4
+V Math.sqrt(80/5)
+E Khi vật chạm đất thì $5 · t^2 = 80$ nên $t^2 = 16$. Vì $t > 0$ nên $t = \sqrt{16} = 4$ (giây).
+#VDC t4 TD,GQ
+Q Có bao nhiêu số nguyên dương $x$ để $[12|\sqrt{x}]$ là số tự nhiên?
+A 6
+V [...Array(200).keys()].slice(1).filter(x=>{const t=12/Math.sqrt(x);return Math.abs(t-Math.round(t))<1e-9&&t>0.5}).length
+E Nếu $[12|\sqrt{x}] = k$ là số tự nhiên (khác $0$) thì $\sqrt{x} = [12|k]$ là số hữu tỉ. Vì $x$ là số nguyên dương nên $\sqrt{x}$ là số tự nhiên và là ước của $12$: $\sqrt{x} ∈ \{1; 2; 3; 4; 6; 12\}$. Vậy có $6$ giá trị của $x$.
+
+## gioi CADBACBD suy luận về số chính phương, điều kiện để căn bậc hai số học là số hữu tỉ, giá trị lớn nhất, nhỏ nhất và bài toán thực tế nhiều bước.
+#TH t1 TD
+Q Số nào sau đây là số hữu tỉ?
+* $\sqrt{3^2 · 5^4}$
+- $\sqrt{2^3 · 3^2}$
+- $\sqrt{5^3}$
+- $\sqrt{2 · 3^4}$
+V [9*625,72,125,162].map(a=>Number.isInteger(Math.sqrt(a)))
+E Ta có $3^2 · 5^4 = (3 · 5^2)^2 = 75^2$ nên $\sqrt{3^2 · 5^4} = 75$ là số hữu tỉ. Các số $2^3 · 3^2 = 72$; $5^3 = 125$; $2 · 3^4 = 162$ không là bình phương của số tự nhiên.
+#VD t3 TD,GQ
+Q Số $x$ không âm thoả mãn $\sqrt{\sqrt{x}} = 2$ là
+* $16$
+- $4$
+- $8$
+- $256$
+V (2*2)**2
+E Ta có $\sqrt{x} = 2^2 = 4$, suy ra $x = 4^2 = 16$. Phương án @2 mới là giá trị của $\sqrt{x}$.
+#VD t4 TD,GQ
+Q Biểu thức $B = 10 - \sqrt{x - 3}$ (với $x ≥ 3$) có giá trị lớn nhất là $M$, đạt được khi $x = x_0$. Giá trị của $M + x_0$ là
+* $13$
+- $10$
+- $3$
+- $7$
+V (()=>{let m=-99,t=0;for(let x=3;x<=30;x++){const b=10-Math.sqrt(x-3);if(b>m){m=b;t=x}}return m+t})()
+E Vì $\sqrt{x - 3} ≥ 0$ nên $B ≤ 10$. Dấu bằng xảy ra khi $x - 3 = 0$, tức là $x = 3$. Vậy $M = 10$; $x_0 = 3$ và $M + x_0 = 13$.
+#VD t2 TD,GQ
+Q Biết $S = 1 + 3 + 5 + … + 19$ là tổng các số lẻ từ $1$ đến $19$. Khi đó $\sqrt{S}$ bằng
+* $10$
+- $19$
+- $20$
+- $100$
+V Math.sqrt([...Array(10).keys()].reduce((s,k)=>s+2*k+1,0))
+E Tổng có $(19 - 1) : 2 + 1 = 10$ số hạng nên $S = (1 + 19) · 10 : 2 = 100$. Vậy $\sqrt{S} = 10$. Phương án @4 mới là $S$.
+#VD t1 TD,GQ
+Q Số nguyên dương $n$ nhỏ nhất để $\sqrt{2^3 · 3 · 5^2 · n}$ là số hữu tỉ là
+* $6$
+- $2$
+- $3$
+- $30$
+V [...Array(100).keys()].slice(1).find(n=>Number.isInteger(Math.sqrt(600*n)))
+E Vì $2^3 · 3 · 5^2 · n$ là số nguyên dương nên căn bậc hai số học của nó là số hữu tỉ khi nó là bình phương của một số tự nhiên. Các thừa số $2$ và $3$ đang có số mũ lẻ nên cần nhân thêm $2 · 3 = 6$. Khi đó $\sqrt{2^4 · 3^2 · 5^2} = 60$.
+#VD t6 MH,GQ tt
+Q Một vườn hoa hình vuông có diện tích $256$ m². Người ta làm lối đi rộng $1$ m bao quanh phía ngoài vườn như hình vẽ. Diện tích của cả vườn hoa và lối đi là
+F {u:13,p:{A:[0,0],B:[18,0],C:[18,18],D:[0,18],E:[1,1],F:[17,1],G:[17,17],H:[1,17],k:[17,18],l:[18,18]},fill:['A B C D'],sg:['A B','B C','C D','D A','E F','F G','G H','H E'],tx:[[9,9.8,'Vườn hoa'],[9,7.6,'256 m²']],dm:['k l 1_m 0.8']}
+* $324$ m²
+- $289$ m²
+- $320$ m²
+- $260$ m²
+V (Math.sqrt(256)+2)**2
+E Cạnh vườn hoa dài $\sqrt{256} = 16$ (m). Cả vườn và lối đi là hình vuông cạnh $16 + 2 · 1 = 18$ (m), diện tích $18^2 = 324$ (m²). Phương án @2 chỉ cộng thêm $1$ m vào cạnh; phương án @3 bỏ sót bốn góc.
+#VD t3 TD,GQ
+Q Cho hai số $x$, $y$ thoả mãn $\sqrt{x - 1} + (y + 2)^2 = 0$. Giá trị của $x + y$ là
+* $-1$
+- $1$
+- $3$
+- $-3$
+V 1+(-2)
+E Vì $\sqrt{x - 1} ≥ 0$ và $(y + 2)^2 ≥ 0$ nên tổng bằng $0$ chỉ khi $x - 1 = 0$ và $y + 2 = 0$. Suy ra $x = 1$; $y = -2$ và $x + y = -1$.
+#VD t4 TD,GQ
+Q Số tự nhiên $a$ thoả mãn $\sqrt{a + \sqrt{16}} = 5$ là
+* $21$
+- $9$
+- $29$
+- $1$
+V 25-Math.sqrt(16)
+E Ta có $\sqrt{16} = 4$ nên $\sqrt{a + 4} = 5$. Suy ra $a + 4 = 25$, $a = 21$. Phương án @2 do quên tính $\sqrt{16}$, lấy $25 - 16$.
+#VD t1 TD,GQ
+Q Xét các số $\sqrt{1}$; $\sqrt{2}$; $\sqrt{3}$; …; $\sqrt{100}$.
++ Có đúng $10$ số hữu tỉ. || $\sqrt{n}$ là số hữu tỉ khi $n$ là một trong các số $1^2$; $2^2$; …; $10^2$, có $10$ số.
++ Tổng các số hữu tỉ trong dãy bằng $55$. || Tổng là $1 + 2 + 3 + … + 10 = 55$.
+- Nếu $\sqrt{n}$ là số hữu tỉ thì $\sqrt{2 · n}$ cũng là số hữu tỉ. || Chẳng hạn $n = 1$: $\sqrt{1} = 1$ là số hữu tỉ nhưng $\sqrt{2}$ là số vô tỉ.
++ Số các số vô tỉ gấp $9$ lần số các số hữu tỉ. || Có $100 - 10 = 90$ số vô tỉ, $90 : 10 = 9$.
+V (()=>{const N=[...Array(100).keys()].map(k=>k+1),R=N.filter(n=>Number.isInteger(Math.sqrt(n)));return [R.length===10,R.reduce((s,n)=>s+Math.sqrt(n),0)===55,R.every(n=>Number.isInteger(Math.sqrt(2*n))),(100-R.length)===9*R.length]})()
+#VD t6 MH,GQ tt
+Q Bác Năm lát kín một nền nhà hình vuông có diện tích $36$ m² bằng $144$ viên gạch hình vuông như nhau, xếp thành các hàng và các cột thẳng đều (coi mạch vữa không đáng kể).
+- Cạnh của nền nhà dài $9$ m. || Cạnh nền nhà dài $\sqrt{36} = 6$ (m). Số $9$ do lấy $36 : 4$.
++ Mỗi hàng có $12$ viên gạch. || Nền nhà hình vuông nên số viên mỗi hàng bằng số hàng: $\sqrt{144} = 12$ (viên).
+- Mỗi viên gạch có cạnh dài $60$ cm. || Cạnh mỗi viên dài $6 : 12 = 0,5$ (m), tức là $50$ cm.
++ Nếu dùng loại gạch hình vuông cạnh $40$ cm thì cần $225$ viên. || Mỗi hàng có $6 : 0,4 = 15$ (viên) nên cần $15^2 = 225$ (viên).
+V [Math.sqrt(36)===9,Math.sqrt(144)===12,600/12===60,(600/40)**2===225]
+#VD t3 TD,GQ
+Q Tìm số $x$ không âm biết $(\sqrt{x} - 1)^2 = 25$.
+A 36
+V [...Array(200).keys()].find(x=>Math.abs((Math.sqrt(x)-1)**2-25)<1e-9)
+E Ta có $\sqrt{x} - 1 = 5$ hoặc $\sqrt{x} - 1 = -5$. Trường hợp thứ hai cho $\sqrt{x} = -4$, không xảy ra vì $\sqrt{x} ≥ 0$. Vậy $\sqrt{x} = 6$ và $x = 36$.
+#TH t5 TD
+Q Biết $\sqrt{30} = 5,4772…$. Làm tròn số $2 · \sqrt{30}$ với độ chính xác $0,05$.
+A 11
+V Math.round(2*Math.sqrt(30)*10)/10
+E Ta có $2 · \sqrt{30} = 2 · 5,4772… = 10,954…$. Độ chính xác $0,05$ là làm tròn đến hàng phần mười; chữ số hàng phần trăm là $5$ nên $2 · \sqrt{30} ≈ 11,0$, tức là $11$.
+#VD t6 MH,GQ tt
+Q Một mảnh đất hình chữ nhật có chiều dài gấp $3$ lần chiều rộng và có diện tích $147$ m². Cần bao nhiêu mét hàng rào để rào kín xung quanh mảnh đất?
+N hình chữ nhật đơn giản, học sinh tự lập hệ thức
+A 56
+V 8*Math.sqrt(147/3)
+E Gọi chiều rộng là $x$ (m), chiều dài là $3 · x$ (m). Ta có $3 · x^2 = 147$ nên $x^2 = 49$, $x = \sqrt{49} = 7$. Chiều dài là $21$ m. Cần $2 · (21 + 7) = 56$ (m) hàng rào.
+#VDC t4 TD,GQ
+Q Cho $x$ là bình phương của một số tự nhiên và $A = [\sqrt{x} + 5|\sqrt{x} + 1]$. Tính tổng tất cả các giá trị của $x$ để $A$ là số nguyên.
+A 10
+V [...Array(100).keys()].filter(k=>(k+5)%(k+1)===0).reduce((s,k)=>s+k*k,0)
+E Ta có $A = [(\sqrt{x} + 1) + 4|\sqrt{x} + 1] = 1 + [4|\sqrt{x} + 1]$. Vì $\sqrt{x}$ là số tự nhiên nên $\sqrt{x} + 1$ là ước nguyên dương của $4$: $\sqrt{x} + 1 ∈ \{1; 2; 4\}$. Suy ra $\sqrt{x} ∈ \{0; 1; 3\}$, $x ∈ \{0; 1; 9\}$. Tổng là $10$.

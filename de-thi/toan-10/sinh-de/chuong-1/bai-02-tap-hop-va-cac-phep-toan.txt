@@ -1,0 +1,312 @@
+@chapter Chương I. Mệnh đề và tập hợp
+@topic Bài 2. Tập hợp và các phép toán trên tập hợp
+@file bai-02-tap-hop-va-cac-phep-toan
+@slug bai02-tap-hop-va-cac-phep-toan
+@hinh bai-02
+@t1 Mô tả tập hợp, xác định phần tử và số phần tử | Tập hợp, tập rỗng
+@t2 Tập con và hai tập hợp bằng nhau | Tập hợp con, hai tập hợp bằng nhau
+@t3 Viết và đọc khoảng, đoạn, nửa khoảng trên trục số | Các tập hợp số, tập con thường dùng của tập số thực
+@t4 Tìm giao và hợp của hai tập hợp | Giao, hợp của hai tập hợp
+@t5 Tìm hiệu, phần bù | Hiệu của hai tập hợp, phần bù của tập con
+@t6 Bài toán thực tế giải bằng biểu đồ Ven | Vận dụng các phép toán trên tập hợp
+
+## tb CABDBCAD mô tả tập hợp, tập con, khoảng – đoạn – nửa khoảng, giao, hợp, hiệu, phần bù và biểu đồ Ven.
+#NB t1 TD
+Q Cho tập hợp $A = \{n ∈ ℕ \mid n$ là bội của $4, n < 17\}$. Viết tập hợp A bằng cách liệt kê các phần tử, ta được
+* $A = \{0; 4; 8; 12; 16\}$
+- $A = \{4; 8; 12; 16\}$
+- $A = \{0; 4; 8; 12\}$
+- $A = \{4; 8; 12\}$
+V (r=>['0,4,8,12,16','4,8,12,16','0,4,8,12','4,8,12'].map(s=>s===r))(ints(n=>n%4===0,0,16).join())
+E Các số tự nhiên là bội của $4$ và nhỏ hơn $17$ là $0; 4; 8; 12; 16$. Phương án @2 quên số $0$ cũng là bội của $4$; phương án @3 bỏ sót số $16$.
+#NB t3 GT
+Q Tập hợp $\{x ∈ ℝ \mid -3 ≤ x < 5\}$ là tập hợp nào sau đây?
+* $[-3; 5)$
+- $(-3; 5]$
+- $[-3; 5]$
+- $(-3; 5)$
+E Đầu mút $-3$ thuộc tập hợp nên dùng dấu “[”, đầu mút $5$ không thuộc tập hợp nên dùng dấu “)”. Vậy tập hợp là nửa khoảng $[-3; 5)$.
+#NB t5 GT
+Q Phần được tô màu trong biểu đồ Ven ở hình bên biểu diễn tập hợp nào sau đây?
+F ven2({to:'a'})
+* $A \setminus B$
+- $B \setminus A$
+- $A ∩ B$
+- $A ∪ B$
+E Phần được tô màu gồm các phần tử thuộc A nhưng không thuộc B nên biểu diễn hiệu $A \setminus B$.
+#TH t4 TD
+Q Cho hai tập hợp $A = \{1; 2; 4; 7; 9\}$ và $B = \{2; 3; 4; 9; 10\}$. Tập hợp $A ∩ B$ là
+* $\{2; 4; 9\}$
+- $\{1; 2; 3; 4; 7; 9; 10\}$
+- $\{1; 7\}$
+- $\{2; 4\}$
+V (r=>['2,4,9','1,2,3,4,7,9,10','1,7','2,4'].map(s=>s===r))([1,2,4,7,9].filter(x=>[2,3,4,9,10].includes(x)).join())
+E $A ∩ B$ gồm các phần tử thuộc cả A và B, đó là $2; 4; 9$. Phương án @2 là $A ∪ B$, phương án @3 là $A \setminus B$.
+#TH t2 TD
+Q Cho tập hợp $S = \{1; 3; 5; 7\}$. Tập hợp nào sau đây là tập con của S?
+* $\{1; 7\}$
+- $\{1; 2\}$
+- $\{0; 3; 5\}$
+- $\{3; 5; 9\}$
+V [[1,7],[1,2],[0,3,5],[3,5,9]].map(t=>t.every(x=>[1,3,5,7].includes(x)))
+E Mọi phần tử của $\{1; 7\}$ đều thuộc S nên $\{1; 7\} ⊂ S$. Các tập hợp còn lại lần lượt chứa $2$, $0$, $9$ không thuộc S.
+#TH t3 GT
+Q Phần không bị gạch trên trục số ở hình bên biểu diễn tập hợp nào sau đây?
+F truc([[-1,'(',4,']']])
+* $(-1; 4]$
+- $[-1; 4)$
+- $(-1; 4)$
+- $(-\infty; -1] ∪ (4; +\infty)$
+E Tại $-1$ là ngoặc tròn nên $-1$ không thuộc tập hợp; tại $4$ là ngoặc vuông nên $4$ thuộc tập hợp. Vậy tập hợp là $(-1; 4]$. Phương án @4 là phần bị gạch.
+#TH t4 TD
+Q Cho $A = [-2; 3)$ và $B = (1; 6]$. Tập hợp $A ∪ B$ là
+* $[-2; 6]$
+- $(1; 3)$
+- $[-2; 1]$
+- $[-2; 6)$
+V sol(x=>(x>=-2&&x<3)||(x>1&&x<=6),[x=>x>=-2&&x<=6,x=>x>1&&x<3,x=>x>=-2&&x<=1,x=>x>=-2&&x<6])
+E $A ∪ B$ gồm các số thực thuộc A hoặc thuộc B. Hai tập hợp có phần chung nên hợp của chúng là $[-2; 6]$. Phương án @2 là $A ∩ B$.
+#TH t6 GT,MH tt
+Q Biểu đồ Ven ở hình bên cho biết số học sinh của một lớp đăng kí học bơi và học đàn. Có bao nhiêu học sinh đăng kí ít nhất một trong hai môn đó?
+F ven2({A:'Học bơi',B:'Học đàn',so:['12','5','9']})
+* $26$
+- $21$
+- $31$
+- $5$
+V 12+5+9
+E Số học sinh đăng kí ít nhất một môn là số phần tử của hợp hai tập hợp: $12 + 5 + 9 = 26$. Phương án @2 quên những bạn đăng kí cả hai môn; phương án @3 tính những bạn đó hai lần.
+#TH t4 TD
+Q Cho $A = \{x ∈ ℤ \mid -2 ≤ x ≤ 3\}$ và $B = \{0; 1; 2; 3; 4; 5\}$. Xét tính đúng sai của các khẳng định sau:
++ Tập hợp A có $6$ phần tử. || $A = \{-2; -1; 0; 1; 2; 3\}$ nên $n(A) = 6$.
+- $A ∩ B = \{1; 2; 3\}$. || Số $0$ thuộc cả A và B nên $A ∩ B = \{0; 1; 2; 3\}$.
++ $A \setminus B = \{-2; -1\}$. || Các phần tử thuộc A nhưng không thuộc B là $-2$ và $-1$.
++ $A ∪ B$ có $8$ phần tử. || $A ∪ B = \{-2; -1; 0; 1; 2; 3; 4; 5\}$, có $8$ phần tử.
+V ((A,B)=>[A.length===6,eq(A.filter(x=>B.includes(x)),[1,2,3]),eq(A.filter(x=>!B.includes(x)),[-2,-1]),new Set([...A,...B]).size===8])([-2,-1,0,1,2,3],[0,1,2,3,4,5])
+#TH t6 MH,GQ tt
+Q Lớp 10B có $40$ học sinh, trong đó có $22$ bạn thích môn Toán, $18$ bạn thích môn Ngữ văn và $8$ bạn thích cả hai môn. Xét tính đúng sai của các khẳng định sau:
+- Có $40$ bạn thích ít nhất một trong hai môn. || Số bạn thích ít nhất một môn là $22 + 18 - 8 = 32$.
++ Có $14$ bạn thích môn Toán nhưng không thích môn Ngữ văn. || $22 - 8 = 14$.
++ Có $8$ bạn không thích môn nào trong hai môn đó. || $40 - 32 = 8$.
+- Có $22$ bạn chỉ thích đúng một trong hai môn. || Có $14$ bạn chỉ thích môn Toán và $18 - 8 = 10$ bạn chỉ thích môn Ngữ văn nên có $14 + 10 = 24$ bạn.
+V [22+18-8===40,22-8===14,40-(22+18-8)===8,22+18-2*8===22]
+#TH t1 TD
+Q Tập hợp $X = \{x ∈ ℤ \mid (x^2 - 9)(2x - 1) = 0\}$ có bao nhiêu phần tử?
+A 2
+V cnt(x=>(x*x-9)*(2*x-1)===0)
+E $(x^2 - 9)(2x - 1) = 0$ khi $x = 3$, $x = -3$ hoặc $x = \dfrac{1}{2}$. Vì $x ∈ ℤ$ nên loại $x = \dfrac{1}{2}$. Vậy $X = \{-3; 3\}$ có $2$ phần tử.
+#TH t5 TD
+Q Cho tập hợp $A = (-\infty; -3) ∪ [4; +\infty)$. Phần bù của A trong $ℝ$ chứa bao nhiêu số nguyên?
+A 7
+V cnt(x=>!(x<-3||x>=4))
+E Phần bù của A trong $ℝ$ là $ℝ \setminus A = [-3; 4)$. Các số nguyên thuộc $[-3; 4)$ là $-3; -2; -1; 0; 1; 2; 3$. Vậy có $7$ số nguyên.
+#VD t4 TD
+Q Cho $A = [-5; 2]$ và $B = (-1; 6)$. Tập hợp $A ∩ B$ chứa bao nhiêu số nguyên?
+A 3
+V cnt(x=>x>=-5&&x<=2&&x>-1&&x<6)
+E $A ∩ B = (-1; 2]$. Các số nguyên thuộc $(-1; 2]$ là $0; 1; 2$ (số $-1$ không thuộc B). Vậy có $3$ số nguyên.
+#TH t6 MH tt
+Q Một đoàn có $45$ khách du lịch, trong đó $28$ khách đi thăm bảo tàng, $25$ khách đi chợ đêm và khách nào cũng đến ít nhất một trong hai địa điểm này. Hỏi có bao nhiêu khách đến cả hai địa điểm?
+A 8
+V 28+25-45
+E Gọi A, B lần lượt là tập hợp các khách đi thăm bảo tàng, đi chợ đêm. Ta có $n(A ∪ B) = n(A) + n(B) - n(A ∩ B)$ nên $n(A ∩ B) = 28 + 25 - 45 = 8$.
+
+## kha BADCBDCA tìm tham số để tập con, giao khác rỗng; phần bù, trục số, đếm tập con và bài toán thực tế dùng biểu đồ Ven.
+#TH t2 GQ
+Q Cho hai tập hợp $A = \{3; m + 1\}$ và $B = \{7; n\}$ với $m$, $n$ là các số thực. Biết $A = B$, giá trị của $m + n$ bằng
+* $9$
+- $10$
+- $13$
+- $6$
+V (6)+(3)
+E Vì $A = B$ nên $7 ∈ A$, suy ra $m + 1 = 7$ hay $m = 6$; đồng thời $3 ∈ B$ nên $n = 3$. Vậy $m + n = 9$. Phương án @2 lấy nhầm $m = 7$.
+#TH t5 TD
+Q Cho $A = \{x ∈ ℕ \mid x < 8\}$ và $B = \{x ∈ ℕ \mid x$ là số nguyên tố, $x < 10\}$. Phần bù của B trong A là
+* $\{0; 1; 4; 6\}$
+- $\{1; 4; 6\}$
+- $\{0; 4; 6\}$
+- $\{0; 1; 4; 6; 8; 9\}$
+V (r=>['0,1,4,6','1,4,6','0,4,6','0,1,4,6,8,9'].map(s=>s===r))(ints(x=>!nt(x),0,7).join())
+E $A = \{0; 1; 2; …; 7\}$, $B = \{2; 3; 5; 7\}$. Vì $B ⊂ A$ nên phần bù của B trong A là $A \setminus B = \{0; 1; 4; 6\}$. Phương án @3 coi nhầm $1$ là số nguyên tố.
+#TH t3 TD
+Q Khẳng định nào sau đây đúng?
+* $ℤ ∩ ℚ = ℤ$
+- $ℕ ∪ ℤ = ℕ$
+- $ℚ ∩ ℝ = ℝ$
+- $ℤ \setminus ℕ = ∅$
+E Vì $ℤ ⊂ ℚ$ nên $ℤ ∩ ℚ = ℤ$. Vì $ℕ ⊂ ℤ$ nên $ℕ ∪ ℤ = ℤ$; vì $ℚ ⊂ ℝ$ nên $ℚ ∩ ℝ = ℚ$; còn $ℤ \setminus ℕ$ là tập hợp các số nguyên âm, khác rỗng.
+#VD t2 GQ
+Q Cho $A = [m; m + 3]$ và $B = (-2; 5)$. Tất cả các giá trị của tham số $m$ để $A ⊂ B$ là
+* $-2 < m < 2$
+- $-2 ≤ m ≤ 2$
+- $-2 < m < 5$
+- $-2 ≤ m < 2$
+V sol(m=>m>-2&&m+3<5,[m=>m>-2&&m<2,m=>m>=-2&&m<=2,m=>m>-2&&m<5,m=>m>=-2&&m<2])
+E $A ⊂ B$ khi và chỉ khi cả hai đầu mút $m$ và $m + 3$ của đoạn A đều thuộc khoảng $(-2; 5)$, tức là $m > -2$ và $m + 3 < 5$. Vậy $-2 < m < 2$. Phương án @2 sai vì khi $m = -2$ thì $-2 ∈ A$ nhưng $-2 ∉ B$.
+#TH t5 GT
+Q Phần được tô màu trong biểu đồ Ven ở hình bên biểu diễn tập hợp nào sau đây?
+F ven2({to:'ab'})
+* $(A ∪ B) \setminus (A ∩ B)$
+- $A ∪ B$
+- $B \setminus A$
+- $A \setminus B$
+E Phần được tô màu gồm các phần tử thuộc đúng một trong hai tập hợp, tức là thuộc $A ∪ B$ nhưng không thuộc $A ∩ B$. Phương án @4 chỉ là phần bên trái.
+#VD t4 GQ
+Q Cho $A = (-\infty; m)$ và $B = [3; +\infty)$. Tất cả các giá trị của tham số $m$ để $A ∩ B ≠ ∅$ là
+* $m > 3$
+- $m ≥ 3$
+- $m < 3$
+- $m ≤ 3$
+V [m=>m>3,m=>m>=3,m=>m<3,m=>m<=3].map(f=>[1,2,3,3.5,4,8].every(m=>f(m)===[...Array(400).keys()].some(i=>i/20<m&&i/20>=3)))
+E $A ∩ B$ gồm các số thực $x$ thoả mãn $3 ≤ x < m$. Tập hợp này khác rỗng khi và chỉ khi $m > 3$. Phương án @2 sai vì khi $m = 3$ thì $(-\infty; 3) ∩ [3; +\infty) = ∅$.
+#TH t3 GT
+Q Phần không bị gạch trên trục số ở hình bên biểu diễn tập hợp nào sau đây?
+F truc([[null,'',-1,']'],[2,'(',null,'']])
+* $(-\infty; -1] ∪ (2; +\infty)$
+- $(-\infty; -1) ∪ [2; +\infty)$
+- $(-1; 2]$
+- $[-1; 2)$
+E Phần không bị gạch gồm các số $x ≤ -1$ hoặc $x > 2$ nên là $(-\infty; -1] ∪ (2; +\infty)$. Phương án @3 là phần bị gạch.
+#VD t6 MH,GQ tt
+Q Khảo sát $50$ khách của một quán nước, có $32$ khách thích trà, $27$ khách thích cà phê và $6$ khách không thích cả hai loại đồ uống này. Số khách thích cả trà và cà phê là
+* $15$
+- $9$
+- $21$
+- $12$
+V 32+27-(50-6)
+E Số khách thích ít nhất một loại là $50 - 6 = 44$. Số khách thích cả hai loại là $32 + 27 - 44 = 15$. Phương án @2 lấy $32 + 27 - 50$, quên $6$ khách không thích loại nào.
+#VD t4 GQ,TD
+Q Cho $A = \{x ∈ ℝ \mid |x - 1| ≤ 3\}$ và $B = (2; +\infty)$. Xét tính đúng sai của các khẳng định sau:
++ $A = [-2; 4]$. || $|x - 1| ≤ 3$ khi $-3 ≤ x - 1 ≤ 3$, tức là $-2 ≤ x ≤ 4$.
+- $A ∩ B = [2; 4]$. || Vì $2 ∉ B$ nên $A ∩ B = (2; 4]$.
++ $A ∪ B = [-2; +\infty)$. || Hợp của $[-2; 4]$ và $(2; +\infty)$ là $[-2; +\infty)$.
++ $A \setminus B$ chứa đúng $5$ số nguyên. || $A \setminus B = [-2; 2]$, chứa các số nguyên $-2; -1; 0; 1; 2$.
+V ((A,B)=>[sol(A,[x=>x>=-2&&x<=4])[0],sol(x=>A(x)&&B(x),[x=>x>=2&&x<=4])[0],[-9,-2.5,-2,0,3,5,50].every(x=>(A(x)||B(x))===(x>=-2)),cnt(x=>A(x)&&!B(x))===5])(x=>Math.abs(x-1)<=3,x=>x>2)
+#TH t6 MH,GQ tt
+Q Khảo sát $100$ học sinh về việc sử dụng hai ứng dụng học tập M và N, có $62$ bạn dùng ứng dụng M, $45$ bạn dùng ứng dụng N và $20$ bạn dùng cả hai (hình bên). Xét tính đúng sai của các khẳng định sau:
+F ven2({A:'Ứng dụng M',B:'Ứng dụng N',so:['','20','','?']})
+- Có $107$ bạn dùng ít nhất một trong hai ứng dụng. || Có $62 + 45 - 20 = 87$ bạn; $107$ là do tính hai lần $20$ bạn dùng cả hai ứng dụng.
++ Có $42$ bạn chỉ dùng ứng dụng M. || $62 - 20 = 42$.
++ Có $13$ bạn không dùng ứng dụng nào trong hai ứng dụng đó. || $100 - 87 = 13$.
+- Có $87$ bạn chỉ dùng đúng một ứng dụng. || Có $42 + (45 - 20) = 42 + 25 = 67$ bạn.
+V [62+45-20===107,62-20===42,100-(62+45-20)===13,62+45-40===87]
+#VD t2 GQ
+Q Cho tập hợp $A = \{1; 2; 3; 4; 5\}$. Có bao nhiêu tập con của A chứa cả hai phần tử $1$ và $2$?
+A 8
+V [...Array(32).keys()].filter(k=>(k&1)&&(k&2)).length
+E Mỗi tập con cần tìm gồm $1$, $2$ và một số phần tử (có thể không có) lấy từ $\{3; 4; 5\}$, nên số tập con cần tìm bằng số tập con của $\{3; 4; 5\}$. Các tập con đó là $∅$; $\{3\}$; $\{4\}$; $\{5\}$; $\{3; 4\}$; $\{3; 5\}$; $\{4; 5\}$; $\{3; 4; 5\}$. Vậy có $8$ tập con.
+#VD t4 GQ
+Q Có bao nhiêu số nguyên $m$ để hai đoạn $[m; m + 2]$ và $[1; 6]$ có phần tử chung?
+A 8
+V cnt(m=>Math.max(m,1)<=Math.min(m+2,6))
+E Hai đoạn không có phần tử chung khi $m + 2 < 1$ hoặc $m > 6$, tức là $m < -1$ hoặc $m > 6$. Do đó hai đoạn có phần tử chung khi $-1 ≤ m ≤ 6$. Các số nguyên thoả mãn là $-1; 0; 1; …; 6$. Vậy có $8$ số.
+#TH t5 TD
+Q Gọi A là tập hợp các ước nguyên dương của $36$, B là tập hợp các số tự nhiên chia hết cho $3$. Tập hợp $A \setminus B$ có bao nhiêu phần tử?
+A 3
+V cnt(n=>36%n===0&&n%3!==0,1,36)
+E $A = \{1; 2; 3; 4; 6; 9; 12; 18; 36\}$. Các phần tử của A không chia hết cho $3$ là $1; 2; 4$. Vậy $A \setminus B = \{1; 2; 4\}$ có $3$ phần tử.
+#VD t6 MH,GQ tt
+Q Lớp 10D có $42$ học sinh, trong đó $4$ bạn không đăng kí câu lạc bộ nào trong hai câu lạc bộ Bóng rổ và Cờ vua. Số bạn chỉ đăng kí Bóng rổ gấp đôi số bạn đăng kí cả hai câu lạc bộ; số bạn chỉ đăng kí Cờ vua nhiều hơn số bạn đăng kí cả hai câu lạc bộ là $6$ bạn. Hỏi có bao nhiêu bạn đăng kí cả hai câu lạc bộ?
+A 8
+V ints(x=>2*x+x+(x+6)===42-4,0,40)[0]
+E Gọi $x$ là số bạn đăng kí cả hai câu lạc bộ. Số bạn chỉ đăng kí Bóng rổ là $2x$, chỉ đăng kí Cờ vua là $x + 6$. Số bạn đăng kí ít nhất một câu lạc bộ là $42 - 4 = 38$ nên $2x + x + (x + 6) = 38$, suy ra $4x = 32$ hay $x = 8$.
+
+## gioi DCABBADC tìm tham số trong quan hệ bao hàm, giao, hợp; đếm tập con; bài toán ba tập hợp và bài toán lớn nhất, nhỏ nhất.
+#VD t2 GQ
+Q Cho hai tập hợp khác rỗng $A = (m - 1; 4)$ và $B = (-2; 2m + 2)$. Tập hợp tất cả các giá trị của tham số $m$ để $A ⊂ B$ là
+* $[1; 5)$
+- $(1; 5)$
+- $[1; +\infty)$
+- $[-1; 5)$
+V sol(m=>m-1<4&&2*m+2>-2&&m-1>=-2&&2*m+2>=4,[m=>m>=1&&m<5,m=>m>1&&m<5,m=>m>=1,m=>m>=-1&&m<5])
+E Hai tập hợp khác rỗng khi $m - 1 < 4$ và $2m + 2 > -2$, tức là $-2 < m < 5$. Khi đó $A ⊂ B$ khi và chỉ khi $m - 1 ≥ -2$ và $2m + 2 ≥ 4$, tức là $m ≥ 1$. Vậy $1 ≤ m < 5$. Phương án @3 quên điều kiện A khác rỗng; phương án @2 loại nhầm $m = 1$ (khi đó $(0; 4) ⊂ (-2; 4)$).
+#VD t1 GQ
+Q Tập hợp tất cả các giá trị của tham số $m$ để tập hợp $X = \{x ∈ ℝ \mid (m - 1)x^2 + 2x + 1 = 0\}$ có đúng một phần tử là
+* $\{1; 2\}$
+- $\{2\}$
+- $\{1\}$
+- $\{0; 2\}$
+V (M=>[[1,2],[2],[1],[0,2]].map(t=>eq(t,M)))([-1,0,1,2,3].filter(m=>m===1||1-(m-1)===0))
+E Nếu $m = 1$ thì phương trình trở thành $2x + 1 = 0$, có đúng một nghiệm $x = -\dfrac{1}{2}$ (thoả mãn). Nếu $m ≠ 1$ thì phương trình bậc hai có đúng một nghiệm khi $\Delta' = 1 - (m - 1) = 0$, tức là $m = 2$. Vậy $m ∈ \{1; 2\}$. Phương án @2 bỏ sót trường hợp $m = 1$.
+#TH t5 GT
+Q Cho A và B là hai tập con của tập hợp E. Phần được tô màu trong biểu đồ Ven ở hình bên biểu diễn tập hợp nào sau đây?
+F ven2({E:'E',to:'nb'})
+* Phần bù của A trong E
+- Phần bù của B trong E
+- $B \setminus A$
+- Phần bù của $A ∪ B$ trong E
+E Phần được tô màu gồm tất cả các phần tử thuộc E nhưng không thuộc A nên là phần bù của A trong E. Phương án @3 thiếu phần nằm ngoài cả hai hình tròn.
+#VD t4 GQ
+Q Cho $A = (-\infty; m - 2]$ và $B = [2m + 1; +\infty)$. Tất cả các giá trị của tham số $m$ để $A ∪ B = ℝ$ là
+* $m ≤ -3$
+- $m < -3$
+- $m ≥ -3$
+- $m ≤ 1$
+V [m=>m<=-3,m=>m<-3,m=>m>=-3,m=>m<=1].map(f=>[-6,-4,-3.5,-3,-2.5,-1,0,1,2].every(m=>f(m)===[...Array(1601).keys()].every(i=>{const x=-20+i/40;return x<=m-2||x>=2*m+1})))
+E $A ∪ B = ℝ$ khi và chỉ khi không có số thực nào nằm giữa hai tập hợp, tức là $2m + 1 ≤ m - 2$ hay $m ≤ -3$. Khi $m = -3$ thì $A = (-\infty; -5]$, $B = [-5; +\infty)$ nên $A ∪ B = ℝ$, vì vậy phương án @2 bỏ sót giá trị $m = -3$.
+#VD t2 GQ
+Q Có bao nhiêu tập hợp X thoả mãn $\{1; 2\} ⊂ X ⊂ \{1; 2; 3; 4; 5; 6\}$?
+* $16$
+- $4$
+- $64$
+- $15$
+V [...Array(64).keys()].filter(k=>(k&1)&&(k&2)).length
+E Tập hợp X gồm $1$, $2$ và một số phần tử lấy từ $\{3; 4; 5; 6\}$. Mỗi phần tử $3; 4; 5; 6$ có hai khả năng (thuộc hoặc không thuộc X) nên có $2 · 2 · 2 · 2 = 16$ tập hợp X. Phương án @3 là số tập con của $\{1; 2; 3; 4; 5; 6\}$; phương án @4 bỏ sót một trường hợp, chẳng hạn $X = \{1; 2\}$.
+#VD t4 GQ
+Q Cho $A = [-4; 1]$ và $B = [-3; m]$ với $m > -3$. Có bao nhiêu số nguyên $m$ để $A ∪ B = A$?
+* $4$
+- $5$
+- $6$
+- $3$
+V cnt(m=>m>-3&&m<=1)
+E $A ∪ B = A$ khi và chỉ khi $B ⊂ A$, tức là $m ≤ 1$. Kết hợp với $m > -3$, ta được $-3 < m ≤ 1$, các số nguyên thoả mãn là $-2; -1; 0; 1$. Vậy có $4$ số. Phương án @2 tính cả $m = -3$; phương án @4 bỏ sót $m = 1$.
+#VD t3 GQ
+Q Tập hợp $\left\{x ∈ ℝ \mid \dfrac{1}{|x - 2|} > 2\right\}$ là
+* $\left(\dfrac{3}{2}; \dfrac{5}{2}\right) \setminus \{2\}$
+- $\left(\dfrac{3}{2}; \dfrac{5}{2}\right)$
+- $\left(-\infty; \dfrac{3}{2}\right) ∪ \left(\dfrac{5}{2}; +\infty\right)$
+- $\left(2; \dfrac{5}{2}\right)$
+V sol(x=>Math.abs(x-2)>1e-12&&1/Math.abs(x-2)>2+1e-9,[x=>x>1.5&&x<2.5&&Math.abs(x-2)>1e-12,x=>x>1.5&&x<2.5,x=>x<1.5||x>2.5,x=>x>2&&x<2.5])
+E Điều kiện $x ≠ 2$. Khi đó $\dfrac{1}{|x - 2|} > 2$ tương đương với $|x - 2| < \dfrac{1}{2}$, tức là $\dfrac{3}{2} < x < \dfrac{5}{2}$. Loại $x = 2$ ta được $\left(\dfrac{3}{2}; \dfrac{5}{2}\right) \setminus \{2\}$. Phương án @2 quên điều kiện $x ≠ 2$.
+#VD t6 MH,GQ tt
+Q Lớp 10E có $40$ học sinh, trong đó $30$ bạn thích bóng đá và $25$ bạn thích bơi lội. Số bạn thích cả hai môn ít nhất là
+* $15$
+- $25$
+- $10$
+- $5$
+V Math.min(...ints(x=>x<=25&&30+25-x<=40,0,40))
+E Gọi $x$ là số bạn thích cả hai môn. Số bạn thích ít nhất một môn là $30 + 25 - x$ và không vượt quá $40$ nên $55 - x ≤ 40$, suy ra $x ≥ 15$. Dấu bằng xảy ra khi bạn nào cũng thích ít nhất một môn. Phương án @2 là giá trị lớn nhất của $x$.
+#VD t4 GQ,TD
+Q Cho $A = [m; m + 4]$ và $B = [-2; 3)$ với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 0$ thì $A ∩ B = [0; 3)$. || Khi $m = 0$ thì $A = [0; 4]$ nên $A ∩ B = [0; 3)$.
+- Khi $m = 1$ thì $A \setminus B = (3; 5]$. || Khi $m = 1$ thì $A = [1; 5]$. Vì $3 ∉ B$ nên $3 ∈ A \setminus B$, do đó $A \setminus B = [3; 5]$.
++ $A ∩ B = ∅$ khi và chỉ khi $m < -6$ hoặc $m ≥ 3$. || $A ∩ B = ∅$ khi A nằm hoàn toàn bên trái B ($m + 4 < -2$, tức là $m < -6$) hoặc nằm hoàn toàn bên phải B ($m ≥ 3$).
+- Tồn tại giá trị của $m$ để $B ⊂ A$. || $B ⊂ A$ khi $m ≤ -2$ và $m + 4 ≥ 3$, tức là $m ≤ -2$ và $m ≥ -1$, không có giá trị nào thoả mãn.
+V ((A,B,X)=>[X.every(x=>(A(0,x)&&B(x))===(x>=0&&x<3)),X.every(x=>(A(1,x)&&!B(x))===(x>3&&x<=5)),X.every(m=>!X.some(x=>A(m,x)&&B(x))===(m<-6||m>=3)),X.some(m=>X.every(x=>!B(x)||A(m,x)))])((m,x)=>x>=m&&x<=m+4,x=>x>=-2&&x<3,[...Array(241).keys()].map(i=>(i-120)/8))
+#VD t6 MH,GQ tt
+Q Lớp 10G có $45$ học sinh. Có $23$ bạn tham gia câu lạc bộ Toán, $21$ bạn tham gia câu lạc bộ Văn, $21$ bạn tham gia câu lạc bộ Tiếng Anh; $11$ bạn tham gia cả Toán và Văn, $9$ bạn tham gia cả Toán và Tiếng Anh, $8$ bạn tham gia cả Văn và Tiếng Anh; $5$ bạn tham gia cả ba câu lạc bộ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F ven3({ten:['Toán','Văn','Tiếng Anh'],so:{abc:'5'},khung:true})
++ Có $6$ bạn tham gia câu lạc bộ Toán và Văn nhưng không tham gia câu lạc bộ Tiếng Anh. || $11 - 5 = 6$.
+- Có $3$ bạn chỉ tham gia câu lạc bộ Toán. || Trong $23$ bạn tham gia câu lạc bộ Toán có $6$ bạn chỉ thêm Văn, $9 - 5 = 4$ bạn chỉ thêm Tiếng Anh và $5$ bạn tham gia cả ba. Số bạn chỉ tham gia Toán là $23 - 6 - 4 - 5 = 8$.
++ Có $13$ bạn tham gia đúng hai câu lạc bộ. || $(11 - 5) + (9 - 5) + (8 - 5) = 6 + 4 + 3 = 13$.
++ Có $3$ bạn không tham gia câu lạc bộ nào trong ba câu lạc bộ đó. || Chỉ Toán $8$ bạn, chỉ Văn $21 - 6 - 3 - 5 = 7$ bạn, chỉ Tiếng Anh $21 - 4 - 3 - 5 = 9$ bạn. Số bạn tham gia ít nhất một câu lạc bộ là $8 + 7 + 9 + 13 + 5 = 42$, nên có $45 - 42 = 3$ bạn không tham gia.
+V [11-5===6,23-11-9+5===3,11+9+8-15===13,45-(23+21+21-11-9-8+5)===3]
+#VDC t4 GQ,TD
+Q Cho hai tập hợp khác rỗng $A = (m - 1; 4]$ và $B = (-2; 2m + 2)$ với $m$ là tham số. Có bao nhiêu số nguyên $m$ để $A ∩ B ≠ ∅$?
+A 6
+V cnt(m=>m-1<4&&2*m+2>-2&&Math.max(m-1,-2)<Math.min(4,2*m+2))
+E A khác rỗng khi $m - 1 < 4$ hay $m < 5$; B khác rỗng khi $2m + 2 > -2$ hay $m > -2$. Với $-2 < m < 5$, hai tập hợp có phần chung khi và chỉ khi $m - 1 < 2m + 2$ và $-2 < 4$, tức là $m > -3$ (luôn đúng khi $m > -2$). Vậy $-2 < m < 5$, các số nguyên thoả mãn là $-1; 0; 1; 2; 3; 4$, có $6$ số.
+#VD t2 GQ
+Q Cho tập hợp $A = \{1; 2; 3; 4; 5; 6; 7; 8\}$. Có bao nhiêu tập con của A gồm đúng hai phần tử và có tổng hai phần tử đó là số chẵn?
+A 12
+V tc(8,2,s=>(s[0]+s[1])%2===0)
+E Tổng hai số là số chẵn khi hai số cùng chẵn hoặc cùng lẻ. Với $\{2; 4; 6; 8\}$ có các tập con hai phần tử: $\{2; 4\}$; $\{2; 6\}$; $\{2; 8\}$; $\{4; 6\}$; $\{4; 8\}$; $\{6; 8\}$, tức là $6$ tập con. Tương tự với $\{1; 3; 5; 7\}$ cũng có $6$ tập con. Vậy có $6 + 6 = 12$ tập con.
+#VD t5 TD,GQ
+Q Cho $A = \{x ∈ ℤ \mid |x - 1| ≤ 4\}$ và $B = \{x ∈ ℝ \mid (x^2 - 4)(x^2 - 5x) = 0\}$. Tập hợp $A \setminus B$ có bao nhiêu phần tử?
+A 5
+V cnt(x=>Math.abs(x-1)<=4&&(x*x-4)*(x*x-5*x)!==0)
+E $|x - 1| ≤ 4$ khi $-3 ≤ x ≤ 5$ nên $A = \{-3; -2; -1; 0; 1; 2; 3; 4; 5\}$. Phương trình $(x^2 - 4)(x^2 - 5x) = 0$ có các nghiệm $-2; 2; 0; 5$ nên $B = \{-2; 0; 2; 5\}$. Vậy $A \setminus B = \{-3; -1; 1; 3; 4\}$ có $5$ phần tử.
+#VDC t6 MH,GQ tt
+Q Phỏng vấn $88$ khách du lịch về ba món ăn: phở, bún chả và bánh cuốn. Có $55$ khách thích phở, $48$ khách thích bún chả, $40$ khách thích bánh cuốn, trong đó có $12$ khách thích cả ba món. Biết rằng khách nào cũng thích ít nhất một trong ba món đó. Hỏi có bao nhiêu khách thích đúng hai món?
+A 31
+V ints(y=>(88-12-y)+2*y+3*12===55+48+40,0,88)[0]
+E Gọi $x$, $y$ lần lượt là số khách thích đúng một món, đúng hai món. Tổng số khách là $x + y + 12 = 88$ nên $x + y = 76$. Trong tổng $55 + 48 + 40 = 143$, khách thích đúng một món được tính một lần, đúng hai món được tính hai lần, cả ba món được tính ba lần nên $x + 2y + 3 · 12 = 143$, suy ra $x + 2y = 107$. Vậy $y = 107 - 76 = 31$.

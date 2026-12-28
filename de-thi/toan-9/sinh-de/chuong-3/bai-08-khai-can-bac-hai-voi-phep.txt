@@ -1,0 +1,325 @@
+@chapter Chương III. Căn bậc hai và căn bậc ba
+@topic Bài 8. Khai căn bậc hai với phép nhân và phép chia
+@file bai-08-khai-can-bac-hai-voi-phep
+@slug bai08-khai-can-bac-hai-voi-phep-nhan-chia
+@hinh bai-08
+@t1 Khai căn một tích, nhân các căn bậc hai | Căn A nhân căn B bằng căn AB với A, B không âm
+@t2 Khai căn một thương, chia các căn bậc hai | Căn A chia căn B bằng căn của A chia B
+@t3 Rút gọn biểu thức có điều kiện | Xét dấu của biến khi khai căn
+@t4 Phân tích và tính toán với hằng đẳng thức | Hiệu hai bình phương, biểu thức liên hợp
+@t5 Tìm giá trị của biến | Đẳng thức chứa căn thức, điều kiện xác định
+@t6 Bài toán thực tế | Công thức vật lí, kích thước màn hình, diện tích
+
+## tb ACDBCADB nhân, chia các căn bậc hai, khai căn một tích, một thương, rút gọn đơn giản có điều kiện và các công thức thực tế.
+#NB t1 TD
+Q Với $A ≥ 0$ và $B ≥ 0$, khẳng định nào sau đây đúng?
+* $\sqrt{A} · \sqrt{B} = \sqrt{AB}$
+- $\sqrt{A} + \sqrt{B} = \sqrt{A + B}$
+- $\sqrt{A} · \sqrt{B} = AB$
+- $\sqrt{A} - \sqrt{B} = \sqrt{A - B}$
+V [ok(sq(9)*sq(4),sq(36)),ok(sq(9)+sq(4),sq(13)),ok(sq(9)*sq(4),36),ok(sq(9)-sq(4),sq(5))]
+E Theo quy tắc nhân các căn bậc hai, $\sqrt{A} · \sqrt{B} = \sqrt{AB}$ với $A, B$ không âm. Không có quy tắc tương tự cho phép cộng và phép trừ, chẳng hạn $\sqrt{9} + \sqrt{4} = 5 ≠ \sqrt{13}$.
+#NB t2 TD bm
+Q Kết quả của phép tính $\sqrt{72} : \sqrt{2}$ là
+* $6$
+- $36$
+- $\sqrt{70}$
+- $12$
+V sq(72)/sq(2)
+E Ta có $\sqrt{72} : \sqrt{2} = \sqrt{72 : 2} = \sqrt{36} = 6$. Phương án @2 quên khai căn.
+#NB t1 TD bm
+Q Kết quả của phép tính $\sqrt{5} · \sqrt{45}$ là
+* $15$
+- $225$
+- $\sqrt{50}$
+- $9$
+V [ok(sq(5)*sq(45),15),ok(sq(5)*sq(45),225),ok(sq(5)*sq(45),sq(50)),ok(sq(5)*sq(45),9)]
+E Ta có $\sqrt{5} · \sqrt{45} = \sqrt{5 · 45} = \sqrt{225} = 15$. Phương án @3 cộng hai số dưới dấu căn là sai.
+#TH t3 TD,GQ
+Q Với $a ≥ 0$ và $b < 0$, biểu thức $\sqrt{16a^2b^2}$ được rút gọn thành
+* $-4ab$
+- $4ab$
+- $-16ab$
+- $4a^2b^2$
+V rg(x=>sq(16*x*x*4),[x=>-4*x*-2,x=>4*x*-2,x=>-16*x*-2,x=>4*x*x*4],[1,3,5])
+E Ta có $\sqrt{16a^2b^2} = \sqrt{16} · \sqrt{a^2} · \sqrt{b^2} = 4|a| · |b| = 4a · (-b) = -4ab$. Phương án @2 quên rằng $b < 0$.
+#TH t2 TD,GQ
+Q Với $a > 0$, biểu thức $\sqrt{75a^3} : \sqrt{3a}$ được rút gọn thành
+* $5a$
+- $25a^2$
+- $5a^2$
+- $25a$
+V rg(x=>sq(75*x**3)/sq(3*x),[x=>5*x,x=>25*x*x,x=>5*x*x,x=>25*x],[1,2,3.5])
+E Ta có $\sqrt{75a^3} : \sqrt{3a} = \sqrt{75a^3 : (3a)} = \sqrt{25a^2} = 5|a| = 5a$ vì $a > 0$.
+#TH t4 TD,GQ
+Q Với $x ≥ 0$ và $y ≥ 0$, biểu thức $\sqrt{xy} - 3\sqrt{x}$ được phân tích thành
+* $\sqrt{x}(\sqrt{y} - 3)$
+- $\sqrt{x}(y - 3)$
+- $\sqrt{y}(\sqrt{x} - 3)$
+- $x(\sqrt{y} - 3)$
+V rg(x=>sq(x*7)-3*sq(x),[x=>sq(x)*(sq(7)-3),x=>sq(x)*4,x=>sq(7)*(sq(x)-3),x=>x*(sq(7)-3)],[1,2,5])
+E Ta có $\sqrt{xy} = \sqrt{x} · \sqrt{y}$ nên $\sqrt{xy} - 3\sqrt{x} = \sqrt{x}(\sqrt{y} - 3)$.
+#TH t6 MH,GQ tt
+Q Hiệu điện thế $U$ (V), công suất $P$ (W) và điện trở $R$ ($Ω$) của một bếp điện liên hệ theo công thức $U = \sqrt{PR}$. Nếu $P$ tăng gấp $18$ lần và $R$ giảm $2$ lần thì $U$
+* tăng gấp $3$ lần
+- tăng gấp $9$ lần
+- tăng gấp $6$ lần
+- tăng gấp $36$ lần
+V [3,9,6,36].map(k=>ok(sq(18/2),k))
+E Hiệu điện thế mới là $\sqrt{18P · \dfrac{R}{2}} = \sqrt{9PR} = 3\sqrt{PR} = 3U$. Phương án @2 quên khai căn số $9$.
+#TH t6 MH,GQ tt
+Q Một mảnh đất hình chữ nhật dài $\sqrt{98}$ m, rộng $\sqrt{8}$ m (hình vẽ). Người ta đổi mảnh đất này lấy một mảnh đất hình vuông có cùng diện tích. Diện tích mảnh đất hình vuông là
+F {u:26,p:{A:[0,0],B:[9.9,0],C:[9.9,2.83],D:[0,2.83]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['D C √98_m 0.8','B C √8_m -0.8']}
+* $28$ m$^2$
+- $784$ m$^2$
+- $14$ m$^2$
+- $106$ m$^2$
+V sq(98)*sq(8)
+E Diện tích hình chữ nhật là $\sqrt{98} · \sqrt{8} = \sqrt{784} = 28$ (m$^2$), cũng là diện tích mảnh đất hình vuông. Phương án @2 quên khai căn, phương án @4 cộng hai số dưới dấu căn.
+#TH t2 TD,GQ
+Q Cho $a > 0$. Xét tính đúng sai của các khẳng định sau:
++ $\sqrt{\dfrac{a^2}{9}} = \dfrac{a}{3}$. || $\sqrt{\dfrac{a^2}{9}} = \dfrac{\sqrt{a^2}}{\sqrt{9}} = \dfrac{a}{3}$ vì $a > 0$.
+- $\sqrt{a} · \sqrt{4a} = 4a$. || $\sqrt{a} · \sqrt{4a} = \sqrt{4a^2} = 2a$.
++ $a · \sqrt{\dfrac{7}{a^2}} = \sqrt{7}$. || $a · \sqrt{\dfrac{7}{a^2}} = a · \dfrac{\sqrt{7}}{a} = \sqrt{7}$ vì $a > 0$.
+- $\sqrt{a^2 + 9} = a + 3$. || Không khai căn từng số hạng của một tổng; $(a + 3)^2 = a^2 + 6a + 9 ≠ a^2 + 9$ khi $a > 0$.
+V [[x=>sq(x*x/9),x=>x/3],[x=>sq(x)*sq(4*x),x=>4*x],[x=>x*sq(7/x/x),x=>sq(7)],[x=>sq(x*x+9),x=>x+3]].map(p=>[1,2,5].every(x=>ok(p[0](x),p[1](x))))
+#TH t6 MH,GQ tt
+Q Vận tốc $v$ (m/s) của một vật đang bay được tính bởi công thức $v = \sqrt{\dfrac{2E}{m}}$, trong đó $E$ (J) là động năng, $m$ (kg) là khối lượng của vật. Xét tính đúng sai của các khẳng định sau:
++ Vật nặng $2$ kg có động năng $49$ J thì bay với vận tốc $7$ m/s. || $v = \sqrt{\dfrac{2 · 49}{2}} = \sqrt{49} = 7$.
++ Nếu động năng tăng gấp $4$ lần (khối lượng không đổi) thì vận tốc tăng gấp đôi. || $\sqrt{\dfrac{2 · 4E}{m}} = \sqrt{4} · \sqrt{\dfrac{2E}{m}} = 2v$.
+- Hai vật có cùng động năng thì vật nặng gấp $9$ lần có vận tốc gấp $3$ lần. || $\sqrt{\dfrac{2E}{9m}} = \dfrac{v}{3}$, vận tốc chỉ bằng $\dfrac{1}{3}$.
+- Vật nặng $0,5$ kg bay với vận tốc $8$ m/s có động năng $32$ J. || $8^2 = \dfrac{2E}{0,5} = 4E$ nên $E = 16$ (J).
+V (v=>[ok(v(49,2),7),ok(v(4*5,3),2*v(5,3)),ok(v(5,27),3*v(5,3)),ok(v(32,0.5),8)])((E,m)=>sq(2*E/m))
+#TH t4 TD,GQ
+Q Biết $(\sqrt{11} + a)(\sqrt{11} - a) = 2$ với $a > 0$. Tìm giá trị của $a$.
+A 3
+V sq(11-2)
+E Ta có $(\sqrt{11})^2 - a^2 = 2$, hay $11 - a^2 = 2$, suy ra $a^2 = 9$. Vì $a > 0$ nên $a = 3$.
+#TH t5 TD,GQ
+Q Tìm $x$ biết $\sqrt{2x} · \sqrt{8} = 12$.
+A 9
+V 144/16
+E Điều kiện: $x ≥ 0$. Ta có $\sqrt{16x} = 12$, hay $4\sqrt{x} = 12$, suy ra $\sqrt{x} = 3$, $x = 9$ (thoả mãn).
+#VD t3 TD,GQ
+Q Với $a > 0$, biểu thức $\dfrac{\sqrt{32a} + \sqrt{50a}}{\sqrt{2a}}$ có giá trị không đổi. Tìm giá trị đó.
+A 9
+V (sq(32*3)+sq(50*3))/sq(6)
+E Ta có $\dfrac{\sqrt{32a}}{\sqrt{2a}} + \dfrac{\sqrt{50a}}{\sqrt{2a}} = \sqrt{16} + \sqrt{25} = 4 + 5 = 9$.
+#VD t6 MH,GQ tt
+Q Màn hình một chiếc ti vi hình chữ nhật có tỉ lệ chiều dài và chiều rộng là $4 : 3$, độ dài đường chéo là $55$ inch (hình vẽ). Chiều dài của màn hình là bao nhiêu inch?
+F {u:26,p:{A:[0,0],B:[8,0],C:[8,6],D:[0,6]},fill:['A B C D'],sg:['A B','B C','C D','D A','A C'],an:['A B C v'],dm:['D C 4x 0.7','B C 3x -0.7'],tx:[[3,3.9,'55 inch']]}
+A 44
+V 4*55/sq(16+9)
+E Gọi chiều dài là $4x$, chiều rộng là $3x$ (inch, $x > 0$). Độ dài đường chéo là $\sqrt{(4x)^2 + (3x)^2} = \sqrt{25x^2} = 5x$. Ta có $5x = 55$, $x = 11$. Chiều dài là $4 · 11 = 44$ (inch).
+
+## kha BDACDBAC rút gọn biểu thức chứa tích, thương các căn thức có điều kiện dấu, hằng đẳng thức hiệu hai bình phương, tìm giá trị của biến và các công thức vật lí, hình học.
+#TH t3 TD,GQ
+Q Với $a < 0$ và $b < 0$, biểu thức $\sqrt{3ab^3} · \sqrt{12ab}$ được rút gọn thành
+* $-6ab^2$
+- $6ab^2$
+- $6a^2b^4$
+- $36ab^2$
+V rg(x=>sq(3*x*-8)*sq(12*x*-2),[x=>-6*x*4,x=>6*x*4,x=>6*x*x*16,x=>36*x*4],[-1,-2,-3])
+E Ta có $\sqrt{3ab^3} · \sqrt{12ab} = \sqrt{36a^2b^4} = 6|a|b^2 = -6ab^2$ vì $a < 0$. Phương án @2 quên xét dấu của $a$.
+#TH t2 TD,GQ
+Q Với $x > 1$, biểu thức $(x^2 - 1) · \sqrt{\dfrac{9}{(x - 1)^2}}$ được rút gọn thành
+* $3(x + 1)$
+- $3(x - 1)$
+- $9(x + 1)$
+- $-3(x + 1)$
+V rg(x=>(x*x-1)*sq(9/(x-1)**2),[x=>3*(x+1),x=>3*(x-1),x=>9*(x+1),x=>-3*(x+1)],[2,3,5])
+E Vì $x > 1$ nên $\sqrt{\dfrac{9}{(x - 1)^2}} = \dfrac{3}{|x - 1|} = \dfrac{3}{x - 1}$. Do đó biểu thức bằng $(x - 1)(x + 1) · \dfrac{3}{x - 1} = 3(x + 1)$.
+#TH t4 TD,GQ
+Q Với $x ≥ 0$ và $x ≠ 9$, biểu thức $\dfrac{x - 9}{\sqrt{x} - 3}$ bằng
+* $\sqrt{x} + 3$
+- $\sqrt{x} - 3$
+- $x + 3$
+- $\sqrt{x} + 9$
+V rg(x=>(x-9)/(sq(x)-3),[x=>sq(x)+3,x=>sq(x)-3,x=>x+3,x=>sq(x)+9],[1,4,20])
+E Ta có $x - 9 = (\sqrt{x})^2 - 3^2 = (\sqrt{x} - 3)(\sqrt{x} + 3)$ nên biểu thức bằng $\sqrt{x} + 3$.
+#TH t1 TD,GQ
+Q Bạn Vuông viết: "$\sqrt{(-4)^2 · (-9)^2} = (-4) · (-9) = 36$ vì $\sqrt{(-4)^2} = -4$ và $\sqrt{(-9)^2} = -9$". Nhận xét nào đúng?
+* Kết quả $36$ đúng nhưng lập luận sai
+- Cả kết quả và lập luận đều đúng
+- Kết quả sai, kết quả đúng là $-36$
+- Kết quả sai, kết quả đúng là $6$
+V [ok(sq(16*81),36)&&!ok(sq(16),-4),false,ok(sq(16*81),-36),ok(sq(16*81),6)]
+E Ta có $\sqrt{(-4)^2} = |-4| = 4$ và $\sqrt{(-9)^2} = 9$ nên lập luận sai. Tuy nhiên $\sqrt{(-4)^2 · (-9)^2} = 4 · 9 = 36$ nên kết quả vẫn đúng.
+#VD t4 TD,GQ
+Q Với $a ≥ 0$, $b ≥ 0$, biểu thức $a + b - 2\sqrt{ab} - 4$ được phân tích thành
+* $(\sqrt{a} - \sqrt{b} - 2)(\sqrt{a} - \sqrt{b} + 2)$
+- $(\sqrt{a} + \sqrt{b} - 2)(\sqrt{a} + \sqrt{b} + 2)$
+- $(\sqrt{a} - \sqrt{b} - 2)^2$
+- $(a - b - 2)(a - b + 2)$
+V rg(x=>x+3-2*sq(3*x)-4,[x=>(sq(x)-sq(3)-2)*(sq(x)-sq(3)+2),x=>(sq(x)+sq(3)-2)*(sq(x)+sq(3)+2),x=>(sq(x)-sq(3)-2)**2,x=>(x-5)*(x-1)],[1,2,7])
+E Ta có $a + b - 2\sqrt{ab} = (\sqrt{a} - \sqrt{b})^2$. Do đó biểu thức bằng $(\sqrt{a} - \sqrt{b})^2 - 2^2 = (\sqrt{a} - \sqrt{b} - 2)(\sqrt{a} - \sqrt{b} + 2)$.
+#VD t5 TD,GQ
+Q Tổng các giá trị của $x$ thoả mãn $\sqrt{x - 2} · \sqrt{x + 2} = \sqrt{12}$ là
+* $4$
+- $0$
+- $8$
+- $-4$
+V tong(ints(x=>x>=2&&x*x-4===12))
+M Phải đối chiếu điều kiện xác định để loại giá trị âm.
+E Điều kiện: $x - 2 ≥ 0$ và $x + 2 ≥ 0$, tức là $x ≥ 2$. Ta có $\sqrt{x^2 - 4} = \sqrt{12}$ nên $x^2 = 16$, $x = 4$ hoặc $x = -4$ (loại). Tổng bằng $4$. Phương án @2 quên loại $x = -4$.
+#TH t6 MH,GQ tt
+Q Một viên gạch lớn hình vuông có diện tích gấp $6,25$ lần diện tích một viên gạch nhỏ cũng hình vuông (hình vẽ). Cạnh viên gạch lớn gấp cạnh viên gạch nhỏ
+F {u:26,p:{A:[0,0],B:[5,0],C:[5,5],D:[0,5],E:[7,0],F:[9,0],G:[9,2],H:[7,2]},fill:['A B C D','E F G H'],sg:['A B','B C','C D','D A','E F','F G','G H','H E']}
+* $2,5$ lần
+- $6,25$ lần
+- $3,125$ lần
+- $25$ lần
+V sq(6.25)
+E Gọi cạnh viên gạch nhỏ là $a$, diện tích của nó là $a^2$. Cạnh viên gạch lớn là $\sqrt{6,25a^2} = \sqrt{6,25} · \sqrt{a^2} = 2,5a$. Phương án @3 lấy một nửa của $6,25$ là sai.
+#VD t6 MH,GQ tt
+Q Một ngân hàng tính số tiền sau hai năm từ $a$ triệu đồng ban đầu là $a(1 + r)^2$, với $r$ là lãi suất mỗi năm. Gửi $200$ triệu đồng, sau hai năm nhận được $224,72$ triệu đồng. Lãi suất mỗi năm là
+* $6\%$
+- $12,36\%$
+- $6,18\%$
+- $5,3\%$
+V 100*(sq(224.72/200)-1)
+E Ta có $(1 + r)^2 = \dfrac{224,72}{200} = 1,1236$. Vì $1 + r > 0$ nên $1 + r = \sqrt{1,1236} = 1,06$, suy ra $r = 0,06 = 6\%$. Phương án @3 lấy tổng phần trăm lãi chia đôi là sai.
+#VD t3 TD,GQ
+Q Cho biểu thức $P = \dfrac{\sqrt{x^3} - \sqrt{x}}{\sqrt{x}}$ với $x > 0$. Xét tính đúng sai của các khẳng định sau:
++ $\sqrt{x^3} = x\sqrt{x}$. || $\sqrt{x^3} = \sqrt{x^2 · x} = \sqrt{x^2} · \sqrt{x} = x\sqrt{x}$ vì $x > 0$.
++ $P = x - 1$. || $P = \dfrac{\sqrt{x}(x - 1)}{\sqrt{x}} = x - 1$.
+- $P > 0$ với mọi $x > 0$. || Khi $x = 0,5$ thì $P = -0,5 < 0$.
++ $P$ nhận giá trị nguyên khi và chỉ khi $x$ là số nguyên dương. || $P = x - 1$ nguyên khi $x$ nguyên, kết hợp $x > 0$ thì $x$ là số nguyên dương.
+V (P=>[[1,2,5].every(x=>ok(sq(x**3),x*sq(x))),[1,2,5].every(x=>ok(P(x),x-1)),[0.5,2].every(x=>P(x)>0),day(1,40).every(k=>(Math.abs(P(k/4)-Math.round(P(k/4)))<1e-9)===(k%4===0))])(x=>(sq(x**3)-sq(x))/sq(x))
+M Có biến $x$, phải rút gọn rồi mới xét từng ý.
+#VD t6 MH,GQ tt
+Q Tần số dao động $f$ của một dây đàn tính theo lực căng $T$ và hệ số $k$ (phụ thuộc loại dây) là $f = k\sqrt{T}$. Với một dây, khi $T = 64$ thì $f = 440$. Xét tính đúng sai của các khẳng định sau:
++ Hệ số $k$ của dây đàn đó bằng $55$. || $440 = k\sqrt{64} = 8k$ nên $k = 55$.
+- Khi lực căng tăng gấp đôi thì tần số tăng gấp đôi. || $k\sqrt{2T} = \sqrt{2} · k\sqrt{T}$, tần số chỉ tăng $\sqrt{2}$ lần.
++ Khi $T = 81$ thì $f = 495$. || $f = 55 · 9 = 495$.
+- Để tần số giảm một nửa thì lực căng còn $32$. || $f = 220$ khi $\sqrt{T} = 4$, tức là $T = 16$.
+V (f=>[ok(f(64),440),ok(f(128),2*f(64)),ok(f(81),495),ok(f(32),220)])(T=>55*sq(T))
+#TH t1 TD,GQ
+Q Có bao nhiêu số nguyên dương $n$ nhỏ hơn $100$ để $\sqrt{3} · \sqrt{n}$ là số nguyên?
+A 5
+V cnt(n=>n<100&&n>0&&Number.isInteger(rd(sq(3*n),6)),1,99)
+M Phải tìm các số $n$ để $3n$ là số chính phương rồi đếm.
+E Ta có $\sqrt{3} · \sqrt{n} = \sqrt{3n}$. Để $3n$ là số chính phương thì $n = 3k^2$ với $k$ nguyên dương. $3k^2 < 100$ khi $k^2 < 33,3$, tức là $k ∈ \{1; 2; 3; 4; 5\}$. Có $5$ số: $3; 12; 27; 48; 75$.
+#VD t2 TD,GQ
+Q Với $a > 0$, $b > 0$, rút gọn biểu thức $\dfrac{\sqrt{49a} + 3\sqrt{ab^2}}{\sqrt{a}} - 3b$ ta được một số. Tìm số đó.
+A 7
+V (sq(49*2)+3*sq(2*25))/sq(2)-15
+E Ta có $\sqrt{49a} = 7\sqrt{a}$, $\sqrt{ab^2} = b\sqrt{a}$. Biểu thức bằng $\dfrac{7\sqrt{a} + 3b\sqrt{a}}{\sqrt{a}} - 3b = 7 + 3b - 3b = 7$.
+#VD t4 TD,GQ
+Q Biết $(\sqrt{5} + \sqrt{2})^2 = 7 + 2\sqrt{m}$ và $(\sqrt{5} - \sqrt{2})(\sqrt{5} + \sqrt{2}) = n$. Tính $m + n$.
+A 13
+V 10+3
+E Ta có $(\sqrt{5} + \sqrt{2})^2 = 5 + 2\sqrt{5} · \sqrt{2} + 2 = 7 + 2\sqrt{10}$ nên $m = 10$. Lại có $n = 5 - 2 = 3$. Vậy $m + n = 13$.
+#VD t6 MH,GQ tt
+Q Một cánh buồm hình tam giác vuông có hai cạnh góc vuông là $\sqrt{18}$ m và $\sqrt{32}$ m (hình vẽ). Diện tích cánh buồm là bao nhiêu mét vuông?
+F {u:40,p:{A:[0,0,'sw'],B:[4.24,0,'se'],C:[0,5.66,'n']},fill:['A B C'],sg:['A B','B C','C A'],an:['B A C v'],tx:[[2.1,-0.35,'√18 m'],[-0.7,2.8,'√32 m']]}
+A 12
+V sq(18)*sq(32)/2
+E Diện tích là $\dfrac{1}{2} · \sqrt{18} · \sqrt{32} = \dfrac{1}{2}\sqrt{18 · 32} = \dfrac{1}{2}\sqrt{576} = \dfrac{1}{2} · 24 = 12$ (m$^2$).
+
+## gioi CABDADCB rút gọn biểu thức nhiều biến, phân tích thành nhân tử chứa căn, tìm giá trị nguyên, giá trị lớn nhất, đẳng thức chứa căn và bài toán thực tế có công thức căn bậc hai.
+#TH t3 TD,GQ
+Q Với $a ≥ b > 0$, biểu thức $\sqrt{5(a^2 - b^2)} · \sqrt{\dfrac{20}{a + b}}$ được rút gọn thành
+* $10\sqrt{a - b}$
+- $10(a - b)$
+- $100\sqrt{a - b}$
+- $10\sqrt{a + b}$
+V rg(x=>sq(5*(x*x-4))*sq(20/(x+2)),[x=>10*sq(x-2),x=>10*(x-2),x=>100*sq(x-2),x=>10*sq(x+2)],[2.5,4,7])
+E Ta có tích bằng $\sqrt{5(a - b)(a + b) · \dfrac{20}{a + b}} = \sqrt{100(a - b)} = 10\sqrt{a - b}$.
+#TH t4 TD,GQ
+Q Với $x ≥ 0$, biểu thức $\dfrac{x\sqrt{x} + 8}{x - 2\sqrt{x} + 4}$ được rút gọn thành
+* $\sqrt{x} + 2$
+- $\sqrt{x} - 2$
+- $x + 2$
+- $\sqrt{x} + 4$
+V rg(x=>(x*sq(x)+8)/(x-2*sq(x)+4),[x=>sq(x)+2,x=>sq(x)-2,x=>x+2,x=>sq(x)+4],[0.5,2,5])
+E Ta có $x\sqrt{x} + 8 = (\sqrt{x})^3 + 2^3 = (\sqrt{x} + 2)(x - 2\sqrt{x} + 4)$. Vậy biểu thức bằng $\sqrt{x} + 2$.
+#VD t5 TD,GQ
+Q Tổng các giá trị của $x$ thoả mãn $\sqrt{x^2 - 9} = 2\sqrt{x - 3}$ là
+* $3$
+- $4$
+- $1$
+- $2$
+V tong(ints(x=>x>=3&&x*x-9===4*(x-3)))
+M Phải đối chiếu điều kiện xác định để loại giá trị không thoả mãn.
+E Điều kiện: $x - 3 ≥ 0$ và $x^2 - 9 ≥ 0$, tức là $x ≥ 3$. Khi đó $\sqrt{(x - 3)(x + 3)} = 2\sqrt{x - 3}$, hay $\sqrt{x - 3}(\sqrt{x + 3} - 2) = 0$. Suy ra $x = 3$ hoặc $\sqrt{x + 3} = 2$, tức là $x = 1$ (loại). Vậy chỉ có $x = 3$. Phương án @2 quên loại $x = 1$.
+#VD t4 TD,GQ
+Q Với $a ≥ 0$, $b ≥ 0$, biểu thức $a\sqrt{b} + b\sqrt{a} - \sqrt{a} - \sqrt{b}$ được phân tích thành
+* $(\sqrt{a} + \sqrt{b})(\sqrt{ab} - 1)$
+- $(\sqrt{a} + \sqrt{b})(\sqrt{ab} + 1)$
+- $(\sqrt{a} - \sqrt{b})(\sqrt{ab} - 1)$
+- $(\sqrt{a} + \sqrt{b})(ab - 1)$
+V rg(x=>x*sq(3)+3*sq(x)-sq(x)-sq(3),[x=>(sq(x)+sq(3))*(sq(3*x)-1),x=>(sq(x)+sq(3))*(sq(3*x)+1),x=>(sq(x)-sq(3))*(sq(3*x)-1),x=>(sq(x)+sq(3))*(3*x-1)],[1,2,5])
+E Ta có $a\sqrt{b} + b\sqrt{a} = \sqrt{ab}(\sqrt{a} + \sqrt{b})$. Do đó biểu thức bằng $\sqrt{ab}(\sqrt{a} + \sqrt{b}) - (\sqrt{a} + \sqrt{b}) = (\sqrt{a} + \sqrt{b})(\sqrt{ab} - 1)$.
+#VD t5 TD,GQ
+Q Với $x ≥ 0$, $x ≠ 4$, có bao nhiêu số nguyên $x$ để biểu thức $\dfrac{\sqrt{x} + 1}{\sqrt{x} - 2}$ nhận giá trị nguyên?
+* $3$
+- $4$
+- $2$
+- $5$
+V cnt(x=>x!==4&&Math.abs((sq(x)+1)/(sq(x)-2)-Math.round((sq(x)+1)/(sq(x)-2)))<1e-9,0,400)
+E Ta có $\dfrac{\sqrt{x} + 1}{\sqrt{x} - 2} = 1 + \dfrac{3}{\sqrt{x} - 2}$. Nếu biểu thức nguyên thì $\sqrt{x}$ là số hữu tỉ, mà $x$ nguyên nên $\sqrt{x}$ là số tự nhiên, do đó $\sqrt{x} - 2$ là ước của $3$.
+E $\sqrt{x} - 2 ∈ \{-3; -1; 1; 3\}$, suy ra $\sqrt{x} ∈ \{-1; 1; 3; 5\}$. Loại $-1$, còn $x ∈ \{1; 9; 25\}$, có $3$ giá trị.
+#VD t2 TD,GQ
+Q Với $x > 2$, biểu thức $\dfrac{\sqrt{x^3 - 2x^2 + 9x - 18}}{\sqrt{x - 2}}$ được rút gọn thành
+* $\sqrt{x^2 + 9}$
+- $x + 3$
+- $\sqrt{x^2 - 9}$
+- $\sqrt{x + 9}$
+V rg(x=>sq(x**3-2*x*x+9*x-18)/sq(x-2),[x=>sq(x*x+9),x=>x+3,x=>sq(Math.abs(x*x-9)),x=>sq(x+9)],[3,4,6])
+E Ta có $x^3 - 2x^2 + 9x - 18 = x^2(x - 2) + 9(x - 2) = (x - 2)(x^2 + 9)$. Vì $x - 2 > 0$ nên biểu thức bằng $\sqrt{\dfrac{(x - 2)(x^2 + 9)}{x - 2}} = \sqrt{x^2 + 9}$. Phương án @2 khai căn từng số hạng của tổng là sai.
+#VD t6 MH,GQ tt
+Q Để đo chiều sâu một cái giếng, người ta thả một hòn đá. Thời gian rơi là $t = \sqrt{\dfrac{h}{5}}$ (giây) với $h$ (m) là độ sâu. Giếng thứ hai sâu hơn giếng thứ nhất $25$ m và có thời gian rơi gấp $1,5$ lần. Độ sâu của giếng thứ nhất là
+* $20$ m
+- $50$ m
+- $25$ m
+- $45$ m
+V 25/(1.5**2-1)
+E Gọi độ sâu giếng thứ nhất là $h$ (m). Ta có $\sqrt{\dfrac{h + 25}{5}} = 1,5\sqrt{\dfrac{h}{5}}$, suy ra $\dfrac{h + 25}{5} = 2,25 · \dfrac{h}{5}$, hay $h + 25 = 2,25h$, $1,25h = 25$, $h = 20$. Phương án @2 dùng tỉ số độ sâu bằng $1,5$; phương án @4 là độ sâu giếng thứ hai.
+#VD t6 MH,GQ tt
+Q Một mảnh vườn hình chữ nhật có hai kích thước $\sqrt{a}$ m và $\sqrt{b}$ m (hình vẽ), diện tích $6$ m$^2$, độ dài đường chéo $\sqrt{13}$ m. Chu vi mảnh vườn là
+F {u:52,p:{A:[0,0,'sw'],B:[5,0,'se'],C:[5,3.33,'ne'],D:[0,3.33,'nw']},fill:['A B C D'],sg:['A B','B C','C D','D A','A C'],an:['A B C v'],tx:[[2.5,-0.35,'√a m'],[5.5,1.66,'√b m'],[2.1,2,'√13 m']]}
+* $10$ m
+- $5$ m
+- $12$ m
+- $26$ m
+V 2*sq(13+2*6)
+E Ta có $\sqrt{a} · \sqrt{b} = 6$ và $(\sqrt{a})^2 + (\sqrt{b})^2 = 13$. Do đó $(\sqrt{a} + \sqrt{b})^2 = 13 + 2 · 6 = 25$, suy ra $\sqrt{a} + \sqrt{b} = 5$. Chu vi là $2 · 5 = 10$ (m). Phương án @2 chỉ là nửa chu vi.
+#VD t3 TD,GQ
+Q Cho biểu thức $A = \sqrt{x - \sqrt{x^2 - 6x + 9}}$. Xét tính đúng sai của các khẳng định sau:
++ Khi $x ≥ 3$ thì $A = \sqrt{3}$. || $\sqrt{(x - 3)^2} = x - 3$ nên $A = \sqrt{x - x + 3} = \sqrt{3}$.
+- Biểu thức $A$ xác định với mọi $x$. || Với $x = 0$, $A = \sqrt{0 - 3}$ không xác định.
+- Khi $x = 2$ thì $A = \sqrt{3}$. || $\sqrt{(2 - 3)^2} = 1$ nên $A = \sqrt{2 - 1} = 1$.
++ Khi $1,5 ≤ x < 3$ thì $A = \sqrt{2x - 3}$. || $\sqrt{(x - 3)^2} = 3 - x$ nên $A = \sqrt{x - 3 + x} = \sqrt{2x - 3}$.
+V (A=>[[3,4,9].every(x=>ok(A(x),sq(3))),0-3>=0,ok(A(2),sq(3)),[1.6,2,2.9].every(x=>ok(A(x),sq(2*x-3)))])(x=>sq(x-sq(x*x-6*x+9)))
+#VD t6 MH,GQ tt
+Q Diện tích $S$ của tam giác có ba cạnh $a, b, c$ và nửa chu vi $p$ được tính theo công thức Heron: $S = \sqrt{p(p - a)(p - b)(p - c)}$. Một khu đất hình tam giác có ba cạnh $130$ m, $140$ m, $150$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F {u:40,p:{B:[0,0,'sw'],C:[7,0,'se'],A:[2.5,6,'n']},fill:['A B C'],sg:['A B','B C','C A'],tx:[[3.5,-0.4,'140 m'],[0.6,3.3,'130 m'],[5.6,3.3,'150 m']]}
++ Nửa chu vi của khu đất là $210$ m. || $p = \dfrac{130 + 140 + 150}{2} = 210$ (m).
++ Diện tích khu đất là $8400$ m$^2$. || $S = \sqrt{210 · 80 · 70 · 60} = \sqrt{8400^2} = 8400$.
+- Nếu mỗi cạnh dài gấp đôi thì diện tích gấp đôi. || Bốn thừa số dưới dấu căn đều gấp đôi nên $S$ gấp $\sqrt{2^4} = 4$ lần.
++ Khoảng cách từ $A$ đến cạnh $BC$ dài $140$ m là $120$ m. || $h = \dfrac{2S}{BC} = \dfrac{2 · 8400}{140} = 120$ (m).
+V (S=>[(130+140+150)/2===210,ok(S(130,140,150),8400),ok(S(260,280,300),2*8400),ok(2*S(130,140,150)/140,120)])((a,b,c)=>{const p=(a+b+c)/2;return sq(p*(p-a)*(p-b)*(p-c))})
+#VD t5 TD,GQ
+Q Tìm số nguyên dương $n$ sao cho $\sqrt{n + 21} · \sqrt{n} = 10$.
+A 4
+V ints(n=>n>0&&n*(n+21)===100)[0]
+E Ta có $\sqrt{n(n + 21)} = 10$ nên $n^2 + 21n - 100 = 0$. Phân tích: $n^2 - 4n + 25n - 100 = (n - 4)(n + 25) = 0$. Vì $n > 0$ nên $n = 4$.
+#VD t1 TD,GQ
+Q Cho $x = \sqrt{7} + \sqrt{3}$ và $y = \sqrt{7} - \sqrt{3}$. Biết $x^2 + y^2 = a$ và $xy = b$ với $a, b$ là số nguyên. Tính $a + b$.
+A 24
+V rd((sq(7)+sq(3))**2+(sq(7)-sq(3))**2+(sq(7)+sq(3))*(sq(7)-sq(3)))
+E Ta có $xy = 7 - 3 = 4$ và $x + y = 2\sqrt{7}$. Do đó $x^2 + y^2 = (x + y)^2 - 2xy = 28 - 8 = 20$. Vậy $a + b = 20 + 4 = 24$.
+#VDC t4 TD,GQ
+Q Cho các số thực $x ≥ 0$, $y ≥ 0$ thoả mãn $x + y + 2\sqrt{xy} = 16$. Tìm giá trị lớn nhất của biểu thức $K = \sqrt{xy}$.
+A 4
+V Math.max(...day(0,400).map(k=>(k/100)*(4-k/100)))
+E Ta có $(\sqrt{x} + \sqrt{y})^2 = 16$ nên $\sqrt{x} + \sqrt{y} = 4$.
+E Đặt $u = \sqrt{x} ≥ 0$ thì $\sqrt{y} = 4 - u$ và $K = \sqrt{x} · \sqrt{y} = u(4 - u) = 4 - (u - 2)^2 ≤ 4$.
+E Dấu bằng xảy ra khi $u = 2$, tức là $x = y = 4$. Vậy giá trị lớn nhất của $K$ là $4$.
+#VD t6 MH,GQ tt
+Q Người ta ghép $5$ mảnh gỗ hình vuông bằng nhau, mỗi mảnh có diện tích $20$ cm$^2$, rồi cắt ghép lại thành một mặt bàn đồ chơi hình vuông mà không để thừa gỗ. Cạnh của mặt bàn đồ chơi dài bao nhiêu xentimét?
+N Hình vuông cho bằng diện tích, không cần hình.
+A 10
+V sq(5)*sq(20)
+E Tổng diện tích là $5 · 20 = 100$ (cm$^2$). Cạnh hình vuông mới là $\sqrt{5 · 20} = \sqrt{100} = 10$ (cm).

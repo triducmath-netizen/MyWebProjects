@@ -1,0 +1,318 @@
+@chapter Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+@topic Bài 12. Số gần đúng và sai số
+@file bai-12-so-gan-dung-va-sai-so
+@slug bai12-so-gan-dung-va-sai-so
+@hinh bai-12
+@t1 Nhận biết, so sánh các số gần đúng | Số đúng, số gần đúng
+@t2 Tính, đánh giá sai số tuyệt đối | Sai số tuyệt đối
+@t3 Xác định độ chính xác, đoạn chứa số đúng | Độ chính xác của số gần đúng
+@t4 Tính, đánh giá sai số tương đối | Sai số tương đối
+@t5 Làm tròn số, viết số quy tròn | Quy tròn số gần đúng
+@t6 Đánh giá kết quả đo đạc | Vận dụng số gần đúng và sai số trong thực tế
+
+## tb CBADBDAC số gần đúng, sai số tuyệt đối, sai số tương đối, độ chính xác và quy tròn số gần đúng.
+#NB t1 TD
+Q Trong các số được nêu ở những câu sau, số nào là số đúng?
+* Lớp 10A có $42$ học sinh.
+- Bán kính Trái Đất là $6371$ km.
+- Chiều cao của bạn An là $1,65$ m.
+- Diện tích hình tròn bán kính $1$ cm là $3,14$ cm².
+E Số học sinh của lớp đếm được chính xác nên $42$ là số đúng. Các số còn lại có được nhờ đo đạc hoặc tính toán xấp xỉ nên là số gần đúng.
+#NB t2 TD
+Q Cho $a$ là số gần đúng của số đúng $\overline{a}$. Sai số tuyệt đối của số gần đúng $a$ là
+* $Δ_a = |a - \overline{a}|$
+- $Δ_a = \overline{a} - a$
+- $Δ_a = \dfrac{|a - \overline{a}|}{|a|}$
+- $Δ_a = |a + \overline{a}|$
+E Theo định nghĩa, sai số tuyệt đối là $Δ_a = |a - \overline{a}|$. Phương án @3 là sai số tương đối.
+#NB t3 TD
+Q Kết quả một phép đo được viết là $\overline{a} = 15 ± 0,3$. Số đúng $\overline{a}$ thuộc đoạn nào sau đây?
+* $[14,7; 15,3]$
+- $[15; 15,3]$
+- $[14,7; 15]$
+- $[14,4; 15,6]$
+V [[14.7,15.3],[15,15.3],[14.7,15],[14.4,15.6]].map(([p,q])=>ok(p,15-0.3)&&ok(q,15+0.3))
+E $\overline{a} = a ± d$ nghĩa là $a - d ≤ \overline{a} ≤ a + d$. Với $a = 15$, $d = 0,3$ được $\overline{a} ∈ [14,7; 15,3]$.
+#TH t5 GQ
+Q Làm tròn số $12,3476$ đến hàng phần trăm ta được số
+* $12,35$
+- $12,34$
+- $12,348$
+- $12,3$
+V rd(12.3476,2)
+E Chữ số hàng phần trăm là $4$, chữ số ngay bên phải nó là $7 ≥ 5$ nên tăng $4$ lên $5$. Số quy tròn là $12,35$. Phương án @3 làm tròn đến hàng phần nghìn.
+#TH t4 GQ
+Q Khối lượng của một hộp bánh được ghi là $200 ± 1$ (gam). Sai số tương đối của số gần đúng $200$ không vượt quá
+* $0,5\%$
+- $1\%$
+- $5\%$
+- $0,05\%$
+V [0.5,1,5,0.05].map(x=>ok(x,1/200*100))
+E $δ_a ≤ \dfrac{d}{|a|} = \dfrac{1}{200} = 0,005 = 0,5\%$.
+#TH t2 GQ
+Q Lấy $0,33$ làm số gần đúng của $\dfrac{1}{3}$. Sai số tuyệt đối của số gần đúng này bằng
+* $\dfrac{1}{300}$
+- $0,003$
+- $\dfrac{1}{100}$
+- $\dfrac{1}{30}$
+V [1/300,0.003,0.01,1/30].map(x=>ok(x,1/3-0.33))
+E $Δ = \left|0,33 - \dfrac{1}{3}\right| = \left|\dfrac{99}{300} - \dfrac{100}{300}\right| = \dfrac{1}{300}$. Phương án @2 dùng nhầm $0,333$ thay cho $\dfrac{1}{3}$.
+#TH t5 GQ
+Q Cho số gần đúng $a = 7658$ với độ chính xác $d = 16$. Số quy tròn của số $a$ là
+* $7700$
+- $7660$
+- $8000$
+- $7600$
+V rd(7658,-2)
+E $d = 16 < 100$ và $16 > 10$ nên hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó là hàng trăm. Làm tròn $7658$ đến hàng trăm được $7700$. Phương án @2 làm tròn đến hàng chục.
+#TH t6 MH,GQ tt
+Q Bạn Bình dùng một thước có vạch chia đến milimét để đo chiều dài một chiếc bút và được kết quả $142$ mm. Biết độ chính xác của phép đo bằng một nửa đơn vị của thước đo, chiều dài thực của chiếc bút (tính theo milimét) thuộc đoạn nào sau đây?
+* $[141,5; 142,5]$
+- $[141; 143]$
+- $[142; 143]$
+- $[141,9; 142,1]$
+V [[141.5,142.5],[141,143],[142,143],[141.9,142.1]].map(([p,q])=>ok(p,142-0.5)&&ok(q,142+0.5))
+E Đơn vị của thước là $1$ mm nên độ chính xác là $d = 0,5$ mm. Chiều dài thực thuộc đoạn $[142 - 0,5; 142 + 0,5] = [141,5; 142,5]$.
+#TH t6 MH,GQ tt
+Q Trên một bao gạo có ghi khối lượng $10 ± 0,2$ kg. Gọi $\overline{a}$ (kg) là khối lượng thực của bao gạo. Xét tính đúng sai của các khẳng định sau:
++ $10$ là số gần đúng của $\overline{a}$. || Khối lượng thực $\overline{a}$ là số đúng, $10$ là số gần đúng.
++ Độ chính xác của số gần đúng là $0,2$ kg. || Từ cách viết $\overline{a} = 10 ± 0,2$ suy ra $d = 0,2$ (kg).
+- Khối lượng thực của bao gạo có thể bằng $10,3$ kg. || $\overline{a} ∈ [9,8; 10,2]$ nên $\overline{a}$ không thể bằng $10,3$.
++ Sai số tương đối của số gần đúng $10$ không vượt quá $2\%$. || $δ_a ≤ \dfrac{0,2}{10} = 2\%$.
+V [true,ok(10.2-10,0.2),10.3<=10.2,ok(0.2/10*100,2)]
+#TH t1 TD,GQ
+N chỉ so sánh các số
+Q Gọi $x$ là độ dài đường chéo của hình vuông có cạnh bằng $1$. Xét tính đúng sai của các khẳng định sau:
+- $1,41$ là số đúng của $x$. || $x = √{2}$ là số đúng, $1,41$ là số gần đúng của $x$.
++ Sai số tuyệt đối của số gần đúng $1,41$ nhỏ hơn $0,01$. || $1,41 < √{2} < 1,42$ nên $|√{2} - 1,41| < 1,42 - 1,41 = 0,01$.
+- Số $1,42$ gần với $x$ hơn số $1,41$. || $√{2} ≈ 1,4142$ nên $|√{2} - 1,41| ≈ 0,0042$ nhỏ hơn $|√{2} - 1,42| ≈ 0,0058$.
++ Làm tròn $x$ đến hàng phần nghìn ta được $1,414$. || $√{2} = 1,41421…$; chữ số ngay sau hàng phần nghìn là $2 < 5$.
+V (x=>[ok(x,1.41),Math.abs(x-1.41)<0.01,Math.abs(x-1.42)<Math.abs(x-1.41),rd(x,3)===1.414])(Math.SQRT2)
+#TH t5 GQ
+Q Làm tròn số $5274,6$ đến hàng chục ta được số nào?
+A 5270
+V rd(5274.6,-1)
+E Chữ số hàng chục là $7$, chữ số ngay bên phải nó là $4 < 5$ nên giữ nguyên chữ số $7$, chữ số hàng đơn vị thay bằng $0$, bỏ phần thập phân. Số quy tròn là $5270$.
+#TH t2 GQ
+Q Làm tròn số $2,74$ đến hàng phần chục. Tính sai số tuyệt đối của số quy tròn.
+A 0,04
+V rd(Math.abs(rd(2.74,1)-2.74),6)
+E Số quy tròn là $2,7$. Sai số tuyệt đối bằng $|2,7 - 2,74| = 0,04$.
+#TH t3 GT,GQ
+Q Một ống đong có các vạch chia như hình bên. Biết độ chính xác của phép đo bằng một nửa khoảng cách giữa hai vạch chia liền nhau. Khi dùng ống đong này để đo thể tích nước, độ chính xác của phép đo là bao nhiêu xăng-ti-mét khối?
+F ong(10,10,4,5,26)
+A 1
+V 10/5/2
+E Giữa hai vạch $10$ và $20$ có $5$ khoảng bằng nhau nên hai vạch liền nhau cách nhau $10 : 5 = 2$ (cm³). Độ chính xác của phép đo là $2 : 2 = 1$ (cm³).
+#VD t6 MH,GQ tt
+Q Người ta đo một sân bóng rổ hình chữ nhật được chiều dài là $28 ± 0,1$ (m), chiều rộng là $15 ± 0,1$ (m). Chu vi của sân được viết dưới dạng $86 ± d$ (m). Tính $d$.
+N chỉ cần dùng công thức chu vi
+A 0,4
+V rd(2*(28.1+15.1)-86,6)
+E Chu vi lớn nhất là $2(28,1 + 15,1) = 86,4$ (m), chu vi nhỏ nhất là $2(27,9 + 14,9) = 85,6$ (m). Chu vi thuộc đoạn $[85,6; 86,4]$ nên $d = 0,4$.
+
+## kha ABDCCDBA đánh giá sai số, so sánh chất lượng của các phép đo, quy tròn số gần đúng và vận dụng vào thực tế.
+#TH t2 GQ
+Q Lấy $\dfrac{22}{7}$ làm số gần đúng của $π$. Sai số tuyệt đối của số gần đúng này không vượt quá số nào sau đây?
+* $0,002$
+- $0,001$
+- $0,0005$
+- $0,0001$
+V Math.min(...[0.002,0.001,0.0005,0.0001].filter(d=>Math.abs(22/7-Math.PI)<=d))
+E $\dfrac{22}{7} = 3,14285…$ và $π = 3,14159…$ nên $Δ ≈ 0,00126$. Do đó $0,001 < Δ < 0,002$. Chỉ có $0,002$ thoả mãn.
+#TH t4 GQ
+Q Bốn phép đo độ dài cho các kết quả (đơn vị mét) như sau. Căn cứ vào sai số tương đối, phép đo nào có chất lượng cao nhất?
+* $120 ± 1,2$
+- $15 ± 0,3$
+- $8 ± 0,2$
+- $30 ± 0,45$
+V (a=>a.map(x=>ok(x,Math.min(...a))))([1.2/120,0.3/15,0.2/8,0.45/30])
+E So sánh tỉ số $\dfrac{d}{|a|}$: $\dfrac{1,2}{120} = 1\%$; $\dfrac{0,3}{15} = 2\%$; $\dfrac{0,2}{8} = 2,5\%$; $\dfrac{0,45}{30} = 1,5\%$. Tỉ số càng nhỏ thì chất lượng phép đo càng cao nên phương án @1 đúng, dù phép đo này có $d$ lớn nhất.
+#TH t5 GQ
+Q Cho số gần đúng $a = 4,1467$ với độ chính xác $d = 0,005$. Số quy tròn của số $a$ là
+* $4,15$
+- $4,147$
+- $4,1$
+- $4,14$
+V rd(4.1467,2)
+E $0,001 < d = 0,005 < 0,01$ nên ta làm tròn $a$ đến hàng phần trăm. Chữ số ngay sau hàng phần trăm là $6 ≥ 5$ nên số quy tròn là $4,15$.
+#VD t3 GQ
+Q Biết số đúng $\overline{a}$ thuộc đoạn $[12,4; 13]$ và người ta viết $\overline{a} = a ± d$ ứng với đoạn đó. Khi đó
+* $a = 12,7$ và $d = 0,3$.
+- $a = 12,4$ và $d = 0,6$.
+- $a = 12,7$ và $d = 0,6$.
+- $a = 12,5$ và $d = 0,5$.
+V [[12.7,.3],[12.4,.6],[12.7,.6],[12.5,.5]].map(([a,d])=>ok(a-d,12.4)&&ok(a+d,13))
+E Ta có $a - d = 12,4$ và $a + d = 13$. Cộng hai đẳng thức: $2a = 25,4$, $a = 12,7$. Suy ra $d = 13 - 12,7 = 0,3$.
+#VD t4 GQ
+Q Số gần đúng $a = 240$ có độ chính xác $d$. Để chắc chắn sai số tương đối của $a$ không vượt quá $0,5\%$ thì giá trị lớn nhất của $d$ là
+* $1,2$
+- $12$
+- $0,12$
+- $2,4$
+V rd(240*0.005,6)
+E Sai số tương đối của $a$ không vượt quá $\dfrac{d}{240}$. Cần $\dfrac{d}{240} ≤ 0,005$, tức là $d ≤ 1,2$. Phương án @4 ứng với $1\%$.
+#VD t6 MH,GQ tt
+Q Một viên gạch lát nền hình vuông có cạnh được ghi là $10 ± 0,1$ (cm). Diện tích thực (tính theo cm²) của mặt viên gạch thuộc đoạn nào sau đây?
+N chỉ cần dùng công thức diện tích
+* $[98,01; 102,01]$
+- $[99,9; 100,1]$
+- $[99; 101]$
+- $[99,99; 100,01]$
+V [[98.01,102.01],[99.9,100.1],[99,101],[99.99,100.01]].map(([p,q])=>ok(p,9.9**2)&&ok(q,10.1**2))
+E Cạnh thực thuộc đoạn $[9,9; 10,1]$ nên diện tích thực thuộc đoạn $[9,9^2; 10,1^2] = [98,01; 102,01]$. Phương án @4 lấy $100 ± 0,1^2$.
+#VD t6 MH,GQ tt
+Q Người ta kiểm tra bốn chiếc đồng hồ và ghi lại độ lệch so với giờ chuẩn: đồng hồ I lệch $3$ giây sau $1$ ngày; đồng hồ II lệch $60$ giây sau $30$ ngày; đồng hồ III lệch $10$ giây sau $4$ ngày; đồng hồ IV lệch $36$ giây sau $10$ ngày. Giả sử mỗi đồng hồ lệch đều, đồng hồ nào chạy chính xác nhất?
+* Đồng hồ II.
+- Đồng hồ I.
+- Đồng hồ III.
+- Đồng hồ IV.
+V (a=>a.map(x=>ok(x,Math.min(...a))))([60/30,3/1,10/4,36/10])
+E Độ lệch trung bình mỗi ngày của các đồng hồ I, II, III, IV lần lượt là $3$; $2$; $2,5$; $3,6$ giây. Đồng hồ II lệch ít nhất nên chạy chính xác nhất. Đồng hồ I có tổng độ lệch nhỏ nhất nhưng chỉ tính trong $1$ ngày.
+#TH t5 TD
+Q Làm tròn số đúng $\overline{a}$ đến hàng phần chục ta được số $6,5$. Tập hợp tất cả các giá trị có thể của số dương $\overline{a}$ là
+* $[6,45; 6,55)$
+- $[6,45; 6,55]$
+- $[6,4; 6,6)$
+- $[6,5; 6,6)$
+V [x=>x>=6.45&&x<6.55,x=>x>=6.45&&x<=6.55,x=>x>=6.4&&x<6.6,x=>x>=6.5&&x<6.6].map(f=>[6.4,6.44,6.45,6.5,6.549,6.55,6.59].every(x=>f(x)===(Math.round(x*1000)>=6450&&Math.round(x*1000)<6550)))
+E Số $\overline{a}$ được làm tròn thành $6,5$ khi $6,45 ≤ \overline{a} < 6,55$. Số $6,55$ được làm tròn thành $6,6$ nên không thuộc tập hợp này.
+#VD t2 GQ,TD
+N chỉ dùng công thức diện tích hình tròn
+Q Để tính diện tích $S$ của hình tròn bán kính $10$ cm, bạn An lấy $π ≈ 3,14$ và được $S_1 = 314$ cm², bạn Bình lấy $π ≈ 3,1$ và được $S_2 = 310$ cm². Xét tính đúng sai của các khẳng định sau:
++ $S_1$, $S_2$ đều là số gần đúng của $S$. || $S = 100π$ (cm²) là số vô tỉ, còn $S_1$, $S_2$ là số hữu tỉ xấp xỉ $S$.
++ Kết quả của An chính xác hơn kết quả của Bình. || $310 < 314 < 100π = 314,159…$ nên $S_1$ gần $S$ hơn $S_2$.
++ Sai số tuyệt đối của $S_1$ nhỏ hơn $0,2$ cm². || $|S - S_1| = 100π - 314 ≈ 0,159$.
+- Sai số tuyệt đối của $S_2$ lớn hơn $5$ cm². || $|S - S_2| = 100π - 310 ≈ 4,159$, nhỏ hơn $5$.
+V (S=>[!ok(S,314)&&!ok(S,310),Math.abs(S-314)<Math.abs(S-310),Math.abs(S-314)<0.2,Math.abs(S-310)>5])(100*Math.PI)
+#TH t6 MH,GQ tt
+Q Hai nhóm học sinh dùng hai phương pháp khác nhau để đo chiều cao $h$ (mét) của cùng một cột cờ. Nhóm 1 được kết quả $12,5 ± 0,2$; nhóm 2 được kết quả $12,4 ± 0,1$. Giả sử cả hai kết quả đều đúng. Xét tính đúng sai của các khẳng định sau:
++ Theo kết quả của nhóm 1, $h ∈ [12,3; 12,7]$. || $12,5 - 0,2 = 12,3$ và $12,5 + 0,2 = 12,7$.
++ Sai số tương đối trong phép đo của nhóm 2 nhỏ hơn $1\%$. || $δ ≤ \dfrac{0,1}{12,4} ≈ 0,81\%$.
+- Phép đo của nhóm 1 có chất lượng cao hơn phép đo của nhóm 2. || $\dfrac{0,2}{12,5} = 1,6\%$ lớn hơn $\dfrac{0,1}{12,4} ≈ 0,81\%$ nên phép đo của nhóm 2 có chất lượng cao hơn.
++ Kết hợp hai kết quả thì $h ∈ [12,3; 12,5]$. || $[12,3; 12,7] ∩ [12,3; 12,5] = [12,3; 12,5]$.
+V [ok(12.5-.2,12.3)&&ok(12.5+.2,12.7),.1/12.4<.01,.2/12.5<.1/12.4,ok(Math.max(12.3,12.4-.1),12.3)&&ok(Math.min(12.7,12.4+.1),12.5)]
+#TH t4 GQ
+Q Biết $\overline{a} = 80 ± 2$. Sai số tương đối của số gần đúng $80$ không vượt quá $p\%$. Tìm giá trị nhỏ nhất của $p$.
+A 2,5
+V 2/80*100
+E $δ_a ≤ \dfrac{2}{80} = 0,025 = 2,5\%$. Vậy giá trị nhỏ nhất của $p$ là $2,5$.
+#VD t5 GQ,TD
+Q Có bao nhiêu số tự nhiên mà khi làm tròn đến hàng chục thì được số $120$?
+A 10
+V cnt(n=>Math.floor(n/10+0.5)*10===120,0,300)
+E Các số đó là $115; 116; …; 124$. Số các số là $124 - 115 + 1 = 10$.
+#TH t3 GQ
+Q Số đúng $\overline{a}$ được viết dưới dạng $\overline{a} = 35,7 ± d$. Biết giá trị lớn nhất có thể của $\overline{a}$ là $36,2$. Tính $d$.
+A 0,5
+V rd(36.2-35.7,6)
+E Giá trị lớn nhất có thể của $\overline{a}$ là $35,7 + d = 36,2$ nên $d = 0,5$.
+#VD t6 MH,GQ tt
+Q Thư viện nhận về $12$ cuốn sách giống nhau, mỗi cuốn dày $1,5 ± 0,05$ (cm). Để chắc chắn xếp thẳng đứng, sát nhau hết $12$ cuốn sách vào một ngăn thì ngăn đó phải rộng ít nhất bao nhiêu xăng-ti-mét?
+A 18,6
+V rd(12*1.55,6)
+E Mỗi cuốn sách dày nhiều nhất $1,5 + 0,05 = 1,55$ (cm). Để chắc chắn xếp được, ngăn phải rộng ít nhất $12 · 1,55 = 18,6$ (cm).
+
+## gioi BCADDABC sai số của tổng, hiệu, tích, quy tròn số và bài toán đo đạc thực tế mức nâng cao.
+#VD t3 GQ,TD
+Q Cho $\overline{x} = 7,3 ± 0,2$ và $\overline{y} = 4,1 ± 0,1$. Hiệu $\overline{x} - \overline{y}$ được viết dưới dạng
+* $3,2 ± 0,3$
+- $3,2 ± 0,1$
+- $3,2 ± 0,2$
+- $3,2 ± 0,02$
+V [.3,.1,.2,.02].map(d=>ok(3.2-d,7.1-4.2)&&ok(3.2+d,7.5-4))
+E $\overline{x} ∈ [7,1; 7,5]$, $\overline{y} ∈ [4; 4,2]$ nên $\overline{x} - \overline{y}$ nhỏ nhất bằng $7,1 - 4,2 = 2,9$ và lớn nhất bằng $7,5 - 4 = 3,5$. Vậy $\overline{x} - \overline{y} = 3,2 ± 0,3$. Phương án @2 lấy hiệu của hai độ chính xác.
+#VD t2 GQ
+N chỉ dùng công thức diện tích hình vuông
+Q Cạnh của một hình vuông được đo là $20 ± 0,1$ (cm). Lấy $400$ cm² làm diện tích gần đúng của hình vuông thì sai số tuyệt đối của diện tích có thể đạt giá trị lớn nhất bằng
+* $4,01$ cm²
+- $3,99$ cm²
+- $4$ cm²
+- $0,01$ cm²
+V rd(Math.max(20.1**2-400,400-19.9**2),6)
+E Diện tích thực thuộc đoạn $[19,9^2; 20,1^2] = [396,01; 404,01]$. Ta có $400 - 396,01 = 3,99$ và $404,01 - 400 = 4,01$ nên sai số tuyệt đối lớn nhất là $4,01$ cm².
+#TH t5 GQ
+Q Cho $\overline{a} = 2574 ± 45$. Số quy tròn của số gần đúng $2574$ là
+* $2600$
+- $2570$
+- $2500$
+- $3000$
+V rd(2574,-2)
+E $10 < d = 45 < 100$ nên ta làm tròn đến hàng trăm. Chữ số ngay sau hàng trăm là $7 ≥ 5$ nên số quy tròn là $2600$.
+#VD t6 MH,GQ tt
+Q Một vận động viên chạy đều trên quãng đường được đo là $100 ± 1$ (m) hết thời gian được đo là $10 ± 0,2$ (giây). Tốc độ thực của vận động viên lớn nhất có thể là bao nhiêu mét trên giây (làm tròn đến hàng phần trăm)?
+* $10,31$
+- $10,10$
+- $9,90$
+- $10,20$
+V rd(101/9.8,2)
+E Tốc độ lớn nhất khi quãng đường lớn nhất và thời gian nhỏ nhất: $\dfrac{100 + 1}{10 - 0,2} = \dfrac{101}{9,8} ≈ 10,31$ (m/s). Phương án @3 lấy quãng đường lớn nhất chia cho thời gian lớn nhất.
+#VD t1 GQ
+M Học sinh phải so sánh bốn sai số tuyệt đối
+Q Trong các số sau, số nào gần $√{5}$ nhất?
+* $\dfrac{38}{17}$
+- $\dfrac{9}{4}$
+- $2,24$
+- $2,23$
+V (a=>a.map(x=>ok(x,Math.min(...a))))([38/17,9/4,2.24,2.23].map(x=>Math.abs(x-Math.sqrt(5))))
+E $√{5} = 2,23606…$. Sai số tuyệt đối của $\dfrac{38}{17} = 2,23529…$ khoảng $0,0008$; của $\dfrac{9}{4} = 2,25$ khoảng $0,0139$; của $2,24$ khoảng $0,0039$; của $2,23$ khoảng $0,0061$. Vậy $\dfrac{38}{17}$ gần $√{5}$ nhất.
+#VD t4 GQ
+Q Số gần đúng $a = 250$ của số đúng $\overline{a}$ có sai số tương đối không vượt quá $0,4\%$. Giá trị lớn nhất có thể của $\overline{a}$ là
+* $251$
+- $250,4$
+- $260$
+- $251,4$
+V rd(250+250*0.004,6)
+E $δ_a = \dfrac{Δ_a}{250} ≤ 0,004$ nên $Δ_a ≤ 1$. Do đó $249 ≤ \overline{a} ≤ 251$. Phương án @2 lấy nhầm $0,4\%$ làm sai số tuyệt đối $0,4$.
+#VD t6 MH,GQ tt
+Q Một chiếc cân có thang chia $0,2$ kg, độ chính xác của mỗi lần cân bằng một nửa đơn vị của thang chia. Có $5$ bao gạo. Cách 1: cân riêng từng bao rồi cộng các kết quả. Cách 2: cân cùng một lúc cả $5$ bao. Độ chính xác của khối lượng tổng cộng tính theo cách 1 và cách 2 lần lượt là
+* $0,5$ kg và $0,1$ kg.
+- $0,1$ kg và $0,1$ kg.
+- $1$ kg và $0,2$ kg.
+- $0,1$ kg và $0,5$ kg.
+V [[.5,.1],[.1,.1],[1,.2],[.1,.5]].map(([p,q])=>ok(p,5*0.2/2)&&ok(q,0.2/2))
+E Mỗi lần cân có độ chính xác $0,2 : 2 = 0,1$ (kg). Cách 1 cộng $5$ kết quả nên sai số của tổng có thể lên tới $5 · 0,1 = 0,5$ (kg). Cách 2 chỉ cân một lần nên độ chính xác là $0,1$ kg.
+#VD t5 GQ,TD
+Q Có bao nhiêu số tự nhiên $n$ mà khi làm tròn đến hàng chục thì được $250$, còn khi làm tròn đến hàng trăm thì được $300$?
+* $5$
+- $10$
+- $4$
+- $6$
+V cnt(n=>Math.floor(n/10+.5)*10===250&&Math.floor(n/100+.5)*100===300,0,999)
+E Làm tròn đến hàng chục được $250$ khi $245 ≤ n ≤ 254$. Làm tròn đến hàng trăm được $300$ khi $250 ≤ n ≤ 349$. Do đó $250 ≤ n ≤ 254$, có $5$ số. Phương án @2 chỉ xét điều kiện thứ nhất.
+#VD t1 GQ,TD
+Q Lấy $3,16$ làm số gần đúng của $√{10}$. Xét tính đúng sai của các khẳng định sau:
++ Sai số tuyệt đối của số gần đúng $3,16$ nhỏ hơn $0,003$. || $√{10} = 3,16227…$ nên $Δ ≈ 0,0023$.
+- Số $\dfrac{19}{6}$ gần $√{10}$ hơn số $3,16$. || $\dfrac{19}{6} = 3,1666…$ có sai số tuyệt đối khoảng $0,0044$, lớn hơn $0,0023$.
++ $3,16 < √{10} < \dfrac{10}{3,16}$. || $3,16^2 = 9,9856 < 10$ nên $3,16 < √{10}$, suy ra $\dfrac{10}{3,16} > \dfrac{10}{√{10}} = √{10}$.
++ Sai số tương đối của số gần đúng $3,16$ nhỏ hơn $0,1\%$. || $δ ≈ \dfrac{0,0023}{3,16} ≈ 0,07\%$.
+V (s=>[Math.abs(s-3.16)<.003,Math.abs(s-19/6)<Math.abs(s-3.16),3.16<s&&s<10/3.16,Math.abs(s-3.16)/3.16<.001])(Math.sqrt(10))
+#VD t6 MH,GQ tt
+Q Một sân bóng đá hình chữ nhật được đo với kết quả: chiều dài $105 ± 0,5$ (m), chiều rộng $68 ± 0,5$ (m). Xét tính đúng sai của các khẳng định sau:
+N chỉ dùng công thức chu vi, diện tích
++ Chu vi của sân là $346 ± 2$ (m). || Chu vi nhỏ nhất là $2(104,5 + 67,5) = 344$ (m), lớn nhất là $2(105,5 + 68,5) = 348$ (m).
++ Diện tích thực của sân không nhỏ hơn $7053$ m². || Diện tích nhỏ nhất là $104,5 · 67,5 = 7053,75$ (m²).
++ Phép đo chiều dài có chất lượng cao hơn phép đo chiều rộng. || $\dfrac{0,5}{105} < \dfrac{0,5}{68}$ nên phép đo chiều dài có sai số tương đối nhỏ hơn.
+- Diện tích thực của sân không thể vượt quá $7200$ m². || Diện tích lớn nhất có thể là $105,5 · 68,5 = 7226,75$ (m²), vượt quá $7200$ m².
+V [ok(2*(104.5+67.5),344)&&ok(2*(105.5+68.5),348),104.5*67.5>=7053,.5/105<.5/68,105.5*68.5<=7200]
+#VD t4 MH,GQ tt
+Q Người ta cần đo một đoạn đường dài khoảng $40$ m sao cho kết quả đo được là $40 ± d$ (m) và sai số tương đối không vượt quá $0,25\%$. Tìm giá trị lớn nhất của $d$.
+A 0,1
+V rd(40*.0025,6)
+E Cần $\dfrac{d}{40} ≤ 0,0025$, tức là $d ≤ 0,1$. Vậy giá trị lớn nhất của $d$ là $0,1$.
+#VD t5 GQ,TD
+Q Làm tròn hai số dương $x$, $y$ đến hàng phần chục được lần lượt là $3,5$ và $2,1$. Tìm giá trị nhỏ nhất của $x + y$.
+A 5,5
+V rd(3.45+2.05,6)
+E $x$ được làm tròn thành $3,5$ nên $x ≥ 3,45$; $y$ được làm tròn thành $2,1$ nên $y ≥ 2,05$. Do đó $x + y ≥ 3,45 + 2,05 = 5,5$, dấu bằng xảy ra khi $x = 3,45$, $y = 2,05$.
+#TH t2 GQ
+Q Lấy $0,67$ làm số gần đúng của $\dfrac{2}{3}$. Biết sai số tuyệt đối của số gần đúng này bằng $\dfrac{1}{n}$ với $n$ là số nguyên dương. Tìm $n$.
+A 300
+V rd(1/(0.67-2/3),4)
+E $Δ = \left|0,67 - \dfrac{2}{3}\right| = \left|\dfrac{201}{300} - \dfrac{200}{300}\right| = \dfrac{1}{300}$. Vậy $n = 300$.
+#VDC t6 MH,GQ tt
+Q Một thợ mộc cắt một thanh gỗ có chiều dài đo được là $300 ± 0,5$ (cm) thành các đoạn. Máy cắt được cài đặt để mỗi đoạn dài $24,8 ± 0,2$ (cm). Bỏ qua phần gỗ hao hụt ở mỗi vết cắt. Hỏi người thợ chắc chắn cắt được nhiều nhất bao nhiêu đoạn như thế?
+A 11
+V Math.floor(299.5/25)
+E Để chắc chắn, phải xét trường hợp bất lợi nhất: thanh gỗ ngắn nhất và mỗi đoạn dài nhất. Thanh gỗ ngắn nhất dài $300 - 0,5 = 299,5$ (cm), mỗi đoạn dài nhất là $24,8 + 0,2 = 25$ (cm).
+E Số đoạn $n$ phải thoả mãn $25n ≤ 299,5$, tức là $n ≤ 11,98$. Vậy chắc chắn cắt được nhiều nhất $11$ đoạn. (Nếu chỉ tính $300 : 24,8 ≈ 12,1$ thì được $12$ đoạn, nhưng kết quả này không chắc chắn.)

@@ -1,0 +1,354 @@
+@chapter Chương IV. Định lí Thalès
+@topic Bài 15. Định lí Thalès trong tam giác
+@file bai-15-dinh-li-thales-trong-tam-giac
+@slug bai15-dinh-li-thales
+@hinh bai-15
+@t1 Tính tỉ số của hai đoạn thẳng, nhận biết đoạn thẳng tỉ lệ | Tỉ số của hai đoạn thẳng; đoạn thẳng tỉ lệ
+@t2 Viết tỉ lệ thức từ định lí Thalès | Định lí Thalès trong tam giác
+@t3 Tính độ dài đoạn thẳng bằng định lí Thalès | Định lí Thalès trong tam giác
+@t4 Chứng minh hai đường thẳng song song | Định lí Thalès đảo
+@t5 Suy luận tổng hợp với định lí Thalès | Dùng định lí Thalès nhiều lần, kết hợp hình bình hành, trọng tâm
+@t6 Bài toán thực tế | Vận dụng định lí Thalès vào thực tế
+
+## tb BCADDABC nhận biết tỉ số hai đoạn thẳng, đoạn thẳng tỉ lệ, viết đúng tỉ lệ thức và tính độ dài bằng định lí Thalès.
+#NB t1 TD
+Q Cho hai đoạn thẳng $AB = 6$ cm và $CD = 15$ cm. Tỉ số của hai đoạn thẳng AB và CD là
+N Câu tính trực tiếp từ số đo.
+M Câu nhận biết khái niệm tỉ số của hai đoạn thẳng.
+* $[2|5]$
+- $[5|2]$
+- $[3|5]$
+- $[2|3]$
+V [ok(6/15,2/5),ok(6/15,5/2),ok(6/15,3/5),ok(6/15,2/3)]
+E $[AB|CD] = [6|15] = [2|5]$.
+#NB t2 TD
+Q Cho tam giác ABC, đường thẳng song song với BC cắt AB, AC lần lượt tại M và N (hình vẽ). Khẳng định nào sau đây đúng?
+F PP({A:[1.4,2.6],B:[0,0],C:[4,0]}).on('M','A','B',0.6).on('N','A','C',0.6).F('A n,B sw,C se,M w,N e',{tg:'ABC',sg:'M N'})
+* $[AM|MB] = [AN|NC]$
+- $[AM|MB] = [AN|AC]$
+- $[AM|AB] = [AN|NC]$
+- $[AM|MB] = [NC|AN]$
+V [ok(d(A,M)/d(M,B),d(A,N)/d(N,C)),ok(d(A,M)/d(M,B),d(A,N)/d(A,C)),ok(d(A,M)/d(A,B),d(A,N)/d(N,C)),ok(d(A,M)/d(M,B),d(N,C)/d(A,N))]
+E MN // BC nên theo định lí Thalès, $[AM|MB] = [AN|NC]$.
+#NB t4 TD
+Q Cho tam giác ABC, điểm D nằm trên cạnh AB và điểm E nằm trên cạnh AC. Theo định lí Thalès đảo, DE // BC nếu có
+N Hình vẽ làm lộ đáp án.
+* $[AD|AB] = [AE|AC]$
+- $[AD|AB] = [AE|EC]$
+- $[AD|DB] = [AE|AC]$
+- $[AD|DB] = [EC|AE]$
+E Định lí Thalès đảo cần hai cạnh AB, AC bị chia thành những đoạn thẳng tương ứng tỉ lệ: $[AD|AB] = [AE|AC]$.
+#TH t3 TD,GT
+Q Cho tam giác DEF, M thuộc DE, N thuộc DF và MN // EF. Biết $DM = 3$ cm, $ME = 6$ cm, $DN = 4$ cm (hình vẽ). Độ dài NF bằng
+F PP({D:[1.6,2.7],E:[0,0],F:[4.4,0]}).on('M','D','E',1/3).on('N','D','F',1/3).F('D n,E sw,F se,M w,N e',{tg:'DEF',sg:'M N'})
+* $8$ cm
+- $2$ cm
+- $12$ cm
+- $7$ cm
+V 6*4/3
+E Theo định lí Thalès, $[DM|ME] = [DN|NF]$ hay $[3|6] = [4|NF]$. Suy ra $NF = [6 \cdot 4|3] = 8$ (cm). Phương án @3 là độ dài DF.
+#TH t1 TD,GT
+Q Cho hai đoạn thẳng $EF = 45$ cm và $HK = 3$ dm. Tỉ số của hai đoạn thẳng EF và HK bằng
+N Câu tính từ số đo có đơn vị khác nhau.
+* $[3|2]$
+- $15$
+- $[2|3]$
+- $[5|2]$
+V [ok(45/30,1.5),ok(45/30,15),ok(45/30,2/3),ok(45/30,2.5)]
+E Đổi $HK = 3$ dm $= 30$ cm. Tỉ số: $[EF|HK] = [45|30] = [3|2]$. Phương án @2 quên đổi về cùng đơn vị đo.
+#TH t4 TD,GT
+Q Cho tam giác MNP có $MN = 12$ cm, $MP = 15$ cm. Lấy E trên cạnh MN sao cho $ME = 4$ cm. Điểm F trên cạnh MP có vị trí nào sau đây thì EF // NP?
+N Hình vẽ làm lộ vị trí điểm F.
+* $MF = 5$ cm
+- $MF = 4$ cm
+- $MF = 7$ cm
+- $MF = 10$ cm
+V [ok(4/12,5/15),ok(4/12,4/15),ok(4/12,7/15),ok(4/12,10/15)]
+E Cần $[MF|MP] = [ME|MN] = [4|12] = [1|3]$, tức là $MF = 15 : 3 = 5$ (cm).
+#TH t6 MH,GT tt
+Q Hai thanh chống của một mái lều dài bằng $AB = 3$ m và $AC = 3,6$ m, chung đỉnh A. Người ta buộc một thanh ngang MN song song với mặt đất BC, M thuộc AB, N thuộc AC, $AM = 1$ m (hình vẽ). Độ dài AN bằng
+F PP({A:[1.6,2.5],B:[0,0],C:[4,0]}).on('M','A','B',1/3).on('N','A','C',1/3).F('A n,B sw,C se,M w,N e',{fl:[['A B C','#fff3d6']],tg:'ABC',sg:'M N'})
+* $1,2$ m
+- $1,6$ m
+- $2,4$ m
+- $0,9$ m
+V 3.6*1/3
+E MN // BC nên $[AM|AB] = [AN|AC]$ hay $[1|3] = [AN|3{,}6]$. Suy ra $AN = 1{,}2$ m.
+#TH t2 TD,GT
+Q Cho tam giác ABC, D thuộc cạnh AB, E thuộc cạnh AC sao cho DE // BC và $[AD|DB] = [2|3]$ (hình vẽ). Tỉ số $[AE|AC]$ bằng
+F PP({A:[2.4,2.7],B:[0,0],C:[4,0]}).on('D','A','B',0.4).on('E','A','C',0.4).F('A n,B sw,C se,D w,E e',{tg:'ABC',sg:'D E'})
+* $[2|5]$
+- $[2|3]$
+- $[3|5]$
+- $[3|2]$
+V [ok(d(A,E)/d(A,C),0.4),ok(d(A,E)/d(A,C),2/3),ok(d(A,E)/d(A,C),0.6),ok(d(A,E)/d(A,C),1.5)]
+E $[AD|DB] = [2|3]$ nên $[AD|AB] = [2|5]$. Theo định lí Thalès, $[AE|AC] = [AD|AB] = [2|5]$.
+#TH t3 TD,GT
+Q Cho tam giác ABC có $AB = 10$ cm, $AC = 15$ cm. Trên cạnh AB lấy điểm M sao cho $AM = 4$ cm; đường thẳng qua M song song với BC cắt AC tại N (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.3,2.6],B:[0,0],C:[4.42,0]}).on('M','A','B',0.4).on('N','A','C',0.4).F('A n,B sw,C se,M w,N e',{tg:'ABC',sg:'M N'})
++ $[AM|AB] = [2|5]$. || $[AM|AB] = [4|10] = [2|5]$.
++ $AN = 6$ cm. || $[AN|AC] = [AM|AB]$ nên $AN = 15 \cdot [2|5] = 6$ (cm).
+- $NC = 10$ cm. || $NC = AC - AN = 15 - 6 = 9$ (cm).
+- $[AN|NC] = [3|2]$. || $[AN|NC] = [6|9] = [2|3]$.
+V [ok(4/10,2/5),ok(15*0.4,6),ok(15-6,10),ok(6/9,3/2)]
+#TH t6 MH,GT,GQ tt
+Q Để đo khoảng cách BE giữa hai điểm ở hai bên bờ sông, bác An chọn ba vị trí A, F, C cùng nằm trên một bờ sao cho C, E, B thẳng hàng; C, F, A thẳng hàng và AB // EF. Bác đo được $CF = 25$ m, $FA = 50$ m, $CE = 32$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({C:[4.2,0],A:[0,0.4],B:[0.4,3]}).on('F','C','A',1/3).on('E','C','B',1/3).F('C se.,A w.,B n.,F s.,E ne.',{tg:'ABC',sg:'E F'})
+- $[CF|FA] = [CB|CE]$. || Theo định lí Thalès trong tam giác ABC, $[CF|FA] = [CE|EB]$.
++ $[CF|CA] = [1|3]$. || $CA = 25 + 50 = 75$ (m) nên $[CF|CA] = [25|75] = [1|3]$.
++ $EB = 64$ m. || $[CE|EB] = [CF|FA] = [1|2]$ nên $EB = 2 \cdot 32 = 64$ (m).
++ $CB = 96$ m. || $CB = CE + EB = 32 + 64 = 96$ (m).
+V [ok(d(C,F)/d(F,A),d(C,B)/d(C,E)),ok(d(C,F)/d(C,A),1/3),ok(32*50/25,64),ok(32*3,96)]
+#TH t1 TD
+Q Biết hai đoạn thẳng AB và CD tỉ lệ với hai đoạn thẳng MN và PQ, trong đó $AB = 8$ cm, $CD = 12$ cm, $MN = 10$ cm. Độ dài PQ bằng bao nhiêu xentimét?
+N Bài toán tính từ tỉ lệ thức.
+A 15
+V 12*10/8
+E $[AB|CD] = [MN|PQ]$ hay $[8|12] = [10|PQ]$. Suy ra $PQ = [12 \cdot 10|8] = 15$ (cm).
+#TH t3 TD
+Q Cho tam giác PHQ vuông tại H, E thuộc PH, F thuộc PQ và EF vuông góc với PH. Biết $PE = 4$ cm, $EH = 3$ cm, $PF = 6$ cm (hình vẽ). Độ dài FQ bằng bao nhiêu xentimét?
+F PP({H:[0,0],P:[0,2.8],Q:[3.13,0]}).on('E','P','H',4/7).on('F','P','Q',4/7).F('H sw,P n,Q se,E w,F ne',{tg:'PHQ',sg:'E F',an:'P E F v,P H Q v'})
+A 4,5
+V 3*6/4
+E EF và HQ cùng vuông góc với PH nên EF // HQ. Theo định lí Thalès, $[PE|EH] = [PF|FQ]$ nên $FQ = [3 \cdot 6|4] = 4{,}5$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 9$ cm, D thuộc cạnh AB sao cho $AD = 6$ cm. Kẻ DE // BC (E thuộc AC), EF // CD (F thuộc AB) như hình vẽ. Độ dài AF bằng bao nhiêu xentimét?
+F PP({A:[2.6,3],B:[0,0],C:[4.2,0]}).on('D','A','B',2/3).on('E','A','C',2/3).on('F','A','B',4/9).F('A n,B sw,C se,D w,E e,F nw',{tg:'ABC',sg:'D E,C D,E F'})
+A 4
+V 9*d(A,F)/d(A,B)
+E DE // BC nên $[AE|AC] = [AD|AB] = [6|9] = [2|3]$. EF // CD nên $[AF|AD] = [AE|AC] = [2|3]$. Vậy $AF = [2|3] \cdot 6 = 4$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Một cây cầu AB bắc qua con sông rộng $120$ m. Người ta chọn điểm E trên đường thẳng AB và hai điểm C, D trên hai bờ sao cho E, C, D thẳng hàng. Biết hai bờ sông song song với nhau, $EA = 160$ m, $EC = 200$ m (hình vẽ). Khoảng cách giữa C và D bằng bao nhiêu mét?
+F PP({E:[0,2.8],A:[0,1.2],B:[0,0],C:[1.2,1.2],D:[2.1,0],X:[-0.6,1.2],Y:[3.4,1.2],Z:[-0.6,0],T:[3.4,0]}).F('E n,A nw,B sw,C ne,D s',{fl:[['X Y T Z','#d6e9f8']],sg:'E B,E D,X Y,Z T',tx:[[-0.65,2,'160 m'],[1.25,2.15,'200 m'],[-0.65,0.6,'120 m']]})
+A 150
+V 200*120/160
+E AC // BD nên theo định lí Thalès trong tam giác EBD, $[EA|AB] = [EC|CD]$ hay $[160|120] = [200|CD]$. Suy ra $CD = [120 \cdot 200|160] = 150$ (m).
+
+## kha CADBACDB vận dụng định lí Thalès thuận và đảo để tính độ dài, chứng minh song song và giải bài toán thực tế.
+#TH t2 TD,GT
+Q Cho hình vẽ sau với PQ // BC. Biết $AP = x$, $PB = 4$, $AQ = 9$, $QC = 6$ (cùng đơn vị đo). Giá trị của $x$ là
+F PP({A:[1.5,2.8],B:[0,0],C:[4.4,0]}).on('P','A','B',0.6).on('Q','A','C',0.6).F('A n,B sw,C se,P w,Q e',{tg:'ABC',sg:'P Q',tx:[[0.75,2.1,'x'],[0.02,0.7,'4'],[2.65,2.15,'9'],[4.05,0.7,'6']]})
+* $6$
+- $[8|3]$
+- $13,5$
+- $7$
+V [ok(4*9/6,6),ok(4*9/6,8/3),ok(4*9/6,13.5),ok(4*9/6,7)]
+E Theo định lí Thalès, $[AP|PB] = [AQ|QC]$ hay $[x|4] = [9|6]$. Suy ra $x = [4 \cdot 9|6] = 6$.
+#TH t4 TD,GT
+Q Cho tam giác ABC, trên cạnh AB lấy điểm M, trên cạnh AC lấy điểm N. Trường hợp nào sau đây thì MN // BC?
+N Hình vẽ làm lộ đáp án.
+* $AM = 4$, $MB = 6$, $AN = 5$, $NC = 7,5$
+- $AM = 4$, $MB = 6$, $AN = 7,5$, $NC = 5$
+- $AM = 3$, $AB = 9$, $AN = 4$, $NC = 12$
+- $AM = 2$, $MB = 5$, $AN = 4$, $AC = 10$
+V [ok(4/6,5/7.5),ok(4/6,7.5/5),ok(3/9,4/16),ok(2/7,4/10)]
+E $[AM|MB] = [4|6] = [2|3]$ và $[AN|NC] = [5|7{,}5] = [2|3]$ nên MN // BC. Ở phương án @3, $[AM|AB] = [1|3]$ nhưng $[AN|AC] = [4|16] = [1|4]$; ở phương án @4, $[AM|AB] = [2|7]$ nhưng $[AN|AC] = [2|5]$.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, D thuộc cạnh BC sao cho $[BD|BC] = [2|5]$. Kẻ DE // AC (E thuộc AB), DF // AB (F thuộc AC) như hình vẽ. Tỉ số $[AF|AC]$ bằng
+F PP({A:[1.4,3],B:[0,0],C:[4.5,0]}).on('D','B','C',0.4).on('E','B','A',0.4).on('F','A','C',0.4).F('A n,B sw,C se,D s,E w,F ne',{tg:'ABC',sg:'D E,D F'})
+* $[2|5]$
+- $[3|5]$
+- $[2|3]$
+- $[3|2]$
+V [ok(d(A,F)/d(A,C),0.4),ok(d(A,F)/d(A,C),0.6),ok(d(A,F)/d(A,C),2/3),ok(d(A,F)/d(A,C),1.5)]
+E DF // AB nên theo định lí Thalès trong tam giác ABC, $[AF|AC] = [BD|BC] = [2|5]$. Phương án @2 là tỉ số $[CF|AC]$.
+#VD t3 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 12$ cm, $AC = 18$ cm. Đường thẳng song song với BC cắt AB tại M, cắt AC tại N sao cho $AM = NC$ (hình vẽ). Độ dài AM bằng
+F PP({A:[1.4,2.9],B:[0,0],C:[4.5,0]}).on('M','A','B',0.6).on('N','A','C',0.6).F('A n,B sw,C se,M w,N ne',{tg:'ABC',sg:'M N'})
+* $7,2$ cm
+- $6$ cm
+- $4,8$ cm
+- $9$ cm
+V (x=>x/12===(18-x)/18||Math.abs(x/12-(18-x)/18)<1e-9?x:0)(7.2)
+E Đặt $AM = NC = x$ (cm). $[AM|AB] = [AN|AC]$ hay $[x|12] = [18 - x|18]$. Suy ra $18x = 216 - 12x$, $30x = 216$, $x = 7{,}2$.
+#TH t1 TD,GT
+Q Cho điểm M nằm giữa hai điểm A và B sao cho $[AM|MB] = [3|4]$ và $AB = 21$ cm. Độ dài đoạn AM bằng
+N Bài toán về tỉ số trên một đoạn thẳng.
+* $9$ cm
+- $12$ cm
+- $15,75$ cm
+- $7$ cm
+V 21*3/7
+E $[AM|3] = [MB|4] = [AM + MB|3 + 4] = [21|7] = 3$ nên $AM = 9$ cm. Phương án @2 là độ dài MB.
+#VD t5 TD,GT,GQ
+Q Cho hình bình hành ABCD, G là điểm trên đường chéo AC sao cho $AG = [1|4]AC$. Đường thẳng qua G song song với CD cắt AD tại E; đường thẳng qua G song song với AD cắt CD tại F (hình vẽ). Tỉ số $[CF|CD]$ bằng
+F BH(4.4,2.8,64).on('G','A','C',0.25).on('E','A','D',0.25).on('F','D','C',0.25).F('A nw,B ne,C se,D sw,E w,F s,G ne',{tg:'ABCD',sg:'A C,E G,G F'})
+* $[3|4]$
+- $[1|4]$
+- $[1|3]$
+- $[1|2]$
+V [ok(d(C,F)/d(C,D),0.75),ok(d(C,F)/d(C,D),0.25),ok(d(C,F)/d(C,D),1/3),ok(d(C,F)/d(C,D),0.5)]
+E GF // AD nên theo định lí Thalès trong tam giác ACD, $[CF|CD] = [CG|CA] = [3|4]$.
+#VD t6 MH,GT,GQ tt
+Q Trên giá sách hình tam giác ABC, người thợ lắp ba kệ ngang MN, PQ, BC song song với nhau; M, P thuộc AB, N, Q thuộc AC. Biết $AM = 30$ cm, $MP = 45$ cm, $PB = 60$ cm và $AN = 36$ cm (hình vẽ). Độ dài đoạn QC bằng
+F PP({A:[1.5,3.2],B:[0,0],C:[4.2,0]}).on('M','A','B',2/9).on('P','A','B',5/9).on('N','A','C',2/9).on('Q','A','C',5/9).F('A n,B sw,C se,M w,P w,N e,Q e',{tg:'ABC',sg:'M N,P Q'})
+* $72$ cm
+- $54$ cm
+- $50$ cm
+- $66$ cm
+V 36*60/30
+E MN // PQ nên trong tam giác APQ: $[AM|MP] = [AN|NQ]$, $NQ = [45 \cdot 36|30] = 54$ (cm), $AQ = 90$ cm. PQ // BC nên $[AP|PB] = [AQ|QC]$ hay $[75|60] = [90|QC]$, suy ra $QC = 72$ cm. Phương án @2 là độ dài NQ.
+#TH t4 TD
+Q Cho tam giác OAB, C thuộc cạnh OA, D thuộc cạnh OB. Biết $OC = 2$ cm, $CA = 3$ cm, $OD = 3$ cm, $OB = 7,5$ cm (hình vẽ). Khẳng định nào sau đây đúng?
+F PP({O:[0,0],A:[2.2,2.2],B:[4.6,0]}).on('C','O','A',0.4).on('D','O','B',0.4).F('O sw,A n,B se,C nw,D s',{tg:'OAB',sg:'C D',tx:[[0.25,0.6,'2'],[1.3,1.6,'3']]})
+* CD // AB
+- CD không song song với AB
+- $[OC|CA] = [OD|OB]$
+- $DB = 5$ cm
+V [ok(2/5,3/7.5),!ok(2/5,3/7.5),ok(2/3,3/7.5),ok(7.5-3,5)]
+E $[OC|OA] = [2|5]$, $[OD|OB] = [3|7{,}5] = [2|5]$ nên theo định lí Thalès đảo, CD // AB.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có trung tuyến AM và trọng tâm G. Đường thẳng qua G song song với BC cắt AB, AC lần lượt tại D và E (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.6,3],B:[0,0],C:[4.4,0]}).on('M','B','C').on('G','A','M',2/3).on('D','A','B',2/3).on('E','A','C',2/3).F('A n,B sw,C se,M s,G ne,D w,E e',{tg:'ABC',sg:'A M,D E'})
++ $[AD|AB] = [2|3]$. || DG // BM nên trong tam giác ABM, $[AD|AB] = [AG|AM] = [2|3]$.
+- $AE = [1|2]AC$. || GE // MC nên $[AE|AC] = [AG|AM] = [2|3]$.
++ $AD = 2DB$. || $[AD|AB] = [2|3]$ nên $AD = 2DB$.
+- Nếu $AC = 12$ cm thì $EC = 8$ cm. || $AE = [2|3] \cdot 12 = 8$ (cm) nên $EC = 4$ cm.
+V [ok(d(A,D)/d(A,B),2/3),ok(d(A,E),d(A,C)/2),ok(d(A,D),2*d(D,B)),ok(12*d(E,C)/d(A,C),8)]
+#VD t6 MH,GT,GQ tt
+Q Một khu vườn hình tam giác ABC vuông tại A có $AB = 60$ m, $AC = 80$ m. Người ta rào một hàng rào MN từ điểm M trên AB đến điểm N trên AC, với $AM = 24$ m và $AN = 32$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[0,0],B:[0,2.7],C:[3.6,0]}).on('M','A','B',0.4).on('N','A','C',0.4).F('A sw,B nw,C se,M w,N s',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'M N',an:'B A C v'})
++ $[AM|AB] = [AN|AC]$. || $[24|60] = [2|5]$, $[32|80] = [2|5]$.
++ Hàng rào MN song song với BC. || Theo định lí Thalès đảo.
++ Diện tích phần vườn hình tam giác AMN là $384$ m$^2$. || $[1|2] \cdot 24 \cdot 32 = 384$ (m$^2$).
+- Dời N trên AC để $AN = 40$ m mà giữ nguyên M thì MN vẫn song song với BC. || $[40|80] = [1|2] \ne [2|5]$ nên MN không song song với BC.
+V [ok(24/60,32/80),par(M,N,B,C),24*32/2===384,ok(24/60,40/80)]
+#TH t3 TD
+Q Cho tam giác ABC có MN // BC (M thuộc AB, N thuộc AC), $AB = 14$ cm, $AN = 6$ cm, $NC = 8$ cm (hình vẽ). Độ dài MB bằng bao nhiêu xentimét?
+F PP({A:[2.2,2.9],B:[0,0],C:[4.2,0]}).on('M','A','B',3/7).on('N','A','C',3/7).F('A n,B sw,C se,M w,N e',{tg:'ABC',sg:'M N'})
+A 8
+V 14*8/14
+E $AC = 6 + 8 = 14$ (cm). $[MB|AB] = [NC|AC]$ hay $[MB|14] = [8|14]$. Suy ra $MB = 8$ cm.
+#VD t3 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD) có hai cạnh bên DA và CB kéo dài cắt nhau tại O. Biết $OA = 6$ cm, $AD = 4$ cm, $BC = 5$ cm (hình vẽ). Độ dài OB bằng bao nhiêu xentimét?
+F PP({O:[1.7,3.3],D:[0,0],C:[4.2,0]}).on('A','O','D',0.6).on('B','O','C',0.6).F('O n,A w,B e,C se,D sw',{tg:'ODC',sg:'A B'})
+A 7,5
+V 5*6/4
+E AB // DC nên trong tam giác ODC, $[OA|AD] = [OB|BC]$ hay $[6|4] = [OB|5]$. Suy ra $OB = 7{,}5$ cm.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, D thuộc cạnh AB với $AD = 3$ cm, $DB = 6$ cm. Kẻ DE // BC (E thuộc AC), EF // AB (F thuộc BC) như hình vẽ. Biết $BC = 12$ cm, độ dài DE bằng bao nhiêu xentimét?
+F PP({A:[1.6,3],B:[0,0],C:[4.4,0]}).on('D','A','B',1/3).on('E','A','C',1/3).on('F','B','C',1/3).F('A n,B sw,C se,D w,E ne,F s',{tg:'ABC',sg:'D E,E F'})
+A 4
+V 12*d(D,E)/d(B,C)
+E DEFB là hình bình hành (các cạnh đối song song) nên $DE = BF$. DE // BC nên $[AE|AC] = [AD|AB] = [1|3]$; EF // AB nên $[BF|BC] = [AE|AC] = [1|3]$. Vậy $DE = BF = 12 : 3 = 4$ (cm).
+#VD t6 MH,GT,GQ tt
+Q Trên một con đường thẳng có ba trụ đèn A, B, C. Từ mỗi trụ đèn, người ta kẻ đường vuông góc xuống bờ kênh thẳng, được các điểm M, N, P. Hai đường thẳng AC và MP cắt nhau tại O. Biết $OA = 40$ m, $AB = 60$ m, $BC = 30$ m và $OM = 32$ m (hình vẽ). Độ dài đoạn NP bằng bao nhiêu mét?
+F PP({O:[0,0],A:[1.2,0.9],B:[3,2.25],C:[3.9,2.925],M:[1.2,0],N:[3,0],P:[3.9,0]}).F('O sw.,A nw.,B nw.,C n.,M s.,N s.,P s.',{sg:'O C,O P',ds:'A M,B N,C P'})
+A 24
+V 32*30/40
+E AM, BN, CP cùng vuông góc với bờ kênh nên song song với nhau. Trong tam giác OCP: AM // CP nên $[OM|OP] = [OA|OC] = [40|130]$, $OP = 104$ m. BN // CP nên $[NP|OP] = [BC|OC] = [30|130]$. Suy ra $NP = 104 \cdot [30|130] = 24$ (m).
+
+## gioi DBCACBAD vận dụng định lí Thalès nhiều lần, kết hợp định lí đảo, hình bình hành, trọng tâm và bài toán thực tế.
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC, D thuộc cạnh BC. Kẻ DE // AC (E thuộc AB), DF // AB (F thuộc AC) như hình vẽ. Giá trị của tổng $[AE|AB] + [AF|AC]$ bằng
+F PP({A:[1.4,3],B:[0,0],C:[4.5,0]}).on('D','B','C',0.55).on('E','B','A',0.55).on('F','A','C',0.55).F('A n,B sw,C se,D s,E w,F ne',{tg:'ABC',sg:'D E,D F'})
+* $1$
+- $2$
+- $[1|2]$
+- $[3|2]$
+V [ok(d(A,E)/d(A,B)+d(A,F)/d(A,C),1),ok(d(A,E)/d(A,B)+d(A,F)/d(A,C),2),ok(d(A,E)/d(A,B)+d(A,F)/d(A,C),0.5),ok(d(A,E)/d(A,B)+d(A,F)/d(A,C),1.5)]
+E DE // AC nên $[AE|AB] = [CD|BC]$; DF // AB nên $[AF|AC] = [BD|BC]$. Tổng bằng $[CD + BD|BC] = 1$.
+#VD t3 TD,GT,GQ
+Q Cho tam giác ABC, trung tuyến AM. Điểm D thuộc cạnh AB sao cho $AD = [1|3]AB$, CD cắt AM tại I (hình vẽ). Qua M kẻ đường thẳng song song với CD, cắt AB tại E. Tỉ số $[AI|AM]$ bằng
+F PP({A:[1.5,3.1],B:[0,0],C:[4.4,0]}).on('M','B','C').on('D','A','B',1/3).on('E','A','B',2/3).X('I','A','M','C','D').F('A n,B sw,C se,M s,D w,E w,I ne',{tg:'ABC',sg:'A M,C D,M E'})
+* $[1|2]$
+- $[1|3]$
+- $[2|3]$
+- $[3|4]$
+V [ok(d(A,I)/d(A,M),0.5),ok(d(A,I)/d(A,M),1/3),ok(d(A,I)/d(A,M),2/3),ok(d(A,I)/d(A,M),0.75)]
+E ME // CD nên trong tam giác BCD: $[BE|BD] = [BM|BC] = [1|2]$, E là trung điểm của BD, $DE = EB = [1|2]BD = [1|3]AB = AD$. DI // EM nên trong tam giác AEM: $[AI|AM] = [AD|AE] = [1|2]$.
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC, I thuộc cạnh AB, K thuộc cạnh AC. Kẻ IM // BK (M thuộc AC), KN // CI (N thuộc AB) như hình vẽ. Khẳng định nào sau đây luôn đúng?
+F ((s,t)=>PP({A:[1.7,3.4],B:[0,0],C:[4.8,0]}).on('I','A','B',s).on('K','A','C',t).on('M','A','C',s*t).on('N','A','B',s*t).F('A n,B sw,C se,I w,K ne,M ne,N w',{tg:'ABC',sg:'B K,I M,C I,K N,M N'}))(0.75,0.6)
+* MN // BC
+- IK // BC
+- IM // KN
+- $MN = [1|2]BC$
+V [par(M,N,B,C),par(I,K,B,C),par(I,M,K,N),ok(d(M,N),d(B,C)/2)]
+E IM // BK nên $[AM|AK] = [AI|AB]$, suy ra $AM \cdot AB = AI \cdot AK$. KN // CI nên $[AN|AI] = [AK|AC]$, suy ra $AN \cdot AC = AI \cdot AK$. Do đó $AM \cdot AB = AN \cdot AC$ hay $[AM|AC] = [AN|AB]$, theo định lí Thalès đảo MN // BC.
+#VD t3 TD,GT,GQ
+Q Cho hình thang ABCD (AB // CD), E thuộc cạnh AD. Đường thẳng qua E song song với CD cắt AC tại I, cắt BC tại F (hình vẽ). Biết $AE = 4$ cm, $ED = 6$ cm và $BC = 15$ cm. Độ dài BF bằng
+F PP({A:[0.9,2.6],B:[3.2,2.6],C:[4.8,0],D:[0,0]}).on('E','A','D',0.4).on('F','B','C',0.4).X('I','A','C','E','F').F('A nw,B ne,C se,D sw,E w,F e,I n',{tg:'ABCD',sg:'E F,A C'})
+* $6$ cm
+- $9$ cm
+- $10$ cm
+- $7,5$ cm
+V 15*0.4
+E EI // CD nên $[AI|IC] = [AE|ED] = [2|3]$. IF // AB nên trong tam giác ABC, $[BF|FC] = [AI|IC] = [2|3]$. Do đó $BF = [2|5] \cdot 15 = 6$ (cm).
+#TH t1 TD
+Q Trên đoạn thẳng AB lấy hai điểm M và N sao cho $[AM|MB] = [1|3]$, $[AN|NB] = [5|3]$. Biết $MN = 9$ cm. Độ dài AB bằng
+N Bài toán về tỉ số trên một đoạn thẳng.
+* $24$ cm
+- $18$ cm
+- $27$ cm
+- $36$ cm
+V 9/(5/8-1/4)
+E $AM = [1|4]AB$, $AN = [5|8]AB$ nên $MN = ([5|8] - [1|4])AB = [3|8]AB$. Vậy $AB = 9 : [3|8] = 24$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC có trọng tâm G. Đường thẳng qua G song song với AB cắt BC tại M, đường thẳng qua G song song với AC cắt BC tại N (hình vẽ). Biết $BC = 21$ cm, độ dài MN bằng
+F PP({A:[1.5,3.2],B:[0,0],C:[4.8,0]}).pt('G',2.1,3.2/3).on('M','B','C',1/3).on('N','B','C',2/3).F('A n,B sw,C se,G n,M s,N s',{tg:'ABC',sg:'G M,G N'})
+* $7$ cm
+- $14$ cm
+- $10,5$ cm
+- $5,25$ cm
+V 21*d(M,N)/d(B,C)
+E Gọi D là trung điểm của BC thì G thuộc AD và $[DG|DA] = [1|3]$. GM // AB nên $[DM|DB] = [DG|DA] = [1|3]$, suy ra $BM = [2|3]BD = [1|3]BC$. Tương tự $CN = [1|3]BC$. Vậy $MN = [1|3]BC = 7$ cm.
+#VD t6 MH,GT,GQ tt
+Q Để chia một thanh gỗ AB dài $35$ cm thành hai phần tỉ lệ với $2$ và $3$ mà không dùng thước chia vạch, người thợ kẻ tia Ax rồi đặt liên tiếp $5$ đoạn bằng nhau trên Ax được các điểm C, D, E, F, G; nối GB và kẻ qua D đường thẳng song song với GB, cắt AB tại M (hình vẽ). Độ dài AM bằng
+F PP({A:[0,0],B:[4.4,0],G:[3.4,2],X:[4.08,2.4]}).on('C','A','G',0.2).on('D','A','G',0.4).on('E','A','G',0.6).on('F','A','G',0.8).on('M','A','B',0.4).F('A sw,B se,C nw.,D nw.,E nw.,F nw.,G nw.,M s',{sg:'A X,A B,G B,D M',tx:[[4.2,2.6,'x']]})
+* $14$ cm
+- $21$ cm
+- $17,5$ cm
+- $10,5$ cm
+V 35*2/5
+E DM // GB nên $[AM|AB] = [AD|AG] = [2|5]$. Vậy $AM = [2|5] \cdot 35 = 14$ (cm).
+#VD t3 TD,GT,GQ
+Q Cho hình bình hành ABCD, M là trung điểm của AB, DM cắt AC tại K (hình vẽ). Gọi N là trung điểm của CD. Biết $AC = 24$ cm, độ dài AK bằng
+F BH(4.4,2.8,64).on('M','A','B').on('N','D','C').X('K','A','C','D','M').F('A nw,B ne,C se,D sw,M n,N s,K n',{u:60,tg:'ABCD',sg:'A C,D M,B N'})
+* $8$ cm
+- $6$ cm
+- $12$ cm
+- $9$ cm
+V 24*d(A,K)/d(A,C)
+E MB // DN và $MB = DN$ nên MBND là hình bình hành, DM // BN. Gọi H là giao điểm của BN và AC. Trong tam giác ABH: $[AK|KH] = [AM|MB] = 1$. Trong tam giác CDK: $[CH|HK] = [CN|ND] = 1$. Do đó $AK = KH = HC = 24 : 3 = 8$ (cm).
+#VD t5 TD,GT,GQ
+Q Cho tam giác ABC và điểm O nằm trong tam giác. Lấy điểm D trên đoạn OA. Kẻ DE // AB (E thuộc OB), EF // BC (F thuộc OC) như hình vẽ. Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.8,3.6],B:[0,0],C:[5,0],O:[2.1,1.25]}).on('D','O','A',1/3).on('E','O','B',1/3).on('F','O','C',1/3).F('A n,B sw,C se,O e,D e,E nw,F ne',{u:64,tg:'ABC',sg:'O A,O B,O C,D E,E F,D F'})
++ $[OD|OA] = [OE|OB]$. || DE // AB nên theo định lí Thalès trong tam giác OAB.
+- $[OF|FC] = [OE|OB]$. || EF // BC nên $[OF|FC] = [OE|EB]$, còn $[OF|OC] = [OE|OB]$.
++ DF // AC. || $[OD|OA] = [OE|OB] = [OF|OC]$ nên theo định lí Thalès đảo trong tam giác OAC, DF // AC.
++ Nếu $OD = [1|3]OA$ thì $FC = 2OF$. || $[OF|OC] = [OD|OA] = [1|3]$ nên $OC = 3OF$, suy ra $FC = 2OF$.
+V [ok(d(O,D)/d(O,A),d(O,E)/d(O,B)),ok(d(O,F)/d(F,C),d(O,E)/d(O,B)),par(D,F,A,C),ok(d(F,C),2*d(O,F))]
+#VD t6 MH,GT,GQ tt
+Q Một mảnh đất hình tam giác ABC có $AB = 45$ m, $AC = 60$ m. Chủ đất ngăn mảnh đất bằng hai hàng rào song song với BC: hàng rào MN và hàng rào PQ (M, P thuộc AB; N, Q thuộc AC) sao cho $AM = MP = 12$ m (hình vẽ). Xét tính đúng sai của các khẳng định sau:
+F PP({A:[1.4,3],B:[0,0],C:[4.6,0]}).on('M','A','B',12/45).on('P','A','B',24/45).on('N','A','C',12/45).on('Q','A','C',24/45).F('A n,B sw,C se,M w,P w,N ne,Q ne',{fl:[['A B C','#e3f1dc']],tg:'ABC',sg:'M N,P Q'})
++ $AN = NQ$. || MN // PQ nên trong tam giác APQ, $[AN|NQ] = [AM|MP] = 1$.
++ $AQ = 32$ m. || $[AQ|AC] = [AP|AB] = [24|45] = [8|15]$ nên $AQ = 60 \cdot [8|15] = 32$ (m).
+- $QC = 30$ m. || $QC = 60 - 32 = 28$ (m).
+- Muốn hàng rào PQ chia đôi cạnh AC thì phải lấy $AP = 24$ m. || PQ đi qua trung điểm của AC khi $[AP|AB] = [1|2]$, tức là $AP = 22{,}5$ m.
+V [ok(d(A,N),d(N,Q)),ok(60*24/45,32),ok(60-32,30),ok(24/45,0.5)]
+#VDC t5 TD,GT,GQ
+Q Cho tam giác ABC, D thuộc cạnh BC sao cho $BD = [1|3]BC$, E là trung điểm của AD, BE cắt AC tại F (hình vẽ). Biết $AC = 20$ cm. Độ dài AF bằng bao nhiêu xentimét?
+F PP({A:[1.6,3.2],B:[0,0],C:[4.8,0]}).on('D','B','C',1/3).on('E','A','D').X('F','B','E','A','C').F('A n,B sw,C se,D s,E w,F ne',{tg:'ABC',sg:'A D,B F'})
+A 5
+V 20*d(A,F)/d(A,C)
+E Kẻ DH // BF (H thuộc AC). Trong tam giác ADH: EF // DH nên $[AF|FH] = [AE|ED] = 1$, $AF = FH$. Trong tam giác CBF: DH // BF nên $[FH|HC] = [BD|DC] = [1|2]$, $HC = 2FH$.
+E Do đó $AC = AF + FH + HC = 4AF$, $AF = 20 : 4 = 5$ (cm).
+#VD t2 TD,GT,GQ
+Q Cho góc xOy khác góc bẹt. Trên tia Ox lấy hai điểm A, B; trên tia Oy lấy hai điểm C, D sao cho AC // BD. Biết $OA = 4$ cm, $AB = 6$ cm và $OD - OC = 9$ cm (hình vẽ). Độ dài OD bằng bao nhiêu xentimét?
+F PP({O:[0,0],B:[2.9,2.1],D:[4.2,0],X:[3.5,2.534],Y:[5.1,0]}).on('A','O','B',0.4).on('C','O','D',0.4).F('O sw,A nw,B nw,C s,D s',{sg:'O X,O Y,A C,B D',tx:[[3.7,2.6,'x'],[5.3,0,'y']]})
+A 15
+V 9*10/6
+E AC // BD nên $[OA|AB] = [OC|CD]$ với $CD = OD - OC = 9$ cm. Suy ra $OC = [4 \cdot 9|6] = 6$ (cm), $OD = 15$ cm.
+#VD t4 TD,GT,GQ
+Q Cho tam giác ABC có $AB = 8$ cm, $AC = 12$ cm. Điểm M thuộc cạnh AB, điểm N thuộc cạnh AC sao cho $BM = AN$. Để MN // BC thì độ dài AN bằng bao nhiêu xentimét?
+N Hình vẽ làm lộ vị trí của điểm N.
+A 4,8
+V (x=>Math.abs((8-x)/8-x/12)<1e-9?x:0)(4.8)
+E Đặt $BM = AN = x$ (cm). MN // BC khi $[AM|AB] = [AN|AC]$ hay $[8 - x|8] = [x|12]$. Suy ra $96 - 12x = 8x$, $x = 4{,}8$.
+#VD t6 MH,GT,GQ tt
+Q Một chiếc thang gấp có hai chân $OA = OB = 2$ m. Để giữ thang chắc chắn, người thợ nối dây CD song song với mặt đất AB (C thuộc OA, D thuộc OB). Sau đó nối thêm dây DE song song với chân OA, E thuộc AB. Biết $BE = [3|5]AB$ (hình vẽ). Điểm C cách đỉnh O bao nhiêu xentimét?
+F PP({O:[1.5,3.2],A:[0,0],B:[3,0]}).on('D','O','B',0.4).on('C','O','A',0.4).on('E','A','B',0.4).F('O n,A sw,B se,C w,D e,E s',{sg:'O A,O B',ds:'A B,C D,D E'})
+A 80
+V 200*d(O,C)/d(O,A)
+E DE // OA nên trong tam giác OAB, $[BD|BO] = [BE|BA] = [3|5]$, suy ra $[OD|OB] = [2|5]$. CD // AB nên $[OC|OA] = [OD|OB] = [2|5]$. Vậy $OC = 2 \cdot [2|5] = 0{,}8$ (m) $= 80$ cm.

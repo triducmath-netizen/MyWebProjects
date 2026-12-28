@@ -1,0 +1,323 @@
+{
+  "grade": 6,
+  "chapter": "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+  "topic": "Bài 12. Bội chung. Bội chung nhỏ nhất",
+  "exams": [
+    {
+      "slug": "toan6-bai12-boi-chung-boi-chung-nho-nhat-kha-01",
+      "title": "Bài 12. Bội chung. Bội chung nhỏ nhất — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tìm BCNN của hai, ba số, tìm bội chung theo điều kiện, cộng trừ phân số khác mẫu và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm bội chung nhỏ nhất",
+          "kien_thuc": "Tìm BCNN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "BCNN của $2^2 \\cdot 3 \\cdot 5$ và $2 \\cdot 3^2 \\cdot 7$ là",
+          "options": [
+            "$2 \\cdot 3$",
+            "$2^2 \\cdot 3^2$",
+            "$2^3 \\cdot 3^3 \\cdot 5 \\cdot 7$",
+            "$2^2 \\cdot 3^2 \\cdot 5 \\cdot 7$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Lấy các thừa số nguyên tố chung và riêng $2; 3; 5; 7$ với số mũ lớn nhất: $2^2 \\cdot 3^2 \\cdot 5 \\cdot 7$. Phương án C cộng các số mũ, đó là tích của hai số. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Quy đồng mẫu, cộng trừ phân số",
+          "kien_thuc": "Vận dụng BCNN để quy đồng mẫu các phân số",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Quy đồng mẫu ba phân số $\\dfrac{2}{9}$, $\\dfrac{5}{6}$, $\\dfrac{3}{4}$ với mẫu chung nhỏ nhất, phân số $\\dfrac{2}{9}$ được viết thành",
+          "options": [
+            "$\\dfrac{8}{36}$",
+            "$\\dfrac{2}{36}$",
+            "$\\dfrac{12}{54}$",
+            "$\\dfrac{16}{72}$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "BCNN$(9, 6, 4) = 2^2 \\cdot 3^2 = 36$, thừa số phụ của $9$ là $36 : 9 = 4$ nên $\\dfrac{2}{9} = \\dfrac{2 \\cdot 4}{9 \\cdot 4} = \\dfrac{8}{36}$. Phương án B quên nhân tử; phương án D dùng mẫu chung chưa nhỏ nhất. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm bội chung từ bội chung nhỏ nhất",
+          "kien_thuc": "Tìm bội chung thông qua BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số có ba chữ số là bội chung của $18$ và $24$?",
+          "options": [
+            "$13$",
+            "$14$",
+            "$12$",
+            "$11$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(100,999).filter(x=>x%72===0).length})()",
+          "explanation": "BCNN$(18, 24) = 72$. $72 \\cdot 1 = 72$ có hai chữ số; $72 \\cdot 2 = 144$; $72 \\cdot 13 = 936$; $72 \\cdot 14 = 1\\,008$. Thừa số chạy từ $2$ đến $13$ nên có $12$ số. Phương án A tính cả số $72$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Cần nhận ra x là BCNN của ba số rồi phân tích ra thừa số nguyên tố",
+          "prompt": "Số tự nhiên $x$ nhỏ nhất khác $0$ sao cho $x$ chia hết cho $12$, $15$ và $18$ là",
+          "options": [
+            "$90$",
+            "$360$",
+            "$180$",
+            "$3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return lcm(lcm(12,15),18)})()",
+          "explanation": "$12 = 2^2 \\cdot 3$; $15 = 3 \\cdot 5$; $18 = 2 \\cdot 3^2$ nên $x = 2^2 \\cdot 3^2 \\cdot 5 = 180$. Phương án A: $90 \\not\\vdots\\  12$; phương án D là ƯCLN của ba số. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm bội chung nhỏ nhất",
+          "kien_thuc": "Tìm BCNN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khẳng định nào sau đây đúng?",
+          "options": [
+            "Hai số nguyên tố cùng nhau có BCNN bằng tích của hai số đó",
+            "BCNN của hai số luôn bằng tích của hai số đó",
+            "BCNN của hai số luôn lớn hơn cả hai số đó",
+            "BCNN của hai số luôn là ước của mỗi số đó"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Hai số nguyên tố cùng nhau không có thừa số nguyên tố chung nên BCNN là tích của hai số. Phương án B sai, ví dụ BCNN$(4, 6) = 12$; phương án C sai, ví dụ BCNN$(7, 21) = 21$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Quy đồng mẫu, cộng trừ phân số",
+          "kien_thuc": "Vận dụng BCNN để quy đồng mẫu các phân số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Mục tiêu là quy đồng mẫu theo BCNN, các nhiễu là lỗi quy đồng thường gặp",
+          "prompt": "Kết quả của phép tính $\\dfrac{7}{20} - \\dfrac{2}{15}$ là",
+          "options": [
+            "$\\dfrac{5}{60}$",
+            "$\\dfrac{13}{60}$",
+            "$\\dfrac{5}{5}$",
+            "$\\dfrac{29}{60}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "BCNN$(20, 15) = 60$ nên $\\dfrac{7}{20} - \\dfrac{2}{15} = \\dfrac{21}{60} - \\dfrac{8}{60} = \\dfrac{13}{60}$. Phương án A quên nhân tử khi quy đồng; phương án D cộng thay vì trừ. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai đội công nhân trồng được số cây như nhau. Mỗi công nhân đội $I$ trồng $8$ cây, mỗi công nhân đội $II$ trồng $11$ cây. Số cây mỗi đội trồng từ $100$ đến $200$. Đội $I$ có",
+          "options": [
+            "$16$ công nhân",
+            "$22$ công nhân",
+            "$176$ công nhân",
+            "$11$ công nhân"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Số cây mỗi đội trồng là bội chung của $8$ và $11$, BCNN$(8, 11) = 88$. Các bội chung là $0; 88; 176; 264; \\ldots$ nên mỗi đội trồng $176$ cây. Đội $I$ có $176 : 8 = 22$ (công nhân). Phương án A là số công nhân đội $II$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Bác Nam cứ $3$ tháng thay dầu một lần, cứ $8$ tháng xoay lốp ô tô một lần. Bác vừa làm cả hai việc trong tháng này. Sau ít nhất bao nhiêu tháng nữa bác lại làm cả hai việc trong cùng một tháng?",
+          "options": [
+            "$11$ tháng",
+            "$12$ tháng",
+            "$48$ tháng",
+            "$24$ tháng"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Số tháng là BCNN$(3, 8)$. Vì $3$ và $8$ nguyên tố cùng nhau nên BCNN$(3, 8) = 3 \\cdot 8 = 24$ (tháng). Phương án A lấy $3 + 8$. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $a = 24$ và $b = 36$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "BCNN$(a, b) = 72$.",
+            "ƯCLN$(a, b) = 6$.",
+            "ƯCLN$(a, b) \\cdot$ BCNN$(a, b) = a \\cdot b$.",
+            "Mọi bội chung của $a$ và $b$ đều chia hết cho $16$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return [lcm(24,36)===72,gcd(24,36)===6,gcd(24,36)*lcm(24,36)===24*36,rg(0,999).filter(x=>x%24===0&&x%36===0).every(x=>x%16===0)]})()",
+          "explanation": "a) Đúng. $24 = 2^3 \\cdot 3$; $36 = 2^2 \\cdot 3^2$ nên BCNN là $2^3 \\cdot 3^2 = 72$.\nb) Sai. ƯCLN là $2^2 \\cdot 3 = 12$.\nc) Đúng. $12 \\cdot 72 = 864$ và $24 \\cdot 36 = 864$.\nd) Sai. $72$ là bội chung nhưng $72$ chia cho $16$ dư $8$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ba bạn An, Bình, Chi cùng đến thư viện vào một ngày thứ Hai. Sau đó An cứ $4$ ngày, Bình cứ $6$ ngày, Chi cứ $7$ ngày lại đến thư viện một lần. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "An và Bình lại cùng đến thư viện sau ít nhất $12$ ngày.",
+            "Bình và Chi lại cùng đến thư viện sau ít nhất $21$ ngày.",
+            "Cả ba bạn lại cùng đến thư viện sau ít nhất $84$ ngày.",
+            "Lần gần nhất cả ba bạn lại cùng đến thư viện cũng là một ngày thứ Hai."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return [lcm(4,6)===12,lcm(6,7)===21,lcm(lcm(4,6),7)===84,84%7===0]})()",
+          "explanation": "a) Đúng. BCNN$(4, 6) = 12$.\nb) Sai. BCNN$(6, 7) = 42$.\nc) Đúng. BCNN$(4, 6, 7) = 2^2 \\cdot 3 \\cdot 7 = 84$.\nd) Đúng. $84 \\ \\vdots\\  7$ nên sau $84$ ngày vẫn là thứ Hai."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm bội chung từ bội chung nhỏ nhất",
+          "kien_thuc": "Tìm bội chung thông qua BCNN",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm bội chung lớn nhất nhỏ hơn $500$ của $30$ và $50$.",
+          "answer": [
+            "450"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return Math.max(...rg(0,499).filter(x=>x%30===0&&x%50===0))})()",
+          "explanation": "BCNN$(30, 50) = 2 \\cdot 3 \\cdot 5^2 = 150$. Các bội chung là $0; 150; 300; 450; 600; \\ldots$ Số lớn nhất nhỏ hơn $500$ là $450$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm bội chung nhỏ nhất",
+          "kien_thuc": "Tìm BCNN bằng cách phân tích ra thừa số nguyên tố",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm BCNN$(10, 12, 15)$.",
+          "answer": [
+            "60"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x};return lcm(lcm(10,12),15)})()",
+          "explanation": "$10 = 2 \\cdot 5$; $12 = 2^2 \\cdot 3$; $15 = 3 \\cdot 5$. BCNN$(10, 12, 15) = 2^2 \\cdot 3 \\cdot 5 = 60$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tìm số thoả mãn điều kiện về bội chung",
+          "kien_thuc": "Suy luận với bội chung và BCNN",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên nhỏ nhất lớn hơn $1$ mà khi chia cho $6$, cho $8$, cho $9$ đều dư $1$.",
+          "answer": [
+            "73"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(2,999).find(x=>x%6===1&&x%8===1&&x%9===1)})()",
+          "explanation": "Bớt số đó đi $1$ thì được bội chung khác $0$ của $6$, $8$, $9$. BCNN$(6, 8, 9) = 2^3 \\cdot 3^2 = 72$. Số cần tìm là $72 + 1 = 73$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về bội chung nhỏ nhất",
+          "kien_thuc": "Vận dụng bội chung, BCNN vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Ba đèn trang trí cùng phát sáng lúc $19$ giờ. Sau đó chúng lần lượt cứ $6$ giây, $8$ giây, $10$ giây lại phát sáng một lần. Tính từ sau lúc $19$ giờ đến $19$ giờ $15$ phút (kể cả lúc $19$ giờ $15$ phút), ba đèn cùng phát sáng bao nhiêu lần?",
+          "answer": [
+            "7"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,900).filter(t=>t%6===0&&t%8===0&&t%10===0).length})()",
+          "explanation": "BCNN$(6, 8, 10) = 2^3 \\cdot 3 \\cdot 5 = 120$ (giây). $15$ phút $= 900$ giây, $900 = 120 \\cdot 7 + 60$. Vậy ba đèn cùng phát sáng $7$ lần."
+        }
+      ]
+    }
+  ]
+}

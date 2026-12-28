@@ -1,0 +1,316 @@
+@chapter Chương II. Tính chia hết trong tập hợp các số tự nhiên
+@topic Bài 12. Bội chung. Bội chung nhỏ nhất
+@file bai-12-boi-chung-boi-chung-nho-nhat
+@slug bai12-boi-chung-boi-chung-nho-nhat
+@hinh bai-12
+@t1 Nhận biết bội chung, bội chung nhỏ nhất | Bội chung và bội chung nhỏ nhất
+@t2 Tìm bội chung nhỏ nhất | Tìm BCNN bằng cách phân tích ra thừa số nguyên tố
+@t3 Tìm bội chung từ bội chung nhỏ nhất | Tìm bội chung thông qua BCNN
+@t4 Quy đồng mẫu, cộng trừ phân số | Vận dụng BCNN để quy đồng mẫu các phân số
+@t5 Tìm số thoả mãn điều kiện về bội chung | Suy luận với bội chung và BCNN
+@t6 Bài toán thực tế về bội chung nhỏ nhất | Vận dụng bội chung, BCNN vào thực tế
+
+## tb CABDDCAB nhận biết bội chung, bội chung nhỏ nhất, tìm BCNN, quy đồng mẫu phân số và bài toán lặp lại theo chu kì.
+#NB t1 TD
+Q Số nào sau đây là bội chung của $4$ và $6$?
+* $24$
+- $16$
+- $18$
+- $2$
+V [24,16,18,2].map(x=>x%4===0&&x%6===0)
+E $24 ⋮ 4$ và $24 ⋮ 6$ nên $24$ là bội chung của $4$ và $6$. $16 ⋮̸ 6$; $18 ⋮̸ 4$; $2$ là ước chung chứ không phải bội chung.
+#NB t1 TD
+Q Bội chung nhỏ nhất của hai hay nhiều số là
+* số nhỏ nhất khác $0$ trong tập hợp các bội chung của các số đó
+- số nhỏ nhất trong các số đó
+- số $0$
+- tập hợp các bội chung của các số đó
+E Số $0$ là bội chung của mọi số khác $0$, nhưng theo định nghĩa, BCNN là số nhỏ nhất **khác** $0$ trong tập hợp các bội chung.
+#NB t2 TD
+Q BCNN$(9, 36)$ bằng
+* $36$
+- $9$
+- $324$
+- $18$
+V lcm(9,36)
+E Vì $36 ⋮ 9$ nên BCNN$(9, 36) = 36$. Phương án @2 là ƯCLN của hai số; phương án @3 là tích $9 \cdot 36$.
+#NB t4 TD
+Q Để quy đồng mẫu hai phân số $[3|8]$ và $[5|12]$, mẫu chung nhỏ nhất (khác $0$) là
+* $24$
+- $96$
+- $4$
+- $20$
+V lcm(8,12)
+E Mẫu chung nhỏ nhất là BCNN$(8, 12) = 24$. $96$ cũng là một mẫu chung nhưng không nhỏ nhất.
+#TH t2 TD
+Q Biết $12 = 2^2 \cdot 3$ và $90 = 2 \cdot 3^2 \cdot 5$. BCNN$(12, 90)$ bằng
+* $2^2 \cdot 3^2 \cdot 5$
+- $2 \cdot 3$
+- $2 \cdot 3 \cdot 5$
+- $2^2 \cdot 3^2$
+V [180,6,30,36].map(x=>x===lcm(12,90))
+E Các thừa số nguyên tố chung và riêng là $2$; $3$; $5$, lấy với số mũ lớn nhất: $2^2 \cdot 3^2 \cdot 5 = 180$. Phương án @2 là ƯCLN của hai số; phương án @4 bỏ sót thừa số riêng $5$.
+#TH t3 TD
+Q Biết BCNN$(8, 6) = 24$. Các bội chung nhỏ hơn $100$ của $8$ và $6$ là
+* $0; 24; 48; 72; 96$
+- $24; 48; 72; 96$
+- $0; 24; 48; 72$
+- $0; 48; 96$
+V [[0,24,48,72,96],[24,48,72,96],[0,24,48,72],[0,48,96]].map(a=>eqs(a,rg(0,99).filter(x=>x%24===0)))
+E Bội chung của $8$ và $6$ là các bội của $24$. Các bội của $24$ nhỏ hơn $100$ là $0; 24; 48; 72; 96$. Phương án @2 bỏ sót số $0$.
+#TH t4 TD
+Q Kết quả của phép tính $[1|6] + [3|4]$ là
+* $[11|12]$
+- $[4|10]$
+- $[4|12]$
+- $[10|12]$
+M Mục tiêu là quy đồng mẫu theo BCNN, các nhiễu là lỗi quy đồng thường gặp
+V [[11,12],[4,10],[4,12],[10,12]].map(([a,b])=>a*12===b*11)
+E BCNN$(6, 4) = 12$ nên $[1|6] + [3|4] = [2|12] + [9|12] = [11|12]$. Phương án @2 cộng tử với tử, mẫu với mẫu; phương án @3 quên nhân tử khi quy đồng.
+#TH t6 MH tt
+Q Đĩa giấy đóng gói $4$ cái, cốc giấy đóng gói $10$ cái, cửa hàng không bán lẻ. Mai muốn mua số đĩa bằng số cốc thì phải mua ít nhất
+* $20$ cái mỗi loại
+- $40$ cái mỗi loại
+- $14$ cái mỗi loại
+- $10$ cái mỗi loại
+V lcm(4,10)
+E Số cái mỗi loại là bội chung khác $0$ của $4$ và $10$. Ít nhất là BCNN$(4, 10) = 20$ (cái), tức là $5$ gói đĩa và $2$ gói cốc.
+#TH t2 TD
+Q Cho hai số $a = 15$ và $b = 20$. Xét tính đúng sai của các khẳng định sau:
+- $30$ là bội chung của $a$ và $b$. || $30 ⋮ 15$ nhưng $30 ⋮̸ 20$.
++ BCNN$(a, b) = 60$. || $15 = 3 \cdot 5$; $20 = 2^2 \cdot 5$ nên BCNN là $2^2 \cdot 3 \cdot 5 = 60$.
++ $120$ là bội chung của $a$ và $b$. || $120$ là bội của $60$.
+- $a$ và $b$ có đúng $3$ bội chung nhỏ hơn $200$. || Các bội chung nhỏ hơn $200$ là $0; 60; 120; 180$, có $4$ số (tính cả số $0$).
+V [30%15===0&&30%20===0,lcm(15,20)===60,120%60===0,rg(0,199).filter(x=>x%60===0).length===3]
+#TH t6 MH,GT tt
+Q Bảng bên ghi khoảng thời gian giữa hai chuyến liên tiếp của ba tuyến xe buýt. Lúc $6$ giờ sáng, xe của cả ba tuyến cùng xuất bến. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Tuyến xe','A','B','C'],['Thời gian (phút)','10','15','20']]}
++ Sau $30$ phút, tuyến A và tuyến B lại cùng xuất bến. || BCNN$(10, 15) = 30$.
+- Sau $30$ phút, cả ba tuyến lại cùng xuất bến. || $30 ⋮̸ 20$ nên tuyến C không có chuyến xuất bến lúc đó.
++ Tuyến A và tuyến C cùng xuất bến lúc $6$ giờ $20$ phút. || BCNN$(10, 20) = 20$.
++ Cả ba tuyến lại cùng xuất bến sau ít nhất $60$ phút. || BCNN$(10, 15, 20) = 2^2 \cdot 3 \cdot 5 = 60$.
+V (([a,b,c])=>[lcm(a,b)===30,30%c===0,20%a===0&&20%c===0,lcm(lcm(a,b),c)===60])(D[1].map(Number))
+#TH t2 TD
+Q Tìm BCNN$(30, 45)$.
+A 90
+V lcm(30,45)
+E $30 = 2 \cdot 3 \cdot 5$; $45 = 3^2 \cdot 5$. BCNN$(30, 45) = 2 \cdot 3^2 \cdot 5 = 90$.
+#TH t3 TD
+Q Hai số $5$ và $7$ có bao nhiêu bội chung nhỏ hơn $150$?
+A 5
+V rg(0,149).filter(x=>x%5===0&&x%7===0).length
+E BCNN$(5, 7) = 35$. Các bội của $35$ nhỏ hơn $150$ là $0; 35; 70; 105; 140$, có $5$ số.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $a$ nhỏ nhất khác $0$, biết $a ⋮ 28$ và $a ⋮ 42$.
+A 84
+V lcm(28,42)
+E $a$ là BCNN$(28, 42)$. $28 = 2^2 \cdot 7$; $42 = 2 \cdot 3 \cdot 7$ nên $a = 2^2 \cdot 3 \cdot 7 = 84$.
+#VD t6 MH,GQ tt
+Q Học sinh lớp 6A khi xếp thành $3$ hàng, $4$ hàng hay $9$ hàng đều vừa đủ. Biết số học sinh từ $30$ đến $40$. Lớp 6A có bao nhiêu học sinh?
+A 36
+V rg(30,40).filter(x=>x%3===0&&x%4===0&&x%9===0)[0]
+E Số học sinh là bội chung của $3$, $4$, $9$. BCNN$(3, 4, 9) = 36$, các bội chung là $0; 36; 72; \ldots$ Trong khoảng từ $30$ đến $40$ chỉ có $36$.
+
+## kha DACCABBD tìm BCNN của hai, ba số, tìm bội chung theo điều kiện, cộng trừ phân số khác mẫu và bài toán thực tế.
+#TH t2 TD
+Q BCNN của $2^2 \cdot 3 \cdot 5$ và $2 \cdot 3^2 \cdot 7$ là
+* $2^2 \cdot 3^2 \cdot 5 \cdot 7$
+- $2 \cdot 3$
+- $2^2 \cdot 3^2$
+- $2^3 \cdot 3^3 \cdot 5 \cdot 7$
+V [1260,6,36,7560].map(x=>x===lcm(60,126))
+E Lấy các thừa số nguyên tố chung và riêng $2; 3; 5; 7$ với số mũ lớn nhất: $2^2 \cdot 3^2 \cdot 5 \cdot 7$. Phương án @4 cộng các số mũ, đó là tích của hai số.
+#TH t4 TD
+Q Quy đồng mẫu ba phân số $[2|9]$, $[5|6]$, $[3|4]$ với mẫu chung nhỏ nhất, phân số $[2|9]$ được viết thành
+* $[8|36]$
+- $[2|36]$
+- $[12|54]$
+- $[16|72]$
+V [[8,36],[2,36],[12,54],[16,72]].map(([a,b])=>b===lcm(lcm(9,6),4)&&a*9===b*2)
+E BCNN$(9, 6, 4) = 2^2 \cdot 3^2 = 36$, thừa số phụ của $9$ là $36 : 9 = 4$ nên $[2|9] = [2 \cdot 4|9 \cdot 4] = [8|36]$. Phương án @2 quên nhân tử; phương án @4 dùng mẫu chung chưa nhỏ nhất.
+#VD t3 TD,GQ
+Q Có bao nhiêu số có ba chữ số là bội chung của $18$ và $24$?
+* $12$
+- $13$
+- $14$
+- $11$
+V rg(100,999).filter(x=>x%72===0).length
+E BCNN$(18, 24) = 72$. $72 \cdot 1 = 72$ có hai chữ số; $72 \cdot 2 = 144$; $72 \cdot 13 = 936$; $72 \cdot 14 = 1 008$. Thừa số chạy từ $2$ đến $13$ nên có $12$ số. Phương án @2 tính cả số $72$.
+#VD t5 TD,GQ
+Q Số tự nhiên $x$ nhỏ nhất khác $0$ sao cho $x$ chia hết cho $12$, $15$ và $18$ là
+* $180$
+- $90$
+- $360$
+- $3$
+V lcm(lcm(12,15),18)
+M Cần nhận ra x là BCNN của ba số rồi phân tích ra thừa số nguyên tố
+E $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$; $18 = 2 \cdot 3^2$ nên $x = 2^2 \cdot 3^2 \cdot 5 = 180$. Phương án @2: $90 ⋮̸ 12$; phương án @4 là ƯCLN của ba số.
+#TH t2 TD
+Q Khẳng định nào sau đây đúng?
+* Hai số nguyên tố cùng nhau có BCNN bằng tích của hai số đó
+- BCNN của hai số luôn bằng tích của hai số đó
+- BCNN của hai số luôn lớn hơn cả hai số đó
+- BCNN của hai số luôn là ước của mỗi số đó
+V (P=>[P.every(([a,b])=>gcd(a,b)>1||lcm(a,b)===a*b),P.every(([a,b])=>lcm(a,b)===a*b),P.every(([a,b])=>lcm(a,b)>a&&lcm(a,b)>b),P.every(([a,b])=>a%lcm(a,b)===0)])(rg(1,12).flatMap(a=>rg(1,12).map(b=>[a,b])))
+E Hai số nguyên tố cùng nhau không có thừa số nguyên tố chung nên BCNN là tích của hai số. Phương án @2 sai, ví dụ BCNN$(4, 6) = 12$; phương án @3 sai, ví dụ BCNN$(7, 21) = 21$.
+#VD t4 TD,GQ
+Q Kết quả của phép tính $[7|20] - [2|15]$ là
+* $[13|60]$
+- $[5|60]$
+- $[5|5]$
+- $[29|60]$
+M Mục tiêu là quy đồng mẫu theo BCNN, các nhiễu là lỗi quy đồng thường gặp
+V [[13,60],[5,60],[5,5],[29,60]].map(([a,b])=>a*60===b*13)
+E BCNN$(20, 15) = 60$ nên $[7|20] - [2|15] = [21|60] - [8|60] = [13|60]$. Phương án @2 quên nhân tử khi quy đồng; phương án @4 cộng thay vì trừ.
+#VD t6 MH,GQ tt
+Q Hai đội công nhân trồng được số cây như nhau. Mỗi công nhân đội I trồng $8$ cây, mỗi công nhân đội II trồng $11$ cây. Số cây mỗi đội trồng từ $100$ đến $200$. Đội I có
+* $22$ công nhân
+- $16$ công nhân
+- $176$ công nhân
+- $11$ công nhân
+V rg(100,200).filter(x=>x%88===0)[0]/8
+E Số cây mỗi đội trồng là bội chung của $8$ và $11$, BCNN$(8, 11) = 88$. Các bội chung là $0; 88; 176; 264; \ldots$ nên mỗi đội trồng $176$ cây. Đội I có $176 : 8 = 22$ (công nhân). Phương án @2 là số công nhân đội II.
+#TH t6 MH tt
+Q Bác Nam cứ $3$ tháng thay dầu một lần, cứ $8$ tháng xoay lốp ô tô một lần. Bác vừa làm cả hai việc trong tháng này. Sau ít nhất bao nhiêu tháng nữa bác lại làm cả hai việc trong cùng một tháng?
+* $24$ tháng
+- $11$ tháng
+- $12$ tháng
+- $48$ tháng
+V lcm(3,8)
+E Số tháng là BCNN$(3, 8)$. Vì $3$ và $8$ nguyên tố cùng nhau nên BCNN$(3, 8) = 3 \cdot 8 = 24$ (tháng). Phương án @2 lấy $3 + 8$.
+#VD t5 TD,GQ
+Q Cho $a = 24$ và $b = 36$. Xét tính đúng sai của các khẳng định sau:
++ BCNN$(a, b) = 72$. || $24 = 2^3 \cdot 3$; $36 = 2^2 \cdot 3^2$ nên BCNN là $2^3 \cdot 3^2 = 72$.
+- ƯCLN$(a, b) = 6$. || ƯCLN là $2^2 \cdot 3 = 12$.
++ ƯCLN$(a, b) \cdot$ BCNN$(a, b) = a \cdot b$. || $12 \cdot 72 = 864$ và $24 \cdot 36 = 864$.
+- Mọi bội chung của $a$ và $b$ đều chia hết cho $16$. || $72$ là bội chung nhưng $72$ chia cho $16$ dư $8$.
+V [lcm(24,36)===72,gcd(24,36)===6,gcd(24,36)*lcm(24,36)===24*36,rg(0,999).filter(x=>x%24===0&&x%36===0).every(x=>x%16===0)]
+#VD t6 MH,GQ tt
+Q Ba bạn An, Bình, Chi cùng đến thư viện vào một ngày thứ Hai. Sau đó An cứ $4$ ngày, Bình cứ $6$ ngày, Chi cứ $7$ ngày lại đến thư viện một lần. Xét tính đúng sai của các khẳng định sau:
++ An và Bình lại cùng đến thư viện sau ít nhất $12$ ngày. || BCNN$(4, 6) = 12$.
+- Bình và Chi lại cùng đến thư viện sau ít nhất $21$ ngày. || BCNN$(6, 7) = 42$.
++ Cả ba bạn lại cùng đến thư viện sau ít nhất $84$ ngày. || BCNN$(4, 6, 7) = 2^2 \cdot 3 \cdot 7 = 84$.
++ Lần gần nhất cả ba bạn lại cùng đến thư viện cũng là một ngày thứ Hai. || $84 ⋮ 7$ nên sau $84$ ngày vẫn là thứ Hai.
+V [lcm(4,6)===12,lcm(6,7)===21,lcm(lcm(4,6),7)===84,84%7===0]
+#TH t3 TD
+Q Tìm bội chung lớn nhất nhỏ hơn $500$ của $30$ và $50$.
+A 450
+V Math.max(...rg(0,499).filter(x=>x%30===0&&x%50===0))
+E BCNN$(30, 50) = 2 \cdot 3 \cdot 5^2 = 150$. Các bội chung là $0; 150; 300; 450; 600; \ldots$ Số lớn nhất nhỏ hơn $500$ là $450$.
+#TH t2 TD
+Q Tìm BCNN$(10, 12, 15)$.
+A 60
+V lcm(lcm(10,12),15)
+E $10 = 2 \cdot 5$; $12 = 2^2 \cdot 3$; $15 = 3 \cdot 5$. BCNN$(10, 12, 15) = 2^2 \cdot 3 \cdot 5 = 60$.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên nhỏ nhất lớn hơn $1$ mà khi chia cho $6$, cho $8$, cho $9$ đều dư $1$.
+A 73
+V rg(2,999).find(x=>x%6===1&&x%8===1&&x%9===1)
+E Bớt số đó đi $1$ thì được bội chung khác $0$ của $6$, $8$, $9$. BCNN$(6, 8, 9) = 2^3 \cdot 3^2 = 72$. Số cần tìm là $72 + 1 = 73$.
+#VD t6 MH,GQ tt
+Q Ba đèn trang trí cùng phát sáng lúc $19$ giờ. Sau đó chúng lần lượt cứ $6$ giây, $8$ giây, $10$ giây lại phát sáng một lần. Tính từ sau lúc $19$ giờ đến $19$ giờ $15$ phút (kể cả lúc $19$ giờ $15$ phút), ba đèn cùng phát sáng bao nhiêu lần?
+A 7
+V rg(1,900).filter(t=>t%6===0&&t%8===0&&t%10===0).length
+E BCNN$(6, 8, 10) = 2^3 \cdot 3 \cdot 5 = 120$ (giây). $15$ phút $= 900$ giây, $900 = 120 \cdot 7 + 60$. Vậy ba đèn cùng phát sáng $7$ lần.
+
+## gioi BDDACBAC suy luận với BCNN và ƯCLN, tìm số theo số dư, phân số khác mẫu và bài toán thực tế nhiều điều kiện.
+#VD t5 TD,GQ
+Q Hai số tự nhiên có ƯCLN bằng $6$, BCNN bằng $120$. Biết một số là $24$, số còn lại là
+* $30$
+- $60$
+- $20$
+- $36$
+V rg(1,200).filter(x=>gcd(x,24)===6&&lcm(x,24)===120)[0]
+E Tích của hai số bằng tích ƯCLN và BCNN: $6 \cdot 120 = 720$. Số còn lại là $720 : 24 = 30$. Kiểm tra: ƯCLN$(24, 30) = 6$; BCNN$(24, 30) = 120$.
+#VD t3 TD,GQ
+Q Số tự nhiên $x$ thoả mãn $x$ là bội chung của $15$ và $35$, $x$ chia hết cho $2$ và $300 < x < 500$ là
+* $420$
+- $315$
+- $350$
+- $450$
+V rg(301,499).filter(x=>x%15===0&&x%35===0&&x%2===0)[0]
+E BCNN$(15, 35) = 105$. Các bội của $105$ từ $300$ đến $500$ là $315$ và $420$. Vì $x ⋮ 2$ nên $x = 420$.
+#VD t4 TD,GQ
+Q Kết quả của phép tính $[5|12] + [3|16] - [1|24]$ ở dạng phân số tối giản là
+* $[9|16]$
+- $[27|48]$
+- $[7|4]$
+- $[7|48]$
+M Yêu cầu dạng tối giản, có phương án bằng kết quả nhưng chưa tối giản
+V [[9,16],[27,48],[7,4],[7,48]].map(([a,b])=>a*48===b*27&&gcd(a,b)===1)
+E BCNN$(12, 16, 24) = 48$: $[20|48] + [9|48] - [2|48] = [27|48]$. ƯCLN$(27, 48) = 3$ nên $[27|48] = [9|16]$. Phương án @2 chưa tối giản; phương án @4 quên nhân tử khi quy đồng.
+#VD t5 TD,GQ
+Q Số tự nhiên nhỏ nhất chia cho $5$ dư $3$, chia cho $6$ dư $4$, chia cho $8$ dư $6$ là
+* $118$
+- $122$
+- $238$
+- $120$
+V rg(0,999).find(x=>x%5===3&&x%6===4&&x%8===6)
+E Số dư đều kém số chia $2$ đơn vị nên thêm $2$ vào số cần tìm ta được bội chung khác $0$ của $5$, $6$, $8$. BCNN$(5, 6, 8) = 120$. Số cần tìm là $120 - 2 = 118$.
+#TH t2 TD
+Q Biết BCNN$(a, 45) = 45$ với $a$ là số tự nhiên khác $0$. Có bao nhiêu giá trị của $a$?
+* $6$
+- $5$
+- $1$
+- $45$
+V rg(1,200).filter(a=>lcm(a,45)===45).length
+E BCNN$(a, 45) = 45$ khi $45 ⋮ a$, tức là $a$ là ước của $45$: $1; 3; 5; 9; 15; 45$. Có $6$ giá trị.
+#VD t5 TD,GQ
+Q Biết hai số $2^a \cdot 5^2$ và $2^3 \cdot 5^b$ có ƯCLN là $2^2 \cdot 5^2$ và BCNN là $2^3 \cdot 5^4$. Khi đó $a + b$ bằng
+* $6$
+- $5$
+- $7$
+- $8$
+V rg(0,6).flatMap(a=>rg(0,6).filter(b=>gcd(2**a*25,8*5**b)===100&&lcm(2**a*25,8*5**b)===5000).map(b=>a+b))[0]
+E Thừa số $2$: số mũ nhỏ nhất của $a$ và $3$ là $2$ nên $a = 2$. Thừa số $5$: số mũ lớn nhất của $2$ và $b$ là $4$ nên $b = 4$. Vậy $a + b = 6$.
+#VD t6 MH,GQ tt
+Q Khối 6 có số học sinh từ $200$ đến $300$. Khi xếp hàng $10$, hàng $12$, hàng $15$ đều thừa $5$ học sinh. Số học sinh khối 6 là
+* $245$
+- $240$
+- $235$
+- $185$
+V rg(200,300).filter(x=>x%10===5&&x%12===5&&x%15===5)[0]
+E Bớt đi $5$ học sinh thì số còn lại là bội chung của $10$, $12$, $15$. BCNN$(10, 12, 15) = 60$, các bội chung là $\ldots; 180; 240; 300; \ldots$ Số học sinh từ $200$ đến $300$ là $240 + 5 = 245$.
+#VD t6 MH,GQ tt
+Q Hai vận động viên chạy quanh sân, xuất phát cùng lúc, cùng chỗ và chạy cùng chiều. Người thứ nhất chạy một vòng hết $6$ phút, người thứ hai hết $8$ phút. Khi hai người gặp lại nhau lần đầu tiên tại chỗ xuất phát, người thứ nhất đã chạy được
+* $4$ vòng
+- $3$ vòng
+- $24$ vòng
+- $8$ vòng
+V lcm(6,8)/6
+E Thời gian để cả hai cùng về chỗ xuất phát lần đầu là BCNN$(6, 8) = 24$ (phút). Người thứ nhất chạy được $24 : 6 = 4$ (vòng). Phương án @2 là số vòng của người thứ hai.
+#VD t5 TD,GQ
+Q Gọi $M$ là tập hợp các bội chung có ba chữ số của $20$ và $30$. Xét tính đúng sai của các khẳng định sau:
++ Số nhỏ nhất của $M$ là $120$. || BCNN$(20, 30) = 60$; bội nhỏ nhất có ba chữ số của $60$ là $120$.
+- $M$ có $16$ phần tử. || Các số là $60 \cdot 2; 60 \cdot 3; \ldots; 60 \cdot 16$, có $16 - 2 + 1 = 15$ phần tử.
++ Mọi phần tử của $M$ đều chia hết cho $12$. || $60 ⋮ 12$ nên mọi bội của $60$ đều chia hết cho $12$.
+- Có đúng $4$ phần tử của $M$ chia hết cho $9$. || Bội của cả $60$ và $9$ là bội của BCNN$(60, 9) = 180$: $180; 360; 540; 720; 900$, có $5$ số.
+V (m=>[Math.min(...m)===120,m.length===16,m.every(x=>x%12===0),m.filter(x=>x%9===0).length===4])(rg(100,999).filter(x=>x%60===0))
+#VD t6 MH,GQ,GT tt
+Q Dọc một con đường thẳng, từ cùng một vị trí $O$, người ta trồng cây cứ $8$ m một cây và đặt cột đèn cứ $12$ m một cột (hình vẽ bên minh hoạ đoạn đầu). Tại $O$ có cả cây và cột đèn. Con đường dài $120$ m, tính từ $O$. Xét tính đúng sai của các khẳng định sau:
+F {p:{O:[0,0,'s'],A:[1.6,0],B:[3.2,0],C:[2.4,0],X:[6,0],D:[0,0.9],E:[1.6,0.9],P:[0,-0.9],Q:[2.4,-0.9]},sg:['O X'],dt:'A B C',dm:['O A 8_m 0.5','O C 12_m -0.75'],tx:[[1.6,-0.35,'cây'],[3.2,-0.35,'cây'],[2.4,0.35,'đèn']]}
+- Vị trí đầu tiên sau $O$ có cả cây và cột đèn cách $O$ là $20$ m. || Khoảng cách đó là BCNN$(8, 12) = 24$ (m).
+- Tính cả $O$ và cuối đường, có $15$ cây được trồng. || $120 : 8 = 15$ khoảng cách nên có $15 + 1 = 16$ cây.
++ Tính cả $O$ và cuối đường, có $6$ vị trí có cả cây và cột đèn. || $120 : 24 = 5$ khoảng cách nên có $5 + 1 = 6$ vị trí.
+- Nếu tại vị trí có cả hai thì bỏ cột đèn, số cột đèn còn lại là $6$. || Có $120 : 12 + 1 = 11$ cột đèn, bỏ $6$ cột còn $5$ cột.
+V (P=>[lcm(8,12)===20,P.filter(x=>x%8===0).length===15,P.filter(x=>x%24===0).length===6,P.filter(x=>x%12===0&&x%24!==0).length===6])(rg(0,120))
+#VD t3 TD,GQ
+Q Tính tổng các bội chung nhỏ hơn $200$ của $9$ và $15$.
+A 450
+V sum(rg(0,199).filter(x=>x%9===0&&x%15===0))
+E BCNN$(9, 15) = 45$. Các bội chung nhỏ hơn $200$ là $0; 45; 90; 135; 180$. Tổng của chúng là $450$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu cặp số tự nhiên $(a; b)$ với $a < b$, ƯCLN$(a, b) = 5$ và BCNN$(a, b) = 150$?
+A 4
+V rg(1,150).flatMap(a=>rg(a+1,150).filter(b=>gcd(a,b)===5&&lcm(a,b)===150)).length
+E Đặt $a = 5m$, $b = 5n$ với $m < n$ và $m$, $n$ nguyên tố cùng nhau. Khi đó $5 \cdot m \cdot n = 150$ nên $m \cdot n = 30$. Các cặp $(m; n)$ là $(1; 30)$, $(2; 15)$, $(3; 10)$, $(5; 6)$, đều nguyên tố cùng nhau. Vậy có $4$ cặp.
+#VD t4 TD,GQ
+Q Tìm số tự nhiên $x$, biết $[x|18] = [1|6] + [5|9]$.
+A 13
+V (1/6+5/9)*18
+E BCNN$(6, 9) = 18$ nên $[1|6] + [5|9] = [3|18] + [10|18] = [13|18]$. Vậy $x = 13$.
+#VDC t6 MH,GQ tt
+Q Một đàn vịt xếp hàng $3$, hàng $4$, hàng $5$ đều thừa $1$ con, xếp hàng $7$ thì vừa đủ. Biết đàn vịt chưa đến $400$ con. Đàn vịt có bao nhiêu con?
+A 301
+V (L=>L.length===1?L[0]:L)(rg(1,399).filter(x=>x%3===1&&x%4===1&&x%5===1&&x%7===0))
+E Bớt $1$ con thì số vịt là bội chung của $3$, $4$, $5$. BCNN$(3, 4, 5) = 60$ nên số vịt có thể là $1; 61; 121; 181; 241; 301; 361$. Trong các số này chỉ có $301 = 7 \cdot 43$ chia hết cho $7$. Vậy đàn vịt có $301$ con.

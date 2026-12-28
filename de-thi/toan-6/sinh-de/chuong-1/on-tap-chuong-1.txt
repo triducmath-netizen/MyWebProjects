@@ -1,0 +1,317 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Ôn tập Chương I. Tập hợp các số tự nhiên
+@file on-tap-chuong-1
+@slug on-tap-chuong-1
+@hinh on-tap-chuong-1
+@t1 Tập hợp, phần tử, mô tả tập hợp | Tập hợp và hai cách mô tả một tập hợp
+@t2 Cách ghi số, thứ tự các số tự nhiên | Hệ thập phân, số La Mã, so sánh số tự nhiên
+@t3 Thực hiện phép tính, tính hợp lí | Cộng, trừ, nhân, chia số tự nhiên và tính chất
+@t4 Phép tính luỹ thừa | Luỹ thừa với số mũ tự nhiên, nhân chia luỹ thừa cùng cơ số
+@t5 Thứ tự thực hiện phép tính, tìm số chưa biết | Giá trị của biểu thức, tìm x
+@t6 Bài toán thực tế với số tự nhiên | Vận dụng số tự nhiên vào thực tế
+
+## tb DCBACABD tập hợp, cách ghi số tự nhiên, thứ tự, bốn phép tính, luỹ thừa và thứ tự thực hiện phép tính.
+#NB t1 TD
+Q Cho $E$ là tập hợp các số tự nhiên lớn hơn $5$ và nhỏ hơn $9$. Khẳng định nào sau đây đúng?
+* $E = \{6; 7; 8\}$
+- $E = \{5; 6; 7; 8; 9\}$
+- $E = \{6; 7; 8; 9\}$
+- $E = \{5; 6; 7; 8\}$
+V [[6,7,8],[5,6,7,8,9],[6,7,8,9],[5,6,7,8]].map(a=>eqs(a,rg(0,30).filter(x=>x>5&&x<9)))
+E Các số tự nhiên lớn hơn $5$ và nhỏ hơn $9$ là $6; 7; 8$, không lấy $5$ và $9$.
+#NB t2 TD
+Q Số La Mã $\mathrm{XXIV}$ biểu diễn số
+* $24$
+- $26$
+- $16$
+- $25$
+V 10+10+4
+E $\mathrm{XXIV}$ gồm các thành phần $\mathrm{X}, \mathrm{X}, \mathrm{IV}$ có giá trị $10; 10; 4$ nên biểu diễn số $24$. Phương án @2 là $\mathrm{XXVI}$.
+#NB t4 TD
+Q Kết quả của phép tính $8^5 \cdot 8^2$ viết dưới dạng một luỹ thừa là
+* $8^7$
+- $8^{10}$
+- $64^7$
+- $8^3$
+V [8**7,8**10,64**7,8**3].map(x=>x===8**5*8**2)
+E Giữ nguyên cơ số, cộng các số mũ: $8^{5 + 2} = 8^7$. Phương án @2 nhân số mũ; phương án @3 nhân cả cơ số.
+#NB t3 TD bm
+Q Số dư của phép chia $158$ cho $12$ là
+* $2$
+- $13$
+- $1$
+- $10$
+V 158%12
+E $158 = 12 \cdot 13 + 2$ nên số dư là $2$. Phương án @2 là thương.
+#TH t2 TD
+Q Cho ba số tự nhiên $a < 2 025$, $2 025 < b$ và $c$ là số liền sau của $b$. Khẳng định nào sau đây đúng?
+* $a < b < c$
+- $b < a < c$
+- $c < b < a$
+- $a < c < b$
+V (([a,b,c])=>[a<b&&b<c,b<a&&a<c,c<b&&b<a,a<c&&c<b])([2000,2030,2031])
+E Vì $a < 2 025 < b$ nên $a < b$. Vì $c = b + 1$ nên $b < c$. Vậy $a < b < c$.
+#TH t3 TD
+Q Biết $x + y = 60$. Giá trị của $x \cdot 15 + y \cdot 15$ là
+* $900$
+- $90$
+- $75$
+- $1 800$
+V 15*60
+E $x \cdot 15 + y \cdot 15 = (x + y) \cdot 15 = 60 \cdot 15 = 900$. Phương án @4 nhân thừa với $2$.
+#TH t6 MH tt
+Q Chuyến xe buýt đầu tiên xuất bến lúc $5$ giờ, sau đó cứ $20$ phút có một chuyến. Chuyến thứ tư xuất bến lúc
+* $6$ giờ
+- $6$ giờ $20$ phút
+- $5$ giờ $40$ phút
+- $5$ giờ $80$ phút
+V [360,380,340,-1].map(t=>t===300+3*20)
+E Từ chuyến thứ nhất đến chuyến thứ tư có $3$ khoảng, mỗi khoảng $20$ phút, tức là $60$ phút $= 1$ giờ. Chuyến thứ tư xuất bến lúc $6$ giờ. Phương án @2 tính $4$ khoảng.
+#TH t6 MH,GT tt
+Q Bảng bên ghi số vé bán được của một buổi biểu diễn. Số tiền thu được từ cả hai loại vé là
+F {tab:[['Loại vé','A','B'],['Giá vé (nghìn đồng)','120','80'],['Số vé bán được','30','50']]}
+* $7 600$ nghìn đồng
+- $16 000$ nghìn đồng
+- $8 000$ nghìn đồng
+- $280$ nghìn đồng
+V [7600,16000,8000,280].map(x=>x===D[1][0]*D[2][0]+D[1][1]*D[2][1])
+E Số tiền thu được là $120 \cdot 30 + 80 \cdot 50 = 3 600 + 4 000 = 7 600$ (nghìn đồng). Phương án @2 lấy $(120 + 80) \cdot (30 + 50)$.
+#TH t1 TD,GT
+Q Tập hợp $K$ được biểu diễn như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {ven:{n:'K',i:['0','2','4','6','8'],o:['9','10']}}
++ $4 ∈ K$. || Số $4$ nằm trong vòng kín.
+- $10 ∈ K$. || Số $10$ nằm ngoài vòng kín nên $10 ∉ K$.
++ $K$ là tập hợp các số tự nhiên chẵn có một chữ số. || Các số tự nhiên chẵn có một chữ số là $0; 2; 4; 6; 8$.
+- $K = \{x ∈ ℕ \mid x < 9\}$. || Tập hợp $\{x ∈ ℕ \mid x < 9\}$ còn chứa các số lẻ $1; 3; 5; 7$.
+V (k=>[k.includes(4),k.includes(10),eqs(k,rg(0,9).filter(x=>x%2===0)),eqs(k,rg(0,8))])(D.i.map(Number))
+#TH t6 MH,GQ tt
+Q Khối 6 có $210$ học sinh đi tham quan bằng xe $45$ chỗ, giá thuê mỗi xe là $2 500$ nghìn đồng. Trên mỗi xe có $1$ giáo viên đi cùng, ngồi một chỗ. Xét tính đúng sai của các khẳng định sau:
++ Mỗi xe chở được nhiều nhất $44$ học sinh. || Một chỗ dành cho giáo viên: $45 - 1 = 44$.
+- Chỉ cần thuê $4$ xe. || $210 : 44 = 4$ (dư $34$) nên phải thuê ít nhất $5$ xe.
+- Tiền thuê ít nhất là $10 000$ nghìn đồng. || Thuê $5$ xe hết $5 \cdot 2 500 = 12 500$ (nghìn đồng).
++ Nếu thuê $5$ xe thì còn $10$ chỗ trống dành cho học sinh. || $5 \cdot 44 - 210 = 220 - 210 = 10$ (chỗ).
+V [45-1===44,Math.ceil(210/44)===4,Math.ceil(210/44)*2500===10000,5*44-210===10]
+#TH t5 TD
+Q Tính giá trị của biểu thức $3 \cdot a^2 - (a + 5)$ khi $a = 5$.
+A 65
+V 75-10
+E Thay $a = 5$: $3 \cdot 5^2 - (5 + 5) = 3 \cdot 25 - 10 = 75 - 10 = 65$.
+#TH t2 TD
+Q Tổng giá trị của hai chữ số $6$ trong số $36 165$ bằng bao nhiêu?
+A 6060
+V 6000+60
+E Chữ số $6$ ở hàng nghìn có giá trị $6 000$; chữ số $6$ ở hàng chục có giá trị $60$. Tổng là $6 060$.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $x$, biết $(2 \cdot x - 7) \cdot 5 = 65$.
+A 10
+M Phải biến đổi ngược ba bước theo thứ tự thực hiện phép tính
+V (65/5+7)/2
+E $2 \cdot x - 7 = 65 : 5 = 13$; $2 \cdot x = 20$; $x = 10$.
+#VD t6 MH,GQ tt
+Q Bạn Hùng đọc một cuốn sách $240$ trang. Tuần đầu, mỗi ngày Hùng đọc $18$ trang trong $7$ ngày. Phần còn lại Hùng muốn đọc xong trong $6$ ngày, mỗi ngày số trang như nhau. Mỗi ngày Hùng phải đọc bao nhiêu trang?
+A 19
+V (240-18*7)/6
+E Số trang còn lại là $240 - 18 \cdot 7 = 240 - 126 = 114$ (trang). Mỗi ngày Hùng phải đọc $114 : 6 = 19$ (trang).
+
+## kha BDACBCAD tổng hợp kiến thức cả chương: đếm phần tử, cấu tạo số, tính hợp lí, luỹ thừa, tìm số chưa biết và bài toán thực tế.
+#TH t1 TD
+Q Tập hợp $\{x ∈ ℕ^* \mid x$ chia hết cho $5$ và $x ≤ 60\}$ có số phần tử là
+* $12$
+- $13$
+- $11$
+- $60$
+V rg(1,99).filter(x=>x%5===0&&x<=60).length
+E Các phần tử là $5; 10; \ldots; 60$, có $(60 - 5) : 5 + 1 = 12$ phần tử. Phương án @2 tính cả số $0$.
+#TH t2 TD
+Q Có bao nhiêu số tự nhiên có hai chữ số khác nhau được lập từ các chữ số $1; 4; 6; 9$?
+* $12$
+- $16$
+- $8$
+- $6$
+V rg(10,99).filter(x=>dig(x)[0]!==dig(x)[1]&&dig(x).every(c=>[1,4,6,9].includes(c))).length
+E Chữ số hàng chục có $4$ cách chọn, chữ số hàng đơn vị có $3$ cách chọn (khác chữ số hàng chục): $4 \cdot 3 = 12$ số. Phương án @2 tính cả các số có hai chữ số giống nhau.
+#VD t3 TD,GQ
+Q Giá trị của biểu thức $75 \cdot 32 + 25 \cdot 32 - 200$ bằng
+* $15 \cdot 200$
+- $16 \cdot 200$
+- $14 \cdot 200$
+- $12 \cdot 200$
+V [15,16,14,12].map(k=>k*200===75*32+25*32-200)
+E $75 \cdot 32 + 25 \cdot 32 = 32 \cdot (75 + 25) = 3 200$. Do đó giá trị biểu thức là $3 200 - 200 = 3 000 = 15 \cdot 200$. Phương án @2 quên trừ $200$.
+#VD t4 TD,GQ
+Q Biết $5^{n} \cdot 5^{n + 1} = 5^{9}$. Giá trị của $n^2$ là
+* $16$
+- $4$
+- $64$
+- $81$
+V rg(0,20).find(n=>n+n+1===9)**2
+E $5^n \cdot 5^{n + 1} = 5^{2n + 1}$ nên $2n + 1 = 9$, $n = 4$. Vậy $n^2 = 16$. Phương án @2 là giá trị của $n$.
+#TH t2 TD
+Q Khi viết xen chữ số $0$ vào giữa hai chữ số của số $\overline{a5}$ thì số đó tăng thêm $270$ đơn vị. Chữ số $a$ là
+* $3$
+- $2$
+- $5$
+- $7$
+V rg(1,9).find(a=>100*a+5-(10*a+5)===270)
+E $\overline{a05} - \overline{a5} = (100a + 5) - (10a + 5) = 90a = 270$ nên $a = 3$.
+#VD t5 TD
+Q Biểu thức nào sau đây có giá trị khác với ba biểu thức còn lại?
+* $36 : 3 + 3 \cdot 2$
+- $36 : (3 \cdot 2) \cdot 5$
+- $6^2 - 2 \cdot 3$
+- $(36 : 3 + 3) \cdot 2$
+V (a=>a.map((x,i)=>a.every((y,j)=>i===j||y!==x)))([36/3+6,36/6*5,36-6,15*2])
+E $36 : 3 + 3 \cdot 2 = 12 + 6 = 18$; $36 : 6 \cdot 5 = 30$; $6^2 - 2 \cdot 3 = 30$; $(12 + 3) \cdot 2 = 30$. Vậy biểu thức $36 : 3 + 3 \cdot 2$ có giá trị khác.
+#TH t6 MH tt
+Q Một cửa hàng có $6$ thùng táo, mỗi thùng $24$ quả, và $90$ quả táo để ngoài. Người ta xếp tất cả số táo vào các túi, mỗi túi $8$ quả. Số túi đầy và số quả còn thừa là
+* $29$ túi, thừa $2$ quả
+- $30$ túi, thừa $2$ quả
+- $18$ túi, thừa $0$ quả
+- $29$ túi, thừa $6$ quả
+V [[29,2],[30,2],[18,0],[29,6]].map(([q,r])=>8*q+r===6*24+90&&r<8)
+E Tổng số táo là $6 \cdot 24 + 90 = 234$ (quả). $234 : 8 = 29$ (dư $2$) nên được $29$ túi đầy, thừa $2$ quả. Phương án @3 bỏ quên $90$ quả để ngoài.
+#VD t6 MH,GQ,GT tt
+Q Sơ đồ bên biểu diễn số học sinh của một trường, các ô bằng nhau. Số học sinh khối 6 ứng với phần tô màu, ít hơn số học sinh các khối còn lại $360$ em. Số học sinh toàn trường là
+F {tape:{n:8,k:2,t:'Khối 6',all:'Toàn trường'}}
+* $720$
+- $540$
+- $480$
+- $90$
+V 360/(D.n-2*D.k)*D.n
+E Khối 6 ứng với $2$ ô, các khối còn lại ứng với $6$ ô, hơn nhau $4$ ô. Mỗi ô ứng với $360 : 4 = 90$ (học sinh). Toàn trường có $90 \cdot 8 = 720$ (học sinh). Phương án @2 là số học sinh các khối còn lại.
+#VD t4 TD,GQ
+Q Cho $A = 2^4 \cdot 2^3$ và $B = 5^3$. Xét tính đúng sai của các khẳng định sau:
++ $A > B$. || $A = 2^7 = 128$ và $B = 125$.
+- $A = 4^7$. || Nhân hai luỹ thừa cùng cơ số phải giữ nguyên cơ số: $A = 2^7$.
++ $A - B$ là số tự nhiên có một chữ số. || $128 - 125 = 3$.
+- $A : 2^5 = B : 5$. || $A : 2^5 = 2^2 = 4$, còn $B : 5 = 5^2 = 25$.
+V [2**7>125,2**7===4**7,2**7-125>=0&&2**7-125<10,2**7/2**5===125/5]
+#VD t6 MH,GQ tt
+Q Giá điện sinh hoạt ở một khu dân cư được tính như sau: $50$ số đầu tiên giá $2 000$ đồng/số; $50$ số tiếp theo giá $2 100$ đồng/số; từ số thứ $101$ trở đi giá $3 000$ đồng/số. Xét tính đúng sai của các khẳng định sau:
++ Dùng $40$ số phải trả $80$ nghìn đồng. || $40 \cdot 2 000 = 80 000$ (đồng).
+- Dùng $100$ số phải trả $200$ nghìn đồng. || $50 \cdot 2 000 + 50 \cdot 2 100 = 205 000$ (đồng), tức là $205$ nghìn đồng.
+- Dùng $130$ số phải trả $390$ nghìn đồng. || Chỉ $30$ số cuối tính giá $3 000$ đồng (tức là $3$ nghìn đồng): $205 + 30 \cdot 3 = 295$ (nghìn đồng).
++ Nhà trả $265$ nghìn đồng đã dùng $120$ số. || $(265 - 205) : 3 = 20$ nên đã dùng $100 + 20 = 120$ (số).
+V [40*2000===80000,50*2000+50*2100===200000,205+30*3===390,100+(265-205)/3===120]
+#TH t2 TD
+Q Tìm số tự nhiên lớn nhất có bốn chữ số khác nhau và có chữ số hàng trăm là $5$.
+A 9587
+V Math.max(...rg(1000,9999).filter(x=>dig(x)[1]===5&&new Set(dig(x)).size===4))
+E Hàng nghìn chọn $9$, hàng trăm là $5$, hàng chục chọn $8$, hàng đơn vị chọn $7$. Số cần tìm là $9 587$.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $x$, biết $250 - 3 \cdot (x + 2^3) = 11^2 + 60$.
+A 15
+M Phải tính vế phải rồi biến đổi ngược nhiều bước
+V (250-121-60)/3-8
+E $3 \cdot (x + 8) = 250 - 181 = 69$ nên $x + 8 = 23$, $x = 15$.
+#TH t3 TD
+Q Chia số tự nhiên $n$ cho $25$ được thương là $16$ và số dư là số dư lớn nhất có thể. Tìm $n$.
+A 424
+V 25*16+24
+E Số dư lớn nhất khi chia cho $25$ là $24$. Vậy $n = 25 \cdot 16 + 24 = 424$.
+#VD t6 MH,GQ tt
+Q Người ta trồng cây dọc một bên con đường dài $450$ m, hai cây liền nhau cách nhau $15$ m, ở hai đầu đường đều có cây. Phải trồng bao nhiêu cây?
+A 31
+V 450/15+1
+E Số khoảng cách là $450 : 15 = 30$. Vì hai đầu đường đều có cây nên số cây nhiều hơn số khoảng cách $1$ đơn vị: $30 + 1 = 31$ (cây).
+
+## gioi ACDBDCBA bài tập tổng hợp nâng cao: đếm số, quy luật dãy số, so sánh và tính tổng luỹ thừa, suy luận về số dư, bài toán thực tế nhiều bước.
+#VD t1 TD,GQ
+Q Cho $A = \{x ∈ ℕ \mid 20 ≤ x ≤ 80,\; x$ chia hết cho $6\}$. Bớt đi các phần tử có chữ số tận cùng là $0$ thì tập hợp còn lại bao nhiêu phần tử?
+* $8$
+- $10$
+- $9$
+- $7$
+V rg(20,80).filter(x=>x%6===0&&x%10!==0).length
+E $A = \{24; 30; 36; 42; 48; 54; 60; 66; 72; 78\}$ có $10$ phần tử. Bớt $30$ và $60$ còn $8$ phần tử.
+#VD t2 TD,GQ
+Q Một số tự nhiên có hai chữ số. Lấy số đó trừ đi tổng các chữ số của nó, kết quả **không** thể là
+* $48$
+- $45$
+- $54$
+- $72$
+V [48,45,54,72].map(v=>!rg(10,99).some(x=>x-sum(dig(x))===v))
+E $\overline{ab} - (a + b) = 10a + b - a - b = 9a$ nên kết quả luôn chia hết cho $9$. Số $48$ không chia hết cho $9$; các kết quả $45; 54; 72$ ứng với $a = 5; 6; 8$.
+#VD t3 TD,GQ
+Q Cho dãy số $1; 4; 9; 16; 25; \ldots$. Hiệu giữa số thứ $51$ và số thứ $50$ của dãy là
+* $101$
+- $100$
+- $51$
+- $99$
+V 51*51-50*50
+E Số thứ $n$ của dãy là $n^2$. Hiệu cần tìm là $51 \cdot 51 - 50 \cdot 50 = 51 \cdot 50 + 51 - 50 \cdot 50 = 50 \cdot (51 - 50) + 51 = 50 + 51 = 101$.
+#VD t4 TD,GQ
+Q Cho $S = 3 + 3^2 + 3^3 + \ldots + 3^{20}$. Giá trị của $2S + 3$ viết dưới dạng một luỹ thừa của $3$ là
+* $3^{21}$
+- $3^{20}$
+- $3^{22}$
+- $3^{210}$
+V (s=>[21n,20n,22n,210n].map(k=>2n*s+3n===3n**k))(rg(1,20).reduce((t,k)=>t+3n**BigInt(k),0n))
+E $3S = 3^2 + 3^3 + \ldots + 3^{21}$. Lấy $3S - S$ được $2S = 3^{21} - 3$. Vậy $2S + 3 = 3^{21}$.
+#TH t5 TD
+Q Bạn Lan bấm nhầm khi tính $(a + 6) : 2$ thành $a + 6 : 2$ nên được kết quả là $31$. Kết quả đúng là
+* $17$
+- $28$
+- $34$
+- $25$
+V (31-3+6)/2
+E $a + 6 : 2 = a + 3 = 31$ nên $a = 28$. Kết quả đúng là $(28 + 6) : 2 = 34 : 2 = 17$. Phương án @2 là giá trị của $a$; phương án @3 quên chia cho $2$.
+#VD t3 TD,GQ
+Q Một số chia cho $6$ dư $5$, chia cho $7$ dư $6$. Số nhỏ nhất có ba chữ số thoả mãn là
+* $125$
+- $104$
+- $167$
+- $126$
+V rg(100,999).find(x=>x%6===5&&x%7===6)
+E Thêm $1$ vào số cần tìm thì được số chia hết cho cả $6$ và $7$. Các số chia hết cho $7$ lớn hơn $100$: $105; 112; 119; 126; \ldots$, trong đó $126$ là số đầu tiên chia hết cho $6$. Số cần tìm là $126 - 1 = 125$.
+#VD t6 MH,GQ tt
+Q Một cầu thang có $20$ bậc. Bạn An bước lên $5$ bậc rồi lùi $2$ bậc, cứ lặp lại như vậy. Mỗi lần bước lên hoặc lùi xuống một bậc tính là một bước. Khi lần đầu đứng ở bậc thứ $20$, An đã đi tất cả
+* $40$ bước
+- $47$ bước
+- $35$ bước
+- $20$ bước
+V (()=>{let p=0,n=0;for(;;){for(let i=0;i<5;i++){p++;n++;if(p===20)return n}p-=2;n+=2}})()
+E Sau mỗi lượt ($5$ bước lên và $2$ bước lùi) An đi $7$ bước và lên được $3$ bậc. Sau $5$ lượt An ở bậc thứ $15$, đã đi $35$ bước. Ở lượt thứ sáu, đi lên $5$ bậc là tới bậc thứ $20$. Tổng số bước là $35 + 5 = 40$.
+#TH t6 MH tt
+Q Một công ty có $3$ kho, mỗi kho có $3$ dãy kệ, mỗi dãy có $3$ tầng, mỗi tầng xếp $3^2$ thùng hàng. Mỗi thùng nặng $10$ kg. Tổng khối lượng hàng trong các kho là
+* $3^5 \cdot 10$ kg
+- $3^2 \cdot 10$ kg
+- $3^6 \cdot 10$ kg
+- $3 \cdot 5 \cdot 10$ kg
+V [3**5,9,3**6,15].map(x=>x===3*3*3*9)
+E Số thùng hàng là $3 \cdot 3 \cdot 3 \cdot 3^2 = 3^{1 + 1 + 1 + 2} = 3^5$ (thùng). Tổng khối lượng là $3^5 \cdot 10$ (kg).
+#VD t2 TD,GQ
+Q Xét số $n = \overline{a4b}$ có ba chữ số, trong đó $a + b = 9$ và $b ≠ 0$. Xét tính đúng sai của các khẳng định sau:
+- Có $9$ số $n$ như vậy. || $a$ và $b$ đều khác $0$, $a + b = 9$ nên $a ∈ \{1; 2; \ldots; 8\}$, có $8$ số.
++ Số lớn nhất là $841$. || $a = 8$ thì $b = 1$, được số $841$.
++ Viết $n$ theo thứ tự ngược lại được số $m$ thì $n + m = 989$. || $n + m = 100 \cdot (a + b) + 80 + (a + b) = 900 + 80 + 9 = 989$.
+- Hiệu của số lớn nhất và số nhỏ nhất là $700$. || Số nhỏ nhất là $148$; $841 - 148 = 693$.
+V (L=>[L.length===9,Math.max(...L)===841,L.every(n=>n+Number([...String(n)].reverse().join(''))===989),Math.max(...L)-Math.min(...L)===700])(rg(100,999).filter(x=>dig(x)[1]===4&&dig(x)[2]>0&&dig(x)[0]+dig(x)[2]===9))
+#VD t6 MH,GQ tt
+Q Một phòng chiếu phim có $15$ hàng ghế, mỗi hàng $18$ ghế. Vé người lớn giá $60$ nghìn đồng, vé trẻ em giá $40$ nghìn đồng. Một buổi chiếu bán được $250$ vé, thu $13 200$ nghìn đồng. Xét tính đúng sai của các khẳng định sau:
++ Còn $20$ ghế trống trong buổi chiếu đó. || $15 \cdot 18 - 250 = 270 - 250 = 20$ (ghế).
+- Nếu tất cả $250$ vé đều là vé trẻ em thì số tiền thu được ít hơn thực tế $2 200$ nghìn đồng. || $250 \cdot 40 = 10 000$; ít hơn thực tế $13 200 - 10 000 = 3 200$ (nghìn đồng).
++ Có $160$ vé người lớn được bán. || Mỗi vé người lớn đắt hơn $20$ nghìn đồng: $3 200 : 20 = 160$ (vé).
+- Số vé trẻ em bán được nhiều hơn số vé người lớn. || Vé trẻ em có $250 - 160 = 90$ (vé), ít hơn $160$ vé.
+V (a=>[15*18-250===20,13200-250*40===2200,a===160,250-a>a])((13200-250*40)/20)
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $x$, biết $2^{x + 1} + 3 \cdot 2^x = 160$.
+A 5
+M Phải viết các luỹ thừa về cùng một luỹ thừa rồi đặt thừa số chung
+V rg(0,20).find(x=>2**(x+1)+3*2**x===160)
+E $2^{x + 1} = 2 \cdot 2^x$ nên vế trái bằng $2 \cdot 2^x + 3 \cdot 2^x = 5 \cdot 2^x = 160$. Do đó $2^x = 32 = 2^5$, $x = 5$.
+#VDC t2 TD,GQ
+Q Để đánh số trang một cuốn sách (bắt đầu từ trang $1$), người ta dùng đúng $306$ chữ số. Cuốn sách có bao nhiêu trang?
+A 138
+V rg(1,999).find(n=>rg(1,n).reduce((t,x)=>t+dig(x).length,0)===306)
+E $9$ trang đầu dùng $9$ chữ số, $90$ trang tiếp theo (từ $10$ đến $99$) dùng $180$ chữ số. Còn lại $306 - 189 = 117$ chữ số cho các trang có ba chữ số: $117 : 3 = 39$ (trang). Cuốn sách có $99 + 39 = 138$ trang.
+#VDC t3 TD,GQ
+Q Cho $17$ số tự nhiên liên tiếp có tổng bằng $408$. Tìm số lớn nhất trong các số đó.
+A 32
+V rg(0,99).find(a=>sum(rg(a,a+16))===408)+16
+E Số đứng giữa (số thứ $9$) bằng $408 : 17 = 24$, vì các số còn lại ghép thành $8$ cặp cách đều số đứng giữa. Số lớn nhất là $24 + 8 = 32$.
+#VD t6 MH,GQ tt
+Q Hai vòi cùng chảy vào một bể đang chứa sẵn $150$ lít nước. Mỗi phút vòi thứ nhất chảy $25$ lít, vòi thứ hai chảy $35$ lít. Sau $12$ phút, người ta khoá vòi thứ nhất và để vòi thứ hai chảy thêm $4$ phút thì bể đầy. Bể chứa được bao nhiêu lít nước?
+A 1010
+V 150+(25+35)*12+35*4
+E Trong $12$ phút đầu hai vòi chảy được $(25 + 35) \cdot 12 = 720$ (lít). Trong $4$ phút sau vòi thứ hai chảy được $35 \cdot 4 = 140$ (lít). Bể chứa được $150 + 720 + 140 = 1 010$ (lít).

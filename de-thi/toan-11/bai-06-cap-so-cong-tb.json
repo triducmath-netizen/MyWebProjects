@@ -1,0 +1,318 @@
+{
+  "grade": 11,
+  "chapter": "Chương II. Dãy số. Cấp số cộng và cấp số nhân",
+  "topic": "Bài 6. Cấp số cộng",
+  "exams": [
+    {
+      "slug": "toan11-bai6-cap-so-cong-tb-01",
+      "title": "Bài 6. Cấp số cộng — Đề 1",
+      "level": "tb",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 1 (cơ bản): nhận biết cấp số cộng, công sai, số hạng tổng quát, tổng của n số hạng đầu, bài toán giá xe, hàng ghế khán đài và chồng ống thép.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Nhận biết cấp số cộng",
+          "kien_thuc": "Định nghĩa cấp số cộng, hệ thức truy hồi của cấp số cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số hữu hạn nào sau đây là một cấp số cộng?",
+          "options": [
+            "$1; 2; 4; 8; 16$",
+            "$1; 3; 6; 10; 15$",
+            "$2; 4; 6; 8; 9$",
+            "$1; 4; 7; 10; 13$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Dãy $1; 4; 7; 10; 13$ có mỗi số hạng (từ số hạng thứ hai) bằng số hạng đứng ngay trước cộng với $3$ nên là cấp số cộng với công sai $d = 3$. Ở các dãy còn lại, hiệu hai số hạng liên tiếp thay đổi. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_1 = 5$ và công sai $d = -2$. Số hạng tổng quát của cấp số cộng là",
+          "options": [
+            "$u_n = 5 - 2n$",
+            "$u_n = 7 - 2n$",
+            "$u_n = 3 + 2n$",
+            "$u_n = 5 \\cdot (-2)^{n-1}$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Ta có $u_n = u_1 + (n - 1)d = 5 + (n - 1) \\cdot (-2) = 7 - 2n$. Phương án A dùng nhầm $u_n = u_1 + nd$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tìm số hạng đầu, công sai",
+          "kien_thuc": "Xác định số hạng đầu và công sai của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": true,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 4$. Số hạng $u_{10}$ bằng",
+          "options": [
+            "$39$",
+            "$43$",
+            "$40$",
+            "$35$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "3+9*4",
+          "explanation": "Ta có $u_{10} = u_1 + 9d = 3 + 9 \\cdot 4 = 39$. Phương án B lấy $u_1 + 10d$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tìm số hạng đầu, công sai",
+          "kien_thuc": "Xác định số hạng đầu và công sai của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_4 = 10$ và $u_7 = 19$. Công sai của cấp số cộng bằng",
+          "options": [
+            "$9$",
+            "$\\dfrac{9}{4}$",
+            "$3$",
+            "$-3$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Ta có $u_7 - u_4 = (u_1 + 6d) - (u_1 + 3d) = 3d$. Do đó $3d = 19 - 10 = 9$, $d = 3$. Phương án A quên chia cho $3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 3$. Tổng $20$ số hạng đầu của cấp số cộng bằng",
+          "options": [
+            "$640$",
+            "$610$",
+            "$1220$",
+            "$590$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "[...Array(20)].map((_,i)=>2+3*i).reduce((a,b)=>a+b)",
+          "explanation": "Ta có $S_{20} = \\dfrac{20}{2}\\left[2 \\cdot 2 + 19 \\cdot 3\\right] = 10 \\cdot 61 = 610$. Phương án A lấy nhầm $20 \\cdot 3$ thay cho $19 \\cdot 3$; phương án C quên chia cho $2$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính chất của cấp số cộng",
+          "kien_thuc": "Quan hệ giữa các số hạng của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của $x$ để ba số $x - 2$; $5$; $2x + 3$ theo thứ tự đó lập thành một cấp số cộng là",
+          "options": [
+            "$x = \\dfrac{4}{3}$",
+            "$x = 9$",
+            "$x = -5$",
+            "$x = 3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Ba số lập thành cấp số cộng khi $5 - (x - 2) = (2x + 3) - 5$, hay $7 - x = 2x - 2$, suy ra $x = 3$. Khi đó ba số là $1; 5; 9$. Phương án A lấy tổng hai số ở hai đầu bằng $5$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết cấp số cộng",
+          "kien_thuc": "Định nghĩa cấp số cộng, hệ thức truy hồi của cấp số cộng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dãy số $(u_n)$ nào sau đây là một cấp số cộng?",
+          "options": [
+            "$u_n = n^2 + 1$",
+            "$u_n = 2^n$",
+            "$u_n = 3 - 7n$",
+            "$u_n = \\dfrac{1}{n}$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Với $u_n = 3 - 7n$, $u_n - u_{n-1} = (3 - 7n) - [3 - 7(n - 1)] = -7$ không đổi với mọi $n \\ge 2$ nên $(u_n)$ là cấp số cộng với công sai $d = -7$. Ở các dãy còn lại, hiệu hai số hạng liên tiếp phụ thuộc vào $n$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Giá của một chiếc ô tô lúc mới mua là $700$ triệu đồng. Cứ sau mỗi năm sử dụng, giá trị của xe giảm $50$ triệu đồng. Sau $6$ năm sử dụng, giá trị còn lại của xe là",
+          "options": [
+            "$400$ triệu đồng",
+            "$450$ triệu đồng",
+            "$350$ triệu đồng",
+            "$300$ triệu đồng"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Giá trị xe sau $1$ năm, $2$ năm, … lập thành cấp số cộng có $u_1 = 650$, $d = -50$. Sau $6$ năm, giá trị xe là $u_6 = 650 + 5 \\cdot (-50) = 400$ (triệu đồng). Phương án B lấy số hạng đầu là $700$ nên tính thiếu một năm; phương án D là số tiền xe mất giá. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho dãy số $(u_n)$ với $u_n = 4n - 1$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$u_1 = 3$.",
+            "$(u_n)$ là cấp số cộng với công sai $d = -1$.",
+            "Số $79$ là số hạng thứ $20$ của dãy số.",
+            "Tổng $10$ số hạng đầu của dãy số bằng $210$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(f=>[f(1)===3,f(2)-f(1)===-1,f(20)===79,[...Array(10)].reduce((s,_,i)=>s+f(i+1),0)===210])(n=>4*n-1)",
+          "explanation": "a) Đúng. $u_1 = 4 \\cdot 1 - 1 = 3$.\nb) Sai. $u_n - u_{n-1} = (4n - 1) - [4(n - 1) - 1] = 4$ nên công sai là $d = 4$.\nc) Đúng. $4n - 1 = 79 \\Leftrightarrow n = 20$.\nd) Đúng. $S_{10} = \\dfrac{10(u_1 + u_{10})}{2} = 5(3 + 39) = 210$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một khán đài có $15$ hàng ghế. Hàng thứ nhất có $20$ ghế, mỗi hàng sau nhiều hơn hàng liền trước nó $3$ ghế. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Hàng thứ hai có $23$ ghế.",
+            "Hàng thứ $n$ có $3n + 17$ ghế $(1 \\le n \\le 15)$.",
+            "Hàng cuối cùng có $65$ ghế.",
+            "Khán đài có tất cả $615$ ghế."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(u=>[u[1]===23,u.every((x,i)=>x===3*(i+1)+17),u[14]===65,u.reduce((a,b)=>a+b)===615])([...Array(15)].map((_,i)=>20+3*i))",
+          "explanation": "a) Đúng. $20 + 3 = 23$ (ghế).\nb) Đúng. Số ghế ở các hàng lập thành cấp số cộng có $u_1 = 20$, $d = 3$ nên $u_n = 20 + 3(n - 1) = 3n + 17$.\nc) Sai. $u_{15} = 3 \\cdot 15 + 17 = 62$ (ghế).\nd) Đúng. $S_{15} = \\dfrac{15(20 + 62)}{2} = 615$ (ghế)."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tìm số hạng đầu, công sai",
+          "kien_thuc": "Xác định số hạng đầu và công sai của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có $u_3 = 7$ và $u_8 = 22$. Tìm $u_{20}$.",
+          "answer": [
+            "58"
+          ],
+          "points": 0.5,
+          "verify": "7+17*(22-7)/5",
+          "explanation": "Ta có $u_8 - u_3 = 5d = 15$ nên $d = 3$, $u_1 = u_3 - 2d = 1$. Vậy $u_{20} = 1 + 19 \\cdot 3 = 58$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Số hạng tổng quát",
+          "kien_thuc": "Công thức số hạng tổng quát của cấp số cộng",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng hữu hạn $5; 9; 13; \\ldots; 121$ có bao nhiêu số hạng?",
+          "answer": [
+            "30"
+          ],
+          "points": 0.5,
+          "verify": "(121-5)/4+1",
+          "explanation": "Cấp số cộng có $u_1 = 5$, $d = 4$ nên $u_n = 5 + 4(n - 1) = 4n + 1$. Ta có $4n + 1 = 121 \\Leftrightarrow n = 30$. Vậy có $30$ số hạng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tổng của n số hạng đầu",
+          "kien_thuc": "Công thức tính tổng của n số hạng đầu của cấp số cộng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cấp số cộng $(u_n)$ có tổng của $n$ số hạng đầu là $S_n = 2n^2 + 3n$ với mọi $n \\in \\mathbb{N}^*$. Tìm $u_{10}$.",
+          "answer": [
+            "41"
+          ],
+          "points": 0.5,
+          "verify": "(n=>2*n*n+3*n)(10)-(n=>2*n*n+3*n)(9)",
+          "explanation": "Ta có $u_{10} = S_{10} - S_9 = (2 \\cdot 100 + 30) - (2 \\cdot 81 + 27) = 230 - 189 = 41$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về cấp số cộng",
+          "kien_thuc": "Vận dụng cấp số cộng vào thực tiễn",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta xếp các ống thép thành chồng, mỗi lớp trên có ít hơn lớp ngay dưới nó $1$ ống (hình bên minh hoạ cách xếp). Một chồng có lớp dưới cùng gồm $20$ ống và lớp trên cùng gồm $6$ ống. Hỏi chồng đó có tất cả bao nhiêu ống thép?",
+          "image": "hinh/bai-06/tb-cau-14.svg",
+          "answer": [
+            "195"
+          ],
+          "points": 0.5,
+          "verify": "[...Array(15)].map((_,i)=>20-i).reduce((a,b)=>a+b)",
+          "explanation": "Số ống ở các lớp từ dưới lên lập thành cấp số cộng có $u_1 = 20$, $d = -1$, số hạng cuối là $6$. Từ $20 - (n - 1) = 6$ suy ra $n = 15$ (lớp). Tổng số ống là $S_{15} = \\dfrac{15(20 + 6)}{2} = 195$."
+        }
+      ]
+    }
+  ]
+}

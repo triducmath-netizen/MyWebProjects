@@ -1,0 +1,327 @@
+{
+  "grade": 10,
+  "chapter": "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+  "topic": "Bài 14. Các số đặc trưng đo độ phân tán",
+  "exams": [
+    {
+      "slug": "toan10-bai14-cac-so-dac-trung-do-do-phan-tan-kha-01",
+      "title": "Bài 14. Các số đặc trưng đo độ phân tán — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tính các số đo độ phân tán, phát hiện giá trị bất thường, xét sự thay đổi của số liệu và so sánh trong thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Giải thích ý nghĩa, xét sự thay đổi của các số đo",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo độ phân tán",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cộng thêm $5$ vào mỗi giá trị của một mẫu số liệu có độ lệch chuẩn bằng $3$. Độ lệch chuẩn của mẫu số liệu mới bằng",
+          "options": [
+            "$8$",
+            "$15$",
+            "$28$",
+            "$3$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))},rd=(x,k=0)=>Math.round(x*10**k+1e-9)/10**k;return rd(Math.sqrt(ps([2,5,8].map(x=>3*(x-5)/Math.sqrt(6)+5))),6)})()",
+          "explanation": "Số trung bình cũng tăng thêm $5$ nên các độ lệch $x_i - \\overline{x}$ không đổi. Do đó phương sai và độ lệch chuẩn không đổi, vẫn bằng $3$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Bảng tần số ở hình bên cho biết số con trong mỗi gia đình ở một tổ dân phố. Phương sai của mẫu số liệu là",
+          "image": "hinh/bai-14/kha-cau-02.svg",
+          "options": [
+            "$2$",
+            "$18$",
+            "$0{,}9$",
+            "$0{,}81$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))},bt=o=>o.flatMap(([x,n])=>Array(n).fill(x));return ps(bt([[0,1],[1,5],[2,8],[3,5],[4,1]]))})()",
+          "explanation": "$n = 20$, $\\overline{x} = \\dfrac{0 + 5 + 16 + 15 + 4}{20} = 2$. $s^2 = \\dfrac{1 \\cdot  4 + 5 \\cdot  1 + 8 \\cdot  0 + 5 \\cdot  1 + 1 \\cdot  4}{20} = \\dfrac{18}{20} = 0{,}9$. Phương án A lấy nhầm phương sai của $0; 1; 2; 3; 4$ mà không tính tần số. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Giải thích ý nghĩa, xét sự thay đổi của các số đo",
+          "kien_thuc": "Ý nghĩa của các số đặc trưng đo độ phân tán",
+          "nang_luc": [
+            "GQ",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Nhân mỗi giá trị của một mẫu số liệu với $3$ thì phương sai của mẫu số liệu",
+          "options": [
+            "tăng gấp $9$ lần.",
+            "tăng gấp $3$ lần.",
+            "không đổi.",
+            "tăng gấp $6$ lần."
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Số trung bình tăng gấp $3$ lần nên mỗi độ lệch $x_i - \\overline{x}$ tăng gấp $3$ lần, bình phương độ lệch tăng gấp $9$ lần. Vậy phương sai tăng gấp $9$ lần (độ lệch chuẩn tăng gấp $3$ lần). Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phát hiện giá trị bất thường",
+          "kien_thuc": "Giá trị bất thường, biểu đồ hộp",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Số tin nhắn mỗi ngày của một bạn trong $11$ ngày được ghi lại như sau: $20; 22; 23; 25; 26; 27; 28; 30; 31; 44; 48$. Mẫu số liệu có bao nhiêu giá trị bất thường?",
+          "options": [
+            "$1$",
+            "$2$",
+            "$0$",
+            "$3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]};return (a=>{const q=tpv(a),d=q[2]-q[0];return a.filter(x=>x>q[2]+1.5*d||x<q[0]-1.5*d).length})([20,22,23,25,26,27,28,30,31,44,48])})()",
+          "explanation": "$Q_1 = 23$, $Q_3 = 31$, $Δ_Q = 8$. $Q_1 - 1{,}5Δ_Q = 11$ và $Q_3 + 1{,}5Δ_Q = 43$. Các giá trị lớn hơn $43$ là $44$ và $48$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính khoảng tứ phân vị",
+          "kien_thuc": "Khoảng tứ phân vị",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu $3; 5; 8; 10; 11; x; 18$ đã được sắp xếp theo thứ tự không giảm và có khoảng tứ phân vị bằng $9$. Giá trị của $x$ là",
+          "options": [
+            "$17$",
+            "$14$",
+            "$12$",
+            "$13$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>(q=>q[2]-q[0]===9)(tpv([3,5,8,10,11,x,18])),11,18)[0]})()",
+          "explanation": "Trung vị là $10$. $Q_1$ là trung vị của $3; 5; 8$ nên $Q_1 = 5$. $Q_3$ là trung vị của $11; x; 18$ nên $Q_3 = x$. Do đó $x - 5 = 9$, $x = 14$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "GT",
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hai biểu đồ chấm ở hình bên biểu diễn hai mẫu số liệu $A$ và $B$. Khẳng định nào sau đây đúng?",
+          "image": "hinh/bai-14/kha-cau-06.svg",
+          "options": [
+            "Hai mẫu có cùng khoảng biến thiên và mẫu $B$ có phương sai lớn hơn.",
+            "Mẫu $A$ có khoảng biến thiên lớn hơn mẫu $B$.",
+            "Hai mẫu có phương sai bằng nhau.",
+            "Hai mẫu có cùng khoảng biến thiên và mẫu $A$ có phương sai lớn hơn."
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Cả hai mẫu có giá trị nhỏ nhất $3$, giá trị lớn nhất $9$ nên cùng có $R = 6$; cả hai có số trung bình bằng $6$. Các giá trị của mẫu $A$ nằm xa $6$ hơn (tập trung ở hai đầu) nên mẫu $A$ có phương sai lớn hơn. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu gồm ba số $5 - a; 5; 5 + a$ $(a > 0)$ có phương sai bằng $6$. Giá trị của $a$ là",
+          "options": [
+            "$3$",
+            "$9$",
+            "$\\sqrt{6}$",
+            "$2$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))},ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(a=>a>0&&ok(ps([5-a,5,5+a]),6),0,30)[0]})()",
+          "explanation": "Số trung bình là $5$. $s^2 = \\dfrac{(-a)^2 + 0 + a^2}{3} = \\dfrac{2a^2}{3} = 6$ nên $a^2 = 9$. Vì $a > 0$ nên $a = 3$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Hai máy $I$ và $II$ cùng đóng gói đường loại $500$ g. Kiểm tra $5$ gói của mỗi máy được khối lượng (gam): máy $I$: $498; 499; 500; 501; 502$; máy $II$: $496; 500; 500; 500; 504$. Dựa vào phương sai, khẳng định nào sau đây đúng?",
+          "options": [
+            "Máy $II$ đóng gói đều hơn vì phương sai của máy $II$ là $6{,}4$, của máy $I$ là $2$.",
+            "Máy $II$ đóng gói đều hơn vì máy $II$ có nhiều gói đúng $500$ g hơn.",
+            "Máy $I$ đóng gói đều hơn vì phương sai của máy $I$ là $2$, của máy $II$ là $6{,}4$.",
+            "Hai máy đóng gói đều như nhau vì có cùng số trung bình."
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Hai máy có cùng số trung bình $500$ g. Phương sai của máy $I$: $\\dfrac{4 + 1 + 0 + 1 + 4}{5} = 2$; của máy $II$: $\\dfrac{16 + 0 + 0 + 0 + 16}{5} = 6{,}4$. Phương sai nhỏ hơn thì số liệu ít phân tán hơn nên máy $I$ đóng gói đều hơn. Chọn C."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phát hiện giá trị bất thường",
+          "kien_thuc": "Giá trị bất thường, biểu đồ hộp",
+          "nang_luc": [
+            "GT",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu đồ hộp ở hình bên biểu diễn một mẫu số liệu; hai đầu mút của hai đoạn thẳng nằm ngang ứng với $Q_1 - 1{,}5Δ_Q$ và $Q_3 + 1{,}5Δ_Q$. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-14/kha-cau-09.svg",
+          "options": [
+            "Khoảng tứ phân vị của mẫu số liệu là $20$.",
+            "Trung vị của mẫu số liệu là $50$.",
+            "Giá trị $97$ là giá trị bất thường của mẫu số liệu.",
+            "Khoảng biến thiên của mẫu số liệu là $80$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "[60-40===20,55===50,97>60+1.5*20,97-3<=80]",
+          "explanation": "a) Đúng. $Q_1 = 40$, $Q_3 = 60$ nên $Δ_Q = 20$.\nb) Sai. Vạch bên trong hộp ứng với $Q_2 = 55$.\nc) Đúng. $97 > Q_3 + 1{,}5Δ_Q = 60 + 30 = 90$.\nd) Sai. Mẫu có các giá trị bất thường $3$ và $97$ nên khoảng biến thiên ít nhất là $97 - 3 = 94$."
+        },
+        {
+          "kind": "tf",
+          "muc": "TH",
+          "dang": "So sánh mức độ đồng đều, ổn định",
+          "kien_thuc": "Vận dụng các số đo độ phân tán vào số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Điểm $6$ bài kiểm tra của hai bạn Hà và Nam như sau. Hà: $7; 7; 8; 8; 9; 9$. Nam: $5; 7; 8; 9; 9; 10$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Điểm trung bình của hai bạn bằng nhau.",
+            "Khoảng biến thiên của mẫu số liệu của Nam lớn hơn của Hà.",
+            "Hai mẫu số liệu có khoảng tứ phân vị khác nhau.",
+            "Bạn Hà học đều hơn bạn Nam."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]},ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))};return ((a,b)=>[tbc(a)===tbc(b),b[5]-b[0]>a[5]-a[0],(p=>p[0]!==p[1])([a,b].map(x=>tpv(x)[2]-tpv(x)[0])),ps(a)<ps(b)])([7,7,8,8,9,9],[5,7,8,9,9,10])})()",
+          "explanation": "a) Đúng. Tổng điểm của mỗi bạn đều bằng $48$ nên cùng có điểm trung bình $48 : 6 = 8$.\nb) Đúng. $R$ của Nam là $10 - 5 = 5$, của Hà là $9 - 7 = 2$.\nc) Sai. Hà: $Q_1 = 7$, $Q_3 = 9$; Nam: $Q_1 = 7$, $Q_3 = 9$. Cả hai có $Δ_Q = 2$.\nd) Đúng. Phương sai của Hà là $\\dfrac{4}{6} ≈ 0{,}67$, của Nam là $\\dfrac{9 + 1 + 0 + 1 + 1 + 4}{6} ≈ 2{,}67$ nên điểm của Hà ít phân tán hơn."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính khoảng biến thiên",
+          "kien_thuc": "Khoảng biến thiên",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu $15; 22; 18; 30; x$. Biết khoảng biến thiên của mẫu số liệu là $20$ và $x < 15$. Tìm $x$.",
+          "answer": [
+            "10"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r};return ints(x=>x<15&&30-x===20,-30,60)[0]})()",
+          "explanation": "Vì $x < 15$ nên $x$ là giá trị nhỏ nhất, giá trị lớn nhất là $30$. Ta có $30 - x = 20$, $x = 10$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính phương sai, độ lệch chuẩn",
+          "kien_thuc": "Phương sai và độ lệch chuẩn",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tính độ lệch chuẩn của mẫu số liệu $2; 4; 4; 4; 5; 5; 7; 9$.",
+          "answer": [
+            "2"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tbc=a=>a.reduce((x,y)=>x+y,0)/a.length,ps=a=>{const m=tbc(a);return tbc(a.map(x=>(x-m)*(x-m)))};return Math.sqrt(ps([2,4,4,4,5,5,7,9]))})()",
+          "explanation": "$\\overline{x} = \\dfrac{40}{8} = 5$. $s^2 = \\dfrac{9 + 1 + 1 + 1 + 0 + 0 + 4 + 16}{8} = \\dfrac{32}{8} = 4$. Vậy $s = \\sqrt{4} = 2$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Phát hiện giá trị bất thường",
+          "kien_thuc": "Giá trị bất thường, biểu đồ hộp",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu có $Q_1 = 30$ và $Q_3 = 46$. Biết mẫu số liệu gồm các số nguyên và không có giá trị bất thường. Khoảng biến thiên của mẫu số liệu lớn nhất có thể bằng bao nhiêu?",
+          "answer": [
+            "64"
+          ],
+          "points": 0.5,
+          "verify": "(46+24)-(30-24)",
+          "explanation": "$Δ_Q = 16$ nên $1{,}5Δ_Q = 24$. Các giá trị không bất thường nằm trong đoạn $[30 - 24; 46 + 24] = [6; 70]$. Khoảng biến thiên lớn nhất có thể là $70 - 6 = 64$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính khoảng tứ phân vị",
+          "kien_thuc": "Khoảng tứ phân vị",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Chiều cao (đơn vị cm) của $10$ cây giống được đo như sau: $12; 15; 11; 18; 14; 16; 13; 20; 17; 15$. Người ta giữ lại các cây có chiều cao từ $Q_1$ đến $Q_3$ để trồng thử. Có bao nhiêu cây được giữ lại?",
+          "answer": [
+            "6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sx=a=>[...a].sort((x,y)=>x-y),tvi=a=>{const s=sx(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},tpv=a=>{const s=sx(a),n=s.length,h=Math.floor(n/2);return [tvi(s.slice(0,h)),tvi(s),tvi(s.slice(n-h))]};return (a=>{const q=tpv(a);return a.filter(x=>x>=q[0]&&x<=q[2]).length})([12,15,11,18,14,16,13,20,17,15])})()",
+          "explanation": "Sắp xếp: $11; 12; 13; 14; 15; 15; 16; 17; 18; 20$. $Q_1 = 13$ (giá trị chính giữa của $5$ giá trị đầu), $Q_3 = 17$. Các cây có chiều cao từ $13$ cm đến $17$ cm là $13; 14; 15; 15; 16; 17$, gồm $6$ cây."
+        }
+      ]
+    }
+  ]
+}

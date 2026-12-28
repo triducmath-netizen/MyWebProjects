@@ -1,0 +1,321 @@
+@chapter Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn
+@topic Bài 3. Giải bài toán bằng cách lập hệ phương trình
+@file bai-03-giai-bai-toan-bang-cach-lap
+@slug bai03-giai-bai-toan-bang-cach-lap
+@hinh bai-03
+@t1 Bài toán về số và chữ số | Biểu diễn số theo các chữ số, phép chia có dư, lập hệ phương trình
+@t2 Bài toán chuyển động | Quan hệ quãng đường, vận tốc, thời gian; ngược chiều, cùng chiều, xuôi dòng, ngược dòng
+@t3 Bài toán làm chung công việc | Phần công việc làm được trong một đơn vị thời gian, đặt ẩn phụ
+@t4 Bài toán về tỉ số phần trăm, giá tiền, hỗn hợp | Tăng, giảm phần trăm, tổng tiền, khối lượng
+@t5 Bài toán có nội dung hình học | Chu vi, diện tích, góc và hệ phương trình
+@t6 Các bước giải bài toán bằng cách lập hệ phương trình | Chọn ẩn, đặt điều kiện, lập hệ, giải hệ và trả lời
+
+## tb ADBCDBCA các bước giải bài toán bằng cách lập hệ phương trình; các bài toán đơn giản về số, chuyển động, công việc, giá tiền và hình chữ nhật.
+#NB t6 TD
+Q Khi giải bài toán bằng cách lập hệ phương trình, việc cần làm đầu tiên là
+* chọn ẩn số và đặt điều kiện thích hợp cho ẩn số
+- giải hệ phương trình
+- kiểm tra nghiệm với điều kiện của ẩn
+- trả lời bài toán
+E Các bước giải: lập hệ phương trình (bắt đầu bằng việc chọn ẩn số và đặt điều kiện thích hợp cho ẩn số), giải hệ phương trình, kiểm tra điều kiện rồi trả lời. Vậy việc đầu tiên là chọn ẩn và đặt điều kiện.
+#NB t1 TD
+Q Một số tự nhiên có hai chữ số, chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$. Giá trị của số đó là
+* $10x + y$
+- $x + y$
+- $xy$
+- $10y + x$
+V [(x,y)=>10*x+y,(x,y)=>x+y,(x,y)=>x*y,(x,y)=>10*y+x].map(f=>f(3,7)===37&&f(5,2)===52)
+E Số có $x$ chục và $y$ đơn vị có giá trị $10x + y$. Phương án @3 nhầm cách viết số với tích hai chữ số; phương án @4 là số viết theo thứ tự ngược lại.
+#NB t2 MH tt
+Q Một ô tô đi với vận tốc $x$ km/h trong $2$ giờ, sau đó đi với vận tốc $y$ km/h trong $3$ giờ. Tổng quãng đường ô tô đã đi (tính bằng km) là
+* $2x + 3y$
+- $3x + 2y$
+- $5(x + y)$
+- $\dfrac{x}{2} + \dfrac{y}{3}$
+V [(x,y)=>2*x+3*y,(x,y)=>3*x+2*y,(x,y)=>5*(x+y),(x,y)=>x/2+y/3].map(f=>f(50,40)===220&&f(60,30)===210)
+E Quãng đường bằng vận tốc nhân thời gian: $2x$ (km) trong $2$ giờ đầu và $3y$ (km) trong $3$ giờ sau. Tổng quãng đường là $2x + 3y$ (km).
+#TH t1 TD,GQ
+Q Tìm hai số, biết số lớn hơn số bé $7$ đơn vị và hai lần số bé lớn hơn số lớn $5$ đơn vị. Gọi số lớn là $x$, số bé là $y$. Hệ phương trình lập được là
+* $\begin{cases} x - y = 7 \\ 2y - x = 5 \end{cases}$
+- $\begin{cases} x - y = 7 \\ x - 2y = 5 \end{cases}$
+- $\begin{cases} y - x = 7 \\ 2y - x = 5 \end{cases}$
+- $\begin{cases} x - y = 7 \\ 2x - y = 5 \end{cases}$
+E Số lớn hơn số bé $7$ đơn vị: $x - y = 7$. Hai lần số bé lớn hơn số lớn $5$ đơn vị: $2y - x = 5$. Phương án @2 lấy hiệu ngược thứ tự ở phương trình thứ hai.
+#TH t3 MH,TD tt
+Q Vòi thứ nhất chảy riêng thì đầy bể trong $x$ giờ, vòi thứ hai chảy riêng thì đầy bể trong $y$ giờ. Nếu cả hai vòi cùng chảy vào bể không có nước thì bể đầy sau $6$ giờ. Phương trình biểu thị điều đó là
+* $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{6}$
+- $x + y = 6$
+- $\dfrac{1}{x} + \dfrac{1}{y} = 6$
+- $x + y = \dfrac{1}{6}$
+V [(x,y)=>ok(1/x+1/y,1/6),(x,y)=>x+y===6,(x,y)=>ok(1/x+1/y,6),(x,y)=>ok(x+y,1/6)].map(f=>f(10,15)&&f(9,18))
+E Mỗi giờ vòi thứ nhất chảy được $\dfrac{1}{x}$ bể, vòi thứ hai chảy được $\dfrac{1}{y}$ bể, cả hai vòi chảy được $\dfrac{1}{6}$ bể. Vậy $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{6}$. Phương án @2 cộng thời gian là sai vì hai vòi cùng chảy thì nhanh đầy hơn.
+#TH t5 GQ,TD
+Q Một hình chữ nhật có chu vi $34$ cm, chiều dài hơn chiều rộng $5$ cm (hình vẽ). Chiều dài của hình chữ nhật là
+F {u:34,p:{A:[0,3.3],B:[6.05,3.3],C:[6.05,0],D:[0,0]},fill:['A B C D'],sg:['A B','B C','C D','D A'],an:['A D C v'],dm:['D C x_(cm) -0.4','C B y_(cm) -0.4']}
+* $11$ cm
+- $6$ cm
+- $17$ cm
+- $12$ cm
+V he(1,1,17,1,-1,5)[0]
+E Gọi chiều dài là $x$, chiều rộng là $y$ (cm, $x > y > 0$). Ta có $2(x + y) = 34$ nên $x + y = 17$, và $x - y = 5$. Cộng từng vế: $2x = 22$, $x = 11$. Phương án @2 là chiều rộng; phương án @3 là nửa chu vi.
+#TH t4 MH tt
+Q Một chiếc áo và một chiếc quần có tổng giá niêm yết là $500$ nghìn đồng. Trong đợt khuyến mại, áo giảm $10\%$, quần giảm $20\%$ nên người mua chỉ phải trả $430$ nghìn đồng. Gọi $x$, $y$ (nghìn đồng) lần lượt là giá niêm yết của áo và quần. Hệ phương trình lập được là
+* $\begin{cases} x + y = 500 \\ 0,9x + 0,8y = 430 \end{cases}$
+- $\begin{cases} x + y = 500 \\ 0,1x + 0,2y = 430 \end{cases}$
+- $\begin{cases} x + y = 500 \\ 0,8x + 0,9y = 430 \end{cases}$
+- $\begin{cases} x + y = 430 \\ 0,9x + 0,8y = 500 \end{cases}$
+E Áo giảm $10\%$ nên giá phải trả là $90\%$ của $x$, tức là $0,9x$; quần giảm $20\%$ nên phải trả $0,8y$. Vậy $x + y = 500$ và $0,9x + 0,8y = 430$. Phương án @2 dùng số tiền được giảm thay cho số tiền phải trả.
+#TH t2 MH,GQ tt
+Q Hai tỉnh cách nhau $180$ km. Một ô tô và một xe máy khởi hành cùng lúc từ hai tỉnh, đi ngược chiều và gặp nhau sau $2$ giờ. Biết mỗi giờ ô tô đi nhanh hơn xe máy $10$ km. Vận tốc của ô tô là
+* $50$ km/h
+- $40$ km/h
+- $45$ km/h
+- $90$ km/h
+V he(2,2,180,1,-1,10)[0]
+E Gọi vận tốc ô tô, xe máy là $x$, $y$ (km/h). Ta có $2x + 2y = 180$, hay $x + y = 90$, và $x - y = 10$. Cộng từng vế: $2x = 100$, $x = 50$. Phương án @2 là vận tốc xe máy; phương án @4 là tổng hai vận tốc.
+#TH t1 TD,GQ
+Q Một số tự nhiên có hai chữ số, tổng hai chữ số bằng $9$. Nếu viết hai chữ số theo thứ tự ngược lại thì được số mới lớn hơn số ban đầu $27$ đơn vị. Gọi $x$ là chữ số hàng chục, $y$ là chữ số hàng đơn vị của số ban đầu. Xét tính đúng sai của các khẳng định sau:
++ Điều kiện của ẩn là $x$, $y$ là số nguyên, $1 ≤ x ≤ 9$, $1 ≤ y ≤ 9$. || Hai chữ số đều khác $0$ vì khi viết ngược lại vẫn được số có hai chữ số lớn hơn số ban đầu.
+- Từ giả thiết thứ hai suy ra $y - x = 27$. || $(10y + x) - (10x + y) = 27$, hay $9(y - x) = 27$, suy ra $y - x = 3$.
++ Chữ số hàng đơn vị của số ban đầu là $6$. || Từ $x + y = 9$ và $y - x = 3$, cộng từng vế: $2y = 12$, $y = 6$.
++ Số ban đầu chia hết cho $4$. || $x = 3$, $y = 6$ nên số ban đầu là $36$, chia hết cho $4$.
+V (p=>[p.every(t=>t>=1&&t<=9),p[1]-p[0]===27,p[1]===6,(10*p[0]+p[1])%4===0])(he(1,1,9,-9,9,27))
+#TH t6 MH,GQ tt
+Q Một trang trại nuôi gà và chó, tất cả có $36$ con với tổng số chân là $100$. Gọi $x$ là số gà, $y$ là số chó. Xét tính đúng sai của các khẳng định sau:
++ $x + y = 36$. || Tổng số con vật là $36$.
++ $2x + 4y = 100$. || Mỗi con gà có $2$ chân, mỗi con chó có $4$ chân, tổng số chân là $100$.
+- Số gà bằng số chó. || Từ $2x + 4y = 100$ suy ra $x + 2y = 50$; trừ cho $x + y = 36$ được $y = 14$, $x = 22$. Số gà và số chó không bằng nhau.
++ Số gà nhiều hơn số chó $8$ con. || $22 - 14 = 8$.
+V (p=>[p[0]+p[1]===36,2*p[0]+4*p[1]===100,p[0]===p[1],p[0]-p[1]===8])(he(1,1,36,2,4,100))
+#TH t6 MH,GQ tt
+Q Một đoàn $52$ khách đi tham quan trên $10$ chiếc thuyền vừa đủ chỗ. Mỗi thuyền lớn chở $6$ khách, mỗi thuyền nhỏ chở $4$ khách. Hỏi đoàn đã dùng bao nhiêu thuyền lớn?
+A 6
+V he(1,1,10,6,4,52)[0]
+E Gọi số thuyền lớn là $x$, số thuyền nhỏ là $y$ ($x$, $y$ nguyên dương). Ta có $x + y = 10$ và $6x + 4y = 52$, hay $3x + 2y = 26$. Thế $y = 10 - x$: $3x + 20 - 2x = 26$, suy ra $x = 6$. Đoàn dùng $6$ thuyền lớn.
+#TH t1 TD,GQ
+Q Tìm số lớn trong hai số tự nhiên có tổng bằng $59$, biết rằng nếu lấy số lớn chia cho số bé thì được thương là $3$ và số dư là $7$.
+A 46
+V he(1,1,59,1,-3,7)[0]
+E Gọi số lớn là $x$, số bé là $y$ ($y > 7$). Ta có $x + y = 59$ và $x = 3y + 7$. Thế vào: $4y + 7 = 59$, $4y = 52$, $y = 13$ (thoả mãn $y > 7$), $x = 46$. Số lớn là $46$.
+#VD t3 MH,GQ tt
+Q Hai đội công nhân cùng làm một đoạn đường thì xong trong $12$ ngày. Mỗi ngày, đội thứ nhất làm được gấp đôi đội thứ hai. Hỏi nếu làm một mình thì đội thứ nhất làm xong đoạn đường đó trong bao nhiêu ngày?
+A 18
+V Math.round(1e6/he(1,1,1/12,1,-2,0)[0])/1e6
+E Gọi $u$, $v$ lần lượt là phần công việc đội thứ nhất, đội thứ hai làm được trong một ngày. Ta có $u + v = \dfrac{1}{12}$ và $u = 2v$. Thế vào: $3v = \dfrac{1}{12}$, $v = \dfrac{1}{36}$, $u = \dfrac{1}{18}$. Vậy đội thứ nhất làm một mình xong trong $18$ ngày.
+#VD t4 MH,GQ tt
+Q Năm ngoái, hai hợp tác xã thu hoạch được tất cả $700$ tấn thóc. Năm nay, hợp tác xã thứ nhất tăng $10\%$, hợp tác xã thứ hai tăng $15\%$ so với năm ngoái nên cả hai thu hoạch được $790$ tấn. Năm nay hợp tác xã thứ nhất thu hoạch được bao nhiêu tấn thóc?
+A 330
+V Math.round(1.1*he(1,1,700,0.1,0.15,90)[0]*1e6)/1e6
+E Gọi $x$, $y$ (tấn) là sản lượng năm ngoái của hợp tác xã thứ nhất, thứ hai. Ta có $x + y = 700$ và $0,1x + 0,15y = 790 - 700 = 90$. Thế $x = 700 - y$: $70 - 0,1y + 0,15y = 90$, hay $0,05y = 20$, suy ra $y = 400$, $x = 300$. Năm nay hợp tác xã thứ nhất thu hoạch $300 · 1,1 = 330$ (tấn).
+
+## kha DACBBDAC bài toán về chữ số, phép chia có dư, xuôi dòng và ngược dòng, làm chung công việc, hợp kim, lãi suất, bảng số liệu bị mờ và hình chữ nhật.
+#TH t1 TD
+Q Một số tự nhiên có hai chữ số, chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$. Viết thêm chữ số $4$ vào giữa hai chữ số đó thì được số có giá trị bằng
+* $100x + y + 40$
+- $100x + y + 4$
+- $10x + y + 40$
+- $10x + y + 4$
+V [(x,y)=>100*x+y+40,(x,y)=>100*x+y+4,(x,y)=>10*x+y+40,(x,y)=>10*x+y+4].map(f=>f(3,7)===347&&f(5,2)===542)
+E Trong số mới, $x$ là chữ số hàng trăm, $4$ là chữ số hàng chục, $y$ là chữ số hàng đơn vị nên số mới bằng $100x + 40 + y$. Phương án @2 quên rằng chữ số $4$ ở hàng chục có giá trị $40$.
+#TH t2 MH,GQ tt
+Q Một ca nô đi xuôi dòng $48$ km hết $2$ giờ và đi ngược dòng $48$ km hết $3$ giờ. Biết vận tốc riêng của ca nô và vận tốc dòng nước không đổi. Vận tốc của dòng nước là
+* $4$ km/h
+- $20$ km/h
+- $8$ km/h
+- $16$ km/h
+V he(2,2,48,3,-3,48)[1]
+E Gọi vận tốc riêng của ca nô là $x$, vận tốc dòng nước là $y$ (km/h, $x > y > 0$). Ta có $2(x + y) = 48$ nên $x + y = 24$; $3(x - y) = 48$ nên $x - y = 16$. Trừ từng vế: $2y = 8$, $y = 4$. Phương án @2 là vận tốc riêng của ca nô; phương án @3 quên chia cho $2$.
+#TH t3 MH tt
+Q Hai người thợ cùng làm một công việc thì xong trong $8$ giờ. Nếu người thứ nhất làm trong $3$ giờ và người thứ hai làm trong $6$ giờ thì hoàn thành $50\%$ công việc. Gọi $x$, $y$ (giờ) là thời gian mỗi người làm một mình xong công việc. Hệ phương trình lập được là
+* $\begin{cases} \dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{8} \\ \dfrac{3}{x} + \dfrac{6}{y} = \dfrac{1}{2} \end{cases}$
+- $\begin{cases} x + y = 8 \\ 3x + 6y = \dfrac{1}{2} \end{cases}$
+- $\begin{cases} \dfrac{1}{x} + \dfrac{1}{y} = 8 \\ \dfrac{3}{x} + \dfrac{6}{y} = 50 \end{cases}$
+- $\begin{cases} \dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{8} \\ \dfrac{x}{3} + \dfrac{y}{6} = \dfrac{1}{2} \end{cases}$
+V [ok(1/12+1/24,1/8)&&ok(3/12+6/24,0.5),12+24===8,ok(1/12+1/24,8),ok(12/3+24/6,0.5)]
+E Mỗi giờ người thứ nhất làm được $\dfrac{1}{x}$, người thứ hai làm được $\dfrac{1}{y}$ công việc nên $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{8}$. Trong $3$ giờ người thứ nhất làm được $\dfrac{3}{x}$, trong $6$ giờ người thứ hai làm được $\dfrac{6}{y}$, tổng là $50\% = \dfrac{1}{2}$ công việc.
+#VD t5 GQ,MH tt
+Q Một mảnh vườn hình chữ nhật có chu vi $60$ m. Nếu giảm chiều dài $3$ m và tăng chiều rộng $2$ m thì diện tích mảnh vườn giảm $6$ m$^2$ (hình vẽ là mảnh vườn ban đầu). Diện tích mảnh vườn ban đầu là
+F {u:34,p:{A:[0,4],B:[6,4],C:[6,0],D:[0,0]},fill:['A B C D'],sg:['A B','B C','C D','D A'],an:['A D C v'],dm:['D C x_(m) -0.4','C B y_(m) -0.4']}
+* $216$ m$^2$
+- $210$ m$^2$
+- $225$ m$^2$
+- $200$ m$^2$
+V (p=>p[0]*p[1])(he(1,1,30,2,-3,0))
+E Gọi chiều dài là $x$, chiều rộng là $y$ (m, $x > 3$, $y > 0$). Ta có $x + y = 30$. Diện tích thay đổi: $(x - 3)(y + 2) = xy - 6$, hay $2x - 3y = 0$. Thế $x = 30 - y$: $60 - 5y = 0$, $y = 12$, $x = 18$. Diện tích ban đầu là $18 · 12 = 216$ (m$^2$). Phương án @2 là diện tích sau khi thay đổi.
+#VD t4 MH,GQ tt
+Q Một vật bằng hợp kim của đồng và kẽm có khối lượng $81,4$ g và thể tích $10$ cm$^3$. Biết $1$ cm$^3$ đồng nặng $8,9$ g và $1$ cm$^3$ kẽm nặng $7$ g. Khối lượng kẽm có trong vật là
+* $28$ g
+- $4$ g
+- $42$ g
+- $53,4$ g
+V Math.round(7*he(1,1,10,8.9,7,81.4)[1]*1e6)/1e6
+E Gọi thể tích đồng, kẽm trong vật là $x$, $y$ (cm$^3$). Ta có $x + y = 10$ và $8,9x + 7y = 81,4$. Thế $y = 10 - x$: $8,9x + 70 - 7x = 81,4$, hay $1,9x = 11,4$, $x = 6$, $y = 4$. Khối lượng kẽm là $4 · 7 = 28$ (g). Phương án @2 là thể tích kẽm (tính bằng cm$^3$); phương án @4 là khối lượng đồng.
+#VD t2 MH,GQ tt
+Q Hai thành phố cách nhau $205$ km. Một xe tải đi từ thành phố thứ nhất; sau đó $1$ giờ, một xe khách đi từ thành phố thứ hai ngược chiều với xe tải và gặp xe tải sau khi xe khách đi được $2$ giờ. Biết mỗi giờ xe khách đi nhanh hơn xe tải $15$ km. Vận tốc của xe khách là
+* $50$ km/h
+- $35$ km/h
+- $45$ km/h
+- $47$ km/h
+V he(3,2,205,-1,1,15)[1]
+E Gọi vận tốc xe tải là $x$, xe khách là $y$ (km/h). Khi gặp nhau, xe tải đã đi $3$ giờ, xe khách đi $2$ giờ nên $3x + 2y = 205$. Mặt khác $y - x = 15$. Thế $y = x + 15$: $5x + 30 = 205$, $x = 35$, $y = 50$. Phương án @2 là vận tốc xe tải.
+#VD t1 TD,GQ
+Q Hai số tự nhiên có tổng bằng $156$. Nếu lấy số lớn chia cho số bé thì được thương là $5$ và số dư là $6$. Hiệu của số lớn và số bé là
+* $106$
+- $131$
+- $25$
+- $104$
+V (p=>p[0]-p[1])(he(1,1,156,1,-5,6))
+E Gọi số lớn là $x$, số bé là $y$ ($y > 6$). Ta có $x + y = 156$, $x = 5y + 6$. Thế vào: $6y + 6 = 156$, $y = 25$, $x = 131$. Hiệu là $131 - 25 = 106$. Phương án @2 là số lớn; phương án @3 là số bé.
+#VD t4 MH,GQ tt
+Q Bác An gửi tiết kiệm tổng cộng $300$ triệu đồng vào hai ngân hàng với lãi suất lần lượt là $5\%$/năm và $6\%$/năm. Sau một năm, bác nhận được tổng số tiền lãi là $16,2$ triệu đồng. Số tiền bác gửi ở ngân hàng có lãi suất $6\%$/năm là
+* $120$ triệu đồng
+- $180$ triệu đồng
+- $150$ triệu đồng
+- $100$ triệu đồng
+V Math.round(he(1,1,300,0.05,0.06,16.2)[1]*1e6)/1e6
+E Gọi $x$, $y$ (triệu đồng) là số tiền gửi với lãi suất $5\%$ và $6\%$. Ta có $x + y = 300$ và $0,05x + 0,06y = 16,2$. Thế $x = 300 - y$: $15 - 0,05y + 0,06y = 16,2$, hay $0,01y = 1,2$, $y = 120$. Phương án @2 là số tiền gửi với lãi suất $5\%$.
+#VD t3 MH,GQ tt
+Q Hai vòi nước cùng chảy vào một bể không có nước thì bể đầy sau $4$ giờ. Nếu mở vòi thứ nhất trong $2$ giờ và mở vòi thứ hai trong $3$ giờ thì được $\dfrac{7}{12}$ bể. Gọi $u$, $v$ lần lượt là phần bể mà vòi thứ nhất, vòi thứ hai chảy được trong một giờ. Xét tính đúng sai của các khẳng định sau:
++ $u + v = \dfrac{1}{4}$. || Hai vòi cùng chảy $4$ giờ đầy bể nên mỗi giờ chảy được $\dfrac{1}{4}$ bể.
++ $2u + 3v = \dfrac{7}{12}$. || Trong $2$ giờ vòi thứ nhất chảy được $2u$ bể, trong $3$ giờ vòi thứ hai chảy được $3v$ bể.
+- Nếu chảy một mình thì vòi thứ hai chảy đầy bể trong $8$ giờ. || Từ $u + v = \dfrac{1}{4}$ suy ra $2u + 2v = \dfrac{1}{2}$. Do đó $v = \dfrac{7}{12} - \dfrac{1}{2} = \dfrac{1}{12}$, vòi thứ hai chảy một mình đầy bể trong $12$ giờ.
++ Nếu mở vòi thứ nhất $3$ giờ rồi khoá lại và mở vòi thứ hai thì vòi thứ hai chảy thêm $6$ giờ nữa bể mới đầy. || $u = \dfrac{1}{4} - \dfrac{1}{12} = \dfrac{1}{6}$. Trong $3$ giờ vòi thứ nhất chảy được $\dfrac{1}{2}$ bể; phần còn lại vòi thứ hai chảy trong $\dfrac{1}{2} : \dfrac{1}{12} = 6$ (giờ).
+V (p=>[ok(p[0]+p[1],1/4),ok(2*p[0]+3*p[1],7/12),ok(1/p[1],8),ok((1-3*p[0])/p[1],6)])(he(1,1,1/4,2,3,7/12))
+#VD t4 GT,GQ tt
+Q Điểm số trung bình của một vận động viên bắn súng sau $40$ lần bắn là $8,5$ điểm. Bảng thống kê có hai ô bị mờ (đánh dấu "?") như hình vẽ. Gọi $x$ là số lần bắn được $9$ điểm, $y$ là số lần bắn được $7$ điểm. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Điểm số của mỗi lần bắn','10','9','8','7'],['Số lần bắn','8','?','12','?']]}
++ Tổng số điểm của $40$ lần bắn là $340$ điểm. || $40 · 8,5 = 340$ (điểm).
++ $x + y = 20$. || Tổng số lần bắn là $40$ nên $x + y = 40 - 8 - 12 = 20$.
++ $9x + 7y = 164$. || $9x + 7y = 340 - 10 · 8 - 8 · 12 = 340 - 80 - 96 = 164$.
+- Số lần bắn được $7$ điểm nhiều hơn số lần bắn được $9$ điểm. || Thế $y = 20 - x$: $9x + 140 - 7x = 164$, $2x = 24$, $x = 12$, $y = 8$. Số lần được $7$ điểm ít hơn.
+V (p=>[40*8.5===340,p[0]+p[1]===20,9*p[0]+7*p[1]===164,p[1]>p[0]])(he(1,1,40-8-12,9,7,40*8.5-80-96))
+#TH t6 MH,GQ tt
+Q Hai lớp 9A và 9B có tất cả $80$ học sinh, cùng quyên góp sách cho thư viện. Mỗi học sinh lớp 9A góp $3$ quyển, mỗi học sinh lớp 9B góp $2$ quyển, tổng cộng được $198$ quyển. Hỏi lớp 9B có bao nhiêu học sinh?
+A 42
+V he(1,1,80,3,2,198)[1]
+E Gọi số học sinh lớp 9A, 9B là $x$, $y$ ($x$, $y$ nguyên dương). Ta có $x + y = 80$ và $3x + 2y = 198$. Thế $x = 80 - y$: $240 - y = 198$, suy ra $y = 42$. Lớp 9B có $42$ học sinh.
+#TH t5 GQ,TD
+Q Tam giác $ABC$ vuông tại $A$ có số đo góc $B$ lớn hơn số đo góc $C$ là $18°$ (hình vẽ). Tính số đo góc $B$ (đơn vị: độ).
+F {u:44,p:{A:[0,0,'sw!'],B:[0,3.2,'n!'],C:[4.4045,0,'se!']},sg:['A B','B C','C A'],an:['B A C v']}
+A 54
+V he(1,1,90,1,-1,18)[0]
+E Gọi số đo góc $B$, góc $C$ là $x$, $y$ (độ). Tam giác vuông tại $A$ nên $x + y = 90$; theo đề bài $x - y = 18$. Cộng từng vế: $2x = 108$, $x = 54$. Vậy góc $B$ bằng $54°$.
+#VD t2 MH,GQ tt
+Q Hai xe đồ chơi chạy đều trên một đường ray tròn dài $60$ m, xuất phát cùng lúc từ cùng một điểm. Nếu chạy ngược chiều thì cứ $4$ giây chúng lại gặp nhau; nếu chạy cùng chiều thì cứ $20$ giây chúng lại gặp nhau. Tính vận tốc của xe chạy nhanh hơn (đơn vị: m/s).
+N Hình đường tròn không cho thêm dữ kiện.
+A 9
+V he(4,4,60,20,-20,60)[0]
+E Gọi vận tốc xe nhanh, xe chậm là $x$, $y$ (m/s). Chạy ngược chiều: $4x + 4y = 60$, hay $x + y = 15$. Chạy cùng chiều, hai lần gặp nhau liên tiếp xe nhanh đi hơn xe chậm đúng một vòng: $20x - 20y = 60$, hay $x - y = 3$. Cộng từng vế: $2x = 18$, $x = 9$.
+#VDC t1 TD,GQ
+Q Tìm số tự nhiên $n$ có hai chữ số, biết rằng nếu viết thêm chữ số $2$ vào giữa hai chữ số của $n$ thì được một số lớn hơn $3n$ là $502$ đơn vị, và nếu viết hai chữ số của $n$ theo thứ tự ngược lại thì được một số nhỏ hơn $n$ là $27$ đơn vị.
+A 74
+V [...Array(90)].map((_,i)=>i+10).find(n=>(x=>(y=>100*x+20+y-3*n===502&&n-(10*y+x)===27)(n%10))(Math.floor(n/10)))
+E Gọi $x$, $y$ là chữ số hàng chục và hàng đơn vị của $n$ ($x$, $y$ nguyên, $1 ≤ x ≤ 9$, $0 ≤ y ≤ 9$), $n = 10x + y$.
+E Điều kiện thứ nhất: $100x + 20 + y = 3(10x + y) + 502$, hay $70x - 2y = 482$, tức là $35x - y = 241$.
+E Điều kiện thứ hai: $(10x + y) - (10y + x) = 27$, hay $x - y = 3$.
+E Trừ từng vế: $34x = 238$, $x = 7$, $y = 4$ (thoả mãn). Vậy $n = 74$.
+
+## gioi CBDAACDB các bài toán lập hệ phương trình nhiều bước: thêm chữ số, đi sớm và đến muộn, làm chung rồi làm riêng, thuế và khuyến mại, ghép hình, năng suất lúa.
+#TH t1 TD
+Q Cho số tự nhiên $n$ có hai chữ số. Viết thêm chữ số $1$ vào bên phải $n$ được số $a$, viết thêm chữ số $1$ vào bên trái $n$ được số $b$. Hiệu $a - b$ bằng
+* $9n - 99$
+- $9n + 99$
+- $9n - 101$
+- $99 - 9n$
+V [n=>9*n-99,n=>9*n+99,n=>9*n-101,n=>99-9*n].map(f=>[25,47,90].every(n=>f(n)===Number(n+'1')-Number('1'+n)))
+E Ta có $a = 10n + 1$ và $b = 100 + n$. Do đó $a - b = 10n + 1 - 100 - n = 9n - 99$. Phương án @3 tính nhầm $1 - 100$ thành $-1 - 100$.
+#TH t2 MH tt
+Q Một ô tô dự định đi quãng đường dài $x$ km trong $y$ giờ. Nếu đi với vận tốc $50$ km/h thì đến nơi sớm hơn dự định $1$ giờ; nếu đi với vận tốc $40$ km/h thì đến nơi muộn hơn dự định $30$ phút. Hệ phương trình lập được là
+* $\begin{cases} x = 50(y - 1) \\ x = 40(y + 0,5) \end{cases}$
+- $\begin{cases} x = 50(y + 1) \\ x = 40(y - 0,5) \end{cases}$
+- $\begin{cases} x = 50(y - 1) \\ x = 40(y + 30) \end{cases}$
+- $\begin{cases} x = 50y - 1 \\ x = 40y + 0,5 \end{cases}$
+E Đến sớm $1$ giờ nghĩa là thời gian đi thực tế là $y - 1$ (giờ), đến muộn $30$ phút nghĩa là thời gian đi là $y + 0,5$ (giờ). Quãng đường bằng vận tốc nhân thời gian nên $x = 50(y - 1)$ và $x = 40(y + 0,5)$. Phương án @3 quên đổi $30$ phút ra giờ.
+#VD t3 MH,GQ tt
+Q Hai đội thợ cùng sơn một toà nhà thì xong trong $12$ ngày. Hai đội cùng làm trong $8$ ngày thì đội thứ nhất chuyển đi nơi khác, đội thứ hai làm một mình thêm $7$ ngày nữa mới xong. Nếu làm một mình thì đội thứ nhất sơn xong toà nhà trong
+* $28$ ngày
+- $21$ ngày
+- $24$ ngày
+- $33$ ngày
+V Math.round(1e6/he(1,1,1/12,8,15,1)[0])/1e6
+E Gọi $u$, $v$ là phần công việc mỗi đội làm được trong một ngày. Ta có $u + v = \dfrac{1}{12}$ và $8(u + v) + 7v = 1$. Thế vào: $\dfrac{8}{12} + 7v = 1$, $7v = \dfrac{1}{3}$, $v = \dfrac{1}{21}$. Suy ra $u = \dfrac{1}{12} - \dfrac{1}{21} = \dfrac{1}{28}$. Đội thứ nhất làm một mình xong trong $28$ ngày. Phương án @2 là thời gian của đội thứ hai.
+#VD t4 MH,GQ tt
+Q Một cửa hàng nhập hai loại hàng và phải trả tổng cộng $38,2$ triệu đồng, kể cả thuế giá trị gia tăng $10\%$ đối với loại thứ nhất và $8\%$ đối với loại thứ hai. Nếu thuế là $9\%$ đối với cả hai loại thì cửa hàng phải trả tổng cộng $38,15$ triệu đồng. Nếu không kể thuế, số tiền trả cho loại hàng thứ nhất là
+* $20$ triệu đồng
+- $15$ triệu đồng
+- $22$ triệu đồng
+- $35$ triệu đồng
+V Math.round(he(1.1,1.08,38.2,1.09,1.09,38.15)[0]*1e6)/1e6
+E Gọi $x$, $y$ (triệu đồng) là tiền hàng chưa kể thuế. Ta có $1,1x + 1,08y = 38,2$ và $1,09(x + y) = 38,15$, hay $x + y = 35$. Thế $y = 35 - x$: $1,1x + 37,8 - 1,08x = 38,2$, hay $0,02x = 0,4$, $x = 20$. Phương án @3 là số tiền loại thứ nhất đã kể thuế; phương án @4 là tổng tiền hai loại hàng.
+#VD t2 MH,GQ tt
+Q Một ca nô đi xuôi dòng $60$ km rồi đi ngược dòng $36$ km hết tất cả $6$ giờ. Lần khác, ca nô đi xuôi dòng $40$ km rồi đi ngược dòng $48$ km cũng hết $6$ giờ. Biết vận tốc riêng của ca nô và vận tốc dòng nước không đổi. Vận tốc dòng nước là
+* $4$ km/h
+- $16$ km/h
+- $8$ km/h
+- $12$ km/h
+V (p=>Math.round((1/p[0]-1/p[1])/2*1e6)/1e6)(he(60,36,6,40,48,6))
+E Gọi vận tốc xuôi dòng, ngược dòng là $a$, $b$ (km/h) và đặt $u = \dfrac{1}{a}$, $v = \dfrac{1}{b}$. Ta có $60u + 36v = 6$ và $40u + 48v = 6$, hay $20u + 12v = 2$ và $20u + 24v = 3$. Trừ từng vế: $12v = 1$, $v = \dfrac{1}{12}$, $u = \dfrac{1}{20}$. Vậy vận tốc xuôi dòng là $20$ km/h, ngược dòng là $12$ km/h. Vận tốc dòng nước là $(20 - 12) : 2 = 4$ (km/h). Phương án @2 là vận tốc riêng của ca nô.
+#VD t5 GT,GQ tt
+Q Người ta ghép $5$ tấm gỗ hình chữ nhật giống hệt nhau thành một mặt bàn hình chữ nhật có chu vi $88$ dm như hình vẽ. Diện tích của mỗi tấm gỗ là
+F {u:44,p:{A:[0,0],B:[6,0],C:[6,5],D:[0,5],E:[0,3],F:[6,3],G:[2,0],H:[2,3],I:[4,0],J:[4,3],K:[3,3],L:[3,5]},fill:['A B C D'],sg:['A B','B C','C D','D A','E F','G H','I J','K L']}
+* $96$ dm$^2$
+- $480$ dm$^2$
+- $80$ dm$^2$
+- $120$ dm$^2$
+V (p=>p[0]*p[1])(he(2,-3,0,3,1,44))
+E Gọi chiều dài, chiều rộng mỗi tấm gỗ là $x$, $y$ (dm). Hàng trên gồm $2$ tấm đặt ngang, hàng dưới gồm $3$ tấm đặt dọc nên $2x = 3y$. Mặt bàn có hai cạnh là $2x$ và $x + y$ nên $2(2x + x + y) = 88$, hay $3x + y = 44$. Thế $x = 1,5y$: $5,5y = 44$, $y = 8$, $x = 12$. Diện tích mỗi tấm là $12 · 8 = 96$ (dm$^2$). Phương án @2 là diện tích cả mặt bàn.
+#VD t1 TD,GQ
+Q Một số tự nhiên có hai chữ số bằng $4$ lần tổng các chữ số của nó. Nếu viết hai chữ số theo thứ tự ngược lại thì được số mới lớn hơn số ban đầu $36$ đơn vị. Số ban đầu là
+* $48$
+- $84$
+- $36$
+- $24$
+V [...Array(90)].map((_,i)=>i+10).find(n=>(x=>(y=>n===4*(x+y)&&10*y+x-n===36)(n%10))(Math.floor(n/10)))
+E Gọi $x$, $y$ là chữ số hàng chục, hàng đơn vị. Ta có $10x + y = 4(x + y)$, hay $6x = 3y$, tức là $y = 2x$. Mặt khác $(10y + x) - (10x + y) = 36$, hay $y - x = 4$. Suy ra $x = 4$, $y = 8$. Số ban đầu là $48$. Các số $36$ và $24$ chỉ thoả mãn điều kiện thứ nhất.
+#VD t6 MH,GQ tt
+Q Ba năm trước, tuổi mẹ gấp $5$ lần tuổi con. Bốn năm nữa, tuổi mẹ gấp $3$ lần tuổi con. Hiện nay mẹ bao nhiêu tuổi?
+* $38$ tuổi
+- $35$ tuổi
+- $42$ tuổi
+- $40$ tuổi
+V he(1,-5,-12,1,-3,8)[0]
+E Gọi tuổi mẹ, tuổi con hiện nay là $x$, $y$. Ba năm trước: $x - 3 = 5(y - 3)$, hay $x - 5y = -12$. Bốn năm nữa: $x + 4 = 3(y + 4)$, hay $x - 3y = 8$. Trừ từng vế: $2y = 20$, $y = 10$, $x = 38$. Phương án @2 là tuổi mẹ ba năm trước; phương án @3 là tuổi mẹ bốn năm nữa.
+#VD t4 MH,GQ tt
+Q Một tủ lạnh và một máy giặt có tổng giá niêm yết là $20$ triệu đồng. Trong đợt khuyến mại, tủ lạnh giảm $10\%$, máy giặt giảm $20\%$ nên người mua cả hai chỉ phải trả $17,2$ triệu đồng. Gọi $x$, $y$ (triệu đồng) là giá niêm yết của tủ lạnh và máy giặt. Xét tính đúng sai của các khẳng định sau:
++ Số tiền người mua được giảm là $2,8$ triệu đồng. || $20 - 17,2 = 2,8$ (triệu đồng).
++ Các số $x$, $y$ thoả mãn phương trình $0,1x + 0,2y = 2,8$. || Tủ lạnh được giảm $0,1x$, máy giặt được giảm $0,2y$, tổng số tiền được giảm là $2,8$ triệu đồng.
+- Giá niêm yết của tủ lạnh là $8$ triệu đồng. || Từ $x + y = 20$ và $x + 2y = 28$ suy ra $y = 8$, $x = 12$. Tủ lạnh có giá niêm yết $12$ triệu đồng.
++ Nếu cả hai món đều giảm $15\%$ thì người mua trả ít hơn so với đợt khuyến mại trên. || $20 · 0,85 = 17$ (triệu đồng), ít hơn $17,2$ triệu đồng.
+V (p=>[ok(20-17.2,2.8),ok(0.1*p[0]+0.2*p[1],2.8),ok(p[0],8),20*0.85<17.2-1e-9])(he(1,1,20,0.9,0.8,17.2))
+#VD t2 MH,GQ tt
+Q Hai bạn Dũng và Hải chạy bộ quanh một hồ nước trên đường chạy dài $1200$ m, xuất phát cùng lúc từ cùng một điểm, vận tốc mỗi bạn không đổi. Nếu chạy ngược chiều thì sau $4$ phút hai bạn gặp nhau lần đầu; nếu chạy cùng chiều thì sau $20$ phút Dũng đuổi kịp Hải lần đầu. Gọi $x$, $y$ (m/phút) lần lượt là vận tốc của Dũng và Hải. Xét tính đúng sai của các khẳng định sau:
++ Từ trường hợp chạy ngược chiều ta có $x + y = 300$. || Hai bạn chạy tổng cộng một vòng: $4x + 4y = 1200$, hay $x + y = 300$.
+- Từ trường hợp chạy cùng chiều ta có $20x + 20y = 1200$. || Khi đuổi kịp, Dũng chạy nhiều hơn Hải đúng một vòng nên $20x - 20y = 1200$.
++ Vận tốc của Dũng là $180$ m/phút. || Từ $x + y = 300$ và $x - y = 60$ suy ra $2x = 360$, $x = 180$, $y = 120$.
++ Để chạy hết một vòng, Hải cần nhiều thời gian hơn Dũng $3$ phút $20$ giây. || Hải cần $1200 : 120 = 10$ (phút), Dũng cần $1200 : 180 = 6\dfrac{2}{3}$ (phút) $= 6$ phút $40$ giây. Chênh lệch là $3$ phút $20$ giây.
+V (p=>[ok(4*p[0]+4*p[1],1200),ok(20*p[0]+20*p[1],1200),ok(p[0],180),ok(1200/p[1]-1200/p[0],3+20/60)])(he(4,4,1200,20,-20,1200))
+#VD t3 MH,GQ tt
+Q Nếu hai vòi nước cùng chảy vào một bể không có nước thì bể đầy sau $1$ giờ $12$ phút. Nếu mở riêng vòi thứ nhất trong $20$ phút và mở riêng vòi thứ hai trong $30$ phút thì được $\dfrac{1}{3}$ bể. Hỏi nếu mở riêng vòi thứ hai thì sau bao nhiêu phút bể đầy?
+A 180
+V Math.round(1e6/he(1,1,1/72,20,30,1/3)[1])/1e6
+E Đổi $1$ giờ $12$ phút $= 72$ phút. Gọi $u$, $v$ là phần bể mỗi vòi chảy được trong một phút. Ta có $u + v = \dfrac{1}{72}$ và $20u + 30v = \dfrac{1}{3}$. Nhân phương trình thứ nhất với $20$: $20u + 20v = \dfrac{5}{18}$. Trừ từng vế: $10v = \dfrac{1}{3} - \dfrac{5}{18} = \dfrac{1}{18}$, $v = \dfrac{1}{180}$. Vậy vòi thứ hai chảy riêng đầy bể sau $180$ phút.
+#VD t1 TD,GQ
+Q Một số tự nhiên có ba chữ số, chữ số hàng chục là $5$, tổng ba chữ số bằng $14$. Nếu đổi chỗ chữ số hàng trăm và chữ số hàng đơn vị cho nhau thì được số mới lớn hơn số ban đầu $297$ đơn vị. Tìm số ban đầu.
+A 356
+V (p=>100*p[0]+50+p[1])(he(1,1,9,-99,99,297))
+E Gọi $x$, $y$ là chữ số hàng trăm và hàng đơn vị. Ta có $x + y = 14 - 5 = 9$. Đổi chỗ: $(100y + 50 + x) - (100x + 50 + y) = 297$, hay $99(y - x) = 297$, $y - x = 3$. Suy ra $y = 6$, $x = 3$. Số ban đầu là $356$.
+#VD t5 GQ,TD
+Q Cho tam giác vuông có hai cạnh góc vuông là $x$ và $y$ (cm) như hình vẽ. Nếu tăng mỗi cạnh góc vuông thêm $2$ cm thì diện tích tam giác tăng $17$ cm$^2$. Nếu giảm cạnh $x$ đi $3$ cm và giảm cạnh $y$ đi $1$ cm thì diện tích tam giác giảm $11$ cm$^2$. Tính diện tích tam giác ban đầu (đơn vị: cm$^2$).
+F {u:44,p:{A:[0,0],B:[0,2.75],C:[5.5,0]},fill:['A B C'],sg:['A B','B C','C A'],an:['B A C v'],dm:['A C x -0.4','B A y -0.4']}
+A 25
+V (p=>p[0]*p[1]/2)(he(1,1,15,1,3,25))
+E Điều kiện thứ nhất: $\dfrac{1}{2}(x + 2)(y + 2) = \dfrac{1}{2}xy + 17$, hay $2x + 2y + 4 = 34$, tức là $x + y = 15$.
+E Điều kiện thứ hai: $\dfrac{1}{2}(x - 3)(y - 1) = \dfrac{1}{2}xy - 11$, hay $-x - 3y + 3 = -22$, tức là $x + 3y = 25$.
+E Trừ từng vế: $2y = 10$, $y = 5$, $x = 10$. Diện tích ban đầu là $\dfrac{1}{2} · 10 · 5 = 25$ (cm$^2$).
+#VDC t6 MH,GQ tt
+Q Trên cánh đồng $100$ ha, người ta cấy $40$ ha giống lúa mới, còn lại cấy giống lúa cũ. Thu hoạch thử thấy $5$ ha giống lúa mới cho nhiều hơn $7$ ha giống lúa cũ là $5$ tấn thóc. Cả cánh đồng thu được $620$ tấn thóc. Nếu cấy toàn bộ cánh đồng bằng giống lúa mới (năng suất không đổi) thì thu được nhiều hơn bao nhiêu tấn thóc so với thực tế?
+A 180
+V 100*he(40,60,620,5,-7,5)[0]-620
+E Gọi $x$, $y$ (tấn/ha) là năng suất của giống lúa mới và giống lúa cũ. Diện tích cấy giống cũ là $60$ ha.
+E Ta có $5x - 7y = 5$ và $40x + 60y = 620$, hay $2x + 3y = 31$. Nhân phương trình $2x + 3y = 31$ với $5$, nhân phương trình $5x - 7y = 5$ với $2$ rồi trừ từng vế: $29y = 145$, $y = 5$, $x = 8$.
+E Nếu cấy toàn bộ giống mới thì thu được $100 · 8 = 800$ (tấn), nhiều hơn thực tế $800 - 620 = 180$ (tấn).

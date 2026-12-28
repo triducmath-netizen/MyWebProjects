@@ -1,0 +1,320 @@
+@chapter Chương II. Phương trình và bất phương trình bậc nhất một ẩn
+@topic Ôn tập Chương II. Phương trình và bất phương trình bậc nhất một ẩn
+@file on-tap-chuong-2
+@slug on-tap-chuong-2
+@hinh on-tap-chuong-2
+@t1 Phương trình tích | Đưa về dạng (ax + b)(cx + d) = 0
+@t2 Phương trình chứa ẩn ở mẫu | Điều kiện xác định, khử mẫu, loại nghiệm
+@t3 Bất đẳng thức | Tính chất của thứ tự với phép cộng và phép nhân
+@t4 Bất phương trình bậc nhất một ẩn | Giải và đếm nghiệm nguyên
+@t5 Bài toán có tham số | Điều kiện về nghiệm của phương trình, bất phương trình
+@t6 Bài toán thực tế | Lập phương trình hoặc bất phương trình từ tình huống thực tế
+
+## tb ACBDDBCA phương trình tích, phương trình chứa ẩn ở mẫu, bất đẳng thức, bất phương trình bậc nhất một ẩn và tình huống thực tế ở mức cơ bản.
+#NB t1 TD bm
+Q Nghiệm của phương trình $(x + 7)(4x - 6) = 0$ là
+* $x = -7$ và $x = \dfrac{3}{2}$
+- $x = 7$ và $x = -\dfrac{3}{2}$
+- $x = -7$ và $x = \dfrac{2}{3}$
+- $x = 7$ và $x = \dfrac{3}{2}$
+V [[-7,1.5],[7,-1.5],[-7,2/3],[7,1.5]].map(p=>p.every(x=>ok((x+7)*(4*x-6),0)))
+E Ta có $x + 7 = 0$ hoặc $4x - 6 = 0$, suy ra $x = -7$ hoặc $x = \dfrac{6}{4} = \dfrac{3}{2}$.
+#NB t2 TD
+Q Điều kiện xác định của phương trình $\dfrac{x - 1}{2x + 6} = \dfrac{3}{x}$ là
+* $x ≠ -3$ và $x ≠ 0$
+- $x ≠ 3$ và $x ≠ 0$
+- $x ≠ -3$
+- $x ≠ 1$ và $x ≠ 0$
+E Mẫu thức $2x + 6 ≠ 0$ khi $x ≠ -3$; mẫu thức $x ≠ 0$. Phương án @4 đặt điều kiện cho tử thức là sai.
+#NB t3 TD
+Q Cho $m < n$. Khẳng định nào sau đây sai?
+* $-6m < -6n$
+- $m - 6 < n - 6$
+- $6m < 6n$
+- $\dfrac{m}{6} < \dfrac{n}{6}$
+V [(a,b)=>-6*a<-6*b,(a,b)=>a-6<b-6,(a,b)=>6*a<6*b,(a,b)=>a/6<b/6].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a<b&&!f(a,b))>0)
+E Nhân hai vế của $m < n$ với số âm $-6$ phải đổi chiều: $-6m > -6n$. Vậy $-6m < -6n$ là sai. Các khẳng định còn lại đúng.
+#TH t4 TD,GQ
+Q Nghiệm của bất phương trình $9 - 2x ≤ 3x - 1$ là
+* $x ≥ 2$
+- $x ≤ 2$
+- $x ≥ -2$
+- $x ≥ 8$
+V sol(x=>9-2*x<=3*x-1,[x=>x>=2,x=>x<=2,x=>x>=-2,x=>x>=8])
+M Phải chuyển vế và đổi chiều; máy tính bỏ túi của học sinh không cho trực tiếp dạng nghiệm này.
+E Chuyển vế: $-2x - 3x ≤ -1 - 9$, hay $-5x ≤ -10$. Chia hai vế cho $-5$ và đổi chiều: $x ≥ 2$.
+#TH t1 TD,GQ
+Q Số nghiệm của phương trình $x(x - 8) = 4(8 - x)$ là
+* $2$
+- $1$
+- $0$
+- $3$
+V ints(x=>x*(x-8)===4*(8-x)).length
+M Phải đưa về phương trình tích rồi đếm số nghiệm.
+E Ta có $x(x - 8) + 4(x - 8) = 0$, hay $(x - 8)(x + 4) = 0$. Phương trình có hai nghiệm $x = 8$ và $x = -4$. Phương án @2 do chia hai vế cho $x - 8$ nên mất nghiệm $x = 8$.
+#TH t6 MH tt
+Q Trong thang máy có biển báo "Tải trọng tối đa $750$ kg". Nếu có $x$ người, mỗi người nặng trung bình $62$ kg, cùng một kiện hàng nặng $80$ kg thì bất phương trình biểu thị điều kiện an toàn là
+* $62x + 80 ≤ 750$
+- $62x + 80 ≥ 750$
+- $62x - 80 ≤ 750$
+- $62(x + 80) ≤ 750$
+E Tổng khối lượng là $62x + 80$ (kg), không được vượt quá $750$ kg nên $62x + 80 ≤ 750$.
+#TH t2 TD,GQ
+Q Kết luận nào đúng về phương trình $\dfrac{x^2 - 9}{x - 3} = 0$?
+* Có nghiệm duy nhất $x = -3$
+- Có hai nghiệm $x = 3$ và $x = -3$
+- Có nghiệm duy nhất $x = 3$
+- Vô nghiệm
+V (s=>[s.length===1&&s[0]===-3,s.length===2,s.length===1&&s[0]===3,s.length===0])(ints(x=>x!==3&&x*x-9===0))
+E Điều kiện xác định: $x ≠ 3$. Từ $x^2 - 9 = (x - 3)(x + 3) = 0$ được $x = 3$ (loại) hoặc $x = -3$ (thoả mãn). Phương trình có nghiệm duy nhất $x = -3$. Phương án @2 quên đối chiếu điều kiện.
+#TH t3 TD,GQ
+Q Cho $a > b$. Khẳng định nào sau đây đúng?
+* $1 - a < 1 - b$
+- $1 - a > 1 - b$
+- $a + 1 < b + 1$
+- $2a - 3 < 2b - 3$
+V [(a,b)=>1-a<1-b,(a,b)=>1-a>1-b,(a,b)=>a+1<b+1,(a,b)=>2*a-3<2*b-3].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b))===0)
+E Nhân hai vế của $a > b$ với $-1$ và đổi chiều được $-a < -b$, cộng $1$ vào hai vế được $1 - a < 1 - b$.
+#TH t2 TD,GQ
+Q Cho phương trình $\dfrac{2}{x + 1} + \dfrac{1}{x} = \dfrac{4}{x(x + 1)}$. Xét tính đúng sai của các khẳng định sau:
+- Điều kiện xác định của phương trình là $x ≠ 1$ và $x ≠ 0$. || Mẫu thức $x + 1 ≠ 0$ khi $x ≠ -1$; điều kiện là $x ≠ -1$ và $x ≠ 0$.
++ Mẫu thức chung của các phân thức là $x(x + 1)$. || Hai mẫu $x + 1$ và $x$ có mẫu thức chung $x(x + 1)$.
++ Khử mẫu hai vế ta được $2x + (x + 1) = 4$. || Nhân tử phụ của $\dfrac{2}{x + 1}$ là $x$, của $\dfrac{1}{x}$ là $x + 1$.
+- Phương trình vô nghiệm. || $3x + 1 = 4$ cho $x = 1$, thoả mãn điều kiện xác định nên phương trình có nghiệm $x = 1$.
+V [1+1===0,same(x=>2/(x+1)+1/x,x=>(2*x+x+1)/(x*(x+1))),same(x=>(2/(x+1)+1/x)*x*(x+1),x=>2*x+(x+1)),ints(x=>x!==0&&x!==-1&&ok(2/(x+1)+1/x,4/(x*(x+1)))).length===0]
+M Các ý hỏi từng bước giải và kết luận về nghiệm.
+#TH t6 MH,GQ tt
+Q Một công ty taxi tính cước: $20$ nghìn đồng cho lượt mở cửa và $11$ nghìn đồng cho mỗi kilômét. Bác Hà có $150$ nghìn đồng. Gọi $x$ (km) là quãng đường bác đi. Xét tính đúng sai của các khẳng định sau:
++ Số tiền phải trả là $20 + 11x$ (nghìn đồng). || Tiền mở cửa cộng tiền $x$ km.
++ Nếu đi $8$ km thì bác phải trả $108$ nghìn đồng. || $20 + 11 · 8 = 108$.
++ Để đủ tiền trả thì $11x ≤ 130$. || $20 + 11x ≤ 150$, cộng $-20$ vào hai vế được $11x ≤ 130$.
+- Bác đủ tiền để đi quãng đường $12$ km. || $20 + 11 · 12 = 152 > 150$ nên không đủ tiền.
+V (T=>[T(1)===31,T(8)===108,sol(x=>T(x)<=150,[x=>11*x<=130])[0],T(12)<=150])(x=>20+11*x)
+#TH t4 TD,GQ
+Q Có bao nhiêu số nguyên âm $x$ thoả mãn bất phương trình $2x + 11 > 0$?
+A 5
+V cnt(x=>x<0&&2*x+11>0)
+E Ta có $2x > -11$, suy ra $x > -5,5$. Các số nguyên âm thoả mãn là $-5; -4; -3; -2; -1$. Có $5$ số.
+#TH t2 TD,GQ
+Q Tìm $x$ sao cho hai biểu thức $\dfrac{6}{x - 2}$ và $\dfrac{9}{x + 1}$ có giá trị bằng nhau.
+A 8
+V ints(x=>x!==2&&x!==-1&&6*(x+1)===9*(x-2))[0]
+E Điều kiện: $x ≠ 2$, $x ≠ -1$. Ta có $6(x + 1) = 9(x - 2)$, hay $6x + 6 = 9x - 18$, suy ra $3x = 24$, $x = 8$ (thoả mãn).
+#VD t6 MH,GQ tt
+Q Một mảnh đất hình chữ nhật có chiều dài hơn chiều rộng $7$ m và diện tích $120$ m$^2$. Tính chiều rộng của mảnh đất (đơn vị: m).
+F {u:22,p:{A:[0,0],B:[15,0],C:[15,8],D:[0,8]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['D C (x_+_7)_m 0.9','B C x_m -0.9'],tx:[[7.5,4,'120 m²']]}
+A 8
+V day(1,60).find(x=>x*(x+7)===120)
+E Gọi chiều rộng là $x$ (m, $x > 0$). Ta có $x(x + 7) = 120$, hay $x^2 + 7x - 120 = 0$. Phân tích: $x^2 - 8x + 15x - 120 = (x - 8)(x + 15) = 0$, suy ra $x = 8$ hoặc $x = -15$ (loại). Chiều rộng là $8$ m.
+#VD t5 TD,GQ
+Q Tìm số nguyên $m$ lớn nhất để phương trình $x + m = 6$ (ẩn $x$) có nghiệm dương.
+A 5
+V Math.max(...ints(m=>6-m>0))
+E Ta có $x = 6 - m$. Nghiệm dương khi $6 - m > 0$, tức là $m < 6$. Số nguyên lớn nhất là $m = 5$.
+
+## kha CBADCADB kết hợp phân tích nhân tử, khử mẫu, tính chất của bất đẳng thức, bất phương trình có tham số và các bài toán chọn gói cước, trồng cây, chuyển động.
+#NB t4 TD
+Q Phép biến đổi nào sau đây sai?
+* Từ $-3x > 12$ suy ra $x > -4$
+- Từ $-3x > 12$ suy ra $x < -4$
+- Từ $x + 5 < 2$ suy ra $x < -3$
+- Từ $4x ≥ 8$ suy ra $x ≥ 2$
+V [[x=>-3*x>12,x=>x>-4],[x=>-3*x>12,x=>x<-4],[x=>x+5<2,x=>x<-3],[x=>4*x>=8,x=>x>=2]].map(p=>!sol(p[0],[p[1]])[0])
+E Chia hai vế của $-3x > 12$ cho số âm $-3$ phải đổi chiều nên được $x < -4$. Vậy phương án @1 sai.
+#TH t1 TD,GQ
+Q Tổng các nghiệm của phương trình $(2x + 3)^2 = (x - 6)^2$ là
+* $-8$
+- $8$
+- $-10$
+- $1$
+V tong(ints(x=>(2*x+3)**2===(x-6)**2))
+M Phải đưa về phương trình tích để tìm đủ hai nghiệm rồi tính tổng.
+E Ta có $(2x + 3 - x + 6)(2x + 3 + x - 6) = 0$, hay $(x + 9)(3x - 3) = 0$. Suy ra $x = -9$ hoặc $x = 1$. Tổng là $-8$. Phương án @2 sai dấu cả hai nghiệm.
+#TH t3 TD,GQ
+Q Cho $a > b$. So sánh $M = a + b + 5$ và $N = 2b + 5$, ta được
+* $M > N$
+- $M < N$
+- $M = N$
+- $M ≤ N$
+V [(a,b)=>a+b+5>2*b+5,(a,b)=>a+b+5<2*b+5,(a,b)=>a+b+5===2*b+5,(a,b)=>a+b+5<=2*b+5].map(f=>dem(day(-5,5),day(-5,5),(a,b)=>a>b&&!f(a,b))===0)
+E Cộng $b + 5$ vào hai vế của $a > b$ được $a + b + 5 > b + b + 5 = 2b + 5$. Vậy $M > N$.
+#VD t2 TD,GQ
+Q Số nghiệm của phương trình $\dfrac{x + 3}{x - 3} - \dfrac{x - 3}{x + 3} = \dfrac{36}{x^2 - 9}$ là
+* $0$
+- $1$
+- $2$
+- $3$
+V ints(x=>Math.abs(x)!==3&&12*x===36).length
+M Phải đối chiếu điều kiện xác định rồi mới kết luận số nghiệm.
+E Điều kiện xác định: $x ≠ 3$, $x ≠ -3$. Khử mẫu: $(x + 3)^2 - (x - 3)^2 = 36$, hay $12x = 36$, $x = 3$ (loại). Phương trình vô nghiệm, số nghiệm là $0$. Phương án @2 quên loại $x = 3$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của $m$ để phương trình $3x + 2m = x - 4$ (ẩn $x$) có nghiệm không âm là
+* $m ≤ -2$
+- $m ≥ -2$
+- $m < -2$
+- $m ≤ 2$
+V sol(m=>-m-2>=0,[m=>m<=-2,m=>m>=-2,m=>m<-2,m=>m<=2])
+E Ta có $2x = -2m - 4$, suy ra $x = -m - 2$. Nghiệm không âm khi $-m - 2 ≥ 0$, hay $-m ≥ 2$, suy ra $m ≤ -2$. Phương án @3 bỏ sót trường hợp nghiệm bằng $0$.
+#VD t4 TD,GQ
+Q Số nguyên dương $x$ lớn nhất để giá trị của biểu thức $\dfrac{x + 5}{4}$ không nhỏ hơn giá trị của biểu thức $\dfrac{2x - 1}{3}$ là
+* $3$
+- $4$
+- $2$
+- $19$
+V Math.max(...ints(x=>3*(x+5)>=4*(2*x-1)))
+E Ta có $\dfrac{x + 5}{4} ≥ \dfrac{2x - 1}{3}$. Nhân hai vế với $12$: $3x + 15 ≥ 8x - 4$, hay $-5x ≥ -19$, suy ra $x ≤ 3,8$. Số nguyên dương lớn nhất là $3$.
+#TH t6 MH,GQ tt
+Q Gói cước điện thoại A: thuê bao $45$ nghìn đồng/tháng, mỗi phút gọi $1$ nghìn đồng. Gói cước B: không có tiền thuê bao, mỗi phút gọi $1,5$ nghìn đồng. Gói A rẻ hơn gói B khi thời gian gọi trong tháng là
+* trên $90$ phút
+- dưới $90$ phút
+- trên $45$ phút
+- trên $30$ phút
+V sol(x=>45+(x+80)<1.5*(x+80)-1e-9,[x=>x+80>90+1e-9,x=>x+80<90,x=>x+80>45,x=>x+80>30])
+E Gọi $x$ (phút) là thời gian gọi. Gói A rẻ hơn khi $45 + x < 1,5x$, hay $-0,5x < -45$, suy ra $x > 90$.
+#VD t6 MH,GQ tt
+Q Một đội dự định trồng $180$ cây trong một số ngày. Thực tế mỗi ngày đội trồng nhiều hơn dự định $5$ cây nên khi trồng xong thì đã trồng được $210$ cây trong đúng thời gian dự định. Số cây dự định trồng mỗi ngày là
+* $30$ cây
+- $35$ cây
+- $36$ cây
+- $25$ cây
+V day(1,90).find(x=>ok(180/x,210/(x+5)))
+E Gọi $x$ (cây, $x > 0$) là số cây dự định trồng mỗi ngày. Thời gian dự định và thực tế bằng nhau: $\dfrac{180}{x} = \dfrac{210}{x + 5}$. Khử mẫu: $180x + 900 = 210x$, suy ra $x = 30$. Phương án @2 là số cây thực tế mỗi ngày.
+#VD t5 TD,GQ
+Q Cho phương trình $\dfrac{x - m}{x - 1} = 2$ với ẩn $x$ và tham số $m$. Xét tính đúng sai của các khẳng định sau:
++ Với $x ≠ 1$, khử mẫu ta được $x = 2 - m$. || $x - m = 2x - 2$, suy ra $x = 2 - m$.
+- Khi $m = 1$, phương trình có nghiệm $x = 1$. || Khi $m = 1$ thì $x = 2 - 1 = 1$, bị loại do điều kiện $x ≠ 1$; phương trình vô nghiệm.
++ Khi $m = 5$, phương trình có nghiệm $x = -3$. || $x = 2 - 5 = -3 ≠ 1$, thoả mãn điều kiện.
+- Phương trình có nghiệm dương khi và chỉ khi $m < 2$. || Nghiệm $x = 2 - m > 0$ khi $m < 2$, nhưng còn phải có $x ≠ 1$, tức là $m ≠ 1$.
+V [[-3,0,2,5].every(m=>{const x=2-m;return x-m===2*(x-1)}),2-1!==1,ok((-3-5)/(-3-1),2),day(-20,20).every(m=>(2-m>0&&2-m!==1)===(m<2))]
+#VD t6 MH,GQ tt
+Q Trong một trận bóng rổ tập luyện, mỗi quả ném vào rổ được $2$ điểm, mỗi quả ném trượt bị trừ $1$ điểm. Bạn Việt ném tất cả $18$ quả, trong đó có $x$ quả vào rổ. Xét tính đúng sai của các khẳng định sau:
+- Số điểm của Việt là $2x - 18$. || Số quả trượt là $18 - x$ nên số điểm là $2x - (18 - x) = 3x - 18$.
++ Để được ít nhất $15$ điểm, Việt phải ném vào rổ ít nhất $11$ quả. || $3x - 18 ≥ 15$, hay $3x ≥ 33$, suy ra $x ≥ 11$.
++ Nếu ném vào rổ chưa đến $6$ quả thì Việt bị điểm âm. || $x < 6$ suy ra $3x < 18$, do đó $3x - 18 < 0$.
++ Số điểm của Việt luôn chia hết cho $3$. || $3x - 18 = 3(x - 6)$ chia hết cho $3$.
+V (d=>[day(0,18).every(x=>d(x)===2*x-18),Math.min(...day(0,18).filter(x=>d(x)>=15))===11,day(0,5).every(x=>d(x)<0),day(0,18).every(x=>d(x)%3===0)])(x=>2*x-(18-x))
+#TH t3 TD,GQ
+Q Cho số thực $x$ thoả mãn $-2 < x ≤ 5$. Tìm giá trị lớn nhất của biểu thức $3x - 8$.
+A 7
+V 3*5-8
+E Nhân các vế với $3$: $-6 < 3x ≤ 15$. Cộng $-8$: $-14 < 3x - 8 ≤ 7$. Dấu bằng xảy ra khi $x = 5$. Giá trị lớn nhất là $7$.
+#VD t1 TD,GQ
+Q Phương trình $(x - 2)(x + m) = 0$ (ẩn $x$) có hai nghiệm mà nghiệm này gấp $4$ lần nghiệm kia và cả hai nghiệm đều là số nguyên. Tìm giá trị của $m$.
+A -8
+V ints(m=>-m===8||-m*4===2)[0]
+E Hai nghiệm là $2$ và $-m$. Nếu $-m = 4 · 2 = 8$ thì $m = -8$ (thoả mãn). Nếu $2 = 4 · (-m)$ thì $-m = 0,5$, không là số nguyên. Vậy $m = -8$.
+#VD t2 TD,GQ
+Q Tìm nghiệm của phương trình $\dfrac{x + 2}{x - 1} - \dfrac{x}{x + 1} = \dfrac{14}{x^2 - 1}$.
+A 3
+V ints(x=>Math.abs(x)!==1&&ok((x+2)/(x-1)-x/(x+1),14/(x*x-1)))[0]
+M Phải quy đồng, khử mẫu và đối chiếu điều kiện xác định.
+E Điều kiện xác định: $x ≠ 1$, $x ≠ -1$. Khử mẫu: $(x + 2)(x + 1) - x(x - 1) = 14$, hay $4x + 2 = 14$, suy ra $x = 3$ (thoả mãn).
+#VD t6 MH,GQ tt
+Q Quãng đường từ nhà Lan đến trường dài $3$ km. Lan đi bộ một đoạn với tốc độ $4$ km/h rồi đi xe đạp đoạn còn lại với tốc độ $12$ km/h. Để đến trường trong không quá $20$ phút, Lan được đi bộ nhiều nhất bao nhiêu mét?
+A 500
+V Math.max(...day(0,3000).filter(k=>3*k+(3000-k)<=4000))
+E Gọi $x$ (km) là đoạn đi bộ, $0 ≤ x ≤ 3$. Đổi $20$ phút $= \dfrac{1}{3}$ giờ. Ta có $\dfrac{x}{4} + \dfrac{3 - x}{12} ≤ \dfrac{1}{3}$. Nhân hai vế với $12$: $3x + 3 - x ≤ 4$, hay $2x ≤ 1$, suy ra $x ≤ 0,5$. Vậy Lan được đi bộ nhiều nhất $0,5$ km $= 500$ m.
+
+## gioi DABCBCAD phương trình tích và phương trình chứa ẩn ở mẫu có tham số, chứng minh bất đẳng thức, bất phương trình có điều kiện về nghiệm nguyên, bài toán tối ưu.
+#TH t1 TD,GQ
+Q Tập hợp các giá trị của $m$ để phương trình $(x - 1)(x - 2)(x - m) = 0$ (ẩn $x$) có đúng hai nghiệm là
+* $\{1; 2\}$
+- $\{1\}$
+- $\{0; 1; 2\}$
+- $\{2\}$
+V [[1,2],[1],[0,1,2],[2]].map(s=>eq(s,ints(m=>new Set([1,2,m]).size===2)))
+E Phương trình có các nghiệm $1$; $2$ và $m$. Có đúng hai nghiệm khi $m$ trùng với một trong hai số $1$, $2$. Vậy $m ∈ \{1; 2\}$.
+#TH t3 TD,GQ
+Q Cho $x < y$ và $z < t$. Khẳng định nào sau đây luôn đúng?
+* $x - t < y - z$
+- $x - z < y - t$
+- $xz < yt$
+- $x + t < y + z$
+V [(x,y,z,t)=>x-t<y-z,(x,y,z,t)=>x-z<y-t,(x,y,z,t)=>x*z<y*t,(x,y,z,t)=>x+t<y+z].map(f=>dem(day(0,48),day(0,48),(p,q)=>{const x=p%7-3,y=(p-p%7)/7-3,z=q%7-3,t=(q-q%7)/7-3;return x<y&&z<t&&!f(x,y,z,t)})===0)
+E Từ $z < t$ suy ra $-t < -z$. Do đó $x - t < y - t < y - z$. Các phương án khác không luôn đúng: với $x = 0$, $y = 1$, $z = 0$, $t = 5$ thì phương án @2 và @4 sai; với $x = -3$, $y = 0$, $z = -1$, $t = 0$ thì $xz = 3 > 0 = yt$.
+#VD t2 TD,GQ
+Q Tổng các nghiệm của phương trình $\dfrac{2x}{x^2 - 1} + \dfrac{x - 4}{x + 1} = \dfrac{2}{x^2 - 1} + \dfrac{2x - 5}{x + 1}$ là
+* $3$
+- $4$
+- $-3$
+- $1$
+V tong(ints(x=>Math.abs(x)!==1&&2*x+(x-4)*(x-1)===2+(2*x-5)*(x-1)))
+M Phải loại giá trị không thoả mãn điều kiện xác định.
+E Điều kiện xác định: $x ≠ 1$, $x ≠ -1$. Khử mẫu: $2x + (x - 4)(x - 1) = 2 + (2x - 5)(x - 1)$, hay $2(x - 1) + (x - 1)(x - 4 - 2x + 5) = 0$, tức là $(x - 1)(3 - x) = 0$. Suy ra $x = 1$ (loại) hoặc $x = 3$. Tổng các nghiệm là $3$. Phương án @2 quên loại $x = 1$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để phương trình $\dfrac{2x + m}{x - 3} = 1$ (ẩn $x$) có nghiệm dương nhỏ hơn $6$?
+* $4$
+- $5$
+- $6$
+- $3$
+V cnt(m=>-m-3>0&&-m-3<6&&-m-3!==3)
+E Điều kiện xác định: $x ≠ 3$. Khử mẫu: $2x + m = x - 3$, suy ra $x = -m - 3$. Yêu cầu $0 < -m - 3 < 6$ và $-m - 3 ≠ 3$, tức là $-9 < m < -3$ và $m ≠ -6$. Các số nguyên $m$ là $-8; -7; -5; -4$, có $4$ số. Phương án @2 quên loại $m = -6$.
+#VD t3 TD,GQ
+Q Cho $a, b$ là hai số thực thoả mãn $a + b = 2$. Khẳng định nào sau đây luôn đúng?
+* $a^2 + b^2 ≥ 2$
+- $a^2 + b^2 ≤ 2$
+- $a^2 + b^2 > 2$
+- $a^2 + b^2 ≥ 4$
+V [s=>s>=2,s=>s<=2,s=>s>2,s=>s>=4].map(f=>day(-5,7).every(a=>f(a*a+(2-a)*(2-a))))
+E Đặt $a = 1 + t$ thì $b = 1 - t$, do đó $a^2 + b^2 = 2 + 2t^2 ≥ 2$. Dấu bằng xảy ra khi $t = 0$, tức là $a = b = 1$, nên phương án @3 và @4 không luôn đúng.
+#VD t4 TD,GQ
+Q Tất cả các giá trị của $m$ để mọi nghiệm của bất phương trình $x - 2 > 1$ đều là nghiệm của bất phương trình $2x > m$ là
+* $m ≤ 6$
+- $m < 6$
+- $m ≥ 6$
+- $m ≤ 3$
+V sol(m=>m/2<=3,[m=>m<=6,m=>m<6,m=>m>=6,m=>m<=3])
+E Bất phương trình thứ nhất có nghiệm $x > 3$; bất phương trình thứ hai có nghiệm $x > \dfrac{m}{2}$. Mọi số lớn hơn $3$ đều lớn hơn $\dfrac{m}{2}$ khi $\dfrac{m}{2} ≤ 3$, tức là $m ≤ 6$. Với $m = 6$ hai bất phương trình có cùng nghiệm nên phương án @2 bỏ sót.
+#VD t6 MH,GQ tt
+Q Một ca nô xuôi dòng $48$ km rồi ngược dòng $30$ km. Vận tốc dòng nước là $3$ km/h. Biết thời gian xuôi dòng bằng thời gian ngược dòng. Vận tốc riêng của ca nô là
+* $13$ km/h
+- $16$ km/h
+- $10$ km/h
+- $15$ km/h
+V day(4,60).find(x=>ok(48/(x+3),30/(x-3)))
+E Gọi $x$ (km/h, $x > 3$) là vận tốc riêng. Ta có $\dfrac{48}{x + 3} = \dfrac{30}{x - 3}$. Khử mẫu: $48x - 144 = 30x + 90$, hay $18x = 234$, suy ra $x = 13$. Phương án @2 là vận tốc xuôi dòng, phương án @3 là vận tốc ngược dòng.
+#VD t6 MH,GQ tt
+Q Cửa hàng nhập áo với giá $150$ nghìn đồng một chiếc và niêm yết giá $250$ nghìn đồng. Cửa hàng muốn giảm giá $x\%$ so với giá niêm yết nhưng vẫn lãi ít nhất $20\%$ so với giá nhập. Giá trị lớn nhất của $x$ là
+* $28$
+- $20$
+- $40$
+- $32$
+V Math.max(...day(0,100).filter(x=>250*(100-x)>=180*100))
+E Giá bán sau khi giảm là $250 · \dfrac{100 - x}{100}$ (nghìn đồng). Lãi ít nhất $20\%$ nghĩa là giá bán không thấp hơn $150 · 1,2 = 180$ (nghìn đồng). Ta có $2,5(100 - x) ≥ 180$, hay $100 - x ≥ 72$, suy ra $x ≤ 28$. Phương án @3 là mức giảm để hoà vốn.
+#VD t5 TD,GQ
+Q Cho phương trình $(x - 2)(mx - 6) = 0$ với ẩn $x$ và tham số $m$. Xét tính đúng sai của các khẳng định sau:
+- Với mọi $m$, phương trình luôn có hai nghiệm phân biệt. || Khi $m = 0$ hoặc $m = 3$ phương trình chỉ có một nghiệm $x = 2$.
++ Khi $m = 0$, phương trình có đúng một nghiệm. || Khi $m = 0$ thừa số thứ hai bằng $-6 ≠ 0$ nên chỉ có nghiệm $x = 2$.
++ Có đúng $8$ giá trị nguyên $m ≠ 0$ để tất cả các nghiệm của phương trình là số nguyên. || Nghiệm $x = \dfrac{6}{m}$ nguyên khi $m$ là ước của $6$: $±1; ±2; ±3; ±6$, có $8$ giá trị.
+- Nghiệm $x = \dfrac{6}{m}$ lớn hơn $2$ khi và chỉ khi $m < 3$. || Với $m < 0$ thì $\dfrac{6}{m} < 0 < 2$. Điều kiện đúng là $0 < m < 3$.
+V (n=>[day(-9,9).every(m=>n(m)===2),n(0)===1,cnt(m=>m!==0&&6%m===0)===8,day(-30,30).filter(m=>m!==0).every(m=>(6/m>2)===(m<3))])(m=>new Set(m===0?[2]:[2,6/m]).size)
+#VD t6 MH,GQ tt
+Q Hai vòi nước cùng chảy vào một bể cạn thì đầy bể sau $6$ giờ. Nếu chảy một mình, vòi thứ nhất đầy bể nhanh hơn vòi thứ hai $5$ giờ. Gọi $x$ (giờ) là thời gian vòi thứ nhất chảy một mình đầy bể. Xét tính đúng sai của các khẳng định sau:
++ $x$ thoả mãn phương trình $\dfrac{1}{x} + \dfrac{1}{x + 5} = \dfrac{1}{6}$. || Mỗi giờ hai vòi chảy được $\dfrac{1}{x}$ và $\dfrac{1}{x + 5}$ bể, cả hai chảy được $\dfrac{1}{6}$ bể.
++ Phương trình trên đưa được về phương trình tích $(x - 10)(x + 3) = 0$. || Khử mẫu: $6(2x + 5) = x(x + 5)$, hay $x^2 - 7x - 30 = 0$, tức là $(x - 10)(x + 3) = 0$.
+- Vòi thứ hai chảy một mình đầy bể trong $13$ giờ. || $x = 10$ (loại $x = -3$), vòi thứ hai cần $10 + 5 = 15$ giờ.
++ Nếu vòi thứ nhất chảy một mình trong $4$ giờ thì được $40\%$ bể. || $4 · \dfrac{1}{10} = 0,4 = 40\%$.
+V [ok(1/10+1/15,1/6),same(x=>x*(x+5)-6*(2*x+5),x=>(x-10)*(x+3)),day(1,60).find(x=>ok(1/x+1/(x+5),1/6))+5===13,ok(4/10,0.4)]
+#VD t4 TD,GQ
+Q Tính tổng các số nguyên $x$ thoả mãn đồng thời $\dfrac{x - 2}{3} > \dfrac{x}{5} - 2$ và $3(x - 2) < x + 5$.
+A -30
+V tong(ints(x=>5*(x-2)>3*x-30&&3*(x-2)<x+5))
+E Bất phương trình thứ nhất: $5x - 10 > 3x - 30$, hay $2x > -20$, $x > -10$. Bất phương trình thứ hai: $3x - 6 < x + 5$, hay $2x < 11$, $x < 5,5$. Các số nguyên từ $-9$ đến $5$. Tổng các số từ $-5$ đến $5$ bằng $0$ nên tổng cần tìm là $-9 - 8 - 7 - 6 = -30$.
+#VD t2 TD,GQ
+Q Tìm số nguyên $a$ để phương trình $\dfrac{x - a}{x - 2} + \dfrac{x - 2}{x} = 2$ (ẩn $x$) có nghiệm $x = 4$.
+A 1
+V ints(a=>ok((4-a)/2+2/4,2))[0]
+E Thay $x = 4$ (thoả mãn $x ≠ 2$, $x ≠ 0$): $\dfrac{4 - a}{2} + \dfrac{1}{2} = 2$, hay $4 - a + 1 = 4$, suy ra $a = 1$.
+#VDC t3 TD,GQ
+Q Cho hai số thực $x, y$ thoả mãn $x + 2y = 6$. Tìm giá trị lớn nhất của biểu thức $P = xy$.
+A 4,5
+V Math.max(...day(-100,100).map(k=>(6-2*k/20)*k/20))
+E Ta có $x = 6 - 2y$ nên $P = y(6 - 2y) = 6y - 2y^2$.
+E Biến đổi: $P = -2\left(y^2 - 3y + \dfrac{9}{4}\right) + \dfrac{9}{2} = -2\left(y - \dfrac{3}{2}\right)^2 + \dfrac{9}{2}$.
+E Vì $\left(y - \dfrac{3}{2}\right)^2 ≥ 0$ nên $P ≤ \dfrac{9}{2} = 4,5$. Dấu bằng xảy ra khi $y = \dfrac{3}{2}$, $x = 3$. Giá trị lớn nhất là $4,5$.
+#VD t6 MH,GQ tt
+Q Một tấm bìa hình chữ nhật dài $30$ cm, rộng $20$ cm. Người ta cắt ở bốn góc bốn hình vuông cạnh $x$ cm rồi gấp lên thành chiếc hộp không nắp. Tìm $x$ để diện tích đáy hộp (phần tô màu) bằng $336$ cm$^2$.
+F {u:15,p:{A:[0,0],B:[30,0],C:[30,20],D:[0,20],E:[4,4],F:[26,4],G:[26,16],H:[4,16],I:[4,0],J:[0,4],K:[26,0],L:[30,4],M:[30,16],N:[26,20],P:[4,20],R:[0,16]},fill:['E F G H'],sg:['A B','B C','C D','D A','J L','R M','I P','K N'],dm:['D C 30_cm 1.4','B C 20_cm -1.4'],tx:[[2,1.6,'x']]}
+A 3
+V day(1,9).find(x=>(30-2*x)*(20-2*x)===336)
+E Đáy hộp có kích thước $30 - 2x$ và $20 - 2x$ (cm), $0 < x < 10$. Ta có $(30 - 2x)(20 - 2x) = 336$, hay $(15 - x)(10 - x) = 84$, tức là $x^2 - 25x + 66 = 0$. Phân tích: $(x - 3)(x - 22) = 0$, suy ra $x = 3$ hoặc $x = 22$ (loại). Vậy $x = 3$.

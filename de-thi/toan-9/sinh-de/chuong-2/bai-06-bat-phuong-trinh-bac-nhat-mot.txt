@@ -1,0 +1,320 @@
+@chapter Chương II. Phương trình và bất phương trình bậc nhất một ẩn
+@topic Bài 6. Bất phương trình bậc nhất một ẩn
+@file bai-06-bat-phuong-trinh-bac-nhat-mot
+@slug bai06-bat-phuong-trinh-bac-nhat-mot
+@hinh bai-06
+@t1 Khái niệm bất phương trình bậc nhất một ẩn | Dạng ax + b < 0 với a ≠ 0
+@t2 Nghiệm của bất phương trình | Kiểm tra một giá trị có là nghiệm
+@t3 Giải bất phương trình ax + b < 0 | Chuyển vế, chia hai vế cho số dương hoặc số âm
+@t4 Đưa về bất phương trình bậc nhất | Bỏ ngoặc, quy đồng khử mẫu, chuyển vế
+@t5 Bất phương trình có tham số | Điều kiện để có nghiệm cho trước
+@t6 Bài toán thực tế | Lập bất phương trình từ tình huống thực tế
+
+## tb BCADACDB nhận dạng bất phương trình bậc nhất một ẩn, kiểm tra nghiệm, giải bất phương trình đơn giản và lập bất phương trình cho tình huống thực tế.
+#NB t1 TD
+Q Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?
+* $5 - 2x > 0$
+- $0x + 3 < 0$
+- $x^2 - 4 ≥ 0$
+- $x - 2y ≤ 1$
+E Bất phương trình bậc nhất một ẩn có dạng $ax + b < 0$ (hoặc $>, ≤, ≥$) với $a ≠ 0$. Chỉ có $5 - 2x > 0$ thoả mãn ($a = -2$, $b = 5$). Phương án @2 có $a = 0$, phương án @3 có $x^2$, phương án @4 có hai ẩn.
+#NB t2 TD bm
+Q Giá trị nào sau đây của $x$ là nghiệm của bất phương trình $3x - 7 > 2$?
+* $x = 4$
+- $x = 3$
+- $x = 0$
+- $x = -4$
+V [4,3,0,-4].map(x=>3*x-7>2)
+E Thay $x = 4$: $3 · 4 - 7 = 5 > 2$ là khẳng định đúng nên $x = 4$ là nghiệm. Thay $x = 3$: $3 · 3 - 7 = 2 > 2$ là khẳng định sai nên $x = 3$ không là nghiệm.
+#NB t3 TD bm
+Q Nghiệm của bất phương trình $x + 6 < 4$ là
+* $x < -2$
+- $x > -2$
+- $x < 10$
+- $x < 2$
+V sol(x=>x+6<4,[x=>x<-2,x=>x>-2,x=>x<10,x=>x<2])
+E Chuyển $6$ sang vế phải và đổi dấu: $x < 4 - 6$, tức là $x < -2$. Phương án @3 quên đổi dấu khi chuyển vế.
+#TH t3 TD,GQ
+Q Bạn Hà giải bất phương trình $-4x + 8 ≥ 0$ như sau: Bước 1: $-4x ≥ -8$. Bước 2: $x ≥ 2$. Nhận xét nào sau đây đúng?
+* Bước 2 sai, kết quả đúng là $x ≤ 2$
+- Cả hai bước đều đúng
+- Bước 1 sai, phải là $-4x ≥ 8$
+- Bước 2 sai, kết quả đúng là $x ≤ -2$
+V [sol(x=>-4*x+8>=0,[x=>x<=2])[0]&&sol(x=>-4*x+8>=0,[x=>-4*x>=-8])[0],sol(x=>-4*x+8>=0,[x=>x>=2])[0],sol(x=>-4*x+8>=0,[x=>-4*x>=8])[0],sol(x=>-4*x+8>=0,[x=>x<=-2])[0]]
+M Hỏi nhận xét về từng bước giải.
+E Bước 1 đúng vì chuyển $8$ sang vế phải và đổi dấu. Ở bước 2, chia hai vế cho số âm $-4$ phải đổi chiều: $x ≤ 2$. Vậy bước 2 sai.
+#TH t4 TD,GQ
+Q Nghiệm của bất phương trình $2(x - 3) > 5x + 9$ là
+* $x < -5$
+- $x > -5$
+- $x < -1$
+- $x < 5$
+V sol(x=>2*(x-3)>5*x+9,[x=>x<-5,x=>x>-5,x=>x<-1,x=>x<5])
+M Phải bỏ ngoặc, chuyển vế và đổi chiều; máy tính bỏ túi của học sinh không cho trực tiếp dạng nghiệm này.
+E Bỏ ngoặc: $2x - 6 > 5x + 9$. Chuyển vế: $-3x > 15$. Chia hai vế cho $-3$ và đổi chiều: $x < -5$. Phương án @2 quên đổi chiều.
+#TH t6 MH tt
+Q Bạn Nam có $100$ nghìn đồng. Nam mua một cây bút giá $18$ nghìn đồng và $x$ quyển vở, mỗi quyển giá $9$ nghìn đồng. Bất phương trình mô tả điều kiện để Nam đủ tiền trả là
+* $9x + 18 ≤ 100$
+- $9x + 18 < 100$
+- $9x + 18 ≥ 100$
+- $18x + 9 ≤ 100$
+E Tổng số tiền phải trả là $9x + 18$ (nghìn đồng), không được vượt quá $100$ nghìn đồng nên $9x + 18 ≤ 100$. Phương án @2 sai vì Nam vẫn đủ tiền khi phải trả đúng $100$ nghìn đồng.
+#TH t4 TD,GQ
+Q Số nguyên lớn nhất thoả mãn bất phương trình $\dfrac{x - 1}{2} < 3$ là
+* $6$
+- $7$
+- $5$
+- $4$
+V Math.max(...ints(x=>(x-1)/2<3))
+E Nhân hai vế với $2$: $x - 1 < 6$, suy ra $x < 7$. Số nguyên lớn nhất nhỏ hơn $7$ là $6$. Phương án @2 sai vì $7$ không nhỏ hơn $7$.
+#TH t6 MH,GQ tt
+Q Giá cước taxi gồm $15$ nghìn đồng mở cửa và $12$ nghìn đồng cho mỗi kilômét. Với $135$ nghìn đồng, hành khách đi được tối đa bao nhiêu kilômét?
+* $10$ km
+- $11$ km
+- $12$ km
+- $9$ km
+V (135-15)/12
+E Gọi $x$ (km) là quãng đường đi được. Ta có $12x + 15 ≤ 135$, hay $12x ≤ 120$, suy ra $x ≤ 10$. Vậy đi được tối đa $10$ km. Phương án @2 quên tính tiền mở cửa.
+#TH t3 TD,GQ
+Q Cho bất phương trình $6 - 2x > 0$. Xét tính đúng sai của các khẳng định sau:
++ Đây là bất phương trình bậc nhất một ẩn. || Bất phương trình có dạng $ax + b > 0$ với $a = -2 ≠ 0$, $b = 6$.
+- $x = 3$ là một nghiệm của bất phương trình. || Thay $x = 3$ được $6 - 6 = 0 > 0$, là khẳng định sai.
++ Nghiệm của bất phương trình là $x < 3$. || $-2x > -6$, chia hai vế cho $-2$ và đổi chiều được $x < 3$.
+- Bất phương trình có đúng ba nghiệm là số tự nhiên khác $0$. || Các số tự nhiên khác $0$ nhỏ hơn $3$ là $1$ và $2$, chỉ có hai số.
+V [true,6-6>0,sol(x=>6-2*x>0,[x=>x<3])[0],cnt(x=>x>0&&6-2*x>0)===3]
+M Các ý hỏi về khái niệm, kiểm tra nghiệm và đếm nghiệm.
+#TH t6 MH,GQ tt
+Q Một xe tải chở được tối đa $3$ tấn, tính cả người lái nặng $65$ kg. Trên xe xếp $x$ thùng hàng, mỗi thùng nặng $25$ kg. Xét tính đúng sai của các khẳng định sau:
++ Khối lượng của người lái và hàng là $25x + 65$ (kg). || $x$ thùng nặng $25x$ kg, cộng người lái $65$ kg.
++ Điều kiện để xe không chở quá tải là $25x + 65 ≤ 3000$. || Đổi $3$ tấn $= 3000$ kg; khối lượng không vượt quá $3000$ kg.
+- Xe chở được nhiều nhất $118$ thùng hàng. || $25x ≤ 2935$ nên $x ≤ 117,4$; vì $x$ là số tự nhiên nên nhiều nhất là $117$ thùng.
++ Nếu đã xếp $100$ thùng thì xe vẫn còn chở thêm được. || $25 · 100 + 65 = 2565 < 3000$.
+V (m=>[m(2)===115,m(117)<=3000&&m(118)>3000,m(118)<=3000,m(101)<=3000])(x=>25*x+65)
+#TH t2 TD,GQ
+Q Có bao nhiêu số tự nhiên $x$ là nghiệm của bất phương trình $4x - 3 ≤ 13$?
+A 5
+V cnt(x=>x>=0&&4*x-3<=13)
+M Phải giải rồi đếm số tự nhiên thoả mãn.
+E Ta có $4x ≤ 16$, suy ra $x ≤ 4$. Các số tự nhiên thoả mãn là $0; 1; 2; 3; 4$. Có $5$ số.
+#TH t4 TD,GQ
+Q Tìm số nguyên nhỏ nhất thoả mãn bất phương trình $5x + 2 > 3(x - 4)$.
+A -6
+V Math.min(...ints(x=>5*x+2>3*(x-4)))
+E Bỏ ngoặc: $5x + 2 > 3x - 12$. Chuyển vế: $2x > -14$, suy ra $x > -7$. Số nguyên nhỏ nhất lớn hơn $-7$ là $-6$.
+#VD t6 MH,GQ tt
+Q Một bài thi gồm $20$ câu. Mỗi câu trả lời đúng được cộng $5$ điểm, mỗi câu sai hoặc bỏ trống bị trừ $2$ điểm. Để đạt ít nhất $65$ điểm, thí sinh phải trả lời đúng ít nhất bao nhiêu câu?
+A 15
+V Math.min(...day(0,20).filter(x=>5*x-2*(20-x)>=65))
+E Gọi $x$ là số câu đúng, số câu còn lại là $20 - x$. Ta có $5x - 2(20 - x) ≥ 65$, hay $7x - 40 ≥ 65$, $7x ≥ 105$, suy ra $x ≥ 15$. Vậy phải trả lời đúng ít nhất $15$ câu.
+#VD t5 TD,GQ
+Q Tìm giá trị của $m$ để bất phương trình $2x - m < 0$ (ẩn $x$) có nghiệm là $x < 4$.
+A 8
+V 2*4
+E Ta có $2x < m$, suy ra $x < \dfrac{m}{2}$. Nghiệm là $x < 4$ khi $\dfrac{m}{2} = 4$, tức là $m = 8$.
+
+## kha DACBBADC giải bất phương trình phải bỏ ngoặc, quy đồng khử mẫu, đếm nghiệm nguyên, bất phương trình có tham số và bài toán lãi suất, tiền lương, điểm số.
+#TH t1 TD,GQ
+Q Giá trị của $m$ để bất phương trình $(m - 2)x + 5 > 0$ không là bất phương trình bậc nhất ẩn $x$ là
+* $m = 2$
+- $m = -2$
+- $m = 0$
+- $m = 5$
+V [2,-2,0,5].map(m=>m-2===0)
+E Bất phương trình bậc nhất một ẩn cần hệ số của $x$ khác $0$. Khi $m - 2 = 0$, tức là $m = 2$, bất phương trình trở thành $0x + 5 > 0$, không là bất phương trình bậc nhất một ẩn.
+#TH t4 TD,GQ
+Q Nghiệm của bất phương trình $\dfrac{x + 1}{3} - \dfrac{x}{2} ≤ 1$ là
+* $x ≥ -4$
+- $x ≤ -4$
+- $x ≥ 1$
+- $x ≥ -8$
+V sol(x=>(x+1)/3-x/2<=1+1e-12,[x=>x>=-4,x=>x<=-4,x=>x>=1,x=>x>=-8])
+M Phải quy đồng khử mẫu và đổi chiều; máy tính bỏ túi của học sinh không cho trực tiếp dạng nghiệm này.
+E Nhân hai vế với $6$: $2(x + 1) - 3x ≤ 6$, hay $-x + 2 ≤ 6$, $-x ≤ 4$. Nhân hai vế với $-1$ và đổi chiều: $x ≥ -4$. Phương án @2 quên đổi chiều.
+#TH t2 TD,GQ
+Q Số nào sau đây là nghiệm của bất phương trình $2x + 3 > 7$ nhưng không là nghiệm của bất phương trình $x - 5 < 0$?
+* $5$
+- $4$
+- $3$
+- $2$
+V [5,4,3,2].find(x=>2*x+3>7&&!(x-5<0))
+M Phải phối hợp hai bất phương trình để chọn số thoả mãn.
+E Từ $2x + 3 > 7$ được $x > 2$; từ $x - 5 < 0$ được $x < 5$. Số cần tìm phải thoả mãn $x > 2$ và $x ≥ 5$, trong các số đã cho chỉ có $5$.
+#VD t4 TD,GQ
+Q Tổng các số nguyên dương $x$ thoả mãn bất phương trình $(x - 2)^2 > x(x - 6) - 8 + 4x$ là
+* $15$
+- $21$
+- $10$
+- $5$
+V tong(ints(x=>x>0&&(x-2)**2>x*(x-6)-8+4*x))
+E Bỏ ngoặc: $x^2 - 4x + 4 > x^2 - 6x - 8 + 4x$, hay $-4x + 4 > -2x - 8$, $-2x > -12$, suy ra $x < 6$. Các số nguyên dương thoả mãn là $1; 2; 3; 4; 5$, tổng là $15$. Phương án @2 lấy nhầm cả $x = 6$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của $m$ để $x = -2$ là một nghiệm của bất phương trình $mx + 5 > 3m$ là
+* $m < 1$
+- $m > 1$
+- $m < 5$
+- $m < -1$
+V sol(m=>-2*m+5>3*m,[m=>m<1,m=>m>1,m=>m<5,m=>m<-1])
+E Thay $x = -2$ vào bất phương trình: $-2m + 5 > 3m$, hay $-5m > -5$, suy ra $m < 1$. Phương án @2 quên đổi chiều khi chia cho $-5$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của $m$ để phương trình $x - 3 = 2m + 1$ (ẩn $x$) có nghiệm dương là
+* $m > -2$
+- $m < -2$
+- $m > 2$
+- $m > -1$
+V sol(m=>2*m+4>0,[m=>m>-2,m=>m<-2,m=>m>2,m=>m>-1])
+E Ta có $x = 2m + 4$. Nghiệm dương khi $2m + 4 > 0$, hay $2m > -4$, suy ra $m > -2$.
+#TH t6 MH,GQ tt
+Q Bác Mai gửi tiết kiệm kì hạn $12$ tháng với lãi suất $6\%$/năm. Để số tiền lãi sau một năm ít nhất là $24$ triệu đồng, bác phải gửi ít nhất bao nhiêu triệu đồng?
+* $400$ triệu đồng
+- $144$ triệu đồng
+- $376$ triệu đồng
+- $420$ triệu đồng
+V 24/0.06
+E Gọi $x$ (triệu đồng) là số tiền gửi, $x > 0$. Tiền lãi sau một năm là $0,06x$. Ta có $0,06x ≥ 24$, suy ra $x ≥ 400$. Vậy bác phải gửi ít nhất $400$ triệu đồng.
+#VD t6 MH,GQ tt
+Q Mặt bằng một phòng học là hình chữ nhật có các kích thước (đơn vị: m, với $x > 0$) như hình vẽ. Để chu vi nền phòng không vượt quá $34$ m thì
+F {u:30,p:{A:[0,0],B:[8,0],C:[8,5],D:[0,5]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['D C 2x_+_1 0.8','B C x_+_1 -0.8'],tx:[[4,2.5,'Phòng học']]}
+* $0 < x ≤ 5$
+- $0 < x < 5$
+- $x ≥ 5$
+- $0 < x ≤ 15$
+V sol(x=>x>0&&2*(3*x+2)<=34+1e-9,[x=>x>0&&x<=5,x=>x>0&&x<5,x=>x>=5,x=>x>0&&x<=15])
+E Chu vi là $2(2x + 1 + x + 1) = 6x + 4$ (m). Ta có $6x + 4 ≤ 34$, hay $6x ≤ 30$, suy ra $x ≤ 5$. Kết hợp $x > 0$ được $0 < x ≤ 5$. Phương án @2 sai vì khi $x = 5$ chu vi đúng bằng $34$ m.
+#VD t4 TD,GQ
+Q Cho hai biểu thức $A = \dfrac{2x - 1}{3}$ và $B = \dfrac{x + 3}{4}$. Xét tính đúng sai của các khẳng định sau:
++ $A > 0$ khi $x > \dfrac{1}{2}$. || $\dfrac{2x - 1}{3} > 0$ khi $2x - 1 > 0$, tức là $x > \dfrac{1}{2}$.
+- $B ≤ 1$ khi $x ≥ 1$. || $\dfrac{x + 3}{4} ≤ 1$ khi $x + 3 ≤ 4$, tức là $x ≤ 1$.
++ $A < B$ khi $x < \dfrac{13}{5}$. || $4(2x - 1) < 3(x + 3)$, hay $5x < 13$, suy ra $x < \dfrac{13}{5}$.
+- Có đúng hai số nguyên $x$ để $A > 0$ và $A < B$ và $x ≠ 2$. || Các số nguyên thoả mãn $\dfrac{1}{2} < x < \dfrac{13}{5}$ là $1$ và $2$; bỏ $x = 2$ chỉ còn một số.
+V ((A,B)=>[sol(x=>A(x)>1e-12,[x=>x>0.5])[0],sol(x=>B(x)<=1,[x=>x>=1])[0],sol(x=>A(x)<B(x)-1e-12,[x=>x<2.6-1e-9])[0],cnt(x=>A(x)>0&&A(x)<B(x)&&x!==2)===2])(x=>(2*x-1)/3,x=>(x+3)/4)
+#VD t6 MH,GQ tt
+Q Một nhân viên bán hàng có lương cơ bản $6$ triệu đồng mỗi tháng và được thưởng $80$ nghìn đồng cho mỗi sản phẩm bán được. Gọi $x$ là số sản phẩm bán được trong tháng. Xét tính đúng sai của các khẳng định sau:
++ Thu nhập trong tháng là $6 + 0,08x$ (triệu đồng). || Đổi $80$ nghìn đồng $= 0,08$ triệu đồng, thưởng $0,08x$ triệu đồng.
+- Để thu nhập ít nhất $10$ triệu đồng thì $x > 50$. || $6 + 0,08x ≥ 10$ khi $0,08x ≥ 4$, tức là $x ≥ 50$; bán đúng $50$ sản phẩm vẫn đạt yêu cầu.
++ Nếu bán được $60$ sản phẩm thì thu nhập là $10,8$ triệu đồng. || $6 + 0,08 · 60 = 10,8$.
++ Để thu nhập vượt $11$ triệu đồng phải bán ít nhất $63$ sản phẩm. || $0,08x > 5$ khi $x > 62,5$; $x$ là số tự nhiên nên $x ≥ 63$.
+V (T=>[ok(T(10),6.8),Math.min(...day(0,200).filter(x=>T(x)>=10-1e-9))>50,ok(T(60),10.8),Math.min(...day(0,200).filter(x=>T(x)>11+1e-9))===63])(x=>6+0.08*x)
+#TH t3 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn đồng thời hai bất phương trình $3x + 7 > 0$ và $10 - 4x ≥ 0$?
+A 5
+V cnt(x=>3*x+7>0&&10-4*x>=0)
+E Từ $3x + 7 > 0$ được $x > -\dfrac{7}{3}$; từ $10 - 4x ≥ 0$ được $x ≤ 2,5$. Các số nguyên thoả mãn là $-2; -1; 0; 1; 2$. Có $5$ số.
+#VD t4 TD,GQ
+Q Tìm số nguyên lớn nhất thoả mãn bất phương trình $\dfrac{3x - 1}{4} - \dfrac{x - 2}{3} < 2$.
+A 3
+V Math.max(...ints(x=>3*(3*x-1)-4*(x-2)<24))
+E Nhân hai vế với $12$: $3(3x - 1) - 4(x - 2) < 24$, hay $5x + 5 < 24$, $5x < 19$, suy ra $x < 3,8$. Số nguyên lớn nhất là $3$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên dương $m$ để bất phương trình $x + 2m < 9$ (ẩn $x$) nhận $x = 1$ làm nghiệm?
+A 3
+V cnt(m=>m>0&&1+2*m<9)
+E Thay $x = 1$: $1 + 2m < 9$, hay $2m < 8$, suy ra $m < 4$. Các số nguyên dương $m$ là $1; 2; 3$. Có $3$ giá trị.
+#VD t6 MH,GQ tt
+Q Bạn Lan có điểm bốn bài kiểm tra môn Toán là $7$; $8$; $6,5$; $8,5$. Lan còn một bài kiểm tra nữa, các bài có hệ số như nhau. Để điểm trung bình năm bài không thấp hơn $8$, bài cuối Lan phải đạt ít nhất bao nhiêu điểm?
+A 10
+V 8*5-(7+8+6.5+8.5)
+E Gọi $x$ là điểm bài cuối ($0 ≤ x ≤ 10$). Ta có $\dfrac{7 + 8 + 6,5 + 8,5 + x}{5} ≥ 8$, hay $30 + x ≥ 40$, suy ra $x ≥ 10$. Vậy Lan phải đạt $10$ điểm.
+
+## gioi BDCAACBD bất phương trình có tham số ở hệ số, điều kiện về nghiệm nguyên, bất phương trình nhiều mẫu, bài toán chọn phương án có lợi.
+#TH t5 TD,GQ
+Q Với mọi giá trị của $m$, nghiệm của bất phương trình $(m^2 + 1)x - 2 > 2m^2$ là
+* $x > 2$
+- $x < 2$
+- $x > 2m^2$
+- $x > 1$
+V [m=>2,m=>-1,m=>2*m*m,m=>1].map(f=>[0,1,2,-3].every(m=>ok((2*m*m+2)/(m*m+1),f(m))))
+E Ta có $(m^2 + 1)x > 2m^2 + 2 = 2(m^2 + 1)$. Vì $m^2 + 1 > 0$ với mọi $m$ nên chia hai vế cho $m^2 + 1$ được $x > 2$.
+#TH t5 TD,GQ
+Q Biết $a < 3$. Nghiệm của bất phương trình $(a - 3)x > 2a - 6$ (ẩn $x$) là
+* $x < 2$
+- $x > 2$
+- $x < -2$
+- $x > -2$
+V sol(x=>(1-3)*x>2*1-6,[x=>x<2,x=>x>2,x=>x<-2,x=>x>-2])
+E Ta có $(a - 3)x > 2(a - 3)$. Vì $a < 3$ nên $a - 3 < 0$. Chia hai vế cho $a - 3$ và đổi chiều được $x < 2$. Phương án @2 quên đổi chiều.
+#VD t4 TD,GQ
+Q Nghiệm của bất phương trình $\dfrac{x - 1}{99} + \dfrac{x - 2}{98} + \dfrac{x - 3}{97} > 3$ là
+* $x > 100$
+- $x < 100$
+- $x > 3$
+- $x > 102$
+V (f=>[f(100.01)&&!f(100),false,f(4),!f(101.9)&&f(102.1)])(x=>(x-1)/99+(x-2)/98+(x-3)/97>3+1e-9)
+M Hệ số lớn, phải tách để xuất hiện nhân tử chung $x - 100$.
+E Trừ $1$ ở mỗi phân thức: $\left(\dfrac{x - 1}{99} - 1\right) + \left(\dfrac{x - 2}{98} - 1\right) + \left(\dfrac{x - 3}{97} - 1\right) > 0$, hay $(x - 100)\left(\dfrac{1}{99} + \dfrac{1}{98} + \dfrac{1}{97}\right) > 0$. Vì tổng trong ngoặc dương nên $x - 100 > 0$, tức là $x > 100$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để bất phương trình $3x - m < 0$ (ẩn $x$) có đúng hai nghiệm nguyên dương?
+* $3$
+- $2$
+- $4$
+- $1$
+V cnt(m=>cnt(x=>x>0&&3*x-m<0)===2)
+E Nghiệm của bất phương trình là $x < \dfrac{m}{3}$. Có đúng hai nghiệm nguyên dương là $1$ và $2$ khi $2 < \dfrac{m}{3} ≤ 3$, tức là $6 < m ≤ 9$. Các số nguyên $m$ là $7; 8; 9$, có $3$ số. Phương án @2 bỏ sót $m = 9$.
+#VD t5 TD,GQ
+Q Tất cả các giá trị của $m$ để phương trình $2x - m = x + 3m - 8$ (ẩn $x$) có nghiệm lớn hơn $4$ là
+* $m > 3$
+- $m < 3$
+- $m > 1$
+- $m > -1$
+V sol(m=>4*m-8>4,[m=>m>3,m=>m<3,m=>m>1,m=>m>-1])
+E Ta có $x = 4m - 8$. Nghiệm lớn hơn $4$ khi $4m - 8 > 4$, hay $4m > 12$, suy ra $m > 3$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn đồng thời $\dfrac{x + 4}{5} - x > -4$ và $2(x + 3) - 1 > x$?
+* $10$
+- $11$
+- $9$
+- $5$
+V cnt(x=>x+4-5*x>-20&&2*(x+3)-1>x)
+E Bất phương trình thứ nhất: $x + 4 - 5x > -20$, hay $-4x > -24$, suy ra $x < 6$. Bất phương trình thứ hai: $2x + 5 > x$, suy ra $x > -5$. Vậy $-5 < x < 6$, các số nguyên là $-4; -3; \ldots; 5$, có $10$ số.
+#VD t6 MH,GQ tt
+Q Một phòng tập có hai loại vé: vé lẻ $40$ nghìn đồng một buổi; thẻ tháng $300$ nghìn đồng và mỗi buổi trả thêm $15$ nghìn đồng. Phải tập ít nhất bao nhiêu buổi trong tháng thì mua thẻ tháng rẻ hơn mua vé lẻ?
+* $13$ buổi
+- $12$ buổi
+- $20$ buổi
+- $8$ buổi
+V Math.min(...day(1,60).filter(x=>300+15*x<40*x))
+E Gọi $x$ là số buổi tập. Thẻ tháng rẻ hơn khi $300 + 15x < 40x$, hay $-25x < -300$, suy ra $x > 12$. Vậy phải tập ít nhất $13$ buổi. Khi tập đúng $12$ buổi thì hai loại vé có chi phí bằng nhau nên phương án @2 sai.
+#VD t6 MH,GQ tt
+Q Người ta dùng một sợi dây thép dài $60$ cm uốn vừa hết thành khung hình chữ nhật có chiều dài hơn chiều rộng ít nhất $6$ cm. Chiều rộng lớn nhất của khung là
+N Chưa biết kích thước nên không vẽ hình.
+* $12$ cm
+- $27$ cm
+- $18$ cm
+- $15$ cm
+V Math.max(...day(1,299).map(k=>k/10).filter(x=>30-x-x>=6-1e-9))
+E Gọi chiều rộng là $x$ (cm, $x > 0$). Nửa chu vi là $30$ cm nên chiều dài là $30 - x$ (cm). Ta có $30 - x - x ≥ 6$, hay $-2x ≥ -24$, suy ra $x ≤ 12$. Vậy chiều rộng lớn nhất là $12$ cm. Phương án @2 dùng nhầm chu vi thay cho nửa chu vi.
+#VD t5 TD,GQ
+Q Cho bất phương trình $(m - 1)x < 2m + 3$ với ẩn $x$ và tham số $m$. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 1$, mọi số thực $x$ đều thoả mãn bất phương trình. || Khi $m = 1$ ta được $0x < 5$, luôn đúng.
+- Khi $m = 0$, nghiệm của bất phương trình là $x < -3$. || Khi $m = 0$ ta được $-x < 3$, suy ra $x > -3$.
+- Bất phương trình nhận $x = 2$ làm nghiệm chỉ khi $m > 1$. || Thay $x = 2$: $2m - 2 < 2m + 3$, luôn đúng với mọi $m$.
++ Bất phương trình nhận $x = 3$ làm nghiệm khi và chỉ khi $m < 6$. || Thay $x = 3$: $3m - 3 < 2m + 3$, suy ra $m < 6$.
+V (f=>[day(-50,50).every(x=>f(1,x)),sol(x=>f(0,x),[x=>x<-3])[0],day(-50,50).every(m=>f(m,2)===(m>1)),day(-50,50).every(m=>f(m,3)===(m<6))])((m,x)=>(m-1)*x<2*m+3)
+#VD t6 MH,GQ tt
+Q Một xưởng may mỗi tháng tốn $90$ triệu đồng chi phí cố định và $70$ nghìn đồng tiền vật liệu cho mỗi áo. Mỗi áo bán được $120$ nghìn đồng. Gọi $x$ là số áo sản xuất và bán hết trong tháng. Xét tính đúng sai của các khẳng định sau:
++ Lợi nhuận trong tháng là $50x - 90 · 1000$ (nghìn đồng). || Mỗi áo lãi $120 - 70 = 50$ (nghìn đồng); trừ chi phí cố định $90 · 1000$ nghìn đồng.
+- Xưởng có lãi khi bán được $1800$ áo. || $50 · 1800 - 90 · 1000 = 0$, xưởng chỉ hoà vốn.
++ Để lợi nhuận ít nhất $10$ triệu đồng, xưởng phải bán ít nhất $2000$ áo. || $50x - 90 · 1000 ≥ 10 · 1000$, hay $50x ≥ 100 · 1000$, suy ra $x ≥ 2000$.
++ Nếu giảm giá bán còn $100$ nghìn đồng một áo thì phải bán trên $3000$ áo mới có lãi. || Mỗi áo lãi $30$ nghìn đồng; $30x > 90 · 1000$ khi $x > 3000$.
+V [ok(120*7-70*7-90000,50*7-90000),50*1800-90000>0,50*2000-90000>=10000&&50*1999-90000<10000,30*3000-90000<=0&&30*3001-90000>0]
+#VD t5 TD,GQ
+Q Tìm giá trị của $m$ để hai bất phương trình $3x - 1 > 2x + 4$ và $2x - m > 7$ (ẩn $x$) có cùng nghiệm.
+A 3
+V 2*5-7
+E Bất phương trình thứ nhất có nghiệm $x > 5$. Bất phương trình thứ hai có nghiệm $x > \dfrac{m + 7}{2}$. Hai bất phương trình có cùng nghiệm khi $\dfrac{m + 7}{2} = 5$, tức là $m = 3$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để giá trị của biểu thức $P = \dfrac{2n + 1}{3} - \dfrac{n - 1}{2}$ lớn hơn $1$ và nhỏ hơn $3$?
+A 11
+V cnt(n=>2*(2*n+1)-3*(n-1)>6&&2*(2*n+1)-3*(n-1)<18)
+E Ta có $P = \dfrac{2(2n + 1) - 3(n - 1)}{6} = \dfrac{n + 5}{6}$. $P > 1$ khi $n + 5 > 6$, tức là $n > 1$; $P < 3$ khi $n + 5 < 18$, tức là $n < 13$. Các số nguyên $n$ từ $2$ đến $12$, có $11$ số.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số nguyên $m$ để hệ phương trình $\begin{cases} x + y = 2m + 1 \\ x - y = 9 - 4m \end{cases}$ (ẩn $x, y$) có nghiệm $(x; y)$ thoả mãn $x > 0$ và $y > 0$?
+A 3
+V cnt(m=>{const s=he(1,1,2*m+1,1,-1,9-4*m);return s[0]>1e-9&&s[1]>1e-9})
+E Cộng hai phương trình: $2x = 10 - 2m$, suy ra $x = 5 - m$. Trừ hai phương trình: $2y = 6m - 8$, suy ra $y = 3m - 4$.
+E $x > 0$ khi $5 - m > 0$, tức là $m < 5$; $y > 0$ khi $3m - 4 > 0$, tức là $m > \dfrac{4}{3}$.
+E Các số nguyên $m$ thoả mãn $\dfrac{4}{3} < m < 5$ là $2; 3; 4$. Có $3$ giá trị.
+#VD t6 MH,GQ tt
+Q Một đoàn $47$ khách cần thuê $10$ xe gồm hai loại: loại $4$ chỗ giá $300$ nghìn đồng/xe và loại $7$ chỗ giá $450$ nghìn đồng/xe (số chỗ không tính tài xế). Để đủ chỗ cho cả đoàn, số tiền thuê xe ít nhất là bao nhiêu triệu đồng?
+A 3,45
+V Math.min(...day(0,10).filter(x=>7*x+4*(10-x)>=47).map(x=>(450*x+300*(10-x))/1000))
+E Gọi $x$ là số xe $7$ chỗ, số xe $4$ chỗ là $10 - x$. Đủ chỗ khi $7x + 4(10 - x) ≥ 47$, hay $3x ≥ 7$, suy ra $x ≥ \dfrac{7}{3}$. Vì $x$ là số tự nhiên nên $x ≥ 3$. Tiền thuê là $450x + 300(10 - x) = 150x + 3000$ (nghìn đồng), nhỏ nhất khi $x = 3$: $3450$ nghìn đồng $= 3,45$ triệu đồng.

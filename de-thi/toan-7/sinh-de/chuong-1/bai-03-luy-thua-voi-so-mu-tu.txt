@@ -1,0 +1,317 @@
+@chapter Chương I. Số hữu tỉ
+@topic Bài 3. Lũy thừa với số mũ tự nhiên của một số hữu tỉ
+@file bai-03-luy-thua-voi-so-mu-tu
+@slug bai03-luy-thua-voi-so-mu-tu-nhien
+@hinh bai-03
+@t1 Tính và nhận biết lũy thừa, xét dấu của lũy thừa | Định nghĩa lũy thừa với số mũ tự nhiên
+@t2 Lũy thừa của một tích, một thương | Quy tắc lũy thừa của một tích, một thương
+@t3 Nhân, chia hai lũy thừa cùng cơ số | Quy tắc nhân, chia hai lũy thừa cùng cơ số
+@t4 Lũy thừa của lũy thừa, viết về cùng cơ số | Quy tắc lũy thừa của lũy thừa
+@t5 So sánh lũy thừa, tìm số mũ, tìm cơ số | Vận dụng các quy tắc về lũy thừa
+@t6 Bài toán thực tế có lũy thừa | Vận dụng lũy thừa vào thực tế
+
+## tb ACBDDBCA nhận biết lũy thừa, cơ số, số mũ; nhân, chia lũy thừa cùng cơ số; lũy thừa của lũy thừa, của tích và thương.
+#NB t1 TD
+Q Tích $((-[2|3])) · ((-[2|3])) · ((-[2|3])) · ((-[2|3]))$ viết dưới dạng một lũy thừa là
+* $((-[2|3]))^4$
+- $-(([2|3]))^4$
+- $4 · ((-[2|3]))$
+- $((-[8|3]))^4$
+E Tích có $4$ thừa số bằng $-[2|3]$ nên bằng $((-[2|3]))^4$. Phương án @2 là số âm, còn tích của bốn số âm là số dương.
+#NB t3 TD
+Q Với số hữu tỉ $x$ và các số tự nhiên $m$, $n$ khác $0$, công thức nào sau đây đúng?
+* $x^m · x^n = x^{m + n}$
+- $x^m · x^n = x^{m · n}$
+- $x^m + x^n = x^{m + n}$
+- $(x^m)^n = x^{m + n}$
+V [(x,m,n)=>ok(x**m*x**n,x**(m+n)),(x,m,n)=>ok(x**m*x**n,x**(m*n)),(x,m,n)=>ok(x**m+x**n,x**(m+n)),(x,m,n)=>ok((x**m)**n,x**(m+n))].map(f=>[[2,3,4],[-1.5,2,5]].every(t=>f(...t)))
+E Khi nhân hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và cộng hai số mũ: $x^m · x^n = x^{m + n}$. Khi tính lũy thừa của lũy thừa, ta nhân hai số mũ nên phương án @4 sai.
+#NB t1 TD bm
+Q Giá trị của $((-[1|2]))^3$ là
+* $-[1|8]$
+- $[1|8]$
+- $-[3|2]$
+- $-[1|6]$
+V (-1/2)**3
+E Ta có $((-[1|2]))^3 = ((-[1|2])) · ((-[1|2])) · ((-[1|2])) = -[1|8]$. Phương án @2 xác định sai dấu; phương án @3 nhân cơ số với số mũ.
+#TH t3 TD
+Q Kết quả của phép tính $(0,3)^8 : (0,3)^2$ viết dưới dạng lũy thừa là
+* $(0,3)^6$
+- $(0,3)^4$
+- $(0,3)^{10}$
+- $1^6$
+V [6,4,10].map(k=>Math.abs(0.3**k-0.3**8/0.3**2)<1e-9).concat(false)
+E Khi chia hai lũy thừa cùng cơ số khác $0$, ta giữ nguyên cơ số và trừ hai số mũ: $(0,3)^8 : (0,3)^2 = (0,3)^{8 - 2} = (0,3)^6$. Phương án @2 do chia hai số mũ.
+#TH t4 TD
+Q Viết $(([1|4]))^5$ dưới dạng lũy thừa với cơ số $[1|2]$, ta được
+* $(([1|2]))^{10}$
+- $(([1|2]))^7$
+- $(([1|2]))^5$
+- $(([1|2]))^{25}$
+V [10,7,5,25].map(k=>ok(0.5**k*2**10,0.25**5*2**10))
+E Ta có $[1|4] = (([1|2]))^2$ nên $(([1|4]))^5 = (((([1|2]))^2))^5 = (([1|2]))^{2 · 5} = (([1|2]))^{10}$. Phương án @2 do cộng hai số mũ.
+#TH t2 TD
+Q Biểu thức $(0,25)^3 · 8^3$ viết dưới dạng lũy thừa là
+* $2^3$
+- $2^6$
+- $2^9$
+- $(8,25)^3$
+V [8,64,512,8.25**3].map(x=>ok(x,0.25**3*512))
+E Áp dụng quy tắc lũy thừa của một tích: $(0,25)^3 · 8^3 = (0,25 · 8)^3 = 2^3$. Phương án @2 do cộng hai số mũ.
+#TH t1 TD
+Q Trong các lũy thừa sau, lũy thừa nào có giá trị là số âm?
+* $((-[5|7]))^9$
+- $((-[5|7]))^8$
+- $((-[5|7]))^0$
+- $(([5|7]))^9$
+V [(-5/7)**9,(-5/7)**8,1,(5/7)**9].map(x=>x<0)
+E Lũy thừa bậc lẻ của một số âm là số âm; lũy thừa bậc chẵn của một số âm là số dương. Vậy $((-[5|7]))^9 < 0$. Phương án @3 bằng $1$.
+#TH t6 MH,TD tt
+Q Một bể nước hình lập phương có cạnh $1,2$ m. Biểu thức nào sau đây tính thể tích của bể (đơn vị m$^3$)?
+F HOP(1,1,1,{a:'1,2 m'})
+* $(1,2)^3$
+- $(1,2)^2$
+- $3 · 1,2$
+- $6 · (1,2)^2$
+V [1.2**3,1.2**2,3.6,6*1.44].map(x=>ok(x,1.2*1.2*1.2))
+E Thể tích hình lập phương cạnh $a$ là $a · a · a = a^3$. Với $a = 1,2$ m, thể tích là $(1,2)^3$ (m$^3$). Phương án @4 là diện tích toàn phần.
+#TH t3 TD
+Q Cho biểu thức $A = [5^7 · 5^4|5^9]$.
++ $5^7 · 5^4 = 5^{11}$. || Giữ nguyên cơ số, cộng hai số mũ: $5^{7 + 4} = 5^{11}$.
+- $A = 5^3$. || Ta có $A = 5^{11} : 5^9 = 5^{11 - 9} = 5^2$.
++ $A$ là một số chính phương. || $A = 5^2 = 25$ là bình phương của $5$.
+- $A > 30$. || $A = 25 < 30$.
+V (()=>{const A=5**11/5**9;return [5**7*5**4===5**11,A===125,Number(Math.sqrt(A))%1===0,A>30]})()
+#TH t6 MH,GT tt
+Q Bảng sau cho biết khoảng cách gần đúng từ một số hành tinh đến Mặt Trời.
+F {tab:[['Hành tinh','Sao Thủy','Trái Đất','Sao Mộc','Sao Thổ'],['Khoảng cách (km)','5,8 · 10⁷','1,5 · 10⁸','7,8 · 10⁸','1,4 · 10⁹']]}
+- Trong bốn hành tinh, Sao Thổ gần Mặt Trời nhất vì $1,4$ là số nhỏ nhất trong các số $5,8$; $1,5$; $7,8$; $1,4$. || Phải so sánh cả lũy thừa của $10$: $5,8 · 10^7$ là khoảng cách nhỏ nhất nên Sao Thủy gần Mặt Trời nhất.
++ Khoảng cách từ Trái Đất đến Mặt Trời là $15 · 10^7$ km. || Ta có $1,5 · 10^8 = 1,5 · 10 · 10^7 = 15 · 10^7$.
++ Khoảng cách từ Sao Mộc đến Mặt Trời gấp $5,2$ lần khoảng cách từ Trái Đất đến Mặt Trời. || Ta có $[7,8 · 10^8|1,5 · 10^8] = [7,8|1,5] = 5,2$.
++ Sao Thổ ở xa Mặt Trời hơn Sao Mộc. || Ta có $1,4 · 10^9 = 14 · 10^8 > 7,8 · 10^8$.
+V (()=>{const a=5.8e7,b=1.5e8,c=7.8e8,d=1.4e9;return [d<a&&d<b&&d<c,ok(b,15e7),ok(c/b,5.2),d>c]})()
+#TH t4 TD
+Q Biết $[(-3)^4]^2 = (-3)^n$. Tìm số tự nhiên $n$.
+A 8
+V [...Array(20).keys()].find(n=>(-3)**n===((-3)**4)**2)
+E Khi tính lũy thừa của lũy thừa, ta giữ nguyên cơ số và nhân hai số mũ: $[(-3)^4]^2 = (-3)^{4 · 2} = (-3)^8$. Vậy $n = 8$.
+#TH t5 TD
+Q Tìm số tự nhiên $n$ biết $(([1|3]))^n = [1|81]$.
+A 4
+V [...Array(20).keys()].find(n=>3**n===81)
+E Ta có $81 = 3^4$ nên $[1|81] = (([1|3]))^4$. Vậy $n = 4$.
+#VD t2 TD,GQ
+Q Biết $[6^{10}|2^{10}] = 9^n$. Tìm số tự nhiên $n$.
+A 5
+V [...Array(20).keys()].find(n=>9**n===3**10)
+E Ta có $[6^{10}|2^{10}] = (([6|2]))^{10} = 3^{10} = (3^2)^5 = 9^5$. Vậy $n = 5$.
+#VD t6 MH,TD tt
+Q Một loại vi khuẩn cứ sau $20$ phút lại phân đôi một lần. Ban đầu có $1$ vi khuẩn. Sau $2$ giờ, số vi khuẩn là $2^n$. Tìm $n$.
+A 6
+V 120/20
+E Trong $2$ giờ $= 120$ phút có $120 : 20 = 6$ lần phân đôi. Sau mỗi lần phân đôi, số vi khuẩn gấp $2$ lần nên sau $6$ lần có $2^6$ vi khuẩn. Vậy $n = 6$.
+
+## kha DBACADCB vận dụng phối hợp các quy tắc lũy thừa, so sánh lũy thừa, tìm số mũ, tìm cơ số và bài toán thực tế.
+#NB t2 TD
+Q Khẳng định nào sau đây là sai?
+* $(-x)^2 = -x^2$ với mọi số hữu tỉ $x$
+- $x^0 = 1$ với mọi số hữu tỉ $x ≠ 0$
+- $(x · y)^3 = x^3 · y^3$ với mọi số hữu tỉ $x$, $y$
+- $(-x)^3 = -x^3$ với mọi số hữu tỉ $x$
+V [x=>(-x)**2===-(x**2),x=>x**0===1,x=>ok((x*2)**3,x**3*8),x=>(-x)**3===-(x**3)].map(f=>![2,-3,0.5].every(f))
+E Ta có $(-x)^2 = (-x) · (-x) = x^2$ nên phương án @1 sai (chỉ đúng khi $x = 0$). Các khẳng định còn lại đều đúng.
+#TH t3 TD
+Q Cho $x$ là số hữu tỉ khác $0$. Biểu thức $x^{12}$ không bằng biểu thức nào sau đây?
+* $x^6 + x^6$
+- $x^{15} : x^3$
+- $(x^4)^3$
+- $x^{10} · x^2$
+V [x=>x**6+x**6,x=>x**15/x**3,x=>(x**4)**3,x=>x**10*x**2].map(f=>!same(f,x=>x**12))
+E Ta có $x^{15} : x^3 = x^{12}$; $(x^4)^3 = x^{12}$; $x^{10} · x^2 = x^{12}$. Còn $x^6 + x^6 = 2 · x^6$ khác $x^{12}$ (chẳng hạn khi $x = 1$).
+#TH t4 TD
+Q Biểu thức $9^4 · 27^2 : 3^5$ viết dưới dạng lũy thừa cơ số $3$ là
+* $3^9$
+- $3^{19}$
+- $3^{11}$
+- $3^1$
+V [9,19,11,1].map(k=>3**k===9**4*27**2/3**5)
+E Ta có $9^4 = (3^2)^4 = 3^8$; $27^2 = (3^3)^2 = 3^6$. Do đó $9^4 · 27^2 : 3^5 = 3^{8 + 6 - 5} = 3^9$. Phương án @2 cộng cả số mũ của số chia.
+#TH t5 TD
+Q So sánh nào sau đây đúng?
+* $2^{30} < 3^{20}$
+- $2^{30} > 3^{20}$
+- $2^{30} = 3^{20}$
+- $2^{20} > 3^{20}$
+V [2**30<3**20,2**30>3**20,2**30===3**20,2**20>3**20]
+E Ta có $2^{30} = (2^3)^{10} = 8^{10}$ và $3^{20} = (3^2)^{10} = 9^{10}$. Vì $8 < 9$ nên $8^{10} < 9^{10}$, tức là $2^{30} < 3^{20}$.
+#VD t5 TD,GQ
+Q Tất cả các số hữu tỉ $x$ thoả mãn $x^2 = [4|25]$ là
+* $[2|5]$ và $-[2|5]$
+- $[2|5]$
+- $[2|25]$
+- $[4|5]$ và $-[4|5]$
+V [[0.4,-0.4],[0.4],[0.08],[0.8,-0.8]].map(s=>s.length===2&&s.every(x=>ok(x*x,4/25)))
+E Ta có $[4|25] = (([2|5]))^2 = ((-[2|5]))^2$ nên $x = [2|5]$ hoặc $x = -[2|5]$. Phương án @2 bỏ sót giá trị âm.
+#VD t2 TD,GQ
+Q Giá trị của biểu thức $[4^5 · 9^4|6^8]$ bằng
+M cần đưa về lũy thừa cơ số $2$ và $3$ để rút gọn
+* $4$
+- $2$
+- $1$
+- $[2|3]$
+V 4**5*9**4/6**8
+E Ta có $4^5 = 2^{10}$; $9^4 = 3^8$; $6^8 = 2^8 · 3^8$. Do đó biểu thức bằng $[2^{10} · 3^8|2^8 · 3^8] = 2^2 = 4$.
+#VD t6 MH,GQ tt
+Q Một tờ giấy dày $0,1$ mm. Gấp đôi tờ giấy liên tiếp $n$ lần thì chồng giấy có số lớp giấy là $2^n$. Cần gấp ít nhất bao nhiêu lần để chồng giấy dày hơn $1$ cm? (Giả sử luôn gấp được.)
+* $7$
+- $6$
+- $4$
+- $10$
+V [...Array(20).keys()].find(n=>0.1*2**n>10)
+E Đổi $1$ cm $= 10$ mm. Chồng giấy dày $0,1 · 2^n$ (mm), lớn hơn $10$ mm khi $2^n > 100$. Ta có $2^6 = 64 < 100 < 128 = 2^7$ nên cần gấp ít nhất $7$ lần. Phương án @3 do quên đổi $1$ cm ra milimét.
+#TH t4 GT,TD
+Q Trong hình vuông sau, tích ba lũy thừa trên mỗi hàng, mỗi cột và mỗi đường chéo đều bằng nhau. Lũy thừa ở vị trí dấu "?" là
+F {deu:1,tab:[['3⁸','','3⁶'],['','3⁵',''],['?','','3²']]}
+* $3^4$
+- $3^5$
+- $3^2$
+- $3^{15}$
+V [4,5,2,15].map(k=>6+5+k===8+5+2)
+E Một đường chéo có đủ ba lũy thừa: $3^8 · 3^5 · 3^2 = 3^{15}$. Đường chéo còn lại có $3^6 · 3^5 = 3^{11}$ nên lũy thừa cần tìm là $3^{15} : 3^{11} = 3^4$. Phương án @4 là tích của cả đường chéo.
+#VD t3 TD,GQ
+Q Cho biểu thức $B = ((-2))^n · 2^{n + 3} : 4^n$ với $n$ là số tự nhiên khác $0$.
++ Khi $n = 2$ thì $B = 8$. || Ta có $B = 4 · 2^5 : 4^2 = 128 : 16 = 8$.
+- Khi $n$ lẻ thì $B > 0$. || Khi $n$ lẻ thì $(-2)^n < 0$, còn $2^{n + 3} > 0$, $4^n > 0$ nên $B < 0$.
++ Khi $n$ chẵn thì $B = 8$. || Khi $n$ chẵn thì $(-2)^n = 2^n$ nên $B = 2^{n + n + 3} : 2^{2n} = 2^3 = 8$.
+- Có giá trị của $n$ để $B = 0$. || Lũy thừa của các số khác $0$ đều khác $0$ nên $B ≠ 0$ với mọi $n$.
+V (()=>{const B=n=>(-2)**n*2**(n+3)/4**n,N=[1,2,3,4,5,6,7,8];return [B(2)===8,N.filter(n=>n%2).every(n=>B(n)>0),N.filter(n=>n%2===0).every(n=>B(n)===8),N.some(n=>B(n)===0)]})()
+#VD t6 MH,GQ tt
+Q Có hai hộp quà hình lập phương. Hộp nhỏ có cạnh $0,2$ m, hộp lớn có cạnh gấp $3$ lần cạnh hộp nhỏ.
++ Thể tích của hộp nhỏ là $(0,2)^3$ m$^3$. || Thể tích hình lập phương cạnh $a$ là $a^3$.
+- Thể tích của hộp lớn gấp $9$ lần thể tích của hộp nhỏ. || Thể tích hộp lớn là $(3 · 0,2)^3 = 3^3 · (0,2)^3 = 27 · (0,2)^3$ (m$^3$), gấp $27$ lần.
++ Thể tích của hộp lớn là $0,216$ m$^3$. || Ta có $(0,6)^3 = 0,6 · 0,6 · 0,6 = 0,216$ (m$^3$).
++ Diện tích giấy để bọc kín hộp lớn (không tính mép dán) gấp $9$ lần hộp nhỏ. || Diện tích giấy bọc là $6 · a^2$. Cạnh gấp $3$ lần thì diện tích gấp $3^2 = 9$ lần.
+V [ok(0.2*0.2*0.2,0.2**3),ok(0.6**3,9*0.2**3),ok(0.6**3,0.216),ok(6*0.6**2,9*6*0.2**2)]
+#VD t5 TD
+Q Tìm số tự nhiên $n$ biết $2^n · 2^{n + 1} = 8^5$.
+A 7
+V [...Array(20).keys()].find(n=>2**n*2**(n+1)===8**5)
+E Vế trái bằng $2^{2n + 1}$, vế phải bằng $(2^3)^5 = 2^{15}$. Do đó $2n + 1 = 15$, suy ra $2n = 14$ và $n = 7$.
+#TH t1 TD
+Q Tính giá trị của biểu thức $(-1)^{2025} + (-1)^{2026} · 3^2$.
+M cần nhận xét dấu theo số mũ chẵn, lẻ
+A 8
+V (-1)**2025+(-1)**2026*9
+E Vì $2025$ là số lẻ nên $(-1)^{2025} = -1$; vì $2026$ là số chẵn nên $(-1)^{2026} = 1$. Biểu thức bằng $-1 + 1 · 9 = 8$.
+#VD t6 MH,GQ tt
+Q Ánh sáng đi được khoảng $3 · 10^5$ km trong mỗi giây. Khoảng cách từ Mặt Trời đến một hành tinh là $4,5 · 10^9$ km. Ánh sáng đi từ Mặt Trời đến hành tinh đó hết $1,5 · 10^n$ giây. Tìm $n$.
+A 4
+V [...Array(12).keys()].find(n=>ok(1.5*10**n,4.5e9/3e5))
+E Thời gian là $[4,5 · 10^9|3 · 10^5] = [4,5|3] · 10^{9 - 5} = 1,5 · 10^4$ (giây). Vậy $n = 4$.
+#VDC t4 TD,GQ
+Q Tìm chữ số tận cùng của số $7^{2026}$.
+A 9
+V Number((()=>{let r=1;for(let i=0;i<2026;i++)r=r*7%10;return r})())
+E Ta có $7^4 = 2401$ có chữ số tận cùng là $1$. Vì $2026 = 4 · 506 + 2$ nên $7^{2026} = (7^4)^{506} · 7^2$. Số $(7^4)^{506}$ có chữ số tận cùng là $1$, số $7^2 = 49$ có chữ số tận cùng là $9$. Vậy chữ số tận cùng của $7^{2026}$ là $9$.
+
+## gioi CBDACDBA so sánh các lũy thừa, tìm số mũ và cơ số, chữ số tận cùng, tính tổng lũy thừa theo quy luật và bài toán thực tế nhiều bước.
+#TH t1 TD
+Q Cho $a$ là số hữu tỉ âm và $n$ là số tự nhiên khác $0$. Khẳng định nào sau đây luôn đúng?
+* $a^{2n} > 0$
+- $a^n < 0$
+- $a^{2n + 1} > 0$
+- $a^{n} > 0$
+V [(a,n)=>a**(2*n)>0,(a,n)=>a**n<0,(a,n)=>a**(2*n+1)>0,(a,n)=>a**n>0].map(f=>[[-2,1],[-2,2],[-0.5,3]].every(t=>f(...t)))
+E Số mũ $2n$ là số chẵn nên $a^{2n} > 0$. Số mũ $2n + 1$ là số lẻ nên $a^{2n + 1} < 0$. Dấu của $a^n$ phụ thuộc $n$ chẵn hay lẻ nên phương án @2 và @4 không luôn đúng.
+#VD t4 TD,GQ
+Q Sắp xếp ba số $2^{75}$; $3^{50}$; $5^{25}$ theo thứ tự từ nhỏ đến lớn, ta được
+* $5^{25}$; $2^{75}$; $3^{50}$
+- $5^{25}$; $3^{50}$; $2^{75}$
+- $2^{75}$; $3^{50}$; $5^{25}$
+- $3^{50}$; $2^{75}$; $5^{25}$
+V [[5**25,2**75,3**50],[5**25,3**50,2**75],[2**75,3**50,5**25],[3**50,2**75,5**25]].map(a=>a[0]<a[1]&&a[1]<a[2])
+E Đưa về cùng số mũ $25$: $2^{75} = (2^3)^{25} = 8^{25}$; $3^{50} = (3^2)^{25} = 9^{25}$. Vì $5 < 8 < 9$ nên $5^{25} < 2^{75} < 3^{50}$.
+#VD t5 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ thoả mãn $16 < 2^n · 2 < 2^9$?
+* $4$
+- $5$
+- $3$
+- $6$
+V [...Array(20).keys()].filter(n=>16<2**(n+1)&&2**(n+1)<2**9).length
+E Ta có $2^4 < 2^{n + 1} < 2^9$ nên $4 < n + 1 < 9$, tức là $n + 1 ∈ \{5; 6; 7; 8\}$. Suy ra $n ∈ \{4; 5; 6; 7\}$. Vậy có $4$ số.
+#VD t3 TD,GQ
+Q Biết $3^m = 5$ và $3^n = 4$. Giá trị của $3^{2m + n}$ bằng
+* $100$
+- $40$
+- $14$
+- $29$
+V 5*5*4
+E Ta có $3^{2m + n} = 3^{2m} · 3^n = (3^m)^2 · 3^n = 5^2 · 4 = 100$. Phương án @2 do tính $3^{2m} = 2 · 5$; phương án @4 do cộng $25 + 4$.
+#VD t2 TD,GQ
+Q Giá trị của biểu thức $[6^{10} + 6^8|2^8 · 3^8]$ bằng
+M cần đặt thừa số chung và rút gọn theo quy tắc lũy thừa
+* $37$
+- $36$
+- $6^{10}$
+- $12$
+V (6**10+6**8)/(2**8*3**8)
+E Tử bằng $6^8 · (6^2 + 1) = 6^8 · 37$; mẫu bằng $(2 · 3)^8 = 6^8$. Vậy giá trị của biểu thức là $37$. Phương án @2 bỏ quên số hạng $6^8 : 6^8 = 1$.
+#VD t5 TD,GQ
+Q Tất cả các số hữu tỉ $x$ thoả mãn $((x - [1|2]))^2 = [9|4]$ là
+* $2$ và $-1$
+- $2$
+- $2$ và $1$
+- $[3|2]$ và $-[3|2]$
+V [[2,-1],[2],[2,1],[1.5,-1.5]].map(s=>s.length===2&&s.every(x=>ok((x-0.5)**2,2.25)))
+E Vì $[9|4] = (([3|2]))^2 = ((-[3|2]))^2$ nên $x - [1|2] = [3|2]$ hoặc $x - [1|2] = -[3|2]$. Suy ra $x = [3|2] + [1|2] = 2$ hoặc $x = -[3|2] + [1|2] = -1$.
+#VD t6 MH,GQ tt
+Q Một tin nhắn được chuyển đi như sau: phút thứ nhất, một bạn gửi tin cho $3$ bạn; mỗi phút tiếp theo, mỗi bạn vừa nhận tin ở phút trước lại gửi cho $3$ bạn mới. Sau ít nhất bao nhiêu phút thì trong phút đó có hơn $700$ bạn mới nhận được tin?
+* $6$ phút
+- $7$ phút
+- $5$ phút
+- $234$ phút
+V [...Array(12).keys()].find(n=>3**n>700)
+E Số bạn mới nhận tin ở phút thứ $n$ là $3^n$. Ta có $3^5 = 243 < 700$ và $3^6 = 729 > 700$. Vậy sau ít nhất $6$ phút.
+#VDC t4 TD,GQ
+Q Cho $S = 1 + 2 + 2^2 + 2^3 + … + 2^{99}$. Khẳng định nào sau đây đúng?
+* $S + 1 = 2^{100}$
+- $S = 2^{100}$
+- $S + 1 = 2^{99}$
+- $S - 1 = 2^{100}$
+V (()=>{let s=0n;for(let i=0n;i<100n;i++)s+=2n**i;return [s+1n===2n**100n,s===2n**100n,s+1n===2n**99n,s-1n===2n**100n]})()
+E Ta có $2 · S = 2 + 2^2 + 2^3 + … + 2^{100}$. Lấy $2 · S$ trừ $S$, các số hạng chung triệt tiêu, còn lại $S = 2^{100} - 1$. Vậy $S + 1 = 2^{100}$.
+#VD t5 TD,GQ
+Q Cho hai số $A = 27^{11}$ và $B = 81^8$.
++ $A = 3^{33}$. || Ta có $27^{11} = (3^3)^{11} = 3^{33}$.
+- $B = 3^{12}$. || Ta có $81^8 = (3^4)^8 = 3^{32}$.
+- $A < B$. || Vì $33 > 32$ nên $3^{33} > 3^{32}$, tức là $A > B$.
++ $A + B$ chia hết cho $4$. || Ta có $A + B = 3^{32} · (3 + 1) = 3^{32} · 4$ chia hết cho $4$.
+V (()=>{const A=27n**11n,B=81n**8n;return [A===3n**33n,B===3n**12n,A<B,(A+B)%4n===0n]})()
+#VD t6 MH,GQ tt
+Q Lúc đầu một mẫu nuôi cấy có $5 · 2^3$ tế bào. Cứ sau mỗi giờ, số tế bào tăng gấp đôi.
++ Sau $4$ giờ, mẫu có $5 · 2^7$ tế bào. || Sau $4$ giờ số tế bào là $5 · 2^3 · 2^4 = 5 · 2^7$.
++ Số tế bào sau $6$ giờ gấp $8$ lần số tế bào sau $3$ giờ. || Từ giờ thứ $3$ đến giờ thứ $6$ có $3$ lần tăng gấp đôi nên số tế bào gấp $2^3 = 8$ lần.
+- Sau $10$ giờ, số tế bào gấp $20$ lần lúc đầu. || Số tế bào gấp $2^{10} = 1024$ lần lúc đầu.
++ Mẫu có nhiều hơn $1000$ tế bào kể từ giờ thứ $5$. || Sau $4$ giờ có $5 · 128 = 640$ tế bào, sau $5$ giờ có $5 · 256 = 1280 > 1000$ tế bào.
+V (()=>{const N=t=>40*2**t;return [N(4)===5*2**7,N(6)===8*N(3),N(10)===20*N(0),N(4)<=1000&&N(5)>1000]})()
+#VD t2 TD,GQ
+Q Số $4^6 · 5^{10}$ khi viết trong hệ thập phân có bao nhiêu chữ số?
+A 11
+V String(4n**6n*5n**10n).length
+E Ta có $4^6 · 5^{10} = 2^{12} · 5^{10} = 2^2 · (2 · 5)^{10} = 4 · 10^{10}$. Số này gồm chữ số $4$ và $10$ chữ số $0$ nên có $11$ chữ số.
+#VD t5 TD,GQ
+Q Tìm số tự nhiên $n$ biết $3^{n + 2} - 3^n = 648$.
+A 4
+V [...Array(12).keys()].find(n=>3**(n+2)-3**n===648)
+E Ta có $3^{n + 2} - 3^n = 3^n · (3^2 - 1) = 8 · 3^n$. Do đó $8 · 3^n = 648$, suy ra $3^n = 81 = 3^4$. Vậy $n = 4$.
+#VD t6 MH,GQ tt
+Q Một công ty đóng các hộp sữa hình lập phương cạnh $5$ cm vào thùng hình lập phương cạnh $20$ cm sao cho đầy thùng. Các thùng lại được xếp đầy một khoang chứa hình lập phương cạnh $80$ cm. Số hộp sữa trong khoang là $2^n$. Tìm $n$.
+F HOP(1,1,1,{a:'20 cm'})
+A 12
+V Math.log2((80/5)**3)
+E Mỗi thùng có $(20 : 5)^3 = 4^3 = 2^6$ hộp sữa. Khoang chứa có $(80 : 20)^3 = 4^3 = 2^6$ thùng. Số hộp sữa là $2^6 · 2^6 = 2^{12}$. Vậy $n = 12$.
+#VDC t4 TD,GQ
+Q Có bao nhiêu số tự nhiên $n$ thoả mãn $n^{20} < 4^{30}$?
+A 8
+V [...Array(30).keys()].filter(n=>BigInt(n)**20n<4n**30n).length
+E Ta có $n^{20} = (n^2)^{10}$ và $4^{30} = (4^3)^{10} = 64^{10}$. Do đó $n^2 < 64 = 8^2$ nên $n < 8$. Các số $n$ là $0$; $1$; $2$; …; $7$. Vậy có $8$ số.

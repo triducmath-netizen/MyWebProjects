@@ -1,0 +1,326 @@
+{
+  "grade": 6,
+  "chapter": "Chương I. Tập hợp các số tự nhiên",
+  "topic": "Ôn tập Chương I. Tập hợp các số tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-chuong-1-kha-01",
+      "title": "Ôn tập Chương I. Tập hợp các số tự nhiên — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): tổng hợp kiến thức cả chương: đếm phần tử, cấu tạo số, tính hợp lí, luỹ thừa, tìm số chưa biết và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tập hợp, phần tử, mô tả tập hợp",
+          "kien_thuc": "Tập hợp và hai cách mô tả một tập hợp",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tập hợp $\\{x \\in  \\mathbb{N}^* \\mid x$ chia hết cho $5$ và $x \\le  60\\}$ có số phần tử là",
+          "options": [
+            "$13$",
+            "$12$",
+            "$11$",
+            "$60$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,99).filter(x=>x%5===0&&x<=60).length})()",
+          "explanation": "Các phần tử là $5; 10; \\ldots; 60$, có $(60 - 5) : 5 + 1 = 12$ phần tử. Phương án A tính cả số $0$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Cách ghi số, thứ tự các số tự nhiên",
+          "kien_thuc": "Hệ thập phân, số La Mã, so sánh số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Có bao nhiêu số tự nhiên có hai chữ số khác nhau được lập từ các chữ số $1; 4; 6; 9$?",
+          "options": [
+            "$16$",
+            "$8$",
+            "$6$",
+            "$12$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(10,99).filter(x=>dig(x)[0]!==dig(x)[1]&&dig(x).every(c=>[1,4,6,9].includes(c))).length})()",
+          "explanation": "Chữ số hàng chục có $4$ cách chọn, chữ số hàng đơn vị có $3$ cách chọn (khác chữ số hàng chục): $4 \\cdot 3 = 12$ số. Phương án A tính cả các số có hai chữ số giống nhau. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Thực hiện phép tính, tính hợp lí",
+          "kien_thuc": "Cộng, trừ, nhân, chia số tự nhiên và tính chất",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Giá trị của biểu thức $75 \\cdot 32 + 25 \\cdot 32 - 200$ bằng",
+          "options": [
+            "$15 \\cdot 200$",
+            "$16 \\cdot 200$",
+            "$14 \\cdot 200$",
+            "$12 \\cdot 200$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "$75 \\cdot 32 + 25 \\cdot 32 = 32 \\cdot (75 + 25) = 3\\,200$. Do đó giá trị biểu thức là $3\\,200 - 200 = 3\\,000 = 15 \\cdot 200$. Phương án B quên trừ $200$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phép tính luỹ thừa",
+          "kien_thuc": "Luỹ thừa với số mũ tự nhiên, nhân chia luỹ thừa cùng cơ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biết $5^{n} \\cdot 5^{n + 1} = 5^{9}$. Giá trị của $n^2$ là",
+          "options": [
+            "$4$",
+            "$64$",
+            "$16$",
+            "$81$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(0,20).find(n=>n+n+1===9)**2})()",
+          "explanation": "$5^n \\cdot 5^{n + 1} = 5^{2n + 1}$ nên $2n + 1 = 9$, $n = 4$. Vậy $n^2 = 16$. Phương án A là giá trị của $n$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Cách ghi số, thứ tự các số tự nhiên",
+          "kien_thuc": "Hệ thập phân, số La Mã, so sánh số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Khi viết xen chữ số $0$ vào giữa hai chữ số của số $\\overline{a5}$ thì số đó tăng thêm $270$ đơn vị. Chữ số $a$ là",
+          "options": [
+            "$2$",
+            "$3$",
+            "$5$",
+            "$7$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,9).find(a=>100*a+5-(10*a+5)===270)})()",
+          "explanation": "$\\overline{a05} - \\overline{a5} = (100a + 5) - (10a + 5) = 90a = 270$ nên $a = 3$. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Thứ tự thực hiện phép tính, tìm số chưa biết",
+          "kien_thuc": "Giá trị của biểu thức, tìm x",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Biểu thức nào sau đây có giá trị khác với ba biểu thức còn lại?",
+          "options": [
+            "$36 : (3 \\cdot 2) \\cdot 5$",
+            "$6^2 - 2 \\cdot 3$",
+            "$36 : 3 + 3 \\cdot 2$",
+            "$(36 : 3 + 3) \\cdot 2$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "$36 : 3 + 3 \\cdot 2 = 12 + 6 = 18$; $36 : 6 \\cdot 5 = 30$; $6^2 - 2 \\cdot 3 = 30$; $(12 + 3) \\cdot 2 = 30$. Vậy biểu thức $36 : 3 + 3 \\cdot 2$ có giá trị khác. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế với số tự nhiên",
+          "kien_thuc": "Vận dụng số tự nhiên vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng có $6$ thùng táo, mỗi thùng $24$ quả, và $90$ quả táo để ngoài. Người ta xếp tất cả số táo vào các túi, mỗi túi $8$ quả. Số túi đầy và số quả còn thừa là",
+          "options": [
+            "$29$ túi, thừa $2$ quả",
+            "$30$ túi, thừa $2$ quả",
+            "$18$ túi, thừa $0$ quả",
+            "$29$ túi, thừa $6$ quả"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tổng số táo là $6 \\cdot 24 + 90 = 234$ (quả). $234 : 8 = 29$ (dư $2$) nên được $29$ túi đầy, thừa $2$ quả. Phương án C bỏ quên $90$ quả để ngoài. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số tự nhiên",
+          "kien_thuc": "Vận dụng số tự nhiên vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Sơ đồ bên biểu diễn số học sinh của một trường, các ô bằng nhau. Số học sinh khối 6 ứng với phần tô màu, ít hơn số học sinh các khối còn lại $360$ em. Số học sinh toàn trường là",
+          "image": "hinh/on-tap-chuong-1/kha-cau-08.svg",
+          "options": [
+            "$540$",
+            "$480$",
+            "$90$",
+            "$720$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D={\"n\":8,\"k\":2,\"t\":\"Khối 6\",\"all\":\"Toàn trường\"},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return 360/(D.n-2*D.k)*D.n})()",
+          "explanation": "Khối 6 ứng với $2$ ô, các khối còn lại ứng với $6$ ô, hơn nhau $4$ ô. Mỗi ô ứng với $360 : 4 = 90$ (học sinh). Toàn trường có $90 \\cdot 8 = 720$ (học sinh). Phương án A là số học sinh các khối còn lại. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phép tính luỹ thừa",
+          "kien_thuc": "Luỹ thừa với số mũ tự nhiên, nhân chia luỹ thừa cùng cơ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho $A = 2^4 \\cdot 2^3$ và $B = 5^3$. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "$A > B$.",
+            "$A = 4^7$.",
+            "$A - B$ là số tự nhiên có một chữ số.",
+            "$A : 2^5 = B : 5$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "[2**7>125,2**7===4**7,2**7-125>=0&&2**7-125<10,2**7/2**5===125/5]",
+          "explanation": "a) Đúng. $A = 2^7 = 128$ và $B = 125$.\nb) Sai. Nhân hai luỹ thừa cùng cơ số phải giữ nguyên cơ số: $A = 2^7$.\nc) Đúng. $128 - 125 = 3$.\nd) Sai. $A : 2^5 = 2^2 = 4$, còn $B : 5 = 5^2 = 25$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số tự nhiên",
+          "kien_thuc": "Vận dụng số tự nhiên vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Giá điện sinh hoạt ở một khu dân cư được tính như sau: $50$ số đầu tiên giá $2\\,000$ đồng/số; $50$ số tiếp theo giá $2\\,100$ đồng/số; từ số thứ $101$ trở đi giá $3\\,000$ đồng/số. Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Dùng $40$ số phải trả $80$ nghìn đồng.",
+            "Dùng $100$ số phải trả $200$ nghìn đồng.",
+            "Dùng $130$ số phải trả $390$ nghìn đồng.",
+            "Nhà trả $265$ nghìn đồng đã dùng $120$ số."
+          ],
+          "answer": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "[40*2000===80000,50*2000+50*2100===200000,205+30*3===390,100+(265-205)/3===120]",
+          "explanation": "a) Đúng. $40 \\cdot 2\\,000 = 80\\,000$ (đồng).\nb) Sai. $50 \\cdot 2\\,000 + 50 \\cdot 2\\,100 = 205\\,000$ (đồng), tức là $205$ nghìn đồng.\nc) Sai. Chỉ $30$ số cuối tính giá $3\\,000$ đồng (tức là $3$ nghìn đồng): $205 + 30 \\cdot 3 = 295$ (nghìn đồng).\nd) Đúng. $(265 - 205) : 3 = 20$ nên đã dùng $100 + 20 = 120$ (số)."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Cách ghi số, thứ tự các số tự nhiên",
+          "kien_thuc": "Hệ thập phân, số La Mã, so sánh số tự nhiên",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm số tự nhiên lớn nhất có bốn chữ số khác nhau và có chữ số hàng trăm là $5$.",
+          "answer": [
+            "9587"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return Math.max(...rg(1000,9999).filter(x=>dig(x)[1]===5&&new Set(dig(x)).size===4))})()",
+          "explanation": "Hàng nghìn chọn $9$, hàng trăm là $5$, hàng chục chọn $8$, hàng đơn vị chọn $7$. Số cần tìm là $9\\,587$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Thứ tự thực hiện phép tính, tìm số chưa biết",
+          "kien_thuc": "Giá trị của biểu thức, tìm x",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_bam_may": "Phải tính vế phải rồi biến đổi ngược nhiều bước",
+          "prompt": "Tìm số tự nhiên $x$, biết $250 - 3 \\cdot (x + 2^3) = 11^2 + 60$.",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "(250-121-60)/3-8",
+          "explanation": "$3 \\cdot (x + 8) = 250 - 181 = 69$ nên $x + 8 = 23$, $x = 15$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Thực hiện phép tính, tính hợp lí",
+          "kien_thuc": "Cộng, trừ, nhân, chia số tự nhiên và tính chất",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Chia số tự nhiên $n$ cho $25$ được thương là $16$ và số dư là số dư lớn nhất có thể. Tìm $n$.",
+          "answer": [
+            "424"
+          ],
+          "points": 0.5,
+          "verify": "25*16+24",
+          "explanation": "Số dư lớn nhất khi chia cho $25$ là $24$. Vậy $n = 25 \\cdot 16 + 24 = 424$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế với số tự nhiên",
+          "kien_thuc": "Vận dụng số tự nhiên vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Người ta trồng cây dọc một bên con đường dài $450$ m, hai cây liền nhau cách nhau $15$ m, ở hai đầu đường đều có cây. Phải trồng bao nhiêu cây?",
+          "answer": [
+            "31"
+          ],
+          "points": 0.5,
+          "verify": "450/15+1",
+          "explanation": "Số khoảng cách là $450 : 15 = 30$. Vì hai đầu đường đều có cây nên số cây nhiều hơn số khoảng cách $1$ đơn vị: $30 + 1 = 31$ (cây)."
+        }
+      ]
+    }
+  ]
+}

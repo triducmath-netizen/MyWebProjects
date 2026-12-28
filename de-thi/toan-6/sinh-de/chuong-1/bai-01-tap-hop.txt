@@ -1,0 +1,317 @@
+@chapter Chương I. Tập hợp các số tự nhiên
+@topic Bài 1. Tập hợp
+@file bai-01-tap-hop
+@slug bai1-tap-hop
+@hinh bai-01
+@t1 Nhận biết phần tử của tập hợp | Dùng kí hiệu thuộc, không thuộc
+@t2 Viết tập hợp bằng cách liệt kê | Liệt kê các phần tử của tập hợp
+@t3 Viết tập hợp bằng cách nêu dấu hiệu đặc trưng | Nêu dấu hiệu đặc trưng cho các phần tử
+@t4 Đọc sơ đồ biểu diễn tập hợp | Biểu diễn tập hợp bằng vòng kín
+@t5 Tìm số phần tử của tập hợp | Đếm phần tử, phân biệt tập số tự nhiên và tập số tự nhiên khác 0
+@t6 Bài toán thực tế về tập hợp | Vận dụng tập hợp vào thực tế
+
+## tb BDACCABD nhận biết tập hợp, phần tử của tập hợp, hai cách mô tả một tập hợp và tập hợp trong đời sống.
+#NB t1 TD
+Q Cho tập hợp $A = \{2; 4; 6; 8\}$. Khẳng định nào sau đây đúng?
+* $6 ∈ A$
+- $5 ∈ A$
+- $8 ∉ A$
+- $2 ∉ A$
+V [[2,4,6,8].includes(6),[2,4,6,8].includes(5),![2,4,6,8].includes(8),![2,4,6,8].includes(2)]
+E Số $6$ là một phần tử của tập hợp $A$ nên $6 ∈ A$. Số $5$ không có trong $A$ nên phương án @2 sai; $8$ và $2$ đều là phần tử của $A$ nên phương án @3, @4 sai.
+#NB t4 TD,GT
+Q Tập hợp $M$ được biểu diễn như hình vẽ bên. Cách viết nào sau đây đúng?
+F {ven:{n:'M',i:['3','5','9','11'],o:['7']}}
+* $M = \{3; 5; 9; 11\}$
+- $M = \{3; 5; 7; 9; 11\}$
+- $M = \{7\}$
+- $M = (3; 5; 9; 11)$
+V [eqs(D.i,['3','5','9','11']),D.i.includes('7'),D.i.length==1,false]
+E Các số nằm trong vòng kín là $3; 5; 9; 11$ nên $M = \{3; 5; 9; 11\}$. Số $7$ nằm ngoài vòng kín nên không thuộc $M$. Phương án @4 dùng sai dấu ngoặc.
+#NB t2 TD
+Q Tập hợp các số tự nhiên nhỏ hơn $4$ là
+* $\{0; 1; 2; 3\}$
+- $\{1; 2; 3\}$
+- $\{0; 1; 2; 3; 4\}$
+- $\{1; 2; 3; 4\}$
+V [eqs(rg(0,3),[0,1,2,3]),eqs(rg(0,3),[1,2,3]),eqs(rg(0,3),rg(0,4)),eqs(rg(0,3),rg(1,4))]
+E Các số tự nhiên nhỏ hơn $4$ là $0; 1; 2; 3$. Phương án @2 bỏ sót số $0$; phương án @3 lấy cả số $4$.
+#NB t5 TD
+Q Tập hợp nào sau đây **không** chứa số $0$?
+* $ℕ^*$
+- $ℕ$
+- $\{0; 1; 2\}$
+- $\{x \mid x$ là số tự nhiên nhỏ hơn $3\}$
+V [!rg(1,9).includes(0),!rg(0,9).includes(0),![0,1,2].includes(0),!rg(0,2).includes(0)]
+E $ℕ^*$ là tập hợp các số tự nhiên khác $0$ nên $0 ∉ ℕ^*$. Ba tập hợp còn lại đều chứa số $0$.
+#TH t2 TD
+Q Tập hợp các chữ cái trong từ $"HOA HOC TRO"$ là
+* $\{"H"; "O"; "A"; "C"; "T"; "R"\}$
+- $\{"H"; "O"; "A"; "H"; "O"; "C"; "T"; "R"; "O"\}$
+- $\{"H"; "O"; "A"; "C"; "T"\}$
+- $\{"HOA"; "HOC"; "TRO"\}$
+V [eqs([...'HOAHOCTRO'],[...'HOACTR']),false,eqs([...'HOAHOCTRO'],[...'HOACT']),eqs([...'HOAHOCTRO'],['HOA','HOC','TRO'])]
+E Mỗi phần tử chỉ được viết một lần. Các chữ cái khác nhau là H, O, A, C, T, R. Phương án @2 viết lặp các chữ H và O; phương án @3 thiếu chữ R.
+#TH t3 TD
+Q Viết tập hợp $P = \{5; 6; 7; 8; 9\}$ bằng cách nêu dấu hiệu đặc trưng, ta được
+* $P = \{x ∈ ℕ \mid 4 < x < 10\}$
+- $P = \{x ∈ ℕ \mid 5 < x < 9\}$
+- $P = \{x ∈ ℕ \mid 4 < x < 9\}$
+- $P = \{x ∈ ℕ \mid x < 10\}$
+V [eqs(rg(0,30).filter(x=>4<x&&x<10),rg(5,9)),eqs(rg(0,30).filter(x=>5<x&&x<9),rg(5,9)),eqs(rg(0,30).filter(x=>4<x&&x<9),rg(5,9)),eqs(rg(0,30).filter(x=>x<10),rg(5,9))]
+E Các phần tử của $P$ là những số tự nhiên lớn hơn $4$ và nhỏ hơn $10$. Phương án @2 chỉ gồm $6; 7; 8$; phương án @3 thiếu số $9$; phương án @4 có thêm $0; 1; 2; 3; 4$.
+#TH t6 MH tt
+Q Gọi $T$ là tập hợp các tháng (dương lịch) có $30$ ngày. Cách viết nào sau đây đúng?
+* $T = \{$tháng 4; tháng 6; tháng 9; tháng 11$\}$
+- $T = \{$tháng 2; tháng 4; tháng 6; tháng 9; tháng 11$\}$
+- $T = \{$tháng 4; tháng 6; tháng 8; tháng 11$\}$
+- $T = \{$tháng 4; tháng 6; tháng 9; tháng 12$\}$
+V (L=>[[4,6,9,11],[2,4,6,9,11],[4,6,8,11],[4,6,9,12]].map(a=>eqs(a,L)))(rg(1,12).filter(m=>[31,28,31,30,31,30,31,31,30,31,30,31][m-1]===30))
+E Bốn tháng có $30$ ngày là tháng 4, tháng 6, tháng 9 và tháng 11. Tháng 2 chỉ có $28$ hoặc $29$ ngày; tháng 8 và tháng 12 có $31$ ngày.
+#TH t6 MH,GT tt
+Q Bạn Mai xếp các đồ dùng vào hộp bút $H$ như hình vẽ bên. Khẳng định nào sau đây đúng?
+F {ven:{n:'H',i:['bút chì','thước kẻ','tẩy'],o:['kéo','vở']}}
+* Kéo không thuộc $H$
+- Tẩy không thuộc $H$
+- Vở thuộc $H$
+- $H$ có $5$ phần tử
+V [!D.i.includes('kéo'),!D.i.includes('tẩy'),D.i.includes('vở'),D.i.length===5]
+E Trong hộp bút có bút chì, thước kẻ, tẩy nên $H$ có $3$ phần tử. Kéo và vở nằm ngoài vòng kín nên không thuộc $H$.
+#TH t3 TD
+Q Cho tập hợp $B = \{x ∈ ℕ \mid 6 < x < 12\}$. Xét tính đúng sai của các khẳng định sau:
++ $8 ∈ B$. || $6 < 8 < 12$ nên $8$ là phần tử của $B$.
+- $12 ∈ B$. || $B$ chỉ gồm các số nhỏ hơn $12$ nên $12 ∉ B$.
++ $B = \{7; 8; 9; 10; 11\}$. || Các số tự nhiên lớn hơn $6$ và nhỏ hơn $12$ là $7; 8; 9; 10; 11$.
+- Tập hợp $B$ có $6$ phần tử. || $B = \{7; 8; 9; 10; 11\}$ có $5$ phần tử.
+V (B=>[B.includes(8),B.includes(12),eqs(B,[7,8,9,10,11]),B.length===6])(rg(0,30).filter(x=>6<x&&x<12))
+#TH t6 MH,GT tt
+Q Tổ 1 đăng kí hai câu lạc bộ. Tập hợp $A$ gồm các bạn vào câu lạc bộ Bóng đá, tập hợp $B$ gồm các bạn vào câu lạc bộ Cờ vua (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {ven2:{n:['A','B'],a:['Nam','Hùng'],c:['Long'],b:['Mai','Lan','Tú'],o:['Hà']}}
++ Bạn Nam thuộc tập hợp $A$. || Tên bạn Nam nằm trong vòng kín $A$.
++ Bạn Long tham gia cả hai câu lạc bộ. || Tên bạn Long nằm trong cả hai vòng kín nên Long thuộc $A$ và thuộc $B$.
+- Tập hợp $B$ có $3$ phần tử. || $B$ gồm Long, Mai, Lan, Tú nên có $4$ phần tử (không được bỏ sót bạn Long).
+- Bạn Hà tham gia đúng một câu lạc bộ. || Tên bạn Hà nằm ngoài cả hai vòng kín nên Hà không tham gia câu lạc bộ nào trong hai câu lạc bộ này.
+V [D.a.concat(D.c).includes('Nam'),D.c.includes('Long'),D.b.concat(D.c).length===3,D.a.concat(D.b).includes('Hà')]
+#TH t5 TD
+Q Tập hợp $K = \{x ∈ ℕ^* \mid x < 8\}$ có bao nhiêu phần tử?
+A 7
+V rg(1,50).filter(x=>x<8).length
+E $K = \{1; 2; 3; 4; 5; 6; 7\}$ nên $K$ có $7$ phần tử. Lưu ý $0 ∉ ℕ^*$.
+#TH t1 TD
+Q Cho hai tập hợp $A = \{1; 3; 5; 7; 9\}$ và $B = \{2; 3; 4; 5; 6\}$. Có bao nhiêu số vừa thuộc $A$ vừa thuộc $B$?
+A 2
+V [1,3,5,7,9].filter(x=>[2,3,4,5,6].includes(x)).length
+E Các số có mặt trong cả hai tập hợp là $3$ và $5$, vậy có $2$ số.
+#VD t5 TD,GQ
+Q Gọi $C$ là tập hợp các số tự nhiên có hai chữ số và nhỏ hơn $25$. Tập hợp $C$ có bao nhiêu phần tử?
+A 15
+V rg(10,99).filter(x=>x<25).length
+E $C = \{10; 11; 12; \ldots; 24\}$. Số phần tử của $C$ là $24 - 10 + 1 = 15$.
+#VD t6 MH tt
+Q Gọi $D$ là tập hợp các màu có trên lá cờ của ba nước: Việt Nam (đỏ, vàng), Nhật Bản (trắng, đỏ), Pháp (xanh, trắng, đỏ). Tập hợp $D$ có bao nhiêu phần tử?
+A 4
+V new Set(['đỏ','vàng','trắng','đỏ','xanh','trắng','đỏ']).size
+E Mỗi màu chỉ được viết một lần: $D = \{$đỏ; vàng; trắng; xanh$\}$. Vậy $D$ có $4$ phần tử.
+
+## kha CABDDCBA chuyển đổi giữa hai cách mô tả tập hợp, đếm số phần tử, đọc sơ đồ hai tập hợp và bài toán thực tế.
+#TH t3 TD
+Q Cho tập hợp $A = \{1; 4; 7; 10; 13\}$. Dấu hiệu đặc trưng cho các phần tử của $A$ là
+* số tự nhiên nhỏ hơn $15$ và chia cho $3$ dư $1$
+- số tự nhiên lẻ nhỏ hơn $15$
+- số tự nhiên nhỏ hơn $15$ và chia hết cho $3$
+- số tự nhiên nhỏ hơn $13$ và chia cho $3$ dư $1$
+V (L=>[eqs(L.filter(x=>x<15&&x%3===1),[1,4,7,10,13]),eqs(L.filter(x=>x<15&&x%2===1),[1,4,7,10,13]),eqs(L.filter(x=>x<15&&x%3===0),[1,4,7,10,13]),eqs(L.filter(x=>x<13&&x%3===1),[1,4,7,10,13])])(rg(0,40))
+E Các số $1; 4; 7; 10; 13$ đều chia cho $3$ dư $1$ và là tất cả các số như vậy nhỏ hơn $15$. Phương án @4 làm mất số $13$; phương án @2 sai vì $4$ và $10$ là số chẵn.
+#TH t2 TD
+Q Tập hợp $E = \{x \mid x = 2 \cdot n + 1,\; n ∈ ℕ,\; n < 4\}$ viết bằng cách liệt kê các phần tử là
+* $E = \{1; 3; 5; 7\}$
+- $E = \{3; 5; 7; 9\}$
+- $E = \{1; 3; 5; 7; 9\}$
+- $E = \{0; 1; 2; 3\}$
+V (e=>[[1,3,5,7],[3,5,7,9],[1,3,5,7,9],[0,1,2,3]].map(a=>eqs(a,e)))(rg(0,3).map(n=>2*n+1))
+E Lần lượt thay $n = 0; 1; 2; 3$ vào $2 \cdot n + 1$ được $1; 3; 5; 7$. Phương án @2 bắt đầu từ $n = 1$; phương án @4 liệt kê các giá trị của $n$ chứ không phải của $x$.
+#TH t4 TD,GT
+Q Hai tập hợp $A$ và $B$ được biểu diễn như hình vẽ bên. Khẳng định nào sau đây **sai**?
+F {ven2:{n:['A','B'],a:['a','b'],c:['c','d'],b:['x','y'],o:['m']}}
+* $B = \{x; y\}$
+- $c ∈ A$ và $c ∈ B$
+- $A = \{a; b; c; d\}$
+- $m ∉ A$ và $m ∉ B$
+V (A=>(B=>[!eqs(B,['x','y']),!(A.includes('c')&&B.includes('c')),!eqs(A,['a','b','c','d']),A.includes('m')||B.includes('m')])(D.b.concat(D.c)))(D.a.concat(D.c))
+E Hai phần tử $c$, $d$ nằm trong cả hai vòng kín nên $B = \{c; d; x; y\}$. Khẳng định $B = \{x; y\}$ sai vì bỏ sót $c$ và $d$.
+#VD t5 TD,GQ
+Q Tập hợp các số tự nhiên lẻ lớn hơn $10$ và nhỏ hơn $50$ có bao nhiêu phần tử?
+* $20$
+- $19$
+- $21$
+- $39$
+V rg(11,49).filter(x=>x%2===1).length
+E Tập hợp đó là $\{11; 13; 15; \ldots; 49\}$, hai số liền nhau hơn kém nhau $2$ đơn vị. Số phần tử là $(49 - 11) : 2 + 1 = 20$. Phương án @2 quên cộng $1$; phương án @4 đếm cả các số chẵn.
+#VD t2 TD,GQ
+Q Gọi $M$ là tập hợp các số tự nhiên có hai chữ số mà tổng hai chữ số bằng $4$. Khẳng định nào sau đây đúng?
+* $M = \{13; 22; 31; 40\}$
+- $M = \{13; 22; 31\}$
+- $M = \{4; 13; 22; 31; 40\}$
+- $M = \{04; 13; 22; 31; 40\}$
+V (m=>[eqs(m,[13,22,31,40]),eqs(m,[13,22,31]),eqs(m,[4,13,22,31,40]),false])(rg(10,99).filter(x=>sum(dig(x))===4))
+E Chữ số hàng chục khác $0$ nên lần lượt là $1; 2; 3; 4$, được các số $13; 22; 31; 40$. Phương án @2 bỏ sót số $40$; số $4$ chỉ có một chữ số nên không thuộc $M$.
+#TH t1 TD
+Q Cho tập hợp $U = \{x ∈ ℕ \mid x$ chia hết cho $4\}$. Dãy nào sau đây gồm các số đều thuộc $U$?
+* $0; 12; 20$
+- $4; 14; 24$
+- $8; 16; 22$
+- $2; 4; 8$
+V [[0,12,20],[4,14,24],[8,16,22],[2,4,8]].map(a=>a.every(x=>x%4===0))
+E Các số $0; 12; 20$ đều chia hết cho $4$. Các dãy còn lại có $14$, $22$, $2$ không chia hết cho $4$.
+#TH t6 MH tt
+Q Một cửa hàng bán áo với ba cỡ $S$, $M$, $L$ và hai màu trắng, xanh. Mỗi loại áo được xác định bởi cỡ và màu. Tập hợp các loại áo của cửa hàng có bao nhiêu phần tử?
+* $6$
+- $5$
+- $3$
+- $8$
+V ['S','M','L'].flatMap(a=>['t','x'].map(b=>a+b)).length
+E Mỗi cỡ có $2$ loại áo (trắng, xanh), có $3$ cỡ nên có $2 + 2 + 2 = 6$ loại áo. Phương án @2 lấy $3 + 2$.
+#VD t6 MH,GQ tt
+Q Một tầng của khách sạn có các phòng đánh số liên tiếp từ $301$ đến $325$. Tập hợp các phòng có số chẵn của tầng đó có bao nhiêu phần tử?
+* $12$
+- $13$
+- $24$
+- $25$
+V rg(301,325).filter(x=>x%2===0).length
+E Các phòng số chẵn là $302; 304; \ldots; 324$. Số phòng là $(324 - 302) : 2 + 1 = 12$. Phương án @2 là số phòng có số lẻ.
+#VD t2 TD,GQ
+Q Cho hai tập hợp $A = \{x ∈ ℕ \mid x < 7\}$ và $B = \{x ∈ ℕ^* \mid x$ chẵn và $x < 11\}$. Xét tính đúng sai của các khẳng định sau:
+- $0 ∈ B$. || $B$ chỉ gồm các số tự nhiên khác $0$ nên $0 ∉ B$.
++ $B = \{2; 4; 6; 8; 10\}$. || Các số chẵn khác $0$ và nhỏ hơn $11$ là $2; 4; 6; 8; 10$.
+- Tập hợp $A$ có $6$ phần tử. || $A = \{0; 1; 2; 3; 4; 5; 6\}$ có $7$ phần tử.
++ Có đúng ba số vừa thuộc $A$ vừa thuộc $B$. || Đó là các số $2; 4; 6$.
+V (A=>(B=>[B.includes(0),eqs(B,[2,4,6,8,10]),A.length===6,A.filter(x=>B.includes(x)).length===3])(rg(1,40).filter(x=>x%2===0&&x<11)))(rg(0,40).filter(x=>x<7))
+#VD t6 MH,GQ,GT tt
+Q Trong buổi trải nghiệm, mỗi học sinh của một nhóm đều chọn ít nhất một trong hai hoạt động. Tập hợp $G$ gồm các bạn chọn Làm gốm, tập hợp $V$ gồm các bạn chọn Vẽ tranh (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {ven2:{n:['G','V'],a:['An','Chi','Dũng'],c:['Bình','Hoa'],b:['Khôi','Linh','Minh','Oanh']}}
++ Tập hợp $G$ có $5$ phần tử. || $G$ gồm An, Chi, Dũng, Bình, Hoa.
+- Nhóm có tất cả $11$ học sinh. || Có $3 + 2 + 4 = 9$ bạn. Nếu lấy $5 + 6 = 11$ thì Bình và Hoa bị tính hai lần.
++ Bạn Hoa thuộc cả $G$ và $V$. || Tên bạn Hoa nằm trong cả hai vòng kín.
++ Số bạn chỉ chọn Vẽ tranh nhiều hơn số bạn chỉ chọn Làm gốm là $1$ bạn. || Chỉ chọn Vẽ tranh có $4$ bạn, chỉ chọn Làm gốm có $3$ bạn; $4 - 3 = 1$.
+V [D.a.length+D.c.length===5,D.a.length+D.b.length+D.c.length===11,D.c.includes('Hoa'),D.b.length-D.a.length===1]
+#TH t5 TD
+Q Tập hợp $H = \{x ∈ ℕ \mid 15 < x < 32\}$ có bao nhiêu phần tử?
+A 16
+V rg(0,60).filter(x=>15<x&&x<32).length
+E $H = \{16; 17; \ldots; 31\}$. Số phần tử là $31 - 16 + 1 = 16$.
+#TH t2 TD
+Q Gọi $N$ là tập hợp các chữ cái trong từ $"BINH MINH"$. Tập hợp $N$ có bao nhiêu phần tử?
+A 5
+V new Set([...'BINHMINH']).size
+E Mỗi chữ cái chỉ viết một lần nên $N = \{"B"; "I"; "N"; "H"; "M"\}$ có $5$ phần tử.
+#VD t3 TD,GQ
+Q Biết tập hợp $\{x ∈ ℕ \mid x < a\}$ có đúng $18$ phần tử, với $a$ là số tự nhiên. Tìm $a$.
+A 18
+V rg(1,60).find(a=>rg(0,99).filter(x=>x<a).length===18)
+E Các số tự nhiên nhỏ hơn $a$ là $0; 1; 2; \ldots; a - 1$, có tất cả $a$ số. Vậy $a = 18$.
+#VD t6 MH,GQ tt
+Q Các ghế ở một hàng trong rạp phim được đánh số liên tiếp từ $1$ đến $40$. Những ghế có số tận cùng là $5$ hoặc $0$ được dán nhãn ưu tiên. Tập hợp các ghế **không** dán nhãn ưu tiên của hàng ghế đó có bao nhiêu phần tử?
+A 32
+V rg(1,40).filter(x=>x%5!==0).length
+E Các ghế được dán nhãn là $5; 10; 15; 20; 25; 30; 35; 40$, có $8$ ghế. Số ghế không dán nhãn là $40 - 8 = 32$.
+
+## gioi ADCBBCAD suy luận về phần tử của tập hợp, lập tập hợp theo điều kiện, đếm số phần tử và bài toán hai tập hợp trong thực tế.
+#VD t3 TD
+Q Cho tập hợp $A = \{2; 6; 12; 20; 30\}$. Cách viết nào sau đây mô tả đúng tập hợp $A$?
+* $A = \{x \mid x = n \cdot (n + 1),\; n ∈ ℕ^*,\; n < 6\}$
+- $A = \{x \mid x = n \cdot (n + 1),\; n ∈ ℕ,\; n < 6\}$
+- $A = \{x \mid x = n \cdot (n + 1),\; n ∈ ℕ^*,\; n < 5\}$
+- $A = \{x \mid x = 4 \cdot n - 2,\; n ∈ ℕ^*,\; n < 6\}$
+V (a=>[rg(1,5).map(n=>n*(n+1)),rg(0,5).map(n=>n*(n+1)),rg(1,4).map(n=>n*(n+1)),rg(1,5).map(n=>4*n-2)].map(b=>eqs(a,b)))([2,6,12,20,30])
+E Ta có $2 = 1 \cdot 2$; $6 = 2 \cdot 3$; $12 = 3 \cdot 4$; $20 = 4 \cdot 5$; $30 = 5 \cdot 6$ nên $n$ nhận các giá trị $1; 2; 3; 4; 5$. Phương án @2 có thêm phần tử $0$; phương án @3 thiếu số $30$; phương án @4 cho $10$ là phần tử thứ ba.
+#VD t5 TD,GQ
+Q Gọi $B$ là tập hợp các số tự nhiên có hai chữ số khác nhau được lập từ các chữ số $0; 2; 5; 7$. Số phần tử của $B$ là
+* $9$
+- $12$
+- $16$
+- $6$
+V rg(10,99).filter(x=>{const t=dig(x);return t[0]!==t[1]&&t.every(c=>[0,2,5,7].includes(c))}).length
+E Chữ số hàng chục khác $0$ nên là $2$, $5$ hoặc $7$. Với mỗi chữ số hàng chục có $3$ cách chọn chữ số hàng đơn vị: $20; 25; 27; 50; 52; 57; 70; 72; 75$. Vậy $B$ có $9$ phần tử. Phương án @2 tính cả các số bắt đầu bằng $0$.
+#TH t1 TD
+Q Cho hai tập hợp $A = \{4; 9; m\}$ và $B = \{4; 9; 15\}$. Biết $A$ có $3$ phần tử và mỗi phần tử của $A$ đều thuộc $B$. Khi đó $m$ bằng
+* $15$
+- $9$
+- $4$
+- $24$
+V [4,9,15].filter(m=>new Set([4,9,m]).size===3)[0]
+E Vì $m ∈ B$ nên $m$ là $4$, $9$ hoặc $15$. Tập hợp $A$ có $3$ phần tử khác nhau nên $m \ne 4$ và $m \ne 9$. Vậy $m = 15$.
+#VD t4 TD,GT
+Q Cho hai tập hợp $A$ và $B$ như hình vẽ bên. Gọi $T$ là tập hợp các số thuộc đúng một trong hai tập hợp $A$, $B$. Tổng các phần tử của $T$ bằng
+F {ven2:{n:['A','B'],a:['1','8'],c:['3','6'],b:['4','5','10'],o:['7']}}
+* $28$
+- $37$
+- $9$
+- $35$
+V sum(D.a.concat(D.b).map(Number))
+E Các số chỉ thuộc $A$ là $1; 8$; các số chỉ thuộc $B$ là $4; 5; 10$. Vậy $T = \{1; 4; 5; 8; 10\}$ và tổng các phần tử là $1 + 4 + 5 + 8 + 10 = 28$. Phương án @2 cộng cả hai số chung $3$ và $6$; phương án @4 cộng cả số $7$ nằm ngoài.
+#VD t1 TD
+Q Biết $a ∈ \{3; 5; 7\}$ và $a ∉ \{1; 3; 9\}$, đồng thời $a ∉ \{x ∈ ℕ \mid x < 6\}$. Khi đó $a$ bằng
+* $7$
+- $5$
+- $3$
+- $9$
+V [3,5,7].filter(a=>![1,3,9].includes(a)&&!rg(0,5).includes(a))[0]
+E Vì $a ∈ \{3; 5; 7\}$ và $a \ne 3$ nên $a = 5$ hoặc $a = 7$. Số $5$ nhỏ hơn $6$ nên bị loại. Vậy $a = 7$.
+#VD t2 TD,GQ
+Q Gọi $M$ là tập hợp các số tự nhiên có ba chữ số mà tích ba chữ số bằng $4$. Số phần tử của $M$ là
+* $6$
+- $3$
+- $4$
+- $5$
+V rg(100,999).filter(x=>dig(x).reduce((a,b)=>a*b)===4).length
+E $4 = 1 \cdot 1 \cdot 4 = 1 \cdot 2 \cdot 2$. Các số lập được là $114; 141; 411$ và $122; 212; 221$. Vậy $M$ có $6$ phần tử. Phương án @2 chỉ xét một trường hợp.
+#VD t6 MH,GQ tt
+Q Một lớp có $36$ học sinh, trong đó $20$ bạn biết bơi, $18$ bạn biết đi xe đạp và $6$ bạn không biết cả hai. Tập hợp các bạn vừa biết bơi vừa biết đi xe đạp có bao nhiêu phần tử?
+* $8$
+- $2$
+- $30$
+- $14$
+V 20+18-(36-6)
+E Số bạn biết ít nhất một trong hai kĩ năng là $36 - 6 = 30$. Nếu lấy $20 + 18 = 38$ thì các bạn biết cả hai được tính hai lần, nên số bạn biết cả hai là $38 - 30 = 8$. Phương án @2 lấy $38 - 36$, quên trừ $6$ bạn không biết cả hai.
+#VD t6 MH,TD tt
+Q Để mở két sắt, bác Tư nhớ mã số là một số có hai chữ số, thuộc tập hợp các số lớn hơn $40$ và nhỏ hơn $70$, có chữ số hàng đơn vị lớn hơn chữ số hàng chục là $3$. Tập hợp các mã số có thể có là
+* $\{47; 58; 69\}$
+- $\{47; 58\}$
+- $\{41; 52; 63\}$
+- $\{36; 47; 58; 69\}$
+V (m=>[[47,58,69],[47,58],[41,52,63],[36,47,58,69]].map(a=>eqs(a,m)))(rg(41,69).filter(x=>dig(x)[1]-dig(x)[0]===3))
+E Chữ số hàng chục là $4$, $5$ hoặc $6$. Chữ số hàng đơn vị tương ứng là $7$, $8$, $9$. Ta được $47; 58; 69$. Số $36$ nhỏ hơn $40$; phương án @3 lấy hàng chục lớn hơn hàng đơn vị $3$.
+#VD t5 TD,GQ
+Q Cho tập hợp $S = \{x \mid x = 3 \cdot k + 2,\; k ∈ ℕ,\; x < 50\}$. Xét tính đúng sai của các khẳng định sau:
++ $2$ là phần tử nhỏ nhất của $S$. || Với $k = 0$ thì $x = 3 \cdot 0 + 2 = 2$, đây là giá trị nhỏ nhất.
++ $35 ∈ S$. || $35 = 3 \cdot 11 + 2$ và $35 < 50$.
+- $S$ có $17$ phần tử. || $S = \{2; 5; 8; \ldots; 47\}$ có $(47 - 2) : 3 + 1 = 16$ phần tử.
++ Có đúng $8$ số chẵn thuộc $S$. || Các số chẵn trong $S$ là $2; 8; 14; 20; 26; 32; 38; 44$, có $8$ số.
+V (s=>[Math.min(...s)===2,s.includes(35),s.length===17,s.filter(x=>x%2===0).length===8])(rg(0,40).map(k=>3*k+2).filter(x=>x<50))
+#VD t6 MH,GQ tt
+Q Lớp 6A có $40$ học sinh, mỗi bạn đều đăng kí ít nhất một trong hai môn Bơi lội và Cầu lông. Có $25$ bạn đăng kí Bơi lội, $22$ bạn đăng kí Cầu lông. Xét tính đúng sai của các khẳng định sau:
+- Số bạn đăng kí cả hai môn là $3$ bạn. || $25 + 22 = 47$, vượt quá số học sinh cả lớp $47 - 40 = 7$. Vậy có $7$ bạn đăng kí cả hai môn.
++ Có $18$ bạn chỉ đăng kí Bơi lội. || $25 - 7 = 18$ (bạn).
+- Có $22$ bạn chỉ đăng kí Cầu lông. || $22 - 7 = 15$ (bạn); $22$ là tổng số bạn đăng kí Cầu lông, kể cả các bạn đăng kí cả hai môn.
++ Số bạn chỉ đăng kí một môn là $33$ bạn. || $18 + 15 = 33$ (bạn), hoặc $40 - 7 = 33$ (bạn).
+V (c=>[c===3,25-c===18,22-c===22,40-c===33])(25+22-40)
+#TH t2 TD
+Q Tập hợp $P$ gồm các chữ số của số $20 052 026$ (mỗi chữ số chỉ viết một lần). Tính tổng các phần tử của $P$.
+A 13
+V sum([...new Set(dig(20052026))])
+E Các chữ số khác nhau là $2; 0; 5; 6$ nên $P = \{0; 2; 5; 6\}$. Tổng các phần tử là $0 + 2 + 5 + 6 = 13$.
+#VD t3 TD,GQ
+Q Biết tập hợp $\{x ∈ ℕ \mid 7 < x < n\}$ có đúng $25$ phần tử, với $n$ là số tự nhiên. Tìm $n$.
+A 33
+V rg(8,99).find(n=>rg(8,200).filter(x=>x<n).length===25)
+E Phần tử nhỏ nhất là $8$. Tập hợp có $25$ phần tử là các số tự nhiên liên tiếp nên phần tử lớn nhất là $8 + 24 = 32$. Vậy $n = 33$.
+#VDC t5 TD,GQ
+Q Có bao nhiêu số tự nhiên có hai chữ số **không** chứa chữ số $3$?
+A 72
+V rg(10,99).filter(x=>!dig(x).includes(3)).length
+E Có $90$ số có hai chữ số. Các số có chữ số hàng chục là $3$: từ $30$ đến $39$, có $10$ số. Các số có chữ số hàng đơn vị là $3$: $13; 23; 33; \ldots; 93$, có $9$ số. Số $33$ được tính hai lần nên có $10 + 9 - 1 = 18$ số chứa chữ số $3$. Vậy có $90 - 18 = 72$ số.
+#VDC t6 MH,GQ tt
+Q Một nhà sách phát phiếu quà tặng đánh số liên tiếp từ $1$ đến $100$. Phiếu có số chia hết cho $5$ được tặng bút, phiếu có số chia hết cho $7$ được tặng vở, phiếu thoả mãn cả hai điều kiện được tặng cả bút và vở. Có bao nhiêu phiếu **không** được tặng gì?
+A 68
+V rg(1,100).filter(x=>x%5!==0&&x%7!==0).length
+E Số phiếu tặng bút: $5; 10; \ldots; 100$, có $20$ phiếu. Số phiếu tặng vở: $7; 14; \ldots; 98$, có $14$ phiếu. Phiếu được tặng cả hai là $35$ và $70$, có $2$ phiếu. Số phiếu có quà là $20 + 14 - 2 = 32$, số phiếu không có quà là $100 - 32 = 68$.

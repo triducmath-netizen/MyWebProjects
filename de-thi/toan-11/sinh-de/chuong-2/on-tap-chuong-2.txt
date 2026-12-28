@@ -1,0 +1,314 @@
+@chapter Chương II. Dãy số. Cấp số cộng và cấp số nhân
+@topic Ôn tập Chương II. Dãy số. Cấp số cộng và cấp số nhân
+@file on-tap-chuong-2
+@slug on-tap-chuong-2
+@hinh on-tap-chuong-2
+@t1 Dãy số | Cách cho dãy số, dãy số tăng, giảm, bị chặn
+@t2 Cấp số cộng | Nhận biết, công sai và số hạng tổng quát của cấp số cộng
+@t3 Cấp số nhân | Nhận biết, công bội và số hạng tổng quát của cấp số nhân
+@t4 Tổng của n số hạng đầu | Tổng của n số hạng đầu của cấp số cộng, cấp số nhân
+@t5 Kết hợp cấp số cộng và cấp số nhân | Bài toán liên quan đồng thời đến cấp số cộng và cấp số nhân
+@t6 Bài toán thực tế | Vận dụng dãy số, cấp số cộng, cấp số nhân vào thực tiễn
+
+## tb CDABADBC nhận biết dãy số, cấp số cộng, cấp số nhân, số hạng tổng quát và tổng, bài toán chậu hoa, cầu thang và phân chia tế bào.
+#NB t1 GQ bm
+Q Cho dãy số $(u_n)$ với $u_n = n^2 + 1$. Số hạng thứ ba của dãy số bằng
+* $10$
+- $7$
+- $5$
+- $16$
+V 3**2+1
+E Ta có $u_3 = 3^2 + 1 = 10$. Phương án @2 lấy nhầm $3^2$ thành $3 \cdot 2$; phương án @3 là $u_2$.
+#NB t2 GQ
+Q Cấp số cộng $(u_n)$ có $u_1 = 4$ và $u_2 = 1$. Công sai của cấp số cộng là
+* $-3$
+- $3$
+- $\dfrac{1}{4}$
+- $5$
+V [-3,3,1/4,5].map(d=>4+d===1)
+E Công sai là $d = u_2 - u_1 = 1 - 4 = -3$. Phương án @2 lấy hiệu theo thứ tự ngược lại.
+#NB t3 TD
+Q Dãy số cho bởi hệ thức truy hồi nào sau đây là cấp số nhân?
+* $u_1 = 3$, $u_n = 2u_{n-1}$ với $n \ge 2$
+- $u_1 = 3$, $u_n = u_{n-1} + 2$ với $n \ge 2$
+- $u_1 = 3$, $u_n = u_{n-1}^2$ với $n \ge 2$
+- $u_1 = 3$, $u_n = 2u_{n-1} + 1$ với $n \ge 2$
+V [x=>2*x,x=>x+2,x=>x*x,x=>2*x+1].map(f=>{const a=f(3),b=f(a);return ok(a/3,b/a)})
+E Cấp số nhân có hệ thức truy hồi dạng $u_n = u_{n-1} \cdot q$ với $q$ không đổi. Dãy số ở phương án @1 có $q = 2$. Dãy số ở phương án @2 là cấp số cộng.
+#TH t1 TD
+Q Dãy số $1; \dfrac{1}{3}; \dfrac{1}{9}; \dfrac{1}{27}; \ldots$ (số hạng sau bằng một phần ba số hạng liền trước nó) có số hạng tổng quát là
+* $u_n = \left(\dfrac{1}{3}\right)^{n-1}$
+- $u_n = \left(\dfrac{1}{3}\right)^n$
+- $u_n = \dfrac{1}{3n}$
+- $u_n = \dfrac{(-1)^n}{3^{n-1}}$
+V [n=>3**(1-n),n=>3**(-n),n=>1/3/n,n=>(-1)**n/3**(n-1)].map(f=>[1,1/3,1/9,1/27].every((v,i)=>ok(f(i+1),v)))
+E Dãy số là cấp số nhân có $u_1 = 1$, $q = \dfrac{1}{3}$ nên $u_n = \left(\dfrac{1}{3}\right)^{n-1}$. Phương án @2 cho $u_1 = \dfrac{1}{3}$.
+#TH t2 TD
+Q Cho dãy số $(u_n)$ với $u_n = 5n - 2$. Khẳng định nào sau đây đúng?
+* $(u_n)$ là cấp số cộng với công sai $d = 5$
+- $(u_n)$ là cấp số cộng với công sai $d = -2$
+- $(u_n)$ là cấp số nhân với công bội $q = 5$
+- $(u_n)$ là cấp số cộng với số hạng đầu $u_1 = -2$
+V (f=>[f(3)-f(2)===5&&f(2)-f(1)===5,f(2)-f(1)===-2,f(2)/f(1)===5,f(1)===-2])(n=>5*n-2)
+E Ta có $u_n - u_{n-1} = (5n - 2) - [5(n - 1) - 2] = 5$ nên $(u_n)$ là cấp số cộng với công sai $d = 5$ và số hạng đầu $u_1 = 3$.
+#TH t4 GQ
+Q Tổng của $50$ số tự nhiên lẻ đầu tiên bằng
+* $2500$
+- $2550$
+- $5000$
+- $2401$
+V [...Array(50)].reduce((s,_,i)=>s+2*i+1,0)
+E Các số tự nhiên lẻ $1; 3; 5; \ldots$ lập thành cấp số cộng có $u_1 = 1$, $d = 2$ nên $S_{50} = \dfrac{50}{2}(2 \cdot 1 + 49 \cdot 2) = 2500$. Phương án @2 là tổng $50$ số chẵn dương đầu tiên; phương án @4 là $S_{49}$.
+#TH t3 GQ
+Q Cấp số nhân $(u_n)$ có $u_1 = 2$ và $u_4 = 54$. Số hạng $u_6$ bằng
+* $486$
+- $162$
+- $1458$
+- $88$
+V 2*3**5
+E Ta có $q^3 = \dfrac{54}{2} = 27$ nên $q = 3$. Vậy $u_6 = 2 \cdot 3^5 = 486$. Phương án @2 là $u_5$, phương án @3 là $u_7$.
+#TH t6 MH tt
+Q Để trang trí lễ hội, người ta xếp $12$ hàng chậu hoa. Hàng đầu có $5$ chậu, mỗi hàng sau nhiều hơn hàng liền trước $2$ chậu. Số chậu hoa đã xếp là
+* $192$
+- $204$
+- $27$
+- $180$
+V [...Array(12)].reduce((s,_,i)=>s+5+2*i,0)
+E Số chậu ở các hàng lập thành cấp số cộng có $u_1 = 5$, $d = 2$. Hàng cuối có $u_{12} = 5 + 11 \cdot 2 = 27$ (chậu). Tổng số chậu là $S_{12} = \dfrac{12(5 + 27)}{2} = 192$. Phương án @3 là số chậu ở hàng cuối.
+#TH t5 TD,GQ
+Q Dãy số $(u_n)$ có $u_1 = 3$ và $u_2 = 6$. Xét tính đúng sai của các khẳng định sau:
++ Nếu $(u_n)$ là cấp số cộng thì công sai bằng $3$. || $d = u_2 - u_1 = 3$.
+- Nếu $(u_n)$ là cấp số nhân thì $u_4 = 12$. || $q = \dfrac{6}{3} = 2$ nên $u_4 = 3 \cdot 2^3 = 24$. Giá trị $12$ là $u_4$ khi $(u_n)$ là cấp số cộng.
++ Nếu $(u_n)$ là cấp số cộng thì tổng $10$ số hạng đầu bằng $165$. || $S_{10} = \dfrac{10}{2}(2 \cdot 3 + 9 \cdot 3) = 165$.
++ Nếu $(u_n)$ là cấp số nhân thì tổng $5$ số hạng đầu bằng $93$. || $S_5 = \dfrac{3(1 - 2^5)}{1 - 2} = 93$.
+V [6-3===3,3*2**3===12,[...Array(10)].reduce((s,_,i)=>s+3+3*i,0)===165,3+6+12+24+48===93]
+#TH t6 MH,GQ tt
+Q Mặt sàn tầng một của một ngôi nhà cao hơn mặt sân $0,4$ m. Cầu thang từ tầng một lên tầng hai gồm $21$ bậc, mỗi bậc cao $17$ cm, bậc trên cùng ngang với mặt sàn tầng hai (hình bên minh hoạ vài bậc đầu). Gọi $h_n$ (m) là độ cao của bậc thứ $n$ so với mặt sân. Xét tính đúng sai của các khẳng định sau:
+F {u:56,p:{a:[-0.6,0],b:[5.6,0],c:[0.8,0],d:[0.8,0.8],e:[2,0.8],f:[2,1.25],g:[2.75,1.25],h:[2.75,1.7],i:[3.5,1.7],j:[3.5,2.15],k:[4.25,2.15],l:[4.25,2.6],m:[5,2.6]},sg:['a b','c d','d e','e f','f g','g h','h i','i j','j k','k l','l m'],tx:[[0.3,0.4,'0,4 m'],[1.55,1.05,'17 cm'],[2.2,0.5,'sàn tầng một'],[0,-0.25,'mặt sân']]}
++ $h_1 = 0,57$. || Bậc thứ nhất cao hơn sàn tầng một $17$ cm $= 0,17$ m nên $h_1 = 0,4 + 0,17 = 0,57$ (m).
++ $h_n = 0,4 + 0,17n$. || $(h_n)$ là cấp số cộng có $h_1 = 0,57$, $d = 0,17$ nên $h_n = 0,57 + 0,17(n - 1) = 0,4 + 0,17n$.
+- Bậc thứ $10$ cao hơn mặt sân $1,93$ m. || $h_{10} = 0,4 + 1,7 = 2,1$ (m).
++ Mặt sàn tầng hai cao hơn mặt sân $3,97$ m. || $h_{21} = 0,4 + 0,17 \cdot 21 = 3,97$ (m).
+V (h=>[ok(h(1),0.57),ok(h(2)-h(1),0.17),ok(h(10),1.93),ok(h(21),3.97)])(n=>0.4+0.17*n)
+#TH t2 GQ
+Q Tìm $x$ để ba số $x - 1$; $3x$; $4x + 5$ theo thứ tự đó lập thành một cấp số cộng.
+A 4
+V ints(x=>2*3*x===x-1+4*x+5)[0]
+E Ba số lập thành cấp số cộng khi $2 \cdot 3x = (x - 1) + (4x + 5) \Leftrightarrow 6x = 5x + 4 \Leftrightarrow x = 4$. Khi đó ba số là $3; 12; 21$.
+#TH t4 GQ
+Q Cần lấy tổng của bao nhiêu số hạng đầu của cấp số nhân $5; 10; 20; \ldots$ để được kết quả bằng $315$?
+A 6
+V ints(n=>n>0&&5*(2**n-1)===315)[0]
+E Ta có $u_1 = 5$, $q = 2$ nên $S_n = \dfrac{5(1 - 2^n)}{1 - 2} = 5(2^n - 1)$. Từ $5(2^n - 1) = 315$ suy ra $2^n = 64 = 2^6$, $n = 6$.
+#VD t5 GQ
+Q Ba số lập thành một cấp số cộng tăng và có tổng bằng $15$. Nếu lần lượt cộng thêm $1$; $1$; $4$ vào ba số đó thì được ba số lập thành một cấp số nhân. Tìm số lớn nhất trong ba số ban đầu.
+A 8
+V ints(d=>d>0&&36===(6-d)*(9+d)).map(d=>5+d)[0]
+E Gọi ba số là $5 - d$; $5$; $5 + d$ $(d > 0)$ vì số ở giữa bằng $15 : 3 = 5$. Sau khi cộng thêm được $6 - d$; $6$; $9 + d$. Ta có $6^2 = (6 - d)(9 + d) \Leftrightarrow d^2 + 3d - 18 = 0$, suy ra $d = 3$ (loại $d = -6$). Ba số là $2; 5; 8$, số lớn nhất là $8$.
+#VD t6 MH,GQ tt
+Q Một loại tế bào cứ $20$ phút phân đôi một lần. Ban đầu có $3$ tế bào. Sau ít nhất bao nhiêu giờ thì có từ $10\,000$ tế bào trở lên?
+A 4
+V ints(n=>n>0&&3*2**n>=10000)[0]*20/60
+E Sau $n$ lần phân đôi có $3 \cdot 2^n$ tế bào. Ta có $3 \cdot 2^{11} = 6144 < 10\,000$ và $3 \cdot 2^{12} = 12\,288 \ge 10\,000$ nên cần $12$ lần phân đôi, tức là $12 \cdot 20 = 240$ phút $= 4$ giờ.
+
+## kha BCADACDB khẳng định về dãy số bị chặn, tìm số hạng của hai loại cấp số, ba số vừa thuộc cấp số cộng vừa thuộc cấp số nhân, tổng, bài toán lương theo quý, doanh thu hai công ty và con lắc.
+#NB t1 TD
+Q Khẳng định nào sau đây sai?
+* Mọi dãy số bị chặn đều là dãy số tăng hoặc dãy số giảm
+- Mọi dãy số tăng đều bị chặn dưới
+- Mọi dãy số giảm đều bị chặn trên
+- Mọi dãy số không đổi đều bị chặn
+E Dãy số $u_n = (-1)^n$ bị chặn vì $-1 \le u_n \le 1$ nhưng không tăng và không giảm nên khẳng định ở phương án @1 sai. Dãy số tăng luôn có $u_n \ge u_1$, dãy số giảm luôn có $u_n \le u_1$ nên các khẳng định còn lại đúng.
+#TH t1 TD
+Q Cho dãy số $(u_n)$ với $u_n = \dfrac{(-1)^n}{n}$. Khẳng định nào sau đây đúng?
+* $(u_n)$ bị chặn, không tăng và không giảm
+- $(u_n)$ là dãy số giảm và bị chặn
+- $(u_n)$ là dãy số tăng và bị chặn
+- $(u_n)$ không bị chặn
+V (f=>{const a=[1,2,3,4,5].map(f),b=[...Array(200)].every((_,i)=>Math.abs(f(i+1))<=1),t=a.every((x,i)=>!i||x>a[i-1]),g=a.every((x,i)=>!i||x<a[i-1]);return [b&&!t&&!g,g,t,!b]})(n=>(-1)**n/n)
+E Ta có $|u_n| = \dfrac{1}{n} \le 1$ nên $-1 \le u_n \le 1$, dãy số bị chặn. Mặt khác $u_1 = -1 < u_2 = \dfrac{1}{2}$ và $u_2 = \dfrac{1}{2} > u_3 = -\dfrac{1}{3}$ nên dãy số không tăng, không giảm.
+#TH t2 GQ
+Q Cấp số cộng $(u_n)$ có $u_4 = 11$ và $u_9 = 26$. Số hạng $u_{30}$ bằng
+* $89$
+- $92$
+- $86$
+- $90$
+V 11+26*3
+E Ta có $5d = u_9 - u_4 = 15$ nên $d = 3$, $u_1 = 11 - 9 = 2$. Vậy $u_{30} = 2 + 29 \cdot 3 = 89$. Phương án @2 lấy $u_1 + 30d$; phương án @4 lấy $30d$.
+#TH t3 GQ
+Q Cấp số nhân $(u_n)$ có $u_3 = 12$ và $u_6 = -96$. Số hạng $u_5$ bằng
+* $48$
+- $-48$
+- $-24$
+- $24$
+V 12*(-2)**2
+E Ta có $q^3 = \dfrac{-96}{12} = -8$ nên $q = -2$. Vậy $u_5 = u_3 \cdot q^2 = 12 \cdot 4 = 48$. Phương án @3 là $u_4$; phương án @2 lấy nhầm dấu.
+#VD t5 TD,GQ
+Q Ba số khác nhau $a$, $b$, $c$ theo thứ tự đó lập thành một cấp số cộng; đồng thời $b$, $a$, $c$ theo thứ tự đó lập thành một cấp số nhân. Công bội của cấp số nhân bằng
+* $-2$
+- $2$
+- $1$
+- $-\dfrac{1}{2}$
+V [-2,2,1,-1/2].map(q=>q!==1&&ok(2,q+q*q))
+E Gọi công bội là $q$ thì $a = bq$, $c = bq^2$ ($b \ne 0$ vì nếu $b = 0$ thì ba số bằng nhau). Từ $a + c = 2b$ suy ra $bq + bq^2 = 2b \Leftrightarrow q^2 + q - 2 = 0 \Leftrightarrow q = 1$ hoặc $q = -2$. Vì ba số khác nhau nên $q = -2$. Phương án @3 cho ba số bằng nhau.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có $S_n = n^2 + 4n$ với mọi $n \in \mathbb{N}^*$. Tổng $u_{11} + u_{12} + \ldots + u_{20}$ bằng
+* $340$
+- $480$
+- $335$
+- $300$
+V (S=>S(20)-S(10))(n=>n*n+4*n)
+E Tổng cần tính bằng $S_{20} - S_{10} = (400 + 80) - (100 + 40) = 340$. Phương án @2 là $S_{20}$.
+#VD t4 TD,GQ
+Q Cấp số nhân $(u_n)$ có công bội $q > 0$, $S_4 = 15$ và $S_8 = 255$. Số hạng đầu $u_1$ bằng
+* $1$
+- $2$
+- $3$
+- $\dfrac{1}{2}$
+V [1,2,3,1/2].map(a=>[1.5,2,2.5,3].some(q=>ok(a*(q**4-1)/(q-1),15)&&ok(a*(q**8-1)/(q-1),255)))
+E Nếu $q = 1$ thì $S_8 = 2S_4$, không thỏa mãn. Với $q \ne 1$, $\dfrac{S_8}{S_4} = \dfrac{1 - q^8}{1 - q^4} = 1 + q^4 = 17$ nên $q^4 = 16$, mà $q > 0$ nên $q = 2$. Từ $S_4 = u_1(1 + 2 + 4 + 8) = 15$ suy ra $u_1 = 1$.
+#VD t6 MH,GQ tt
+Q Một công nhân được nhận lương $5$ triệu đồng mỗi tháng trong quý đầu tiên. Sau mỗi quý ($3$ tháng), lương tháng tăng thêm $0,5$ triệu đồng. Tổng số tiền lương người đó nhận được sau $3$ năm làm việc là
+* $279$ triệu đồng
+- $93$ triệu đồng
+- $288$ triệu đồng
+- $180$ triệu đồng
+V [279,93,288,180].map(v=>ok(v,3*[...Array(12)].reduce((s,_,i)=>s+5+0.5*i,0)))
+E Trong $3$ năm có $12$ quý. Lương tháng ở các quý lập thành cấp số cộng có $u_1 = 5$, $d = 0,5$, tổng $12$ số hạng là $\dfrac{12}{2}(2 \cdot 5 + 11 \cdot 0,5) = 93$. Mỗi quý có $3$ tháng nên tổng lương là $3 \cdot 93 = 279$ (triệu đồng). Phương án @2 quên nhân với $3$; phương án @4 không tính phần tăng lương.
+#VD t5 TD,GQ
+Q Cho cấp số cộng $(u_n)$ có $u_1 = 2$, công sai $d = 4$ và cấp số nhân $(v_n)$ có $v_1 = 2$, công bội $q = 2$. Xét tính đúng sai của các khẳng định sau:
++ $u_{10} = 38$. || $u_{10} = 2 + 9 \cdot 4 = 38$.
++ $v_{10} = 1024$. || $v_{10} = 2 \cdot 2^9 = 2^{10} = 1024$.
+- Có đúng ba giá trị của $n$ để $u_n > v_n$. || $u_n = 4n - 2$, $v_n = 2^n$. Với $n = 1; 2; 3; 4$ có $2 = 2$; $6 > 4$; $10 > 8$; $14 < 16$. Từ $n = 4$ trở đi, $v_n$ tăng thêm ít nhất $16$ mỗi lần còn $u_n$ chỉ tăng $4$ nên $u_n < v_n$. Chỉ có hai giá trị $n = 2$, $n = 3$.
++ Tổng $n$ số hạng đầu của $(u_n)$ bằng $2n^2$. || $S_n = \dfrac{n(2 + 4n - 2)}{2} = 2n^2$.
+V ((u,v)=>[u(10)===38,v(10)===1024,cnt(n=>n>0&&n<50&&u(n)>v(n))===3,[1,5,9].every(n=>n*(u(1)+u(n))/2===2*n*n)])(n=>4*n-2,n=>2**n)
+#VD t6 MH,GQ tt
+Q Năm thứ nhất, công ty A đạt doanh thu $8$ tỉ đồng, mỗi năm sau tăng thêm $1$ tỉ đồng so với năm liền trước. Cũng trong năm đó, công ty B đạt doanh thu $2$ tỉ đồng, mỗi năm sau gấp $1,5$ lần năm liền trước. Xét tính đúng sai của các khẳng định sau:
++ Doanh thu năm thứ $5$ của công ty A là $12$ tỉ đồng. || Doanh thu của A lập thành cấp số cộng có $u_1 = 8$, $d = 1$ nên $u_5 = 12$ (tỉ đồng).
++ Doanh thu năm thứ $4$ của công ty B là $6,75$ tỉ đồng. || Doanh thu của B lập thành cấp số nhân có $v_1 = 2$, $q = 1,5$ nên $v_4 = 2 \cdot 1,5^3 = 6,75$ (tỉ đồng).
++ Năm đầu tiên công ty B có doanh thu cao hơn công ty A là năm thứ $6$. || Doanh thu của B các năm là $2; 3; 4,5; 6,75; 10,125; 15,1875$; của A là $8; 9; 10; 11; 12; 13$ (tỉ đồng).
+- Tổng doanh thu trong $6$ năm đầu của công ty B lớn hơn của công ty A. || Tổng của A là $\dfrac{6(8 + 13)}{2} = 63$; tổng của B là $\dfrac{2(1 - 1,5^6)}{1 - 1,5} \approx 41,6$ (tỉ đồng), nhỏ hơn.
+V ((a,b)=>[a(5)===12,ok(b(4),6.75),ints(n=>n>0&&b(n)>a(n))[0]===6,[1,2,3,4,5,6].reduce((s,n)=>s+b(n)-a(n),0)>0])(n=>7+n,n=>2*1.5**(n-1))
+#TH t1 GQ
+Q Cho dãy số $(u_n)$ với $u_n = \dfrac{3n + 1}{n + 1}$. Số $2,8$ là số hạng thứ mấy của dãy số?
+A 9
+V ints(n=>n>0&&ok((3*n+1)/(n+1),2.8))[0]
+E Ta có $\dfrac{3n + 1}{n + 1} = 2,8 \Leftrightarrow 3n + 1 = 2,8n + 2,8 \Leftrightarrow 0,2n = 1,8 \Leftrightarrow n = 9$.
+#TH t2 GQ
+Q Viết thêm $6$ số vào giữa hai số $3$ và $24$ để được một cấp số cộng có $8$ số hạng. Tính tổng của $6$ số viết thêm.
+A 81
+V 6+9+12+15+18+21
+E Cấp số cộng có $u_1 = 3$, $u_8 = 24$ nên $d = \dfrac{24 - 3}{7} = 3$. Tổng $8$ số hạng là $\dfrac{8(3 + 24)}{2} = 108$ nên tổng $6$ số viết thêm là $108 - 3 - 24 = 81$.
+#VD t3 TD,GQ
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 5$, $u_n = u_{n-1} + 2^{n-1}$ với $n \ge 2$. Tìm $u_{10}$.
+A 1027
+V (()=>{let u=5;for(let n=2;n<=10;n++)u+=2**(n-1);return u})()
+E Ta có $u_{10} = u_1 + \left(2 + 2^2 + \ldots + 2^9\right)$. Tổng trong ngoặc là tổng $9$ số hạng đầu của cấp số nhân có số hạng đầu $2$, công bội $2$, bằng $\dfrac{2(1 - 2^9)}{1 - 2} = 1022$. Vậy $u_{10} = 5 + 1022 = 1027$.
+#VD t6 MH,GQ tt
+Q Một con lắc dao động tắt dần do sức cản của không khí. Lần đầu tiên, đầu con lắc quét một cung dài $64$ cm; mỗi lần sau, cung quét được dài bằng $\dfrac{3}{4}$ cung ở lần liền trước (hình bên). Tính tổng độ dài các cung đầu con lắc quét được trong $4$ lần đầu tiên (đơn vị: cm).
+F {u:46,cv:[{x:'4*Math.sin(t)',y:'4-4*Math.cos(t)',a:-0.75,b:0.75}],p:{I:[0,4,'n'],A:[-2.7266,1.0732],B:[2.7266,1.0732],M:[0,0]},sg:['I A'],ds:['I M','I B'],tx:[[0,-0.4,'cung quét lần đầu dài 64 cm']]}
+A 175
+V 64+48+36+27
+E Độ dài các cung lập thành cấp số nhân có $u_1 = 64$, $q = \dfrac{3}{4}$. Tổng độ dài $4$ cung đầu là $S_4 = \dfrac{64\left[1 - \left(\frac{3}{4}\right)^4\right]}{1 - \frac{3}{4}} = 256 \cdot \dfrac{175}{256} = 175$ (cm).
+
+## gioi DBADCACB số hạng lớn nhất, ba số hạng của cấp số cộng lập thành cấp số nhân, tổng có loại trừ, tổng rút gọn được, bài toán trả góp, lối đi xoắn ốc và bơm chân không.
+#TH t1 GQ,TD
+Q Số hạng lớn nhất của dãy số $(u_n)$ với $u_n = 7n - n^2$ bằng
+* $12$
+- $12,25$
+- $10$
+- $6$
+V Math.max(...[...Array(30)].map((_,i)=>7*(i+1)-(i+1)**2))
+E Ta có $u_{n+1} - u_n = 7 - (2n + 1) = 6 - 2n$, dương khi $n < 3$, bằng $0$ khi $n = 3$, âm khi $n > 3$. Vậy số hạng lớn nhất là $u_3 = u_4 = 12$. Phương án @2 là giá trị lớn nhất của hàm số bậc hai $y = 7x - x^2$ (tại $x = 3,5$), nhưng $n$ phải là số nguyên dương.
+#VD t5 TD,GQ
+Q Cấp số cộng $(u_n)$ có công sai $d \ne 0$ và các số hạng $u_1$, $u_2$, $u_5$ theo thứ tự đó lập thành một cấp số nhân. Công bội của cấp số nhân đó bằng
+* $3$
+- $2$
+- $4$
+- $\dfrac{1}{3}$
+V [3,2,4,1/3].map(q=>ok(1+(q-1),q)&&ok(1+4*(q-1),q*q)&&q!==1)
+E Ta có $u_2^2 = u_1 \cdot u_5 \Leftrightarrow (u_1 + d)^2 = u_1(u_1 + 4d) \Leftrightarrow d^2 = 2u_1d$. Vì $d \ne 0$ nên $d = 2u_1$. Do đó $u_2 = 3u_1$ và công bội là $\dfrac{u_2}{u_1} = 3$.
+#VD t3 TD,GQ
+Q Cấp số nhân $(u_n)$ gồm các số hạng dương có $S_3 = 13u_1$. Tỉ số $\dfrac{u_5}{u_2}$ bằng
+* $27$
+- $9$
+- $64$
+- $81$
+V (q=>q>0&&1+q+q*q===13?q**3:NaN)(3)
+E Ta có $S_3 = u_1(1 + q + q^2) = 13u_1$ và $u_1 > 0$ nên $q^2 + q - 12 = 0$, suy ra $q = 3$ (loại $q = -4$ vì các số hạng dương). Vậy $\dfrac{u_5}{u_2} = q^3 = 27$. Phương án @3 xuất hiện khi lấy $|q| = 4$.
+#VD t2 TD,GQ
+Q Một cấp số cộng có $20$ số hạng. Tổng các số hạng ở vị trí lẻ $(u_1, u_3, \ldots, u_{19})$ bằng $200$, tổng các số hạng ở vị trí chẵn $(u_2, u_4, \ldots, u_{20})$ bằng $240$. Công sai của cấp số cộng bằng
+* $4$
+- $40$
+- $2$
+- $20$
+V [4,40,2,20].find(d=>{const a=(200-90*d)/10;return ok([...Array(10)].reduce((s,_,i)=>s+a+(2*i+1)*d,0),240)})
+E Có $10$ cặp số hạng $(u_1; u_2)$, $(u_3; u_4)$, …, $(u_{19}; u_{20})$, trong mỗi cặp số hạng sau hơn số hạng trước $d$. Do đó $240 - 200 = 10d$, suy ra $d = 4$. Phương án @3 chia nhầm cho $20$.
+#VD t4 TD,GQ
+Q Tổng của tất cả các số nguyên dương không vượt quá $200$ và không chia hết cho $5$ bằng
+M phải lấy hiệu của hai tổng cấp số cộng
+* $16000$
+- $20100$
+- $4100$
+- $16200$
+V (S=>S)([...Array(200)].map((_,i)=>i+1).filter(x=>x%5).reduce((a,b)=>a+b))
+E Tổng các số từ $1$ đến $200$ là $\dfrac{200 \cdot 201}{2} = 20\,100$. Các số chia hết cho $5$ là $5; 10; \ldots; 200$, có $40$ số, tổng bằng $\dfrac{40(5 + 200)}{2} = 4100$. Vậy tổng cần tìm là $20\,100 - 4100 = 16\,000$.
+#TH t3 TD
+Q Cho cấp số nhân $(u_n)$ gồm các số hạng dương với công bội $q \ne 1$. Dãy số nào sau đây không phải là cấp số nhân?
+* $(a_n)$ với $a_n = u_n + 3$
+- $(b_n)$ với $b_n = 3u_n$
+- $(c_n)$ với $c_n = u_n^2$
+- $(d_n)$ với $d_n = \dfrac{1}{u_n}$
+V [x=>x+3,x=>3*x,x=>x*x,x=>1/x].map(g=>!ok(g(6)/g(2),g(18)/g(6)))
+E Các dãy số $(b_n)$, $(c_n)$, $(d_n)$ lần lượt là cấp số nhân với công bội $q$, $q^2$, $\dfrac{1}{q}$. Với $(a_n)$, nếu là cấp số nhân thì $(u_2 + 3)^2 = (u_1 + 3)(u_3 + 3)$; vì $u_2^2 = u_1u_3$ nên $2u_2 = u_1 + u_3$, tức là $u_1(q - 1)^2 = 0$, vô lí vì $u_1 > 0$ và $q \ne 1$.
+#VD t6 MH,GQ tt
+Q Anh Dũng vay $100$ triệu đồng với lãi suất $1\%$ mỗi tháng tính trên số tiền còn nợ. Cuối mỗi tháng, bắt đầu từ tháng đầu tiên, anh trả cùng một số tiền $X$ (triệu đồng) và trả hết nợ sau đúng $12$ tháng. Giá trị của $X$ là
+* $X = \dfrac{1,01^{12}}{1,01^{12} - 1}$
+- $X = \dfrac{100 \cdot 1,01^{12}}{12}$
+- $X = \dfrac{1,01^{11}}{1,01^{12} - 1}$
+- $X = \dfrac{1}{1,01^{12} - 1}$
+V (q=>[q**12/(q**12-1),100*q**12/12,q**11/(q**12-1),1/(q**12-1)].map(X=>{let a=100;for(let i=0;i<12;i++)a=a*q-X;return Math.abs(a)<1e-8}))(1.01)
+E Gọi $A_n$ là số tiền còn nợ sau tháng thứ $n$ thì $A_n = 1,01A_{n-1} - X$, $A_0 = 100$. Suy ra $A_{12} = 100 \cdot 1,01^{12} - X\left(1 + 1,01 + \ldots + 1,01^{11}\right) = 100 \cdot 1,01^{12} - X \cdot \dfrac{1,01^{12} - 1}{0,01}$. Từ $A_{12} = 0$ được $X = \dfrac{100 \cdot 0,01 \cdot 1,01^{12}}{1,01^{12} - 1} = \dfrac{1,01^{12}}{1,01^{12} - 1}$ (khoảng $8,88$ triệu đồng).
+#VD t2 TD,GQ
+Q Biết phương trình $x^3 - 9x^2 + 23x - m = 0$ có ba nghiệm phân biệt lập thành một cấp số cộng. Giá trị của $m$ bằng
+* $15$
+- $27$
+- $-15$
+- $9$
+V [15,27,-15,9].find(m=>[1,3,5].every(x=>x**3-9*x*x+23*x-m===0))
+E Gọi ba nghiệm là $a - d$, $a$, $a + d$. Khi đó $x^3 - 9x^2 + 23x - m = (x - a + d)(x - a)(x - a - d)$. So sánh hệ số của $x^2$ được $3a = 9$, $a = 3$. Thay $x = 3$: $27 - 81 + 69 - m = 0$, suy ra $m = 15$. Thử lại, phương trình có ba nghiệm $1; 3; 5$ lập thành cấp số cộng.
+#VD t4 TD,GQ
+Q Cấp số cộng $(u_n)$ có tổng của $n$ số hạng đầu là $S_n = 2n^2 - n$ với mọi $n \in \mathbb{N}^*$. Xét tính đúng sai của các khẳng định sau:
++ Công sai của cấp số cộng là $d = 4$. || $u_1 = S_1 = 1$, $u_2 = S_2 - S_1 = 6 - 1 = 5$ nên $d = 4$.
+- $u_{10} = 190$. || $u_{10} = 1 + 9 \cdot 4 = 37$. Số $190$ là $S_{10}$.
+- Dãy số $(v_n)$ với $v_n = 2^{u_n}$ là cấp số nhân với công bội $q = 4$. || $\dfrac{v_n}{v_{n-1}} = 2^{u_n - u_{n-1}} = 2^4 = 16$ nên công bội là $16$.
++ $\dfrac{1}{u_1u_2} + \dfrac{1}{u_2u_3} + \ldots + \dfrac{1}{u_{24}u_{25}} = \dfrac{24}{97}$. || Mỗi số hạng $\dfrac{1}{u_ku_{k+1}} = \dfrac{1}{4}\left(\dfrac{1}{u_k} - \dfrac{1}{u_{k+1}}\right)$ nên tổng bằng $\dfrac{1}{4}\left(\dfrac{1}{u_1} - \dfrac{1}{u_{25}}\right) = \dfrac{1}{4}\left(1 - \dfrac{1}{97}\right) = \dfrac{24}{97}$.
+V (u=>[u(2)-u(1)===4&&u(1)+u(2)+u(3)===15,u(10)===190,2**(u(2)-u(1))===4,ok([...Array(24)].reduce((s,_,i)=>s+1/u(i+1)/u(i+2),0),24/97)])(n=>4*n-3)
+#VD t6 MH,GQ tt
+Q Một lối đi trong công viên có dạng đường xoắn ốc gồm các nửa đường tròn nối tiếp nhau, nửa đường tròn thứ $n$ có bán kính $n$ mét (hình bên vẽ bốn nửa đường tròn đầu tiên). Xét tính đúng sai của các khẳng định sau:
+F {u:36,cv:[1,2,3,4].map((r,i)=>({x:(i%2?'-1':'0')+'+'+r+'*Math.cos(t)',y:r+'*Math.sin(t)',a:i%2?3.14159265:0,b:i%2?6.2831853:3.14159265})),p:{a:[-3.6,0],b:[5,0]},ds:['a b'],tx:[[0.05,0.45,'1 m'],[-0.6,-1.55,'2 m'],[0.05,2.55,'3 m'],[-0.6,-3.5,'4 m']]}
++ Nửa đường tròn thứ $5$ dài $5\pi$ m. || Nửa đường tròn bán kính $r$ dài $\pi r$ nên nửa đường tròn thứ $5$ dài $5\pi$ (m).
+- Độ dài các nửa đường tròn lập thành cấp số cộng có công sai $2\pi$ m. || Nửa đường tròn thứ $n$ dài $\pi n$ (m) nên công sai là $\pi n - \pi(n - 1) = \pi$ (m).
++ Tổng độ dài $10$ nửa đường tròn đầu tiên là $55\pi$ m. || $S_{10} = \dfrac{10(\pi + 10\pi)}{2} = 55\pi$ (m).
++ Cần ít nhất $14$ nửa đường tròn để lối đi dài từ $100\pi$ m trở lên. || $S_n = \dfrac{\pi n(n + 1)}{2}$. Ta có $S_{13} = 91\pi < 100\pi$ và $S_{14} = 105\pi \ge 100\pi$.
+V [true,2-1===2,10*11/2===55,ints(n=>n>0&&n*(n+1)/2>=100)[0]===14]
+#VD t1 TD,GQ
+Q Cho dãy số $(u_n)$ xác định bởi $u_1 = 1$, $u_n = u_{n-1} + 3n - 2$ với $n \ge 2$. Tìm $u_{20}$.
+A 590
+V (()=>{let u=1;for(let n=2;n<=20;n++)u+=3*n-2;return u})()
+E Ta có $u_{20} = 1 + 4 + 7 + \ldots + (3 \cdot 20 - 2)$. Đây là tổng $20$ số hạng đầu của cấp số cộng có số hạng đầu $1$, công sai $3$, số hạng cuối $58$. Vậy $u_{20} = \dfrac{20(1 + 58)}{2} = 590$.
+#VDC t4 TD,GQ
+Q Các số tự nhiên lẻ được viết thành từng nhóm: nhóm thứ nhất $(1)$, nhóm thứ hai $(3; 5)$, nhóm thứ ba $(7; 9; 11)$, … nhóm thứ $n$ gồm $n$ số lẻ tiếp theo. Tính tổng các số trong nhóm thứ $10$.
+A 1000
+V [...Array(200)].map((_,i)=>2*i+1).slice(45,55).reduce((a,b)=>a+b)
+E Chín nhóm đầu có $1 + 2 + \ldots + 9 = 45$ số. Số lẻ thứ $k$ là $2k - 1$ nên số đầu tiên của nhóm thứ $10$ là số lẻ thứ $46$, bằng $91$. Nhóm thứ $10$ là cấp số cộng gồm $10$ số hạng có $u_1 = 91$, $d = 2$, tổng bằng $\dfrac{10}{2}(2 \cdot 91 + 9 \cdot 2) = 1000$.
+#VD t5 GQ
+Q Bốn số nguyên có ba số đầu theo thứ tự lập thành một cấp số nhân, ba số cuối theo thứ tự lập thành một cấp số cộng. Tổng của số đầu và số cuối bằng $37$, tổng của hai số ở giữa bằng $36$. Tìm số lớn nhất trong bốn số đó.
+A 25
+V ints(b=>{const c=36-b;if(!c||!b)return false;const a=b*b/c,d=2*c-b;return Number.isInteger(a)&&a+d===37},-400,400).map(b=>Math.max(b*b/(36-b),b,36-b,72-3*b))[0]
+E Gọi bốn số là $a, b, c, d$ với $b + c = 36$, $a + d = 37$. Ba số cuối lập thành cấp số cộng nên $d = 2c - b = 72 - 3b$, suy ra $a = 37 - d = 3b - 35$. Ba số đầu lập thành cấp số nhân nên $b^2 = ac = (3b - 35)(36 - b) \Leftrightarrow 4b^2 - 143b + 1260 = 0$, suy ra $b = 20$ hoặc $b = \dfrac{63}{4}$ (loại vì $b$ nguyên). Bốn số là $25; 20; 16; 12$, số lớn nhất là $25$.
+#VD t6 MH,GQ tt
+Q Một máy bơm hút không khí ra khỏi một bình kín, mỗi lần hút lấy đi $20\%$ lượng không khí còn trong bình. Sau ít nhất bao nhiêu lần hút thì lượng không khí còn lại nhỏ hơn $10\%$ lượng ban đầu?
+A 11
+V ints(n=>n>0&&0.8**n<0.1)[0]
+E Sau mỗi lần hút, lượng không khí còn $80\%$ so với trước đó nên sau $n$ lần còn $0,8^n$ lượng ban đầu, lập thành cấp số nhân với công bội $0,8$. Ta có $0,8^{10} \approx 0,107 > 0,1$ và $0,8^{11} \approx 0,086 < 0,1$. Vậy cần ít nhất $11$ lần hút.

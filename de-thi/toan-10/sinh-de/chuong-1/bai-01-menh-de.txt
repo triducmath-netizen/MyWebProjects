@@ -1,0 +1,326 @@
+@chapter Chương I. Mệnh đề và tập hợp
+@topic Bài 1. Mệnh đề
+@file bai-01-menh-de
+@slug bai01-menh-de
+@hinh bai-01
+@t1 Nhận biết mệnh đề, mệnh đề chứa biến | Mệnh đề, mệnh đề chứa biến
+@t2 Lập mệnh đề phủ định và xét tính đúng sai | Mệnh đề phủ định
+@t3 Phát biểu và xét tính đúng sai của mệnh đề kéo theo, mệnh đề đảo | Mệnh đề kéo theo, mệnh đề đảo
+@t4 Sử dụng điều kiện cần, điều kiện đủ, điều kiện cần và đủ | Mệnh đề tương đương
+@t5 Mệnh đề có chứa kí hiệu với mọi, tồn tại | Kí hiệu ∀, ∃ và phủ định của mệnh đề chứa kí hiệu đó
+@t6 Suy luận với mệnh đề trong tình huống thực tế | Vận dụng mệnh đề vào thực tế
+
+## tb BDACACDB mệnh đề, mệnh đề chứa biến, mệnh đề phủ định, kéo theo, mệnh đề đảo, tương đương và kí hiệu ∀, ∃.
+#NB t1 TD
+Q Câu nào sau đây là một mệnh đề?
+* Số $15$ chia hết cho $4$.
+- Các em hãy giữ trật tự!
+- Bạn có thích môn Toán không?
+- Hôm nay trời đẹp quá!
+E “Số $15$ chia hết cho $4$” là một khẳng định sai nên là mệnh đề. Câu cầu khiến, câu hỏi, câu cảm thán không xác định được tính đúng sai nên không phải là mệnh đề.
+#NB t2 GT
+Q Mệnh đề phủ định của mệnh đề “Số $23$ là số nguyên tố” là
+* “Số $23$ không phải là số nguyên tố”.
+- “Số $23$ là số lẻ”.
+- “Số $32$ là số nguyên tố”.
+- “Số $23$ có phải là số nguyên tố không?”.
+E Để phủ định một mệnh đề, ta thêm từ “không phải” vào trước vị ngữ của mệnh đề đó. Phương án @4 là câu hỏi, không phải là mệnh đề.
+#NB t5 GT
+Q Mệnh đề “Có một số tự nhiên bằng bình phương của chính nó” được viết bằng kí hiệu là
+* “$∃n ∈ ℕ, n = n^2$”.
+- “$∀n ∈ ℕ, n = n^2$”.
+- “$∃n ∈ ℕ, n ≠ n^2$”.
+- “$∃n ∈ ℕ, n = 2n$”.
+E “Có một” ứng với kí hiệu $∃$; “bằng bình phương của chính nó” viết là $n = n^2$. Phương án @2 đọc là “Mọi số tự nhiên đều bằng bình phương của chính nó”.
+#TH t3 GT
+Q Mệnh đề đảo của mệnh đề “Nếu tứ giác ABCD là hình thoi thì tứ giác ABCD có hai đường chéo vuông góc với nhau” là
+N câu phát biểu mệnh đề, không cần hình
+* “Nếu tứ giác ABCD có hai đường chéo vuông góc với nhau thì tứ giác ABCD là hình thoi”.
+- “Nếu tứ giác ABCD không là hình thoi thì tứ giác ABCD có hai đường chéo vuông góc với nhau”.
+- “Nếu tứ giác ABCD là hình thoi thì tứ giác ABCD không có hai đường chéo vuông góc với nhau”.
+- “Tứ giác ABCD là hình thoi khi và chỉ khi tứ giác ABCD có hai đường chéo vuông góc với nhau”.
+E Mệnh đề đảo của $P ⇒ Q$ là $Q ⇒ P$, tức là đổi chỗ hai vế “là hình thoi” và “có hai đường chéo vuông góc với nhau”. Phương án @4 là mệnh đề tương đương.
+#TH t1 TD
+Q Xét câu “$n$ chia hết cho $3$” (với $n$ là số tự nhiên). Với giá trị nào sau đây của $n$, ta được một mệnh đề đúng?
+* $111$
+- $112$
+- $103$
+- $203$
+V [111,112,103,203].find(n=>n%3===0)
+E Số $111$ có tổng các chữ số là $1 + 1 + 1 = 3$ nên chia hết cho $3$. Các số còn lại có tổng các chữ số lần lượt là $4$, $4$, $5$ nên không chia hết cho $3$.
+#TH t4 TD
+Q Cho định lí: “Nếu một số tự nhiên chia hết cho $10$ thì số đó chia hết cho $5$”. Phát biểu nào sau đây đúng?
+* Một số tự nhiên chia hết cho $10$ là điều kiện đủ để số đó chia hết cho $5$.
+- Một số tự nhiên chia hết cho $10$ là điều kiện cần để số đó chia hết cho $5$.
+- Một số tự nhiên chia hết cho $5$ là điều kiện đủ để số đó chia hết cho $10$.
+- Một số tự nhiên chia hết cho $10$ là điều kiện cần và đủ để số đó chia hết cho $5$.
+E Định lí có dạng $P ⇒ Q$ với P: “số đó chia hết cho $10$”, Q: “số đó chia hết cho $5$”. Khi đó P là điều kiện đủ để có Q, còn Q là điều kiện cần để có P. Phương án @2 nhầm giữa điều kiện cần và điều kiện đủ.
+#TH t5 TD
+Q Mệnh đề phủ định của mệnh đề “$∀x ∈ ℝ, x^2 + 2x + 3 > 0$” là
+* “$∃x ∈ ℝ, x^2 + 2x + 3 ≤ 0$”.
+- “$∃x ∈ ℝ, x^2 + 2x + 3 < 0$”.
+- “$∀x ∈ ℝ, x^2 + 2x + 3 ≤ 0$”.
+- “$∀x ∈ ℝ, x^2 + 2x + 3 < 0$”.
+E Phủ định của “với mọi” là “tồn tại”, phủ định của “$>$” là “$≤$”. Phương án @2 quên trường hợp bằng $0$; phương án @3 chưa đổi kí hiệu $∀$ thành $∃$.
+#TH t6 MH,TD tt
+Q Một cửa hàng cam kết: “Nếu khách có hoá đơn từ $500$ nghìn đồng trở lên thì khách được tặng một túi vải”. Trường hợp nào sau đây chứng tỏ cam kết của cửa hàng là sai?
+* Một khách có hoá đơn $620$ nghìn đồng và không được tặng túi vải.
+- Một khách có hoá đơn $620$ nghìn đồng và được tặng túi vải.
+- Một khách có hoá đơn $300$ nghìn đồng và không được tặng túi vải.
+- Một khách có hoá đơn $300$ nghìn đồng và được tặng túi vải.
+V [[620,0],[620,1],[300,0],[300,1]].map(([h,t])=>h>=500&&!t)
+E Mệnh đề $P ⇒ Q$ chỉ sai khi P đúng và Q sai, tức là hoá đơn từ $500$ nghìn đồng trở lên mà không được tặng túi vải. Ở phương án @4, P sai nên không trái với cam kết.
+#TH t3 TD
+Q Với số tự nhiên $n$, xét hai câu P: “$n$ chia hết cho $6$” và Q: “$n$ chia hết cho $3$”. Xét tính đúng sai của các khẳng định sau:
++ Với mọi số tự nhiên $n$, mệnh đề $P ⇒ Q$ là mệnh đề đúng. || Nếu $n$ chia hết cho $6$ thì $n = 6k = 3 · 2k$ $(k ∈ ℕ)$ nên $n$ chia hết cho $3$.
+- Với mọi số tự nhiên $n$, mệnh đề $Q ⇒ P$ là mệnh đề đúng. || Với $n = 9$ thì Q đúng nhưng P sai, nên $Q ⇒ P$ sai.
++ P là điều kiện đủ để có Q. || Vì $P ⇒ Q$ đúng với mọi $n$ nên P là điều kiện đủ để có Q.
+- P là điều kiện cần và đủ để có Q. || $Q ⇒ P$ không đúng (chẳng hạn $n = 9$) nên P không phải là điều kiện cần và đủ để có Q.
+V (N=>[N.every(n=>n%6||n%3===0),N.every(n=>n%3||n%6===0),N.every(n=>n%6||n%3===0),N.every(n=>(n%6===0)===(n%3===0))])([...Array(200).keys()])
+#TH t6 MH,GT tt
+Q Nhiệt độ cao nhất trong ngày ở một thành phố, từ thứ Hai đến thứ Sáu của một tuần, được ghi lại trong bảng ở hình bên. Xét tính đúng sai của các khẳng định sau:
+F bang([['Ngày','Hai','Ba','Tư','Năm','Sáu'],['Nhiệt độ (°C)','28','31','33','30','27']],{dau:true})
++ “Có một ngày nhiệt độ cao nhất vượt quá 32 °C” là mệnh đề đúng. || Thứ Tư có nhiệt độ cao nhất là 33 °C.
+- “Mọi ngày đều có nhiệt độ cao nhất từ 28 °C trở lên” là mệnh đề đúng. || Thứ Sáu có nhiệt độ cao nhất là 27 °C nên mệnh đề này sai.
++ Mệnh đề phủ định của mệnh đề “Thứ Năm nóng hơn thứ Ba” là mệnh đề đúng. || Vì $30 < 31$ nên mệnh đề “Thứ Năm nóng hơn thứ Ba” sai, do đó mệnh đề phủ định của nó đúng.
++ Mệnh đề phủ định của mệnh đề “Mọi ngày đều có nhiệt độ cao nhất dưới 34 °C” là “Có một ngày nhiệt độ cao nhất từ 34 °C trở lên”. || Phủ định của “mọi” là “có một”, phủ định của “dưới 34 °C” là “từ 34 °C trở lên”.
+V (T=>[T.some(t=>t>32),T.every(t=>t>=28),!(T[3]>T[1]),T.every(t=>t<34)===!T.some(t=>t>=34)])([28,31,33,30,27])
+#TH t1 TD
+Q Trong các câu sau, có bao nhiêu câu là mệnh đề?
+Q (1) Hà Nội là thủ đô của Việt Nam.
+Q (2) $7 + 5 = 13$.
+Q (3) Mấy giờ rồi?
+Q (4) $x + 2 = 5$.
+Q (5) $\pi$ là số hữu tỉ.
+Q (6) Mở cửa ra!
+A 3
+V [1,1,0,0,1,0].filter(x=>x).length
+E Các câu (1), (2), (5) là khẳng định xác định được tính đúng sai nên là mệnh đề ((1) đúng; (2) và (5) sai). Câu (3) là câu hỏi, câu (6) là câu cầu khiến, câu (4) là mệnh đề chứa biến nên chưa phải là mệnh đề. Vậy có $3$ mệnh đề.
+#TH t1 TD
+Q Có bao nhiêu số tự nhiên $n$ để từ câu “$2n + 3 < 20$” ta nhận được một mệnh đề đúng?
+A 9
+V cnt(n=>2*n+3<20,0,100)
+E Ta có $2n + 3 < 20$ khi $n < 8,5$. Các số tự nhiên thoả mãn là $0; 1; 2; …; 8$, có $9$ số. Chú ý số $0$ cũng là số tự nhiên.
+#TH t5 TD
+Q Trong các mệnh đề sau, có bao nhiêu mệnh đề đúng?
+Q (1) “$∀n ∈ ℕ, n ≥ 0$”.
+Q (2) “$∃x ∈ ℝ, x^2 = -1$”.
+Q (3) “$∀x ∈ ℝ, x^2 + 1 > 0$”.
+Q (4) “$∃n ∈ ℕ, n^2 = n$”.
+Q (5) “$∀x ∈ ℝ, x^2 > 0$”.
+A 3
+V [true,false,true,[...Array(50).keys()].some(n=>n*n===n),[0,1,-1].every(x=>x*x>0)].filter(x=>x).length
+E (1) đúng. (2) sai vì bình phương của mọi số thực đều không âm. (3) đúng vì $x^2 + 1 ≥ 1 > 0$. (4) đúng, chẳng hạn $n = 0$ hoặc $n = 1$. (5) sai vì với $x = 0$ thì $x^2 = 0$. Vậy có $3$ mệnh đề đúng.
+#VD t6 MH,TD tt
+Q Cô giáo thông báo: “Nếu bạn nào đạt từ $8$ điểm trở lên trong bài kiểm tra thì bạn đó được nhận huy hiệu” và cô đã thực hiện đúng thông báo này. Lớp có $12$ bạn đạt từ $8$ điểm trở lên và có tất cả $17$ bạn được nhận huy hiệu. Hỏi có bao nhiêu bạn được nhận huy hiệu nhưng đạt dưới $8$ điểm?
+A 5
+V 17-12
+E Vì mệnh đề “Nếu đạt từ $8$ điểm trở lên thì được nhận huy hiệu” đúng nên cả $12$ bạn đạt từ $8$ điểm trở lên đều được nhận huy hiệu. Số bạn được nhận huy hiệu nhưng đạt dưới $8$ điểm là $17 - 12 = 5$. Điều này cho thấy mệnh đề đảo “Nếu được nhận huy hiệu thì đạt từ $8$ điểm trở lên” là sai.
+
+## kha DBCABDAC mệnh đề chứa biến, phủ định, mệnh đề đảo, điều kiện cần và đủ, mệnh đề chứa kí hiệu ∀, ∃ và suy luận thực tế.
+#TH t1 TD
+Q Câu nào sau đây là mệnh đề chứa biến?
+* “$2n + 1$ là số nguyên tố”, với $n$ là số tự nhiên.
+- “$\sqrt{2}$ là số vô tỉ”.
+- “Với mọi số thực $x$, $x^2 + 1 > 0$”.
+- “Tồn tại số tự nhiên $n$ để $n^2 = n$”.
+E Câu “$2n + 1$ là số nguyên tố” chưa xác định được tính đúng sai, nhưng khi thay $n$ bằng một số tự nhiên cụ thể thì được một mệnh đề. Các phương án @3 và @4 có kí tự $x$, $n$ nhưng nhờ từ “với mọi”, “tồn tại” nên đã là mệnh đề (đều đúng).
+#TH t2 TD
+Q Trong các mệnh đề sau, mệnh đề nào có mệnh đề phủ định là mệnh đề đúng?
+* “Phương trình $x^2 + x + 1 = 0$ có nghiệm”.
+- “Số $91$ là hợp số”.
+- “Tổng của hai số lẻ là một số chẵn”.
+- “Mọi hình vuông đều là hình thoi”.
+V [1-4<0,nt(91),false,false]
+E Mệnh đề phủ định đúng khi mệnh đề đã cho sai. Phương trình $x^2 + x + 1 = 0$ có $\Delta = 1 - 4 = -3 < 0$ nên vô nghiệm, do đó mệnh đề ở phương án @1 sai. Các mệnh đề còn lại đều đúng ($91 = 7 · 13$ là hợp số).
+#TH t5 TD
+Q Mệnh đề nào sau đây đúng?
+* “$∃x ∈ ℤ, 2x^2 - 3x + 1 = 0$”.
+- “$∀x ∈ ℝ, x^2 > x$”.
+- “$∃x ∈ ℚ, x^2 = 5$”.
+- “$∀n ∈ ℕ, n^2 + n$ là số lẻ”.
+V [ints(x=>2*x*x-3*x+1===0).length>0,[0.5].every(x=>x*x>x),false,[0,1,2].every(n=>(n*n+n)%2===1)]
+E Phương trình $2x^2 - 3x + 1 = 0$ có nghiệm nguyên $x = 1$ nên phương án @1 đúng. Phương án @2 sai, chẳng hạn $x = \dfrac{1}{2}$ thì $x^2 = \dfrac{1}{4} < x$. Phương án @3 sai vì $\sqrt{5}$ và $-\sqrt{5}$ là số vô tỉ. Phương án @4 sai vì $n^2 + n = n(n + 1)$ luôn chẵn.
+#VD t3 TD
+Q Trong các mệnh đề sau, mệnh đề nào có mệnh đề đảo là mệnh đề đúng?
+* “Nếu số tự nhiên $n$ có chữ số tận cùng là $0$ thì $n$ chia hết cho cả $2$ và $5$”.
+- “Nếu số tự nhiên $n$ chia hết cho $9$ thì $n$ chia hết cho $3$”.
+- “Nếu hai số thực $a$ và $b$ bằng nhau thì $a^2 = b^2$”.
+- “Nếu hai góc đối đỉnh thì hai góc đó bằng nhau”.
+V (N=>[N.every(n=>!(n%2===0&&n%5===0)||n%10===0),N.every(n=>n%3||n%9===0),[[2,-2]].every(([a,b])=>a*a!==b*b||a===b),false])([...Array(300).keys()])
+E Số tự nhiên chia hết cho cả $2$ và $5$ thì có chữ số tận cùng là $0$, nên mệnh đề đảo ở phương án @1 đúng. Mệnh đề đảo ở phương án @2 sai (số $6$ chia hết cho $3$ nhưng không chia hết cho $9$); ở phương án @3 sai ($a = 2, b = -2$); ở phương án @4 sai vì hai góc bằng nhau chưa chắc đối đỉnh.
+#VD t4 TD,GQ
+Q Cho hai số thực $a$, $b$. Điều kiện nào sau đây là điều kiện đủ nhưng không phải là điều kiện cần để $a + b > 0$?
+* $a > 0$ và $b > 0$
+- $a > 0$ hoặc $b > 0$
+- $a > -b$
+- $ab > 0$
+V (S=>[(a,b)=>a>0&&b>0,(a,b)=>a>0||b>0,(a,b)=>a>-b,(a,b)=>a*b>0].map(f=>S.every(([a,b])=>!f(a,b)||a+b>0)&&!S.every(([a,b])=>!(a+b>0)||f(a,b))))([-3,-2,-1,0,1,2,3].flatMap(a=>[-3,-2,-1,0,1,2,3].map(b=>[a,b])))
+E Nếu $a > 0$ và $b > 0$ thì $a + b > 0$, nên đây là điều kiện đủ; nhưng $a + b > 0$ vẫn có thể xảy ra khi $a = 3, b = -1$ nên không phải là điều kiện cần. Phương án @2 không đủ ($a = 1, b = -3$); phương án @3 là điều kiện cần và đủ; phương án @4 không đủ ($a = b = -1$).
+#VD t5 TD
+Q Cho mệnh đề P: “$∃n ∈ ℕ, n^2 + 1$ chia hết cho $4$”. Khẳng định nào sau đây đúng?
+* $\overline{P}$: “$∀n ∈ ℕ, n^2 + 1$ không chia hết cho $4$” và $\overline{P}$ là mệnh đề đúng.
+- $\overline{P}$: “$∀n ∈ ℕ, n^2 + 1$ không chia hết cho $4$” và $\overline{P}$ là mệnh đề sai.
+- $\overline{P}$: “$∃n ∈ ℕ, n^2 + 1$ không chia hết cho $4$” và $\overline{P}$ là mệnh đề đúng.
+- $\overline{P}$: “$∀n ∈ ℕ, n^2 + 1$ chia hết cho $4$” và $\overline{P}$ là mệnh đề sai.
+V (d=>[d,!d,false,false])([...Array(100).keys()].every(n=>(n*n+1)%4))
+E Phủ định của “tồn tại” là “với mọi”. Nếu $n = 2k$ thì $n^2 + 1 = 4k^2 + 1$ chia cho $4$ dư $1$; nếu $n = 2k + 1$ thì $n^2 + 1 = 4k^2 + 4k + 2$ chia cho $4$ dư $2$. Vậy $n^2 + 1$ không bao giờ chia hết cho $4$, tức là $\overline{P}$ đúng. Phương án @3 quên đổi kí hiệu $∃$ thành $∀$.
+#VD t6 MH,TD tt
+Q Một phòng học thông minh được cài đặt để mệnh đề sau luôn đúng: “Nếu nhiệt độ phòng vượt quá 30 °C thì máy lạnh đang bật”. Kết luận nào sau đây chắc chắn đúng?
+* Nếu máy lạnh không bật thì nhiệt độ phòng không vượt quá 30 °C.
+- Nếu máy lạnh đang bật thì nhiệt độ phòng vượt quá 30 °C.
+- Nếu nhiệt độ phòng không vượt quá 30 °C thì máy lạnh không bật.
+- Nhiệt độ phòng vượt quá 30 °C là điều kiện cần để máy lạnh bật.
+V (S=>[s=>s[1]||!s[0],s=>!s[1]||s[0],s=>s[0]||!s[1],s=>!s[1]||s[0]].map(f=>S.every(f)))([[true,true],[false,true],[false,false]])
+E Giả sử máy lạnh không bật. Nếu nhiệt độ phòng vượt quá 30 °C thì theo cài đặt máy lạnh phải bật, mâu thuẫn. Vậy nhiệt độ phòng không vượt quá 30 °C. Các phương án còn lại đều tương ứng với mệnh đề đảo, mà mệnh đề đảo của một mệnh đề đúng không nhất thiết đúng (có thể có người bật máy lạnh khi trời mát).
+#TH t3 TD
+Q Cho ba mệnh đề P, Q, R, biết P đúng, Q sai và R đúng. Mệnh đề nào sau đây sai?
+* $R ⇒ Q$
+- $Q ⇒ P$
+- $P ⇒ R$
+- $Q ⇒ R$
+V ((P,Q,R)=>[[R,Q],[Q,P],[P,R],[Q,R]].map(([x,y])=>x&&!y))(true,false,true)
+E Mệnh đề kéo theo chỉ sai khi vế trước đúng và vế sau sai. Vì R đúng, Q sai nên $R ⇒ Q$ sai. Các mệnh đề $Q ⇒ P$, $Q ⇒ R$ có vế trước sai nên đúng; $P ⇒ R$ có cả hai vế đúng nên đúng.
+#VD t4 TD,GQ
+Q Với số thực $x$, xét hai câu P: “$x > 2$” và Q: “$x^2 > 4$”. Xét tính đúng sai của các khẳng định sau:
++ Với mọi số thực $x$, mệnh đề $P ⇒ Q$ là mệnh đề đúng. || Nếu $x > 2$ thì $x - 2 > 0$ và $x + 2 > 0$ nên $x^2 - 4 = (x - 2)(x + 2) > 0$, tức là $x^2 > 4$.
+- Với mọi số thực $x$, mệnh đề $Q ⇒ P$ là mệnh đề đúng. || Với $x = -3$ thì $x^2 = 9 > 4$ nhưng $x < 2$, nên $Q ⇒ P$ sai.
+- “$x > 2$” là điều kiện cần để “$x^2 > 4$”. || Muốn vậy thì $Q ⇒ P$ phải luôn đúng, nhưng $x = -3$ cho thấy điều này sai. “$x > 2$” chỉ là điều kiện đủ.
++ “$x > 2$ hoặc $x < -2$” là điều kiện cần và đủ để “$x^2 > 4$”. || $x^2 > 4$ khi và chỉ khi $|x| > 2$, tức là $x > 2$ hoặc $x < -2$.
+V (X=>[X.every(x=>!(x>2)||x*x>4),X.every(x=>!(x*x>4)||x>2),X.every(x=>!(x*x>4)||x>2),X.every(x=>(x>2||x<-2)===(x*x>4))])([...Array(81).keys()].map(i=>(i-40)/8))
+#TH t6 MH,GT tt
+Q Bảng ở hình bên cho biết mỗi bạn trong một nhóm năm bạn có biết bơi, biết chơi cầu lông hay không. Xét tính đúng sai của các khẳng định sau:
+F bang([['','An','Bình','Chi','Dũng','Hà'],['Bơi','Có','Không','Có','Không','Có'],['Cầu lông','Có','Có','Có','Không','Có']],{dau:true})
++ “Nếu một bạn trong nhóm biết bơi thì bạn đó biết chơi cầu lông” là mệnh đề đúng. || Ba bạn biết bơi là An, Chi, Hà đều biết chơi cầu lông.
+- Mệnh đề đảo của mệnh đề “Nếu một bạn trong nhóm biết bơi thì bạn đó biết chơi cầu lông” là mệnh đề đúng. || Bạn Bình biết chơi cầu lông nhưng không biết bơi nên mệnh đề đảo sai.
++ Trong nhóm này, biết chơi cầu lông là điều kiện cần để biết bơi. || Mệnh đề “Nếu biết bơi thì biết chơi cầu lông” đúng nên biết chơi cầu lông là điều kiện cần để biết bơi.
+- Mệnh đề phủ định của mệnh đề “Có một bạn trong nhóm không biết cả hai môn” là mệnh đề đúng. || Bạn Dũng không biết cả hai môn nên mệnh đề đã cho đúng, do đó mệnh đề phủ định của nó sai.
+V (S=>[S.every(([b,c])=>!b||c),S.every(([b,c])=>!c||b),S.every(([b,c])=>!b||c),!S.some(([b,c])=>!b&&!c)])([[true,true],[false,true],[true,true],[false,false],[true,true]])
+#VD t1 GQ
+Q Có bao nhiêu số nguyên $n$ để từ câu “$n + 5$ chia hết cho $n + 1$” ta nhận được một mệnh đề đúng?
+A 6
+V cnt(n=>n!==-1&&(n+5)%(n+1)===0)
+E Ta có $n + 5 = (n + 1) + 4$ nên $n + 5$ chia hết cho $n + 1$ khi $n + 1$ là ước của $4$, tức là $n + 1 ∈ \{1; -1; 2; -2; 4; -4\}$. Suy ra $n ∈ \{0; -2; 1; -3; 3; -5\}$. Vậy có $6$ số nguyên $n$.
+#VD t5 GQ
+Q Có bao nhiêu số nguyên dương $m$ để “$∃x ∈ ℝ, x^2 - 4x + m = 0$” là mệnh đề đúng?
+A 4
+V cnt(m=>16-4*m>=0,1,60)
+E Mệnh đề đúng khi phương trình $x^2 - 4x + m = 0$ có nghiệm, tức là $\Delta' = 4 - m ≥ 0$ hay $m ≤ 4$. Các số nguyên dương thoả mãn là $1; 2; 3; 4$. Vậy có $4$ giá trị.
+#TH t4 TD
+Q Trong các phát biểu sau (với $n$ là số tự nhiên; $a$, $b$, $x$ là các số thực), có bao nhiêu phát biểu đúng?
+Q (1) “$n$ chia hết cho $4$” là điều kiện đủ để “$n$ là số chẵn”.
+Q (2) “$n$ chia hết cho $3$” là điều kiện cần để “$n$ chia hết cho $12$”.
+Q (3) “$ab = 0$” là điều kiện cần và đủ để “$a = 0$”.
+Q (4) “$x = 3$” là điều kiện cần để “$x^2 = 9$”.
+Q (5) “$x - 1 = 0$” là điều kiện cần và đủ để “$x = 1$”.
+A 3
+V (N=>[N.every(n=>n%4||n%2===0),N.every(n=>n%12||n%3===0),[[1,0]].every(([a,b])=>(a*b===0)===(a===0)),[3,-3].every(x=>x*x!==9||x===3),true].filter(x=>x).length)([...Array(200).keys()])
+E (1) đúng vì số chia hết cho $4$ thì chẵn. (2) đúng vì số chia hết cho $12$ thì chia hết cho $3$. (3) sai vì $ab = 0$ có thể do $b = 0$, chẳng hạn $a = 1, b = 0$. (4) sai vì $x = -3$ cũng có $x^2 = 9$. (5) đúng. Vậy có $3$ phát biểu đúng.
+#VD t6 MH,TD tt
+Q Trong một trò chơi có ba chiếc hộp được đánh số $1; 2; 3$, chỉ một hộp chứa quà. Trên mỗi hộp ghi một mệnh đề:
+Q – Hộp $1$: “Quà ở trong hộp này”.
+Q – Hộp $2$: “Quà không ở trong hộp này”.
+Q – Hộp $3$: “Quà không ở trong hộp $1$”.
+Q Biết rằng trong ba mệnh đề đó chỉ có một mệnh đề đúng. Hỏi quà ở trong hộp số mấy?
+A 2
+V (r=>r.length===1?r[0]:-1)([1,2,3].filter(h=>[h===1,h!==2,h!==1].filter(x=>x).length===1))
+E Mệnh đề trên hộp $1$ và mệnh đề trên hộp $3$ là phủ định của nhau nên có đúng một trong hai mệnh đề này đúng. Vì chỉ có một mệnh đề đúng nên mệnh đề trên hộp $2$ sai, tức là quà ở trong hộp $2$. Kiểm tra: khi đó hộp $1$ ghi sai, hộp $2$ ghi sai, hộp $3$ ghi đúng (thoả mãn).
+
+## gioi CADBACBD xét tính đúng sai bằng phản ví dụ, điều kiện cần và đủ, tìm tham số để mệnh đề đúng và các bài toán suy luận.
+#VD t5 TD,GQ
+Q Mệnh đề nào sau đây sai?
+* “$∀n ∈ ℕ, n^2 + n + 11$ là số nguyên tố”.
+- “$∀n ∈ ℕ, n^3 - n$ chia hết cho $6$”.
+- “$∃n ∈ ℕ, 2^n < n^2$”.
+- “$∀x ∈ ℝ, x^2 - x + 1 > 0$”.
+V (N=>[!N.every(n=>nt(n*n+n+11)),!N.every(n=>(n*n*n-n)%6===0),!N.some(n=>2**n<n*n),false])([...Array(40).keys()])
+E Với $n = 10$ thì $n^2 + n + 11 = 121 = 11^2$ là hợp số nên phương án @1 sai. Phương án @2 đúng vì $n^3 - n = (n - 1)n(n + 1)$ là tích của ba số nguyên liên tiếp. Phương án @3 đúng với $n = 3$ ($8 < 9$). Phương án @4 đúng vì $x^2 - x + 1 = \left(x - \dfrac{1}{2}\right)^2 + \dfrac{3}{4} > 0$. Thử vài giá trị nhỏ của $n$ thấy đúng thì chưa thể kết luận mệnh đề “với mọi” đúng.
+#VD t4 TD,GQ
+Q Cho phương trình $x^2 - 2x + m = 0$ ($m$ là tham số). Điều kiện nào sau đây là điều kiện cần nhưng không phải là điều kiện đủ để phương trình có hai nghiệm phân biệt?
+* $m < 2$
+- $m < 1$
+- $m < 0$
+- $m > 1$
+V (M=>[m=>m<2,m=>m<1,m=>m<0,m=>m>1].map(f=>M.every(m=>!(1-m>0)||f(m))&&!M.every(m=>!f(m)||1-m>0)))([...Array(81).keys()].map(i=>(i-40)/8))
+E Phương trình có hai nghiệm phân biệt khi và chỉ khi $\Delta' = 1 - m > 0$, tức là $m < 1$. Nếu $m < 1$ thì $m < 2$ nên “$m < 2$” là điều kiện cần; nhưng $m = 1,5 < 2$ thì phương trình vô nghiệm nên không phải là điều kiện đủ. Phương án @2 là điều kiện cần và đủ; phương án @3 là điều kiện đủ nhưng không cần.
+#TH t2 GT tt
+Q Mệnh đề phủ định của mệnh đề “Mọi học sinh lớp 10A đều biết ít nhất một ngoại ngữ” là
+* “Có một học sinh lớp 10A không biết ngoại ngữ nào”.
+- “Mọi học sinh lớp 10A đều không biết ngoại ngữ nào”.
+- “Có một học sinh lớp 10A biết ít nhất một ngoại ngữ”.
+- “Mọi học sinh lớp 10A đều biết nhiều nhất một ngoại ngữ”.
+E Phủ định của “mọi học sinh” là “có một học sinh”; phủ định của “biết ít nhất một ngoại ngữ” là “không biết ngoại ngữ nào”. Phương án @2 quên đổi từ “mọi” thành “có một”.
+#VD t3 TD,GQ
+Q Cho $a$, $b$ là các số thực khác $0$. Mệnh đề nào sau đây luôn đúng?
+* “Nếu $a + b > 2$ thì có ít nhất một trong hai số $a$, $b$ lớn hơn $1$”.
+- “Nếu $ab > 1$ thì có ít nhất một trong hai số $a$, $b$ lớn hơn $1$”.
+- “Nếu $a^2 > b^2$ thì $a > b$”.
+- “Nếu $a > b$ thì $\dfrac{1}{a} < \dfrac{1}{b}$”.
+V (S=>[(a,b)=>!(a+b>2)||a>1||b>1,(a,b)=>!(a*b>1)||a>1||b>1,(a,b)=>!(a*a>b*b)||a>b,(a,b)=>!(a>b)||1/a<1/b].map(f=>S.every(([a,b])=>f(a,b))))([-3,-2,-1,-0.5,0.5,1,1.5,2,3].flatMap(a=>[-3,-2,-1,-0.5,0.5,1,1.5,2,3].map(b=>[a,b])))
+E Nếu cả hai số đều không lớn hơn $1$ thì $a + b ≤ 2$, trái với $a + b > 2$; do đó phương án @1 đúng. Phương án @2 sai với $a = b = -2$; phương án @3 sai với $a = -3, b = 1$; phương án @4 sai với $a = 1, b = -1$.
+#VD t5 GQ
+Q Tất cả các giá trị của tham số $m$ để “$∃x ∈ ℝ, x^2 + 2x + m ≤ 0$” là mệnh đề sai là
+* $m > 1$
+- $m ≥ 1$
+- $m < 1$
+- $m ≤ 1$
+V (M=>[m=>m>1,m=>m>=1,m=>m<1,m=>m<=1].map(f=>M.every(m=>f(m)===!(m-1<=0))))([-2,0,0.5,1,1.5,2,5])
+E Mệnh đề đã cho sai khi và chỉ khi mệnh đề phủ định “$∀x ∈ ℝ, x^2 + 2x + m > 0$” đúng. Ta có $x^2 + 2x + m = (x + 1)^2 + m - 1$, nhỏ nhất bằng $m - 1$ khi $x = -1$. Do đó cần $m - 1 > 0$, tức là $m > 1$. Phương án @2 sai vì khi $m = 1$ thì $x = -1$ thoả mãn $x^2 + 2x + 1 ≤ 0$.
+#VD t1 GQ
+Q Có bao nhiêu số tự nhiên $n ≤ 20$ để từ câu “$2^n ≤ n^2$” ta nhận được một mệnh đề đúng?
+* $3$
+- $2$
+- $4$
+- $5$
+V cnt(n=>2**n<=n*n,0,20)
+E Với $n = 0$: $1 ≤ 0$ sai; $n = 1$: $2 ≤ 1$ sai; $n = 2$: $4 ≤ 4$ đúng; $n = 3$: $8 ≤ 9$ đúng; $n = 4$: $16 ≤ 16$ đúng; $n = 5$: $32 ≤ 25$ sai. Từ $n = 5$ trở đi, khi $n$ tăng thêm $1$ thì $2^n$ gấp đôi, còn $n^2$ tăng chưa đến $2$ lần nên $2^n > n^2$. Vậy có $3$ giá trị là $2; 3; 4$. Phương án @2 bỏ sót trường hợp dấu bằng hoặc $n = 3$.
+#VD t6 TD,GT tt
+Q Trong một trò chơi, mỗi tấm thẻ có một mặt in chữ cái, mặt kia in một số. Bốn tấm thẻ đang đặt trên bàn như hình bên. Bạn Minh muốn kiểm tra xem mệnh đề “Nếu một mặt của thẻ in nguyên âm thì mặt kia in số chẵn” có đúng với cả bốn thẻ hay không. Những thẻ nào Minh bắt buộc phải lật?
+F bang([['A','K','4','7']],{cw:[1.2,1.2,1.2,1.2]})
+* Thẻ A và thẻ $7$
+- Thẻ A và thẻ $4$
+- Chỉ thẻ A
+- Cả bốn thẻ
+E Mệnh đề kéo theo chỉ sai khi mặt chữ là nguyên âm và mặt số là số lẻ. Vì vậy phải lật thẻ A (xem mặt kia có phải số lẻ không) và thẻ $7$ (xem mặt kia có phải nguyên âm không). Thẻ K không phải nguyên âm, còn thẻ $4$ là số chẵn nên dù mặt kia in gì thì mệnh đề vẫn không sai. Phương án @2 nhầm mệnh đề đã cho với mệnh đề đảo.
+#VD t3 TD
+Q Cho ba mệnh đề P, Q, R. Biết các mệnh đề $P ⇒ Q$ và $Q ⇒ R$ đều đúng, còn R sai. Khẳng định nào sau đây đúng?
+* P sai và Q sai.
+- P đúng và Q sai.
+- P sai và Q đúng.
+- Chưa thể xác định được tính đúng sai của P.
+V (B=>(S=>[S.every(([p,q])=>!p&&!q),S.every(([p,q])=>p&&!q),S.every(([p,q])=>!p&&q),new Set(S.map(s=>s[0])).size>1])(B.flatMap(p=>B.map(q=>[p,q])).filter(([p,q])=>(!p||q)&&(!q||false))))([true,false])
+E Nếu Q đúng thì $Q ⇒ R$ có vế trước đúng, vế sau sai nên là mệnh đề sai, trái giả thiết. Vậy Q sai. Tương tự, nếu P đúng thì $P ⇒ Q$ sai, trái giả thiết. Vậy P sai.
+#VD t5 GQ,TD
+Q Cho mệnh đề P: “$∀x ∈ ℝ, x^2 - 2x + 5 ≥ m$” với $m$ là tham số. Xét tính đúng sai của các khẳng định sau:
++ Khi $m = 3$ thì P là mệnh đề đúng. || Ta có $x^2 - 2x + 5 = (x - 1)^2 + 4 ≥ 4 > 3$ với mọi số thực $x$.
+- Mệnh đề phủ định của P là “$∃x ∈ ℝ, x^2 - 2x + 5 ≤ m$”. || Phủ định của “$≥$” là “$<$”, nên $\overline{P}$ là “$∃x ∈ ℝ, x^2 - 2x + 5 < m$”.
++ P là mệnh đề đúng khi và chỉ khi $m ≤ 4$. || Biểu thức $(x - 1)^2 + 4$ có giá trị nhỏ nhất bằng $4$ khi $x = 1$, nên P đúng khi và chỉ khi $m ≤ 4$.
+- Có đúng $3$ số nguyên dương $m$ để P là mệnh đề đúng. || Các số nguyên dương $m ≤ 4$ là $1; 2; 3; 4$, có $4$ số.
+V (X=>[X.every(x=>x*x-2*x+5>=3),X.every(x=>x*x-2*x+5>=4)!==X.some(x=>x*x-2*x+5<=4),[1,3,4,4.5,6].every(m=>X.every(x=>x*x-2*x+5>=m)===(m<=4)),cnt(m=>X.every(x=>x*x-2*x+5>=m),1,30)===3])([...Array(81).keys()].map(i=>(i-40)/8))
+#VD t6 TD,MH tt
+Q Một trong ba bạn An, Bình, Cường đã tưới cây giúp cả lớp. Khi được hỏi, An nói: “Bình đã tưới cây”; Bình nói: “Tôi không tưới cây”; Cường nói: “Tôi không tưới cây”. Biết rằng trong ba câu nói đó chỉ có một câu đúng. Xét tính đúng sai của các khẳng định sau:
++ Câu nói của An và câu nói của Bình là hai mệnh đề phủ định của nhau. || “Bình đã tưới cây” và “Bình không tưới cây” là hai mệnh đề trái ngược nhau.
+- Câu nói của Cường là đúng. || Trong hai câu nói của An và Bình luôn có đúng một câu đúng. Vì chỉ có một câu đúng nên câu nói của Cường sai.
++ Cường là người đã tưới cây. || Câu nói “Tôi không tưới cây” của Cường sai nên Cường đã tưới cây.
++ Nếu thay giả thiết “chỉ có một câu đúng” bằng “có đúng hai câu đúng” thì Cường không phải là người đã tưới cây. || Khi đó một trong hai câu của An và Bình đúng nên câu của Cường phải đúng, tức là Cường không tưới cây.
+V (f=>(m=>[[1,2,3].every(k=>f(k)[0]===!f(k)[1]),m(1).every(k=>f(k)[2]),m(1).every(k=>k===3),m(2).every(k=>k!==3)])(c=>[1,2,3].filter(k=>f(k).filter(x=>x).length===c)))(k=>[k===2,k!==2,k!==3])
+#VDC t5 GQ
+Q Có bao nhiêu số nguyên $m$ thuộc đoạn từ $-10$ đến $10$ để “$∀x ∈ ℝ, x^2 - 4x + m^2 - 5 > 0$” là mệnh đề đúng?
+A 14
+V cnt(m=>m*m-9>0,-10,10)
+E Ta có $x^2 - 4x + m^2 - 5 = (x - 2)^2 + m^2 - 9$, nhỏ nhất bằng $m^2 - 9$ khi $x = 2$. Mệnh đề đúng khi và chỉ khi $m^2 - 9 > 0$, tức là $|m| > 3$. Các số nguyên $m$ từ $-10$ đến $10$ thoả mãn là $-10; -9; …; -4$ và $4; 5; …; 10$. Vậy có $7 + 7 = 14$ giá trị.
+#VD t1 GQ
+Q Có bao nhiêu số nguyên $n$ để từ câu “$n^2 + 3n + 8$ chia hết cho $n + 1$” ta nhận được một mệnh đề đúng?
+A 8
+V cnt(n=>n!==-1&&(n*n+3*n+8)%(n+1)===0)
+E Ta có $n^2 + 3n + 8 = (n + 1)(n + 2) + 6$. Vì vậy $n^2 + 3n + 8$ chia hết cho $n + 1$ khi và chỉ khi $n + 1$ là ước của $6$. Số $6$ có $8$ ước nguyên là $1; -1; 2; -2; 3; -3; 6; -6$. Vậy có $8$ số nguyên $n$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên dương $a$ sao cho “$n$ chia hết cho $36$” là điều kiện đủ để “$n$ chia hết cho $a$” (với mọi số tự nhiên $n$)?
+A 9
+V cnt(a=>[...Array(20).keys()].every(k=>36*k%a===0),1,60)
+E “$n$ chia hết cho $36$” là điều kiện đủ để “$n$ chia hết cho $a$” khi mọi bội của $36$ đều chia hết cho $a$. Lấy $n = 36$ thì $a$ phải là ước của $36$; ngược lại, nếu $a$ là ước của $36$ thì mọi bội của $36$ đều chia hết cho $a$. Các ước nguyên dương của $36$ là $1; 2; 3; 4; 6; 9; 12; 18; 36$. Vậy có $9$ số.
+#VDC t6 TD,GQ tt
+Q Ở một trò chơi tìm kho báu có $10$ tấm biển được đánh số từ $1$ đến $10$. Tấm biển số $k$ ghi: “Trong $10$ tấm biển này có đúng $k$ tấm ghi sai” ($k = 1; 2; …; 10$). Biết rằng mỗi tấm biển hoặc ghi đúng hoặc ghi sai. Hỏi tấm biển ghi đúng là tấm biển số mấy?
+A 9
+V (r=>r.length===1?r[0]:-1)([...Array(11).keys()].filter(s=>10-(s>=1&&s<=10?1:0)===s))
+E Số tấm biển ghi sai là một số xác định nên có nhiều nhất một tấm biển ghi đúng. Nếu không có tấm nào ghi đúng thì cả $10$ tấm ghi sai, khi đó tấm số $10$ lại ghi đúng, mâu thuẫn. Vậy có đúng một tấm ghi đúng và $9$ tấm ghi sai, do đó tấm biển ghi đúng là tấm số $9$.
