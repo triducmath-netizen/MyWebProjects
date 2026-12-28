@@ -13,7 +13,7 @@ window.THONG_BAO = {
   ngay: '01',
   thang: 'Tháng 1',
   tieuDe: 'Lịch nghỉ Tết',
-  noiDung: 'Nghỉ từ thứ Năm 31/12/2026 đến hết Chủ nhật 03/01/2027. Các lớp học lại từ thứ Hai 04/01/2027.',
+  noiDung: 'Nghỉ từ thứ Năm 31/12/2026 đến hết Chủ nhật 03/01/2027. Các lớp đi học lại từ thứ Hai 04/01/2027.',
   thiep: {
     anh: 'assets/thiep-tet-2027.webp',
     anhNho: 'assets/thiep-tet-2027-nho.webp',
