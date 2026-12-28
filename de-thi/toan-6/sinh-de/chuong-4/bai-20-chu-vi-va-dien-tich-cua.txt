@@ -1,0 +1,353 @@
+@chapter Chương IV. Một số hình phẳng trong thực tiễn
+@topic Bài 20. Chu vi và diện tích của một số tứ giác đã học
+@file bai-20-chu-vi-va-dien-tich-cua
+@slug bai20-chu-vi-va-dien-tich-tu-giac
+@hinh bai-20
+@t1 Hình vuông, hình chữ nhật | Chu vi, diện tích hình vuông, hình chữ nhật
+@t2 Hình thang | Chu vi, diện tích hình thang
+@t3 Hình bình hành | Chu vi, diện tích hình bình hành
+@t4 Hình thoi | Chu vi, diện tích hình thoi
+@t5 Hình ghép, tìm kích thước chưa biết | Chia, ghép hình để tính diện tích
+@t6 Bài toán thực tế về chu vi, diện tích | Vận dụng công thức chu vi, diện tích vào thực tế
+
+## tb DBCACBAD nhận biết công thức và tính trực tiếp chu vi, diện tích của hình vuông, hình chữ nhật, hình thang, hình bình hành, hình thoi.
+#NB t4 TD
+Q Diện tích $S$ của hình thoi có độ dài hai đường chéo $a$, $b$ được tính bởi công thức
+* $S = [1|2]ab$
+- $S = ab$
+- $S = 2ab$
+- $S = 2(a + b)$
+V [[3,8],[5,6]].reduce((r,[a,b])=>r.map((v,i)=>v&&[a*b/2,a*b,2*a*b,2*(a+b)][i]===a*b/2),[true,true,true,true])
+N Hỏi công thức tổng quát
+E Diện tích hình thoi bằng nửa tích độ dài hai đường chéo: $S = [1|2]ab$. Phương án @2 quên chia cho $2$.
+#NB t3 TD,GT
+Q Diện tích của hình bình hành ở hình vẽ bên là
+F {u:28,p:{A:[0,0],B:[9,0],C:[11.5,5],D:[2.5,5],H:[2.5,0]},sg:['A B','B C','C D','D A'],ls:[[2.5,0,2.5,5,'d']],an:['B H D v'],dm:['A B 9_cm -0.7'],tx:[[3.6,2.4,'5 cm']]}
+* $45$ cm²
+- $28$ cm²
+- $22,5$ cm²
+- $14$ cm²
+V d(A,B)*d(D,H)
+E Diện tích hình bình hành bằng tích của một cạnh và chiều cao tương ứng: $S = 9 \cdot 5 = 45$ (cm²). Phương án @2 tính $2 \cdot (9 + 5)$.
+#NB t1 TD
+Q Hình vuông có cạnh $7$ cm thì có diện tích là
+* $49$ cm²
+- $28$ cm²
+- $14$ cm²
+- $21$ cm²
+V 7*7
+N Áp dụng trực tiếp công thức
+E $S = 7^2 = 49$ (cm²). Phương án @2 là số đo chu vi.
+#NB t2 TD
+Q Hình thang có hai đáy $a$, $b$ và chiều cao $h$ (cùng đơn vị đo). Diện tích của hình thang là
+* $[1|2](a + b)h$
+- $(a + b)h$
+- $[1|2]abh$
+- $a + b + h$
+V [[4,6,3],[5,9,2]].reduce((r,[a,b,h])=>r.map((v,i)=>v&&[(a+b)*h/2,(a+b)*h,a*b*h/2,a+b+h][i]===(a+b)*h/2),[true,true,true,true])
+N Hỏi công thức tổng quát
+E Diện tích hình thang bằng nửa tích của tổng hai đáy với chiều cao: $S = [1|2](a + b)h$.
+#TH t1 TD
+Q Một hình chữ nhật có chiều dài $12$ cm, chiều rộng kém chiều dài $5$ cm. Chu vi của hình chữ nhật là
+* $38$ cm
+- $19$ cm
+- $84$ cm
+- $34$ cm
+V 2*(12+7)
+N Đủ dữ kiện bằng lời
+E Chiều rộng là $12 - 5 = 7$ (cm). Chu vi là $2 \cdot (12 + 7) = 38$ (cm). Phương án @3 là số đo diện tích; phương án @4 lấy chiều rộng là $5$ cm.
+#TH t4 TD,GT
+Q Cho hình thoi $ABCD$ có $AC = 10$ cm, $BD = 6$ cm (hình vẽ bên). Diện tích hình thoi là
+F {u:32,p:{A:[-5,0,'w!'],B:[0,3,'n!'],C:[5,0,'e!'],D:[0,-3,'s!']},sg:['A B','B C','C D','D A','A C','B D']}
+* $30$ cm²
+- $60$ cm²
+- $16$ cm²
+- $32$ cm²
+V d(A,C)*d(B,D)/2
+E $S = [1|2] \cdot AC \cdot BD = [1|2] \cdot 10 \cdot 6 = 30$ (cm²). Phương án @2 quên nhân với $[1|2]$.
+#TH t6 MH tt
+Q Người ta treo đèn trang trí quanh mép một tấm biển hình chữ nhật dài $6$ m, rộng $4$ m. Mỗi mét dây đèn giá $30 000$ đồng. Số tiền mua dây đèn là
+* $600 000$ đồng
+- $720 000$ đồng
+- $300 000$ đồng
+- $1 200 000$ đồng
+V 2*(6+4)*30000
+N Đủ dữ kiện bằng lời
+E Chu vi tấm biển là $2 \cdot (6 + 4) = 20$ (m). Số tiền là $20 \cdot 30 000 = 600 000$ (đồng). Phương án @2 dùng diện tích thay cho chu vi.
+#TH t2 TD,GT
+Q Diện tích của hình thang ở hình vẽ bên là
+F {u:26,p:{A:[3,4],B:[9,4],C:[12,0],D:[0,0],H:[3,0]},sg:['A B','B C','C D','D A'],ls:[[3,0,3,4,'d']],an:['C H A v'],dm:['D C 12_cm -0.8','B A 6_cm -0.6'],tx:[[4.2,1.9,'4 cm']]}
+* $36$ cm²
+- $72$ cm²
+- $48$ cm²
+- $24$ cm²
+V (d(A,B)+d(D,C))*d(A,H)/2
+E $S = [1|2] \cdot (6 + 12) \cdot 4 = 36$ (cm²). Phương án @2 quên nhân với $[1|2]$; phương án @3 chỉ lấy $12 \cdot 4$.
+#TH t3 TD,GT
+Q Cho hình bình hành $ABCD$ có $AB = 10$ cm, $AD = 5$ cm, chiều cao $DH = 4$ cm (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:30,p:{A:[0,0,'sw!'],B:[10,0,'se!'],C:[13,4,'ne!'],D:[3,4,'nw!'],H:[3,0,'s!']},sg:['A B','B C','C D','D A'],ls:[[3,0,3,4,'d']],an:['B H D v']}
+- Chu vi hình bình hành là $28$ cm. || Chu vi là $2 \cdot (10 + 5) = 30$ (cm).
++ Diện tích hình bình hành là $40$ cm². || $S = AB \cdot DH = 10 \cdot 4 = 40$ (cm²).
+- Diện tích hình bình hành là $50$ cm². || Không được lấy tích hai cạnh kề; phải lấy cạnh nhân với chiều cao tương ứng.
++ Hình chữ nhật có hai cạnh dài $10$ cm và $4$ cm có diện tích bằng diện tích hình bình hành. || $10 \cdot 4 = 40$ (cm²).
+V [ok(2*(d(A,B)+d(A,D)),28),ok(d(A,B)*d(D,H),40),ok(d(A,B)*d(D,H),50),ok(10*4,d(A,B)*d(D,H))]
+#TH t6 MH,GQ,GT tt
+Q Một căn phòng có nền hình chữ nhật với kích thước như hình vẽ bên được lát kín bằng gạch hình vuông cạnh $50$ cm (coi mạch vữa không đáng kể). Xét tính đúng sai của các khẳng định sau:
+F {u:30,p:{A:[0,0],B:[8,0],C:[8,5],D:[0,5]},fill:['A B C D'],sg:['A B','B C','C D','D A'],dm:['A B 8_m -0.7','B C 5_m -0.7']}
++ Diện tích nền phòng là $40$ m². || $8 \cdot 5 = 40$ (m²).
++ Diện tích mỗi viên gạch là $2 500$ cm². || $50^2 = 2 500$ (cm²).
+- Cần $80$ viên gạch để lát kín nền phòng. || $40$ m² $= 400 000$ cm²; số viên gạch là $400 000 : 2 500 = 160$ (viên).
+- Len chân tường chạy quanh cả bốn cạnh nền phòng dài $13$ m. || Chu vi nền phòng là $2 \cdot (8 + 5) = 26$ (m).
+V [d(A,B)*d(B,C)===40,50*50===2500,400000/2500===80,2*(d(A,B)+d(B,C))===13]
+#TH t1 TD
+Q Một hình vuông có chu vi $36$ cm. Tính diện tích của hình vuông đó (đơn vị: cm²).
+A 81
+V (36/4)**2
+N Đủ dữ kiện bằng lời
+E Cạnh hình vuông là $36 : 4 = 9$ (cm). Diện tích là $9^2 = 81$ (cm²).
+#TH t2 TD
+Q Một hình thang cân có hai đáy dài $14$ cm và $8$ cm, mỗi cạnh bên dài $5$ cm. Tính chu vi của hình thang cân đó (đơn vị: cm).
+A 32
+V 14+8+5+5
+N Đủ dữ kiện bằng lời
+E Hai cạnh bên bằng nhau nên chu vi là $14 + 8 + 5 + 5 = 32$ (cm).
+#VD t5 TD,GQ,GT
+Q Tính diện tích của hình vẽ bên (đơn vị: cm²), biết các góc đều là góc vuông.
+F {u:28,p:{A:[0,0],B:[9,0],C:[9,3],D:[4,3],E:[4,7],F:[0,7]},fill:['A B C D E F'],sg:['A B','B C','C D','D E','E F','F A'],dm:['A B 9_cm -0.7','B C 3_cm -0.7','F E 4_cm 0.6','A F 7_cm 0.7']}
+A 43
+V 9*3+4*4
+E Chia hình thành hai hình chữ nhật: hình dưới dài $9$ cm, rộng $3$ cm; hình trên có hai cạnh dài $4$ cm và $7 - 3 = 4$ (cm). Diện tích là $9 \cdot 3 + 4 \cdot 4 = 27 + 16 = 43$ (cm²).
+#VD t6 MH,GQ tt
+Q Một mảnh ruộng hình thang có hai đáy dài $30$ m và $50$ m, chiều cao $20$ m. Trung bình mỗi $100$ m² thu được $60$ kg thóc. Cả mảnh ruộng thu được bao nhiêu ki-lô-gam thóc?
+A 480
+V (30+50)*20/2/100*60
+N Đủ dữ kiện bằng lời
+E Diện tích mảnh ruộng là $[1|2] \cdot (30 + 50) \cdot 20 = 800$ (m²). Số thóc thu được là $800 : 100 \cdot 60 = 480$ (kg).
+
+## kha ACDBACBD vận dụng công thức chu vi, diện tích để tìm kích thước chưa biết, tính diện tích hình ghép và giải bài toán thực tế.
+#TH t3 TD
+Q Một hình bình hành có diện tích $72$ cm² và một cạnh dài $9$ cm. Chiều cao tương ứng với cạnh đó là
+* $8$ cm
+- $16$ cm
+- $4$ cm
+- $27$ cm
+V 72/9
+N Đủ dữ kiện bằng lời
+E Từ $S = ah$ suy ra $h = 72 : 9 = 8$ (cm). Phương án @2 nhân đôi như hình thang, phương án @3 chia thêm cho $2$.
+#VD t4 TD,GQ
+Q Một hình thoi có diện tích $48$ cm² và một đường chéo dài $8$ cm. Độ dài đường chéo còn lại là
+* $12$ cm
+- $6$ cm
+- $24$ cm
+- $3$ cm
+V 48*2/8
+N Đủ dữ kiện bằng lời
+E $S = [1|2]ab$ nên tích hai đường chéo là $2 \cdot 48 = 96$. Đường chéo còn lại dài $96 : 8 = 12$ (cm). Phương án @2 quên nhân đôi diện tích.
+#VD t5 TD,GQ,GT
+Q Trong hình chữ nhật $ABCD$ có $AB = 12$ cm, $BC = 7$ cm, người ta tô màu hình bình hành như hình vẽ bên. Diện tích phần tô màu là
+F {u:28,p:{A:[0,0,'sw!'],B:[12,0,'se!'],C:[12,7,'ne!'],D:[0,7,'nw!'],M:[8,0],N:[4,7]},fill:['A M C N'],sg:['A B','B C','C D','D A','A N','M C'],dm:['M B 4_cm -0.6','D N 4_cm 0.6']}
+* $56$ cm²
+- $84$ cm²
+- $28$ cm²
+- $42$ cm²
+V (d(A,B)-d(M,B))*d(B,C)
+E Hình bình hành có cạnh nằm trên $AB$ dài $12 - 4 = 8$ (cm), chiều cao tương ứng bằng $BC = 7$ cm. Diện tích là $8 \cdot 7 = 56$ (cm²). Phương án @2 là diện tích hình chữ nhật.
+#TH t2 TD
+Q Một hình thang có diện tích $60$ cm², chiều cao $6$ cm. Tổng độ dài hai đáy của hình thang là
+* $20$ cm
+- $10$ cm
+- $40$ cm
+- $30$ cm
+V 60*2/6
+N Đủ dữ kiện bằng lời
+E $S = [1|2](a + b)h$ nên $a + b = 2 \cdot 60 : 6 = 20$ (cm). Phương án @2 quên nhân đôi diện tích.
+#TH t1 TD
+Q Một hình chữ nhật có diện tích $96$ cm², chiều rộng $8$ cm. Chu vi của hình chữ nhật là
+* $40$ cm
+- $20$ cm
+- $48$ cm
+- $32$ cm
+V 2*(96/8+8)
+N Đủ dữ kiện bằng lời
+E Chiều dài là $96 : 8 = 12$ (cm). Chu vi là $2 \cdot (12 + 8) = 40$ (cm). Phương án @2 là nửa chu vi.
+#VD t1 TD,GQ
+Q Nếu tăng cạnh của một hình vuông lên gấp $3$ lần thì
+* chu vi gấp $3$ lần, diện tích gấp $9$ lần
+- chu vi gấp $3$ lần, diện tích gấp $3$ lần
+- chu vi gấp $9$ lần, diện tích gấp $9$ lần
+- chu vi gấp $12$ lần, diện tích gấp $9$ lần
+V (a=>[[3,9],[3,3],[9,9],[12,9]].map(([x,y])=>4*3*a===x*4*a&&9*a*a===y*a*a))(5)
+N Hỏi quy luật chung cho mọi hình vuông
+E Cạnh $a$ thành $3a$: chu vi từ $4a$ thành $4 \cdot 3a = 12a$, gấp $3$ lần; diện tích từ $a \cdot a$ thành $3a \cdot 3a = 9a^2$, gấp $9$ lần.
+#VD t6 MH,GQ,GT tt
+Q Một mảnh vườn hình chữ nhật có một lối đi thẳng rộng $2$ m (phần không tô màu ở hình vẽ bên), phần còn lại trồng rau. Diện tích trồng rau là
+F {u:16,p:{A:[0,0],B:[20,0],C:[20,12],D:[0,12]},pl:[[RC(0,0,12,12),'#d5f0d8'],[RC(14,0,6,12),'#d5f0d8']],sg:['A B','B C','C D','D A'],dm:['A B 20_m -1.2','B C 12_m -1.2'],tx:[[13,12.9,'2 m']]}
+* $216$ m²
+- $240$ m²
+- $200$ m²
+- $180$ m²
+V (d(A,B)-2)*d(B,C)
+E Lối đi chạy dọc theo chiều rộng nên có diện tích $2 \cdot 12 = 24$ (m²). Diện tích trồng rau là $20 \cdot 12 - 24 = 216$ (m²). Phương án @3 trừ $2 \cdot 20$.
+#TH t6 MH tt
+Q Bác Tư cần quét sơn một bức tường hình chữ nhật dài $9$ m, cao $4$ m, trên tường có một cửa ra vào rộng $2$ m, cao $3$ m không sơn. Mỗi lít sơn quét được $6$ m². Số lít sơn cần dùng là
+* $5$ lít
+- $6$ lít
+- $7$ lít
+- $30$ lít
+V (9*4-2*3)/6
+N Đủ dữ kiện bằng lời
+E Diện tích cần sơn là $9 \cdot 4 - 2 \cdot 3 = 30$ (m²). Số lít sơn là $30 : 6 = 5$ (lít). Phương án @2 quên trừ cửa.
+#VD t5 TD,GQ,GT
+Q Cho hình chữ nhật $ABCD$ có $AB = 16$ cm, $BC = 12$ cm. Các điểm $M, N, P, Q$ là điểm chính giữa của bốn cạnh và $MNPQ$ là hình thoi cạnh $10$ cm (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:19,p:{A:[0,12,'nw!'],B:[16,12,'ne!'],C:[16,0,'se!'],D:[0,0,'sw!'],M:[8,12,'n!'],N:[16,6,'e!'],P:[8,0,'s!'],Q:[0,6,'w!']},fill:['M N P Q'],sg:['A B','B C','C D','D A','M N','N P','P Q','Q M']}
+- Chu vi hình chữ nhật $ABCD$ là $28$ cm. || Chu vi là $2 \cdot (16 + 12) = 56$ (cm).
++ Chu vi hình thoi $MNPQ$ là $40$ cm. || $4 \cdot 10 = 40$ (cm).
++ Diện tích hình thoi $MNPQ$ là $96$ cm². || Hai đường chéo $QN = 16$ cm, $MP = 12$ cm nên $S = [1|2] \cdot 16 \cdot 12 = 96$ (cm²).
++ Tổng diện tích bốn tam giác ở bốn góc bằng diện tích hình thoi. || $16 \cdot 12 - 96 = 96$ (cm²).
+V [ok(2*(d(A,B)+d(B,C)),28),ok(4*d(M,N),40),ok(d(Q,N)*d(M,P)/2,96),ok(d(A,B)*d(B,C)-d(Q,N)*d(M,P)/2,96)]
+#VD t6 MH,GQ,GT tt
+Q Một thửa đất gồm một hình chữ nhật và một hình thang có chung cạnh dài $40$ m như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:9,p:{A:[0,0],B:[40,0],C:[40,15],D:[0,15],E:[6,23],F:[30,23],H:[6,15]},fill:['A B C F E D'],sg:['A B','B C','D A','C F','F E','E D'],ls:[[0,15,40,15,'d'],[6,15,6,23,'d']],dm:['A B 40_m -2.2','B C 15_m -2','E F 24_m 1.8'],tx:[[9.6,18.6,'8 m']]}
++ Diện tích phần hình chữ nhật là $600$ m². || $40 \cdot 15 = 600$ (m²).
++ Diện tích phần hình thang là $256$ m². || $[1|2] \cdot (24 + 40) \cdot 8 = 256$ (m²).
+- Diện tích cả thửa đất nhỏ hơn $850$ m². || $600 + 256 = 856$ (m²).
+- Nếu mỗi mét vuông đất giá $5$ triệu đồng thì phần hình thang có giá $1 820$ triệu đồng. || $256 \cdot 5 = 1 280$ (triệu đồng).
+V [ok(d(A,B)*d(B,C),600),ok((d(E,F)+d(D,C))*d(E,H)/2,256),d(A,B)*d(B,C)+(d(E,F)+d(D,C))*d(E,H)/2<850,256*5===1820]
+#TH t4 TD
+Q Một hình thoi có chu vi $60$ cm, chiều cao $12$ cm. Tính diện tích của hình thoi (đơn vị: cm²).
+A 180
+V 60/4*12
+N Đủ dữ kiện bằng lời
+E Cạnh hình thoi là $60 : 4 = 15$ (cm). Tính diện tích hình thoi theo công thức của hình bình hành: $S = 15 \cdot 12 = 180$ (cm²).
+#TH t3 TD
+Q Một hình bình hành có một cạnh dài $16$ cm, chiều cao tương ứng bằng nửa cạnh đó. Tính diện tích của hình bình hành (đơn vị: cm²).
+A 128
+V 16*8
+N Đủ dữ kiện bằng lời
+E Chiều cao là $16 : 2 = 8$ (cm). Diện tích là $16 \cdot 8 = 128$ (cm²).
+#VD t5 TD,GQ,GT
+Q Cho hình thang $ABCD$ có $AB = 6$ cm, $CD = 11$ cm và hình chữ nhật $ABED$ có diện tích $48$ cm² (hình vẽ bên). Tính diện tích hình thang $ABCD$ (đơn vị: cm²).
+F {u:26,p:{A:[0,8,'nw!'],B:[6,8,'ne!'],C:[11,0,'se!'],D:[0,0,'sw!'],E:[6,0,'s!']},sg:['A B','B C','C D','D A','B E'],an:['A D E v']}
+A 68
+V (d(A,B)+d(D,C))*(48/d(A,B))/2
+E Chiều cao của hình thang là $AD = 48 : 6 = 8$ (cm). Diện tích hình thang là $[1|2] \cdot (6 + 11) \cdot 8 = 68$ (cm²).
+#VD t6 MH,GQ tt
+Q Một gia đình lát nền một căn phòng hình chữ nhật dài $6$ m, rộng $4$ m bằng gạch hình vuông cạnh $40$ cm (coi mạch vữa không đáng kể). Mỗi viên gạch giá $18$ nghìn đồng. Số tiền mua đủ gạch để lát là bao nhiêu nghìn đồng?
+A 2700
+V 600*400/(40*40)*18
+N Đủ dữ kiện bằng lời
+E Đổi $6$ m $= 600$ cm, $4$ m $= 400$ cm. Số viên gạch là $(600 : 40) \cdot (400 : 40) = 15 \cdot 10 = 150$ (viên). Số tiền là $150 \cdot 18 = 2 700$ (nghìn đồng).
+
+## gioi CABDDBCA vận dụng cao về chu vi, diện tích: hình ghép, thay đổi kích thước, so sánh diện tích và bài toán thực tế nhiều bước.
+#VD t5 TD,GQ,GT
+Q Hình vẽ bên gồm một hình vuông cạnh $10$ cm và một hình vuông cạnh $6$ cm đặt cạnh nhau. Diện tích phần tô màu (phần không tô màu là một tam giác vuông) là
+F {u:22,p:{A:[0,0],B:[10,0],C:[16,0],D:[16,6],E:[10,6],F:[10,10],G:[0,10]},pl:[[[[0,0],[16,0],[16,6],[10,6],[10,10],[0,10]],'#d9ecff'],[[[0,0],[16,0],[16,6]],'#fff']],sg:['A C','C D','D E','B F','F G','G A','A D'],dm:['A B 10_cm -0.9','B C 6_cm -0.9']}
+* $88$ cm²
+- $136$ cm²
+- $48$ cm²
+- $96$ cm²
+V 10*10+6*6-16*6/2
+E Tổng diện tích hai hình vuông là $10^2 + 6^2 = 136$ (cm²). Phần không tô màu là tam giác vuông bằng nửa hình chữ nhật có hai cạnh $16$ cm và $6$ cm: $16 \cdot 6 : 2 = 48$ (cm²). Phần tô màu có diện tích $136 - 48 = 88$ (cm²).
+#VD t1 TD,GQ
+Q Một hình chữ nhật có chu vi $44$ cm. Nếu giảm chiều dài $4$ cm và tăng chiều rộng $4$ cm thì được một hình vuông. Diện tích hình chữ nhật ban đầu là
+* $105$ cm²
+- $121$ cm²
+- $117$ cm²
+- $96$ cm²
+V (44/4+4)*(44/4-4)
+N Đủ dữ kiện bằng lời
+E Khi đó chu vi không đổi nên cạnh hình vuông là $44 : 4 = 11$ (cm). Chiều dài là $11 + 4 = 15$ (cm), chiều rộng là $11 - 4 = 7$ (cm). Diện tích là $15 \cdot 7 = 105$ (cm²). Phương án @2 là diện tích hình vuông.
+#VD t3 TD,GQ,GT
+Q Cho hình bình hành $ABCD$ có $AB = 15$ cm, $AD = 10$ cm, chiều cao ứng với cạnh $AB$ là $DH = 8$ cm (hình vẽ bên). Chiều cao ứng với cạnh $AD$ là
+F {u:22,p:{A:[0,0,'sw!'],B:[15,0,'se!'],C:[21,8,'ne!'],D:[6,8,'nw!'],H:[6,0,'s!']},sg:['A B','B C','C D','D A'],ls:[[6,0,6,8,'d']],an:['B H D v']}
+* $12$ cm
+- $8$ cm
+- $10$ cm
+- $6$ cm
+V d(A,B)*d(D,H)/d(A,D)
+E Diện tích hình bình hành là $15 \cdot 8 = 120$ (cm²). Chiều cao ứng với cạnh $AD$ là $120 : 10 = 12$ (cm). Phương án @2 cho rằng hai chiều cao bằng nhau.
+#VD t4 TD,GQ
+Q Một hình thoi có tổng độ dài hai đường chéo là $32$ cm, đường chéo này dài gấp $3$ lần đường chéo kia. Hình chữ nhật có cùng diện tích với hình thoi và có chiều rộng $6$ cm thì có chu vi là
+* $44$ cm
+- $76$ cm
+- $22$ cm
+- $64$ cm
+V 2*(8*24/2/6+6)
+N Đủ dữ kiện bằng lời
+E Đường chéo ngắn là $32 : 4 = 8$ (cm), đường chéo dài là $24$ cm. Diện tích hình thoi là $[1|2] \cdot 8 \cdot 24 = 96$ (cm²). Chiều dài hình chữ nhật là $96 : 6 = 16$ (cm), chu vi là $2 \cdot (16 + 6) = 44$ (cm). Phương án @2 quên nhân với $[1|2]$ khi tính diện tích.
+#TH t2 TD
+Q Một hình thang có chiều cao $9$ cm, đáy lớn gấp đôi đáy nhỏ và diện tích $108$ cm². Độ dài đáy lớn là
+* $16$ cm
+- $8$ cm
+- $24$ cm
+- $12$ cm
+V 108*2/9/3*2
+N Đủ dữ kiện bằng lời
+E Tổng hai đáy là $2 \cdot 108 : 9 = 24$ (cm). Đáy lớn gấp đôi đáy nhỏ nên đáy nhỏ là $24 : 3 = 8$ (cm), đáy lớn là $16$ cm.
+#VD t5 TD,GQ,GT
+Q Hình vẽ bên gồm một hình chữ nhật và một lối đi hình bình hành có cạnh $2$ m nằm trên hai cạnh dài. Diện tích phần còn lại (tô màu) là
+F {u:20,p:{A:[0,0],B:[18,0],C:[18,10],D:[0,10],M:[6,0],N:[8,0],P:[12,10],Q:[10,10]},fill:['A M Q D','N B C P'],sg:['A B','B C','C D','D A','M Q','N P'],dm:['A B 18_m -1.6','B C 10_m -0.9'],tx:[[7,-0.7,'2 m'],[11,10.7,'2 m']]}
+* $160$ m²
+- $180$ m²
+- $170$ m²
+- $144$ m²
+V d(A,B)*d(B,C)-d(M,N)*d(B,C)
+E Lối đi là hình bình hành có cạnh $2$ m và chiều cao $10$ m nên có diện tích $2 \cdot 10 = 20$ (m²). Phần còn lại có diện tích $18 \cdot 10 - 20 = 160$ (m²).
+#VD t6 MH,GQ tt
+Q Người ta cắt tấm vải hình chữ nhật dài $3$ m, rộng $1,2$ m thành các lá cờ hình vuông cạnh $30$ cm rồi viền quanh từng lá cờ. Số mét dây viền cần dùng là
+* $48$ m
+- $40$ m
+- $8,4$ m
+- $1,2$ m
+V 10*4*4*30/100
+N Đủ dữ kiện bằng lời
+E Chiều dài cắt được $300 : 30 = 10$ lá, chiều rộng cắt được $120 : 30 = 4$ lá nên có $40$ lá cờ. Mỗi lá cần $4 \cdot 30 = 120$ (cm) $= 1,2$ (m) dây. Tất cả cần $40 \cdot 1,2 = 48$ (m). Phương án @3 là chu vi tấm vải.
+#TH t6 MH tt
+Q Một công viên có bồn hoa hình thoi với hai đường chéo dài $12$ m và $9$ m. Mỗi mét vuông trồng $4$ khóm hoa. Số khóm hoa cần trồng là
+* $216$
+- $432$
+- $108$
+- $168$
+V 12*9/2*4
+N Đủ dữ kiện bằng lời
+E Diện tích bồn hoa là $[1|2] \cdot 12 \cdot 9 = 54$ (m²). Số khóm hoa là $54 \cdot 4 = 216$ (khóm). Phương án @2 quên nhân với $[1|2]$.
+#VD t5 TD,GQ,GT
+Q Trên lưới ô vuông cạnh $1$ cm cho ba hình như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:30,g:[0,0,17,7],pl:[[[[1,2],[5,2],[6,5],[2,5]],'#d9ecff'],[[[9,2],[11,4],[9,6],[7,4]],'#fff2cc'],[[[12,2],[16,2],[15,5],[13,5]],'#d5f0d8']],tx:[[3.4,1,'Hình 1'],[9,1,'Hình 2'],[14,1,'Hình 3']]}
++ Diện tích Hình 1 là $12$ cm². || Hình 1 là hình bình hành có cạnh $4$ cm, chiều cao $3$ cm nên $S = 12$ (cm²).
+- Diện tích Hình 2 lớn hơn diện tích Hình 3. || Hình 2 là hình thoi có hai đường chéo cùng dài $4$ cm nên $S = 8$ (cm²); Hình 3 có $S = 9$ (cm²).
+- Diện tích Hình 3 là $18$ cm². || Hình 3 là hình thang có hai đáy $4$ cm và $2$ cm, chiều cao $3$ cm: $S = [1|2] \cdot (4 + 2) \cdot 3 = 9$ (cm²).
++ Tổng diện tích ba hình là $29$ cm². || $12 + 8 + 9 = 29$ (cm²).
+V [4*3===12,4*4/2>(4+2)*3/2,(4+2)*3/2===18,12+8+9===29]
+#VD t6 MH,GQ,GT tt
+Q Một mảnh vườn hình chữ nhật được làm lối đi rộng $1$ m dọc theo cả bốn cạnh ở phía trong vườn, phần đất ở giữa dùng để trồng cây (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:20,p:{A:[0,0],B:[16,0],C:[16,10],D:[0,10],M:[1,1],N:[15,1],P:[15,9],Q:[1,9]},fill:['M N P Q'],sg:['A B','B C','C D','D A','M N','N P','P Q','Q M'],dm:['A B 16_m -1','B C 10_m -1']}
+- Phần trồng cây là hình chữ nhật có chiều dài $15$ m. || Lối đi có ở cả hai phía nên chiều dài là $16 - 2 = 14$ (m).
++ Diện tích phần trồng cây là $112$ m². || Chiều rộng là $10 - 2 = 8$ (m); $14 \cdot 8 = 112$ (m²).
++ Diện tích lối đi là $48$ m². || $16 \cdot 10 - 112 = 48$ (m²).
+- Lát lối đi bằng gạch hình vuông cạnh $50$ cm thì cần $96$ viên. || Mỗi viên có diện tích $0,25$ m² nên cần $48 : 0,25 = 192$ (viên).
+V [d(M,N)===15,d(M,N)*d(N,P)===112,d(A,B)*d(B,C)-d(M,N)*d(N,P)===48,48/0.25===96]
+#VDC t1 TD,GQ
+Q Dùng $26$ m lưới để rào một vườn hoa hình chữ nhật có số đo các cạnh (theo mét) là số tự nhiên. Diện tích lớn nhất có thể rào được là bao nhiêu mét vuông?
+A 42
+V Math.max(...rg(1,12).map(a=>a*(13-a)))
+N Đủ dữ kiện bằng lời
+E Tổng chiều dài và chiều rộng là $26 : 2 = 13$ (m). Các cặp kích thước là $12$ và $1$; $11$ và $2$; $10$ và $3$; $9$ và $4$; $8$ và $5$; $7$ và $6$, có diện tích lần lượt là $12; 22; 30; 36; 40; 42$ (m²). Lớn nhất là $42$ m².
+#VD t2 TD,GQ
+Q Một hình thang có đáy nhỏ $10$ cm, đáy lớn $16$ cm. Nếu kéo dài đáy nhỏ thêm $6$ cm để được hình bình hành thì diện tích tăng thêm $24$ cm². Tính diện tích hình thang ban đầu (đơn vị: cm²).
+A 104
+V (10+16)*(24*2/6)/2
+N Đủ dữ kiện bằng lời, học sinh tự vẽ hình
+E Phần tăng thêm là diện tích hình bình hành trừ diện tích hình thang: $16h - [1|2] \cdot (10 + 16) \cdot h = 16h - 13h = 3h$. Suy ra $3h = 24$, chiều cao $h = 8$ (cm). Diện tích hình thang là $13 \cdot 8 = 104$ (cm²).
+#TH t3 TD
+Q Một hình bình hành có chu vi $50$ cm, một cạnh dài $15$ cm và chiều cao ứng với cạnh còn lại là $12$ cm. Tính diện tích của hình bình hành (đơn vị: cm²).
+A 120
+V (50/2-15)*12
+N Đủ dữ kiện bằng lời
+E Cạnh còn lại dài $50 : 2 - 15 = 10$ (cm). Diện tích là $10 \cdot 12 = 120$ (cm²).
+#VD t6 MH,GQ tt
+Q Một nền nhà hình chữ nhật dài $15$ m, rộng $6$ m được lát kín bằng gạch hình vuông cạnh $60$ cm (coi mạch vữa không đáng kể). Tiền mua đủ số gạch là $20$ triệu đồng. Giá mỗi viên gạch là bao nhiêu nghìn đồng?
+A 80
+V 20000/(1500/60*(600/60))
+N Đủ dữ kiện bằng lời
+E Đổi $15$ m $= 1 500$ cm, $6$ m $= 600$ cm. Số viên gạch là $(1 500 : 60) \cdot (600 : 60) = 25 \cdot 10 = 250$ (viên). Đổi $20$ triệu đồng $= 20 000$ nghìn đồng. Giá mỗi viên là $20 000 : 250 = 80$ (nghìn đồng).

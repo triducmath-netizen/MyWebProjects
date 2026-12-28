@@ -1,0 +1,345 @@
+{
+  "grade": 6,
+  "chapter": "Chương V. Tính đối xứng của hình phẳng trong tự nhiên",
+  "topic": "Ôn tập Chương V. Tính đối xứng của hình phẳng trong tự nhiên",
+  "exams": [
+    {
+      "slug": "toan6-on-tap-chuong-5-gioi-01",
+      "title": "Ôn tập Chương V. Tính đối xứng của hình phẳng trong tự nhiên — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): ôn tập vận dụng cao: suy luận về trục và tâm đối xứng, hình có hai trục đối xứng, chữ số đối xứng, gấp cắt giấy và bài toán thực tế.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phối hợp trục và tâm đối xứng",
+          "kien_thuc": "Phân biệt hình có trục, hình có tâm đối xứng",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Trong bốn hình ghép từ các ô vuông bằng nhau ở hình vẽ bên, hình nào có tâm đối xứng nhưng **không** có trục đối xứng?",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-01.svg",
+          "options": [
+            "Hình 1",
+            "Hình 2",
+            "Hình 3",
+            "Hình 4"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Hình 2 chồng khít với chính nó khi quay nửa vòng quanh tâm của ô chính giữa, nhưng không có đường thẳng nào để gấp cho hai phần chồng khít. Hình 1 và Hình 3 có cả trục và tâm; Hình 4 chỉ có một trục đối xứng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Hoàn thành hình, tính độ dài và diện tích",
+          "kien_thuc": "Vận dụng tính đối xứng để tính toán",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cần tô màu thêm ít nhất bao nhiêu ô vuông để hình gồm các ô được tô ở hình vẽ bên nhận **cả hai** đường thẳng $a$ và $b$ làm trục đối xứng?",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-02.svg",
+          "options": [
+            "$3$",
+            "$5$",
+            "$12$",
+            "$7$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const D=[[0,0],[1,0],[2,1],[3,2],[5,3]],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (()=>{const s=new Set();D.forEach(([x,y])=>[[x,y],[5-x,y],[x,3-y],[5-x,3-y]].forEach(z=>s.add(z.join())));return s.size-D.length})()})()",
+          "explanation": "Mỗi ô được tô kéo theo ba ô đối xứng với nó qua $a$, qua $b$ cũng phải được tô. Bốn ô ở bốn góc đã có $2$ ô, thiếu $2$ ô. Bốn ô quanh giao điểm của $a$ và $b$ đã có $2$ ô, thiếu $2$ ô. Nhóm bốn ô ở cột thứ hai và cột thứ năm (hàng trên cùng và hàng dưới cùng) mới có $1$ ô, thiếu $3$ ô. Cần tô thêm $2 + 2 + 3 = 7$ ô. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Chữ cái, chữ số có tính đối xứng",
+          "kien_thuc": "Trục và tâm đối xứng của chữ cái, chữ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ các số sẽ làm lộ đáp án",
+          "prompt": "Các chữ số được viết sao cho khi quay nửa vòng thì $0, 1, 8$ không đổi, $6$ thành $9$ và $9$ thành $6$; các chữ số khác không đọc được. Có bao nhiêu số có bốn chữ số mà khi quay tờ giấy nửa vòng vẫn đọc được chính số đó?",
+          "options": [
+            "$20$",
+            "$12$",
+            "$16$",
+            "$25$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),dig=n=>[...String(n)].map(Number);return rg(1000,9999).filter(n=>{const m={0:0,1:1,6:9,8:8,9:6},c=dig(n);return c.every(x=>x in m)&&m[c[0]]===c[3]&&m[c[1]]===c[2]}).length})()",
+          "explanation": "Khi quay nửa vòng, chữ số hàng nghìn đến vị trí chữ số hàng đơn vị, chữ số hàng trăm đến vị trí chữ số hàng chục. Chữ số hàng nghìn khác $0$ nên có $4$ cách chọn ($1; 6; 8; 9$), chữ số hàng trăm có $5$ cách chọn ($0; 1; 6; 8; 9$); hai chữ số còn lại được xác định theo. Có $4 \\cdot 5 = 20$ số. Phương án D tính cả các số có chữ số $0$ đứng đầu. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Hoàn thành hình, tính độ dài và diện tích",
+          "kien_thuc": "Vận dụng tính đối xứng để tính toán",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình chữ nhật $ABCD$ có $AB = 16$ cm, $AD = 9$ cm và tâm đối xứng $O$. Một đường thẳng qua $O$ cắt $AB$ tại $M$, cắt $CD$ tại $N$ (hình vẽ bên). Diện tích hình thang $AMND$ là",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-04.svg",
+          "options": [
+            "$144$ cm²",
+            "$36$ cm²",
+            "$72$ cm²",
+            "$64$ cm²"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Quay nửa vòng quanh $O$ thì $A$ đến vị trí của $C$, $M$ đến vị trí của $N$, $D$ đến vị trí của $B$ nên hình thang $AMND$ chồng khít lên hình thang $CNMB$. Hai hình thang có diện tích bằng nhau và bằng $16 \\cdot 9 : 2 = 72$ (cm²). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Hình có trục đối xứng",
+          "kien_thuc": "Nhận biết, đếm trục đối xứng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ các trục sẽ làm lộ đáp án",
+          "prompt": "Trong các hình: tam giác đều, hình vuông, hình thoi có hai đường chéo không bằng nhau, hình lục giác đều, hình nào có ít trục đối xứng nhất?",
+          "options": [
+            "Tam giác đều",
+            "Hình vuông",
+            "Hình thoi có hai đường chéo không bằng nhau",
+            "Hình lục giác đều"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "explanation": "Số trục đối xứng của tam giác đều là $3$, hình vuông là $4$, hình thoi có hai đường chéo không bằng nhau là $2$, hình lục giác đều là $6$. Vậy hình thoi có ít trục đối xứng nhất. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Phối hợp trục và tâm đối xứng",
+          "kien_thuc": "Phân biệt hình có trục, hình có tâm đối xứng",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hình ví dụ sẽ làm lộ đáp án",
+          "prompt": "Khẳng định nào sau đây **sai**?",
+          "options": [
+            "Tâm đối xứng của hình thoi nằm trên cả hai đường chéo của nó",
+            "Hình có tâm đối xứng thì có ít nhất hai trục đối xứng",
+            "Số trục đối xứng của lục giác đều gấp đôi số trục đối xứng của tam giác đều",
+            "Mọi trục đối xứng của hình tròn đều đi qua tâm đối xứng của nó"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Hình bình hành có góc nhọn và hai cạnh kề không bằng nhau có tâm đối xứng nhưng không có trục đối xứng nên phương án B sai. Các khẳng định còn lại đúng: tâm hình thoi là giao điểm hai đường chéo; $6 = 2 \\cdot 3$; trục của hình tròn là đường thẳng đi qua tâm. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính đối xứng trong thực tế",
+          "kien_thuc": "Vận dụng tính đối xứng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hình mở ra sẽ làm lộ đáp án",
+          "prompt": "Bạn Mai làm khăn giấy trang trí từ tờ giấy hình vuông cạnh $20$ cm: gấp đôi hai lần theo hai trục đối xứng vuông góc với nhau và song song với các cạnh, được hình vuông cạnh $10$ cm; ở góc là tâm của tờ giấy, bạn cắt bỏ một hình vuông cạnh $3$ cm rồi mở ra. Diện tích phần giấy còn lại là",
+          "options": [
+            "$364$ cm²",
+            "$391$ cm²",
+            "$382$ cm²",
+            "$328$ cm²"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Tờ giấy có $4$ lớp nên phần bị cắt gồm $4$ hình vuông cạnh $3$ cm ghép quanh tâm, tạo thành lỗ thủng hình vuông cạnh $6$ cm. Diện tích còn lại là $20^2 - 6^2 = 400 - 36 = 364$ (cm²). Phương án B chỉ trừ một hình vuông cạnh $3$ cm. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tính đối xứng trong thực tế",
+          "kien_thuc": "Vận dụng tính đối xứng vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ mặt đồng hồ có đánh số sẽ làm lộ đáp án",
+          "prompt": "Mặt đồng hồ treo tường hình tròn có các số từ $1$ đến $12$ cách đều nhau. Đầu kim phút đang chỉ đúng số $2$. Khi kim phút quay được đúng nửa vòng thì đầu kim chỉ số",
+          "options": [
+            "$6$",
+            "$7$",
+            "$10$",
+            "$8$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "2+6",
+          "explanation": "Nửa vòng ứng với $12 : 2 = 6$ khoảng giữa hai số liền nhau. Từ số $2$ đi tiếp $6$ khoảng thì đến số $2 + 6 = 8$. Hai số $2$ và $8$ nằm đối diện nhau qua tâm mặt đồng hồ. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Phối hợp trục và tâm đối xứng",
+          "kien_thuc": "Phân biệt hình có trục, hình có tâm đối xứng",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lục giác đều $ABCDEF$ có tâm đối xứng $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-09.svg",
+          "options": [
+            "Tứ giác $ACDF$ có tâm đối xứng là $O$.",
+            "Tam giác $BDF$ có tâm đối xứng là $O$.",
+            "Tam giác $BDF$ có $3$ trục đối xứng.",
+            "Đường thẳng $BE$ là trục đối xứng của tam giác $BDF$."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const sym=P=>{const n=P.length,D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let c=0;for(let k=0;k<n;k++){let g=true;for(let i=0;i<n&&g;i++)for(let j=i+1;j<n;j++)if(Math.abs(D(P[i],P[j])-D(P[(k-i+n)%n],P[(k-j+n)%n]))>1e-3){g=false;break}if(g)c++}return c},cen=P=>{const n=P.length,h=n/2;return n%2===0&&P.every((q,i)=>Math.abs(q[0]+P[(i+h)%n][0]-P[0][0]-P[h][0])<1e-3&&Math.abs(q[1]+P[(i+h)%n][1]-P[0][1]-P[h][1])<1e-3)};return (()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const A=[-0.9999999999999996,1.7320508075688774],B=[1.0000000000000002,1.7320508075688772],C=[2,0],D=[1.0000000000000002,-1.7320508075688772],E=[-0.9999999999999996,-1.7320508075688774],F=[-2,-2.4492935982947064e-16],O=[0,0];return (()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return [cen([A,C,D,F])&&mid(O,A,D)&&mid(O,C,F),cen([B,D,F]),sym([B,D,F])===3,ok(d(B,D),d(B,F))&&ok(d(E,D),d(E,F))]})()})()})()",
+          "explanation": "a) Đúng. $ACDF$ là hình chữ nhật có hai đường chéo $AD$, $CF$ cắt nhau tại $O$.\nb) Sai. $BDF$ là tam giác đều nên không có tâm đối xứng.\nc) Đúng. $BDF$ là tam giác đều nên có $3$ trục đối xứng.\nd) Đúng. Gấp hình theo $BE$ thì $D$ chồng khít lên $F$, còn $B$ nằm trên nếp gấp."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tính đối xứng trong thực tế",
+          "kien_thuc": "Vận dụng tính đối xứng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cửa hàng đồ chơi làm biển hiệu gồm ba chữ cái như hình vẽ bên (hai chữ ngoài cùng giống hệt nhau, khoảng cách giữa các chữ đều nhau). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-10.svg",
+          "options": [
+            "Dòng chữ có trục đối xứng thẳng đứng.",
+            "Dòng chữ có trục đối xứng nằm ngang.",
+            "Nếu treo ngược biển hiệu (quay đúng nửa vòng) thì vẫn đọc được dòng chữ như cũ.",
+            "Nếu thay chữ thứ hai bằng chữ $\\text{A}$ thì dòng chữ mới vẫn có tâm đối xứng."
+          ],
+          "answer": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const D=[\"X\",\"O\",\"X\"],S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return (w=>{const r=s=>[...s].reverse().join('')===s,e=(s,L)=>[...s].every(c=>L.includes(c));return [r(w)&&e(w,'AHIMOTVXY'),e(w,'BCDEHIKOX'),r(w)&&e(w,'HINOSXZ'),r('XAX')&&e('XAX','HINOSXZ')]})(D.join(''))})()",
+          "explanation": "a) Đúng. Đường thẳng đứng đi qua chính giữa chữ thứ hai chia dòng chữ thành hai phần chồng khít khi gấp.\nb) Đúng. Cả ba chữ đều có trục đối xứng nằm ngang và các trục này cùng nằm trên một đường thẳng.\nc) Đúng. Dòng chữ có tâm đối xứng là điểm chính giữa chữ thứ hai.\nd) Sai. Khi quay nửa vòng, chữ $\\text{A}$ bị lộn ngược nên dòng chữ mới không có tâm đối xứng."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Hình có trục đối xứng",
+          "kien_thuc": "Nhận biết, đếm trục đối xứng",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ các trục sẽ làm lộ đáp án",
+          "prompt": "Tính tổng số trục đối xứng của các hình sau: hình lục giác đều, tam giác đều, hình vuông, hình thoi có hai đường chéo không bằng nhau.",
+          "answer": [
+            "15"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const sym=P=>{const n=P.length,D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let c=0;for(let k=0;k<n;k++){let g=true;for(let i=0;i<n&&g;i++)for(let j=i+1;j<n;j++)if(Math.abs(D(P[i],P[j])-D(P[(k-i+n)%n],P[(k-j+n)%n]))>1e-3){g=false;break}if(g)c++}return c},rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return sym(rg(0,5).map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)]))+sym([[0,0],[2,0],[1,1.7320508]])+sym([[0,0],[1,0],[1,1],[0,1]])+sym([[0,0],[2,1],[4,0],[2,-1]])})()",
+          "explanation": "Số trục đối xứng lần lượt là $6; 3; 4; 2$. Tổng là $6 + 3 + 4 + 2 = 15$."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Hoàn thành hình, tính độ dài và diện tích",
+          "kien_thuc": "Vận dụng tính đối xứng để tính toán",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một hình nhận cả hai đường thẳng vuông góc $a$ và $b$ làm trục đối xứng. Hình vẽ bên chỉ vẽ một phần tư của hình đó, mỗi ô vuông có cạnh $1$ cm. Tính chu vi của cả hình (đơn vị: cm).",
+          "image": "hinh/on-tap-chuong-5/gioi-cau-12.svg",
+          "answer": [
+            "28"
+          ],
+          "points": 0.5,
+          "verify": "4*(1+2+2+2)",
+          "explanation": "Hai cạnh nằm trên $a$ và $b$ nằm bên trong cả hình nên không thuộc đường viền. Bốn cạnh còn lại của một phần tư hình dài $1 + 2 + 2 + 2 = 7$ (cm). Gấp theo $a$ và theo $b$ thì bốn phần chồng khít nên chu vi cả hình là $4 \\cdot 7 = 28$ (cm)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Chữ cái, chữ số có tính đối xứng",
+          "kien_thuc": "Trục và tâm đối xứng của chữ cái, chữ số",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ các dòng chữ sẽ làm lộ đáp án",
+          "prompt": "Mỗi chữ cái $\\text{H, I, N, O, X, Z}$ đều có tâm đối xứng. Dùng các chữ này (có thể lặp lại) viết được bao nhiêu dòng gồm ba chữ cái cách đều nhau sao cho cả dòng có tâm đối xứng?",
+          "answer": [
+            "36"
+          ],
+          "points": 0.5,
+          "verify": "(L=>L.flatMap(a=>L.flatMap(b=>L.map(c=>[a,b,c]))).filter(([a,,c])=>a===c).length)([...'HINOXZ'])",
+          "explanation": "Khi quay nửa vòng quanh điểm chính giữa, chữ thứ nhất đến vị trí chữ thứ ba nên hai chữ đó phải giống nhau. Chữ thứ nhất có $6$ cách chọn, chữ thứ hai có $6$ cách chọn, chữ thứ ba được xác định theo. Có $6 \\cdot 6 = 36$ dòng."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Tính đối xứng trong thực tế",
+          "kien_thuc": "Vận dụng tính đối xứng vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đủ dữ kiện bằng lời",
+          "prompt": "Một vườn hoa có hai lối đi thẳng vuông góc với nhau, cả hai lối đi đều là trục đối xứng của cách trồng cây trong vườn. Tại chỗ hai lối đi cắt nhau có $1$ cây; dọc mỗi lối đi có $6$ cây khác; mỗi phần trong bốn phần vườn do hai lối đi chia ra có $9$ cây. Cả vườn có tất cả bao nhiêu cây?",
+          "answer": [
+            "49"
+          ],
+          "points": 0.5,
+          "verify": "4*9+2*6+1",
+          "explanation": "Bốn phần vườn đối xứng nhau nên có $4 \\cdot 9 = 36$ (cây). Hai lối đi có $2 \\cdot 6 = 12$ (cây), chỗ giao nhau có $1$ cây. Cả vườn có $36 + 12 + 1 = 49$ (cây)."
+        }
+      ]
+    }
+  ]
+}

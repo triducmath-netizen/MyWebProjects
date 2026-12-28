@@ -1,0 +1,349 @@
+@chapter Chương IV. Một số hình phẳng trong thực tiễn
+@topic Bài 19. Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân
+@file bai-19-hinh-chu-nhat-hinh-thoi-hinh
+@slug bai19-hinh-chu-nhat-hinh-thoi-hinh
+@hinh bai-19
+@t1 Hình chữ nhật | Cạnh, góc, đường chéo của hình chữ nhật
+@t2 Hình thoi | Cạnh, góc, đường chéo của hình thoi
+@t3 Hình bình hành | Cạnh, góc, đường chéo của hình bình hành
+@t4 Hình thang cân | Cạnh, góc, đường chéo của hình thang cân
+@t5 Nhận dạng, đếm hình, cắt ghép hình | Phối hợp tính chất các tứ giác
+@t6 Bài toán thực tế về các tứ giác | Vận dụng các tứ giác vào thực tế
+
+## tb CDABBACD nhận biết cạnh, góc, đường chéo của hình chữ nhật, hình thoi, hình bình hành, hình thang cân và bài tính độ dài đơn giản.
+#NB t1 TD
+Q Khẳng định nào sau đây đúng với **mọi** hình chữ nhật?
+* Hai đường chéo bằng nhau
+- Hai đường chéo vuông góc với nhau
+- Bốn cạnh bằng nhau
+- Mỗi góc bằng $60°$
+N Hỏi tính chất chung của hình chữ nhật
+E Trong hình chữ nhật, bốn góc bằng nhau và bằng $90°$, các cạnh đối bằng nhau, hai đường chéo bằng nhau. Phương án @2, @3 là tính chất của hình thoi.
+#NB t2 TD
+Q Khẳng định nào sau đây **không** đúng với mọi hình thoi?
+* Hai đường chéo bằng nhau
+- Bốn cạnh bằng nhau
+- Hai đường chéo vuông góc với nhau
+- Các cạnh đối song song với nhau
+N Hỏi tính chất chung của hình thoi
+E Hình thoi có bốn cạnh bằng nhau, hai đường chéo vuông góc, các cạnh đối song song, các góc đối bằng nhau. Hai đường chéo của hình thoi có thể dài ngắn khác nhau.
+#NB t4 TD,GT
+Q Hình thang cân $ABCD$ ở hình vẽ bên có hai cạnh bên là
+F {u:44,p:{A:[1.2,2,'nw!'],B:[3.6,2,'ne!'],C:[4.8,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A']}
+* $AD$ và $BC$
+- $AB$ và $CD$
+- $AC$ và $BD$
+- $AB$ và $AD$
+V [[A,D,B,C],[A,B,C,D],[A,C,B,D],[A,B,A,D]].map(([x,y,z,t],i)=>ok(d(x,y),d(z,t))&&i<2)
+E Hai đáy song song là $AB$ và $CD$, hai cạnh bên là $AD$ và $BC$. $AC$ và $BD$ là hai đường chéo.
+#NB t3 TD,GT
+Q Cho hình bình hành $ABCD$ có $AB = 7$ cm, $BC = 4$ cm (hình vẽ bên). Độ dài cạnh $CD$ là
+F {u:34,p:{A:[0,0,'sw!'],B:[7,0,'se!'],C:[9,3.464,'ne!'],D:[2,3.464,'nw!']},sg:['A B','B C','C D','D A']}
+* $7$ cm
+- $4$ cm
+- $11$ cm
+- $22$ cm
+V Math.round(d(C,D))
+E Các cạnh đối của hình bình hành bằng nhau nên $CD = AB = 7$ cm.
+#TH t5 TD,GT
+Q Trong bốn hình vẽ trên lưới ô vuông ở hình vẽ bên, hình nào là hình thang cân?
+F {u:30,g:[0,0,18,5],pl:[[[[1,2],[4,2],[3,4],[1,4]],'#d9ecff'],[[[5,2],[9,2],[8,4],[6,4]],'#d9ecff'],[[[10,2],[12,2],[13,4],[11,4]],'#d9ecff'],[[[14,2],[17,2],[17,4],[15,4]],'#d9ecff']],tx:[[2.5,1,'Hình 1'],[7,1,'Hình 2'],[11.5,1,'Hình 3'],[15.5,1,'Hình 4']]}
+* Hình 2
+- Hình 1
+- Hình 3
+- Hình 4
+E Hình 2 có hai đáy song song và hai cạnh bên bằng nhau, hai góc kề một đáy bằng nhau nên là hình thang cân. Hình 1 và Hình 4 có hai cạnh bên không bằng nhau, Hình 3 là hình bình hành.
+#TH t2 TD
+Q Hình thoi $MNPQ$ có $MN = 6$ cm. Tổng độ dài bốn cạnh của hình thoi là
+* $24$ cm
+- $12$ cm
+- $36$ cm
+- $18$ cm
+V 6*4
+N Chỉ dùng tính chất bốn cạnh bằng nhau
+E Bốn cạnh của hình thoi bằng nhau nên tổng độ dài là $6 \cdot 4 = 24$ (cm).
+#TH t6 MH tt
+Q Để kiểm tra một khung cửa có đúng dạng hình chữ nhật hay không, bác thợ đo hai đường chéo của khung. Đường chéo thứ nhất dài $250$ cm. Nếu khung đúng là hình chữ nhật thì đường chéo thứ hai phải dài
+* $250$ cm
+- $125$ cm
+- $500$ cm
+- $200$ cm
+V 250
+N Vẽ hình với số đo sẽ làm lộ đáp án
+E Hai đường chéo của hình chữ nhật bằng nhau nên đường chéo thứ hai cũng dài $250$ cm.
+#TH t4 TD,GT
+Q Cho hình thang cân $ABCD$ có góc đỉnh $D$ bằng $70°$ (hình vẽ bên). Góc đỉnh $C$ của hình thang cân bằng
+F {u:44,p:{A:[0.8,2.198,'nw!'],B:[3.6,2.198,'ne!'],C:[4.4,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A'],an:['A D C 70°']}
+* $70°$
+- $110°$
+- $20°$
+- $90°$
+V Math.round(ang(B,C,D))
+E Góc đỉnh $C$ và góc đỉnh $D$ cùng kề đáy $CD$. Trong hình thang cân, hai góc kề một đáy bằng nhau nên góc đỉnh $C$ bằng $70°$.
+#TH t3 TD,GT
+Q Cho hình bình hành $ABCD$ có $AB = 8$ cm, $AD = 5$ cm, hai đường chéo cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:32,p:{A:[0,0,'sw!'],B:[8,0,'se!'],C:[11,4,'ne!'],D:[3,4,'nw!'],O:[5.5,2,'ss!']},sg:['A B','B C','C D','D A','A C','B D']}
++ $CD = 8$ cm. || $CD$ và $AB$ là hai cạnh đối nên bằng nhau.
+- $BC = 8$ cm. || $BC$ và $AD$ là hai cạnh đối nên $BC = AD = 5$ cm.
++ $OA = OC$. || Hai đường chéo của hình bình hành cắt nhau tại trung điểm của mỗi đường.
+- $AC = BD$. || Quan sát hình vẽ, đường chéo $AC$ dài hơn đường chéo $BD$.
+V [ok(d(C,D),8),ok(d(B,C),8),ok(d(O,A),d(O,C)),ok(d(A,C),d(B,D))]
+#TH t6 MH,GQ,GT tt
+Q Một mảnh vườn có dạng hình thang cân với độ dài hai đáy và một cạnh bên như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:17,p:{A:[4,3,'n!'],B:[16,3,'n!'],C:[20,0,'se!'],D:[0,0,'sw!']},fill:['A B C D'],sg:['A B','B C','C D','D A'],tx:[[10,4,'12 m'],[10,-1.3,'20 m'],[0.2,2.1,'5 m']]}
++ Cạnh bên $BC$ dài $5$ m. || Hai cạnh bên của hình thang cân bằng nhau.
+- Hàng rào quanh vườn dài $37$ m. || $12 + 20 + 5 + 5 = 42$ (m).
++ Rào hai vòng dây quanh vườn thì cần $84$ m dây. || $42 \cdot 2 = 84$ (m).
++ Hai lối đi thẳng từ $A$ đến $C$ và từ $B$ đến $D$ dài bằng nhau. || Hai đường chéo của hình thang cân bằng nhau.
+V [ok(d(B,C),5),ok(d(A,B)+d(B,C)+d(C,D)+d(D,A),37),ok(2*(d(A,B)+d(B,C)+d(C,D)+d(D,A)),84),ok(d(A,C),d(B,D))]
+#TH t1 TD
+Q Hình chữ nhật $ABCD$ có $AB = 9$ cm, $BC = 4$ cm. Tính tổng độ dài bốn cạnh của hình chữ nhật (đơn vị: cm).
+A 26
+V 2*(9+4)
+N Đủ dữ kiện bằng lời, chỉ dùng tính chất cạnh đối
+E $CD = AB = 9$ cm, $AD = BC = 4$ cm. Tổng độ dài bốn cạnh là $2 \cdot (9 + 4) = 26$ (cm).
+#TH t5 TD,GT
+Q Trong hình vẽ bên có tất cả bao nhiêu hình chữ nhật?
+F {u:48,pl:[[RC(0,0,6,1.7)]],ls:[[1.3,0,1.3,1.7],[3.4,0,3.4,1.7]]}
+A 6
+V 3+2+1
+E Có $3$ hình chữ nhật nhỏ, $2$ hình ghép từ hai hình nhỏ liền nhau và $1$ hình chữ nhật lớn. Tất cả có $3 + 2 + 1 = 6$ hình.
+#VD t3 TD,GQ
+Q Hình bình hành $ABCD$ có tổng độ dài bốn cạnh là $30$ cm, cạnh $AB$ dài hơn cạnh $BC$ là $3$ cm. Tính độ dài cạnh $AB$ (đơn vị: cm).
+A 9
+V (30/2+3)/2
+N Đủ dữ kiện bằng lời
+E Các cạnh đối bằng nhau nên $AB + BC = 30 : 2 = 15$ (cm). Mà $AB - BC = 3$ (cm) nên $AB = (15 + 3) : 2 = 9$ (cm).
+#VD t6 MH,GQ tt
+Q Để trang trí, lớp 6A làm $30$ khung hình thoi cạnh $25$ cm bằng các thanh tre dài $2$ m (coi hao hụt không đáng kể). Cần bao nhiêu thanh tre?
+A 15
+V 30*4*25/200
+N Đủ dữ kiện bằng lời
+E Mỗi khung cần $25 \cdot 4 = 100$ (cm) $= 1$ (m) tre. $30$ khung cần $30$ m nên số thanh tre là $30 : 2 = 15$ (thanh). Mỗi thanh cắt được đúng $8$ đoạn $25$ cm nên cách cắt này thực hiện được.
+
+## kha BCDADCAB vận dụng tính chất các tứ giác để xác định điểm, đếm hình, tính độ dài và giải bài toán thực tế.
+#TH t3 TD,GT
+Q Trên lưới ô vuông ở hình vẽ bên, điểm nào trong bốn điểm $M, N, P, Q$ là đỉnh $D$ của hình bình hành $ABCD$?
+F {u:40,g:[0,0,8,5],p:{A:[1,1,'sw'],B:[5,1,'se'],C:[7,3,'ne'],M:[3,3,'nw'],N:[1,3,'nw'],P:[4,3,'ne'],Q:[3,4,'nw']},sg:['A B','B C']}
+* Điểm $M$
+- Điểm $N$
+- Điểm $P$
+- Điểm $Q$
+V [M,N,P,Q].map(X=>par(A,B,X,C)&&ok(d(A,B),d(X,C)))
+E $CD$ song song và bằng $AB$. Từ $B$ đến $A$ đi sang trái $4$ ô nên từ $C$ đến $D$ cũng đi sang trái $4$ ô, đến điểm $M$. Khi đó $AD$ và $BC$ cũng song song và bằng nhau.
+#TH t4 TD,GT
+Q Cho hình thang cân $ABCD$ có đáy $AB$ và $CD$ (hình vẽ bên). Khẳng định nào sau đây **sai**?
+F {u:44,p:{A:[1.2,2.2,'nw!'],B:[3.8,2.2,'ne!'],C:[5,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A','A C','B D']}
+* $AD$ song song với $BC$
+- $AC = BD$
+- $AD = BC$
+- Góc đỉnh $A$ bằng góc đỉnh $B$
+V [!par(A,D,B,C),!ok(d(A,C),d(B,D)),!ok(d(A,D),d(B,C)),ang(D,A,B)!==ang(A,B,C)]
+E Trong hình thang cân, chỉ hai đáy $AB$ và $CD$ song song; hai cạnh bên $AD$, $BC$ bằng nhau nhưng ở hình này không song song. Các khẳng định còn lại đúng.
+#VD t5 TD,GQ,GT
+Q Trong hình vẽ bên có tất cả bao nhiêu hình chữ nhật (kể cả hình vuông)?
+F {u:46,ls:GR(3,2)}
+* $18$
+- $6$
+- $14$
+- $12$
+V 6*3
+E Mỗi hình chữ nhật xác định bởi hai đường dọc và hai đường ngang. Có $3 + 2 + 1 = 6$ cách chọn các cột liền nhau và $2 + 1 = 3$ cách chọn các hàng liền nhau nên có $6 \cdot 3 = 18$ hình. Phương án @2 chỉ đếm các ô nhỏ.
+#VD t3 TD,GQ,GT
+Q Cho hình bình hành $ABCD$ có $AC = 10$ cm, $BD = 6$ cm, hai đường chéo cắt nhau tại $O$ (hình vẽ bên). Giá trị của $OA + OB$ là
+F {u:34,p:{A:[0,0,'sw!'],B:[5.6,0.4,'se!'],C:[8,6,'ne!'],D:[2.4,5.6,'nw!'],O:[4,3,'ss!']},sg:['A B','B C','C D','D A','A C','B D']}
+* $8$ cm
+- $16$ cm
+- $11$ cm
+- $4$ cm
+V Math.round((d(O,A)*10/d(A,C)+d(O,B)*6/d(B,D))*1e6)/1e6
+E $O$ là trung điểm của mỗi đường chéo nên $OA = 10 : 2 = 5$ (cm), $OB = 6 : 2 = 3$ (cm). Vậy $OA + OB = 8$ (cm). Phương án @2 cộng cả hai đường chéo.
+#TH t2 TD
+Q Một hình thoi có tổng độ dài bốn cạnh là $52$ cm. Độ dài mỗi cạnh của hình thoi là
+* $13$ cm
+- $26$ cm
+- $12$ cm
+- $8$ cm
+V 52/4
+N Chỉ dùng tính chất bốn cạnh bằng nhau
+E Bốn cạnh của hình thoi bằng nhau nên mỗi cạnh dài $52 : 4 = 13$ (cm). Phương án @2 chia cho $2$.
+#VD t4 TD,GQ
+Q Một hình thang cân có tổng độ dài bốn cạnh là $40$ cm, hai đáy dài $15$ cm và $9$ cm. Độ dài mỗi cạnh bên là
+* $8$ cm
+- $16$ cm
+- $6$ cm
+- $12$ cm
+V (40-15-9)/2
+N Đủ dữ kiện bằng lời
+E Tổng hai cạnh bên là $40 - 15 - 9 = 16$ (cm). Hai cạnh bên bằng nhau nên mỗi cạnh dài $16 : 2 = 8$ (cm). Phương án @2 quên chia cho $2$.
+#VD t6 MH,GQ,GT tt
+Q Một ô thoáng bằng thép gồm khung ngoài hình chữ nhật dài $80$ cm, rộng $60$ cm và một hình thoi cạnh $50$ cm ở bên trong (hình vẽ bên). Độ dài thép cần dùng (coi mối hàn không đáng kể) là
+F {u:32,p:{A:[0,0],B:[8,0],C:[8,6],D:[0,6],M:[4,0],N:[8,3],P:[4,6],Q:[0,3]},sg:['A B','B C','C D','D A','M N','N P','P Q','Q M'],dm:['A B 80_cm -0.6','B C 60_cm -0.6']}
+* $480$ cm
+- $340$ cm
+- $280$ cm
+- $330$ cm
+V Math.round(10*(d(A,B)+d(B,C)+d(C,D)+d(D,A)+d(M,N)+d(N,P)+d(P,Q)+d(Q,M)))
+E Khung ngoài cần $2 \cdot (80 + 60) = 280$ (cm). Hình thoi cần $4 \cdot 50 = 200$ (cm). Tổng độ dài là $280 + 200 = 480$ (cm). Phương án @3 quên hình thoi; phương án @4 chỉ tính một cạnh hình thoi.
+#TH t6 MH tt
+Q Hai mặt bàn hình thang cân giống nhau, mỗi bàn có đáy lớn dài $120$ cm, đáy nhỏ và hai cạnh bên cùng dài $60$ cm, góc kề đáy lớn bằng $60°$. Ghép hai bàn sát nhau theo đáy lớn, ta được một mặt bàn có dạng hình
+* lục giác đều
+- chữ nhật
+- thoi
+- vuông
+N Vẽ hình ghép sẽ làm lộ đáp án
+E Mặt bàn ghép có $6$ cạnh cùng dài $60$ cm. Tại hai đầu chỗ ghép, góc bằng $60° + 60° = 120°$, bằng các góc còn lại của hình. Vậy mặt bàn ghép có dạng hình lục giác đều.
+#VD t5 TD,GQ,GT
+Q Cho hình lục giác đều $ABCDEF$ có cạnh $4$ cm, ba đường chéo chính cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:58,p:{...NG('ABCDEF',2,120),O:[0,0,'ss!']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F']}
++ Tứ giác $ABCD$ là hình thang cân. || $BC$ và $AD$ song song, hai cạnh bên $AB = CD$, hai đường chéo $AC = BD$.
++ Tứ giác $ACDF$ là hình chữ nhật. || Hai đường chéo $AD = CF$, các cạnh đối bằng nhau và bốn góc bằng $90°$.
++ Tứ giác $OABC$ có bốn cạnh bằng nhau và tổng độ dài bốn cạnh là $16$ cm. || $OA = AB = BC = CO = 4$ cm, tổng là $4 \cdot 4 = 16$ (cm).
+- Tứ giác $ABDE$ là hình thoi. || $AB = 4$ cm nhưng $BD$ là đường chéo phụ, dài hơn cạnh nên $ABDE$ không có bốn cạnh bằng nhau.
+V [par(B,C,A,D)&&ok(d(A,B),d(C,D))&&ok(d(A,C),d(B,D)),ang(F,A,C)===90&&ang(A,C,D)===90&&ang(C,D,F)===90,ok((d(O,A)+d(A,B)+d(B,C)+d(C,O))/d(A,B)*4,16)&&ok(d(O,A),d(A,B)),ok(d(A,B),d(B,D))]
+#VD t6 MH,GQ,GT tt
+Q Một sân bóng hình chữ nhật có kích thước như hình vẽ bên, đường chéo $AC$ dài $30$ m. Xét tính đúng sai của các khẳng định sau:
+F {u:11,p:{A:[0,18,'nw!'],B:[24,18,'ne!'],C:[24,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A','A C'],tx:[[12,-2,'24 m'],[-2.6,9,'18 m']]}
++ Đi từ $A$ đến $C$ men theo cạnh sân dài hơn đi thẳng $12$ m. || $24 + 18 - 30 = 12$ (m).
++ Khoảng cách giữa hai góc sân $B$ và $D$ cũng là $30$ m. || Hai đường chéo của hình chữ nhật bằng nhau.
+- Chạy $3$ vòng quanh sân được $250$ m. || Một vòng dài $2 \cdot (24 + 18) = 84$ (m), ba vòng dài $252$ m.
++ Cắm cờ quanh sân, mỗi góc một lá, hai lá liền nhau cách nhau $3$ m thì cần $28$ lá cờ. || $84 : 3 = 28$ (lá).
+V [ok(d(A,B)+d(B,C)-d(A,C),12),ok(d(B,D),30),3*2*(24+18)===250,84/3===28]
+#TH t1 TD
+Q Một hình chữ nhật có tổng độ dài bốn cạnh là $34$ cm, chiều dài $11$ cm. Chiều rộng của hình chữ nhật là bao nhiêu xăng-ti-mét?
+A 6
+V 34/2-11
+N Đủ dữ kiện bằng lời
+E Tổng của chiều dài và chiều rộng là $34 : 2 = 17$ (cm). Chiều rộng là $17 - 11 = 6$ (cm).
+#TH t3 TD,GT
+Q Cho hình bình hành $MNPQ$ có góc đỉnh $M$ bằng $65°$ (hình vẽ bên). Góc đỉnh $P$ của hình bình hành bằng bao nhiêu độ?
+F {u:44,p:{M:[0,0,'sw!'],N:[4,0,'se!'],P:[5.1,2.359,'ne!'],Q:[1.1,2.359,'nw!']},sg:['M N','N P','P Q','Q M'],an:['N M Q 65°']}
+A 65
+V Math.round(ang(N,P,Q))
+E Hai góc đỉnh $M$ và đỉnh $P$ là hai góc đối của hình bình hành nên bằng nhau. Vậy góc đỉnh $P$ bằng $65°$.
+#VD t5 TD,GQ,GT
+Q Hình vẽ bên gồm các tam giác đều nhỏ bằng nhau. Trong hình có bao nhiêu hình thoi?
+F {u:62,ls:[[0,0,3,0],[0.5,0.866,3.5,0.866],...[0,1,2].flatMap(i=>[[i,0,i+0.5,0.866],[i+0.5,0.866,i+1,0]]),[3,0,3.5,0.866]]}
+A 5
+V 6-1
+E Hai tam giác đều nhỏ có chung một cạnh ghép thành một hình thoi. Hình có $6$ tam giác xếp thành một hàng nên có $5$ cặp tam giác liền nhau, tức là $5$ hình thoi. Các hình ghép từ nhiều tam giác hơn không có bốn cạnh bằng nhau.
+#VD t6 MH,GQ tt
+Q Người ta viền ren quanh các lá cờ hình thang cân có hai đáy $40$ cm và $28$ cm, cạnh bên $16$ cm. Với $3$ cuộn ren, mỗi cuộn dài $5$ m, viền được nhiều nhất bao nhiêu lá cờ?
+A 15
+V 3*500/(40+28+16*2)
+N Đủ dữ kiện bằng lời
+E Mỗi lá cờ cần $40 + 28 + 2 \cdot 16 = 100$ (cm) $= 1$ (m) ren. Mỗi cuộn viền được $5$ lá cờ, $3$ cuộn viền được $15$ lá cờ.
+
+## gioi DACBCDAB vận dụng cao: đếm hình, cắt ghép hình thoi, suy luận về chu vi, đường chéo các tứ giác và bài toán thực tế nhiều bước.
+#VD t5 TD,GQ,GT
+Q Hình bình hành ở hình vẽ bên được chia bởi các đường song song với cạnh. Trong hình có tất cả bao nhiêu hình bình hành?
+F {u:46,ls:[...[0,1,2].map(j=>[j*0.5,j,6+j*0.5,j]),...[0,1,2,3,4].map(i=>[i*1.5,0,i*1.5+1,2])]}
+* $30$
+- $8$
+- $15$
+- $24$
+V (4+3+2+1)*(2+1)
+E Có $4 + 3 + 2 + 1 = 10$ cách chọn các cột liền nhau và $2 + 1 = 3$ cách chọn các hàng liền nhau. Số hình bình hành là $10 \cdot 3 = 30$. Phương án @2 chỉ đếm các hình nhỏ nhất.
+#VD t3 TD,GQ,GT
+Q Cho hình bình hành $ABCD$ có tổng độ dài bốn cạnh là $26$ cm, hai đường chéo cắt nhau tại $O$ (hình vẽ bên). Biết chu vi tam giác $OAB$ lớn hơn chu vi tam giác $OBC$ là $3$ cm. Độ dài $AB$ là
+F {u:32,p:{A:[0,0,'sw!'],B:[8,0,'se!'],C:[11,4,'ne!'],D:[3,4,'nw!'],O:[5.5,2,'ss!']},sg:['A B','B C','C D','D A','A C','B D']}
+* $8$ cm
+- $5$ cm
+- $10$ cm
+- $13$ cm
+V Math.round(d(A,B))
+E $OA = OC$ và $OB$ là cạnh chung nên hiệu hai chu vi bằng $AB - BC = 3$ (cm). Mà $AB + BC = 26 : 2 = 13$ (cm). Vậy $AB = (13 + 3) : 2 = 8$ (cm). Phương án @2 là độ dài $BC$.
+#VD t1 TD,GQ
+Q Một hình chữ nhật có chiều dài gấp $3$ lần chiều rộng và tổng độ dài bốn cạnh là $48$ cm. Người ta cắt hình đó thành các hình vuông bằng nhau có cạnh bằng chiều rộng. Tổng chu vi của các hình vuông nhận được là
+* $72$ cm
+- $48$ cm
+- $24$ cm
+- $96$ cm
+V 3*4*(48/8)
+N Đủ dữ kiện bằng lời, học sinh tự vẽ sơ đồ
+E Tổng độ dài bốn cạnh gồm $2 \cdot (3 + 1) = 8$ lần chiều rộng nên chiều rộng là $48 : 8 = 6$ (cm). Cắt được $3$ hình vuông cạnh $6$ cm, tổng chu vi là $3 \cdot 4 \cdot 6 = 72$ (cm). Phương án @3 là chu vi một hình vuông.
+#VD t4 TD,GQ,GT
+Q Ghép ba tam giác đều cạnh $5$ cm thành một hàng, ta được hình thang cân như hình vẽ bên. Nếu ghép bảy tam giác đều như thế thành một hàng thì được hình thang cân có tổng độ dài bốn cạnh là
+F {u:62,ls:[[0,0,2,0],[0.5,0.866,1.5,0.866],[0,0,0.5,0.866],[0.5,0.866,1,0],[1,0,1.5,0.866],[1.5,0.866,2,0]]}
+* $45$ cm
+- $25$ cm
+- $105$ cm
+- $40$ cm
+V (4+3+2)*5
+E Với bảy tam giác, đáy lớn gồm $4$ cạnh, đáy nhỏ gồm $3$ cạnh, hai cạnh bên mỗi bên một cạnh của tam giác đều. Tổng độ dài là $(4 + 3 + 2) \cdot 5 = 45$ (cm). Phương án @3 cộng chu vi cả bảy tam giác.
+#TH t2 TD,GT
+Q Cho hình thoi $ABCD$ có đường chéo $AC$ bằng cạnh $AB$ (hình vẽ bên). Số đo góc đỉnh $B$ của hình thoi là
+F {u:58,p:{A:[0,1,'n!'],B:[1.732,0,'e!'],C:[0,-1,'s!'],D:[-1.732,0,'w!']},sg:['A B','B C','C D','D A','A C']}
+* $60°$
+- $120°$
+- $90°$
+- $30°$
+V Math.round(ang(A,B,C))
+E $ABCD$ là hình thoi nên $AB = BC$. Mà $AC = AB$ nên tam giác $ABC$ có ba cạnh bằng nhau, là tam giác đều. Vậy góc đỉnh $B$ bằng $60°$.
+#VD t5 TD,GQ,GT
+Q Tấm bìa hình thoi có hai đường chéo dài $12$ cm và $8$ cm được cắt theo hai đường chéo thành bốn mảnh (hình vẽ bên). Ghép bốn mảnh đó thành một hình chữ nhật có một cạnh dài $12$ cm. Tổng độ dài bốn cạnh của hình chữ nhật là
+F {u:22,p:{A:[-6,0],B:[0,4],C:[6,0],D:[0,-4],E:[6,4],G:[6,-4],H:[-6,-4]},sg:['A B','B C','C D','D A','A C','B D'],dm:['H G 12_cm -0.7','G E 8_cm -0.7']}
+* $32$ cm
+- $40$ cm
+- $28$ cm
+- $48$ cm
+V 2*(12+8/2)
+E Cắt theo đường chéo dài $12$ cm rồi chuyển hai mảnh nhỏ ở nửa dưới lên hai góc của nửa trên, ta được hình chữ nhật có một cạnh $12$ cm, cạnh kia bằng nửa đường chéo còn lại: $8 : 2 = 4$ (cm). Tổng độ dài bốn cạnh là $2 \cdot (12 + 4) = 32$ (cm). Phương án @2 lấy cạnh kia là $8$ cm.
+#VD t6 MH,GQ,GT tt
+Q Dọc bức tường dài $240$ cm, người ta dán một hàng hình thoi bằng nhau liền kề như hình vẽ bên. Mỗi hình thoi có cạnh $25$ cm và đường chéo nằm ngang dài $30$ cm. Dán kín chiều dài bức tường rồi viền dây quanh từng hình thoi thì cần bao nhiêu dây?
+F {u:22,pl:[0,1,2].map(i=>[[[i*3,2],[i*3+1.5,4],[i*3+3,2],[i*3+1.5,0]],'#fff2cc']),p:{A:[0,0],B:[3,0]},dm:['A B 30_cm -0.8']}
+* $800$ cm
+- $600$ cm
+- $960$ cm
+- $400$ cm
+V 240/30*4*25
+E Số hình thoi là $240 : 30 = 8$ (hình). Mỗi hình thoi cần $4 \cdot 25 = 100$ (cm) dây. Cần $8 \cdot 100 = 800$ (cm) dây. Phương án @3 lấy cạnh hình thoi là $30$ cm.
+#TH t6 MH tt
+Q Một bàn có mặt hình thang cân, đáy lớn dài $120$ cm, đáy nhỏ và mỗi cạnh bên dài $60$ cm. Mỗi người ngồi cần $60$ cm chiều dài mép bàn. Với $6$ chiếc bàn như thế kê rời nhau thì nhiều nhất bao nhiêu người ngồi được?
+* $30$
+- $24$
+- $18$
+- $36$
+V 6*(120+60+60+60)/60
+N Đủ dữ kiện bằng lời
+E Mỗi bàn ngồi được $120 : 60 = 2$ người ở đáy lớn và $3$ người ở ba cạnh còn lại, tức là $5$ người. $6$ bàn ngồi được $6 \cdot 5 = 30$ (người). Phương án @2 tính mỗi cạnh một người.
+#VD t5 TD,GQ,GT
+Q Trên lưới ô vuông cho các điểm như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:42,g:[0,0,8,5],p:{A:[1,1,'sw'],B:[7,1,'se'],C:[5,4,'ne'],D:[3,4,'nw'],E:[3,1,'s'],F:[5,1,'s']},sg:['A B','B C','C D','D A','D E','C E']}
++ Tứ giác $ABCD$ là hình thang cân. || $AB$ song song với $CD$, hai cạnh bên $AD$ và $BC$ bằng nhau (cùng là đường chéo của hình chữ nhật $2 × 3$ ô), hai góc kề đáy $AB$ bằng nhau.
++ Tứ giác $AECD$ là hình bình hành. || $AE$ và $CD$ song song, cùng dài $2$ ô; $AD$ và $EC$ cũng song song và bằng nhau.
+- Tứ giác $EBCD$ là hình thang cân. || Góc đỉnh $E$ bằng $90°$ còn góc đỉnh $B$ nhỏ hơn $90°$ nên hai góc kề đáy $EB$ không bằng nhau.
++ Tứ giác $EFCD$ là hình chữ nhật. || $EF$ và $CD$ cùng dài $2$ ô, $DE$ và $CF$ cùng dài $3$ ô, bốn góc bằng $90°$.
+V [par(A,B,D,C)&&ok(d(A,D),d(B,C)),par(A,D,E,C)&&ok(d(A,E),d(D,C)),ok(d(E,D),d(B,C)),ang(E,F,C)===90&&ang(F,C,D)===90&&ok(d(E,F),d(C,D))]
+#VD t6 MH,GQ tt
+Q Một khu vườn hình bình hành có hai cạnh dài $30$ m và $20$ m. Xét tính đúng sai của các khẳng định sau:
+N Đủ dữ kiện bằng lời
++ Đi một vòng quanh vườn được $100$ m. || $2 \cdot (30 + 20) = 100$ (m).
+- Rào quanh vườn hai lớp dây, chừa một cổng rộng $4$ m thì cần $196$ m dây. || Mỗi lớp dài $100 - 4 = 96$ (m), hai lớp cần $192$ m.
+- Một khu vườn hình chữ nhật có cùng chu vi và chiều rộng $15$ m thì có chiều dài $40$ m. || Chiều dài là $100 : 2 - 15 = 35$ (m).
++ Trồng cây dọc theo các cạnh, mỗi góc vườn một cây, hai cây liền nhau cách nhau $5$ m thì cần $20$ cây. || $100 : 5 = 20$ (cây).
+V [2*50===100,2*(100-4)===196,50-15===40,100/5===20]
+#VDC t5 TD,GQ,GT
+Q Hình vẽ bên gồm các ô vuông bằng nhau. Trong hình có bao nhiêu hình chữ nhật có hai cạnh kề **không** bằng nhau?
+F {u:44,ls:GR(4,3)}
+A 40
+V rg(1,4).flatMap(w=>rg(1,3).map(h=>w===h?0:(5-w)*(4-h))).reduce((x,y)=>x+y,0)
+E Số hình chữ nhật (kể cả hình vuông) là $(4 + 3 + 2 + 1) \cdot (3 + 2 + 1) = 10 \cdot 6 = 60$. Số hình vuông là $4 \cdot 3 + 3 \cdot 2 + 2 \cdot 1 = 20$. Vậy có $60 - 20 = 40$ hình cần tìm.
+#VD t4 TD,GQ
+Q Hình thang cân $ABCD$ có đáy nhỏ $AB$ bằng cạnh bên $AD$, đáy lớn $CD$ gấp đôi đáy nhỏ. Tổng độ dài bốn cạnh là $50$ cm. Tính độ dài đáy lớn (đơn vị: cm).
+A 20
+V 50/5*2
+N Đủ dữ kiện bằng lời, học sinh tự vẽ hình
+E $AD = BC = AB$ và $CD = 2 \cdot AB$ nên tổng độ dài bốn cạnh bằng $5$ lần $AB$. Suy ra $AB = 50 : 5 = 10$ (cm), $CD = 2 \cdot 10 = 20$ (cm).
+#TH t2 TD
+Q Một hình thoi cạnh $9$ cm và một hình chữ nhật có chiều rộng $7$ cm có tổng độ dài bốn cạnh bằng nhau. Tính chiều dài của hình chữ nhật (đơn vị: cm).
+A 11
+V 9*4/2-7
+N Đủ dữ kiện bằng lời
+E Tổng độ dài bốn cạnh hình thoi là $9 \cdot 4 = 36$ (cm). Chiều dài hình chữ nhật là $36 : 2 - 7 = 11$ (cm).
+#VD t6 MH,GQ,GT tt
+Q Một tấm lưới sắt hình chữ nhật dài $5$ m, rộng $3$ m được hàn từ các thanh ngang dài $5$ m và các thanh dọc dài $3$ m, chia thành các ô vuông cạnh $1$ m như hình vẽ bên. Tính tổng độ dài các thanh sắt (đơn vị: m, coi mối hàn không đáng kể).
+F {u:42,ls:GR(5,3),p:{A:[0,0],B:[5,0],C:[5,3]},dm:['A B 5_m -0.45','B C 3_m -0.45']}
+A 38
+V 4*5+6*3
+E Có $4$ thanh ngang dài $5$ m và $6$ thanh dọc dài $3$ m. Tổng độ dài là $4 \cdot 5 + 6 \cdot 3 = 20 + 18 = 38$ (m).

@@ -1,0 +1,349 @@
+@chapter Chương V. Tính đối xứng của hình phẳng trong tự nhiên
+@topic Bài 22. Hình có tâm đối xứng
+@file bai-22-hinh-co-tam-doi-xung
+@slug bai22-hinh-co-tam-doi-xung
+@hinh bai-22
+@t1 Nhận biết hình có tâm đối xứng | Khái niệm hình có tâm đối xứng, quay nửa vòng
+@t2 Tâm đối xứng của hình quen thuộc | Tâm đối xứng của hình bình hành, thoi, chữ nhật, vuông, lục giác đều, tròn
+@t3 Chữ cái, chữ số có tâm đối xứng | Tâm đối xứng của chữ cái, chữ số
+@t4 Phối hợp trục và tâm đối xứng | Phân biệt hình có trục, hình có tâm đối xứng
+@t5 Hoàn thành hình, tính độ dài và diện tích | Vận dụng tâm đối xứng để tính toán
+@t6 Tâm đối xứng trong thực tế | Vận dụng tâm đối xứng vào thực tế
+
+## tb DBACBADC nhận biết hình có tâm đối xứng, tâm đối xứng của các hình quen thuộc, của chữ cái và đồ vật trong thực tế.
+#NB t2 TD
+Q Tâm đối xứng của hình bình hành là
+* giao điểm của hai đường chéo
+- một đỉnh của hình bình hành
+- trung điểm của một cạnh
+- mỗi điểm nằm trên đường chéo
+N Vẽ hình cùng tâm sẽ làm lộ đáp án
+E Quay hình bình hành một nửa vòng quanh giao điểm của hai đường chéo thì hình chồng khít với chính nó. Vậy giao điểm hai đường chéo là tâm đối xứng.
+#NB t1 TD
+Q Hình có tâm đối xứng $O$ nếu khi quay hình đó quanh điểm $O$ đúng … thì hình thu được chồng khít với chính nó ở vị trí ban đầu. Cụm từ điền vào chỗ trống là
+* một nửa vòng
+- một phần tư vòng
+- một phần ba vòng
+- một phần sáu vòng
+N Hỏi khái niệm
+E Theo khái niệm hình có tâm đối xứng, ta quay hình quanh điểm $O$ đúng một nửa vòng.
+#NB t1 TD,GT
+Q Trong bốn hình ở hình vẽ bên, hình nào có tâm đối xứng?
+F {u:36,pl:[[NP(3,1.3,90,1.1,0.65),'#d9ecff'],[[[3,0],[6,0],[5.2,2],[3.8,2]],'#d9ecff'],[[[6.8,0],[9,0],[10,2],[7.8,2]],'#d9ecff'],[AR(10.8,0,0.85),'#d9ecff']],tx:[[1.1,-0.6,'Hình 1'],[4.5,-0.6,'Hình 2'],[8.4,-0.6,'Hình 3'],[12,-0.6,'Hình 4']]}
+* Hình 3
+- Hình 1
+- Hình 2
+- Hình 4
+V [2,0,1,3].map(i=>cen(D[i]))
+E Hình 3 là hình bình hành, có tâm đối xứng là giao điểm hai đường chéo. Ba hình còn lại chỉ có trục đối xứng, không có tâm đối xứng.
+#NB t6 MH,GT tt
+Q Trong bốn chong chóng có các cánh giống nhau, cách đều nhau ở hình vẽ bên, chong chóng nào có tâm đối xứng?
+F {u:46,pl:[...FAN(3,1,1),...FAN(4,3.8,1),...FAN(5,6.6,1),...FAN(7,9.4,1)],tx:[[1,-0.7,'Hình 1'],[3.8,-0.7,'Hình 2'],[6.6,-0.7,'Hình 3'],[9.4,-0.7,'Hình 4']]}
+* Chong chóng ở Hình 2
+- Chong chóng ở Hình 1
+- Chong chóng ở Hình 3
+- Chong chóng ở Hình 4
+V [4,3,5,7].map(n=>n%2===0)
+E Quay chong chóng bốn cánh ở Hình 2 nửa vòng quanh trục của nó thì mỗi cánh chồng khít lên cánh đối diện. Các chong chóng có $3; 5; 7$ cánh không có cánh nào đối diện với cánh khác nên không chồng khít.
+#TH t3 TD,GT
+Q Trong bốn chữ cái ở hình vẽ bên, chữ cái nào có tâm đối xứng?
+F {u:40,lt:[['A',0,0],['T',2.6,0],['N',5.2,0],['V',7.8,0]],tx:[[0.6,-0.6,'Hình 1'],[3.2,-0.6,'Hình 2'],[5.8,-0.6,'Hình 3'],[8.4,-0.6,'Hình 4']]}
+* Chữ ở Hình 3
+- Chữ ở Hình 1
+- Chữ ở Hình 2
+- Chữ ở Hình 4
+V [2,0,1,3].map(i=>'HINOXZ'.includes(D[i]))
+E Quay chữ ở Hình 3 nửa vòng quanh trung điểm của nét chéo thì chữ chồng khít với chính nó. Các chữ còn lại khi quay nửa vòng thì bị lộn ngược.
+#TH t2 TD
+Q Hình nào sau đây **không** có tâm đối xứng?
+* Hình tam giác đều
+- Hình vuông
+- Hình lục giác đều
+- Hình chữ nhật
+V [!cen([[0,0],[2,0],[1,1.7320508]]),!cen([[0,0],[1,0],[1,1],[0,1]]),!cen(rg(0,5).map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)])),!cen([[0,0],[3,0],[3,2],[0,2]])]
+N Hỏi tính chất chung của các hình
+E Quay tam giác đều nửa vòng quanh bất kì điểm nào, hình thu được cũng không chồng khít với hình ban đầu. Hình vuông, hình chữ nhật có tâm là giao điểm hai đường chéo, hình lục giác đều có tâm là giao điểm các đường chéo chính.
+#TH t6 MH,GT tt
+Q Trong bốn biển báo ở hình vẽ bên, biển báo nào có tâm đối xứng?
+F {u:40,ci:[[1,1.2,1.15,'#fff'],[7.4,1.2,1.15,'#fff'],[10.6,1.2,1.15,'#fff']],pl:[[AR(0.2,0.65,0.52),'#1565c0'],[[[3,0.2],[5.4,0.2],[4.2,2.3]],'#fff2cc'],[RC(4.08,0.95,0.24,0.75),'#222'],[RC(4.08,0.5,0.24,0.24),'#222'],[BENT(6.65,0.4,0.7),'#1565c0'],[RC(9.9,1,1.4,0.4),'#e53935']],tx:[[1,-0.6,'Hình 1'],[4.2,-0.6,'Hình 2'],[7.4,-0.6,'Hình 3'],[10.6,-0.6,'Hình 4']]}
+* Biển ở Hình 4
+- Biển ở Hình 1
+- Biển ở Hình 2
+- Biển ở Hình 3
+V [5,0,1,4].map(i=>cen(D[i]))
+E Biển ở Hình 4 gồm hình tròn và vạch hình chữ nhật có chung tâm nên có tâm đối xứng. Các biển còn lại khi quay nửa vòng thì mũi tên hoặc hình tam giác đổi hướng.
+#TH t5 TD,GT
+Q Cho hình bình hành $ABCD$ có tâm đối xứng $O$, $OA = 3,5$ cm (hình vẽ bên). Độ dài đường chéo $AC$ là
+F {u:40,p:{A:[0,0,'sw!'],B:[4.6,0,'se!'],C:[6.2,3.25,'ne!'],D:[1.6,3.25,'nw!'],O:[3.1,1.625,'ss']},sg:['A B','B C','C D','D A','A C','B D']}
+* $7$ cm
+- $3,5$ cm
+- $10,5$ cm
+- $14$ cm
+V Math.round(d(A,C)/d(O,A)*3.5*1e6)/1e6
+E Quay nửa vòng quanh $O$ thì $A$ đến vị trí của $C$ nên $OC = OA = 3,5$ cm. Vậy $AC = 2 \cdot 3,5 = 7$ (cm).
+#TH t4 TD,GT
+Q Cho hình chữ nhật $ABCD$ có $AB > BC$, hai đường chéo cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:42,p:{A:[0,3,'nw!'],B:[5,3,'ne!'],C:[5,0,'se!'],D:[0,0,'sw!'],O:[2.5,1.5,'ss']},sg:['A B','B C','C D','D A','A C','B D']}
++ $O$ là tâm đối xứng của hình chữ nhật. || Tâm đối xứng của hình chữ nhật là giao điểm hai đường chéo.
++ Khi quay hình nửa vòng quanh $O$, đỉnh $A$ đến vị trí của đỉnh $C$. || $O$ là trung điểm của $AC$ nên sau nửa vòng, $A$ đến vị trí của $C$.
+- Hình chữ nhật có hai tâm đối xứng. || Hình chữ nhật chỉ có một tâm đối xứng là $O$.
+- Đường thẳng $AC$ là trục đối xứng của hình chữ nhật. || Gấp theo $AC$ thì hai phần không chồng khít vì $AB > BC$; hình chữ nhật có hai trục đi qua trung điểm hai cạnh đối diện.
+V [ok(d(O,A),d(O,C))&&ok(d(O,B),d(O,D)),ok(d(O,A),d(O,C))&&ok(ang(A,O,C),180),false,ok(d(A,B),d(A,D))]
+#TH t6 MH tt
+Q Xét các đồ vật: viên gạch lát nền có mặt hình vuông, quạt trần ba cánh giống nhau và cách đều nhau, vành bánh xe hình tròn, biển báo hình tam giác đều. Xét tính đúng sai của các khẳng định sau:
+N Vẽ hình cùng tâm sẽ làm lộ đáp án
++ Mặt viên gạch có tâm đối xứng. || Hình vuông có tâm đối xứng là giao điểm hai đường chéo.
+- Hình tạo bởi ba cánh quạt có tâm đối xứng. || Quay nửa vòng thì các cánh không chồng khít lên vị trí ban đầu.
++ Vành bánh xe có tâm đối xứng là tâm của hình tròn. || Quay hình tròn nửa vòng quanh tâm thì hình chồng khít với chính nó.
+- Biển báo hình tam giác đều có tâm đối xứng. || Hình tam giác đều không có tâm đối xứng.
+V [cen([[0,0],[1,0],[1,1],[0,1]]),3%2===0,true,cen([[0,0],[2,0],[1,1.7320508]])]
+#TH t3 TD,GT
+Q Trong các chữ cái ở hình vẽ bên, có bao nhiêu chữ có tâm đối xứng?
+F {u:40,lt:[['H',0,0],['I',1.9,0],['T',3.8,0],['X',5.7,0],['Z',7.6,0]]}
+A 4
+V D.filter(c=>'HINOXZ'.includes(c)).length
+E Tính từ trái sang, các chữ thứ nhất, thứ hai, thứ tư, thứ năm có tâm đối xứng. Chữ thứ ba khi quay nửa vòng bị lộn ngược nên không có tâm đối xứng. Vậy có $4$ chữ.
+#TH t5 TD
+Q Đoạn thẳng $AB$ dài $18$ cm có tâm đối xứng là điểm $O$. Tính độ dài đoạn thẳng $OA$ (đơn vị: cm).
+A 9
+V 18/2
+N Vẽ hình sẽ làm lộ vị trí tâm đối xứng
+E Tâm đối xứng của đoạn thẳng là trung điểm của nó. Vậy $OA = 18 : 2 = 9$ (cm).
+#VD t5 TD,GQ,GT
+Q Cần tô màu thêm ít nhất bao nhiêu ô vuông để hình gồm các ô được tô ở hình vẽ bên có tâm đối xứng là điểm $O$?
+F {u:46,cl:[[0,3],[1,3],[1,2],[2,2],[3,1],[5,0]],g:[0,0,6,4],p:{O:[3,2,'ne']}}
+A 2
+V (L=>L.filter(([x,y])=>!L.some(([u,v])=>u===5-x&&v===3-y)).length)([[0,3],[1,3],[1,2],[2,2],[3,1],[5,0]])
+E Khi quay nửa vòng quanh $O$, mỗi ô được tô phải đến một ô cũng được tô. Ô ở góc trên bên trái ứng với ô ở góc dưới bên phải, hai ô nằm sát $O$ ứng với nhau. Còn hai ô ở cột thứ hai chưa có ô tương ứng ở cột thứ năm. Vậy cần tô thêm $2$ ô.
+#VD t6 MH,GQ tt
+Q Một hoạ tiết trang trí có tâm đối xứng là điểm $O$, tại $O$ có một bông hoa. Một đường thẳng đi qua $O$ chia hoạ tiết thành hai nửa, ngoài bông hoa ở $O$ không có bông hoa nào nằm trên đường thẳng đó. Nửa trên có $12$ bông hoa. Hoạ tiết có tất cả bao nhiêu bông hoa?
+A 25
+V 12*2+1
+N Đủ dữ kiện bằng lời
+E Quay nửa vòng quanh $O$ thì nửa trên chồng khít lên nửa dưới nên nửa dưới cũng có $12$ bông. Tổng số bông hoa là $12 + 12 + 1 = 25$ (bông).
+
+## kha BDCACDAB phân biệt trục và tâm đối xứng, tìm vị trí sau khi quay nửa vòng, hoàn thành hình và giải bài toán thực tế.
+#TH t4 TD,GT
+Q Trong bốn hình ở hình vẽ bên, hình nào có tâm đối xứng nhưng **không** có trục đối xứng?
+F {u:34,pl:[[[[0,1],[1.6,2],[3.2,1],[1.6,0]],'#d9ecff'],[[[4.1,0],[6.3,0],[7.3,2],[5.1,2]],'#d9ecff'],[[[8.2,0],[11.2,0],[10.4,2],[9,2]],'#d9ecff'],[NP(6,1.15,120,13.2,1),'#d9ecff']],tx:[[1.6,-0.7,'Hình 1'],[5.7,-0.7,'Hình 2'],[9.7,-0.7,'Hình 3'],[13.2,-0.7,'Hình 4']]}
+* Hình 2
+- Hình 1
+- Hình 3
+- Hình 4
+V [1,0,2,3].map(i=>cen(D[i])&&sym(D[i])===0)
+E Hình 2 là hình bình hành (có góc không vuông, hai cạnh kề không bằng nhau): có tâm đối xứng, không có trục đối xứng. Hình 1 (thoi) và Hình 4 (lục giác đều) có cả trục và tâm; Hình 3 (thang cân) chỉ có trục.
+#TH t2 TD
+Q Tâm đối xứng của hình lục giác đều là
+* giao điểm của các đường chéo chính
+- giao điểm của hai đường chéo phụ bất kì
+- trung điểm của một cạnh
+- trung điểm của một đường chéo phụ
+N Vẽ hình cùng tâm sẽ làm lộ đáp án
+E Quay hình lục giác đều nửa vòng quanh giao điểm của ba đường chéo chính thì hình chồng khít với chính nó nên giao điểm đó là tâm đối xứng.
+#VD t5 TD,GQ,GT
+Q Quay tờ giấy ở hình vẽ bên nửa vòng quanh điểm $O$. Điểm $A$ sẽ đến vị trí ban đầu của điểm nào?
+F {u:44,g:[0,0,6,5],p:{A:[1,4,'nw'],O:[3,3,'s'],M:[5,2,'se'],N:[5,4,'ne'],P:[1,2,'sw'],Q:[4,1,'se']}}
+* Điểm $M$
+- Điểm $N$
+- Điểm $P$
+- Điểm $Q$
+V [M,N,P,Q].map(X=>mid(O,A,X))
+E Từ $A$ đến $O$ đi sang phải $2$ ô và xuống $1$ ô. Đi tiếp từ $O$ sang phải $2$ ô, xuống $1$ ô thì đến điểm $M$. Khi đó $O$ là trung điểm của $AM$ nên sau nửa vòng, $A$ đến vị trí của $M$.
+#VD t3 TD,GQ
+Q Nhóm nào sau đây gồm toàn các chữ cái in hoa vừa có trục đối xứng vừa có tâm đối xứng?
+* $"H, I, X"$
+- $"N, Z, O"$
+- $"M, A, T"$
+- $"H, N, X"$
+V ['HIX','NZO','MAT','HNX'].map(s=>[...s].every(c=>'HINOXZ'.includes(c)&&'AHIMOTVXYEK'.includes(c)))
+N Vẽ các chữ cùng trục và tâm sẽ làm lộ đáp án
+E Các chữ $"H, I, X"$ có cả trục và tâm đối xứng. Chữ $"N"$, chữ $"Z"$ có tâm nhưng không có trục; các chữ $"M, A, T"$ có trục nhưng không có tâm.
+#TH t5 TD
+Q Hình thoi $ABCD$ có tâm đối xứng $O$, $OA = 6$ cm, $OB = 4$ cm. Diện tích của hình thoi là
+* $48$ cm²
+- $24$ cm²
+- $96$ cm²
+- $12$ cm²
+V 12*8/2
+N Đủ dữ kiện bằng lời
+E $O$ là trung điểm của hai đường chéo nên $AC = 12$ cm, $BD = 8$ cm. Diện tích là $[1|2] \cdot 12 \cdot 8 = 48$ (cm²). Phương án @3 quên nhân với $[1|2]$.
+#VD t4 TD,GQ
+Q Trong các hình: tam giác đều, hình vuông, hình thang cân có hai đáy khác nhau, hình lục giác đều, hình tròn, có bao nhiêu hình vừa có trục đối xứng vừa có tâm đối xứng?
+* $3$
+- $2$
+- $4$
+- $5$
+V [[[0,0],[2,0],[1,1.7320508]],[[0,0],[1,0],[1,1],[0,1]],[[0,0],[6,0],[5,2],[1,2]],rg(0,5).map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)])].filter(P=>cen(P)&&sym(P)>0).length+1
+N Hỏi tính chất chung của các hình
+E Cả năm hình đều có trục đối xứng. Tam giác đều và hình thang cân có hai đáy khác nhau không có tâm đối xứng. Vậy có $3$ hình: hình vuông, hình lục giác đều, hình tròn.
+#VD t6 MH,GQ,GT tt
+Q Trong bốn mẫu cánh quạt có các cánh giống nhau, cách đều nhau ở hình vẽ bên, có bao nhiêu mẫu có tâm đối xứng?
+F {u:46,pl:[...FAN(2,1,1),...FAN(3,3.7,1),...FAN(4,6.4,1),...FAN(6,9.1,1)]}
+* $3$
+- $1$
+- $2$
+- $4$
+V [2,3,4,6].filter(n=>n%2===0).length
+E Khi quay nửa vòng, mỗi cánh phải chồng lên cánh đối diện với nó. Các mẫu có $2; 4; 6$ cánh thoả mãn, mẫu $3$ cánh thì không. Vậy có $3$ mẫu có tâm đối xứng.
+#TH t6 MH tt
+Q Một tấm biển ghi các chữ in hoa bị treo ngược (quay đúng nửa vòng) mà mọi người vẫn đọc đúng như lúc đầu. Tấm biển đó ghi
+* $"NON"$
+- $"MOM"$
+- $"TOT"$
+- $"AVA"$
+V ['NON','MOM','TOT','AVA'].map(w=>[...w].reverse().join('')===w&&[...w].every(c=>'HINOXZ'.includes(c)))
+N Vẽ biển bị quay ngược sẽ làm lộ đáp án
+E Dòng chữ phải có tâm đối xứng. Khi quay nửa vòng, chữ $"N"$ và chữ $"O"$ không đổi, hai chữ $"N"$ ở hai đầu đổi chỗ cho nhau nên vẫn đọc như cũ. Các chữ $"M"$, $"T"$, $"A"$, $"V"$ khi quay nửa vòng bị lộn ngược.
+#VD t4 TD,GQ,GT
+Q Cho hình lục giác đều $ABCDEF$ có ba đường chéo chính cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:56,p:{...NG('ABCDEF',2,120),O:[0,0,'ss!']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F']}
++ Quay hình nửa vòng quanh $O$ thì đỉnh $A$ đến vị trí của đỉnh $D$. || $O$ là trung điểm của đường chéo chính $AD$.
++ Hình lục giác đều có một tâm đối xứng và $6$ trục đối xứng. || Tâm là $O$; các trục là ba đường chéo chính và ba đường thẳng qua trung điểm hai cạnh đối diện.
+- Tam giác $ACE$ có tâm đối xứng là $O$. || $ACE$ là tam giác đều nên không có tâm đối xứng.
++ Tứ giác $ABDE$ có tâm đối xứng là $O$. || $ABDE$ là hình chữ nhật có hai đường chéo $AD$, $BE$ cắt nhau tại $O$.
+V [mid(O,A,D),sym([A,B,C,D,E,F])===6&&cen([A,B,C,D,E,F]),cen([A,C,E]),cen([A,B,D,E])&&mid(O,A,D)&&mid(O,B,E)]
+#VD t6 MH,GQ tt
+Q Một tấm thảm hình chữ nhật dài $240$ cm, rộng $160$ cm có hoạ tiết những bông hoa. Cả tấm thảm cùng hoạ tiết có tâm đối xứng là điểm $O$. Xét tính đúng sai của các khẳng định sau:
+N Vẽ hình sẽ làm lộ vị trí tâm và khoảng cách cần tính
++ $O$ là giao điểm hai đường chéo của tấm thảm. || Hình chữ nhật chỉ có một tâm đối xứng là giao điểm hai đường chéo.
+- Khoảng cách từ $O$ đến mỗi cạnh dài của tấm thảm là $120$ cm. || Khoảng cách từ $O$ đến cạnh dài bằng nửa chiều rộng: $160 : 2 = 80$ (cm).
++ Nếu có một bông hoa ở góc trên bên trái thì cũng có một bông hoa như thế ở góc dưới bên phải. || Quay nửa vòng quanh $O$ thì góc trên bên trái đến vị trí góc dưới bên phải.
++ Nếu không có bông hoa nào chứa điểm $O$ thì số bông hoa trên thảm là số chẵn. || Mỗi bông hoa ứng với đúng một bông hoa khác khi quay nửa vòng nên các bông hoa chia thành từng đôi.
+V [true,160/2===120,true,true]
+#TH t3 TD,GT
+Q Trong các chữ cái ở hình vẽ bên, có bao nhiêu chữ có tâm đối xứng?
+F {u:36,lt:[['H',0,0],['K',2,0],['N',4,0],['O',6,0],['V',8,0],['X',10,0],['Z',12,0]]}
+A 5
+V D.filter(c=>'HINOXZ'.includes(c)).length
+E Tính từ trái sang, chữ thứ hai và chữ thứ năm không có tâm đối xứng. Năm chữ còn lại khi quay nửa vòng quanh điểm chính giữa thì chồng khít với chính nó. Vậy có $5$ chữ.
+#TH t2 TD
+Q Hình chữ nhật $MNPQ$ có tâm đối xứng $O$, biết $OM = 6,5$ cm. Tính độ dài đường chéo $NQ$ (đơn vị: cm).
+A 13
+V 6.5*2
+N Vẽ hình sẽ làm lộ vị trí tâm đối xứng
+E $O$ là trung điểm của $MP$ nên $MP = 2 \cdot 6,5 = 13$ (cm). Hai đường chéo của hình chữ nhật bằng nhau nên $NQ = MP = 13$ cm.
+#VD t5 TD,GQ,GT
+Q Hình vẽ bên là một nửa của hình nhận điểm $O$ làm tâm đối xứng, mỗi ô vuông có cạnh $1$ cm. Vẽ thêm nửa còn lại thì hình nhận được có diện tích bao nhiêu xăng-ti-mét vuông?
+F {u:40,g:[0,0,8,6],pl:[[[[1,3],[4,3],[4,6],[2,6],[2,4],[1,4]],'#90c2f2']],p:{O:[4,3,'se']}}
+A 14
+V 2*(3*1+2*2)
+E Nửa hình đã cho gồm hình chữ nhật $3 × 1$ ô và hình vuông $2 × 2$ ô, có diện tích $3 + 4 = 7$ (cm²). Nửa còn lại nhận được khi quay nửa hình này nửa vòng quanh $O$ nên không chồng lên nó và cũng có diện tích $7$ cm². Cả hình có diện tích $14$ cm².
+#VD t6 MH,GQ tt
+Q Một biển quảng cáo có hệ thống bóng đèn được lắp sao cho cả biển có tâm đối xứng $O$, tại $O$ có một bóng đèn. Biển có tất cả $75$ bóng đèn. Một đường thẳng đi qua $O$ không chứa bóng đèn nào khác chia biển thành hai nửa. Mỗi nửa (không tính bóng đèn ở $O$) có bao nhiêu bóng đèn?
+A 37
+V (75-1)/2
+N Đủ dữ kiện bằng lời
+E Trừ bóng đèn ở $O$ còn $75 - 1 = 74$ bóng. Quay nửa vòng quanh $O$ thì hai nửa đổi chỗ cho nhau nên có số bóng bằng nhau: $74 : 2 = 37$ (bóng).
+
+## gioi ACDBDBCA vận dụng cao: suy luận về trục và tâm đối xứng, chữ số đối xứng, tính diện tích, chu vi nhờ tâm đối xứng, bài toán thực tế.
+#VD t4 TD,GQ,GT
+Q Trong bốn hình ở hình vẽ bên, hình nào có tâm đối xứng và có đúng hai trục đối xứng?
+F {u:36,pl:[[HB(0,0,0.8),'#d9ecff'],[PL(3.6,0,0.8),'#d9ecff'],[ST(5,1.3,0.4966,8.4,1.1),'#d9ecff'],[ST(6,1.3,0.7506,11.8,1.2),'#d9ecff']],tx:[[1.2,-0.7,'Hình 1'],[4.8,-0.7,'Hình 2'],[8.4,-0.7,'Hình 3'],[11.8,-0.7,'Hình 4']]}
+* Hình 1
+- Hình 2
+- Hình 3
+- Hình 4
+V [0,1,2,3].map(i=>cen(D[i])&&sym(D[i])===2)
+E Hình 1 có tâm đối xứng và hai trục (một trục thẳng đứng, một trục nằm ngang). Hình 2 có $4$ trục, Hình 3 (ngôi sao năm cánh) không có tâm đối xứng, Hình 4 có $6$ trục.
+#VD t5 TD,GQ,GT
+Q Cần tô màu thêm ít nhất bao nhiêu ô vuông để hình gồm các ô được tô ở hình vẽ bên có tâm đối xứng là tâm của ô vuông chính giữa lưới?
+F {u:40,cl:[[0,0],[1,0],[2,0],[1,1],[3,2],[5,3],[6,4],[0,3],[2,4]],g:[0,0,7,5]}
+* $4$
+- $3$
+- $5$
+- $8$
+V D.filter(([x,y])=>!D.some(([u,v])=>u===6-x&&v===4-y)).length
+E Quay nửa vòng quanh tâm lưới thì hàng dưới cùng ứng với hàng trên cùng, hàng thứ hai ứng với hàng thứ tư (tính từ dưới lên) và thứ tự các ô đảo từ trái sang phải. Ô chính giữa ứng với chính nó, ô góc dưới bên trái ứng với ô góc trên bên phải, ô được tô ở hàng thứ hai ứng với ô bên phải được tô ở hàng thứ tư. Còn lại hai ô ở hàng dưới cùng, một ô ở hàng thứ tư và một ô ở hàng trên cùng chưa có ô tương ứng nên cần tô thêm $4$ ô.
+#VD t3 TD,GQ
+Q Các chữ số $0; 1; 6; 8; 9$ được viết sao cho khi quay nửa vòng thì $0, 1, 8$ không đổi, $6$ thành $9$ và $9$ thành $6$. Có bao nhiêu số có ba chữ số mà khi quay tờ giấy nửa vòng vẫn đọc được chính số đó?
+* $12$
+- $6$
+- $15$
+- $20$
+V rg(100,999).filter(n=>{const m={0:0,1:1,6:9,8:8,9:6},c=dig(n);return c.every(x=>x in m)&&m[c[0]]===c[2]&&m[c[1]]===c[1]}).length
+N Vẽ các số sẽ làm lộ đáp án
+E Chữ số hàng chục phải không đổi khi quay: $0; 1; 8$, có $3$ cách chọn. Chữ số hàng trăm là $1; 6; 8; 9$, có $4$ cách chọn; khi đó chữ số hàng đơn vị được xác định ($1; 9; 8; 6$). Có $4 \cdot 3 = 12$ số. Phương án @2 bỏ sót các số có chữ số $6$ và $9$.
+#VD t5 TD,GQ,GT
+Q Cho hình chữ nhật $ABCD$ có $AB = 14$ cm, $BC = 9$ cm và tâm đối xứng $O$. Một đường thẳng qua $O$ cắt $AB$ tại $M$, cắt $CD$ tại $N$ với $AM = 4$ cm (hình vẽ bên). Độ dài $DN$ là
+F {u:24,p:{A:[0,9,'nw!'],B:[14,9,'ne!'],C:[14,0,'se!'],D:[0,0,'sw!'],M:[4,9,'n!'],N:[10,0,'s!'],O:[7,4.5,'e']},sg:['A B','B C','C D','D A','M N']}
+* $10$ cm
+- $4$ cm
+- $7$ cm
+- $9$ cm
+V Math.round(d(D,N))
+E Quay nửa vòng quanh $O$ thì cạnh $AB$ đến vị trí cạnh $CD$, $A$ đến vị trí của $C$, $M$ đến vị trí của $N$ nên $CN = AM = 4$ cm. Vậy $DN = 14 - 4 = 10$ (cm).
+#TH t1 TD,GT
+Q Trong bốn ngôi sao có các cánh giống nhau ở hình vẽ bên, ngôi sao nào **không** có tâm đối xứng?
+F {u:44,pl:[[ST(4,1.1,0.45,1,1),'#fff2cc'],[ST(6,1.1,0.635,3.8,1),'#fff2cc'],[ST(8,1.1,0.7,6.6,1),'#fff2cc'],[ST(5,1.1,0.42,9.4,1),'#fff2cc']],tx:[[1,-0.7,'Hình 1'],[3.8,-0.7,'Hình 2'],[6.6,-0.7,'Hình 3'],[9.4,-0.7,'Hình 4']]}
+* Hình 4
+- Hình 1
+- Hình 2
+- Hình 3
+V [3,0,1,2].map(i=>!cen(D[i]))
+E Các ngôi sao có $4; 6; 8$ cánh: mỗi cánh có một cánh đối diện nên quay nửa vòng thì chồng khít. Ngôi sao ở Hình 4 có $5$ cánh, đối diện mỗi đỉnh nhọn là một góc lõm nên không có tâm đối xứng.
+#VD t4 TD,GQ
+Q Khẳng định nào sau đây đúng?
+* Có hình có tâm đối xứng nhưng không có trục đối xứng
+- Mọi hình có tâm đối xứng đều có trục đối xứng
+- Mọi hình có trục đối xứng đều có tâm đối xứng
+- Không có hình nào vừa có trục vừa có tâm đối xứng
+N Vẽ hình ví dụ sẽ làm lộ đáp án
+E Hình bình hành có góc không vuông và hai cạnh kề không bằng nhau có tâm đối xứng nhưng không có trục đối xứng nên phương án @1 đúng, @2 sai. Tam giác đều có trục nhưng không có tâm nên @3 sai. Hình vuông có cả trục và tâm nên @4 sai.
+#VD t6 MH,GQ tt
+Q Một công viên hình chữ nhật có đài phun nước đặt đúng tâm đối xứng. Hai cổng ở hai góc đối diện của công viên. Bác Nam đi thẳng từ cổng thứ nhất đến đài phun nước hết $85$ m, đi thẳng tiếp đến cổng thứ hai, rồi quay về cổng thứ nhất theo đường cũ. Quãng đường bác Nam đã đi dài
+* $340$ m
+- $170$ m
+- $255$ m
+- $85$ m
+V 85*4
+N Vẽ hình sẽ làm lộ vị trí tâm đối xứng
+E Đài phun nước là trung điểm của đoạn đường nối hai cổng nên hai cổng cách nhau $2 \cdot 85 = 170$ (m). Cả đi và về dài $2 \cdot 170 = 340$ (m). Phương án @2 chỉ tính lượt đi.
+#TH t6 MH tt
+Q Một vòng đu quay có $12$ cabin cách đều nhau, đánh số lần lượt từ $1$ đến $12$ theo chiều quay. Khi vòng đu quay đúng nửa vòng thì cabin số $3$ đến vị trí ban đầu của cabin số
+* $9$
+- $6$
+- $8$
+- $10$
+V 3+6
+N Vẽ vòng đu quay có đánh số sẽ làm lộ đáp án
+E Nửa vòng ứng với $12 : 2 = 6$ khoảng giữa các cabin nên cabin số $3$ đến vị trí ban đầu của cabin số $3 + 6 = 9$.
+#VD t4 TD,GQ,GT
+Q Cho ba hình trên lưới ô vuông như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:34,g:[0,0,13,5],pl:[[[[1,1],[3,1],[3,2],[4,2],[4,3],[2,3],[2,2],[1,2]],'#d9ecff'],[[[6,1],[7,1],[7,3],[8,3],[8,4],[5,4],[5,3],[6,3]],'#fff2cc'],[PL(9,1),'#d5f0d8']],tx:[[2.5,-0.6,'Hình 1'],[6.5,-0.6,'Hình 2'],[10.5,-0.6,'Hình 3']]}
++ Hình 1 có tâm đối xứng. || Quay Hình 1 nửa vòng quanh điểm chính giữa thì hai ô ở hàng dưới chồng khít lên hai ô ở hàng trên.
+- Hình 1 có trục đối xứng. || Không có đường thẳng nào chia Hình 1 thành hai phần chồng khít khi gấp.
+- Hình 2 có tâm đối xứng. || Quay nửa vòng thì hình bị lộn ngược; Hình 2 chỉ có một trục đối xứng thẳng đứng.
++ Hình 3 có tâm đối xứng và có $4$ trục đối xứng. || Tâm là tâm của ô vuông chính giữa; có $2$ trục song song với cạnh lưới và $2$ trục theo đường chéo ô vuông.
+V [cen(D[0]),sym(D[0])>0,cen(D[1]),cen(D[2])&&sym(D[2])===4]
+#VD t6 MH,GQ,GT tt
+Q Bạn Hoa làm chong chóng có $6$ cánh giống nhau, cách đều nhau và tô hai màu xanh, vàng xen kẽ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:85,pl:FAN(6,0,0,1,['#64b5f6','#ffeb3b'])}
++ Nếu không xét màu sắc thì chong chóng có tâm đối xứng. || Có $6$ cánh, mỗi cánh có một cánh đối diện nên quay nửa vòng thì chồng khít.
+- Nếu xét cả màu sắc thì chong chóng vẫn có tâm đối xứng. || Hai cánh đối diện cách nhau $3$ cánh nên khác màu; quay nửa vòng thì cánh xanh đến vị trí cánh vàng.
++ Nếu tô lần lượt sáu cánh theo thứ tự đỏ, xanh, vàng, đỏ, xanh, vàng thì xét cả màu sắc, chong chóng có tâm đối xứng. || Hai cánh đối diện cách nhau $3$ cánh nên cùng màu.
++ Nếu làm chong chóng $4$ cánh giống nhau, cách đều nhau, tô xanh, vàng xen kẽ thì xét cả màu sắc, chong chóng có tâm đối xứng. || Hai cánh đối diện cách nhau $2$ cánh nên cùng màu.
+V (f=>[f([1,1,1,1,1,1]),f([1,2,1,2,1,2]),f([3,1,2,3,1,2]),f([1,2,1,2])])(c=>c.every((x,i)=>x===c[(i+c.length/2)%c.length]))
+#TH t2 TD
+Q Trong các hình: hình vuông, hình tam giác đều, hình bình hành, hình thoi, hình thang cân có hai đáy khác nhau, hình lục giác đều, hình tròn, có bao nhiêu hình có tâm đối xứng?
+A 5
+V [[[0,0],[1,0],[1,1],[0,1]],[[0,0],[2,0],[1,1.7320508]],[[0,0],[3,0],[4,2],[1,2]],[[0,0],[2,1],[4,0],[2,-1]],[[0,0],[6,0],[5,2],[1,2]],rg(0,5).map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3)])].filter(P=>cen(P)).length+1
+N Hỏi tính chất chung của các hình
+E Hình tam giác đều và hình thang cân có hai đáy khác nhau không có tâm đối xứng. Năm hình còn lại đều có tâm đối xứng.
+#VDC t5 TD,GQ,GT
+Q Hình vẽ bên là một nửa của hình nhận điểm $O$ làm tâm đối xứng, mỗi ô vuông có cạnh $1$ cm. Sau khi vẽ thêm nửa còn lại (hai nửa có chung đoạn thẳng $AB$), tính chu vi của cả hình (đơn vị: cm).
+F {u:40,g:[0,0,8,6],pl:[[[[4,1],[4,5],[2,5],[2,4],[1,4],[1,1]],'#90c2f2']],p:{O:[4,3,'e'],A:[4,5,'n'],B:[4,1,'s']}}
+A 20
+V 2*(2+1+1+3+3)
+E Quay nửa hình đã cho nửa vòng quanh $O$ thì đoạn $AB$ chồng khít lên chính nó nên $AB$ nằm bên trong cả hình, không thuộc đường viền. Đường viền của nửa đã cho (không kể $AB$) dài $2 + 1 + 1 + 3 + 3 = 10$ (cm). Nửa còn lại cũng có đường viền dài $10$ cm. Chu vi cả hình là $20$ cm.
+#TH t5 TD
+Q Hình bình hành $ABCD$ có tâm đối xứng $O$, biết $AC = 16$ cm, $BD = 12$ cm, $AB = 10$ cm. Tính chu vi tam giác $OAB$ (đơn vị: cm).
+A 24
+V 8+6+10
+N Đủ dữ kiện bằng lời
+E $O$ là trung điểm của $AC$ và $BD$ nên $OA = 8$ cm, $OB = 6$ cm. Chu vi tam giác $OAB$ là $8 + 6 + 10 = 24$ (cm).
+#VD t6 MH,GQ tt
+Q Một quảng trường hình lục giác đều cạnh $40$ m có tâm đối xứng $O$. Người ta căng dây đèn quanh quảng trường và dọc theo ba đoạn thẳng đi qua $O$ nối hai đỉnh đối diện. Tính tổng độ dài dây đèn (đơn vị: m).
+A 480
+V 6*40+3*80
+N Đủ dữ kiện bằng lời
+E Chu vi quảng trường là $6 \cdot 40 = 240$ (m). Ba đoạn thẳng đi qua $O$ là ba đường chéo chính, mỗi đường dài $2 \cdot 40 = 80$ (m). Tổng độ dài dây là $240 + 3 \cdot 80 = 480$ (m).

@@ -45,7 +45,7 @@ const num = (s) => {
 // D = số liệu lấy thẳng từ hình (biểu đồ, bảng) để đáp án luôn khớp hình; S tổng, R làm tròn, C đếm.
 const cell = (c) => (/^[−-]?\d+(,\d+)?$/.test(c) ? Number(c.replace('−', '-').replace(',', '.')) : c);
 const figD = (f) => (!f ? null : f.bd ? f.bd.map((r) => r.map(cell)) : f.cot || f.cay ? f.cot || f.cay : f.bar ? f.bar.v : f.pic ? f.pic.r.map((z) => z[1]) : f.tly ? f.tly.r.map((z) => z[1]) : f.spin ? f.spin.s : f.tab ? f.tab.map((r) => r.slice(1).map(cell)) : f.nl ? (f.nl.p ? f.nl.p : f.nl.mv) : f.ven ? f.ven : f.ven2 ? f.ven2 : f.box ? f.box.flatMap(([c, n]) => (n === 'the' ? [cell(c)] : Array(n).fill(c))) : f.thm ? f.thm.v : f.dice || f.grid || f.tape || null);
-const wrapD = (v, f) => (/\bD\b|\b[SRC]\(/.test(v) ? `(()=>{const D=${JSON.stringify(figD(f))},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return ${v}})()` : v);
+const wrapD = (v, f) => (!(f && f.p) && /\bD\b|\b[SRC]\(/.test(v) ? `(()=>{const D=${JSON.stringify(figD(f))},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return ${v}})()` : v);
 
 // Các điểm đặc biệt của tam giác: k.G('e') → [x, y, 'e!'] (nhãn, không chấm); thêm dấu . để chấm điểm; k.G() → điểm phụ.
 const K = (A, B, C) => {
@@ -62,6 +62,12 @@ const K = (A, B, C) => {
   r.foot = (q, u, v, d) => { const z = foot(q, u, v); return d ? [...z, d + '!'] : z; };
   return r;
 };
+
+// NP(n, r, góc đầu, x, y): đỉnh đa giác đều; NG(..., tên): như trên, trả về điểm có nhãn hướng ra ngoài; RC(x,y,w,h): hình chữ nhật; GR(a,b,x,y): các nét lưới a × b
+const NP = (n, r, st = 90, x = 0, y = 0) => Array.from({ length: n }, (_, i) => { const t = ((st - (i * 360) / n) * Math.PI) / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)]; });
+const NG = (names, r, st = 90, x = 0, y = 0, dot = '!') => Object.fromEntries(NP(names.length, r, st, x, y).map((q, i) => [names[i], [...q, ['e', 'ne', 'n', 'nw', 'w', 'sw', 's', 'se'][((Math.round((st - (i * 360) / names.length) / 45) % 8) + 8) % 8] + dot]]));
+const RC = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const GR = (a, b, x = 0, y = 0) => [...Array.from({ length: a + 1 }, (_, i) => [x + i, y, x + i, y + b]), ...Array.from({ length: b + 1 }, (_, i) => [x, y + i, x + a, y + i])];
 
 function parse(file) {
   const L = fs.readFileSync(path.join(HERE, file), 'utf8').split(/\r?\n/);
@@ -86,7 +92,7 @@ function build(doc, ex, n) {
     const at = `${doc.file} ${ex.lv} câu ${i + 1}`;
     if (!doc.tags[q.tag]) die(`${at}: thiếu nhãn ${q.tag}`);
     const kind = q.A != null ? 'short' : q.o.some(([c]) => c === '*') ? 'mcq' : 'tf';
-    const fig = q.F ? vm.runInNewContext(`(${q.F})`, { K, Math }) : null;
+    const fig = q.F ? vm.runInNewContext(`(${q.F})`, { K, NP, NG, RC, GR, Math }) : null;
     const pts = q.P ? vm.runInNewContext(`(${q.P})`) : fig?.p;
     const r = { kind, muc: q.muc, dang: doc.tags[q.tag][0], kien_thuc: doc.tags[q.tag][1], nang_luc: q.nl, thuc_te: q.tt, bam_may: q.bm, ...(q.N && { ly_do_khong_hinh: q.N }), ...(q.M && { ly_do_khong_bam_may: q.M }), prompt: tx(q.Q) };
     if (fig) {

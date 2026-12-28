@@ -1,0 +1,349 @@
+@chapter Chương IV. Một số hình phẳng trong thực tiễn
+@topic Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều
+@file bai-18-hinh-tam-giac-deu-hinh-vuong
+@slug bai18-hinh-tam-giac-deu-hinh-vuong
+@hinh bai-18
+@t1 Nhận biết hình tam giác đều | Cạnh, góc của hình tam giác đều
+@t2 Nhận biết hình vuông | Cạnh, góc, đường chéo của hình vuông
+@t3 Nhận biết hình lục giác đều | Cạnh, góc, đường chéo chính của hình lục giác đều
+@t4 Đếm hình, cắt ghép hình | Hình tạo bởi tam giác đều, hình vuông, lục giác đều
+@t5 Tính độ dài trong hình đều | Tính cạnh, đường chéo, chu vi
+@t6 Bài toán thực tế về hình đều | Vận dụng tam giác đều, hình vuông, lục giác đều vào thực tế
+
+## tb ADBCACDB nhận biết cạnh, góc, đường chéo của hình tam giác đều, hình vuông, hình lục giác đều và các bài tính độ dài đơn giản.
+#NB t1 TD
+Q Mỗi góc của hình tam giác đều có số đo bằng
+* $60°$
+- $90°$
+- $45°$
+- $120°$
+V 180/3
+N Hỏi tính chất chung, không gắn với hình cụ thể
+E Trong tam giác đều, ba góc bằng nhau và bằng $60°$. Phương án @2 là góc của hình vuông, phương án @4 là góc của hình lục giác đều.
+#NB t3 TD,GT
+Q Trong hình lục giác đều $ABCDEF$ ở hình vẽ bên, đoạn thẳng nào là đường chéo chính?
+F {u:60,p:NG('ABCDEF',2,120),sg:['A B','B C','C D','D E','E F','F A']}
+* $AD$
+- $AC$
+- $BF$
+- $AB$
+V [d(A,D),d(A,C),d(B,F),d(A,B)].map(x=>Math.abs(x-4)<1e-6)
+E Ba đường chéo chính nối hai đỉnh đối diện là $AD$, $BE$, $CF$. $AC$ và $BF$ là đường chéo phụ, $AB$ là cạnh.
+#NB t2 TD
+Q Khẳng định nào sau đây về hình vuông là **sai**?
+* Hai đường chéo không bằng nhau
+- Bốn cạnh bằng nhau
+- Bốn góc bằng nhau
+- Mỗi góc bằng $90°$
+N Hỏi tính chất chung của hình vuông
+E Trong hình vuông, hai đường chéo bằng nhau nên phương án @1 sai. Các khẳng định còn lại đúng.
+#NB t6 MH tt
+Q Nhìn bề mặt tổ ong, ta thấy các ô có sáu cạnh bằng nhau, sáu góc bằng nhau, xếp liền kề nhau. Mỗi ô đó có dạng
+* hình lục giác đều
+- hình vuông
+- hình tam giác đều
+- hình tròn
+N Vẽ hình sẽ làm lộ ngay đáp án
+E Hình có sáu cạnh bằng nhau và sáu góc bằng nhau là hình lục giác đều.
+#TH t1 TD,GT
+Q Trong bốn hình ở hình vẽ bên, hình nào là tam giác đều?
+F {u:44,pl:[[[[0,0],[1.4,0],[0.7,2.6]],'#d9ecff'],[[[2.2,0],[4.4,0],[2.2,2]],'#d9ecff'],[NP(3,1.3,90,6.2,0.65),'#d9ecff'],[[[8.2,0],[9.7,0],[10.6,1.5]],'#d9ecff']],tx:[[0.7,-0.5,'Hình 1'],[3.3,-0.5,'Hình 2'],[6.2,-0.5,'Hình 3'],[9.2,-0.5,'Hình 4']]}
+* Hình 3
+- Hình 1
+- Hình 2
+- Hình 4
+E Tam giác ở Hình 3 có ba cạnh bằng nhau và ba góc bằng nhau (có thể kiểm tra bằng thước). Hình 1 có một cạnh ngắn hơn hai cạnh kia, Hình 2 có góc vuông, Hình 4 có một góc lớn hơn $90°$.
+#TH t2 TD,GT
+Q Cho hình vuông $ABCD$ có $AB = 5$ cm (hình vẽ bên). Khẳng định nào sau đây đúng?
+F {u:44,p:{A:[0,3,'nw!'],B:[3,3,'ne!'],C:[3,0,'se!'],D:[0,0,'sw!']},sg:['A B','B C','C D','D A','A C','B D']}
+* $AD = 5$ cm
+- $AC = 5$ cm
+- $BD = 10$ cm
+- $CD = 10$ cm
+V [d(A,D)/d(A,B)===1,Math.abs(d(A,C)/d(A,B)-1)<1e-6,Math.abs(d(B,D)/d(A,B)-2)<1e-6,d(C,D)/d(A,B)===2]
+E Bốn cạnh của hình vuông bằng nhau nên $AD = CD = AB = 5$ cm. Đường chéo dài hơn cạnh nhưng ngắn hơn tổng hai cạnh nên phương án @2, @3 sai.
+#TH t5 TD,GT
+Q Hình lục giác đều $ABCDEF$ được ghép từ sáu hình tam giác đều như hình vẽ bên. Biết $AB = 4$ cm, độ dài $AD$ là
+F {u:56,p:{...NG('ABCDEF',2,120),O:[0,0,'ss!']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F']}
+* $8$ cm
+- $4$ cm
+- $6$ cm
+- $12$ cm
+V Math.round(d(A,D)/d(A,B)*4)
+E Các tam giác $OAB$, $OCD$ là tam giác đều cạnh $4$ cm nên $OA = OD = 4$ cm. Vậy $AD = 4 + 4 = 8$ (cm).
+#TH t6 MH tt
+Q Một biển báo giao thông có dạng hình tam giác đều, mỗi cạnh dài $70$ cm. Người ta dán băng phản quang dọc theo cả ba cạnh. Độ dài băng cần dán là
+* $210$ cm
+- $280$ cm
+- $140$ cm
+- $420$ cm
+V 70*3
+N Tình huống đơn giản, đủ dữ kiện bằng lời
+E Ba cạnh của tam giác đều bằng nhau nên độ dài băng là $70 \cdot 3 = 210$ (cm).
+#TH t3 TD,GT
+Q Cho hình lục giác đều $MNPQRS$ như hình vẽ bên. Xét tính đúng sai của các khẳng định sau:
+F {u:56,p:NG('MNPQRS',2,90),sg:['M N','N P','P Q','Q R','R S','S M']}
++ Hình lục giác đều này có $6$ đỉnh và $6$ cạnh. || Các đỉnh là $M, N, P, Q, R, S$; các cạnh là $MN, NP, PQ, QR, RS, SM$.
+- Mỗi góc của hình này bằng $60°$. || Mỗi góc của hình lục giác đều bằng $120°$.
++ $MQ = NR = PS$. || Đó là ba đường chéo chính nên bằng nhau.
+- $MP$ là một đường chéo chính. || $MP$ không nối hai đỉnh đối diện nên là đường chéo phụ.
+V [true,ang(M,N,P)===60,ok(d(M,Q),d(N,R))&&ok(d(N,R),d(P,S)),ok(d(M,P),d(M,Q))]
+#TH t6 MH,GQ,GT tt
+Q Bạn Mai cắt ba tấm bìa: tam giác đều, hình vuông, lục giác đều với độ dài cạnh như hình vẽ bên. Mai có một cuộn dây ruy băng dài $100$ cm để viền quanh một tấm bìa. Xét tính đúng sai của các khẳng định sau:
+F {u:34,pl:[[[[0,0],[3.6,0],[1.8,3.118]],'#d9ecff'],[RC(5.2,0,3,3),'#fff2cc'],[NP(6,1.8,120,11.4,1.56),'#d5f0d8']],tx:[[1.8,-0.6,'30 cm'],[6.7,-0.6,'25 cm'],[11.4,-0.6,'15 cm']]}
++ Viền tấm bìa tam giác đều cần $90$ cm dây. || $30 \cdot 3 = 90$ (cm).
++ Viền tấm bìa hình vuông thì vừa hết dây. || $25 \cdot 4 = 100$ (cm).
+- Viền tấm bìa lục giác đều cần nhiều dây hơn viền tấm bìa tam giác đều. || $15 \cdot 6 = 90$ (cm), bằng tấm bìa tam giác đều.
++ Viền xong tấm bìa lục giác đều thì còn $10$ cm dây. || $100 - 90 = 10$ (cm).
+V [30*3===90,25*4===100,15*6>30*3,100-15*6===10]
+#TH t4 TD,GT
+Q Hình vẽ bên gồm các ô vuông bằng nhau. Trong hình có tất cả bao nhiêu hình vuông?
+F {u:50,ls:GR(3,2)}
+A 8
+V 3*2+2*1
+E Có $6$ hình vuông nhỏ (một ô) và $2$ hình vuông gồm bốn ô. Tất cả có $6 + 2 = 8$ hình vuông.
+#TH t4 TD
+Q Dùng các miếng bìa hình tam giác đều cạnh $3$ cm ghép thành một hình lục giác đều cạnh $3$ cm (các miếng không chồng lên nhau, không có khe hở). Cần bao nhiêu miếng bìa?
+A 6
+V 360/60
+N Vẽ hình ghép sẽ làm lộ đáp án
+E Hình lục giác đều được ghép từ sáu hình tam giác đều có cạnh bằng cạnh của lục giác. Vậy cần $6$ miếng bìa.
+#VD t5 TD,GQ,GT
+Q Hình lục giác đều $ABCDEF$ ở hình vẽ bên có chu vi bằng $42$ cm. Tính độ dài đường chéo chính $BE$ (đơn vị: cm).
+F {u:56,p:NG('ABCDEF',2,120),sg:['A B','B C','C D','D E','E F','F A','B E']}
+A 14
+V Math.round(d(B,E)/d(A,B)*42/6)
+E Cạnh của lục giác đều là $42 : 6 = 7$ (cm). Lục giác đều ghép từ sáu tam giác đều cạnh $7$ cm nên đường chéo chính bằng hai lần cạnh: $BE = 2 \cdot 7 = 14$ (cm).
+#VD t6 MH,GQ tt
+Q Một mảnh sân hình vuông có cạnh $12$ m. Người ta trồng cây dọc theo bốn cạnh của sân, hai cây liền nhau cách nhau $3$ m và mỗi góc sân có một cây. Số cây được trồng là bao nhiêu?
+A 16
+V 12*4/3
+N Đủ dữ kiện bằng lời, học sinh tự vẽ hình
+E Mỗi cạnh chia thành $12 : 3 = 4$ khoảng, bốn cạnh có $4 \cdot 4 = 16$ khoảng. Trồng cây trên một đường khép kín nên số cây bằng số khoảng: $16$ cây.
+
+## kha CBADBDAC vận dụng tính chất hình tam giác đều, hình vuông, hình lục giác đều để đếm hình, cắt ghép, tính độ dài và giải bài toán thực tế.
+#TH t2 TD,GT
+Q Cho hình vuông $MNPQ$ (hình vẽ bên). Khẳng định nào sau đây **sai**?
+F {u:44,p:{M:[0,3,'nw!'],N:[3,3,'ne!'],P:[3,0,'se!'],Q:[0,0,'sw!']},sg:['M N','N P','P Q','Q M','M P','N Q']}
+* $MN = MP$
+- $MP = NQ$
+- $MN = PQ$
+- Góc đỉnh $N$ bằng $90°$
+V [!ok(d(M,N),d(M,P)),!ok(d(M,P),d(N,Q)),!ok(d(M,N),d(P,Q)),ang(M,N,P)!==90]
+E $MP$ là đường chéo, dài hơn cạnh $MN$ nên phương án @1 sai. Hai đường chéo bằng nhau, bốn cạnh bằng nhau và mỗi góc bằng $90°$ nên các khẳng định còn lại đúng.
+#TH t3 TD,GT
+Q Hình lục giác đều $ABCDEF$ ở hình vẽ bên có bao nhiêu đường chéo **không** phải là đường chéo chính?
+F {u:58,p:NG('ABCDEF',2,120),sg:['A B','B C','C D','D E','E F','F A']}
+* $6$
+- $3$
+- $9$
+- $12$
+V 6*3/2-3
+E Các đường chéo phụ là $AC, BD, CE, DF, EA, FB$, có $6$ đường. Phương án @2 là số đường chéo chính, phương án @3 là số đường chéo tất cả.
+#VD t4 TD,GQ,GT
+Q Hình vẽ bên được tạo bởi các tam giác đều nhỏ bằng nhau. Trong hình có tất cả bao nhiêu hình tam giác đều?
+F {u:50,ls:[0,1,2].flatMap(i=>[[i/2,i*0.866,3-i/2,i*0.866],[i,0,1.5+i/2,(3-i)*0.866],[3-i,0,1.5-i/2,(3-i)*0.866]])}
+* $13$
+- $9$
+- $12$
+- $10$
+V 9+3+1
+E Có $9$ tam giác đều cạnh bằng một đơn vị, $3$ tam giác đều cạnh bằng hai đơn vị và $1$ tam giác đều lớn. Tất cả có $9 + 3 + 1 = 13$ hình. Phương án @2 chỉ đếm hình nhỏ.
+#VD t5 TD,GQ,GT
+Q Từ tấm bìa tam giác đều cạnh $9$ cm, người ta cắt bỏ ở mỗi góc một tam giác đều cạnh $3$ cm (phần tô màu ở hình vẽ bên). Chu vi của phần còn lại là
+F {u:26,pl:[[[[0,0],[9,0],[4.5,7.794]]],[[[0,0],[3,0],[1.5,2.598]],'#d9ecff'],[[[6,0],[9,0],[7.5,2.598]],'#d9ecff'],[[[3,5.196],[6,5.196],[4.5,7.794]],'#d9ecff']],p:{A:[0,0],B:[9,0]},dm:['A B 9_cm -0.6']}
+* $18$ cm
+- $27$ cm
+- $9$ cm
+- $24$ cm
+V 3*(9-2*3)+3*3
+E Mỗi cạnh của tấm bìa còn lại một đoạn $9 - 3 - 3 = 3$ (cm). Phần còn lại có $6$ cạnh cùng bằng $3$ cm (là hình lục giác đều) nên chu vi là $6 \cdot 3 = 18$ (cm). Phương án @3 chỉ tính ba cạnh.
+#TH t1 TD
+Q Tam giác đều có chu vi $36$ cm thì độ dài mỗi cạnh là
+* $12$ cm
+- $9$ cm
+- $6$ cm
+- $18$ cm
+V 36/3
+N Chỉ dùng tính chất ba cạnh bằng nhau, không cần hình
+E Ba cạnh bằng nhau nên mỗi cạnh dài $36 : 3 = 12$ (cm). Phương án @2 chia cho $4$ như hình vuông.
+#VD t5 TD,GQ
+Q Một đoạn dây thép vừa đủ uốn thành khung hình tam giác đều cạnh $8$ cm. Nếu dùng đoạn dây đó uốn thành khung hình vuông thì cạnh hình vuông dài
+* $6$ cm
+- $8$ cm
+- $24$ cm
+- $4$ cm
+V 8*3/4
+N Đủ dữ kiện bằng lời
+E Độ dài đoạn dây là $8 \cdot 3 = 24$ (cm). Cạnh hình vuông là $24 : 4 = 6$ (cm). Phương án @4 chia cho $6$.
+#VD t6 MH,GQ,GT tt
+Q Mặt trên của một hộp bánh có dạng hình lục giác đều cạnh $10$ cm. Người ta dán dây trang trí dọc theo sáu cạnh và ba đường chéo chính (hình vẽ bên). Tổng độ dài dây cần dùng là
+F {u:50,pl:[[NP(6,2,120),'#fff2cc']],ls:[[-1,1.732,1,-1.732],[1,1.732,-1,-1.732],[-2,0,2,0]]}
+* $120$ cm
+- $60$ cm
+- $90$ cm
+- $150$ cm
+V 6*10+3*20
+E Sáu cạnh dài $6 \cdot 10 = 60$ (cm). Mỗi đường chéo chính bằng hai lần cạnh, tức là $20$ cm. Tổng độ dài dây là $60 + 3 \cdot 20 = 120$ (cm). Phương án @3 coi đường chéo chính dài $10$ cm.
+#TH t6 MH tt
+Q Sáu cột đèn đặt ở sáu đỉnh của một quảng trường hình lục giác đều. Người ta muốn đặt tủ điện cách đều cả sáu cột đèn. Tủ điện cần đặt ở
+* giao điểm của các đường chéo chính
+- điểm chính giữa một cạnh
+- một đỉnh của lục giác
+- điểm chính giữa một đường chéo phụ
+N Vẽ hình sẽ làm lộ vị trí cần tìm
+E Lục giác đều ghép từ sáu tam giác đều có chung một đỉnh là giao điểm của ba đường chéo chính. Khoảng cách từ điểm đó đến sáu đỉnh đều bằng cạnh của lục giác.
+#VD t3 TD,GQ,GT
+Q Cho hình lục giác đều $ABCDEF$ cạnh $5$ cm, các đường chéo chính cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:58,p:{...NG('ABCDEF',2,120),O:[0,0,'ss!']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F']}
++ Tam giác $OAB$ là tam giác đều. || Sáu tam giác tạo bởi ba đường chéo chính đều là tam giác đều.
++ $AD = 10$ cm. || $AD = OA + OD = 5 + 5 = 10$ (cm).
++ Tam giác $ACE$ là tam giác đều. || $AC$, $CE$, $EA$ là ba đường chéo phụ, chúng bằng nhau.
+- Tổng độ dài bốn cạnh của tứ giác $ABCD$ là $20$ cm. || $AB + BC + CD + DA = 5 + 5 + 5 + 10 = 25$ (cm).
+V [ok(d(O,A),d(A,B))&&ok(d(O,B),d(A,B)),ok(d(A,D),2*d(A,B)),ok(d(A,C),d(C,E))&&ok(d(C,E),d(E,A)),ok((d(A,B)+d(B,C)+d(C,D)+d(D,A))/d(A,B)*5,20)]
+#VD t6 MH,GQ tt
+Q Một bức tường hình chữ nhật dài $200$ cm, cao $120$ cm được ốp kín bằng các viên gạch hình vuông cạnh $20$ cm (coi mạch vữa không đáng kể). Xét tính đúng sai của các khẳng định sau:
+N Vẽ đủ các viên gạch sẽ làm lộ số lượng cần tính
++ Mỗi hàng ngang có $10$ viên gạch. || $200 : 20 = 10$ (viên).
+- Cần $50$ viên gạch để ốp kín bức tường. || Có $120 : 20 = 6$ hàng nên cần $10 \cdot 6 = 60$ (viên).
+- Nếu dùng gạch hình vuông cạnh $10$ cm thì số viên gạch gấp đôi. || Khi đó cần $20 \cdot 12 = 240$ (viên), gấp $4$ lần.
++ Nếu dùng hai màu xen kẽ như bàn cờ thì mỗi màu cần $30$ viên. || Mỗi hàng có $5$ viên mỗi màu, $6$ hàng có $30$ viên mỗi màu.
+V [200/20===10,10*6===50,20*12===2*60,60/2===30]
+#TH t4 TD,GT
+Q Hình vẽ bên gồm các ô vuông bằng nhau. Trong hình có tất cả bao nhiêu hình vuông?
+F {u:46,ls:GR(3,3)}
+A 14
+V 9+4+1
+E Có $9$ hình vuông một ô, $4$ hình vuông gồm $4$ ô và $1$ hình vuông gồm $9$ ô. Tất cả có $9 + 4 + 1 = 14$ hình vuông.
+#TH t5 TD
+Q Một hình lục giác đều có chu vi bằng chu vi của hình vuông cạnh $9$ cm. Cạnh của hình lục giác đều dài bao nhiêu xăng-ti-mét?
+A 6
+V 9*4/6
+N Đủ dữ kiện bằng lời
+E Chu vi hình vuông là $9 \cdot 4 = 36$ (cm). Cạnh của hình lục giác đều là $36 : 6 = 6$ (cm).
+#VD t4 TD,GQ,GT
+Q Dùng các que tính bằng nhau xếp thành một dãy tam giác đều liền nhau. Hình vẽ bên là dãy có $5$ tam giác. Để xếp dãy có $10$ tam giác như thế thì cần bao nhiêu que tính?
+F {u:60,ls:[[0,0,3,0],[0.5,0.866,2.5,0.866],...[0,1,2].flatMap(i=>[[i,0,i+0.5,0.866],[i+0.5,0.866,i+1,0]])],p:{A:[0,0],B:[1,0],C:[2,0],D:[3,0],E:[0.5,0.866],G:[1.5,0.866],H:[2.5,0.866]},dt:'A B C D E G H'}
+A 21
+V 3+9*2
+E Tam giác đầu tiên cần $3$ que, mỗi tam giác tiếp theo dùng chung một que nên chỉ cần thêm $2$ que. Dãy $10$ tam giác cần $3 + 9 \cdot 2 = 21$ (que).
+#VD t6 MH,GQ tt
+Q Một khu đất hình lục giác đều có cạnh $15$ m. Người ta rào xung quanh bằng ba lớp dây thép và chừa một cổng rộng $4$ m không rào. Cần bao nhiêu mét dây thép?
+A 258
+V (15*6-4)*3
+N Đủ dữ kiện bằng lời
+E Chu vi khu đất là $15 \cdot 6 = 90$ (m). Mỗi lớp dây dài $90 - 4 = 86$ (m). Ba lớp cần $86 \cdot 3 = 258$ (m).
+
+## gioi BDACCABD vận dụng cao về đếm hình, cắt ghép hình đều, tính độ dài và các bài toán thực tế có quy luật.
+#VD t3 TD,GQ,GT
+Q Cho hình lục giác đều $ABCDEF$, $O$ là giao điểm của ba đường chéo chính (hình vẽ bên). Có bao nhiêu tam giác đều có ba đỉnh lấy trong bảy điểm $A, B, C, D, E, F, O$?
+F {u:58,p:{...NG('ABCDEF',2,120,0,0,''),O:[0,0,'s']},sg:['A B','B C','C D','D E','E F','F A']}
+* $8$
+- $6$
+- $7$
+- $12$
+V (L=>{let n=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)for(let k=j+1;k<7;k++)if(ok(d(L[i],L[j]),d(L[j],L[k]))&&ok(d(L[i],L[k]),d(L[j],L[k])))n++;return n})([A,B,C,D,E,F,O])
+E Có $6$ tam giác đều có đỉnh $O$: $OAB, OBC, OCD, ODE, OEF, OFA$ và $2$ tam giác đều tạo bởi các đường chéo phụ: $ACE, BDF$. Tất cả có $8$ tam giác đều. Phương án @2 bỏ sót hai tam giác lớn.
+#VD t4 TD,GQ,GT
+Q Hình vẽ bên gồm các ô vuông bằng nhau. Số hình vuông có trong hình là
+F {u:42,ls:GR(4,3)}
+* $20$
+- $12$
+- $18$
+- $26$
+V rg(1,3).reduce((s,k)=>s+(5-k)*(4-k),0)
+E Có $4 \cdot 3 = 12$ hình vuông một ô, $3 \cdot 2 = 6$ hình vuông gồm $4$ ô và $2 \cdot 1 = 2$ hình vuông gồm $9$ ô. Tất cả có $12 + 6 + 2 = 20$ hình vuông.
+#VD t5 TD,GQ,GT
+Q Về phía ngoài một hình vuông cạnh $6$ cm, người ta vẽ thêm bốn hình tam giác đều (hình vẽ bên). Độ dài đường viền ngoài của hình nhận được là
+F {u:46,pl:[[RC(0,0,2,2),'#fff2cc'],[[[0,0],[2,0],[1,-1.732]],'#d9ecff'],[[[0,2],[2,2],[1,3.732]],'#d9ecff'],[[[0,0],[0,2],[-1.732,1]],'#d9ecff'],[[[2,0],[2,2],[3.732,1]],'#d9ecff']]}
+* $48$ cm
+- $24$ cm
+- $72$ cm
+- $96$ cm
+V 4*2*6
+E Các cạnh của hình vuông nằm bên trong nên không thuộc đường viền ngoài. Mỗi tam giác đều góp $2$ cạnh dài $6$ cm. Độ dài đường viền là $4 \cdot 2 \cdot 6 = 48$ (cm). Phương án @3 cộng cả bốn cạnh hình vuông.
+#VD t2 TD,GQ
+Q Cắt một tờ giấy hình chữ nhật kích thước $48$ cm × $36$ cm thành các hình vuông bằng nhau có cạnh lớn nhất (số đo cạnh theo cm là số tự nhiên, không thừa giấy). Số hình vuông cắt được là
+* $12$
+- $3$
+- $48$
+- $7$
+V (48/gcd(48,36))*(36/gcd(48,36))
+N Vẽ hình cắt sẽ làm lộ đáp án
+E Cạnh hình vuông lớn nhất là ƯCLN$(48, 36) = 12$ (cm). Số hình vuông là $(48 : 12) \cdot (36 : 12) = 4 \cdot 3 = 12$. Phương án @4 cộng $4 + 3$.
+#TH t1 TD
+Q Ghép các miếng gỗ hình tam giác đều cạnh $2$ cm thành một hình tam giác đều cạnh $6$ cm (không chồng lên nhau, không có khe hở). Số miếng gỗ cần dùng là
+* $9$
+- $3$
+- $6$
+- $12$
+V 1+3+5
+N Vẽ hình ghép sẽ làm lộ đáp án
+E Mỗi cạnh của tam giác lớn gồm $6 : 2 = 3$ cạnh của miếng gỗ. Các hàng từ trên xuống có $1$; $3$; $5$ miếng nên cần $1 + 3 + 5 = 9$ (miếng).
+#VD t5 TD,GQ,GT
+Q Ghép ba hình vuông bằng nhau thành một hình chữ nhật (hình vẽ bên). Biết chu vi hình chữ nhật là $40$ cm. Chu vi của mỗi hình vuông là
+F {u:50,ls:GR(3,1)}
+* $20$ cm
+- $5$ cm
+- $40$ cm
+- $16$ cm
+V 40/8*4
+E Chu vi hình chữ nhật gồm $8$ cạnh của hình vuông nên cạnh hình vuông là $40 : 8 = 5$ (cm). Chu vi mỗi hình vuông là $5 \cdot 4 = 20$ (cm). Phương án @2 là độ dài cạnh; phương án @4 chia $40$ cho $10$ cạnh rồi nhân $4$.
+#VD t6 MH,GQ,GT tt
+Q Nhà ăn kê các bàn có mặt hình lục giác đều thành một hàng, hai bàn liền nhau chung nhau một cạnh (hình vẽ bên là $3$ bàn). Mỗi cạnh còn trống có một người ngồi. Với $8$ bàn kê như thế thì số người ngồi được nhiều nhất là
+F {u:44,pl:[0,1,2].map(i=>[NP(6,1,90,i*1.732,0),'#fff2cc'])}
+* $34$
+- $48$
+- $32$
+- $40$
+V 8*6-7*2
+E $8$ bàn có $8 \cdot 6 = 48$ cạnh. Có $7$ chỗ ghép, mỗi chỗ mất $2$ cạnh. Số người là $48 - 7 \cdot 2 = 34$. Phương án @2 quên trừ các cạnh ghép.
+#TH t6 MH tt
+Q Một chiếc bánh có mặt trên hình lục giác đều được cắt dọc theo ba đường chéo chính, sau đó mỗi miếng lại được cắt thành hai phần bằng nhau. Số phần bánh nhận được là
+* $12$
+- $6$
+- $8$
+- $18$
+V 6*2
+N Vẽ hình cắt sẽ làm lộ đáp án
+E Ba đường chéo chính chia bánh thành $6$ miếng hình tam giác đều bằng nhau. Mỗi miếng cắt đôi nên có $6 \cdot 2 = 12$ phần.
+#VD t3 TD,GQ,GT
+Q Cho hình lục giác đều $ABCDEF$ có cạnh $6$ cm, các đường chéo chính cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:
+F {u:58,p:{...NG('ABCDEF',2,120),O:[0,0,'ss!']},sg:['A B','B C','C D','D E','E F','F A','A D','B E','C F','A C','C E','E A']}
++ Chu vi của lục giác bằng $3$ lần độ dài đường chéo chính. || Chu vi là $36$ cm, đường chéo chính dài $12$ cm và $36 = 3 \cdot 12$.
++ Tam giác $ACE$ và tam giác $BDF$ có chu vi bằng nhau. || Các cạnh của hai tam giác đều là đường chéo phụ của lục giác nên bằng nhau.
+- Cạnh $AC$ của tam giác $ACE$ dài $12$ cm. || Đường chéo chính dài $12$ cm, còn $AC$ là đường chéo phụ, ngắn hơn đường chéo chính.
++ Tổng độ dài bốn cạnh của tứ giác $OABC$ là $24$ cm. || $OA = AB = BC = CO = 6$ cm nên tổng là $4 \cdot 6 = 24$ (cm).
+V [ok(6*d(A,B),3*d(A,D)),ok(d(A,C)+d(C,E)+d(E,A),d(B,D)+d(D,F)+d(F,B)),ok(d(A,C)/d(A,B)*6,12),ok((d(O,A)+d(A,B)+d(B,C)+d(C,O))/d(A,B)*6,24)]
+#VD t6 MH,GQ tt
+Q Một xưởng dùng các thanh thép dài $600$ cm để làm khung hình tam giác đều cạnh $50$ cm và khung hình vuông cạnh $30$ cm (coi mối hàn và hao hụt không đáng kể, các đoạn được cắt từ thanh thép rồi hàn lại). Xét tính đúng sai của các khẳng định sau:
+N Đủ dữ kiện bằng lời
++ Dùng hết một thanh thép thì làm được đúng $4$ khung tam giác đều. || Mỗi khung cần $50 \cdot 3 = 150$ (cm) và $600 : 150 = 4$.
++ Dùng hết một thanh thép thì làm được đúng $5$ khung hình vuông. || Mỗi khung cần $30 \cdot 4 = 120$ (cm) và $600 : 120 = 5$.
+- Từ một thanh thép, sau khi làm $2$ khung tam giác đều thì phần còn lại đủ làm $3$ khung hình vuông. || Còn $600 - 300 = 300$ (cm), mà $3$ khung hình vuông cần $360$ cm.
+- Có thể dùng vừa hết một thanh thép để làm cả hai loại khung, mỗi loại ít nhất một khung. || Làm $1; 2; 3$ khung tam giác đều thì còn $450; 300; 150$ cm, đều không chia hết cho $120$.
+V [600/150===4,600/120===5,600-300>=360,rg(1,3).some(x=>(600-150*x)%120===0)]
+#VD t4 TD,GQ,GT
+Q Hình vẽ bên là hình lục giác đều cạnh $2$ cm được chia thành các tam giác đều cạnh $1$ cm. Nếu chia hình lục giác đều cạnh $4$ cm thành các tam giác đều cạnh $1$ cm thì được bao nhiêu tam giác?
+F {u:52,pl:[[NP(6,2,120)]],ls:[[-2,0,2,0],[-1.5,0.866,1.5,0.866],[-1.5,-0.866,1.5,-0.866],[-1,1.732,1,-1.732],[0,1.732,1.5,-0.866],[-1.5,0.866,0,-1.732],[1,1.732,-1,-1.732],[0,1.732,-1.5,-0.866],[1.5,0.866,0,-1.732]]}
+A 96
+V 6*(1+3+5+7)
+E Ba đường chéo chính chia lục giác thành $6$ tam giác đều cạnh $4$ cm. Mỗi tam giác này chia thành $1 + 3 + 5 + 7 = 16$ tam giác đều cạnh $1$ cm. Tất cả có $6 \cdot 16 = 96$ tam giác.
+#VDC t4 TD,GQ,GT
+Q Dùng các que diêm bằng nhau xếp thành lưới ô vuông. Hình vẽ bên là lưới $3 × 3$ dùng $24$ que diêm. Để xếp lưới $10 × 10$ thì cần bao nhiêu que diêm?
+F {u:44,ls:GR(3,3)}
+A 220
+V 2*10*11
+E Lưới $10 × 10$ có $11$ hàng ngang, mỗi hàng $10$ que, và $11$ hàng dọc, mỗi hàng $10$ que. Số que diêm là $11 \cdot 10 + 11 \cdot 10 = 220$. (Kiểm tra với lưới $3 × 3$: $4 \cdot 3 + 4 \cdot 3 = 24$.)
+#TH t5 TD
+Q Một hình tam giác đều và một hình lục giác đều có chu vi bằng nhau. Biết cạnh của lục giác đều dài $7$ cm, tính độ dài cạnh của tam giác đều (đơn vị: cm).
+A 14
+V 7*6/3
+N Đủ dữ kiện bằng lời
+E Chu vi lục giác đều là $7 \cdot 6 = 42$ (cm). Cạnh của tam giác đều là $42 : 3 = 14$ (cm).
+#VD t6 MH,GQ tt
+Q Trong giờ thể dục, một số học sinh đứng thành vòng theo bốn cạnh của một hình vuông, khoảng cách giữa hai bạn liền nhau bằng nhau, mỗi đỉnh có một bạn. Mỗi cạnh có $15$ bạn (tính cả hai bạn ở hai đỉnh). Có tất cả bao nhiêu bạn?
+A 56
+V 4*15-4
+N Vẽ sơ đồ sẽ làm lộ cách đếm
+E Bốn cạnh có $4 \cdot 15 = 60$ bạn, nhưng mỗi bạn ở đỉnh được đếm hai lần. Số học sinh là $60 - 4 = 56$ (bạn).

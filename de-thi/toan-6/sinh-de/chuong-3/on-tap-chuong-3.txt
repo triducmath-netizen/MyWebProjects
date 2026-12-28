@@ -1,0 +1,318 @@
+@chapter Chương III. Số nguyên
+@topic Ôn tập Chương III. Số nguyên
+@file on-tap-chuong-3
+@slug on-tap-chuong-3
+@hinh on-tap-chuong-3
+@t1 Tập hợp số nguyên, trục số, thứ tự | So sánh và biểu diễn số nguyên
+@t2 Cộng, trừ số nguyên và quy tắc dấu ngoặc | Phép cộng, phép trừ, bỏ dấu ngoặc
+@t3 Nhân, chia số nguyên | Dấu của tích, thương; tính chất phân phối
+@t4 Ước và bội của số nguyên | Tìm ước, bội của một số nguyên
+@t5 Tìm số chưa biết, suy luận về số nguyên | Phối hợp các phép tính với số nguyên
+@t6 Bài toán thực tế với số nguyên | Vận dụng số nguyên vào thực tế
+
+## tb CADBBDAC ôn lại thứ tự, bốn phép tính với số nguyên, quy tắc dấu ngoặc, ước và bội ở mức cơ bản.
+#NB t1 TD
+Q Trong các số $-11; 4; 0; -6$, số nhỏ nhất là
+* $-11$
+- $-6$
+- $0$
+- $4$
+V Math.min(-11,4,0,-6)
+E $11 > 6$ nên $-11 < -6 < 0 < 4$. Số nhỏ nhất là $-11$.
+#NB t3 TD bm
+Q Kết quả của phép tính $(-15) \cdot 4$ là
+* $-60$
+- $60$
+- $-11$
+- $-19$
+V -15*4
+E Tích của hai số nguyên khác dấu là số âm: $(-15) \cdot 4 = -(15 \cdot 4) = -60$.
+#NB t4 TD
+Q Tất cả các ước của $-7$ là
+* $-7; -1; 1; 7$
+- $1; 7$
+- $-7; -1$
+- $-7; 1; 7$
+V [[-7,-1,1,7],[1,7],[-7,-1],[-7,1,7]].map(L=>eqs(L,rg(-9,9).filter(x=>x!==0&&7%x===0)))
+E $-7$ chia hết cho $1; -1; 7; -7$ nên các ước của $-7$ là $-7; -1; 1; 7$. Phương án @2 bỏ sót các ước âm.
+#NB t2 TD
+Q Bỏ dấu ngoặc trong biểu thức $a - (-b + c)$, ta được
+* $a + b - c$
+- $a - b + c$
+- $a - b - c$
+- $a + b + c$
+V [[9,4,2],[-3,5,-7]].reduce((r,[a,b,c])=>r.map((v,i)=>v&&[a+b-c,a-b+c,a-b-c,a+b+c][i]===a-(-b+c)),[true,true,true,true])
+E Trước ngoặc là dấu "$-$" nên đổi dấu các số hạng trong ngoặc: $a - (-b + c) = a + b - c$.
+#TH t3 TD
+Q Tích nào sau đây là số nguyên dương?
+* $(-3) \cdot (-5) \cdot 2$
+- $(-3) \cdot 5 \cdot 2$
+- $(-3) \cdot (-5) \cdot (-2)$
+- $(-3) \cdot 0 \cdot (-5)$
+V [30,-30,-30,0].map(x=>x>0)
+E Tích có hai thừa số âm và không có thừa số $0$ thì mang dấu dương. Phương án @2 có một thừa số âm, phương án @3 có ba thừa số âm, phương án @4 bằng $0$.
+#TH t2 TD
+Q Khẳng định nào sau đây đúng?
+* $(-9) - (-14) > 0$
+- $(-9) + (-14) > 0$
+- $(-9) + 14 < 0$
+- $9 - 14 > 0$
+V [5>0,-23>0,5<0,-5>0]
+E $(-9) - (-14) = -9 + 14 = 5 > 0$. Ở các phương án còn lại, giá trị lần lượt là $-23$; $5$; $-5$ nên đều sai.
+#TH t1 TD,GT
+Q Trên trục số ở hình vẽ bên, điểm $A$ và điểm $B$ lần lượt biểu diễn hai số có tổng bằng
+F {nl:{a:-8,b:6,n:14,lab:[0,1],p:{A:-7,B:3}}}
+* $-4$
+- $4$
+- $-10$
+- $10$
+V D.A+D.B
+E Điểm $A$ biểu diễn số $-7$, điểm $B$ biểu diễn số $3$. Tổng là $(-7) + 3 = -4$. Phương án @3 cộng khoảng cách đến gốc rồi đặt dấu âm.
+#TH t6 MH tt
+Q Một công ty lỗ $6$ triệu đồng mỗi tháng trong $5$ tháng liền. Tiền lãi (triệu đồng) của công ty trong $5$ tháng đó được biểu thị bởi
+* $(-6) \cdot 5 = -30$
+- $6 \cdot 5 = 30$
+- $(-6) + 5 = -1$
+- $(-6) \cdot (-5) = 30$
+E Lỗ $6$ triệu đồng được ghi là $-6$ triệu đồng tiền lãi. Trong $5$ tháng, tiền lãi là $(-6) \cdot 5 = -30$ (triệu đồng).
+#TH t3 TD
+Q Xét tính đúng sai của các khẳng định sau:
++ $(-48) : 6 = -8$. || Vì $6 \cdot (-8) = -48$.
+- $(-72) : (-9) = -8$. || Hai số cùng dấu nên thương dương: $(-72) : (-9) = 8$.
+- Tích của hai số nguyên âm là số nguyên âm. || Tích của hai số nguyên âm là số nguyên dương.
++ $5 \cdot (-13) + 5 \cdot 3 = -50$. || $5 \cdot (-13 + 3) = 5 \cdot (-10) = -50$.
+V [-48/6===-8,-72/-9===-8,false,5*-13+15===-50]
+#TH t6 MH,GT tt
+Q Bảng bên ghi nhiệt độ lúc $6$ giờ sáng ở một thị trấn vùng cao trong bốn ngày (đơn vị: độ C). Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Ngày','1','2','3','4'],['Nhiệt độ','2','-4','-1','3']]}
+- Ngày 3 lạnh nhất. || $-4 < -1 < 2 < 3$ nên ngày 2 lạnh nhất.
++ Từ ngày 1 đến ngày 2, nhiệt độ giảm $6°"C"$. || $2 - (-4) = 6$ (độ C).
++ Từ ngày 3 đến ngày 4, nhiệt độ tăng $4°"C"$. || $3 - (-1) = 4$ (độ C).
++ Tổng nhiệt độ của bốn ngày là $0°"C"$. || $2 + (-4) + (-1) + 3 = 0$ (độ C).
+V (t=>[Math.min(...t)===t[2],t[0]-t[1]===6,t[3]-t[2]===4,sum(t)===0])(D[1])
+#TH t2 TD
+Q Tính một cách hợp lí: $(-136) + 57 + 36 - 27$.
+A -70
+V -136+57+36-27
+E $(-136) + 57 + 36 - 27 = (-136 + 36) + (57 - 27) = -100 + 30 = -70$.
+#TH t5 TD
+Q Tìm số nguyên $x$, biết $(-7) \cdot x = 91$.
+A -13
+V 91/-7
+E $x = 91 : (-7) = -13$.
+#VD t4 TD,GQ
+Q Có bao nhiêu bội của $-6$ lớn hơn $-20$ và nhỏ hơn $20$?
+A 7
+V rg(-19,19).filter(x=>x%6===0).length
+E Các bội của $-6$ thoả mãn là $-18; -12; -6; 0; 6; 12; 18$, có $7$ số.
+#VD t6 MH,GQ tt
+Q Một bài kiểm tra trắc nghiệm có $20$ câu. Mỗi câu đúng được $5$ điểm, mỗi câu sai bị trừ $2$ điểm. Bạn Khoa trả lời hết và đúng $14$ câu. Bạn Khoa được bao nhiêu điểm?
+A 58
+V 14*5+6*-2
+E Khoa trả lời sai $20 - 14 = 6$ câu. Số điểm là $14 \cdot 5 + 6 \cdot (-2) = 70 - 12 = 58$ (điểm).
+
+## kha DBCABADC phối hợp các phép tính với số nguyên, tính hợp lí, tìm số chưa biết, ước và bội, bài toán thực tế.
+#TH t1 TD
+Q Trong các số sau, số nào lớn hơn $-5$ và nhỏ hơn $-2$?
+* $-3$
+- $-6$
+- $-1$
+- $-2$
+V [-3,-6,-1,-2].map(x=>-5<x&&x<-2)
+E Các số nguyên lớn hơn $-5$ và nhỏ hơn $-2$ là $-4$ và $-3$.
+#TH t3 TD
+Q Tích của năm số nguyên âm với một số nguyên dương là
+* số nguyên âm
+- số nguyên dương
+- số $0$
+- không xác định được dấu
+V (p=>[p<0,p>0,p===0,false])([-2,-1,-3,-1,-4,5].reduce((a,b)=>a*b,1))
+E Tích có $5$ thừa số âm, là số lẻ thừa số âm, nên mang dấu âm.
+#VD t3 TD,GQ
+Q Giá trị của biểu thức $(-29) \cdot 47 + 53 \cdot (-29) - 100$ là
+* $-3 000$
+- $-2 800$
+- $2 800$
+- $-2 900$
+V -29*47-53*29-100
+M Yêu cầu dùng tính chất phân phối, các nhiễu là lỗi sai dấu
+E $(-29) \cdot (47 + 53) - 100 = (-29) \cdot 100 - 100 = -2 900 - 100 = -3 000$. Phương án @4 bỏ quên $-100$; phương án @2 cộng $100$.
+#VD t5 TD,GQ
+Q Số nguyên $x$ thoả mãn $3 \cdot x - (-14) = -13$ là
+* $-9$
+- $9$
+- $-27$
+- $27$
+V (-13-14)/3
+M Phải tìm ngược hai bước và đổi dấu
+E $3 \cdot x + 14 = -13$ nên $3 \cdot x = -13 - 14 = -27$, $x = (-27) : 3 = -9$.
+#TH t2 TD
+Q Giá trị của biểu thức $a - b - c$ khi $a = -10$, $b = -25$, $c = 8$ là
+* $7$
+- $-43$
+- $23$
+- $-27$
+V -10+25-8
+E $(-10) - (-25) - 8 = -10 + 25 - 8 = 7$. Phương án @2 quên đổi dấu của $-25$.
+#VD t4 TD,GQ
+Q Có bao nhiêu số nguyên $n$ để $-10$ chia hết cho $n + 1$?
+* $8$
+- $4$
+- $7$
+- $10$
+V rg(-30,30).filter(n=>n!==-1&&10%(n+1)===0).length
+E $n + 1$ là ước của $-10$ nên $n + 1 ∈ \{-10; -5; -2; -1; 1; 2; 5; 10\}$. Mỗi giá trị cho một số $n$, có $8$ số. Phương án @2 chỉ xét ước dương.
+#VD t6 MH,GQ tt
+Q Một tủ đông đang ở $4°"C"$. Khi bật máy, cứ mỗi phút nhiệt độ giảm $2°"C"$. Sau $9$ phút, nhiệt độ trong tủ là
+* $-14°"C"$
+- $-18°"C"$
+- $14°"C"$
+- $-22°"C"$
+V 4-2*9
+E Sau $9$ phút nhiệt độ thay đổi $9 \cdot (-2) = -18$ (độ C). Nhiệt độ trong tủ là $4 + (-18) = -14$ (độ C). Phương án @2 quên nhiệt độ ban đầu.
+#TH t6 MH tt
+Q Bốn bạn chơi trò chơi có tổng điểm lần lượt là: An $-15$, Bảo $20$, Chi $-30$, Dũng $5$. Chênh lệch điểm giữa bạn cao nhất và bạn thấp nhất là
+* $50$ điểm
+- $10$ điểm
+- $35$ điểm
+- $-10$ điểm
+V (L=>Math.max(...L)-Math.min(...L))([-15,20,-30,5])
+E Cao nhất là $20$, thấp nhất là $-30$. Chênh lệch là $20 - (-30) = 50$ (điểm). Phương án @2 lấy $30 - 20$.
+#VD t5 TD,GQ
+Q Cho $a$, $b$ là hai số nguyên thoả mãn $a \cdot b = -12$ và $a < b$. Xét tính đúng sai của các khẳng định sau:
++ $a$ là số âm và $b$ là số dương. || Tích âm nên $a$, $b$ trái dấu; $a < b$ nên $a$ là số âm.
+- Có đúng $3$ cặp số $(a; b)$ thoả mãn. || $a$ có thể là $-1; -2; -3; -4; -6; -12$, có $6$ cặp.
++ Tổng $a + b$ lớn nhất bằng $11$. || Khi $a = -1$, $b = 12$ thì $a + b = 11$, là tổng lớn nhất trong các tổng $11; 4; 1; -1; -4; -11$.
+- Có một cặp số để $a + b = 0$. || Khi đó $b = -a$ và tích của $a$ với số đối của nó bằng $-12$, nhưng $3 \cdot 3 < 12 < 4 \cdot 4$ nên không có số nguyên nào.
+V (P=>[P.every(([a,b])=>a<0&&b>0),P.length===3,Math.max(...P.map(([a,b])=>a+b))===11,P.some(([a,b])=>a+b===0)])(rg(-12,-1).filter(a=>12%a===0).map(a=>[a,-12/a]).filter(([a,b])=>a<b))
+#VD t6 MH,GQ,GT tt
+Q Một xưởng may trả lương theo sản phẩm: mỗi áo đạt được $50$ nghìn đồng, mỗi áo lỗi bị trừ $40$ nghìn đồng. Bảng bên ghi số áo của ba công nhân trong một ngày. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Công nhân','Lan','Mai','Nga'],['Áo đạt','12','15','10'],['Áo lỗi','1','5','0']]}
++ Tiền công của Lan là $560$ nghìn đồng. || $12 \cdot 50 + 1 \cdot (-40) = 560$ (nghìn đồng).
++ Mai may được nhiều áo đạt nhất nhưng tiền công thấp hơn Lan. || Tiền công của Mai là $15 \cdot 50 + 5 \cdot (-40) = 550$ (nghìn đồng), nhỏ hơn $560$.
++ Tổng tiền công của ba người là $1 610$ nghìn đồng. || Tiền công của Nga là $10 \cdot 50 = 500$; tổng là $560 + 550 + 500 = 1 610$ (nghìn đồng).
+- Nếu Mai không có áo lỗi nào (vẫn $15$ áo đạt) thì tiền công tăng $240$ nghìn đồng. || Tăng $5 \cdot 40 = 200$ (nghìn đồng).
+V (([d0,l])=>{const t=d0.map((x,i)=>50*x-40*l[i]);return [t[0]===560,Math.max(...d0)===d0[1]&&t[1]<t[0],sum(t)===1610,40*l[1]===240]})([D[1],D[2]])
+#TH t4 TD
+Q Tìm ước nhỏ nhất của $24$ trong tập hợp số nguyên.
+A -24
+V Math.min(...rg(-24,24).filter(x=>x!==0&&24%x===0))
+E Các ước của $24$ gồm $1; 2; 3; 4; 6; 8; 12; 24$ và các số đối của chúng. Ước nhỏ nhất là $-24$.
+#TH t2 TD
+Q Tính tổng các số nguyên $x$ thoả mãn $-9 ≤ x < 7$.
+A -24
+V sum(rg(-9,6))
+E Các số từ $-6$ đến $6$ có tổng bằng $0$. Còn lại $-9; -8; -7$ có tổng là $-24$.
+#VD t5 TD,GQ
+Q Tìm số nguyên $x$, biết $(-4) \cdot (x - 6) = 52$.
+A -7
+V 52/-4+6
+E $x - 6 = 52 : (-4) = -13$. Vậy $x = -13 + 6 = -7$.
+#VD t6 MH,GQ tt
+Q Một công ty có lãi $25$ triệu đồng mỗi tháng trong $7$ tháng đầu năm và lỗ như nhau mỗi tháng trong $5$ tháng cuối năm. Cả năm công ty lãi $115$ triệu đồng. Mỗi tháng cuối năm công ty lỗ bao nhiêu triệu đồng?
+A 12
+V (7*25-115)/5
+E $7$ tháng đầu lãi $25 \cdot 7 = 175$ (triệu đồng). $5$ tháng cuối lãi $115 - 175 = -60$ (triệu đồng), tức là mỗi tháng $(-60) : 5 = -12$ (triệu đồng). Vậy mỗi tháng lỗ $12$ triệu đồng.
+
+## gioi ACBDDBAC vận dụng tổng hợp số nguyên: tính nhanh, dấu của tích, ước và bội, tìm số theo nhiều điều kiện, bài toán thực tế.
+#VD t3 TD,GQ
+Q Cho $a$, $b$, $c$ là các số nguyên khác $0$ thoả mãn $a \cdot b < 0$, $b \cdot c > 0$ và $a > 0$. Khẳng định nào sau đây đúng?
+* $b < 0$ và $c < 0$
+- $b > 0$ và $c > 0$
+- $b < 0$ và $c > 0$
+- $b > 0$ và $c < 0$
+V (P=>[P.every(([a,b,c])=>b<0&&c<0),P.every(([a,b,c])=>b>0&&c>0),P.every(([a,b,c])=>b<0&&c>0),P.every(([a,b,c])=>b>0&&c<0)])([-2,-1,1,2].flatMap(a=>[-3,3].flatMap(b=>[-5,5].map(c=>[a,b,c]))).filter(([a,b,c])=>a*b<0&&b*c>0&&a>0))
+E $a > 0$ và $a \cdot b < 0$ nên $b < 0$. $b < 0$ và $b \cdot c > 0$ nên $c < 0$.
+#VD t3 TD,GQ
+Q Giá trị của biểu thức $125 \cdot (-37) - 125 \cdot (-29) + (-25) \cdot 8 \cdot (-5)$ là
+* $0$
+- $-2 000$
+- $2 000$
+- $-1 000$
+V 125*-37+125*29+1000
+M Yêu cầu dùng tính chất phân phối và nhóm thừa số, các nhiễu là lỗi sai dấu
+E $125 \cdot (-37 + 29) + (-25) \cdot (-5) \cdot 8 = 125 \cdot (-8) + 125 \cdot 8 = -1 000 + 1 000 = 0$. Phương án @2 sai dấu của tích cuối.
+#VD t5 TD,GQ
+Q Có bao nhiêu số nguyên $x$ thoả mãn $(x + 4) \cdot (x - 3) < 0$?
+* $6$
+- $8$
+- $7$
+- $5$
+V rg(-30,30).filter(x=>(x+4)*(x-3)<0).length
+E Tích âm nên hai thừa số trái dấu; $x + 4 > x - 3$ nên $x + 4 > 0$ và $x - 3 < 0$, tức là $-4 < x < 3$. Có $6$ số: $-3; -2; -1; 0; 1; 2$. Phương án @2 tính cả $-4$ và $3$.
+#VD t4 TD,GQ
+Q Có bao nhiêu cặp số nguyên $(x; y)$ thoả mãn $x \cdot (y - 2) = -5$?
+* $4$
+- $2$
+- $6$
+- $8$
+V rg(-9,9).flatMap(x=>rg(-9,9).map(y=>[x,y])).filter(([x,y])=>x*(y-2)===-5).length
+E $x$ là ước của $-5$ nên $x ∈ \{-5; -1; 1; 5\}$. Khi đó $y - 2$ lần lượt là $1; 5; -5; -1$ và $y$ lần lượt là $3; 7; -3; 1$. Có $4$ cặp số.
+#TH t1 TD,GT
+Q Trên trục số ở hình vẽ bên, các vạch cách đều nhau. Tích của hai số được biểu diễn bởi $M$ và $N$ bằng
+F {nl:{a:-20,b:12,n:8,lab:[0,8],p:{M:-12,N:4}}}
+* $-48$
+- $48$
+- $-3$
+- $-8$
+V D.M*D.N
+E Từ $0$ đến $8$ có $2$ khoảng nên mỗi khoảng là $4$ đơn vị. $M$ biểu diễn $-12$, $N$ biểu diễn $4$, tích là $(-12) \cdot 4 = -48$. Phương án @3 coi mỗi khoảng là $1$ đơn vị; phương án @4 là tổng.
+#VD t2 TD,GQ
+Q Cho $S = 2 - 5 + 8 - 11 + 14 - 17 + \ldots + 98 - 101$. Giá trị của $S$ là
+* $-51$
+- $-102$
+- $51$
+- $-48$
+V sum(rg(0,33).map(i=>(i%2?-1:1)*(2+3*i)))
+E Dãy $2; 5; 8; \ldots; 101$ có $(101 - 2) : 3 + 1 = 34$ số, chia thành $17$ cặp, mỗi cặp có hiệu bằng $-3$. Vậy $S = 17 \cdot (-3) = -51$.
+#VD t6 MH,GQ tt
+Q Trong một cuộc thi có $25$ câu hỏi, mỗi câu đúng được $4$ điểm, mỗi câu sai bị trừ $3$ điểm, câu không trả lời được $0$ điểm. Bạn Vy trả lời $22$ câu và được $60$ điểm. Số câu đúng của Vy là
+* $18$
+- $15$
+- $4$
+- $19$
+V rg(0,22).find(k=>4*k-3*(22-k)===60)
+E Nếu cả $22$ câu đều đúng thì được $88$ điểm, nhiều hơn thực tế $28$ điểm. Mỗi câu sai làm giảm $4 + 3 = 7$ điểm nên số câu sai là $28 : 7 = 4$. Vy trả lời đúng $22 - 4 = 18$ câu. Phương án @3 là số câu sai.
+#TH t6 MH tt
+Q Bình ném $5$ phi tiêu: $2$ phi tiêu trúng vòng $10$ điểm, $1$ phi tiêu trúng vòng $-3$ điểm và $2$ phi tiêu trúng vòng $-5$ điểm. Tổng số điểm của Bình là
+* $7$
+- $12$
+- $2$
+- $33$
+V 2*10-3-10
+E Tổng số điểm là $2 \cdot 10 + 1 \cdot (-3) + 2 \cdot (-5) = 20 - 3 - 10 = 7$. Phương án @2 chỉ tính một phi tiêu $-5$ điểm.
+#VD t4 TD,GQ
+Q Cho tập hợp $A = \{-4; -1; 2; 3\}$ và $B = \{-2; 5; 6\}$. Xét các tích $a \cdot b$ với $a ∈ A$, $b ∈ B$. Xét tính đúng sai của các khẳng định sau:
++ Có $12$ tích được tạo thành. || Mỗi số của $A$ nhân với $3$ số của $B$: $4 \cdot 3 = 12$ (tích).
+- Có $5$ tích là số âm. || $-4$ và $-1$ nhân với $5; 6$ được $4$ tích âm; $2$ và $3$ nhân với $-2$ được $2$ tích âm. Có tất cả $6$ tích âm.
++ Tích nhỏ nhất là $-24$. || $(-4) \cdot 6 = -24$.
+- Có đúng $4$ tích là bội của $-9$. || Chỉ có $3 \cdot 6 = 18$ là bội của $-9$.
+V ((A,B)=>{const T=A.flatMap(a=>B.map(b=>a*b));return [T.length===12,T.filter(x=>x<0).length===5,Math.min(...T)===-24,T.filter(x=>x%9===0).length===4]})([-4,-1,2,3],[-2,5,6])
+#VD t6 MH,GQ,GT tt
+Q Bảng bên ghi số hàng bán được và số tiền lãi trên mỗi sản phẩm (nghìn đồng, số âm là lỗ) của một cửa hàng. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Mặt hàng','Bút','Vở','Cặp','Mũ'],['Số lượng bán','80','60','5','20'],['Lãi mỗi sản phẩm','2','-1','15','-4']]}
+- Tổng tiền lãi từ vở và mũ là $140$ nghìn đồng. || $60 \cdot (-1) + 20 \cdot (-4) = -140$ (nghìn đồng), tức là lỗ $140$ nghìn đồng.
+- Mặt hàng cặp đem lại nhiều tiền lãi nhất. || Bút lãi $80 \cdot 2 = 160$, cặp lãi $5 \cdot 15 = 75$ (nghìn đồng) nên bút đem lại nhiều nhất.
++ Tính cả bốn mặt hàng, cửa hàng lãi $95$ nghìn đồng. || $160 - 60 + 75 - 80 = 95$ (nghìn đồng).
+- Nếu mỗi cái mũ lỗ ít hơn $1$ nghìn đồng (vẫn bán $20$ cái) thì tổng tiền lãi là $75$ nghìn đồng. || Tổng tiền lãi tăng $20 \cdot 1 = 20$, thành $95 + 20 = 115$ (nghìn đồng).
+V (([n,l])=>{const t=n.map((x,i)=>x*l[i]);return [t[1]+t[3]===140,Math.max(...t)===t[2],sum(t)===95,sum(t)+20===75]})([D[1],D[2]])
+#TH t4 TD
+Q Tính tổng tất cả các bội của $-8$ lớn hơn $-50$ và nhỏ hơn $30$.
+A -120
+V sum(rg(-49,29).filter(x=>x%8===0))
+E Các bội là $-48; -40; -32; -24; -16; -8; 0; 8; 16; 24$. Các cặp số đối nhau có tổng bằng $0$, còn lại $-48; -40; -32$ có tổng là $-120$.
+#VDC t5 TD,GQ
+Q Tìm số nguyên $n$ nhỏ nhất để $n + 9$ chia hết cho $n + 2$.
+A -9
+V rg(-40,40).find(n=>n!==-2&&(n+9)%(n+2)===0)
+E $n + 9 = (n + 2) + 7$ nên $n + 9$ chia hết cho $n + 2$ khi $7$ chia hết cho $n + 2$. Suy ra $n + 2 ∈ \{-7; -1; 1; 7\}$, $n ∈ \{-9; -3; -1; 5\}$. Số nhỏ nhất là $-9$.
+#VD t5 TD,GQ
+Q Tích của ba số nguyên liên tiếp bằng $-120$. Tìm số lớn nhất trong ba số đó.
+A -4
+V rg(-20,20).find(x=>x*(x-1)*(x-2)===-120)
+E Tích âm và ba số liên tiếp không có số $0$ nên cả ba số đều âm. $120 = 4 \cdot 5 \cdot 6$ nên ba số là $-6; -5; -4$. Số lớn nhất là $-4$.
+#VD t6 MH,GQ tt
+Q Nhiệt độ không khí giảm $6°"C"$ mỗi khi lên cao thêm $1$ km. Ở chân núi (độ cao $0$ km) nhiệt độ là $15°"C"$, ở đỉnh núi là $-9°"C"$. Đỉnh núi cao bao nhiêu ki-lô-mét?
+A 4
+V (15+9)/6
+E Từ chân núi lên đỉnh núi, nhiệt độ giảm $15 - (-9) = 24$ (độ C). Độ cao của đỉnh núi là $24 : 6 = 4$ (km).

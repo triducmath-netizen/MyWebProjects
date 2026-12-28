@@ -1,0 +1,335 @@
+@chapter Chương IV. Quan hệ song song trong không gian
+@topic Bài 11. Hai đường thẳng song song
+@file bai-11-hai-duong-thang-song-song
+@slug bai11-hai-duong-thang-song-song
+@hinh bai-11
+@t1 Vị trí tương đối của hai đường thẳng | Nhận biết hai đường thẳng cắt nhau, song song, chéo nhau trong không gian
+@t2 Tính chất của hai đường thẳng song song | Đường thẳng qua một điểm song song với đường thẳng cho trước, tính chất bắc cầu
+@t3 Giao tuyến của hai mặt phẳng chứa hai đường thẳng song song | Hệ quả của định lí về ba đường giao tuyến
+@t4 Định lí về ba đường giao tuyến | Xác định giao điểm, giao tuyến nhờ định lí về ba đường giao tuyến
+@t5 Chứng minh song song và tính độ dài | Đường trung bình, định lí Thalès và tính chất bắc cầu trong không gian
+@t6 Bài toán thực tế | Vận dụng hai đường thẳng song song, chéo nhau vào tình huống thực tế
+
+## tb BDACDBCA vị trí tương đối của hai đường thẳng, tính chất cơ bản của hai đường thẳng song song, giao tuyến đi qua đỉnh hình chóp, tính độ dài, bài toán cầu vượt, cửa sổ và khung mái.
+#NB t1 TD
+Q Hai đường thẳng chéo nhau là hai đường thẳng
+* không cùng nằm trong bất kì mặt phẳng nào
+- cùng nằm trong một mặt phẳng và không có điểm chung
+- không có điểm chung
+- nằm trong hai mặt phẳng khác nhau
+E Theo định nghĩa, hai đường thẳng chéo nhau nếu chúng không cùng nằm trong bất kì mặt phẳng nào. Hai đường thẳng không có điểm chung có thể song song hoặc chéo nhau nên phương án @3 chưa đủ.
+#NB t2 TD
+Q Trong không gian, qua một điểm không nằm trên đường thẳng cho trước, có bao nhiêu đường thẳng song song với đường thẳng đã cho?
+* Có đúng một đường thẳng
+- Không có đường thẳng nào
+- Có đúng hai đường thẳng
+- Có vô số đường thẳng
+E Theo tính chất: trong không gian, qua một điểm không nằm trên đường thẳng cho trước, có đúng một đường thẳng song song với đường thẳng đã cho.
+#NB t1 TD
+Q Cho tứ diện $ABCD$ (hình bên). Đường thẳng nào sau đây chéo với đường thẳng $AB$?
+F {m:['td'],u:44}
+* $CD$
+- $AC$
+- $BC$
+- $BD$
+V (k=>['CD','AC','BC','BD'].map(l=>k.vt('AB',l)==='chéo'))(kg('tu'))
+E Nếu $AB$ và $CD$ cùng nằm trong một mặt phẳng thì bốn điểm $A$, $B$, $C$, $D$ đồng phẳng, trái với giả thiết. Vậy $AB$ và $CD$ chéo nhau. Các đường thẳng còn lại cắt $AB$ tại $A$ hoặc $B$.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành (hình bên). Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với đường thẳng
+F {m:['bh'],u:44}
+* $AB$
+- $AD$
+- $AC$
+- $BD$
+V (k=>['SX','ST','SY','SZ'].map(l=>k.gt('SAB','SCD',l)))(kg('bh',{X:[9,2,7],Y:[11,7,7],Z:[-1,7,7],T:[5,7,7]}))
+E Hai mặt phẳng $(SAB)$ và $(SCD)$ có điểm chung $S$ và lần lượt chứa hai đường thẳng song song $AB$, $CD$ nên giao tuyến của chúng đi qua $S$ và song song với $AB$, $CD$. Phương án @2 ứng với giao tuyến của $(SAD)$ và $(SBC)$.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành (hình bên). Trong các đường thẳng chứa cạnh của hình chóp, có bao nhiêu đường thẳng chéo với $SA$?
+F {m:['bh'],u:44}
+* $2$
+- $1$
+- $3$
+- $4$
+V (k=>['SB','SC','SD','AB','BC','CD','DA'].filter(l=>k.vt('SA',l)==='chéo').length)(kg('bh'))
+E Các đường thẳng $SB$, $SC$, $SD$ cắt $SA$ tại $S$; $AB$, $AD$ cắt $SA$ tại $A$. Hai đường thẳng $BC$ và $CD$ không đồng phẳng với $SA$ nên chéo với $SA$. Vậy có $2$ đường thẳng.
+#TH t5 TD
+Q Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$ (hình bên). Đường thẳng $MN$ song song với đường thẳng nào sau đây?
+F {m:['td'],u:44,p3:{M:['A','B',0.5,'nw'],N:['A','C',0.5,'ne']},sg:['M N 0 #1565c0']}
+* $BC$
+- $BD$
+- $CD$
+- $AD$
+V (k=>['BC','BD','CD','AD'].map(l=>k.vt('MN',l)==='ss'))(kg('tu',{M:['A','B',.5],N:['A','C',.5]}))
+E $MN$ là đường trung bình của tam giác $ABC$ nên $MN \parallel BC$. Các đường thẳng $BD$, $CD$, $AD$ đều chéo với $MN$.
+#TH t2 TD
+Q Cho hai đường thẳng $a$ và $b$ chéo nhau, đường thẳng $c$ song song với $a$. Khẳng định nào sau đây luôn đúng?
+* $b$ và $c$ không song song với nhau
+- $b$ và $c$ cắt nhau
+- $b$ và $c$ chéo nhau
+- $b$ và $c$ song song với nhau
+E Nếu $c \parallel b$ thì từ $c \parallel a$ suy ra $a \parallel b$ hoặc $a$ trùng $b$, trái với giả thiết $a$, $b$ chéo nhau. Vậy $b$ và $c$ không song song; chúng có thể cắt nhau hoặc chéo nhau nên phương án @2 và @3 không luôn đúng.
+#TH t6 MH tt
+Q Tại một nút giao, đường sắt trên cao và đường bộ trên mặt đất đều là các đoạn thẳng. Nhìn trên bản đồ (từ trên xuống), hai tuyến đường trông như cắt nhau, nhưng thực tế tàu và ô tô không bao giờ gặp nhau tại nút giao đó. Hai đường thẳng chứa hai tuyến đường này
+* chéo nhau
+- cắt nhau
+- song song với nhau
+- trùng nhau
+E Hai tuyến đường ở hai độ cao khác nhau tại nút giao nên không cắt nhau và không trùng nhau. Nếu chúng song song thì nhìn từ trên xuống sẽ không thấy cắt nhau. Vậy hai đường thẳng này chéo nhau.
+#TH t5 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['bh'],u:46,p3:{M:['S','A',0.5,'nw'],N:['S','B',0.5,'ne']},sg:['M N 0 #1565c0']}
++ $MN \parallel AB$. || $MN$ là đường trung bình của tam giác $SAB$.
++ $MN \parallel CD$. || $MN \parallel AB$ và $AB \parallel CD$ nên $MN \parallel CD$ (hai đường thẳng này phân biệt).
+- Hai đường thẳng $MN$ và $SC$ cắt nhau. || $MN \subset (SAB)$, còn $SC$ chỉ cắt $(SAB)$ tại $S$ mà $S \notin MN$. Vậy $MN$ và $SC$ chéo nhau.
++ $MN = \dfrac{1}{2}CD$. || $MN = \dfrac{1}{2}AB$ mà $AB = CD$.
+V (k=>[k.vt('MN','AB')==='ss',k.vt('MN','CD')==='ss',k.vt('MN','SC')==='cắt',Math.abs(2*k.d('MN')-k.d('CD'))<1e-9])(kg('bh',{M:['S','A',.5],N:['S','B',.5]}))
+#TH t6 MH tt
+Q Một ô cửa sổ hình chữ nhật $ABCD$ có cánh cửa là hình chữ nhật $ABEF$ quay được quanh bản lề $AB$ (hình bên). Xét tính đúng sai của các khẳng định sau khi cánh cửa đang mở và không nằm trong mặt phẳng $(ABCD)$:
+F {p:{A:[0,0,'s!'],B:[0,4,'n!'],C:[4.2,4,'e!'],D:[4.2,0,'e!'],F:[-2.4,-1.1,'w!'],E:[-2.4,2.9,'w!']},fill:['A B E F'],sg:['A B','B C','C D','D A','B E','E F','F A'],u:44}
++ Mép ngoài $EF$ của cánh cửa song song với bản lề $AB$. || $ABEF$ là hình chữ nhật.
+- Hai đường thẳng $AF$ và $BC$ cắt nhau. || $BC$ chỉ cắt mặt phẳng $(ABEF)$ tại $B$, mà $B \notin AF$ nên $AF$ và $BC$ chéo nhau.
++ $EF$ song song với mép $CD$ của ô cửa. || $EF \parallel AB$ và $CD \parallel AB$ nên $EF \parallel CD$.
++ Nếu căng hai sợi dây thẳng nối $C$ với $E$ và $D$ với $F$ thì hai sợi dây song song với nhau. || $EF$ và $CD$ song song và bằng nhau (cùng bằng $AB$) nên $CDFE$ là hình bình hành, suy ra $CE \parallel DF$.
+V (k=>[k.vt('EF','AB')==='ss',k.vt('AF','BC')==='cắt',k.vt('EF','CD')==='ss',k.vt('CE','DF')==='ss'])(kg([{A:[0,0,0],B:[0,0,5],C:[4,0,5],D:[4,0,0],F:[-2,3,0],E:[-2,3,5]},'AB']))
+#TH t1 GQ
+Q Cho hình chóp $S.ABCDE$ có đáy là ngũ giác. Trong các đường thẳng chứa cạnh đáy, có bao nhiêu đường thẳng chéo với đường thẳng $SA$?
+N đếm theo định nghĩa, hình không cần thiết
+A 3
+V 5-2
+E Hai cạnh đáy đi qua $A$ là $AB$, $AE$ nằm trên hai đường thẳng cắt $SA$. Ba đường thẳng $BC$, $CD$, $DE$ không đi qua $A$ và không đồng phẳng với $SA$ nên chéo với $SA$. Vậy có $3$ đường thẳng.
+#TH t5 TD
+Q Cho tứ diện $ABCD$ có $BD = 9$. Các điểm $M$, $N$ lần lượt thuộc các cạnh $AB$, $AD$ sao cho $AM = 2MB$, $AN = 2ND$ (hình bên). Tính độ dài đoạn thẳng $MN$.
+F {m:['td'],u:44,p3:{M:['A','B',0.6667,'nw'],N:['A','D',0.6667,'ne']},ds:['M N']}
+A 6
+V (k=>rd(9*k.d('MN')/k.d('BD'),6))(kg('tu',{M:['A','B',2/3],N:['A','D',2/3]}))
+E Vì $\dfrac{AM}{AB} = \dfrac{AN}{AD} = \dfrac{2}{3}$ nên $MN \parallel BD$ và $MN = \dfrac{2}{3}BD = 6$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $BC = 15$. Điểm $M$ thuộc cạnh $SA$ sao cho $SM = 2MA$ (hình bên). Mặt phẳng $(MBC)$ cắt cạnh $SD$ tại $N$. Tính độ dài đoạn thẳng $MN$.
+F {m:['bh'],u:46,p3:{M:['S','A',0.6667,'nw']},sg:['M B 0 #1565c0'],ds:['M C']}
+A 10
+V (k=>rd(15*k.d('MN')/k.d('BC'),6))(kg('bh',{M:['S','A',2/3],N:['SD','MBC']}))
+E Hai mặt phẳng $(MBC)$ và $(SAD)$ có điểm chung $M$ và lần lượt chứa hai đường thẳng song song $BC$, $AD$ nên giao tuyến $MN$ song song với $AD$. Trong tam giác $SAD$, $\dfrac{MN}{AD} = \dfrac{SM}{SA} = \dfrac{2}{3}$. Mà $AD = BC = 15$ nên $MN = 10$.
+#VD t6 MH,GQ tt
+Q Khung mái che có dạng hình chóp $S.ABCD$, đáy là hình chữ nhật dài $6$ m, rộng $4$ m. Để gia cố, người thợ hàn thêm bốn thanh $MN$, $NP$, $PQ$, $QM$ với $M$, $N$, $P$, $Q$ lần lượt thuộc các cạnh $SA$, $SB$, $SC$, $SD$ sao cho $SA = 4SM$, $SB = 4SN$, $SC = 4SP$, $SD = 4SQ$ (hình bên). Tổng độ dài bốn thanh hàn thêm là bao nhiêu mét?
+F {m:['bh'],u:64,p3:{M:['S','A',0.25,'w'],N:['S','B',0.25,'se'],P:['S','C',0.25,'ne'],Q:['S','D',0.25,'ssw']},sg:['M N 0 #1565c0','N P 0 #1565c0'],ds:['P Q','Q M']}
+A 5
+V (6+4)*2/4
+E Trong tam giác $SAB$, $\dfrac{SM}{SA} = \dfrac{SN}{SB} = \dfrac{1}{4}$ nên $MN \parallel AB$ và $MN = \dfrac{1}{4}AB$. Tương tự, mỗi thanh hàn thêm bằng $\dfrac{1}{4}$ cạnh đáy tương ứng. Tổng độ dài là $\dfrac{1}{4} \cdot 2(6 + 4) = 5$ (m).
+
+## kha DACBBADC mệnh đề về vị trí tương đối, giao tuyến song song với cạnh đáy, định lí về ba đường giao tuyến, hình bình hành trong tứ diện, bài toán lồng đèn, mái nhà và tấm bạt.
+#TH t1 TD
+Q Trong không gian, mệnh đề nào sau đây đúng?
+* Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau
+- Hai đường thẳng không có điểm chung thì song song với nhau
+- Hai đường thẳng cùng chéo với đường thẳng thứ ba thì chéo nhau
+- Hai đường thẳng lần lượt nằm trong hai mặt phẳng phân biệt thì chéo nhau
+E Phương án @1 là tính chất của hai đường thẳng song song. Hai đường thẳng không có điểm chung có thể chéo nhau. Hai đường thẳng cùng chéo với đường thẳng thứ ba có thể cắt nhau hoặc song song. Hai đường thẳng nằm trong hai mặt phẳng phân biệt vẫn có thể cắt nhau trên giao tuyến hoặc song song.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang $(AB \parallel CD)$, $M$ là trung điểm của $SD$ (hình bên). Giao tuyến của hai mặt phẳng $(MAB)$ và $(SCD)$ là đường thẳng đi qua $M$ và song song với đường thẳng
+F {m:['ht'],u:44,p3:{M:['S','D',0.5,'w']},ds:['A M','B M']}
+* $CD$
+- $SC$
+- $AD$
+- $BC$
+V (k=>['MX','MY','MZ','MT'].map(l=>k.gt('MAB','SCD',l)))(kg('ht',{M:['S','D',.5],X:[3,3.5,3.5],Y:[3,6.5,-3.5],Z:[3,8.5,3.5],T:[0,8.5,3.5]}))
+E $M$ là điểm chung của hai mặt phẳng. Hai mặt phẳng này lần lượt chứa hai đường thẳng song song $AB$ và $CD$ nên giao tuyến của chúng đi qua $M$ và song song với $AB$, $CD$.
+#NB t1 TD
+Q Có bao nhiêu mặt phẳng chứa hai đường thẳng song song cho trước?
+* Có đúng một mặt phẳng
+- Không có mặt phẳng nào
+- Có đúng hai mặt phẳng
+- Có vô số mặt phẳng
+E Hai đường thẳng song song là hai đường thẳng đồng phẳng và không có điểm chung. Có đúng một mặt phẳng chứa hai đường thẳng song song.
+#VD t5 TD,GQ
+Q Cho tứ diện $ABCD$ có $AC = 10$, $BD = 14$. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$ (hình bên). Chu vi của tứ giác $MNPQ$ bằng
+F {m:['td'],u:46,p3:{M:['A','B',0.5,'nw'],N:['B','C',0.5,'sw'],P:['C','D',0.5,'se'],Q:['A','D',0.5,'ne']},sg:['M N 0 #1565c0','P Q 0 #1565c0'],ds:['N P','Q M']}
+* $24$
+- $12$
+- $48$
+- $34$
+V 2*(10/2+14/2)
+E $MN$ và $PQ$ lần lượt là đường trung bình của các tam giác $ABC$, $ACD$ nên $MN = PQ = \dfrac{AC}{2} = 5$. $NP$ và $QM$ lần lượt là đường trung bình của các tam giác $BCD$, $ABD$ nên $NP = QM = \dfrac{BD}{2} = 7$. Chu vi bằng $2(5 + 7) = 24$. Phương án @2 là nửa chu vi.
+#TH t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SB$ (hình bên). Đường thẳng $DM$ chéo với đường thẳng nào sau đây?
+F {m:['bh'],u:46,p3:{O:['A','C',0.5,'s'],M:['S','B',0.5,'ne']},ds:['A C','B D','S O','D M']}
+* $AC$
+- $SO$
+- $SB$
+- $BD$
+V (k=>['AC','SO','SB','BD'].map(l=>k.vt('DM',l)==='chéo'))(kg('bh',{O:['A','C',.5],M:['S','B',.5]}))
+E $DM$, $SO$, $SB$, $BD$ cùng nằm trong mặt phẳng $(SBD)$; $DM$ cắt $SO$ tại trọng tâm tam giác $SBD$, cắt $SB$ tại $M$, cắt $BD$ tại $D$. Đường thẳng $AC$ chỉ cắt $(SBD)$ tại $O$, mà $O \notin DM$ nên $AC$ và $DM$ chéo nhau.
+#TH t4 TD
+Q Ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt $a$, $b$, $c$. Biết $a$ và $b$ cắt nhau tại $M$. Khẳng định nào sau đây đúng?
+* Đường thẳng $c$ đi qua điểm $M$
+- Đường thẳng $c$ song song với $a$ và $b$
+- Đường thẳng $c$ chéo với cả $a$ và $b$
+- Đường thẳng $c$ nằm trong mặt phẳng chứa $a$ và $b$
+E Theo định lí về ba đường giao tuyến, $a$, $b$, $c$ đồng quy hoặc đôi một song song. Vì $a$, $b$ cắt nhau tại $M$ nên ba đường thẳng đồng quy tại $M$, tức là $c$ đi qua $M$.
+#VD t4 TD,GQ
+Q Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$, $BC$; điểm $P$ thuộc cạnh $BD$ sao cho $BP = 2PD$ (hình bên). Mặt phẳng $(MNP)$ cắt cạnh $AD$ tại $Q$. Tỉ số $\dfrac{PQ}{MN}$ bằng
+F {m:['td'],u:46,p3:{M:['A','C',0.5,'ne'],N:['B','C',0.5,'sw'],P:['B','D',0.6667,'n']},sg:['M N 0 #1565c0'],ds:['N P','M P']}
+* $\dfrac{2}{3}$
+- $1$
+- $\dfrac{1}{2}$
+- $\dfrac{1}{3}$
+V (k=>[2/3,1,.5,1/3].map(v=>Math.abs(k.d('PQ')/k.d('MN')-v)<1e-6))(kg('tu',{M:['A','C',.5],N:['B','C',.5],P:['B','D',2/3],Q:['AD','MNP']}))
+E $MN$ là đường trung bình của tam giác $ABC$ nên $MN \parallel AB$, $MN = \dfrac{1}{2}AB$. Hai mặt phẳng $(MNP)$ và $(ABD)$ lần lượt chứa $MN$, $AB$ song song với nhau nên giao tuyến $PQ \parallel AB$. Do đó $\dfrac{PQ}{AB} = \dfrac{DP}{DB} = \dfrac{1}{3}$. Vậy $\dfrac{PQ}{MN} = \dfrac{1}{3} : \dfrac{1}{2} = \dfrac{2}{3}$.
+#VD t6 MH,GQ tt
+Q Khung lồng đèn có dạng hình chóp $S.ABCD$, đáy là hình thang với $AB \parallel CD$, $AB = 60$ cm, $CD = 40$ cm. Người thợ buộc nan $MN$ với $M$, $N$ là trung điểm của $SA$, $SB$ và nan $PQ$ với $P \in SC$, $Q \in SD$, $\dfrac{SP}{SC} = \dfrac{SQ}{SD} = k$ (hình bên). Để tứ giác $MNPQ$ là hình bình hành thì $k$ bằng
+F {m:['ht',1.5],u:46,p3:{M:['S','A',0.5,'nw'],N:['S','B',0.5,'ne'],P:['S','C',0.75,'ne'],Q:['S','D',0.75,'wsw']},sg:['M N 0 #1565c0','N P 0 #1565c0'],ds:['P Q','M Q']}
+* $\dfrac{3}{4}$
+- $\dfrac{1}{2}$
+- $\dfrac{2}{3}$
+- $\dfrac{1}{3}$
+V [3/4,1/2,2/3,1/3].map(k=>Math.abs(40*k-60/2)<1e-9)
+E $MN$ là đường trung bình của tam giác $SAB$ nên $MN \parallel AB$, $MN = 30$ cm. Vì $\dfrac{SP}{SC} = \dfrac{SQ}{SD} = k$ nên $PQ \parallel CD$, $PQ = 40k$ (cm). Do $AB \parallel CD$ nên $MN \parallel PQ$. Tứ giác $MNPQ$ là hình bình hành khi $PQ = MN$, tức là $40k = 30$, $k = \dfrac{3}{4}$.
+#VD t5 TD
+Q Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng, có tâm lần lượt là $O$ và $I$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p:{A:[0,0,'nne!'],B:[-1.4,-1.7,'s!'],C:[3.4,-1.7,'s!'],D:[4.8,0,'e!'],F:[-1.6,2.8,'n!'],E:[-3,1.1,'w!'],O:[1.7,-0.85,'s'],I:[-1.5,0.55,'wsw']},sg:['A B','B C','C D','D A','B E','E F','F A','A C','B D','A E','B F','O I 0 #1565c0'],u:46}
++ $OI \parallel DF$. || $O$, $I$ lần lượt là trung điểm của $BD$, $BF$ nên $OI$ là đường trung bình của tam giác $BDF$.
++ $OI \parallel CE$. || $O$, $I$ lần lượt là trung điểm của $AC$, $AE$ nên $OI$ là đường trung bình của tam giác $ACE$.
+- Hai đường thẳng $CE$ và $DF$ chéo nhau. || $CE$ và $DF$ cùng song song với $OI$ và phân biệt nên $CE \parallel DF$.
++ Hai đường thẳng $AC$ và $BF$ chéo nhau. || $BF$ chỉ cắt mặt phẳng $(ABCD)$ tại $B$, mà $B \notin AC$.
+V (k=>[k.vt('OI','DF')==='ss',k.vt('OI','CE')==='ss',k.vt('CE','DF')==='chéo',k.vt('AC','BF')==='chéo'])(kg([{A:[0,0,0],B:[3,0,0],C:[4,5,0],D:[1,5,0],F:[-1,-2,4],E:[2,-2,4]},'AB'],{O:['AC'],I:['AE']}))
+#VD t6 MH,GQ tt
+Q Phần mái của một ngôi nhà gồm hai mái hình thang $ABFE$, $CDEF$ và hai mái đầu hồi hình tam giác $ADE$, $BCF$. Bốn mép dưới tạo thành hình chữ nhật $ABCD$ với $AB = 10$ m, nóc nhà $EF = 7$ m (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {p3:{A:[6,0,0,'w!'],B:[6,10,0,'s!'],C:[0,10,0,'e!'],D:[0,0,0,'w!'],E:[3,1.5,3.6,'n!'],F:[3,8.5,3.6,'n!']},sg:['A B','B C','A E','B F','C F','E F'],ds:['A D','D C','D E'],u:32,kx:0.35,ky:0.3}
++ Nóc nhà $EF$ song song với mép $AB$. || $EF$ là giao tuyến của hai mặt phẳng chứa hai đường thẳng song song $AB$ và $CD$ nên $EF \parallel AB$.
+- Hai đường thẳng $AE$ và $BF$ chéo nhau. || $AE$ và $BF$ cùng nằm trong mặt phẳng $(ABFE)$; chúng là hai cạnh bên của hình thang nên cắt nhau.
++ Hai đường thẳng $AE$ và $CD$ chéo nhau. || $AE$ chỉ cắt mặt phẳng $(ABCD)$ tại $A$, mà $A \notin CD$.
++ Thanh xà nối trung điểm của $AE$ và trung điểm của $BF$ dài $8,5$ m. || Thanh xà là đường trung bình của hình thang $ABFE$ nên dài $\dfrac{10 + 7}{2} = 8,5$ (m).
+V (k=>[k.vt('EF','AB')==='ss',k.vt('AE','BF')==='chéo',k.vt('AE','CD')==='chéo',k.d('XY')===8.5])(kg([{A:[6,0,0],B:[6,10,0],C:[0,10,0],D:[0,0,0],E:[3,1.5,3],F:[3,8.5,3]},'AB'],{X:['A','E',.5],Y:['B','F',.5]}))
+#TH t5 TD
+Q Cho tứ diện $ABCD$ có $CD = 15$. Gọi $G$, $H$ lần lượt là trọng tâm của các tam giác $ABC$ và $ABD$, $M$ là trung điểm của $AB$ (hình bên). Tính độ dài đoạn thẳng $GH$.
+F {m:['td'],u:50,p3:{M:['A','B',0.5,'nw'],G:['M','C',0.3333,'sw'],H:['M','D',0.3333,'ne']},sg:['M C'],ds:['M D','G H']}
+A 5
+V (k=>rd(15*k.d('GH')/k.d('CD'),6))(kg('tu',{G:['ABC'],H:['ABD']}))
+E Ta có $\dfrac{MG}{MC} = \dfrac{MH}{MD} = \dfrac{1}{3}$ nên $GH \parallel CD$ và $GH = \dfrac{1}{3}CD = 5$.
+#TH t1 GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành (hình bên). Trong $8$ đường thẳng chứa các cạnh của hình chóp, có bao nhiêu cặp đường thẳng chéo nhau?
+F {m:['bh'],u:44}
+A 8
+V (k=>{const L=['SA','SB','SC','SD','AB','BC','CD','DA'];let n=0;L.forEach((a,i)=>L.slice(i+1).forEach(b=>{if(k.vt(a,b)==='chéo')n++}));return n})(kg('bh'))
+E Hai đường thẳng chứa hai cạnh bên cắt nhau tại $S$; hai đường thẳng chứa hai cạnh đáy đồng phẳng. Mỗi đường thẳng chứa cạnh bên chéo với đúng $2$ đường thẳng chứa cạnh đáy, ví dụ $SA$ chéo với $BC$ và $CD$. Vậy có $4 \cdot 2 = 8$ cặp.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình thang, $AB \parallel CD$ và $AB = 3CD$. Điểm $M$ thuộc cạnh $SA$; mặt phẳng $(MCD)$ cắt cạnh $SB$ tại $N$ (hình bên). Biết tứ giác $CDMN$ là hình bình hành, tính tỉ số $\dfrac{SA}{SM}$.
+F {m:['ht',3],u:48,p3:{M:['S','A',0.3333,'nw'],N:['S','B',0.3333,'sw']},sg:['M N 0 #1565c0','N C 0 #1565c0'],ds:['M D']}
+A 3
+V (k=>rd(k.d('SA')/k.d('SM')*(Math.abs(k.d('MN')-k.d('CD'))<1e-9&&k.vt('MN','CD')==='ss'?1:0),6))(kg('ht',{M:['S','A',1/3],N:['SB','MCD']},3))
+E Hai mặt phẳng $(MCD)$ và $(SAB)$ lần lượt chứa $CD$, $AB$ song song với nhau nên giao tuyến $MN \parallel AB$, do đó $\dfrac{SA}{SM} = \dfrac{AB}{MN}$. Vì $CDMN$ là hình bình hành nên $MN = CD$. Vậy $\dfrac{SA}{SM} = \dfrac{AB}{CD} = 3$.
+#VD t6 MH,GQ tt
+Q Khung một gian hàng có dạng hình chóp $S.ABCD$, đáy là hình chữ nhật với $AB = 8$ m, cạnh bên $SD = 7,2$ m. Một tấm bạt phẳng đi qua cạnh $AB$ và được buộc vào hai cạnh $SD$, $SC$ lần lượt tại $M$, $N$ (hình bên). Biết mép bạt $MN$ dài $3$ m, hỏi điểm buộc $M$ cách đỉnh $S$ bao nhiêu mét?
+F {m:['bh'],u:48,p3:{M:['S','D',0.375,'w'],N:['S','C',0.375,'ne']},sg:['B N 0 #1565c0'],ds:['A M','M N']}
+A 2,7
+V rd(7.2*3/8,6)
+E Mặt phẳng chứa tấm bạt và mặt phẳng $(SCD)$ lần lượt chứa hai đường thẳng song song $AB$, $CD$ nên giao tuyến $MN \parallel CD$. Trong tam giác $SCD$, $\dfrac{SM}{SD} = \dfrac{MN}{CD} = \dfrac{3}{8}$. Vậy $SM = \dfrac{3}{8} \cdot 7,2 = 2,7$ (m).
+
+## gioi BCADDABC lập luận về hai đường thẳng chéo nhau, giao tuyến song song trong hình chóp có đáy hình thang, hình bình hành, thiết diện của tứ diện đều, tỉ số qua trọng tâm, bài toán thang chữ A, tia laser và khung treo.
+#TH t1 TD
+Q Cho hai đường thẳng $a$ và $b$ chéo nhau. Lấy hai điểm phân biệt $A$, $B$ thuộc $a$ và hai điểm phân biệt $C$, $D$ thuộc $b$. Hai đường thẳng $AC$ và $BD$
+* luôn chéo nhau
+- luôn cắt nhau
+- luôn song song với nhau
+- có thể cắt nhau hoặc chéo nhau
+E Nếu $AC$ và $BD$ cùng nằm trong một mặt phẳng thì bốn điểm $A$, $B$, $C$, $D$ thuộc mặt phẳng đó, suy ra $a$ và $b$ cùng nằm trong mặt phẳng này, trái với giả thiết. Vậy $AC$ và $BD$ luôn chéo nhau.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình thang $(AB \parallel CD)$. Gọi $I$, $J$ lần lượt là trung điểm của $AD$, $BC$ và $G$ là trọng tâm tam giác $SAB$ (hình bên). Mặt phẳng $(IJG)$ cắt $SA$, $SB$ lần lượt tại $M$, $N$. Tứ giác $IJNM$ là hình bình hành khi
+F {m:['ht',3],u:50,p3:{I:['A','D',0.5,'nw'],J:['B','C',0.5,'e'],D:'se!',H:['A','B',0.5,'s'],G:['S','H',0.6667,'w']},sg:['S H'],ds:['I J']}
+* $AB = 3CD$
+- $AB = 2CD$
+- $AB = 4CD$
+- $2AB = 3CD$
+V [3,2,4,1.5].map(r=>{const k=kg('ht',{I:['A','D',.5],J:['B','C',.5],G:['SAB'],M:['SA','IJG'],N:['SB','IJG']},r);return Math.abs(k.d('MN')-k.d('IJ'))<1e-6})
+E $IJ$ là đường trung bình của hình thang nên $IJ \parallel AB$, $IJ = \dfrac{AB + CD}{2}$. Hai mặt phẳng $(IJG)$ và $(SAB)$ lần lượt chứa $IJ$, $AB$ song song với nhau nên $MN$ đi qua $G$ và $MN \parallel AB$, $MN = \dfrac{2}{3}AB$. Tứ giác $IJNM$ là hình bình hành khi $\dfrac{2}{3}AB = \dfrac{AB + CD}{2} \Leftrightarrow 4AB = 3AB + 3CD \Leftrightarrow AB = 3CD$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ là trung điểm của $SC$ (hình bên). Gọi $d$ là giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$. Đường thẳng $DM$ cắt $d$ tại $K$. Khẳng định nào sau đây đúng?
+F {m:['bh'],u:46,p3:{M:['S','C',0.5,'e']},ds:['D M']}
+* $SK = AB$
+- $SK = \dfrac{1}{2}AB$
+- $SK = 2AB$
+- $SK = \dfrac{2}{3}AB$
+V (k=>[1,.5,2,2/3].map(v=>Math.abs(k.d('SK')/k.d('AB')-v)<1e-6&&k.vt('SK','AB')==='ss'))(kg('bh',{M:['S','C',.5],K:['DM','SAB']}))
+E Hai mặt phẳng $(SAB)$ và $(SCD)$ có điểm chung $S$ và lần lượt chứa $AB \parallel CD$ nên $d$ đi qua $S$ và $d \parallel CD$. Trong mặt phẳng $(SCD)$, $SK \parallel CD$ nên $\dfrac{SK}{CD} = \dfrac{SM}{MC} = 1$. Vậy $SK = CD = AB$.
+#VD t5 TD,GQ
+Q Cho tứ diện đều $ABCD$ cạnh $6$. Các điểm $M$, $N$ lần lượt thuộc các cạnh $AB$, $AC$ sao cho $AM = AN = 2$; $P$ là trung điểm của $CD$ (hình bên). Mặt phẳng $(MNP)$ cắt cạnh $BD$ tại $Q$. Chu vi của tứ giác $MNPQ$ bằng
+F {m:['td'],u:46,p3:{M:['A','B',0.3333,'nw'],N:['A','C',0.3333,'ne'],P:['C','D',0.5,'se']},sg:['M N 0 #1565c0','N P 0 #1565c0'],ds:['M P']}
+* $5 + 2\sqrt{13}$
+- $5 + \sqrt{13}$
+- $5 + 2\sqrt{19}$
+- $4 + 2\sqrt{13}$
+V (q=>{const c=kg([{A:[q,q,q],B:[q,-q,-q],C:[-q,q,-q],D:[-q,-q,q]},'AB AC AD BC CD DB'],{M:['A','B',1/3],N:['A','C',1/3],P:['C','D',.5]}).td('MNP').cv;return [5+2*Math.sqrt(13),5+Math.sqrt(13),5+2*Math.sqrt(19),4+2*Math.sqrt(13)].map(v=>Math.abs(c-v)<1e-6)})(6/Math.sqrt(8))
+E Vì $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{1}{3}$ nên $MN \parallel BC$, $MN = 2$. Hai mặt phẳng $(MNP)$, $(BCD)$ lần lượt chứa $MN \parallel BC$ nên $PQ \parallel BC$, suy ra $Q$ là trung điểm $BD$, $PQ = 3$. Trong tam giác $CNP$ có $CN = 4$, $CP = 3$, $\widehat{NCP} = 60^\circ$ nên $NP^2 = 16 + 9 - 2 \cdot 4 \cdot 3 \cdot \cos 60^\circ = 13$. Tương tự $MQ = \sqrt{13}$. Chu vi bằng $2 + 3 + 2\sqrt{13} = 5 + 2\sqrt{13}$.
+#TH t2 TD
+Q Cho hai đường thẳng $a$ và $b$ song song với nhau, đường thẳng $c$ cắt $a$ và không có điểm chung với $b$. Vị trí tương đối của $b$ và $c$ là
+* chéo nhau
+- song song
+- cắt nhau
+- song song hoặc chéo nhau
+E Đường thẳng $c$ không cắt $b$ theo giả thiết. Nếu $c \parallel b$ thì qua giao điểm của $a$ và $c$ có hai đường thẳng phân biệt $a$, $c$ cùng song song với $b$, vô lí. Vậy $b$ và $c$ chéo nhau.
+#VD t1 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ là trung điểm của $SC$ (hình bên). Trong $8$ đường thẳng chứa các cạnh của hình chóp, có bao nhiêu đường thẳng chéo với đường thẳng $AM$?
+F {m:['bh'],u:46,p3:{M:['S','C',0.5,'ne']},ds:['A M']}
+* $4$
+- $2$
+- $3$
+- $6$
+V (k=>['SA','SB','SC','SD','AB','BC','CD','DA'].filter(l=>k.vt('AM',l)==='chéo').length)(kg('bh',{M:['S','C',.5]}))
+E $AM$ cắt $SA$, $AB$, $AD$ tại $A$ và cắt $SC$ tại $M$. Mặt phẳng $(SAC)$ chứa $AM$; các đường thẳng $SB$, $SD$ chỉ cắt $(SAC)$ tại $S$, các đường thẳng $BC$, $CD$ chỉ cắt $(SAC)$ tại $C$. Vì $S$, $C$ không thuộc $AM$ nên $SB$, $SD$, $BC$, $CD$ đều chéo với $AM$. Vậy có $4$ đường thẳng.
+#VD t6 MH,GQ tt
+Q Một chiếc thang chữ A gồm hai khung phẳng gập được quanh bản lề $EF$ (hình bên). Khung trước là hình thang $ABFE$ có $AB \parallel EF$, $AB = 60$ cm, $EF = 40$ cm. Bốn bậc thang song song với $AB$ chia mỗi cạnh $AE$, $BF$ thành $5$ phần bằng nhau. Bậc thang thứ hai tính từ dưới lên dài
+F {m:['tu0'],p3:{A:[4,0,0,'w!'],B:[4,3,0,'se!'],C:[0,3,0,'e!'],D:[0,0,0,'ne!'],E:[2,0.5,6,'n!'],F:[2,2.5,6,'n!'],a1:['A','E',0.2,''],b1:['B','F',0.2,''],a2:['A','E',0.4,''],b2:['B','F',0.4,''],a3:['A','E',0.6,''],b3:['B','F',0.6,''],a4:['A','E',0.8,''],b4:['B','F',0.8,'']},sg:['A E','B F','E F','A B','C F','a1 b1 0 #1565c0','a2 b2 0 #1565c0','a3 b3 0 #1565c0','a4 b4 0 #1565c0'],ds:['D E','C D'],u:44}
+* $52$ cm
+- $48$ cm
+- $56$ cm
+- $50$ cm
+V [52,48,56,50].map(v=>v===60-2*(60-40)/5)
+E Qua $E$ kẻ đường thẳng song song với $BF$, cắt $AB$ tại $K$ thì $KB = EF = 40$ (cm), $AK = 20$ (cm). Bậc thứ hai từ dưới lên cách $E$ một đoạn bằng $\dfrac{3}{5}EA$ nên phần nằm trong tam giác $EAK$ dài $\dfrac{3}{5} \cdot 20 = 12$ (cm). Bậc thang này dài $12 + 40 = 52$ (cm). Phương án @3 là bậc thứ nhất, phương án @2 là bậc thứ ba.
+#TH t5 TD
+Q Cho tứ diện $ABCD$. Các điểm $M$, $N$, $P$, $Q$ lần lượt thuộc các cạnh $AB$, $BC$, $CD$, $DA$ sao cho $AM = 2MB$, $CN = 2NB$, $CP = 2PD$, $AQ = 2QD$ (hình bên). Tứ giác $MNPQ$ là
+F {m:['td'],u:46,p3:{M:['A','B',0.6667,'nw'],N:['C','B',0.6667,'sw'],P:['C','D',0.6667,'se'],Q:['A','D',0.6667,'ne']},sg:['M N 0 #1565c0','P Q 0 #1565c0'],ds:['N P','Q M']}
+* hình bình hành
+- hình thang có hai đáy không bằng nhau
+- tứ giác có đúng một cặp cạnh đối bằng nhau
+- tứ giác không có cặp cạnh đối nào song song
+V (k=>[k.vt('MN','PQ')==='ss'&&Math.abs(k.d('MN')-k.d('PQ'))<1e-9,false,false,k.vt('MN','PQ')!=='ss'])(kg('tu',{M:['A','B',2/3],N:['C','B',2/3],P:['C','D',2/3],Q:['A','D',2/3]}))
+E Vì $\dfrac{BM}{BA} = \dfrac{BN}{BC} = \dfrac{1}{3}$ nên $MN \parallel AC$, $MN = \dfrac{1}{3}AC$. Vì $\dfrac{DP}{DC} = \dfrac{DQ}{DA} = \dfrac{1}{3}$ nên $PQ \parallel AC$, $PQ = \dfrac{1}{3}AC$. Do đó $MN \parallel PQ$ và $MN = PQ$, tứ giác $MNPQ$ là hình bình hành.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ là trung điểm của $SC$. Mặt phẳng $(ABM)$ cắt cạnh $SD$ tại $N$; hai đường thẳng $AN$ và $BM$ cắt nhau tại $K$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['bh'],u:42,p3:{M:['S','C',0.5,'e'],N:['S','D',0.5,'w'],K:[-2,2.2,4.2,'n']},sg:['B K 0 #1565c0','S K'],ds:['A K','M N']}
++ $N$ là trung điểm của $SD$. || $(ABM)$ và $(SCD)$ lần lượt chứa $AB \parallel CD$ nên $MN \parallel CD$; $M$ là trung điểm $SC$ nên $N$ là trung điểm $SD$.
++ $MN = \dfrac{1}{2}AB$. || $MN = \dfrac{1}{2}CD = \dfrac{1}{2}AB$.
++ $K$ thuộc giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$. || $K \in AN \subset (SAD)$ và $K \in BM \subset (SBC)$.
+- Đường thẳng $SK$ song song với $AC$. || $SK$ là giao tuyến của hai mặt phẳng chứa $AD \parallel BC$ nên $SK \parallel AD$, do đó $SK$ không song song với $AC$.
+V (k=>[Math.abs(k.d('SN')*2-k.d('SD'))<1e-6,Math.abs(2*k.d('MN')-k.d('AB'))<1e-6,k.dp('SADK')&&k.dp('SBCK'),k.vt('SK','AC')==='ss'])(kg('bh',{M:['S','C',.5],N:['SD','ABM'],K:['AN','BM']}))
+#VD t6 MH,GQ tt
+Q Một phòng trưng bày có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với sàn $ABCD$ dài $AD = 6$ m, rộng $AB = 4$ m, cao $AA' = 3$ m. Để bảo vệ hiện vật, người ta lắp các tia laser theo các đoạn thẳng $AC'$, $BD'$, $A'B$ và $MN$, với $M$, $N$ là trung điểm của $AA'$, $CC'$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['hop0',4,6,3],u:46,p3:{M:['A',"A'",0.5,'w'],N:['C',"C'",0.5,'e']},ds:["A C'","B D'","A' B",'M N']}
+- Hai tia $AC'$ và $A'B$ cắt nhau. || $AC'$ chỉ cắt mặt phẳng $(ABB'A')$ tại $A$, mà $A \notin A'B$ nên hai đường thẳng này chéo nhau.
++ Hai tia $AC'$ và $BD'$ cắt nhau. || $AB$ và $C'D'$ song song và bằng nhau nên $ABC'D'$ là hình bình hành; $AC'$, $BD'$ là hai đường chéo của nó.
++ Tia $MN$ song song với đường chéo $AC$ của sàn. || $AM$ và $CN$ song song và bằng nhau nên $ACNM$ là hình bình hành.
++ Đoạn $MN$ dài khoảng $7,2$ m (làm tròn đến hàng phần mười). || $MN = AC = \sqrt{6^2 + 4^2} = \sqrt{52} \approx 7,2$ (m).
+V (k=>[k.vt("AC'","A'B")==='cắt',k.vt("AC'","BD'")==='cắt',k.vt('MN','AC')==='ss',rd(k.d('MN'),1)===7.2])(kg([{A:[0,0,0],B:[4,0,0],C:[4,6,0],D:[0,6,0],"A'":[0,0,3],"B'":[4,0,3],"C'":[4,6,3],"D'":[0,6,3]},'AB'],{M:['A',"A'",.5],N:['C',"C'",.5]}))
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $G$ là trọng tâm tam giác $SAB$ (hình bên). Mặt phẳng $(GCD)$ cắt $SA$, $SB$ lần lượt tại $E$, $F$. Tính tỉ số diện tích của tam giác $SEF$ và tứ giác $ABFE$.
+F {m:['bh'],u:46,p3:{H:['A','B',0.5,'s'],G:['S','H',0.6667,'ne']},sg:['S H'],ds:['G C','G D']}
+A 0,8
+V (k=>{const r=(k.d('SE')*k.d('SF'))/(k.d('SA')*k.d('SB'));return rd(r/(1-r),6)})(kg('bh',{G:['SAB'],E:['SA','GCD'],F:['SB','GCD']}))
+E Hai mặt phẳng $(GCD)$ và $(SAB)$ lần lượt chứa $CD \parallel AB$ nên giao tuyến $EF$ đi qua $G$ và song song với $AB$. Do đó $\dfrac{SE}{SA} = \dfrac{SF}{SB} = \dfrac{2}{3}$, suy ra $S_{SEF} = \dfrac{4}{9}S_{SAB}$, $S_{ABFE} = \dfrac{5}{9}S_{SAB}$. Tỉ số cần tìm là $\dfrac{4}{5} = 0,8$.
+#VDC t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $G$, $G'$ lần lượt là trọng tâm của các tam giác $SAB$, $SAD$ (hình bên). Mặt phẳng $(CGG')$ cắt $SB$, $SD$ lần lượt tại $E$, $F$. Tính tỉ số $\dfrac{EF}{BD}$.
+F {m:['bh'],u:56,p3:{O:['A','C',0.5,'s'],P:['A','B',0.5,'s'],Q:['A','D',0.5,'nw'],G:['S','P',0.6667,'e'],"G'":['S','Q',0.6667,'w']},sg:['S P'],ds:['A C','B D','S Q',"G G'"]}
+A 0,75
+V (k=>rd(k.d('EF')/k.d('BD'),6))(kg('bh',{G:['SAB'],"G'":['SAD'],E:['SB',"CGG'"],F:['SD',"CGG'"]}))
+E Gọi $P$, $Q$ lần lượt là trung điểm của $AB$, $AD$, $H$ là giao điểm của $PQ$ và $AC$, $J$ là giao điểm của $SH$ và $GG'$. Vì $\dfrac{SG}{SP} = \dfrac{SG'}{SQ} = \dfrac{2}{3}$ nên $GG' \parallel PQ \parallel BD$ và $\dfrac{SJ}{SH} = \dfrac{2}{3}$. Hai mặt phẳng $(CGG')$, $(SBD)$ lần lượt chứa $GG' \parallel BD$ nên $EF \parallel BD$, và $EF$ đi qua giao điểm $I$ của $CJ$ và $SO$. Kẻ $OT \parallel SH$ $(T \in CJ)$. Vì $H$ là trung điểm $AO$ nên $\dfrac{OT}{HJ} = \dfrac{CO}{CH} = \dfrac{2}{3}$, mà $HJ = \dfrac{1}{2}SJ$ nên $\dfrac{IO}{IS} = \dfrac{OT}{SJ} = \dfrac{1}{3}$. Vậy $\dfrac{EF}{BD} = \dfrac{SI}{SO} = \dfrac{3}{4} = 0,75$.
+#VD t5 TD,GQ
+Q Cho tứ diện $ABCD$. Gọi $G$, $H$ lần lượt là trọng tâm của các tam giác $ACD$ và $BCD$, $M$ là trung điểm của $CD$ (hình bên). Hai đường thẳng $AH$ và $BG$ cắt nhau tại $T$. Tính tỉ số $\dfrac{TA}{TH}$.
+F {m:['td'],u:52,p3:{M:['C','D',0.5,'se'],G:['A','M',0.6667,'ne'],H:['B','M',0.6667,'sw']},sg:['A M'],ds:['B M','A H','B G']}
+A 3
+V (k=>rd(k.d('TA')/k.d('TH'),6))(kg('tu',{G:['ACD'],H:['BCD'],T:['AH','BG']}))
+E Trong tam giác $ABM$, $\dfrac{MG}{MA} = \dfrac{MH}{MB} = \dfrac{1}{3}$ nên $GH \parallel AB$ và $GH = \dfrac{1}{3}AB$. Vì $GH \parallel AB$ nên $\dfrac{TA}{TH} = \dfrac{AB}{GH} = 3$.
+#VD t6 MH,GQ tt
+Q Một khung treo trang trí có dạng tứ diện $ABCD$ với $AB = 60$ cm, $CD = 40$ cm. Người ta căng dây đèn thành hình thoi $MNPQ$ có $M$, $N$, $P$, $Q$ lần lượt thuộc các cạnh $AC$, $BC$, $BD$, $AD$ và $MN \parallel AB$, $NP \parallel CD$ (hình bên). Tính độ dài mỗi cạnh của hình thoi theo đơn vị xăng-ti-mét.
+F {m:['td'],u:50,p3:{M:['C','A',0.4,'ne'],N:['C','B',0.4,'sw'],P:['D','B',0.4,'s'],Q:['D','A',0.4,'ne']},sg:['M N 0 #1565c0','M Q 0 #1565c0'],ds:['N P','P Q']}
+A 24
+V (t=>rd(60*t,6)*(Math.abs(60*t-40*(1-t))<1e-9?1:0))(0.4)
+E Đặt $\dfrac{CN}{CB} = t$ $(0 < t < 1)$. Vì $MN \parallel AB$ nên $MN = 60t$. Vì $NP \parallel CD$ nên $\dfrac{NP}{CD} = \dfrac{BN}{BC} = 1 - t$, $NP = 40(1 - t)$. Tứ giác $MNPQ$ là hình thoi nên $60t = 40(1 - t)$, suy ra $t = 0,4$. Vậy mỗi cạnh dài $60 \cdot 0,4 = 24$ (cm).

@@ -2,7 +2,7 @@
 const f1 = (v) => Math.round(v * 10) / 10;
 const BLUE = '#1565c0';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const DIR = { n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0], ne: [0.8, 0.8], nw: [-0.8, 0.8], se: [0.8, -0.8], sw: [-0.8, -0.8], nne: [0.55, 1.1], nnw: [-0.55, 1.1], sse: [0.55, -1.1], ssw: [-0.55, -1.1], ene: [1.1, 0.5], wnw: [-1.1, 0.5], ese: [1.1, -0.5], wsw: [-1.1, -0.5] };
+const DIR = { ss: [0, -1.55], n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0], ne: [0.8, 0.8], nw: [-0.8, 0.8], se: [0.8, -0.8], sw: [-0.8, -0.8], nne: [0.55, 1.1], nnw: [-0.55, 1.1], sse: [0.55, -1.1], ssw: [-0.55, -1.1], ene: [1.1, 0.5], wnw: [-1.1, 0.5], ese: [1.1, -0.5], wsw: [-1.1, -0.5] };
 const T = (x, y, s, o = {}) => `<text x="${f1(x)}" y="${f1(y + 6.5)}" font-family="Times New Roman" font-size="${o.size || 20}"${o.it === false ? '' : ' font-style="italic"'} text-anchor="middle" fill="${o.fill || '#000'}">${esc(s)}</text>`;
 const Ln = (a, b, w = 2, c = '#000', dash) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash ? ' stroke-dasharray="6 5"' : ''}/>`;
 const svg = (x0, y0, x1, y1, body) => {
@@ -32,11 +32,15 @@ export function draw(s) {
     const q = S([p[0] - ux * 0.12 + nx * 0.32, p[1] - uy * 0.12 + ny * 0.32]);
     b += T(...q, t); see(...q);
   };
+  for (const [x, y] of s.cl || []) { const q = S([x, y + 1]); b += `<rect x="${f1(q[0])}" y="${f1(q[1])}" width="${U}" height="${U}" fill="#90c2f2"/>`; }
   if (s.g) {
     const [x0, y0, x1, y1] = s.g;
     for (let x = x0; x <= x1; x++) stroke([x, y0], [x, y1], 1, '#bcd');
     for (let y = y0; y <= y1; y++) stroke([x0, y], [x1, y], 1, '#bcd');
   }
+  // ci: [[x, y, r, màu?, nét?]] hình tròn; pl: [[[x,y],...], màu?] đa giác; ls: [[x1,y1,x2,y2,'d'?|màu?]] đoạn thẳng theo tọa độ
+  for (const [x, y, r, c = 'none', w = 2] of s.ci || []) { const q = S([x, y]); b += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r * U)}" fill="${c}" stroke="#000" stroke-width="${w}"/>`; see(q[0] - r * U, q[1] - r * U, 4); see(q[0] + r * U, q[1] + r * U, 4); }
+  for (const [P, c = 'none', w = 2] of s.pl || []) { b += `<polygon points="${P.map((q) => S(q).map(f1).join(',')).join(' ')}" fill="${c}" stroke="#000" stroke-width="${w}" stroke-linejoin="round"/>`; P.forEach((q) => see(...S(q), 4)); }
   for (const f of s.fill || []) b += `<polygon points="${f.split(' ').map((k) => S(pt(k)).map(f1).join(',')).join(' ')}" fill="#d9ecff"/>`;
   for (const l of s.ln || []) {
     const [A, B, t = '-', ea = 0.8, eb = 0.8] = l.split(' ');
@@ -44,6 +48,15 @@ export function draw(s) {
     stroke(p, q);
     const [t1, t2] = t.includes(',') ? t.split(',') : ['-', t];
     lab(p, q, t1); lab(q, p, t2);
+  }
+  for (const [x1, y1, x2, y2, c] of s.ls || []) { stroke([x1, y1], [x2, y2], c && c !== 'd' ? 2.2 : 1.8, c && c !== 'd' ? c : '#000', c === 'd'); }
+  // lt: [['H', x, y, cỡ]] chữ cái nét đều, khung 2 × 3; cl: ['x,y'...] ô lưới tô màu
+  for (const [c, x, y, k = 0.6] of s.lt || []) {
+    const L = { A: [[[0, 0], [1, 3], [2, 0]], [[0.4, 1.2], [1.6, 1.2]]], E: [[[2, 0], [0, 0], [0, 3], [2, 3]], [[0, 1.5], [1.7, 1.5]]], F: [[[0, 0], [0, 3], [2, 3]], [[0, 1.6], [1.6, 1.6]]], H: [[[0, 0], [0, 3]], [[2, 0], [2, 3]], [[0, 1.5], [2, 1.5]]], I: [[[1, 0], [1, 3]]], K: [[[0, 0], [0, 3]], [[1.9, 3], [0.35, 1.5], [1.9, 0]], [[0, 1.5], [0.4, 1.5]]], L: [[[0, 3], [0, 0], [1.8, 0]]], M: [[[0, 0], [0, 3], [1, 1.2], [2, 3], [2, 0]]], N: [[[0, 0], [0, 3], [2, 0], [2, 3]]], T: [[[0, 3], [2, 3]], [[1, 3], [1, 0]]], V: [[[0, 3], [1, 0], [2, 3]]], X: [[[0, 0], [2, 3]], [[0, 3], [2, 0]]], Y: [[[0, 3], [1, 1.5], [2, 3]], [[1, 1.5], [1, 0]]], Z: [[[0, 3], [2, 3], [0, 0], [2, 0]]] }[c];
+    if (c === 'O') { const q = S([x + k, y + 1.5 * k]); b += `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${f1(1.05 * k * U)}" ry="${f1(1.5 * k * U)}" fill="none" stroke="${BLUE}" stroke-width="8"/>`; }
+    else if (!L) throw new Error('chưa có chữ ' + c);
+    else for (const P of L) b += `<polyline points="${P.map((q) => S([x + q[0] * k, y + q[1] * k]).map(f1).join(',')).join(' ')}" fill="none" stroke="${BLUE}" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="3"/>`;
+    see(...S([x, y])); see(...S([x + 2 * k, y + 3 * k]));
   }
   for (const l of s.ry || []) { const [O, A, t = '-', e = 0.9] = l.split(' '); const q = ext(pt(O), pt(A), Number(e)); stroke(pt(O), q); lab(q, pt(O), t); }
   for (const l of s.sg || []) {
@@ -67,7 +80,7 @@ export function draw(s) {
     b += Ln(p, q, 1.3, BLUE); see(...p); see(...q);
     for (const [e, d] of [[p, 1], [q, -1]]) b += `<polygon points="${f1(e[0])},${f1(e[1])} ${f1(e[0] + d * ux * 9 - uy * 4)},${f1(e[1] + d * uy * 9 + ux * 4)} ${f1(e[0] + d * ux * 9 + uy * 4)},${f1(e[1] + d * uy * 9 - ux * 4)}" fill="${BLUE}"/>`;
     const k = (Math.abs(o) + (0.32 + 0.4 * Math.abs(uy)) * 46 / U) / Math.abs(o), m = S([(a[0] + z[0]) / 2 + n[0] * k, (a[1] + z[1]) / 2 + n[1] * k]);
-    b += T(...m, t.replace(/_/g, ' '), { it: false, size: 18, fill: BLUE }); see(...m);
+    b += T(...m, t.replace(/_/g, ' '), { it: false, size: 18, fill: BLUE }); see(m[0] - t.length * 4.4, m[1], 8); see(m[0] + t.length * 4.4, m[1], 8); see(...m);
   }
   for (const [k, c] of Object.entries(s.p || {})) {
     if (!c[2]) continue; // điểm phụ: không vẽ

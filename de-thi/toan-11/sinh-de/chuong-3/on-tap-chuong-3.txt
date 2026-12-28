@@ -1,0 +1,340 @@
+@chapter Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
+@topic Ôn tập Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
+@file on-tap-chuong-3
+@slug on-tap-chuong-3
+@hinh on-tap-chuong-3
+@t1 Mẫu số liệu ghép nhóm | Đọc, giải thích và ghép nhóm mẫu số liệu
+@t2 Số trung bình | Số trung bình của mẫu số liệu ghép nhóm
+@t3 Trung vị | Trung vị của mẫu số liệu ghép nhóm
+@t4 Tứ phân vị | Các tứ phân vị của mẫu số liệu ghép nhóm
+@t5 Mốt | Mốt của mẫu số liệu ghép nhóm
+@t6 Bài toán thực tế | Vận dụng các số đặc trưng của mẫu số liệu ghép nhóm vào thực tiễn
+
+## tb CADBDCAB đọc và ghép nhóm mẫu số liệu, các số đặc trưng đo xu thế trung tâm, bài toán cỡ giày, chi tiêu ở siêu thị và mức lương.
+#NB t1 GQ bm
+Q Giá trị đại diện của nhóm $[35; 50)$ là
+* $42,5$
+- $15$
+- $85$
+- $35$
+V (35+50)/2
+E Giá trị đại diện của nhóm $[35; 50)$ là $\dfrac{35 + 50}{2} = 42,5$. Phương án @2 là độ dài của nhóm.
+#NB t1 GT
+Q Số bước chân mỗi ngày của một nhóm người được cho trong bảng sau. Có bao nhiêu người đi từ $4$ nghìn bước đến dưới $6$ nghìn bước mỗi ngày?
+F {tab:[['Số bước (nghìn)','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Số người','7','13','18','6']]}
+* $13$
+- $7$
+- $18$
+- $20$
+V [7,13,18,6][1]
+E Số bước từ $4$ nghìn đến dưới $6$ nghìn ứng với nhóm $[4; 6)$, tần số là $13$. Phương án @4 là số người đi dưới $6$ nghìn bước.
+#NB t5 TD
+Q Mẫu số liệu ghép nhóm với các nhóm có độ dài bằng nhau không có mốt khi
+* tần số của các nhóm bằng nhau
+- có hai nhóm cùng có tần số lớn nhất
+- nhóm đầu tiên có tần số lớn nhất
+- cỡ mẫu là số chẵn
+E Khi tần số của các nhóm bằng nhau thì mẫu số liệu ghép nhóm không có mốt. Nếu có hai nhóm cùng có tần số lớn nhất (các nhóm khác nhỏ hơn) thì mẫu số liệu có hai mốt.
+#TH t1 GQ
+Q Thời gian (phút) làm bài của $14$ học sinh là: $21$; $25$; $30$; $28$; $35$; $24$; $30$; $26$; $29$; $33$; $20$; $27$; $31$; $25$. Khi ghép nhóm, tần số của nhóm $[25; 30)$ là
+* $6$
+- $8$
+- $4$
+- $5$
+V [21,25,30,28,35,24,30,26,29,33,20,27,31,25].filter(x=>x>=25&&x<30).length
+E Các giá trị thỏa mãn $25 \le x < 30$ là $25; 28; 26; 29; 27; 25$, có $6$ giá trị. Phương án @2 tính cả hai giá trị $30$; phương án @3 bỏ sót hai giá trị $25$.
+#TH t2 GQ
+Q Số trung bình của mẫu số liệu ghép nhóm trong bảng sau bằng
+F {tab:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','3','7','6','4']]}
+* $8,2$
+- $8$
+- $6,2$
+- $10,2$
+V rd(gtb([0,4,8,12,16],[3,7,6,4]),6)
+E Các giá trị đại diện là $2; 6; 10; 14$, cỡ mẫu $n = 20$. Số trung bình là $\dfrac{3 \cdot 2 + 7 \cdot 6 + 6 \cdot 10 + 4 \cdot 14}{20} = \dfrac{164}{20} = 8,2$. Phương án @3 và @4 dùng đầu mút trái và đầu mút phải của các nhóm.
+#TH t4 TD
+Q Nhóm chứa tứ phân vị thứ ba của mẫu số liệu ghép nhóm trong bảng sau là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)','[40; 50)'],['Tần số','7','9','14','12','6']]}
+* $[30; 40)$
+- $[20; 30)$
+- $[40; 50)$
+- $[10; 20)$
+V (q=>[30,20,40,10].map(a=>q>=a&&q<a+10))(tpv([0,10,20,30,40,50],[7,9,14,12,6],0.75))
+E Cỡ mẫu $n = 48$, $\dfrac{3n}{4} = 36$. Vì $7 + 9 + 14 = 30 < 36 < 42$ nên nhóm chứa $Q_3$ là $[30; 40)$. Phương án @2 là nhóm chứa trung vị; phương án @4 là nhóm chứa $Q_1$.
+#TH t3 GQ
+Q Trung vị của mẫu số liệu ghép nhóm trong bảng sau bằng
+F {tab:[['Nhóm','[20; 30)','[30; 40)','[40; 50)','[50; 60)'],['Tần số','7','9','20','12']]}
+* $44$
+- $45$
+- $40,4$
+- $46$
+V tpv([20,30,40,50,60],[7,9,20,12],0.5)
+E Cỡ mẫu $n = 48$, $\dfrac{n}{2} = 24$. Vì $7 + 9 = 16 < 24 < 36$ nên nhóm chứa trung vị là $[40; 50)$ và $M_e = 40 + \dfrac{24 - 16}{20} \cdot 10 = 44$. Phương án @3 quên nhân với độ dài nhóm.
+#TH t6 MH tt
+Q Để chọn cỡ giày nhập nhiều nhất, một cửa hàng đo chiều dài bàn chân của $46$ khách nữ và được bảng sau. Dựa vào mốt của mẫu số liệu, cửa hàng nên nhập nhiều nhất loại giày dành cho bàn chân dài khoảng
+F {tab:[['Chiều dài (cm)','[22; 23)','[23; 24)','[24; 25)','[25; 26)'],['Số khách','8','20','12','6']]}
+* $23,6$ cm
+- $23,5$ cm
+- $23,4$ cm
+- $24,0$ cm
+V (m=>[23.6,23.5,23.4,24].map(v=>ok(v,m)))(mot([22,23,24,25,26],[8,20,12,6]))
+E Nhóm chứa mốt là $[23; 24)$. Mốt là $M_o = 23 + \dfrac{20 - 8}{(20 - 8) + (20 - 12)} \cdot 1 = 23 + \dfrac{12}{20} = 23,6$ (cm). Phương án @3 đổi chỗ hai hiệu tần số; phương án @2 là giá trị đại diện của nhóm chứa mốt.
+#TH t4 GQ
+Q Cho mẫu số liệu ghép nhóm trong bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Nhóm','[0; 20)','[20; 40)','[40; 60)','[60; 80)'],['Tần số','10','20','32','18']]}
++ Nhóm chứa mốt là $[40; 60)$. || Tần số lớn nhất là $32$, ứng với nhóm $[40; 60)$.
++ Số trung bình của mẫu số liệu bằng $44,5$. || $\overline{x} = \dfrac{10 \cdot 10 + 20 \cdot 30 + 32 \cdot 50 + 18 \cdot 70}{80} = \dfrac{3560}{80} = 44,5$.
++ Tứ phân vị thứ nhất bằng $30$. || $\dfrac{n}{4} = 20$, nhóm chứa $Q_1$ là $[20; 40)$ và $Q_1 = 20 + \dfrac{20 - 10}{20} \cdot 20 = 30$.
+- Tứ phân vị thứ ba thuộc nhóm $[60; 80)$. || $\dfrac{3n}{4} = 60$ và $30 < 60 < 62$ nên $Q_3$ thuộc nhóm $[40; 60)$; cụ thể $Q_3 = 40 + \dfrac{60 - 30}{32} \cdot 20 = 58,75$.
+V ((a,f)=>[mot(a,f)>=40&&mot(a,f)<60,ok(gtb(a,f),44.5),ok(tpv(a,f,0.25),30),tpv(a,f,0.75)>=60])([0,20,40,60,80],[10,20,32,18])
+#TH t6 MH,GQ tt
+Q Một siêu thị thống kê số tiền chi tiêu của $50$ khách hàng như bảng sau. Dựa vào mẫu số liệu ghép nhóm, xét tính đúng sai của các khẳng định sau:
+F {tab:[['Số tiền (nghìn đồng)','[0; 100)','[100; 200)','[200; 300)','[300; 400)'],['Số khách','6','14','20','10']]}
++ Có $30$ khách chi từ $200$ nghìn đồng trở lên. || $20 + 10 = 30$ (khách).
++ Mỗi khách chi trung bình khoảng $218$ nghìn đồng. || $\overline{x} = \dfrac{6 \cdot 50 + 14 \cdot 150 + 20 \cdot 250 + 10 \cdot 350}{50} = \dfrac{10\,900}{50} = 218$ (nghìn đồng).
+- Khoảng một nửa số khách chi từ $250$ nghìn đồng trở lên. || Trung vị là $M_e = 200 + \dfrac{25 - 20}{20} \cdot 100 = 225$ (nghìn đồng) nên khoảng một nửa số khách chi từ $225$ nghìn đồng trở lên; số khách chi từ $250$ nghìn đồng ít hơn một nửa.
++ Nếu có $1000$ khách thì doanh thu ước tính khoảng $218$ triệu đồng. || $1000 \cdot 218 = 218\,000$ (nghìn đồng) $= 218$ triệu đồng.
+V ((a,f)=>[20+10===30,ok(gtb(a,f),218),tpv(a,f,0.5)>=250,ok(gtb(a,f)*1000/1000,218)])([0,100,200,300,400],[6,14,20,10])
+#TH t1 GQ
+Q Một mẫu số liệu có giá trị nhỏ nhất là $23$, giá trị lớn nhất là $71$. Người ta ghép mẫu số liệu thành các nhóm có độ dài bằng $8$ sao cho tổng độ dài các nhóm lớn hơn khoảng biến thiên. Cần ít nhất bao nhiêu nhóm?
+A 7
+V ints(k=>k>0&&8*k>71-23)[0]
+E Khoảng biến thiên là $71 - 23 = 48$. Với $k$ nhóm, $8k > 48$ nên $k > 6$. Vậy cần ít nhất $7$ nhóm.
+#TH t4 GQ
+Q Tìm tứ phân vị thứ nhất của mẫu số liệu ghép nhóm trong bảng sau.
+F {tab:[['Nhóm','[0; 3)','[3; 6)','[6; 9)','[9; 12)'],['Tần số','9','15','14','10']]}
+A 3,6
+V tpv([0,3,6,9,12],[9,15,14,10],0.25)
+E Cỡ mẫu $n = 48$, $\dfrac{n}{4} = 12$. Vì $9 < 12 < 24$ nên nhóm chứa $Q_1$ là $[3; 6)$. Vậy $Q_1 = 3 + \dfrac{12 - 9}{15} \cdot 3 = 3,6$.
+#VD t2 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có số trung bình bằng $16$. Tìm $x$.
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)'],['Tần số','6','x','8']]}
+A 6
+V ints(x=>x>0&&ok(gtb([0,10,20,30],[6,x,8]),16))[0]
+E Ta có $\dfrac{6 \cdot 5 + 15x + 8 \cdot 25}{14 + x} = 16 \Leftrightarrow 230 + 15x = 224 + 16x \Leftrightarrow x = 6$.
+#VD t6 MH,GQ tt
+Q Lương tháng của $60$ công nhân ở một xưởng được cho trong bảng sau. Chủ xưởng muốn công bố một mức lương sao cho khoảng một nửa số công nhân có lương thấp hơn mức đó. Dựa vào mẫu số liệu ghép nhóm, mức lương đó là bao nhiêu triệu đồng?
+F {tab:[['Lương (triệu đồng)','[6; 9)','[9; 12)','[12; 15)','[15; 18)'],['Số công nhân','12','14','20','14']]}
+A 12,6
+V tpv([6,9,12,15,18],[12,14,20,14],0.5)
+E Mức lương cần tìm là trung vị. Cỡ mẫu $n = 60$, $\dfrac{n}{2} = 30$, $12 + 14 = 26 < 30 < 46$ nên nhóm chứa trung vị là $[12; 15)$. Vậy $M_e = 12 + \dfrac{30 - 26}{20} \cdot 3 = 12,6$ (triệu đồng).
+
+## kha BCADCDBA hiệu chỉnh nhóm, tìm tần số khi biết mốt hoặc trung vị, so sánh các số đặc trưng, bài toán chi phí giao hàng, năng suất hai giống lúa và tuyển chọn đội bóng rổ.
+#TH t1 TD
+Q Số trang sách đọc được trong một ngày của mỗi học sinh là số nguyên và được ghép thành các nhóm $20 - 29$, $30 - 39$, $40 - 49$. Sau khi hiệu chỉnh, nhóm $30 - 39$ trở thành
+* $[29,5; 39,5)$
+- $[30; 39)$
+- $[30,5; 39,5)$
+- $[29,5; 40,5)$
+V [[29.5,39.5],[30,39],[30.5,39.5],[29.5,40.5]].map(([a,b])=>a===30-0.5&&b===39+0.5)
+E Nhóm $k_1 - k_2$ được hiệu chỉnh thành $[k_1 - 0,5; k_2 + 0,5)$. Vậy nhóm $30 - 39$ trở thành $[29,5; 39,5)$. Phương án @2 không chứa giá trị $39$.
+#TH t3 GQ
+Q Một mẫu số liệu ghép nhóm có cỡ mẫu bằng $40$, nhóm chứa trung vị là $[20; 30)$ với tần số $15$. Biết có $14$ giá trị thuộc các nhóm đứng trước nhóm này. Trung vị của mẫu số liệu bằng
+* $24$
+- $26$
+- $20,4$
+- $25$
+V tpv([0,20,30,40],[14,15,11],0.5)
+E Ta có $M_e = 20 + \dfrac{20 - 14}{15} \cdot 10 = 24$. Phương án @3 quên nhân với độ dài nhóm.
+#NB t4 TD
+Q Số đặc trưng nào của mẫu số liệu ghép nhóm cho biết có khoảng $25\%$ số giá trị của mẫu nhỏ hơn nó?
+* Tứ phân vị thứ nhất
+- Tứ phân vị thứ ba
+- Trung vị
+- Mốt
+E Các tứ phân vị $Q_1$, $Q_2$, $Q_3$ lần lượt có khoảng $25\%$, $50\%$, $75\%$ số giá trị nhỏ hơn chúng. Vậy đó là tứ phân vị thứ nhất $Q_1$.
+#VD t5 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có nhóm chứa mốt là $[5; 10)$ và mốt bằng $8$. Giá trị của $x$ là
+F {tab:[['Nhóm','[0; 5)','[5; 10)','[10; 15)','[15; 20)'],['Tần số','8','x','12','6']]}
+* $20$
+- $16$
+- $18$
+- $24$
+V ints(x=>x>12&&ok(mot([0,5,10,15,20],[8,x,12,6]),8))[0]
+E Ta có $5 + \dfrac{x - 8}{(x - 8) + (x - 12)} \cdot 5 = 8 \Leftrightarrow \dfrac{x - 8}{2x - 20} = 0,6 \Leftrightarrow x - 8 = 1,2x - 12 \Leftrightarrow x = 20$ (thỏa mãn $x > 12$).
+#TH t2 GQ
+Q Số trung bình của mẫu số liệu ghép nhóm trong bảng sau bằng
+F {tab:[['Nhóm','[40; 50)','[50; 60)','[60; 70)','[70; 80)','[80; 90)'],['Tần số','4','10','16','12','8']]}
+* $67$
+- $65$
+- $62$
+- $72$
+V gtb([40,50,60,70,80,90],[4,10,16,12,8])
+E Cỡ mẫu $n = 50$. Số trung bình là $\dfrac{4 \cdot 45 + 10 \cdot 55 + 16 \cdot 65 + 12 \cdot 75 + 8 \cdot 85}{50} = \dfrac{3350}{50} = 67$. Phương án @2 là trung bình cộng của năm giá trị đại diện; phương án @3 và @4 dùng đầu mút trái và đầu mút phải.
+#TH t4 GQ
+Q Tứ phân vị thứ ba của mẫu số liệu ghép nhóm trong bảng sau bằng
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','4','10','20','6']]}
+* $28$
+- $23$
+- $30$
+- $21,6$
+V tpv([0,10,20,30,40],[4,10,20,6],0.75)
+E Cỡ mẫu $n = 40$, $\dfrac{3n}{4} = 30$. Vì $4 + 10 = 14 < 30 < 34$ nên nhóm chứa $Q_3$ là $[20; 30)$ và $Q_3 = 20 + \dfrac{30 - 14}{20} \cdot 10 = 28$. Phương án @2 là trung vị.
+#VD t3 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có cỡ mẫu bằng $50$ và trung vị bằng $24$. Giá trị của $y$ là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','5','x','y','10']]}
+* $25$
+- $10$
+- $20$
+- $15$
+V ints(y=>y>0&&y<35&&ok(tpv([0,10,20,30,40],[5,35-y,y,10],0.5),24))[0]
+E Ta có $x + y = 35$. Vì trung vị $24 \in [20; 30)$ nên $20 + \dfrac{25 - (5 + x)}{y} \cdot 10 = 24$, hay $20 - x = 0,4y$. Thay $x = 35 - y$ được $y - 15 = 0,4y$, suy ra $y = 25$, $x = 10$. Phương án @2 là giá trị của $x$.
+#VD t6 MH,GQ tt
+Q Một công ty thống kê quãng đường giao của $60$ đơn hàng như bảng sau. Mỗi ki-lô-mét tốn $0,8$ nghìn đồng tiền xăng. Nếu mỗi ngày giao $500$ đơn thì tiền xăng ước tính khoảng
+F {tab:[['Quãng đường (km)','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Số đơn','18','24','12','6']]}
+* $2,56$ triệu đồng
+- $3,2$ triệu đồng
+- $1,76$ triệu đồng
+- $3,36$ triệu đồng
+V (m=>[2.56,3.2,1.76,3.36].map(v=>ok(v,m*500*0.8/1000)))(gtb([0,4,8,12,16],[18,24,12,6]))
+E Quãng đường trung bình mỗi đơn khoảng $\dfrac{18 \cdot 2 + 24 \cdot 6 + 12 \cdot 10 + 6 \cdot 14}{60} = \dfrac{384}{60} = 6,4$ (km). Tiền xăng mỗi ngày khoảng $500 \cdot 6,4 \cdot 0,8 = 2560$ (nghìn đồng) $= 2,56$ triệu đồng. Phương án @2 lấy quãng đường trung bình là $8$ km; phương án @3 và @4 dùng đầu mút trái và đầu mút phải.
+#VD t2 TD,GQ
+Q Cho mẫu số liệu ghép nhóm trong bảng sau. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Nhóm','[10; 15)','[15; 20)','[20; 25)','[25; 30)'],['Tần số','4','12','16','8']]}
++ Số trung bình của mẫu số liệu bằng $21$. || $\overline{x} = \dfrac{4 \cdot 12,5 + 12 \cdot 17,5 + 16 \cdot 22,5 + 8 \cdot 27,5}{40} = \dfrac{840}{40} = 21$.
+- Số trung bình lớn hơn trung vị. || $M_e = 20 + \dfrac{20 - 16}{16} \cdot 5 = 21,25 > 21$.
++ Tứ phân vị thứ nhất bằng $17,5$. || $\dfrac{n}{4} = 10$, nhóm chứa $Q_1$ là $[15; 20)$ và $Q_1 = 15 + \dfrac{10 - 4}{12} \cdot 5 = 17,5$.
+- Có khoảng $75\%$ số giá trị của mẫu số liệu lớn hơn tứ phân vị thứ ba. || Có khoảng $75\%$ số giá trị nhỏ hơn $Q_3$ nên chỉ có khoảng $25\%$ số giá trị lớn hơn $Q_3$.
+V ((a,f)=>[ok(gtb(a,f),21),gtb(a,f)>tpv(a,f,0.5),ok(tpv(a,f,0.25),17.5),1-0.75===0.75])([10,15,20,25,30],[4,12,16,8])
+#VD t6 MH,GQ tt
+Q Năng suất của hai giống lúa A và B, mỗi giống trồng thử trên $50$ thửa ruộng, được cho trong bảng sau. Dựa vào mẫu số liệu ghép nhóm, xét tính đúng sai của các khẳng định sau:
+F {tab:[['Năng suất (tạ/ha)','[50; 55)','[55; 60)','[60; 65)','[65; 70)'],['Giống A','5','15','20','10'],['Giống B','10','14','16','10']]}
++ Năng suất trung bình của giống A khoảng $61$ tạ/ha. || $\dfrac{5 \cdot 52,5 + 15 \cdot 57,5 + 20 \cdot 62,5 + 10 \cdot 67,5}{50} = \dfrac{3050}{50} = 61$ (tạ/ha).
+- Tính trung bình, giống B cho năng suất cao hơn giống A. || Số trung bình của giống B là $\dfrac{10 \cdot 52,5 + 14 \cdot 57,5 + 16 \cdot 62,5 + 10 \cdot 67,5}{50} = \dfrac{3005}{50} = 60,1 < 61$ (tạ/ha).
++ Mốt của mẫu số liệu về giống B là $61,25$ tạ/ha. || $M_o = 60 + \dfrac{16 - 14}{(16 - 14) + (16 - 10)} \cdot 5 = 61,25$ (tạ/ha).
++ Nhóm chứa trung vị của cả hai mẫu số liệu đều là $[60; 65)$. || Với $\dfrac{n}{2} = 25$: giống A có $20 < 25 < 40$, giống B có $24 < 25 < 40$ nên nhóm chứa trung vị đều là $[60; 65)$.
+V ((a,f,g)=>[ok(gtb(a,f),61),gtb(a,g)>gtb(a,f),ok(mot(a,g),61.25),[f,g].every(h=>tpv(a,h,0.5)>=60&&tpv(a,h,0.5)<65)])([50,55,60,65,70],[5,15,20,10],[10,14,16,10])
+#TH t1 GQ
+Q Trong mẫu số liệu ghép nhóm ở bảng sau, số giá trị thuộc nhóm $[20; 30)$ chiếm bao nhiêu phần trăm cỡ mẫu?
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','9','15','24','12']]}
+A 40
+V 24/(9+15+24+12)*100
+E Cỡ mẫu là $9 + 15 + 24 + 12 = 60$. Nhóm $[20; 30)$ chiếm $\dfrac{24}{60} = 40\%$.
+#TH t5 GQ
+Q Tìm mốt của mẫu số liệu ghép nhóm trong bảng sau.
+F {tab:[['Nhóm','[0; 2)','[2; 4)','[4; 6)','[6; 8)'],['Tần số','8','16','14','4']]}
+A 3,6
+V mot([0,2,4,6,8],[8,16,14,4])
+E Nhóm chứa mốt là $[2; 4)$ với tần số $16$. Mốt là $M_o = 2 + \dfrac{16 - 8}{(16 - 8) + (16 - 14)} \cdot 2 = 2 + \dfrac{8}{10} \cdot 2 = 3,6$.
+#VD t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm có cỡ mẫu bằng $30$ và số trung bình bằng $23$. Người ta bổ sung vào mẫu $10$ giá trị đều thuộc nhóm $[30; 40)$ đã có trong mẫu. Tìm số trung bình của mẫu số liệu ghép nhóm mới.
+A 26
+V (30*23+10*35)/40
+E Tổng các tích của tần số với giá trị đại diện ban đầu là $30 \cdot 23 = 690$. Mười giá trị bổ sung có giá trị đại diện $35$ nên tổng mới là $690 + 10 \cdot 35 = 1040$. Số trung bình mới là $\dfrac{1040}{40} = 26$.
+#VD t6 MH,GQ tt
+Q Chiều cao của $120$ học sinh nam đăng kí câu lạc bộ bóng rổ được cho trong bảng sau. Câu lạc bộ dự định chọn khoảng $25\%$ số học sinh cao nhất. Dựa vào mẫu số liệu ghép nhóm, chiều cao tối thiểu để được chọn là bao nhiêu xăng-ti-mét?
+F {tab:[['Chiều cao (cm)','[160; 165)','[165; 170)','[170; 175)','[175; 180)'],['Số học sinh','30','42','30','18']]}
+A 173
+V tpv([160,165,170,175,180],[30,42,30,18],0.75)
+E Ngưỡng cần tìm là tứ phân vị thứ ba. Ta có $\dfrac{3n}{4} = 90$ và $30 + 42 = 72 < 90 < 102$ nên nhóm chứa $Q_3$ là $[170; 175)$. Vậy $Q_3 = 170 + \dfrac{90 - 72}{30} \cdot 5 = 173$ (cm).
+
+## gioi DBCACDAB ảnh hưởng khi đổi tần số hoặc đổi đơn vị, điều kiện của tần số để các số đặc trưng thỏa mãn yêu cầu, gộp mẫu số liệu, bài toán luyện chạy, thưởng doanh số và chi tiêu cả ngày.
+#TH t3 TD
+Q Nếu tần số của mỗi nhóm trong một mẫu số liệu ghép nhóm đều tăng gấp $3$ lần thì
+* số trung bình, trung vị và mốt đều không đổi
+- số trung bình tăng gấp $3$ lần, trung vị và mốt không đổi
+- số trung bình, trung vị và mốt đều tăng gấp $3$ lần
+- mốt tăng gấp $3$ lần, số trung bình và trung vị không đổi
+V ((a,f,g)=>{const s=[ok(gtb(a,f),gtb(a,g)),ok(tpv(a,f,0.5),tpv(a,g,0.5)),ok(mot(a,f),mot(a,g))];return [s.every(Boolean),!s[0]&&s[1]&&s[2],s.every(x=>!x),s[0]&&s[1]&&!s[2]]})([0,10,20,30,40],[5,9,14,7],[15,27,42,21])
+E Khi mọi tần số cùng gấp $3$ thì cỡ mẫu cũng gấp $3$. Trong các công thức tính số trung bình, trung vị và mốt, tử số và mẫu số của phân số cùng gấp $3$ nên kết quả không đổi.
+#VD t4 TD,GQ
+Q Cho mẫu số liệu ghép nhóm trong bảng sau, với $x$ là số nguyên dương. Giá trị lớn nhất của $x$ để tứ phân vị thứ nhất lớn hơn $10$ là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','x','12','18','10']]}
+* $13$
+- $14$
+- $10$
+- $12$
+V Math.max(...ints(x=>x>0&&tpv([0,10,20,30,40],[x,12,18,10],0.25)>10+1e-9))
+E Tứ phân vị thứ nhất lớn hơn $10$ khi $\dfrac{n}{4} > x$, với $n = 40 + x$. Suy ra $40 + x > 4x$, $x < \dfrac{40}{3} \approx 13,3$. Vậy giá trị lớn nhất là $x = 13$. Phương án @3 xét nhầm $\dfrac{40}{4}$, bỏ qua $x$ trong cỡ mẫu.
+#VD t2 TD,GQ
+Q Cho mẫu số liệu ghép nhóm trong bảng sau, với $x$ là số nguyên dương. Giá trị lớn nhất của $x$ để số trung bình lớn hơn $18$ là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','5','x','10','5']]}
+* $29$
+- $30$
+- $28$
+- $31$
+V Math.max(...ints(x=>x>0&&gtb([0,10,20,30,40],[5,x,10,5])>18+1e-9))
+E Ta có $\overline{x} = \dfrac{5 \cdot 5 + 15x + 10 \cdot 25 + 5 \cdot 35}{20 + x} = \dfrac{450 + 15x}{20 + x} > 18 \Leftrightarrow 450 + 15x > 360 + 18x \Leftrightarrow x < 30$. Vậy giá trị lớn nhất là $x = 29$. Phương án @2 cho số trung bình đúng bằng $18$.
+#VD t5 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có cỡ mẫu bằng $50$, nhóm chứa mốt là $[20; 30)$ và mốt bằng $24$. Giá trị của $y$ là
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','6','x','y','8']]}
+* $23$
+- $13$
+- $20$
+- $26$
+V ints(y=>y>18&&y<36&&ok(mot([0,10,20,30,40],[6,36-y,y,8]),24))[0]
+E Ta có $x + y = 36$ và $20 + \dfrac{y - x}{(y - x) + (y - 8)} \cdot 10 = 24$, hay $y - x = 0,4(2y - x - 8)$, tức là $y - 3x = -16$. Thay $y = 36 - x$ được $x = 13$, $y = 23$. Phương án @2 là giá trị của $x$.
+#VD t3 GQ
+Q Điểm kiểm tra (thang $40$) của hai nhóm học sinh được cho trong bảng sau. Gộp hai mẫu số liệu thành một, trung vị của mẫu số liệu gộp bằng
+F {tab:[['Điểm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Nhóm 1','5','9','12','4'],['Nhóm 2','3','11','8','8']]}
+* $21$
+- $20,9$
+- $21,5$
+- $25$
+V tpv([0,10,20,30,40],[8,20,20,12],0.5)
+E Mẫu gộp có các tần số $8; 20; 20; 12$, cỡ mẫu $n = 60$. Vì $8 + 20 = 28 < 30 < 48$ nên nhóm chứa trung vị là $[20; 30)$ và $M_e = 20 + \dfrac{30 - 28}{20} \cdot 10 = 21$. Không thể lấy trung bình cộng của hai trung vị.
+#TH t2 GQ
+Q Một mẫu số liệu ghép nhóm về nhiệt độ có số trung bình bằng $25^\circ\mathrm{C}$. Đổi mọi đầu mút của các nhóm sang $^\circ\mathrm{F}$ theo công thức $F = 1,8C + 32$ và giữ nguyên tần số. Số trung bình của mẫu số liệu mới (đơn vị: $^\circ\mathrm{F}$) bằng
+* $77$
+- $45$
+- $57$
+- $102,6$
+V (a=>rd(gtb(a.map(c=>1.8*c+32),[3,5,5,3]),6))([15,20,25,30,35])
+E Giá trị đại diện $x_i$ của mỗi nhóm đổi thành $1,8x_i + 32$. Do đó số trung bình mới là $1,8 \cdot 25 + 32 = 77$. Phương án @2 quên cộng $32$; phương án @3 quên nhân với $1,8$; phương án @4 cộng $32$ trước khi nhân.
+#VD t6 MH,GQ tt
+Q Chị Mai đặt mục tiêu chạy trung bình $6$ km mỗi ngày trong $30$ ngày. Quãng đường chạy trong $20$ ngày đầu được cho trong bảng sau. Dựa vào mẫu số liệu ghép nhóm, trong $10$ ngày còn lại, chị cần chạy trung bình mỗi ngày khoảng
+F {tab:[['Quãng đường (km)','[2; 4)','[4; 6)','[6; 8)','[8; 10)'],['Số ngày','4','8','6','2']]}
+* $6,8$ km
+- $6,4$ km
+- $6,2$ km
+- $8,8$ km
+V (s=>[6.8,6.4,6.2,8.8].map(v=>ok(v,(180-s)/10)))(20*gtb([2,4,6,8,10],[4,8,6,2]))
+E Tổng quãng đường trong $20$ ngày đầu khoảng $4 \cdot 3 + 8 \cdot 5 + 6 \cdot 7 + 2 \cdot 9 = 112$ (km). Mục tiêu cả $30$ ngày là $30 \cdot 6 = 180$ (km). Mỗi ngày còn lại cần chạy khoảng $\dfrac{180 - 112}{10} = 6,8$ (km). Phương án @2 lấy trung bình cộng đơn giản của $5,6$ và số cần tìm bằng $6$; phương án @4 dùng đầu mút trái của các nhóm.
+#TH t1 GQ
+Q Số lỗi chính tả trong $20$ bài viết được cho trong bảng sau. Sau khi hiệu chỉnh các nhóm về dạng $[a; b)$, số trung bình của mẫu số liệu ghép nhóm bằng
+F {tab:[['Số lỗi','0 – 9','10 – 19','20 – 29'],['Số bài','4','10','6']]}
+* $15,5$
+- $16$
+- $11$
+- $14,5$
+V gtb([-0.5,9.5,19.5,29.5],[4,10,6])
+E Sau khi hiệu chỉnh, các nhóm là $[-0,5; 9,5)$, $[9,5; 19,5)$, $[19,5; 29,5)$ với giá trị đại diện $4,5; 14,5; 24,5$. Số trung bình là $\dfrac{4 \cdot 4,5 + 10 \cdot 14,5 + 6 \cdot 24,5}{20} = \dfrac{310}{20} = 15,5$. Phương án @2 lấy nhầm các giá trị đại diện là $5; 15; 25$; phương án @3 dùng các giá trị $0; 10; 20$.
+#VD t3 TD,GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có cỡ mẫu bằng $100$ và trung vị bằng $22$. Xét tính đúng sai của các khẳng định sau:
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','a','30','b','10']]}
++ $a = 10$. || $a + b = 60$ và $20 + \dfrac{50 - (a + 30)}{b} \cdot 10 = 22$, hay $20 - a = 0,2b$. Suy ra $a = 10$, $b = 50$.
++ Tứ phân vị thứ nhất bằng $15$. || $Q_1 = 10 + \dfrac{25 - 10}{30} \cdot 10 = 15$.
+- Số trung bình lớn hơn trung vị. || $\overline{x} = \dfrac{10 \cdot 5 + 30 \cdot 15 + 50 \cdot 25 + 10 \cdot 35}{100} = 21 < 22$.
++ Mốt lớn hơn trung vị. || $M_o = 20 + \dfrac{50 - 30}{(50 - 30) + (50 - 10)} \cdot 10 \approx 23,3 > 22$.
+V ((a,f)=>[ok(tpv(a,f,0.5),22),ok(tpv(a,f,0.25),15),gtb(a,f)>tpv(a,f,0.5),mot(a,f)>tpv(a,f,0.5)])([0,10,20,30,40],[10,30,50,10])
+#VD t6 MH,GQ tt
+Q Doanh số bán hàng trong tháng của $80$ nhân viên được cho trong bảng sau. Dựa vào mẫu số liệu ghép nhóm, xét tính đúng sai của các khẳng định sau:
+F {tab:[['Doanh số (triệu đồng)','[20; 30)','[30; 40)','[40; 50)','[50; 60)'],['Số nhân viên','12','20','32','16']]}
+- Doanh số trung bình của mỗi nhân viên khoảng $42,5$ triệu đồng. || $\overline{x} = \dfrac{12 \cdot 25 + 20 \cdot 35 + 32 \cdot 45 + 16 \cdot 55}{80} = \dfrac{3320}{80} = 41,5$ (triệu đồng). Số $42,5$ là trung vị.
++ Nếu thưởng cho khoảng $25\%$ số nhân viên có doanh số cao nhất thì mức doanh số để được thưởng khoảng $48,75$ triệu đồng. || $Q_3 = 40 + \dfrac{60 - 32}{32} \cdot 10 = 48,75$ (triệu đồng).
++ Có khoảng $20$ nhân viên đạt doanh số dưới $34$ triệu đồng. || $Q_1 = 30 + \dfrac{20 - 12}{20} \cdot 10 = 34$ (triệu đồng) nên khoảng $25\%$ của $80$, tức là khoảng $20$ nhân viên, đạt doanh số dưới $34$ triệu đồng.
+- Nếu doanh số của mỗi nhân viên đều tăng thêm $2$ triệu đồng thì tứ phân vị thứ ba không đổi. || Đầu mút của các nhóm đều tăng thêm $2$ nên $Q_3$ cũng tăng thêm $2$, thành $50,75$ (triệu đồng).
+V ((a,f)=>[ok(gtb(a,f),42.5),ok(tpv(a,f,0.75),48.75),ok(tpv(a,f,0.25),34),ok(tpv(a.map(x=>x+2),f,0.75),tpv(a,f,0.75))])([20,30,40,50,60],[12,20,32,16])
+#VD t3 TD,GQ
+Q Trong bảng sau, $x$ là số nguyên dương. Tìm giá trị nhỏ nhất của $x$ để trung vị của mẫu số liệu nhỏ hơn $20$.
+F {tab:[['Nhóm','[0; 10)','[10; 20)','[20; 30)','[30; 40)'],['Tần số','7','x','13','6']]}
+A 13
+V ints(x=>x>0&&tpv([0,10,20,30,40],[7,x,13,6],0.5)<20-1e-9)[0]
+E Trung vị nhỏ hơn $20$ khi $\dfrac{n}{2} < 7 + x$, với $n = 26 + x$. Suy ra $26 + x < 14 + 2x$, $x > 12$. Vậy giá trị nhỏ nhất là $x = 13$.
+#VDC t2 TD,GQ
+Q Một mẫu số liệu ghép nhóm gồm $30$ giá trị có ba nhóm $[0; 10)$, $[10; 20)$, $[20; 30)$ với tần số lần lượt là các số nguyên dương $x$, $y$, $z$. Biết số trung bình bằng $17$ và nhóm $[20; 30)$ là nhóm duy nhất chứa mốt. Có bao nhiêu bộ số $(x; y; z)$ thỏa mãn?
+A 5
+V (()=>{let c=0;for(let x=1;x<30;x++)for(let y=1;x+y<30;y++){const z=30-x-y;if(5*x+15*y+25*z===510&&z>x&&z>y)c++}return c})()
+E Ta có $x + y + z = 30$ và $5x + 15y + 25z = 510$. Lấy phương trình sau trừ $15$ lần phương trình đầu được $10(z - x) = 60$, tức là $z = x + 6$, $y = 24 - 2x$. Từ $y > 0$ suy ra $x < 12$. Nhóm $[20; 30)$ là nhóm duy nhất chứa mốt khi $z > x$ (luôn đúng) và $z > y$, tức là $x + 6 > 24 - 2x$, $x > 6$. Vậy $x \in \{7; 8; 9; 10; 11\}$, có $5$ bộ số.
+#VD t4 GQ
+Q Mẫu số liệu ghép nhóm trong bảng sau có tứ phân vị thứ nhất bằng $5$. Tìm $x$.
+F {tab:[['Nhóm','[0; 4)','[4; 8)','[8; 12)','[12; 16)'],['Tần số','x','18','20','10']]}
+A 10
+V ints(x=>x>0&&ok(tpv([0,4,8,12,16],[x,18,20,10],0.25),5))[0]
+E Vì $Q_1 = 5 \in [4; 8)$ nên $4 + \dfrac{\frac{48 + x}{4} - x}{18} \cdot 4 = 5$. Suy ra $12 - \dfrac{3x}{4} = 4,5$, $x = 10$.
+#VD t6 MH,GQ tt
+Q Buổi sáng, một cửa hàng có $40$ khách với số tiền mua hàng như bảng sau. Buổi chiều có $60$ khách, mỗi khách mua trung bình $90$ nghìn đồng. Dựa vào mẫu số liệu ghép nhóm, tính số tiền mua hàng trung bình của một khách trong cả ngày (đơn vị: nghìn đồng).
+F {tab:[['Số tiền (nghìn đồng)','[0; 50)','[50; 100)','[100; 150)','[150; 200)'],['Số khách','10','18','8','4']]}
+A 87
+V (40*gtb([0,50,100,150,200],[10,18,8,4])+60*90)/100
+E Tổng số tiền buổi sáng khoảng $10 \cdot 25 + 18 \cdot 75 + 8 \cdot 125 + 4 \cdot 175 = 3300$ (nghìn đồng). Tổng số tiền buổi chiều là $60 \cdot 90 = 5400$ (nghìn đồng). Trung bình mỗi khách trong cả ngày là $\dfrac{3300 + 5400}{100} = 87$ (nghìn đồng).

@@ -2,7 +2,7 @@
 
 File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng `--danh-dau` / `--bo-danh-dau`.
 
-## Toán 6 — 43/52 bài có đề
+## Toán 6 — 52/52 bài có đề
 
 | Bài | Chương | Trạng thái |
 |---|---|---|
@@ -22,17 +22,17 @@ File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng 
 | Ôn tập Chương II. Tính chia hết trong tập hợp các số tự nhiên | Chương II. Tính chia hết trong tập hợp các số tự nhiên | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 13. Tập hợp các số nguyên | Chương III. Số nguyên | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 14. Phép cộng và phép trừ số nguyên | Chương III. Số nguyên | ✅ đã có đề (2026-12-28, 3 đề) |
-| Bài 15. Quy tắc dấu ngoặc | Chương III. Số nguyên | ✏️ đã/đang soạn |
+| Bài 15. Quy tắc dấu ngoặc | Chương III. Số nguyên | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 16. Phép nhân số nguyên | Chương III. Số nguyên | ✅ đã có đề (29/11/2026, theo danh sách dùng chung) |
 | Bài 17. Phép chia hết. Ước và bội của một số nguyên | Chương III. Số nguyên | ✅ đã có đề (29/11/2026, theo danh sách dùng chung) |
-| Ôn tập Chương III. Số nguyên | Chương III. Số nguyên | ✏️ đã/đang soạn |
-| Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều | Chương IV. Một số hình phẳng trong thực tiễn | ✏️ đã/đang soạn |
-| Bài 19. Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân | Chương IV. Một số hình phẳng trong thực tiễn | ✏️ đã/đang soạn |
-| Bài 20. Chu vi và diện tích của một số tứ giác đã học | Chương IV. Một số hình phẳng trong thực tiễn | ✏️ đã/đang soạn |
-| Ôn tập Chương IV. Một số hình phẳng trong thực tiễn | Chương IV. Một số hình phẳng trong thực tiễn | ✏️ đã/đang soạn |
-| Bài 21. Hình có trục đối xứng | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✏️ đã/đang soạn |
-| Bài 22. Hình có tâm đối xứng | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✏️ đã/đang soạn |
-| Ôn tập Chương V. Tính đối xứng của hình phẳng trong tự nhiên | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✏️ đã/đang soạn |
+| Ôn tập Chương III. Số nguyên | Chương III. Số nguyên | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều | Chương IV. Một số hình phẳng trong thực tiễn | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 19. Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân | Chương IV. Một số hình phẳng trong thực tiễn | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 20. Chu vi và diện tích của một số tứ giác đã học | Chương IV. Một số hình phẳng trong thực tiễn | ✅ đã có đề (2026-12-28, 3 đề) |
+| Ôn tập Chương IV. Một số hình phẳng trong thực tiễn | Chương IV. Một số hình phẳng trong thực tiễn | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 21. Hình có trục đối xứng | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 22. Hình có tâm đối xứng | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✅ đã có đề (2026-12-28, 3 đề) |
+| Ôn tập Chương V. Tính đối xứng của hình phẳng trong tự nhiên | Chương V. Tính đối xứng của hình phẳng trong tự nhiên | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 23. Mở rộng phân số. Phân số bằng nhau | Chương VI. Phân số | ✅ đã có đề (09/12/2026, theo danh sách dùng chung) |
 | Bài 24. So sánh phân số. Hỗn số dương | Chương VI. Phân số | ✅ đã có đề (09/12/2026, theo danh sách dùng chung) |
 | Bài 25. Phép cộng và phép trừ phân số | Chương VI. Phân số | ✅ đã có đề (09/12/2026, theo danh sách dùng chung) |
@@ -253,7 +253,7 @@ File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng 
 | Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển | Chương IX. Tính xác suất theo định nghĩa cổ điển | ✅ đã có đề (2026-12-27, 3 đề) |
 | Ôn tập Chương IX. Tính xác suất theo định nghĩa cổ điển | Chương IX. Tính xác suất theo định nghĩa cổ điển | ✅ đã có đề (2026-12-27, 3 đề) |
 
-## Toán 11 — 34/42 bài có đề
+## Toán 11 — 42/42 bài có đề
 
 | Bài | Chương | Trạng thái |
 |---|---|---|
@@ -267,14 +267,14 @@ File này do `scripts/tien-do.mjs` sinh ra — không sửa tay. Ghi tay bằng 
 | Bài 7. Cấp số nhân | Chương II. Dãy số. Cấp số cộng và cấp số nhân | ✅ đã có đề (2026-12-28, 3 đề) |
 | Ôn tập Chương II. Dãy số. Cấp số cộng và cấp số nhân | Chương II. Dãy số. Cấp số cộng và cấp số nhân | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 8. Mẫu số liệu ghép nhóm | Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | ✅ đã có đề (2026-12-28, 3 đề) |
-| Bài 9. Các số đặc trưng đo xu thế trung tâm | Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | ✏️ đã/đang soạn |
-| Ôn tập Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | ✏️ đã/đang soạn |
-| Bài 10. Đường thẳng và mặt phẳng trong không gian | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
-| Bài 11. Hai đường thẳng song song | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
-| Bài 12. Đường thẳng và mặt phẳng song song | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
-| Bài 13. Hai mặt phẳng song song | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
-| Bài 14. Phép chiếu song song | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
-| Ôn tập Chương IV. Quan hệ song song trong không gian | Chương IV. Quan hệ song song trong không gian | ✏️ đã/đang soạn |
+| Bài 9. Các số đặc trưng đo xu thế trung tâm | Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | ✅ đã có đề (2026-12-28, 3 đề) |
+| Ôn tập Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 10. Đường thẳng và mặt phẳng trong không gian | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 11. Hai đường thẳng song song | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 12. Đường thẳng và mặt phẳng song song | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 13. Hai mặt phẳng song song | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
+| Bài 14. Phép chiếu song song | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
+| Ôn tập Chương IV. Quan hệ song song trong không gian | Chương IV. Quan hệ song song trong không gian | ✅ đã có đề (2026-12-28, 3 đề) |
 | Bài 15. Giới hạn của dãy số | Chương V. Giới hạn. Hàm số liên tục | ✅ đã có đề (2026-11-27, ghi tay) |
 | Bài 16. Giới hạn của hàm số | Chương V. Giới hạn. Hàm số liên tục | ✅ đã có đề (2026-12-09, 20 đề) |
 | Bài 17. Hàm số liên tục | Chương V. Giới hạn. Hàm số liên tục | ✅ đã có đề (2026-12-09, 20 đề) |
