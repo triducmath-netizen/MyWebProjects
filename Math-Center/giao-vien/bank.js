@@ -39,7 +39,8 @@ async function renderList(view) {
   const f = ctx.state.bank;
   const box = el('div', { class: 'section-gap' }, el('p', { class: 'muted', text: 'Đang tải…' }));
   const head = el('div', { class: 'panel bank-tools' });
-  view.append(head, box);
+  const given = el('div', { class: 'section-gap', hidden: true });
+  view.append(head, given, box);
 
   const myClasses = ctx.state.classes.filter((c) => c.active);
   const [{ data: all, error }, assigned] = await Promise.all([rpcAll(sb, 'bank_quizzes'), loadAssigned(myClasses)]);
@@ -110,6 +111,110 @@ async function renderList(view) {
     box.replaceChildren(...sorted.map((g) => groupBlock(g, !!q, assigned)));
   }
   draw();
+  renderGiven(given, myClasses.filter((c) => c.grade === Number(f.grade)));
+}
+
+// ---------- Bài đang giao cho các lớp của khối đang xem ----------
+// Gồm đề của lớp (từ ngân hàng hoặc tự soạn) và bài về nhà, chưa thu hồi.
+// Bài quá hạn xếp riêng, thu gọn: vẫn thu hồi hoặc gia hạn được.
+async function renderGiven(box, classes) {
+  if (!classes.length) return;
+  const f = ctx.state.bank;
+  const ids = classes.map((c) => c.id);
+  const submitted = (z) => !!z.quiz_attempts?.some((a) => a.submitted_at);
+  const [{ data: qz, error: e1 }, { data: hw, error: e2 }] = await Promise.all([
+    sb.from('quizzes').select('id, title, class_id, due_at, time_limit_min, source_quiz_id, quiz_attempts(submitted_at)')
+      .in('class_id', ids).is('homework_id', null).eq('published', true),
+    sb.from('homework').select('id, lesson, class_id, due_at, time_limit_min, quizzes(id, quiz_attempts(submitted_at))')
+      .in('class_id', ids).eq('published', true),
+  ]);
+  box.hidden = false;
+  if (e1 || e2) {
+    box.replaceChildren(el('div', { class: 'panel' }, el('p', { class: 'error-text', text: errMsg(e1 || e2) })));
+    return;
+  }
+  const rows = [
+    ...qz.map((z) => ({ id: z.id, class_id: z.class_id, due_at: z.due_at, limit: z.time_limit_min, name: z.title, isLesson: false,
+      key: `q${z.source_quiz_id ?? `-${z.id}`}`, kind: 'Cả lớp chung đề', done: `Đã nộp ${(z.quiz_attempts || []).filter((a) => a.submitted_at).length}` })),
+    ...hw.map((h) => ({ id: h.id, class_id: h.class_id, due_at: h.due_at, limit: h.time_limit_min, name: h.lesson, isLesson: true,
+      key: `h${h.lesson}`, kind: 'Về nhà theo bài', done: `Đã nộp ${(h.quizzes || []).filter(submitted).length}/${h.quizzes?.length ?? 0}` })),
+  ].map((x) => ({ ...x, cname: classes.find((c) => c.id === x.class_id).name, late: !!x.due_at && new Date(x.due_at) <= new Date() }));
+  // Hạn gần nhất lên trước, không hạn xuống cuối; bài quá hạn thì mới quá hạn lên trước.
+  const time = (x) => (x.due_at ? new Date(x.due_at).getTime() : Infinity);
+  const active = rows.filter((x) => !x.late).sort((a, b) => (time(a) === time(b) ? 0 : time(a) - time(b)));
+  const late = rows.filter((x) => x.late).sort((a, b) => time(b) - time(a));
+  // Bài quá hạn đã giao lại lượt mới: không gia hạn lượt cũ, tránh lớp có hai lượt cùng một bài.
+  const again = new Set(active.map((x) => `${x.class_id}|${x.key}`));
+
+  const row = (x) => {
+    const blocked = x.late && again.has(`${x.class_id}|${x.key}`);
+    return el('div', { class: 'bank-row' },
+      el('div', { class: 'bank-main' },
+        el('b', { text: x.name }),
+        el('span', { class: `badge${x.late ? ' warn' : ''}`, text: x.due_at ? `${x.late ? 'Quá hạn' : 'Hạn'} ${fmtDeadline(x.due_at)}` : 'Không hạn' }),
+        el('span', { class: 'muted small', text: `${x.kind} · ${x.done}` })),
+      el('div', { class: 'acts' },
+        el('button', { class: 'btn btn-navy btn-sm', text: x.due_at ? 'Gia hạn' : 'Đặt hạn', disabled: blocked,
+          title: blocked ? 'Lớp đang có lượt giao mới của bài này.' : null, onclick: () => extendDialog(x) }),
+        el('button', { class: 'btn btn-outline btn-sm', text: 'Thu hồi', onclick: () => revokeOne(x) })));
+  };
+  const byClass = (list) => classes.flatMap((c) => {
+    const mine = list.filter((x) => x.class_id === c.id);
+    return mine.length ? [el('h4', { class: 'bank-sub', text: `Lớp ${c.name} · ${mine.length} bài` }), ...mine.map(row)] : [];
+  });
+  const lateBox = late.length ? el('details', { class: 'given-late', open: !!f.openLate },
+    el('summary', { class: 'muted small', text: `${late.length} bài đã quá hạn, chưa thu hồi (bấm để xem)` }), ...byClass(late)) : null;
+  lateBox?.addEventListener('toggle', () => { f.openLate = lateBox.open; });
+  box.replaceChildren(el('div', { class: 'panel given' },
+    el('h3', { text: `Bài đang giao · Toán ${f.grade}` }),
+    active.length ? null : el('p', { class: 'muted small', text: `Không có bài nào còn hạn ở ${classes.map((c) => `lớp ${c.name}`).join(', ')}.` }),
+    ...byClass(active), lateBox));
+}
+
+async function revokeOne(x) {
+  if (!await askConfirm(`Thu hồi "${x.name}" ở lớp ${x.cname}? Bài không còn ở mục "Bài giáo viên giao" của học sinh. Bài đã làm và điểm vẫn được giữ.`)) return;
+  const { data, error } = x.isLesson
+    ? await sb.rpc('homework_set_published', { p_homework: x.id, p_published: false })
+    : await sb.from('quizzes').update({ published: false }).eq('id', x.id).select('id');
+  if (error || (!x.isLesson && !data?.length)) { toast(error ? errMsg(error) : 'Không thu hồi được bài này.', 'error'); return; }
+  toast(`Đã thu hồi ở lớp ${x.cname}.`);
+  ctx.rerender();
+}
+
+function extendDialog(x) {
+  // Bài còn hạn: cộng thêm từ hạn cũ. Bài quá hạn hoặc chưa có hạn: cộng từ hôm nay, giữ giờ của hạn cũ (mặc định 21:00).
+  const old = x.due_at ? new Date(x.due_at) : null;
+  const plus = (days) => {
+    const d = old && !x.late ? new Date(old) : new Date();
+    if (!old) d.setHours(21, 0, 0, 0); else if (x.late) d.setHours(old.getHours(), old.getMinutes(), 0, 0);
+    d.setDate(d.getDate() + days);
+    return toLocalInput(d);
+  };
+  const due = el('input', { type: 'datetime-local', value: plus(1) });
+  const btn = el('button', { class: 'btn btn-gold', type: 'button', text: 'Lưu hạn mới' });
+  const dlg = openDialog(x.due_at ? 'Gia hạn bài đã giao' : 'Đặt hạn nộp', el('div', { class: 'form-grid' },
+    el('p', {}, el('b', { text: x.name }), el('br'), el('span', { class: 'muted small',
+      text: `Lớp ${x.cname} · ${x.due_at ? `hạn hiện tại ${fmtDeadline(x.due_at)}` : 'chưa đặt hạn'}` })),
+    el('div', { class: 'row' }, [[1, '+1 ngày'], [3, '+3 ngày'], [7, '+1 tuần']].map(([n, t]) =>
+      el('button', { class: 'btn btn-outline btn-sm', type: 'button', text: t, onclick: () => { due.value = plus(n); } }))),
+    el('label', { class: 'field' }, 'Hạn nộp mới', due),
+    el('div', { class: 'row' }, btn, el('button', { class: 'btn btn-outline', type: 'button', text: 'Hủy', onclick: () => dlg.close() }))));
+  btn.addEventListener('click', async () => {
+    if (!due.value) { toast('Chọn hạn nộp mới.', 'error'); return; }
+    const dueAt = new Date(due.value).toISOString();
+    if (new Date(dueAt) <= new Date()) { toast('Hạn nộp phải sau thời điểm hiện tại.', 'error'); return; }
+    btn.disabled = true; btn.textContent = 'Đang lưu…';
+    const { data, error } = x.isLesson
+      ? await sb.rpc('homework_update', { p_homework: x.id, p_due: dueAt, p_time_limit: x.limit })
+      : await sb.from('quizzes').update({ due_at: dueAt }).eq('id', x.id).select('id');
+    if (error || (!x.isLesson && !data?.length)) {
+      toast(error ? errMsg(error) : 'Không đổi được hạn của bài này.', 'error');
+      btn.disabled = false; btn.textContent = 'Lưu hạn mới'; return;
+    }
+    dlg.close();
+    toast(`Lớp ${x.cname}: hạn mới ${fmtDeadline(dueAt)}.`);
+    ctx.rerender();
+  });
 }
 
 // Bài đã giao cho các lớp thầy cô dạy: để hiện "Đã giao: 6A" và khóa nút "Giao bài".

@@ -5,7 +5,7 @@ import {
 } from '../portal/common.js?v=20261219j';
 import { SUPABASE_URL } from '../portal/config.js';
 import { renderQuizTab } from './quiz.js?v=20261225a';
-import { renderBankTab } from './bank.js?v=20261228a';
+import { renderBankTab } from './bank.js?v=20261228b';
 import { renderOnlineTab } from './online-results.js?v=20261223a';
 import { renderVideoAdmin } from '../portal/videos.js?v=20261228a';
 import { renderDocumentAdmin } from '../portal/documents.js?v=20261216a';
