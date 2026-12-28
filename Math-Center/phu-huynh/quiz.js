@@ -1,4 +1,5 @@
 // Trang học sinh — làm bài trực tuyến, xem điểm và lời giải.
+import { rpcAll } from '../portal/rpc-all.js?v=20261228a';
 import { sb, el, fmtNum, toast, errMsg, openDialog, fmtDateTime, askConfirm } from '../portal/common.js?v=20261219j';
 import {
   rich, imageUrls, qImage, KIND_LABEL, LETTERS, TF_LETTERS, reviewQuestion, isAnswered, fmtDeadline, isMissed, MISSED_TEXT,
@@ -430,7 +431,7 @@ async function renderPractice(body, box, student) {
   }
 
   // Bước 1–2: chọn lớp, chọn chuyên đề và mức độ
-  const [{ data: allRows, error }, hidden] = await Promise.all([sb.rpc('practice_topics'), assignedPracticeIds(student)]);
+  const [{ data: allRows, error }, hidden] = await Promise.all([rpcAll(sb, 'practice_topics'), assignedPracticeIds(student)]);
   if (error) { body.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
   // Bớt số đề đã được giao cho lớp; mức độ không còn đề nào thì bỏ.
   const hiddenCount = new Map();

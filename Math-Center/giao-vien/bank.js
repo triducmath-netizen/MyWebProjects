@@ -3,6 +3,7 @@
 // Giáo viên: xem, sửa, giao đề. Chỉ quản trị viên: ẩn/hiện, xóa đề.
 // Quyền được kiểm tra trên máy chủ (RLS); giao diện chỉ ẩn nút cho gọn.
 import { sb, el, toast, errMsg, askConfirm, openDialog } from '../portal/common.js?v=20261219j';
+import { rpcAll } from '../portal/rpc-all.js?v=20261228a';
 import { fmtDeadline } from '../portal/quiz-common.js?v=20261219j';
 import { renderQuizEditor, deleteQuiz } from './quiz.js?v=20261225a';
 
@@ -41,7 +42,7 @@ async function renderList(view) {
   view.append(head, box);
 
   const myClasses = ctx.state.classes.filter((c) => c.active);
-  const [{ data: all, error }, assigned] = await Promise.all([sb.rpc('bank_quizzes'), loadAssigned(myClasses)]);
+  const [{ data: all, error }, assigned] = await Promise.all([rpcAll(sb, 'bank_quizzes'), loadAssigned(myClasses)]);
   if (error) { box.replaceChildren(el('p', { class: 'error-text', text: errMsg(error) })); return; }
 
   // ----- Khối lớp: mặc định khối của lớp thầy cô đang chọn -----
