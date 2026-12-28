@@ -129,6 +129,38 @@ p { margin: 0 0 calc(var(--u) * 2); }
 .news-dots button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255,255,255,.2); }
 .news-dots button[aria-current="true"]::before { background: var(--tdm-gold); }
 
+/* Dải thông báo dưới thanh menu (assets/thong-bao.js) */
+.notice { background: var(--tdm-paper); border-bottom: 4px solid var(--tdm-gold); }
+.notice-inner { display: flex; align-items: center; gap: 20px; padding: 16px 0; }
+.notice-cal { flex: none; width: 72px; border-radius: 10px; overflow: hidden; text-align: center; background: var(--tdm-white); border: 1px solid var(--tdm-navy); color: var(--tdm-navy); }
+.notice-month { display: block; padding: 3px 0; background: var(--tdm-navy); color: var(--tdm-white); font-size: .78rem; font-weight: 600; }
+.notice-day { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.notice-text { flex: 1; min-width: 0; }
+.notice-text h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px; }
+.notice-text p { margin: 0; }
+.notice-link { flex: none; color: var(--tdm-navy); font-weight: 600; text-underline-offset: 4px; }
+button.notice-link { background: none; border: 0; padding: 0; font: 600 1rem/1.6 var(--tdm-font); text-decoration: underline; cursor: pointer; }
+.notice-thumb { flex: none; width: 124px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; }
+.notice-thumb img { width: 100%; height: auto; }
+.notice-dialog { width: min(1120px, 100vw - 24px, (100dvh - 90px) * 1.4); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; background: none; overflow: auto; }
+.notice-dialog::backdrop { background: rgba(13,30,56,.85); }
+.notice-close { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 8px auto; min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--tdm-radius); background: var(--tdm-gold); color: var(--tdm-navy); font: 600 1rem/1.2 var(--tdm-font); cursor: pointer; }
+.notice-card { display: grid; grid-template-columns: 1fr 1fr; }
+.notice-card img { width: 100%; aspect-ratio: 1000 / 1429; object-fit: cover; object-position: left; }
+.notice-card img.right { object-position: right; }
+.notice-link:hover { text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  .notice-inner { flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; padding: 14px 0; }
+  .notice-cal, .notice-thumb { width: 64px; }
+  .notice-thumb { min-height: 44px; }
+  .notice-dialog { width: calc(100vw - 24px); }
+  .notice-card { grid-template-columns: 1fr; }
+  .notice-card img.right { order: -1; } /* thư và lịch nghỉ hiện trước */
+  .notice-text { flex-basis: calc(100% - 78px); flex-grow: 0; }
+  .notice-text h2 { font-size: 1.1rem; }
+  .notice-link { margin-left: 78px; min-height: 40px; display: inline-flex; align-items: center; }
+}
+
 /* Thanh cổng trực tuyến trên cùng */
 .portal-bar { background: var(--tdm-navy-2); color: var(--tdm-white); border-bottom: 1px solid rgba(255,255,255,.08); }
 .portal-inner { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 8px 0; }
