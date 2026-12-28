@@ -26,7 +26,8 @@ const GEO = 'const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]
 // ---- đại số: so sánh hai biểu thức tại nhiều giá trị của biến ----
 const ALG = 'const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));';
 // ---- số học: rg(a,b) các số từ a đến b, gcd, lcm, dv ước, isP nguyên tố, dig chữ số, sum tổng, eqs hai tập bằng nhau ----
-const NUM = { rg: 'rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i)', gcd: 'gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)', lcm: 'lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x}', dv: 'dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0)', isP: 'isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}', dig: 'dig=n=>[...String(n)].map(Number)', sum: 'sum=a=>a.reduce((x,y)=>x+y,0)', eqs: 'eqs=(a,b)=>JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort())' };
+// sym(P) số trục đối xứng, cen(P) có tâm đối xứng hay không của đa giác P (danh sách đỉnh, không có đỉnh thừa)
+const NUM = { sym: 'sym=P=>{const n=P.length,D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let c=0;for(let k=0;k<n;k++){let g=true;for(let i=0;i<n&&g;i++)for(let j=i+1;j<n;j++)if(Math.abs(D(P[i],P[j])-D(P[(k-i+n)%n],P[(k-j+n)%n]))>1e-3){g=false;break}if(g)c++}return c}', cen: 'cen=P=>{const n=P.length,h=n/2;return n%2===0&&P.every((q,i)=>Math.abs(q[0]+P[(i+h)%n][0]-P[0][0]-P[h][0])<1e-3&&Math.abs(q[1]+P[(i+h)%n][1]-P[0][1]-P[h][1])<1e-3)}', rg: 'rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i)', gcd: 'gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)', lcm: 'lcm=(a,b)=>{let x=a,y=b;while(y)[x,y]=[y,x%y];return a*b/x}', dv: 'dv=n=>Array.from({length:n},(_,i)=>i+1).filter(k=>n%k===0)', isP: 'isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true}', dig: 'dig=n=>[...String(n)].map(Number)', sum: 'sum=a=>a.reduce((x,y)=>x+y,0)', eqs: 'eqs=(a,b)=>JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort())' };
 const mkV = (v0, pts) => { const u = Object.keys(NUM).filter((k) => new RegExp(`\\b${k}\\b`).test(v0)), r = mkV0(v0, pts); return u.length ? `(()=>{const ${u.map((k) => NUM[k]).join(',')};return ${r}})()` : r; };
 const mkV0 = (v0, pts) => {
   const v = /\b(same2?|ok)\(/.test(v0) ? `(()=>{${ALG}return ${v0}})()` : v0;
@@ -44,8 +45,8 @@ const num = (s) => {
 };
 // D = số liệu lấy thẳng từ hình (biểu đồ, bảng) để đáp án luôn khớp hình; S tổng, R làm tròn, C đếm.
 const cell = (c) => (/^[−-]?\d+(,\d+)?$/.test(c) ? Number(c.replace('−', '-').replace(',', '.')) : c);
-const figD = (f) => (!f ? null : f.bd ? f.bd.map((r) => r.map(cell)) : f.cot || f.cay ? f.cot || f.cay : f.bar ? f.bar.v : f.pic ? f.pic.r.map((z) => z[1]) : f.tly ? f.tly.r.map((z) => z[1]) : f.spin ? f.spin.s : f.tab ? f.tab.map((r) => r.slice(1).map(cell)) : f.nl ? (f.nl.p ? f.nl.p : f.nl.mv) : f.ven ? f.ven : f.ven2 ? f.ven2 : f.box ? f.box.flatMap(([c, n]) => (n === 'the' ? [cell(c)] : Array(n).fill(c))) : f.thm ? f.thm.v : f.dice || f.grid || f.tape || null);
-const wrapD = (v, f) => (/\bD\b|\b[SRC]\(/.test(v) ? `(()=>{const D=${JSON.stringify(figD(f))},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return ${v}})()` : v);
+const figD = (f) => (!f ? null : f.bd ? f.bd.map((r) => r.map(cell)) : f.cot || f.cay ? f.cot || f.cay : f.bar ? f.bar.v : f.pic ? f.pic.r.map((z) => z[1]) : f.tly ? f.tly.r.map((z) => z[1]) : f.spin ? f.spin.s : f.tab ? f.tab.map((r) => r.slice(1).map(cell)) : f.nl ? (f.nl.p ? f.nl.p : f.nl.mv) : f.ven ? f.ven : f.ven2 ? f.ven2 : f.box ? f.box.flatMap(([c, n]) => (n === 'the' ? [cell(c)] : Array(n).fill(c))) : f.thm ? f.thm.v : f.cl || f.dice || f.grid || f.tape || (f.lt ? f.lt.map((z) => z[0]) : f.pl ? f.pl.map((z) => z[0]) : null));
+const wrapD = (v, f) => (!(f && f.p) && /\bD\b|\b[SRC]\(/.test(v) ? `(()=>{const D=${JSON.stringify(figD(f))},S=a=>a.reduce((x,y)=>x+y,0),R=(x,n)=>{const p=10**n;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-7)/p},C=(a,f)=>a.filter(f).length;return ${v}})()` : v);
 
 // Các điểm đặc biệt của tam giác: k.G('e') → [x, y, 'e!'] (nhãn, không chấm); thêm dấu . để chấm điểm; k.G() → điểm phụ.
 const K = (A, B, C) => {
@@ -62,6 +63,22 @@ const K = (A, B, C) => {
   r.foot = (q, u, v, d) => { const z = foot(q, u, v); return d ? [...z, d + '!'] : z; };
   return r;
 };
+
+// NP(n, r, góc đầu, x, y): đỉnh đa giác đều; NG(..., tên): như trên, trả về điểm có nhãn hướng ra ngoài; RC(x,y,w,h): hình chữ nhật; GR(a,b,x,y): các nét lưới a × b
+const NP = (n, r, st = 90, x = 0, y = 0) => Array.from({ length: n }, (_, i) => { const t = ((st - (i * 360) / n) * Math.PI) / 180; return [x + r * Math.cos(t), y + r * Math.sin(t)]; });
+const NG = (names, r, st = 90, x = 0, y = 0, dot = '!') => Object.fromEntries(NP(names.length, r, st, x, y).map((q, i) => [names[i], [...q, ['e', 'ne', 'n', 'nw', 'w', 'sw', 's', 'se'][((Math.round((st - (i * 360) / names.length) / 45) % 8) + 8) % 8] + dot]]));
+const RC = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const GR = (a, b, x = 0, y = 0) => [...Array.from({ length: a + 1 }, (_, i) => [x + i, y, x + i, y + b]), ...Array.from({ length: b + 1 }, (_, i) => [x, y + i, x + a, y + i])];
+
+// ST(n,R,r): ngôi sao n cánh; AR(x,y,dài,rộng thân,đầu): mũi tên sang phải; MV(P,x,y,k): dời hình; BENT: mũi tên gấp khúc
+const ST = (n, R, r, x = 0, y = 0, st = 90) => Array.from({ length: 2 * n }, (_, i) => { const t = ((st - (i * 180) / n) * Math.PI) / 180, q = i % 2 ? r : R; return [x + q * Math.cos(t), y + q * Math.sin(t)]; });
+const AR = (x, y, k = 1) => [[0, 0.7], [1.6, 0.7], [1.6, 0], [3, 1.2], [1.6, 2.4], [1.6, 1.7], [0, 1.7]].map(([a, b]) => [x + a * k, y + b * k]);
+const BENT = (x, y, k = 1) => [[0, 0], [0.6, 0], [0.6, 1.3], [1.4, 1.3], [1.4, 0.9], [2.1, 1.6], [1.4, 2.3], [1.4, 1.9], [0, 1.9]].map(([a, b]) => [x + a * k, y + b * k]);
+const PL = (x, y, k = 1) => [[1, 0], [2, 0], [2, 1], [3, 1], [3, 2], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [1, 1]].map(([a, b]) => [x + a * k, y + b * k]);
+
+// FAN(n,x,y,k,màu[]): chong chóng n cánh (n đa giác)
+const FAN = (n, x = 0, y = 0, k = 1, c = ['#90c2f2']) => Array.from({ length: n }, (_, i) => { const t = -(i * 2 * Math.PI) / n; return [[[0, 0], [-0.08, 1.05], [0.42, 0.95]].map(([a, b]) => [x + k * (a * Math.cos(t) - b * Math.sin(t)), y + k * (a * Math.sin(t) + b * Math.cos(t))]), c[i % c.length]]; });
+const HB = (x, y, k = 1) => [[0, 0], [1, 0], [1, 1], [2, 1], [2, 0], [3, 0], [3, 3], [2, 3], [2, 2], [1, 2], [1, 3], [0, 3]].map(([a, b]) => [x + a * k, y + b * k]);
 
 function parse(file) {
   const L = fs.readFileSync(path.join(HERE, file), 'utf8').split(/\r?\n/);
@@ -86,7 +103,7 @@ function build(doc, ex, n) {
     const at = `${doc.file} ${ex.lv} câu ${i + 1}`;
     if (!doc.tags[q.tag]) die(`${at}: thiếu nhãn ${q.tag}`);
     const kind = q.A != null ? 'short' : q.o.some(([c]) => c === '*') ? 'mcq' : 'tf';
-    const fig = q.F ? vm.runInNewContext(`(${q.F})`, { K, Math }) : null;
+    const fig = q.F ? vm.runInNewContext(`(${q.F})`, { FAN, HB, ST, AR, BENT, PL, K, NP, NG, RC, GR, Math }) : null;
     const pts = q.P ? vm.runInNewContext(`(${q.P})`) : fig?.p;
     const r = { kind, muc: q.muc, dang: doc.tags[q.tag][0], kien_thuc: doc.tags[q.tag][1], nang_luc: q.nl, thuc_te: q.tt, bam_may: q.bm, ...(q.N && { ly_do_khong_hinh: q.N }), ...(q.M && { ly_do_khong_bam_may: q.M }), prompt: tx(q.Q) };
     if (fig) {

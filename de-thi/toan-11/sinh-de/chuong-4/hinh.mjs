@@ -34,6 +34,12 @@ const KH = {
   lt30: ([b, c, h, [dx, dy] = [0, 0]]) => ({ p3: { A: [0, 0, 0, 'w!'], B: [b[0], b[1], 0, 's!'], C: [0, c, 0, 'e!'], "A'": [dx, dy, h, 'w!'], "B'": [b[0] + dx, b[1] + dy, h, 'n!'], "C'": [dx, c + dy, h, 'e!'] }, sg: ["A' B'", "B' C'", "A' C'", "A A'", "B B'", "C C'", 'A B', 'B C'], ds: ['A C'] }),
   // cut4: chóp cụt tứ giác đều ABCD.A'B'C'D', đáy dưới cạnh a, đáy trên cạnh c, cao h
   cut4: ([a, c, h]) => { const d = (a - c) / 2; return { p3: { A: [a, 0, 0, 'w!'], B: [a, a, 0, 'se!'], C: [0, a, 0, 'e!'], D: [0, 0, 0, 'se!'], "A'": [a - d, d, h, 'w!'], "B'": [a - d, a - d, h, 'se!'], "C'": [d, a - d, h, 'e!'], "D'": [d, d, h, 'n!'] }, sg: ["A' B'", "B' C'", "C' D'", "D' A'", "A A'", "B B'", "C C'", 'A B', 'B C'], ds: ['A D', 'D C', "D D'"] }; },
+  // khuôn Chương IV (nhìn cùng một góc 0,55 – 0,3): bh/ht/tg = S.ABCD đáy bình hành / thang AB∥CD, AB=2CD / tứ giác AB∩CD; td = tứ diện ABCD; sabc = S.ABC
+  bh: () => ({ p3: { A: [4, 0, 0, 'w!'], B: [4, 4.4, 0, 'se!'], C: [0, 4.4, 0, 'e!'], D: [0, 0, 0, 'nw!'], S: [2, 2.2, 4.2, 'n!'] }, sg: ['S A', 'S B', 'S C', 'A B', 'B C'], ds: ['S D', 'A D', 'D C'] }),
+  ht: ([k = 2] = []) => ({ p3: { A: [4, 0, 0, 'w!'], B: [4, 5, 0, 'se!'], C: [0, 1 + 5 / k, 0, 'e!'], D: [0, 1, 0, 'nw!'], S: [2, 2.3, 4.2, 'n!'] }, sg: ['S A', 'S B', 'S C', 'A B', 'B C'], ds: ['S D', 'A D', 'D C'] }),
+  tg: () => ({ p3: { A: [0, -2.8, 0, 'w!'], B: [0, 0.8, -1.2, 'sw!'], C: [0, 1.9, -0.7, 'ne!'], D: [0, -0.9, 1, 'nw!'], S: [0, 0.2, 3.8, 'n!'], E: [0, 5.0657, -2.6219] }, sg: ['S A', 'S B', 'S C', 'A B', 'B C'], ds: ['S D', 'A D', 'D C'] }),
+  td: () => ({ p3: { A: [1.5, 1.1, 4.1, 'n!'], B: [0, -2.6, 0, 'w!'], C: [4.8, 2.5, 0, 's!'], D: [0, 2.9, 0, 'e!'] }, sg: ['A B', 'A C', 'A D', 'B C', 'C D'], ds: ['B D'] }),
+  sabc: () => ({ p3: { S: [1.5, 1.1, 4.1, 'n!'], A: [0, -2.6, 0, 'w!'], B: [4.8, 2.5, 0, 's!'], C: [0, 2.9, 0, 'e!'] }, sg: ['S A', 'S B', 'S C', 'A B', 'B C'], ds: ['A C'] }),
   tu0: () => ({ p3: {}, sg: [], ds: [] }),
   tu: ([A, B, C, D]) => ({ p3: { A: [...A, 'n!'], B: [...B, 'w!'], C: [...C, 's!'], D: [...D, 'e!'] }, sg: ['A B', 'A C', 'A D', 'B C', 'C D'], ds: ['B D'] }),
 };
@@ -46,7 +52,7 @@ function khuon(s) {
     else p3[n] = v;
   }
   const bo = s.bo || [];
-  const kq = { deu4: [0.55, 0.3], tu: [0.2, 0.4] }[s.m?.[0]];
+  const kq = { deu4: [0.55, 0.3], tu: [0.2, 0.4], bh: [0.55, 0.3], ht: [0.55, 0.3], tg: [0.55, 0.3], td: [0.55, 0.3], sabc: [0.55, 0.3] }[s.m?.[0]];
   return { ...(kq ? { kx: kq[0], ky: kq[1] } : {}), ...s, p3, sg: [...k.sg.filter((x) => !bo.includes(x)), ...(s.sg || [])], ds: [...k.ds.filter((x) => !bo.includes(x)), ...(s.ds || [])] };
 }
 
@@ -91,6 +97,7 @@ export function draw(s) {
     for (let x = x0; x <= x1; x++) stroke([x, y0], [x, y1], 1, '#cfdbe6');
     for (let y = y0; y <= y1; y++) stroke([x0, y], [x1, y], 1, '#cfdbe6');
   }
+  for (const f of s.fill || []) if (typeof f !== 'string') f.forEach((k) => see(...S(k), 2));
   for (const f of s.fill || []) b += `<polygon points="${(typeof f === 'string' ? f.split(' ').map(pt) : f).map((k) => S(k).map(f1).join(',')).join(' ')}" fill="#d9ecff"/>`;
   // vùng tô dưới/giữa đồ thị: {f:'x=>…', a, b, g:'x=>0'}
   for (const r of s.area || []) {
@@ -218,7 +225,7 @@ export function draw(s) {
     if (!c[2]) continue; // điểm phụ
     const q = S(c), [dx, dy] = DIR[c[2].replace('!', '')];
     if (!c[2].includes('!')) b += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.6" fill="${BLUE}"/>`;
-    b += T(q[0] + dx * 17, q[1] - dy * 17, k); see(q[0] + dx * 17, q[1] - dy * 17);
+    b += T(q[0] + dx * 17, q[1] - dy * 17, k, { halo: 1 }); see(q[0] + dx * 17, q[1] - dy * 17);
   }
   for (const [x, y, t, o = {}] of s.tx || []) { const q = S([x, y]); b += T(...q, t, { it: o.it ?? false, size: o.size || 17, fill: o.c || '#000' }); const w = String(t).length * 4.6; see(q[0] - w, q[1], 8); see(q[0] + w, q[1], 8); }
   return svg(box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6, b + late);

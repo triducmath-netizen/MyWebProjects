@@ -1,0 +1,335 @@
+{
+  "grade": 11,
+  "chapter": "Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+  "topic": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+  "exams": [
+    {
+      "slug": "toan11-bai9-cac-so-dac-trung-kha-01",
+      "title": "Bài 9. Các số đặc trưng đo xu thế trung tâm — Đề 2",
+      "level": "kha",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 2 (vận dụng): số mốt của mẫu số liệu, tìm tần số khi biết trung vị, mốt hoặc số trung bình, tứ phân vị, bài toán doanh thu cây xăng, so sánh giấc ngủ của hai lớp và thời hạn bảo hành.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Mốt",
+          "kien_thuc": "Mốt của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu ghép nhóm trong bảng sau có bao nhiêu mốt?",
+          "image": "hinh/bai-09/kha-cau-01.svg",
+          "options": [
+            "$1$",
+            "$0$",
+            "$2$",
+            "$10$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "[4,10,7,10,3].filter(v=>v===10).length",
+          "explanation": "Tần số lớn nhất là $10$, có hai nhóm cùng có tần số này là $[10; 20)$ và $[30; 40)$. Mỗi nhóm cho một mốt nên mẫu số liệu có $2$ mốt. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Số trung bình",
+          "kien_thuc": "Số trung bình của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Một mẫu số liệu ghép nhóm có tỉ lệ các giá trị thuộc mỗi nhóm được cho trong bảng sau. Số trung bình của mẫu số liệu bằng",
+          "image": "hinh/bai-09/kha-cau-02.svg",
+          "options": [
+            "$3{,}6$",
+            "$4$",
+            "$2{,}6$",
+            "$4{,}6$"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "verify": "(()=>{const gtb=(a,f)=>f.reduce((s,m,i)=>s+m*(a[i]+a[i+1])/2,0)/f.reduce((x,y)=>x+y,0);return gtb([0,2,4,6,8],[20,40,30,10])})()",
+          "explanation": "Gọi cỡ mẫu là $n$ thì tần số các nhóm là $0{,}2n; 0{,}4n; 0{,}3n; 0{,}1n$. Số trung bình là $\\overline{x} = \\dfrac{0{,}2n \\cdot 1 + 0{,}4n \\cdot 3 + 0{,}3n \\cdot 5 + 0{,}1n \\cdot 7}{n} = 3{,}6$. Phương án C và D dùng đầu mút trái, đầu mút phải của các nhóm. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "NB",
+          "dang": "Tứ phân vị",
+          "kien_thuc": "Các tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Với mẫu số liệu ghép nhóm có tứ phân vị thứ ba là $Q_3$, phát biểu nào sau đây đúng?",
+          "options": [
+            "Có khoảng $25\\%$ số giá trị của mẫu số liệu nhỏ hơn $Q_3$",
+            "Có khoảng $75\\%$ số giá trị của mẫu số liệu nhỏ hơn $Q_3$",
+            "Có khoảng $50\\%$ số giá trị của mẫu số liệu nhỏ hơn $Q_3$",
+            "Có khoảng $75\\%$ số giá trị của mẫu số liệu lớn hơn $Q_3$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "explanation": "Các tứ phân vị $Q_1$, $Q_2$, $Q_3$ lần lượt có khoảng $25\\%$, $50\\%$, $75\\%$ số giá trị nhỏ hơn chúng. Vậy phương án B đúng. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Trung vị",
+          "kien_thuc": "Trung vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu ghép nhóm trong bảng sau có trung vị bằng $22{,}5$. Giá trị của $x$ là",
+          "image": "hinh/bai-09/kha-cau-04.svg",
+          "options": [
+            "$8$",
+            "$12$",
+            "$6$",
+            "$10$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}};return ints(x=>x>0&&ok(tpv([0,10,20,30,40],[6,x,12,10],0.5),22.5))[0]})()",
+          "explanation": "Vì $22{,}5 \\in [20; 30)$ nên $[20; 30)$ là nhóm chứa trung vị. Cỡ mẫu $n = 28 + x$. Ta có $20 + \\dfrac{\\frac{28 + x}{2} - (6 + x)}{12} \\cdot 10 = 22{,}5 \\Leftrightarrow 8 - \\dfrac{x}{2} = 3 \\Leftrightarrow x = 10$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Tứ phân vị",
+          "kien_thuc": "Các tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu ghép nhóm trong bảng sau có $Q_1$ và $Q_3$ lần lượt thuộc các nhóm",
+          "image": "hinh/bai-09/kha-cau-05.svg",
+          "options": [
+            "$[0; 10)$ và $[30; 40)$",
+            "$[10; 20)$ và $[20; 30)$",
+            "$[0; 10)$ và $[40; 50)$",
+            "$[10; 20)$ và $[30; 40)$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "explanation": "Cỡ mẫu $n = 50$. Ta có $\\dfrac{n}{4} = 12{,}5$ và $8 < 12{,}5 < 18$ nên $Q_1$ thuộc $[10; 20)$. Lại có $\\dfrac{3n}{4} = 37{,}5$ và $8 + 10 + 14 = 32 < 37{,}5 < 44$ nên $Q_3$ thuộc $[30; 40)$. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Mốt",
+          "kien_thuc": "Mốt của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mốt của mẫu số liệu ghép nhóm trong bảng sau bằng",
+          "image": "hinh/bai-09/kha-cau-06.svg",
+          "options": [
+            "$3$",
+            "$4{,}5$",
+            "$1{,}5$",
+            "$0$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const mot=(a,f)=>{const j=f.indexOf(Math.max(...f)),p=f[j]-(f[j-1]||0),q=f[j]-(f[j+1]||0);return a[j]+p/(p+q)*(a[j+1]-a[j])};return mot([0,6,12,18,24],[18,12,8,4])})()",
+          "explanation": "Nhóm chứa mốt là nhóm đầu tiên $[0; 6)$ nên quy ước tần số của nhóm đứng trước bằng $0$. Mốt là $M_o = 0 + \\dfrac{18 - 0}{(18 - 0) + (18 - 12)} \\cdot 6 = 4{,}5$. Phương án A là giá trị đại diện của nhóm chứa mốt; phương án C đổi chỗ hai hiệu tần số. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Số trung bình",
+          "kien_thuc": "Số trung bình của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu ghép nhóm trong bảng sau có cỡ mẫu bằng $40$ và số trung bình bằng $22$. Giá trị của $y$ là",
+          "image": "hinh/bai-09/kha-cau-07.svg",
+          "options": [
+            "$9$",
+            "$28$",
+            "$19$",
+            "$14$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},gtb=(a,f)=>f.reduce((s,m,i)=>s+m*(a[i]+a[i+1])/2,0)/f.reduce((x,y)=>x+y,0);return ints(y=>y>0&&y<28&&ok(gtb([0,10,20,30,40],[5,28-y,y,7]),22))[0]})()",
+          "explanation": "Ta có $x + y = 40 - 5 - 7 = 28$ và $5 \\cdot 5 + 15x + 25y + 7 \\cdot 35 = 40 \\cdot 22$, tức là $15x + 25y = 610$. Thay $x = 28 - y$ được $420 + 10y = 610$ nên $y = 19$, $x = 9$. Phương án A là giá trị của $x$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ý nghĩa, vai trò của các số đặc trưng trong mẫu số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một cây xăng ghi lại số tiền mua xăng của $50$ khách đi xe máy như bảng sau. Nếu mỗi ngày có $600$ khách đi xe máy thì doanh thu từ nhóm khách này ước tính khoảng",
+          "image": "hinh/bai-09/kha-cau-08.svg",
+          "options": [
+            "$37{,}8$ triệu đồng",
+            "$28{,}8$ triệu đồng",
+            "$36$ triệu đồng",
+            "$46{,}8$ triệu đồng"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Số tiền mua xăng trung bình của một khách khoảng $\\overline{x} = \\dfrac{5 \\cdot 15 + 20 \\cdot 45 + 15 \\cdot 75 + 10 \\cdot 105}{50} = 63$ (nghìn đồng). Doanh thu ước tính là $600 \\cdot 63 = 37\\,800$ (nghìn đồng) $= 37{,}8$ triệu đồng. Phương án B và D dùng đầu mút trái và đầu mút phải của các nhóm. Chọn A."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Tứ phân vị",
+          "kien_thuc": "Các tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho mẫu số liệu ghép nhóm trong bảng sau. Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-09/kha-cau-09.svg",
+          "options": [
+            "Trung vị của mẫu số liệu bằng $23$.",
+            "Tứ phân vị thứ nhất bằng $15$.",
+            "Tứ phân vị thứ ba thuộc nhóm $[30; 40)$.",
+            "Mốt của mẫu số liệu nhỏ hơn trung vị."
+          ],
+          "answer": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}},mot=(a,f)=>{const j=f.indexOf(Math.max(...f)),p=f[j]-(f[j-1]||0),q=f[j]-(f[j+1]||0);return a[j]+p/(p+q)*(a[j+1]-a[j])};return ((a,f)=>[ok(tpv(a,f,0.5),23),ok(tpv(a,f,0.25),15),tpv(a,f,0.75)>=30&&tpv(a,f,0.75)<40,mot(a,f)<tpv(a,f,0.5)])([0,10,20,30,40,50],[9,15,20,12,4])})()",
+          "explanation": "a) Đúng. $n = 60$, $\\dfrac{n}{2} = 30$, nhóm chứa trung vị là $[20; 30)$ và $M_e = 20 + \\dfrac{30 - 24}{20} \\cdot 10 = 23$.\nb) Sai. $\\dfrac{n}{4} = 15$, nhóm chứa $Q_1$ là $[10; 20)$ và $Q_1 = 10 + \\dfrac{15 - 9}{15} \\cdot 10 = 14$.\nc) Đúng. $\\dfrac{3n}{4} = 45$ và $9 + 15 + 20 = 44 < 45 < 56$ nên $Q_3 \\in [30; 40)$.\nd) Sai. $M_o = 20 + \\dfrac{20 - 15}{(20 - 15) + (20 - 12)} \\cdot 10 \\approx 23{,}8 > 23$."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ý nghĩa, vai trò của các số đặc trưng trong mẫu số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Khảo sát thời gian ngủ mỗi đêm của học sinh hai lớp 11A và 11B, người ta được bảng sau. Dựa vào mẫu số liệu ghép nhóm, xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-09/kha-cau-10.svg",
+          "options": [
+            "Thời gian ngủ trung bình của học sinh lớp 11A khoảng $7{,}2$ giờ.",
+            "Tính trung bình, học sinh lớp 11B ngủ nhiều hơn học sinh lớp 11A.",
+            "Trung vị của lớp 11A lớn hơn trung vị của lớp 11B.",
+            "Khoảng $75\\%$ số học sinh lớp 11A ngủ ít nhất $6{,}5$ giờ mỗi đêm."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,gtb=(a,f)=>f.reduce((s,m,i)=>s+m*(a[i]+a[i+1])/2,0)/f.reduce((x,y)=>x+y,0),tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}};return ((a,f,g)=>[ok(gtb(a,f),7.2),gtb(a,g)>gtb(a,f),tpv(a,f,0.5)>tpv(a,g,0.5),ok(tpv(a,f,0.25),6.5)])([5,6,7,8,9],[4,12,16,8],[6,9,12,13])})()",
+          "explanation": "a) Đúng. $\\dfrac{4 \\cdot 5{,}5 + 12 \\cdot 6{,}5 + 16 \\cdot 7{,}5 + 8 \\cdot 8{,}5}{40} = \\dfrac{288}{40} = 7{,}2$ (giờ).\nb) Đúng. Số trung bình của lớp 11B là $\\dfrac{6 \\cdot 5{,}5 + 9 \\cdot 6{,}5 + 12 \\cdot 7{,}5 + 13 \\cdot 8{,}5}{40} = \\dfrac{292}{40} = 7{,}3 > 7{,}2$ (giờ).\nc) Sai. Trung vị của lớp 11A là $7 + \\dfrac{20 - 16}{16} = 7{,}25$; của lớp 11B là $7 + \\dfrac{20 - 15}{12} \\approx 7{,}42$.\nd) Đúng. Lớp 11A có $Q_1 = 6 + \\dfrac{10 - 4}{12} = 6{,}5$. Có khoảng $25\\%$ số giá trị nhỏ hơn $Q_1$ nên khoảng $75\\%$ số học sinh ngủ ít nhất $6{,}5$ giờ."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Trung vị",
+          "kien_thuc": "Trung vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Số câu trả lời đúng của $40$ thí sinh được cho trong bảng sau. Sau khi hiệu chỉnh các nhóm về dạng $[a; b)$, tìm trung vị của mẫu số liệu ghép nhóm.",
+          "image": "hinh/bai-09/kha-cau-11.svg",
+          "answer": [
+            "22"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}};return tpv([-0.5,9.5,19.5,29.5,39.5],[4,11,20,5],0.5)})()",
+          "explanation": "Sau khi hiệu chỉnh, nhóm $20 - 29$ trở thành $[19{,}5; 29{,}5)$. Ta có $\\dfrac{n}{2} = 20$ và $4 + 11 = 15 < 20 < 35$ nên đây là nhóm chứa trung vị. Vậy $M_e = 19{,}5 + \\dfrac{20 - 15}{20} \\cdot 10 = 22$."
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tứ phân vị",
+          "kien_thuc": "Các tứ phân vị của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Tìm tứ phân vị thứ ba của mẫu số liệu ghép nhóm trong bảng sau.",
+          "image": "hinh/bai-09/kha-cau-12.svg",
+          "answer": [
+            "11,5",
+            "11.5"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}};return tpv([0,4,8,12,16],[6,10,16,8],0.75)})()",
+          "explanation": "Cỡ mẫu $n = 40$, $\\dfrac{3n}{4} = 30$. Vì $6 + 10 = 16 < 30 < 32$ nên nhóm chứa $Q_3$ là $[8; 12)$. Vậy $Q_3 = 8 + \\dfrac{30 - 16}{16} \\cdot 4 = 11{,}5$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Mốt",
+          "kien_thuc": "Mốt của mẫu số liệu ghép nhóm",
+          "nang_luc": [
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Mẫu số liệu ghép nhóm trong bảng sau có nhóm chứa mốt là $[14; 18)$ và mốt bằng $17{,}2$. Tìm $x$.",
+          "image": "hinh/bai-09/kha-cau-13.svg",
+          "answer": [
+            "13"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const ok=(a,b)=>Math.abs(a-b)<1e-9,ints=(f,a=-60,b=60)=>{const r=[];for(let x=a;x<=b;x++)if(f(x))r.push(x);return r},mot=(a,f)=>{const j=f.indexOf(Math.max(...f)),p=f[j]-(f[j-1]||0),q=f[j]-(f[j+1]||0);return a[j]+p/(p+q)*(a[j+1]-a[j])};return ints(x=>x>0&&x<15&&ok(mot([10,14,18,22,26],[7,15,x,5]),17.2))[0]})()",
+          "explanation": "Ta có $14 + \\dfrac{15 - 7}{(15 - 7) + (15 - x)} \\cdot 4 = 17{,}2 \\Leftrightarrow \\dfrac{8}{23 - x} = 0{,}8 \\Leftrightarrow 23 - x = 10 \\Leftrightarrow x = 13$ (thỏa mãn $x < 15$)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế",
+          "kien_thuc": "Ý nghĩa, vai trò của các số đặc trưng trong mẫu số liệu thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Một hãng thống kê thời gian sử dụng đến khi phải thay của $80$ chiếc pin như bảng sau. Hãng muốn chọn thời hạn bảo hành sao cho chỉ khoảng $25\\%$ số pin phải thay trong thời hạn đó. Dựa vào mẫu số liệu ghép nhóm, thời hạn bảo hành nên là bao nhiêu năm?",
+          "image": "hinh/bai-09/kha-cau-14.svg",
+          "answer": [
+            "2,6",
+            "2.6"
+          ],
+          "points": 0.5,
+          "verify": "(()=>{const tpv=(a,f,r)=>{const n=f.reduce((x,y)=>x+y,0);let c=0;for(let i=0;i<f.length;i++){if(c+f[i]>=r*n&&f[i])return a[i]+(r*n-c)/f[i]*(a[i+1]-a[i]);c+=f[i]}};return tpv([1,2,3,4,5],[8,20,30,22],0.25)})()",
+          "explanation": "Có khoảng $25\\%$ số pin có thời gian sử dụng nhỏ hơn tứ phân vị thứ nhất nên thời hạn cần chọn là $Q_1$. Ta có $\\dfrac{n}{4} = 20$ và $8 < 20 < 28$ nên nhóm chứa $Q_1$ là $[2; 3)$. Vậy $Q_1 = 2 + \\dfrac{20 - 8}{20} \\cdot 1 = 2{,}6$ (năm)."
+        }
+      ]
+    }
+  ]
+}

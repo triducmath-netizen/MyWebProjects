@@ -1,0 +1,350 @@
+{
+  "grade": 6,
+  "chapter": "Chương IV. Một số hình phẳng trong thực tiễn",
+  "topic": "Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều",
+  "exams": [
+    {
+      "slug": "toan6-bai18-hinh-tam-giac-deu-hinh-vuong-gioi-01",
+      "title": "Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều — Đề 3",
+      "level": "gioi",
+      "sort_order": 1,
+      "time_limit_min": 45,
+      "description": "Đề luyện tập mức độ 3 (nâng cao): vận dụng cao về đếm hình, cắt ghép hình đều, tính độ dài và các bài toán thực tế có quy luật.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết hình lục giác đều",
+          "kien_thuc": "Cạnh, góc, đường chéo chính của hình lục giác đều",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lục giác đều $ABCDEF$, $O$ là giao điểm của ba đường chéo chính (hình vẽ bên). Có bao nhiêu tam giác đều có ba đỉnh lấy trong bảy điểm $A, B, C, D, E, F, O$?",
+          "image": "hinh/bai-18/gioi-cau-01.svg",
+          "options": [
+            "$6$",
+            "$8$",
+            "$7$",
+            "$12$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const A=[-0.9999999999999996,1.7320508075688774],B=[1.0000000000000002,1.7320508075688772],C=[2,0],D=[1.0000000000000002,-1.7320508075688772],E=[-0.9999999999999996,-1.7320508075688774],F=[-2,-2.4492935982947064e-16],O=[0,0];return (()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return (L=>{let n=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)for(let k=j+1;k<7;k++)if(ok(d(L[i],L[j]),d(L[j],L[k]))&&ok(d(L[i],L[k]),d(L[j],L[k])))n++;return n})([A,B,C,D,E,F,O])})()})()",
+          "explanation": "Có $6$ tam giác đều có đỉnh $O$: $OAB, OBC, OCD, ODE, OEF, OFA$ và $2$ tam giác đều tạo bởi các đường chéo phụ: $ACE, BDF$. Tất cả có $8$ tam giác đều. Phương án A bỏ sót hai tam giác lớn. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Đếm hình, cắt ghép hình",
+          "kien_thuc": "Hình tạo bởi tam giác đều, hình vuông, lục giác đều",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hình vẽ bên gồm các ô vuông bằng nhau. Số hình vuông có trong hình là",
+          "image": "hinh/bai-18/gioi-cau-02.svg",
+          "options": [
+            "$12$",
+            "$18$",
+            "$26$",
+            "$20$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return rg(1,3).reduce((s,k)=>s+(5-k)*(4-k),0)})()",
+          "explanation": "Có $4 \\cdot 3 = 12$ hình vuông một ô, $3 \\cdot 2 = 6$ hình vuông gồm $4$ ô và $2 \\cdot 1 = 2$ hình vuông gồm $9$ ô. Tất cả có $12 + 6 + 2 = 20$ hình vuông. Chọn D."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính độ dài trong hình đều",
+          "kien_thuc": "Tính cạnh, đường chéo, chu vi",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Về phía ngoài một hình vuông cạnh $6$ cm, người ta vẽ thêm bốn hình tam giác đều (hình vẽ bên). Độ dài đường viền ngoài của hình nhận được là",
+          "image": "hinh/bai-18/gioi-cau-03.svg",
+          "options": [
+            "$48$ cm",
+            "$24$ cm",
+            "$72$ cm",
+            "$96$ cm"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Các cạnh của hình vuông nằm bên trong nên không thuộc đường viền ngoài. Mỗi tam giác đều góp $2$ cạnh dài $6$ cm. Độ dài đường viền là $4 \\cdot 2 \\cdot 6 = 48$ (cm). Phương án C cộng cả bốn cạnh hình vuông. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Nhận biết hình vuông",
+          "kien_thuc": "Cạnh, góc, đường chéo của hình vuông",
+          "nang_luc": [
+            "TD",
+            "GQ"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hình cắt sẽ làm lộ đáp án",
+          "prompt": "Cắt một tờ giấy hình chữ nhật kích thước $48$ cm × $36$ cm thành các hình vuông bằng nhau có cạnh lớn nhất (số đo cạnh theo cm là số tự nhiên, không thừa giấy). Số hình vuông cắt được là",
+          "options": [
+            "$3$",
+            "$48$",
+            "$12$",
+            "$7$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "(()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return (48/gcd(48,36))*(36/gcd(48,36))})()",
+          "explanation": "Cạnh hình vuông lớn nhất là ƯCLN$(48, 36) = 12$ (cm). Số hình vuông là $(48 : 12) \\cdot (36 : 12) = 4 \\cdot 3 = 12$. Phương án D cộng $4 + 3$. Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Nhận biết hình tam giác đều",
+          "kien_thuc": "Cạnh, góc của hình tam giác đều",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hình ghép sẽ làm lộ đáp án",
+          "prompt": "Ghép các miếng gỗ hình tam giác đều cạnh $2$ cm thành một hình tam giác đều cạnh $6$ cm (không chồng lên nhau, không có khe hở). Số miếng gỗ cần dùng là",
+          "options": [
+            "$3$",
+            "$6$",
+            "$9$",
+            "$12$"
+          ],
+          "answer": 2,
+          "points": 0.5,
+          "verify": "1+3+5",
+          "explanation": "Mỗi cạnh của tam giác lớn gồm $6 : 2 = 3$ cạnh của miếng gỗ. Các hàng từ trên xuống có $1$; $3$; $5$ miếng nên cần $1 + 3 + 5 = 9$ (miếng). Chọn C."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Tính độ dài trong hình đều",
+          "kien_thuc": "Tính cạnh, đường chéo, chu vi",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Ghép ba hình vuông bằng nhau thành một hình chữ nhật (hình vẽ bên). Biết chu vi hình chữ nhật là $40$ cm. Chu vi của mỗi hình vuông là",
+          "image": "hinh/bai-18/gioi-cau-06.svg",
+          "options": [
+            "$20$ cm",
+            "$5$ cm",
+            "$40$ cm",
+            "$16$ cm"
+          ],
+          "answer": 0,
+          "points": 0.5,
+          "explanation": "Chu vi hình chữ nhật gồm $8$ cạnh của hình vuông nên cạnh hình vuông là $40 : 8 = 5$ (cm). Chu vi mỗi hình vuông là $5 \\cdot 4 = 20$ (cm). Phương án B là độ dài cạnh; phương án D chia $40$ cho $10$ cạnh rồi nhân $4$. Chọn A."
+        },
+        {
+          "kind": "mcq",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về hình đều",
+          "kien_thuc": "Vận dụng tam giác đều, hình vuông, lục giác đều vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "prompt": "Nhà ăn kê các bàn có mặt hình lục giác đều thành một hàng, hai bàn liền nhau chung nhau một cạnh (hình vẽ bên là $3$ bàn). Mỗi cạnh còn trống có một người ngồi. Với $8$ bàn kê như thế thì số người ngồi được nhiều nhất là",
+          "image": "hinh/bai-18/gioi-cau-07.svg",
+          "options": [
+            "$48$",
+            "$34$",
+            "$32$",
+            "$40$"
+          ],
+          "answer": 1,
+          "points": 0.5,
+          "verify": "8*6-7*2",
+          "explanation": "$8$ bàn có $8 \\cdot 6 = 48$ cạnh. Có $7$ chỗ ghép, mỗi chỗ mất $2$ cạnh. Số người là $48 - 7 \\cdot 2 = 34$. Phương án A quên trừ các cạnh ghép. Chọn B."
+        },
+        {
+          "kind": "mcq",
+          "muc": "TH",
+          "dang": "Bài toán thực tế về hình đều",
+          "kien_thuc": "Vận dụng tam giác đều, hình vuông, lục giác đều vào thực tế",
+          "nang_luc": [
+            "MH"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ hình cắt sẽ làm lộ đáp án",
+          "prompt": "Một chiếc bánh có mặt trên hình lục giác đều được cắt dọc theo ba đường chéo chính, sau đó mỗi miếng lại được cắt thành hai phần bằng nhau. Số phần bánh nhận được là",
+          "options": [
+            "$6$",
+            "$8$",
+            "$18$",
+            "$12$"
+          ],
+          "answer": 3,
+          "points": 0.5,
+          "verify": "6*2",
+          "explanation": "Ba đường chéo chính chia bánh thành $6$ miếng hình tam giác đều bằng nhau. Mỗi miếng cắt đôi nên có $6 \\cdot 2 = 12$ phần. Chọn D."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Nhận biết hình lục giác đều",
+          "kien_thuc": "Cạnh, góc, đường chéo chính của hình lục giác đều",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Cho hình lục giác đều $ABCDEF$ có cạnh $6$ cm, các đường chéo chính cắt nhau tại $O$ (hình vẽ bên). Xét tính đúng sai của các khẳng định sau:",
+          "image": "hinh/bai-18/gioi-cau-09.svg",
+          "options": [
+            "Chu vi của lục giác bằng $3$ lần độ dài đường chéo chính.",
+            "Tam giác $ACE$ và tam giác $BDF$ có chu vi bằng nhau.",
+            "Cạnh $AC$ của tam giác $ACE$ dài $12$ cm.",
+            "Tổng độ dài bốn cạnh của tứ giác $OABC$ là $24$ cm."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "points": 2,
+          "verify": "(()=>{const e0=1e-6,cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),dt=(o,a,b)=>(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),col=(a,b,c)=>Math.abs(cr(a,b,c))<e0,btw=(m,a,b)=>col(a,m,b)&&dt(m,a,b)<-e0,ray=(p,o,a)=>col(o,a,p)&&dt(o,a,p)>=-e0,opp=(o,a,b)=>btw(o,a,b),mid=(m,a,b)=>btw(m,a,b)&&Math.abs(d(m,a)-d(m,b))<e0,par=(a,b,c,e)=>!col(a,b,c)&&Math.abs((b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]))<e0,ang=(x,o,y)=>Math.round(1e6*Math.abs(Math.atan2(cr(o,x,y),dt(o,x,y)))*180/Math.PI)/1e6,ins=(p,x,o,y)=>{const s=Math.sign(cr(o,x,y));return s*cr(o,x,p)>e0&&s*cr(o,p,y)>e0},trip=L=>{let n=0;L.forEach((a,i)=>L.forEach((b,j)=>L.forEach((c,k)=>{if(i<j&&j<k&&col(a,b,c))n++})));return n},lines=L=>{const r=[];L.forEach((a,i)=>L.forEach((b,j)=>{if(i<j&&!r.some(([p,q])=>col(p,q,a)&&col(p,q,b)))r.push([a,b])}));return r.length};const A=[-0.9999999999999996,1.7320508075688774],B=[1.0000000000000002,1.7320508075688772],C=[2,0],D=[1.0000000000000002,-1.7320508075688772],E=[-0.9999999999999996,-1.7320508075688774],F=[-2,-2.4492935982947064e-16],O=[0,0];return (()=>{const ok=(a,b)=>Math.abs(a-b)<1e-7*(1+Math.abs(a)),same=(f,g)=>[1.37,-2.41,3.73,0.59,5.3,-0.77].every(x=>ok(f(x),g(x))),same2=(f,g)=>[[1.37,0.53],[-2.41,3.1],[3.73,-1.9],[0.59,2.2],[2.6,4.15]].every(([x,y])=>ok(f(x,y),g(x,y)));return [ok(6*d(A,B),3*d(A,D)),ok(d(A,C)+d(C,E)+d(E,A),d(B,D)+d(D,F)+d(F,B)),ok(d(A,C)/d(A,B)*6,12),ok((d(O,A)+d(A,B)+d(B,C)+d(C,O))/d(A,B)*6,24)]})()})()",
+          "explanation": "a) Đúng. Chu vi là $36$ cm, đường chéo chính dài $12$ cm và $36 = 3 \\cdot 12$.\nb) Đúng. Các cạnh của hai tam giác đều là đường chéo phụ của lục giác nên bằng nhau.\nc) Sai. Đường chéo chính dài $12$ cm, còn $AC$ là đường chéo phụ, ngắn hơn đường chéo chính.\nd) Đúng. $OA = AB = BC = CO = 6$ cm nên tổng là $4 \\cdot 6 = 24$ (cm)."
+        },
+        {
+          "kind": "tf",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về hình đều",
+          "kien_thuc": "Vận dụng tam giác đều, hình vuông, lục giác đều vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đủ dữ kiện bằng lời",
+          "prompt": "Một xưởng dùng các thanh thép dài $600$ cm để làm khung hình tam giác đều cạnh $50$ cm và khung hình vuông cạnh $30$ cm (coi mối hàn và hao hụt không đáng kể, các đoạn được cắt từ thanh thép rồi hàn lại). Xét tính đúng sai của các khẳng định sau:",
+          "options": [
+            "Dùng hết một thanh thép thì làm được đúng $4$ khung tam giác đều.",
+            "Dùng hết một thanh thép thì làm được đúng $5$ khung hình vuông.",
+            "Từ một thanh thép, sau khi làm $2$ khung tam giác đều thì phần còn lại đủ làm $3$ khung hình vuông.",
+            "Có thể dùng vừa hết một thanh thép để làm cả hai loại khung, mỗi loại ít nhất một khung."
+          ],
+          "answer": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "points": 2,
+          "verify": "(()=>{const rg=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);return [600/150===4,600/120===5,600-300>=360,rg(1,3).some(x=>(600-150*x)%120===0)]})()",
+          "explanation": "a) Đúng. Mỗi khung cần $50 \\cdot 3 = 150$ (cm) và $600 : 150 = 4$.\nb) Đúng. Mỗi khung cần $30 \\cdot 4 = 120$ (cm) và $600 : 120 = 5$.\nc) Sai. Còn $600 - 300 = 300$ (cm), mà $3$ khung hình vuông cần $360$ cm.\nd) Sai. Làm $1; 2; 3$ khung tam giác đều thì còn $450; 300; 150$ cm, đều không chia hết cho $120$."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Đếm hình, cắt ghép hình",
+          "kien_thuc": "Hình tạo bởi tam giác đều, hình vuông, lục giác đều",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Hình vẽ bên là hình lục giác đều cạnh $2$ cm được chia thành các tam giác đều cạnh $1$ cm. Nếu chia hình lục giác đều cạnh $4$ cm thành các tam giác đều cạnh $1$ cm thì được bao nhiêu tam giác?",
+          "image": "hinh/bai-18/gioi-cau-11.svg",
+          "answer": [
+            "96"
+          ],
+          "points": 0.5,
+          "verify": "6*(1+3+5+7)",
+          "explanation": "Ba đường chéo chính chia lục giác thành $6$ tam giác đều cạnh $4$ cm. Mỗi tam giác này chia thành $1 + 3 + 5 + 7 = 16$ tam giác đều cạnh $1$ cm. Tất cả có $6 \\cdot 16 = 96$ tam giác."
+        },
+        {
+          "kind": "short",
+          "muc": "VDC",
+          "dang": "Đếm hình, cắt ghép hình",
+          "kien_thuc": "Hình tạo bởi tam giác đều, hình vuông, lục giác đều",
+          "nang_luc": [
+            "TD",
+            "GQ",
+            "GT"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "prompt": "Dùng các que diêm bằng nhau xếp thành lưới ô vuông. Hình vẽ bên là lưới $3 × 3$ dùng $24$ que diêm. Để xếp lưới $10 × 10$ thì cần bao nhiêu que diêm?",
+          "image": "hinh/bai-18/gioi-cau-12.svg",
+          "answer": [
+            "220"
+          ],
+          "points": 0.5,
+          "verify": "2*10*11",
+          "explanation": "Lưới $10 × 10$ có $11$ hàng ngang, mỗi hàng $10$ que, và $11$ hàng dọc, mỗi hàng $10$ que. Số que diêm là $11 \\cdot 10 + 11 \\cdot 10 = 220$. (Kiểm tra với lưới $3 × 3$: $4 \\cdot 3 + 4 \\cdot 3 = 24$.)"
+        },
+        {
+          "kind": "short",
+          "muc": "TH",
+          "dang": "Tính độ dài trong hình đều",
+          "kien_thuc": "Tính cạnh, đường chéo, chu vi",
+          "nang_luc": [
+            "TD"
+          ],
+          "thuc_te": false,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Đủ dữ kiện bằng lời",
+          "prompt": "Một hình tam giác đều và một hình lục giác đều có chu vi bằng nhau. Biết cạnh của lục giác đều dài $7$ cm, tính độ dài cạnh của tam giác đều (đơn vị: cm).",
+          "answer": [
+            "14"
+          ],
+          "points": 0.5,
+          "verify": "7*6/3",
+          "explanation": "Chu vi lục giác đều là $7 \\cdot 6 = 42$ (cm). Cạnh của tam giác đều là $42 : 3 = 14$ (cm)."
+        },
+        {
+          "kind": "short",
+          "muc": "VD",
+          "dang": "Bài toán thực tế về hình đều",
+          "kien_thuc": "Vận dụng tam giác đều, hình vuông, lục giác đều vào thực tế",
+          "nang_luc": [
+            "MH",
+            "GQ"
+          ],
+          "thuc_te": true,
+          "bam_may": false,
+          "ly_do_khong_hinh": "Vẽ sơ đồ sẽ làm lộ cách đếm",
+          "prompt": "Trong giờ thể dục, một số học sinh đứng thành vòng theo bốn cạnh của một hình vuông, khoảng cách giữa hai bạn liền nhau bằng nhau, mỗi đỉnh có một bạn. Mỗi cạnh có $15$ bạn (tính cả hai bạn ở hai đỉnh). Có tất cả bao nhiêu bạn?",
+          "answer": [
+            "56"
+          ],
+          "points": 0.5,
+          "verify": "4*15-4",
+          "explanation": "Bốn cạnh có $4 \\cdot 15 = 60$ bạn, nhưng mỗi bạn ở đỉnh được đếm hai lần. Số học sinh là $60 - 4 = 56$ (bạn)."
+        }
+      ]
+    }
+  ]
+}

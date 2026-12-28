@@ -1,0 +1,339 @@
+@chapter Chương IV. Quan hệ song song trong không gian
+@topic Bài 10. Đường thẳng và mặt phẳng trong không gian
+@file bai-10-duong-thang-va-mat-phang-trong
+@slug bai10-duong-thang-va-mat-phang
+@hinh bai-10
+@t1 Quan hệ liên thuộc | Các tính chất thừa nhận về điểm, đường thẳng, mặt phẳng trong không gian
+@t2 Xác định một mặt phẳng | Ba cách xác định một mặt phẳng
+@t3 Giao tuyến của hai mặt phẳng | Xác định giao tuyến của hai mặt phẳng
+@t4 Giao điểm của đường thẳng và mặt phẳng | Xác định giao điểm của đường thẳng và mặt phẳng
+@t5 Hình chóp và hình tứ diện | Nhận biết và tính số yếu tố của hình chóp, hình tứ diện
+@t6 Bài toán thực tế | Mô tả hình ảnh thực tế về đường thẳng, mặt phẳng trong không gian
+
+## tb ADBCCBDA tính chất thừa nhận, cách xác định mặt phẳng, giao tuyến và giao điểm cơ bản, hình chóp, hình tứ diện, bài toán giá ba chân, khung lều trại và tấm bạt.
+#NB t1 TD
+Q Nếu đường thẳng $d$ có hai điểm phân biệt thuộc mặt phẳng $(P)$ thì
+* mọi điểm của $d$ đều thuộc $(P)$
+- $d$ và $(P)$ chỉ có hai điểm chung
+- $d$ cắt $(P)$ tại hai điểm
+- $d$ có thể có điểm không thuộc $(P)$
+E Theo tính chất thừa nhận: nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì tất cả các điểm của đường thẳng đều thuộc mặt phẳng đó.
+#NB t5 TD
+Q Hình chóp tứ giác có tất cả bao nhiêu cạnh?
+* $8$
+- $4$
+- $5$
+- $6$
+N đếm theo định nghĩa hình chóp
+V 4+4
+E Hình chóp tứ giác có $4$ cạnh đáy và $4$ cạnh bên nên có $8$ cạnh. Phương án @3 là số mặt (cũng là số đỉnh); phương án @4 là số cạnh của hình tứ diện.
+#NB t2 TD
+Q Trong không gian, có duy nhất một mặt phẳng đi qua
+* ba điểm không thẳng hàng
+- hai điểm phân biệt
+- ba điểm thẳng hàng
+- bốn điểm bất kì
+E Một mặt phẳng được hoàn toàn xác định khi biết nó đi qua ba điểm không thẳng hàng. Qua hai điểm phân biệt hoặc ba điểm thẳng hàng có vô số mặt phẳng; với bốn điểm không đồng phẳng thì không có mặt phẳng nào đi qua cả bốn điểm.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có $AC$ cắt $BD$ tại $O$ (hình bên). Giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD)$ là đường thẳng
+F {m:['bh'],u:46,p3:{O:['A','C',0.5,'s']},ds:['A C','B D']}
+* $SO$
+- $SA$
+- $AC$
+- $OD$
+V (k=>['SO','SA','AC','OD'].map(l=>k.gt('SAC','SBD',l)))(kg('bh',{O:['A','C',.5]}))
+E Điểm $S$ thuộc cả hai mặt phẳng. Điểm $O$ thuộc $AC \subset (SAC)$ và thuộc $BD \subset (SBD)$ nên $O$ cũng là điểm chung. Vậy giao tuyến là đường thẳng $SO$.
+#TH t1 TD
+Q Cho tứ diện $ABCD$ và $M$ là trung điểm của cạnh $AB$ (hình bên). Điểm $M$ không thuộc mặt phẳng nào sau đây?
+F {m:['td'],u:46,p3:{M:['A','B',0.5,'nw']}}
+* $(ACD)$
+- $(ABC)$
+- $(ABD)$
+- $(BCM)$
+V (k=>['ACD','ABC','ABD','BCM'].map(q=>!k.dp(q+'M')))(kg('tu',{M:['A','B',.5]}))
+E Vì $M \in AB$ nên $M$ thuộc các mặt phẳng chứa $AB$ là $(ABC)$, $(ABD)$. Mặt phẳng $(BCM)$ hiển nhiên chứa $M$. Đường thẳng $AB$ chỉ có điểm chung $A$ với $(ACD)$ nên $M \notin (ACD)$.
+#TH t4 TD
+Q Cho hình chóp $S.ABC$. Điểm $M$ thuộc cạnh $SA$, điểm $N$ thuộc cạnh $SB$ sao cho đường thẳng $MN$ cắt đường thẳng $AB$ tại $I$ (hình bên). Điểm $I$ là giao điểm của đường thẳng $MN$ và mặt phẳng nào sau đây?
+F {m:['sabc'],u:42,p3:{M:['S','A',0.4,'nw'],N:['S','B',0.75,'se'],I:['A','B',1.2857,'s']},sg:['M N 0 #1565c0','N I 0 #1565c0','B I']}
+* $(ABC)$
+- $(SAC)$
+- $(SBC)$
+- $(SAB)$
+V (k=>['ABC','SAC','SBC','SAB'].map(q=>k.vm('MN',q)==='cắt'&&k.dp(q+'I')))(kg('sabc',{M:['S','A',.4],N:['S','B',.75],I:['MN','AB']}))
+E Ta có $I \in MN$ và $I \in AB \subset (ABC)$. Đường thẳng $MN$ không nằm trong $(ABC)$ nên $I$ là giao điểm của $MN$ và $(ABC)$. Đường thẳng $MN$ cắt $(SAC)$ tại $M$, cắt $(SBC)$ tại $N$ và nằm trong $(SAB)$.
+#TH t2 GQ
+Q Cho bốn điểm không đồng phẳng. Có bao nhiêu mặt phẳng đi qua ba trong bốn điểm đó?
+* $4$
+- $1$
+- $3$
+- $6$
+V 4*3*2/6
+E Vì bốn điểm không đồng phẳng nên không có ba điểm nào thẳng hàng. Mỗi cách chọn ba điểm xác định một mặt phẳng và các mặt phẳng này khác nhau. Có $C_4^3 = 4$ mặt phẳng.
+#TH t6 MH tt
+Q Giá đỡ máy ảnh thường được thiết kế có ba chân. Khi đặt trên nền đất không bằng phẳng, giá đỡ vẫn đứng vững, không bị cập kênh. Kết quả nào sau đây giải thích điều đó?
+* Có một và chỉ một mặt phẳng đi qua ba điểm không thẳng hàng
+- Có một và chỉ một đường thẳng đi qua hai điểm phân biệt
+- Tồn tại bốn điểm không cùng thuộc một mặt phẳng
+- Hai mặt phẳng phân biệt có điểm chung thì có một giao tuyến
+E Ba đầu chân của giá đỡ là ba điểm không thẳng hàng nên luôn cùng thuộc một mặt phẳng, do đó cả ba đầu chân đều chạm đất. Với bốn chân, bốn đầu chân có thể không đồng phẳng nên dễ bị cập kênh.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có hai đường thẳng $AB$ và $CD$ cắt nhau tại $E$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['tg'],u:44,p3:{E:'s'},sg:['B E','C E','S E 0 #1565c0']}
++ Điểm $S$ là một điểm chung của hai mặt phẳng $(SAB)$ và $(SCD)$. || $S$ thuộc cả $(SAB)$ và $(SCD)$.
+- Điểm $E$ không thuộc mặt phẳng $(SCD)$. || $E \in CD$ mà $CD \subset (SCD)$ nên $E \in (SCD)$.
++ Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng $SE$. || $S$ và $E$ là hai điểm chung phân biệt của hai mặt phẳng nên giao tuyến là $SE$.
++ Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ đi qua điểm $S$. || $S$ là điểm chung của $(SAD)$ và $(SBC)$ nên giao tuyến của chúng đi qua $S$.
+V (k=>[k.dp('SABS')&&k.dp('SCDS'),!k.dp('SCDE'),k.gt('SAB','SCD','SE'),k.mm('SAD','SBC')==='cắt'])(kg('tg',{E:['AB','CD']}))
+#TH t6 MH,GQ tt
+Q Khung của một chiếc lều có dạng hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh $3$ m, các cạnh bên đều dài $2,5$ m; mỗi cạnh của hình chóp là một thanh tre thẳng. Gọi $O$ là giao điểm của $AC$ và $BD$. Xét tính đúng sai của các khẳng định sau:
+F {m:['bh'],u:44,p3:{O:['A','C',0.5,'s']},ds:['A C','B D','S O']}
++ Khung lều có $8$ thanh tre. || Hình chóp tứ giác có $4$ cạnh đáy và $4$ cạnh bên.
++ Tổng độ dài các thanh tre là $22$ m. || $4 \cdot 3 + 4 \cdot 2,5 = 22$ (m).
+- Hai mặt phẳng chứa hai mặt lều $SAB$ và $SCD$ chỉ có một điểm chung duy nhất là $S$. || Hai mặt phẳng phân biệt có điểm chung thì các điểm chung của chúng là một đường thẳng đi qua điểm chung đó. Vậy $(SAB)$ và $(SCD)$ có vô số điểm chung.
++ Sợi dây treo đèn căng thẳng từ $S$ đến $O$ nằm trong cả hai mặt phẳng $(SAC)$ và $(SBD)$. || $S$ và $O$ là hai điểm chung của $(SAC)$ và $(SBD)$ nên $SO$ là giao tuyến của hai mặt phẳng này.
+V (k=>[4+4===8,4*3+4*2.5===22,k.mm('SAB','SCD')!=='cắt',k.gt('SAC','SBD','SO')])(kg('bh',{O:['A','C',.5]}))
+#TH t5 GQ
+Q Một hình chóp có $16$ cạnh. Hỏi hình chóp đó có tất cả bao nhiêu mặt?
+N đếm số yếu tố theo định nghĩa hình chóp
+A 9
+V 16/2+1
+E Hình chóp có đáy là đa giác $n$ cạnh thì có $n$ cạnh đáy và $n$ cạnh bên. Từ $2n = 16$ suy ra $n = 8$. Hình chóp có $8$ mặt bên và $1$ mặt đáy, tổng cộng $9$ mặt.
+#TH t3 TD,GQ
+Q Cho hình chóp $S.ABC$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$ (hình bên). Giao tuyến của hai mặt phẳng $(SBN)$ và $(SCM)$ cắt mặt phẳng $(ABC)$ tại điểm $I$. Tính tỉ số $\dfrac{IB}{IN}$.
+F {m:['sabc'],u:46,p3:{M:['A','B',0.5,'sw'],N:['A','C',0.5,'ene']},ds:['B N','C M','S N'],sg:['S M']}
+A 2
+V (k=>rd(k.d('IB')/k.d('IN'),6))(kg('sabc',{M:['A','B',.5],N:['A','C',.5],I:['BN','CM']}))
+E Trong mặt phẳng $(ABC)$, $BN$ và $CM$ cắt nhau tại một điểm thuộc cả $(SBN)$ và $(SCM)$, nên điểm đó cùng với $S$ xác định giao tuyến. Vậy $I$ là giao điểm của hai đường trung tuyến $BN$ và $CM$, tức là trọng tâm tam giác $ABC$. Do đó $\dfrac{IB}{IN} = 2$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Điểm $M$ thuộc cạnh $SC$ sao cho $SM = 2MC$ (hình bên). Gọi $I$ là giao điểm của đường thẳng $AM$ và mặt phẳng $(SBD)$. Tính tỉ số $\dfrac{IA}{IM}$.
+F {m:['bh'],u:50,p3:{O:['A','C',0.5,'s'],M:['S','C',0.6667,'ne'],I:['A','M',0.6,'nw']},ds:['A C','B D','S O','A M']}
+A 1,5
+V (k=>rd(k.d('IA')/k.d('IM'),6))(kg('bh',{M:['S','C',2/3],I:['AM','SBD']}))
+E Trong mặt phẳng $(SAC)$, gọi $I$ là giao điểm của $AM$ và $SO$. Vì $SO \subset (SBD)$ nên $I$ là giao điểm của $AM$ và $(SBD)$. Kẻ $OK \parallel AM$ $(K \in SC)$. Vì $O$ là trung điểm $AC$ nên $K$ là trung điểm $MC$, $OK = \dfrac{1}{2}AM$. Đặt $MC = 2x$ thì $SM = 4x$, $MK = x$, $SK = 5x$. Trong tam giác $SOK$, $\dfrac{IM}{OK} = \dfrac{SM}{SK} = \dfrac{4}{5}$ nên $IM = \dfrac{2}{5}AM$, $IA = \dfrac{3}{5}AM$. Vậy $\dfrac{IA}{IM} = 1,5$.
+#VD t6 MH,GQ tt
+Q Để căng bạt che nắng, người ta đóng $4$ cọc sát mặt sân phẳng tại bốn vị trí mà không có ba vị trí nào thẳng hàng, và dùng thêm một đỉnh cột cao. Coi mỗi vị trí cọc và đỉnh cột là một điểm. Có bao nhiêu mặt phẳng khác nhau đi qua ít nhất ba trong năm điểm đó?
+A 7
+V 5*4*3/6-4+1
+E Mặt sân đi qua cả $4$ điểm ở vị trí cọc, cho $1$ mặt phẳng. Mỗi mặt phẳng khác đi qua đỉnh cột và hai trong bốn vị trí cọc, có $C_4^2 = 6$ mặt phẳng; các mặt phẳng này khác nhau vì không có ba cọc nào thẳng hàng. Vậy có $1 + 6 = 7$ mặt phẳng.
+
+## kha CBDADCAB mệnh đề về quan hệ liên thuộc, giao tuyến qua điểm chung thứ hai, giao điểm trong hình chóp và tứ diện, tính tỉ số, bài toán dây căng trang trí và mái che dạng hình chóp.
+#TH t1 TD
+Q Cho hai đường thẳng $a$, $b$ và mặt phẳng $(P)$. Mệnh đề nào sau đây đúng?
+* Nếu $a$ và $b$ cùng nằm trong $(P)$ và cắt nhau thì giao điểm của chúng thuộc $(P)$
+- Nếu $a$ có một điểm thuộc $(P)$ thì $a$ nằm trong $(P)$
+- Nếu $a$ nằm trong $(P)$ và $b$ cắt $a$ thì $b$ nằm trong $(P)$
+- Nếu $a$ không nằm trong $(P)$ thì $a$ và $(P)$ không có điểm chung
+E Nếu $a \subset (P)$ thì mọi điểm của $a$, trong đó có giao điểm với $b$, đều thuộc $(P)$ nên phương án @1 đúng. Đường thẳng có đúng một điểm chung với $(P)$ thì không nằm trong $(P)$, do đó ba mệnh đề còn lại sai.
+#TH t3 TD
+Q Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $BCD$. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$ (hình bên). Giao tuyến của hai mặt phẳng $(ABG)$ và $(ACD)$ là đường thẳng
+F {m:['td'],u:48,p3:{M:['B','C',0.5,'sw'],N:['C','D',0.5,'se'],G:['B','N',0.6667,'s']},ds:['B N','D M','A G']}
+* $AN$
+- $AG$
+- $AM$
+- $MN$
+V (k=>['AN','AG','AM','MN'].map(l=>k.gt('ABG','ACD',l)))(kg('tu',{M:['B','C',.5],N:['C','D',.5],G:['BCD']}))
+E Điểm $A$ là điểm chung của hai mặt phẳng. Đường thẳng $BG$ đi qua trung điểm $N$ của $CD$ nên $N \in (ABG)$, mà $N \in CD \subset (ACD)$. Vậy giao tuyến là $AN$.
+#NB t5 TD
+Q Hình tứ diện có bao nhiêu cặp cạnh đối diện?
+* $3$
+- $6$
+- $4$
+- $2$
+N đếm theo định nghĩa hình tứ diện
+V 6/2
+E Hình tứ diện $ABCD$ có $6$ cạnh. Hai cạnh không có đỉnh chung là hai cạnh đối diện. Các cặp cạnh đối diện là $AB$ và $CD$, $AC$ và $BD$, $AD$ và $BC$, có $3$ cặp.
+#VD t4 TD,GQ
+Q Cho tứ diện $ABCD$. Gọi $M$ là trung điểm của $AB$, $N$ là điểm thuộc cạnh $AC$ sao cho $AN = 3NC$ (hình bên). Đường thẳng $MN$ cắt mặt phẳng $(BCD)$ tại $I$. Tỉ số $\dfrac{IB}{IC}$ bằng
+F {m:['td'],u:44,p3:{M:['A','B',0.5,'nw'],N:['A','C',0.75,'ne'],I:['B','C',1.5,'s']},sg:['M N 0 #1565c0','N I 0 #1565c0','C I']}
+* $3$
+- $2$
+- $\dfrac{1}{3}$
+- $\dfrac{3}{2}$
+V (k=>[3,2,1/3,1.5].map(v=>Math.abs(k.d('IB')/k.d('IC')-v)<1e-6))(kg('tu',{M:['A','B',.5],N:['A','C',.75],I:['MN','BC']}))
+E Trong mặt phẳng $(ABC)$, $MN$ cắt $BC$ tại $I$; vì $BC \subset (BCD)$ nên $I$ là giao điểm cần tìm. Kẻ $CK \parallel AB$ $(K \in MN)$. Ta có $\dfrac{CK}{AM} = \dfrac{CN}{AN} = \dfrac{1}{3}$ mà $AM = BM$ nên $\dfrac{CK}{BM} = \dfrac{1}{3}$. Do đó $\dfrac{IC}{IB} = \dfrac{CK}{BM} = \dfrac{1}{3}$, tức là $\dfrac{IB}{IC} = 3$.
+#TH t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$, đáy nhỏ $CD$; $AC$ cắt $BD$ tại $O$, $AD$ cắt $BC$ tại $E$. Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ là đường thẳng
+F {m:['ht'],u:40,p3:{O:['A','C',0.6667,'s'],E:['A','D',2,'ne']},ds:['A C','B D','D E','C E']}
+* $SE$
+- $SO$
+- $SD$
+- $OE$
+V (k=>['SE','SO','SD','OE'].map(l=>k.gt('SAD','SBC',l)))(kg('ht',{O:['AC','BD'],E:['AD','BC']}))
+E $S$ là điểm chung của $(SAD)$ và $(SBC)$. Điểm $E$ thuộc $AD \subset (SAD)$ và thuộc $BC \subset (SBC)$ nên $E$ là điểm chung thứ hai. Vậy giao tuyến là $SE$. Phương án @2 là giao tuyến của $(SAC)$ và $(SBD)$.
+#TH t4 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SD$ (hình bên). Giao điểm của đường thẳng $BM$ và mặt phẳng $(SAC)$ là giao điểm của $BM$ với đường thẳng
+F {m:['bh'],u:48,p3:{O:['A','C',0.5,'s'],M:['S','D',0.5,'w']},ds:['A C','B D','S O','B M']}
+* $SO$
+- $SA$
+- $SC$
+- $AC$
+V (k=>['SO','SA','SC','AC'].map(l=>k.vt('BM',l)==='cắt'&&k.vm(l,'SAC')==='trong'))(kg('bh',{O:['A','C',.5],M:['S','D',.5]}))
+E Trong mặt phẳng $(SBD)$, $BM$ và $SO$ cắt nhau. Vì $SO \subset (SAC)$ nên giao điểm đó chính là giao điểm của $BM$ và $(SAC)$. Đường thẳng $BM$ không cắt $SA$, $SC$, $AC$ vì không đồng phẳng với chúng.
+#VD t3 TD
+Q Cho hình chóp $S.ABCD$ có $AB$ và $CD$ cắt nhau tại $E$; $M$ là một điểm thuộc cạnh $SC$ ($M$ khác $S$ và $C$). Giao tuyến của hai mặt phẳng $(ABM)$ và $(SCD)$ là đường thẳng
+F {m:['tg'],u:44,p3:{E:'s',M:['S','C',0.5,'ne']},sg:['B E','C E','B M 0 #1565c0'],ds:['A M']}
+* $ME$
+- $MD$
+- $SE$
+- $MB$
+V (k=>['ME','MD','SE','MB'].map(l=>k.gt('ABM','SCD',l)))(kg('tg',{E:['AB','CD'],M:['S','C',.5]}))
+E $M \in SC \subset (SCD)$ và $M \in (ABM)$. Điểm $E$ thuộc $AB \subset (ABM)$ và thuộc $CD \subset (SCD)$. Vậy $ME$ là giao tuyến của $(ABM)$ và $(SCD)$. Phương án @3 là giao tuyến của $(SAB)$ và $(SCD)$.
+#VD t6 MH,GQ tt
+Q Trong một chương trình nghệ thuật, người ta gắn $4$ móc trên sàn sân khấu phẳng và $2$ móc trên cao. Biết rằng ngoài $4$ móc trên sàn, không có bốn móc nào khác đồng phẳng, và không có ba móc nào thẳng hàng. Mỗi tấm vải phẳng hình tam giác được căng vào ba móc. Các tấm vải có thể nằm trên bao nhiêu mặt phẳng khác nhau?
+* $17$
+- $20$
+- $16$
+- $4$
+N bài toán đếm, hình không giúp thêm
+V 6*5*4/6-4+1
+E Có $C_6^3 = 20$ cách chọn ba móc. Bốn móc trên sàn có $C_4^3 = 4$ cách chọn ba móc nhưng đều cho cùng một mặt phẳng (mặt sàn). Các cách chọn khác cho các mặt phẳng khác nhau. Vậy có $20 - 4 + 1 = 17$ mặt phẳng. Phương án @2 không loại các mặt phẳng trùng nhau; phương án @3 quên mặt sàn.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ là trung điểm của $SA$, $N$ là điểm thuộc cạnh $SB$ sao cho $SN = 2NB$. Đường thẳng $MN$ cắt đường thẳng $AB$ tại $K$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['bh'],u:42,p3:{M:['S','A',0.5,'nw'],N:['S','B',0.6667,'ne'],K:['A','B',2,'e']},sg:['M N 0 #1565c0','N K 0 #1565c0','B K']}
++ $K$ là giao điểm của $MN$ và mặt phẳng $(ABCD)$. || $K \in MN$ và $K \in AB \subset (ABCD)$.
+- Điểm $K$ thuộc mặt phẳng $(SCD)$. || $K$ thuộc đường thẳng $AB$. Nếu $K \in (SCD)$ thì $K$ là điểm chung của $(SCD)$ và $(ABCD)$, tức là $K \in CD$, vô lí vì $AB \parallel CD$.
++ $B$ là trung điểm của $AK$. || Kẻ $BJ \parallel SA$ $(J \in MN)$ thì $\dfrac{BJ}{SM} = \dfrac{NB}{NS} = \dfrac{1}{2}$, mà $SM = AM$ nên $\dfrac{KB}{KA} = \dfrac{BJ}{AM} = \dfrac{1}{2}$.
++ Giao tuyến của hai mặt phẳng $(MNC)$ và $(ABCD)$ là đường thẳng $KC$. || $K$ và $C$ là hai điểm chung phân biệt của hai mặt phẳng.
+V (k=>[k.dp('ABCK')&&k.th('MNK'),k.dp('SCDK'),Math.abs(k.d('KB')/k.d('KA')-.5)<1e-6,k.gt('MNC','ABC','KC')])(kg('bh',{M:['S','A',.5],N:['S','B',2/3],K:['MN','AB']}))
+#VD t6 MH,GQ tt
+Q Khung mái của một nhà chòi có dạng hình chóp $S.ABCD$, đáy $ABCD$ là hình chữ nhật tâm $O$, cột $SO$ cao $3$ m. Người thợ gia cố bằng thanh thẳng nối $A$ với trung điểm $M$ của $SC$; thanh này gặp cột $SO$ tại $I$ (hình bên). Xét tính đúng sai của các khẳng định sau:
+F {m:['bh'],u:48,p3:{O:['A','C',0.5,'s'],M:['S','C',0.5,'ne'],I:['S','O',0.6667,'nw']},ds:['A C','B D','S O','A M']}
++ $I$ là giao điểm của $AM$ và mặt phẳng $(SBD)$. || $I \in AM$ và $I \in SO \subset (SBD)$.
++ $I$ là trọng tâm của tam giác $SAC$. || $SO$ và $AM$ là hai đường trung tuyến của tam giác $SAC$.
+- Điểm $I$ cách đỉnh $S$ một khoảng $1$ m. || $SI = \dfrac{2}{3}SO = 2$ (m); điểm $I$ cách chân cột $O$ là $1$ m.
++ Nếu lắp thêm thanh nối $B$ với trung điểm $N$ của $SD$ thì thanh này cũng gặp cột $SO$ tại $I$. || $BN$ và $SO$ là hai đường trung tuyến của tam giác $SBD$ nên cắt nhau tại điểm chia $SO$ theo tỉ số $\dfrac{2}{3}$ kể từ $S$, chính là $I$.
+V (k=>[k.dp('SBDI')&&k.th('AMI'),k.d('IG')<1e-6,Math.abs(3*k.d('SI')/k.d('SO')-1)<1e-6,k.th('BNI')])(kg('bh',{O:['A','C',.5],M:['S','C',.5],N:['S','D',.5],I:['AM','SO'],G:['SAC']}))
+#TH t5 GQ
+Q Một hình chóp có số cạnh nhiều hơn số mặt là $9$. Đáy của hình chóp đó là đa giác có bao nhiêu cạnh?
+N đếm số yếu tố theo định nghĩa hình chóp
+A 10
+V ints(n=>n>2&&2*n-(n+1)===9)[0]
+E Gọi số cạnh đáy là $n$. Hình chóp có $2n$ cạnh và $n + 1$ mặt. Từ $2n - (n + 1) = 9$ suy ra $n = 10$.
+#TH t2 GQ
+Q Cho bốn đường thẳng phân biệt cùng đi qua điểm $O$, trong đó không có ba đường thẳng nào cùng nằm trong một mặt phẳng. Có bao nhiêu mặt phẳng chứa hai trong bốn đường thẳng đó?
+A 6
+V 4*3/2
+E Hai đường thẳng cắt nhau xác định đúng một mặt phẳng. Vì không có ba đường thẳng nào đồng phẳng nên các mặt phẳng này khác nhau. Có $C_4^2 = 6$ mặt phẳng.
+#VD t4 TD,GQ
+Q Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$, $BC$ và $P$ là điểm thuộc cạnh $BD$ sao cho $BP = 3PD$ (hình bên). Đường thẳng $CD$ cắt mặt phẳng $(MNP)$ tại $E$. Tính tỉ số $\dfrac{CE}{CD}$.
+F {m:['td'],u:44,p3:{M:['A','C',0.5,'ne'],N:['B','C',0.5,'sw'],P:['B','D',0.75,'n'],E:['C','D',1.5,'e']},ds:['N P','M P','P E'],sg:['M N 0 #1565c0','D E']}
+A 1,5
+V (k=>rd(k.d('CE')/k.d('CD'),6))(kg('tu',{M:['A','C',.5],N:['B','C',.5],P:['B','D',.75],E:['CD','MNP']}))
+E Trong mặt phẳng $(BCD)$, gọi $E$ là giao điểm của $NP$ và $CD$. Vì $NP \subset (MNP)$ nên $E$ là giao điểm cần tìm. Kẻ $DK \parallel BC$ $(K \in NP)$ thì $\dfrac{DK}{BN} = \dfrac{DP}{PB} = \dfrac{1}{3}$, mà $BN = NC$ nên $\dfrac{ED}{EC} = \dfrac{DK}{NC} = \dfrac{1}{3}$. Vậy $CD = \dfrac{2}{3}CE$, tức là $\dfrac{CE}{CD} = 1,5$.
+#VD t6 MH,GQ tt
+Q Một lều xiếc có khung dạng hình chóp $S.ABCD$, đáy là hình chữ nhật tâm $O$ nằm trên mặt đất, cột $SO$ dựng thẳng đứng cao $6$ m. Một sợi cáp căng thẳng từ $A$ đến điểm $M$ trên $SC$ với $SM = 2MC$ và buộc vào cột $SO$ tại $I$ (hình bên). Hỏi $I$ cách mặt đất bao nhiêu mét?
+F {m:['bh'],u:48,p3:{O:['A','C',0.5,'s'],M:['S','C',0.6667,'ne'],I:['S','O',0.8,'nw']},ds:['A C','B D','S O','A M']}
+A 1,2
+V (k=>rd(6*k.d('IO')/k.d('SO'),6))(kg('bh',{O:['A','C',.5],M:['S','C',2/3],I:['AM','SO']}))
+E Xét tam giác $SAC$, kẻ $OK \parallel AM$ $(K \in SC)$. Vì $O$ là trung điểm của $AC$ nên $K$ là trung điểm của $MC$. Đặt $MC = 2x$ thì $SM = 4x$, $MK = x$. Trong tam giác $SOK$ có $IM \parallel OK$ nên $\dfrac{IO}{SO} = \dfrac{MK}{SK} = \dfrac{x}{5x} = \dfrac{1}{5}$. Vậy $IO = \dfrac{6}{5} = 1,2$ (m).
+
+## gioi ACDBBDCA mệnh đề về đồng phẳng, giao điểm và giao tuyến phải dựng thêm điểm, ba điểm thẳng hàng, tỉ số trên các cạnh của hình chóp, bài toán cột đèn, khung trang trí tứ diện và vết cắt pha lê.
+#TH t1 TD
+Q Trong không gian, mệnh đề nào sau đây đúng?
+* Ba đường thẳng đôi một cắt nhau và không đồng quy thì cùng nằm trong một mặt phẳng
+- Ba đường thẳng đồng quy thì cùng nằm trong một mặt phẳng
+- Hai mặt phẳng có ba điểm chung thì trùng nhau
+- Đường thẳng cắt hai đường thẳng nằm trong $(P)$ thì nằm trong $(P)$
+E Ba đường thẳng đôi một cắt nhau và không đồng quy thì có ba giao điểm không thẳng hàng; mặt phẳng qua ba giao điểm này chứa cả ba đường thẳng. Ba cạnh cùng đi qua một đỉnh của tứ diện đồng quy nhưng không đồng phẳng. Hai mặt phẳng phân biệt có thể có ba điểm chung thẳng hàng. Ở phương án @4, đường thẳng có thể đi qua giao điểm của hai đường thẳng mà không nằm trong $(P)$.
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$ là trung điểm của $SB$, $G$ là trọng tâm tam giác $SCD$ (hình bên). Đường thẳng $MG$ cắt mặt phẳng $(ABCD)$ tại $P$. Khẳng định nào sau đây đúng?
+F {m:['bh'],u:48,kx:0.85,ky:0.3,p3:{M:['S','B',0.5,'sw'],E:['C','D',0.5,'n'],G:['S','E',0.6667,'ne']},ds:['S E','M G','B E']}
+* $D$ là trung điểm của $AP$
+- $C$ là trung điểm của $BP$
+- $P$ trùng với $D$
+- $A$ là trung điểm của $DP$
+V (k=>[k.d('PQ')<1e-6,k.d('PR')<1e-6,k.d('PD')<1e-6,k.d('PT')<1e-6])(kg('bh',{M:['S','B',.5],G:['SCD'],P:['MG','ABC'],Q:['A','D',2],R:['B','C',2],T:['D','A',2]}))
+E Gọi $E$ là trung điểm của $CD$, $G \in SE$ và $SG = 2GE$. Trong mặt phẳng $(SBE)$, $MG$ cắt $BE$ tại $P$. Kẻ $EK \parallel SB$ $(K \in MP)$ thì $\dfrac{EK}{SM} = \dfrac{EG}{GS} = \dfrac{1}{2}$, mà $SM = MB$ nên $\dfrac{PE}{PB} = \dfrac{EK}{MB} = \dfrac{1}{2}$, tức là $E$ là trung điểm của $BP$. Vì $E$ cũng là trung điểm của $CD$ nên $BCPD$ là hình bình hành, do đó $DP \parallel BC$ và $DP = BC$. Mà $AD \parallel BC$, $AD = BC$ nên $D$ là trung điểm của $AP$.
+#VD t3 TD
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SC$ (hình bên). Giao tuyến của hai mặt phẳng $(ABM)$ và $(SBD)$ là đường thẳng đi qua $B$ và
+F {m:['bh'],u:48,p3:{O:['A','C',0.5,'s'],M:['S','C',0.5,'ne']},ds:['A C','B D','S O','A M'],sg:['B M 0 #1565c0']}
+* trọng tâm của tam giác $SAC$
+- trung điểm của $SO$
+- trung điểm của $SA$
+- điểm $O$
+V (k=>['BG','BH','BL','BO'].map(l=>k.gt('ABM','SBD',l)))(kg('bh',{O:['A','C',.5],M:['S','C',.5],G:['SAC'],H:['S','O',.5],L:['S','A',.5]}))
+E $B$ là điểm chung của hai mặt phẳng. Trong mặt phẳng $(SAC)$, $AM$ cắt $SO$ tại điểm chung thứ hai của $(ABM)$ và $(SBD)$. Vì $AM$, $SO$ là hai đường trung tuyến của tam giác $SAC$ nên điểm này là trọng tâm tam giác $SAC$.
+#VD t5 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AD$, $SC$ (hình bên). Các đoạn giao tuyến của mặt phẳng $(MNP)$ với các mặt của hình chóp tạo thành một đa giác có bao nhiêu cạnh?
+F {m:['bh'],u:48,p3:{M:['A','B',0.5,'s'],N:['A','D',0.5,'nw'],P:['S','C',0.5,'ne']},ds:['M N','N P','M P']}
+* $5$
+- $3$
+- $4$
+- $6$
+V kg('bh',{M:['A','B',.5],N:['A','D',.5],P:['S','C',.5]}).td('MNP').n
+E Trong mặt phẳng $(ABCD)$, $MN$ cắt $BC$ tại $E$ và cắt $CD$ tại $F$. Trong mặt phẳng $(SBC)$, $PE$ cắt $SB$ tại $H$; trong mặt phẳng $(SCD)$, $PF$ cắt $SD$ tại $K$. Mặt phẳng $(MNP)$ cắt các mặt $(ABCD)$, $(SAB)$, $(SBC)$, $(SCD)$, $(SAD)$ lần lượt theo các đoạn $MN$, $MH$, $HP$, $PK$, $KN$. Đa giác $MHPKN$ có $5$ cạnh.
+#TH t3 TD
+Q Cho tứ diện $ABCD$, $M$ là một điểm nằm bên trong tam giác $ABC$; $E$ là giao điểm của $AM$ và $BC$, $F$ là giao điểm của $BM$ và $AC$. Giao tuyến của hai mặt phẳng $(DAM)$ và $(DBC)$ là đường thẳng
+F {m:['td'],u:46,p3:{E:['B','C',0.5,'sw'],M:['A','E',0.6,'nw'],F:['A','C',0.4286,'ne']},sg:['A E','B F'],ds:['D M']}
+* $DE$
+- $DF$
+- $DM$
+- $BC$
+V (k=>['DE','DF','DM','BC'].map(l=>k.gt('DAM','DBC',l)))(kg('tu',{E:['B','C',.5],M:['A','E',.6],F:['BM','AC']}))
+E $D$ là điểm chung của hai mặt phẳng. Vì $E \in AM \subset (DAM)$ và $E \in BC \subset (DBC)$ nên $E$ là điểm chung thứ hai. Vậy giao tuyến là $DE$. Phương án @2 là giao tuyến của $(DBM)$ và $(DAC)$.
+#VD t2 GQ
+Q Cho hai đường thẳng $a$ và $b$ không cùng nằm trong một mặt phẳng. Trên $a$ lấy $4$ điểm phân biệt, trên $b$ lấy $5$ điểm phân biệt. Có bao nhiêu mặt phẳng khác nhau, mỗi mặt phẳng đi qua ít nhất ba trong $9$ điểm đó và ba điểm này không thẳng hàng?
+* $9$
+- $84$
+- $70$
+- $20$
+V 4+5
+E Ba điểm không thẳng hàng phải gồm hai điểm trên một đường thẳng và một điểm trên đường thẳng kia. Nếu có hai điểm thuộc $a$ thì mặt phẳng chứa $a$ và một điểm của $b$: có $5$ mặt phẳng. Nếu có hai điểm thuộc $b$ thì mặt phẳng chứa $b$ và một điểm của $a$: có $4$ mặt phẳng. Các mặt phẳng này khác nhau vì $a$ và $b$ không đồng phẳng. Vậy có $5 + 4 = 9$ mặt phẳng. Phương án @2 và @3 đếm số bộ ba điểm mà không để ý nhiều bộ cho cùng một mặt phẳng.
+#VD t6 MH,GQ tt
+Q Một khung đèn trang trí có dạng hình chóp $S.ABCD$, đáy là hình vuông tâm $O$ đặt trên mặt đất, cột $SO$ thẳng đứng cao $4,8$ m. Dây đèn căng thẳng từ $A$ đến điểm $M$ trên $SC$ với $MC = 4SM$, cắt cột $SO$ tại $I$ (hình bên). Độ cao của điểm $I$ so với mặt đất là
+F {m:['bh'],u:48,p3:{O:['A','C',0.5,'s'],M:['S','C',0.2,'ne'],I:['S','O',0.3333,'nw']},ds:['A C','B D','S O','A M']}
+* $3,2$ m
+- $1,6$ m
+- $3,84$ m
+- $2,4$ m
+V (k=>[3.2,1.6,3.84,2.4].map(v=>Math.abs(4.8*k.d('IO')/k.d('SO')-v)<1e-6))(kg('bh',{O:['A','C',.5],M:['S','C',.2],I:['AM','SO']}))
+E Trong tam giác $SAC$, kẻ $OK \parallel AM$ $(K \in SC)$ thì $K$ là trung điểm của $MC$. Đặt $SM = x$ thì $MC = 4x$, $MK = 2x$, $SK = 3x$. Vì $IM \parallel OK$ nên $\dfrac{IO}{SO} = \dfrac{MK}{SK} = \dfrac{2}{3}$. Vậy $IO = \dfrac{2}{3} \cdot 4,8 = 3,2$ (m). Phương án @2 là khoảng cách từ $I$ đến $S$.
+#TH t5 GQ
+Q Một hình chóp có tổng số đỉnh, số cạnh và số mặt bằng $50$. Đáy của hình chóp đó là đa giác có số cạnh bằng
+* $12$
+- $13$
+- $24$
+- $16$
+N đếm số yếu tố theo định nghĩa hình chóp
+V ints(n=>n>2&&(n+1)+2*n+(n+1)===50)[0]
+E Hình chóp có đáy $n$ cạnh thì có $n + 1$ đỉnh, $2n$ cạnh và $n + 1$ mặt. Từ $(n + 1) + 2n + (n + 1) = 50$ suy ra $4n = 48$, $n = 12$. Phương án @2 là số mặt, phương án @3 là số cạnh của hình chóp.
+#VD t4 TD,GQ
+Q Cho tứ diện $ABCD$, $M$ là trung điểm của $AB$; $N$ thuộc cạnh $AC$ sao cho $AN = 3NC$; $P$ thuộc cạnh $AD$ sao cho $AP = 2PD$. Mặt phẳng $(MNP)$ cắt các đường thẳng $BC$, $BD$, $CD$ lần lượt tại $E$, $F$, $K$. Xét tính đúng sai của các khẳng định sau:
+F {m:['td'],u:50,p3:{M:['A','B',0.5,'nw'],N:['A','C',0.75,'sw'],P:['A','D',0.6667,'ne']},ds:['M P'],sg:['M N 0 #1565c0','N P 0 #1565c0']}
++ $EB = 3EC$. || $E$ là giao điểm của $MN$ và $BC$. Kẻ $CH \parallel AB$ $(H \in MN)$ thì $\dfrac{EC}{EB} = \dfrac{CH}{MB} = \dfrac{CH}{AM} = \dfrac{CN}{NA} = \dfrac{1}{3}$.
++ $D$ là trung điểm của $BF$. || $F$ là giao điểm của $MP$ và $BD$. Tương tự ý a, $\dfrac{FD}{FB} = \dfrac{DP}{PA} = \dfrac{1}{2}$ nên $D$ là trung điểm của $BF$.
+- $K$ nằm giữa $C$ và $D$. || $N$, $P$ nằm trong các cạnh $AC$, $AD$ của tam giác $ACD$ và $NP$ không đi qua đỉnh nào nên đường thẳng $NP$ đã cắt hai cạnh $AC$, $AD$ thì không cắt cạnh $CD$. Vậy $K$ nằm ngoài đoạn $CD$.
++ Ba điểm $E$, $F$, $K$ thẳng hàng. || $E$, $F$, $K$ cùng thuộc hai mặt phẳng phân biệt $(MNP)$ và $(BCD)$ nên thuộc giao tuyến của hai mặt phẳng này.
+V (k=>[Math.abs(k.d('EB')/k.d('EC')-3)<1e-6,Math.abs(k.d('BF')/k.d('BD')-2)<1e-6&&Math.abs(k.d('DF')/k.d('BD')-1)<1e-6,Math.abs(k.d('KC')+k.d('KD')-k.d('CD'))<1e-6,k.th('EFK')])(kg('tu',{M:['A','B',.5],N:['A','C',.75],P:['A','D',2/3],E:['MN','BC'],F:['MP','BD'],K:['NP','CD']}))
+#VD t6 MH,GQ tt
+Q Một khung trang trí được hàn từ các thanh thép thành hình tứ diện đều $ABCD$ cạnh $60$ cm. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $CD$ (hình bên). Người ta gắn thêm các dây đèn căng thẳng $MC$, $MD$, $MN$. Xét tính đúng sai của các khẳng định sau:
+F {m:['td'],u:50,p3:{M:['A','B',0.5,'nw'],N:['C','D',0.5,'se']},sg:['M C 0 #1565c0'],ds:['M D','M N']}
++ Tổng độ dài các thanh thép của khung là $360$ cm. || Tứ diện có $6$ cạnh nên tổng độ dài là $6 \cdot 60 = 360$ (cm).
+- Tam giác $MCD$ là tam giác đều. || $MC = MD = \dfrac{60\sqrt{3}}{2} = 30\sqrt{3} \approx 52$ (cm), còn $CD = 60$ cm.
++ Giao tuyến của hai mặt phẳng $(MCD)$ và $(ABC)$ là đường thẳng $MC$. || $M \in AB \subset (ABC)$ và $C$ là hai điểm chung của hai mặt phẳng.
++ Dây đèn $MN$ dài khoảng $42$ cm (làm tròn đến hàng đơn vị). || Tam giác $MCD$ cân tại $M$ nên $MN \perp CD$, $MN = \sqrt{MC^2 - CN^2} = \sqrt{2700 - 900} = 30\sqrt{2} \approx 42$ (cm).
+V (q=>(k=>[6*60===360,ok(k.d('MC'),k.d('CD')),k.gt('MCD','ABC','MC'),Math.round(k.d('MN'))===42])(kg([{A:[q,q,q],B:[q,-q,-q],C:[-q,q,-q],D:[-q,-q,q]},'AB AC AD BC CD DB'],{M:['A','B',.5],N:['C','D',.5]})))(60/Math.sqrt(8))
+#VD t4 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Điểm $M$ thuộc cạnh $SB$ sao cho $SM = 2MB$, $P$ là trung điểm của $SD$ (hình bên). Mặt phẳng $(AMP)$ cắt cạnh $SC$ tại $K$. Tính tỉ số $\dfrac{SC}{SK}$.
+F {m:['bh'],u:50,p3:{O:['A','C',0.5,'s'],M:['S','B',0.6667,'e'],P:['S','D',0.5,'w']},ds:['A C','B D','S O','M P','A P'],sg:['A M 0 #1565c0']}
+A 2,5
+V (k=>rd(k.d('SC')/k.d('SK'),6))(kg('bh',{M:['S','B',2/3],P:['S','D',.5],K:['SC','AMP']}))
+E Gọi $I$ là giao điểm của $MP$ và $SO$, khi đó $K$ là giao điểm của $AI$ và $SC$. Đặt $\dfrac{SI}{SO} = x$. Vì $O$ là trung điểm của $BD$ nên $S_{SOB} = S_{SOD} = \dfrac{1}{2}S_{SBD}$. Từ $S_{SMI} + S_{SIP} = S_{SMP}$ suy ra $\dfrac{1}{2} \cdot \dfrac{2}{3}x + \dfrac{1}{2} \cdot \dfrac{1}{2}x = \dfrac{2}{3} \cdot \dfrac{1}{2}$, do đó $x = \dfrac{4}{7}$. Đặt $\dfrac{SK}{SC} = y$. Tương tự trong tam giác $SAC$, $S_{SAI} + S_{SIK} = S_{SAK}$ nên $\dfrac{1}{2}x + \dfrac{1}{2}xy = y$. Thay $x = \dfrac{4}{7}$ được $y = \dfrac{2}{5}$. Vậy $\dfrac{SC}{SK} = 2,5$.
+#VDC t4 TD,GQ
+Q Cho hình chóp $S.ABC$ có $G$ là trọng tâm tam giác $ABC$. Một mặt phẳng cắt các đoạn thẳng $SA$, $SB$, $SC$, $SG$ lần lượt tại $A'$, $B'$, $C'$, $G'$ sao cho $SA = 2SA'$, $SB = 3SB'$, $SC = 4SC'$ (hình bên). Tính tỉ số $\dfrac{SG}{SG'}$.
+F {m:['sabc'],u:62,kx:0.1,ky:0.3,p3:{E:['B','C',0.5,'se'],G:['A','E',0.6667,'s'],"A'":['S','A',0.5,'nw'],"B'":['S','B',0.3333,'se'],"C'":['S','C',0.25,'ne'],"G'":['S','G',0.3333,'nw']},ds:['A E','S G',"A' C'"],sg:["A' B' 0 #1565c0","B' C' 0 #1565c0",'S E']}
+A 3
+V (k=>rd(k.d('SG')/k.d("SG'"),6))(kg('sabc',{G:['ABC'],"A'":['S','A',1/2],"B'":['S','B',1/3],"C'":['S','C',1/4],"G'":['SG',"A'B'C'"]}))
+E Gọi $E$ là trung điểm của $BC$, $I$ là giao điểm của $B'C'$ và $SE$; khi đó $G'$ là giao điểm của $A'I$ và $SG$. Trong tam giác $SBC$, từ $S_{SB'I} + S_{SIC'} = S_{SB'C'}$ và $S_{SBE} = S_{SCE} = \dfrac{1}{2}S_{SBC}$ suy ra $\dfrac{1}{2} \cdot \dfrac{SB' \cdot SI}{SB \cdot SE} + \dfrac{1}{2} \cdot \dfrac{SI \cdot SC'}{SE \cdot SC} = \dfrac{SB' \cdot SC'}{SB \cdot SC}$. Chia hai vế cho $\dfrac{SB' \cdot SC' \cdot SI}{SB \cdot SC \cdot SE}$ được $\dfrac{SE}{SI} = \dfrac{1}{2}\left(\dfrac{SC}{SC'} + \dfrac{SB}{SB'}\right) = \dfrac{7}{2}$. Trong tam giác $SAE$ có $AG = \dfrac{2}{3}AE$ nên $S_{SAG} = \dfrac{2}{3}S_{SAE}$, $S_{SGE} = \dfrac{1}{3}S_{SAE}$. Làm tương tự với tam giác $SA'I$ được $\dfrac{SG}{SG'} = \dfrac{2}{3} \cdot \dfrac{SE}{SI} + \dfrac{1}{3} \cdot \dfrac{SA}{SA'} = \dfrac{7}{3} + \dfrac{2}{3} = 3$.
+#VD t3 TD,GQ
+Q Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $AB \parallel CD$ và $AB = 3CD$. Gọi $M$ là trung điểm của $SA$ (hình bên). Mặt phẳng $(MBC)$ cắt cạnh $SD$ tại $N$. Tính tỉ số $\dfrac{SN}{ND}$.
+F {m:['ht',3],u:48,p3:{M:['S','A',0.5,'nw']},sg:['M B 0 #1565c0'],ds:['M C']}
+A 3
+V (k=>rd(k.d('SN')/k.d('ND'),6))(kg('ht',{M:['S','A',.5],N:['SD','MBC']},3))
+E Gọi $E$ là giao điểm của $AD$ và $BC$. Khi đó $ME$ là giao tuyến của $(MBC)$ và $(SAD)$, $N$ là giao điểm của $ME$ và $SD$. Vì $CD \parallel AB$ nên $\dfrac{ED}{EA} = \dfrac{CD}{AB} = \dfrac{1}{3}$. Kẻ $DK \parallel SA$ $(K \in ME)$ thì $\dfrac{DK}{AM} = \dfrac{ED}{EA} = \dfrac{1}{3}$. Mà $AM = SM$ nên $\dfrac{ND}{SN} = \dfrac{DK}{SM} = \dfrac{1}{3}$. Vậy $\dfrac{SN}{ND} = 3$.
+#VD t6 MH,GQ tt
+Q Một khối pha lê có dạng tứ diện đều $ABCD$ cạnh $12$ cm. Người ta cắt khối pha lê theo mặt phẳng đi qua $C$ và các trung điểm $M$, $N$ của $AB$, $AD$ (hình bên), rồi viền chỉ vàng dọc theo mép của vết cắt. Tính độ dài đường viền theo đơn vị xăng-ti-mét (làm tròn kết quả đến hàng đơn vị).
+F {m:['td'],u:50,p3:{M:['A','B',0.5,'nw'],N:['A','D',0.5,'ne']},sg:['C M 0 #1565c0','C N 0 #1565c0'],ds:['M N']}
+A 27
+V (q=>Math.round(kg([{A:[q,q,q],B:[q,-q,-q],C:[-q,q,-q],D:[-q,-q,q]},'AB AC AD BC CD DB'],{M:['A','B',.5],N:['A','D',.5]}).td('CMN').cv))(12/Math.sqrt(8))
+E Mặt phẳng $(CMN)$ cắt các mặt $(ABC)$, $(ACD)$, $(ABD)$ lần lượt theo các đoạn $CM$, $CN$, $MN$ nên vết cắt là tam giác $CMN$. Ta có $CM = CN = \dfrac{12\sqrt{3}}{2} = 6\sqrt{3}$ (cm); $MN$ là đường trung bình của tam giác $ABD$ nên $MN = 6$ (cm). Độ dài đường viền là $12\sqrt{3} + 6 \approx 27$ (cm).
