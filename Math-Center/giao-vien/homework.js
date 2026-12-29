@@ -157,7 +157,7 @@ export async function renderHomeworkPanel(container, ctx, openResults) {
       } }) : null),
     ...hws.filter((h) => h.published).map(row),
     revoked.length ? el('details', { class: 'revoked' }, el('summary', { class: 'muted small', text: `${revoked.length} bài đã thu hồi (bấm để xem)` }),
-      el('div', { class: 'list' }, revoked.map(row))) : null);
+      el('div', { class: 'list' }, revoked.map(row))) : '');
 }
 
 async function classSize(classId) {
